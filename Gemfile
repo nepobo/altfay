@@ -61,14 +61,16 @@ gem 'tabler-rubygem'
 # For detecting the users preferred language.
 gem 'http_accept_language'
 
-# Use Capistrano for deployment
-# gem 'capistrano-rails', group: :development
-
 # Markdown parsing.
 gem 'redcarpet'
 
 # For health check endpoint
 gem "health_check"
+
+# deploy
+gem 'daemons'
+gem 'foreman'
+gem 'foreman-export-initscript', git: "https://github.com/macrocoders/foreman-export-initscript"
 
 group :production do
   # Use a postgres database in production.
@@ -102,6 +104,10 @@ group :development do
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
+  gem 'capistrano', "~> 3.11", require: false
+  gem 'capistrano-rails', require: false
+  gem 'capistrano-rbenv', require: false
+  gem 'capistrano-bundler', require: false
 end
 
 gem 'remote_syslog_logger'
