@@ -4,6 +4,4 @@
 
 require_relative 'config/environment'
 
-map Greenlight::Application.config.relative_url_root || "/" do
-  run Rails.application
-end
+run Rails.application
