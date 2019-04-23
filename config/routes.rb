@@ -17,8 +17,6 @@
 # with BigBlueButton; if not, see <http://www.gnu.org/licenses/>.
 
 Rails.application.routes.draw do
-  mount ActionCable.server => '/cable'
-  
   get 'health_check', to: 'health_check/health_check#index'
 
   # Error routes.

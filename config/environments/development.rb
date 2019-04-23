@@ -33,9 +33,6 @@ Rails.application.configure do
     html_tag.html_safe
   end
   
-  config.action_cable.url = "ws://localhost:3000/cable"
-  config.action_cable.allowed_request_origins = ["http://localhost:3000", "file://"]
-
   # Tell Action Mailer to use smtp server, if configured
   config.action_mailer.delivery_method = ENV['SMTP_SERVER'].present? ? :smtp : :sendmail
 
