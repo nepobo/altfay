@@ -67,11 +67,6 @@ gem 'redcarpet'
 # For health check endpoint
 gem "health_check"
 
-# deploy
-gem 'daemons'
-gem 'foreman'
-gem 'foreman-export-initscript', git: "https://github.com/macrocoders/foreman-export-initscript"
-
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'
@@ -108,6 +103,7 @@ group :development do
   gem 'capistrano-rails', require: false
   gem 'capistrano-rbenv', require: false
   gem 'capistrano-bundler', require: false
+  gem 'capistrano3-puma',   require: false
 end
 
 gem 'remote_syslog_logger'

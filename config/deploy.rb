@@ -8,17 +8,22 @@ set :scm, :git
 set :ssh_options, forward_agent: true
 set :rails_env, 'production'
 
-#set :user, "root"
-#set :use_sudo, false
-#set :script_dir, "/home/#{fetch(:user)}/script"
+set :puma_threads, [4, 16]
+set :puma_workers, 0
+set :puma_bind,       "unix://#{shared_path}/tmp/sockets/#{fetch(:application)}-puma.sock"
+set :puma_state,      "#{shared_path}/tmp/pids/puma.state"
+set :puma_pid,        "#{shared_path}/tmp/pids/puma.pid"
+set :puma_access_log, "#{release_path}/log/puma.error.log"
+set :puma_error_log,  "#{release_path}/log/puma.access.log"
+set :puma_preload_app, true
+set :puma_worker_timeout, nil
+set :puma_init_active_record, true
 
 set :deploy_via, :remote_cache
+set :keep_releases, 5
 
 set :linked_files, %w(.env config/database.yml)
-set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle public/uploads public/system)
-
-# set :default_env, { path: "/opt/ruby/bin:$PATH" }
-set :keep_releases, 5
+set :linked_dirs, %w(bin log tmp/pids tmp/cache tmp/sockets vendor/bundle public/uploads public/system)
 
 # ----- RBENV ----------
 set :rbenv_type, :user
@@ -26,62 +31,27 @@ set :rbenv_ruby, '2.5.1'
 set :rbenv_prefix, "RBENV_ROOT=#{fetch(:rbenv_path)} RBENV_VERSION=#{fetch(:rbenv_ruby)} #{fetch(:rbenv_path)}/bin/rbenv exec"
 set :rbenv_roles, :all
 
-namespace :foreman do
-  desc "Export the Procfile to Ubuntu's upstart scripts"
-  task :export do
-    on roles(:app) do
-      execute "cd #{current_path} && #{fetch(:rbenv_prefix)} bundle exec foreman export initscript /etc/init.d " +
-      "-f ./Procfile.production -a #{fetch(:application)} -u #{fetch(:user)} -l #{shared_path}/log"
-      execute "chmod 755 /etc/init.d/#{fetch(:application)}"
-    end
-  end
-
-  desc 'Start the application services'
-  task :start do
-    on roles(:app) do
-      execute "bash /etc/init.d/#{fetch(:application)} start"
-    end
-  end
-
-  desc 'Stop the application services'
-  task :stop do
-    on roles(:app) do
-      execute "bash /etc/init.d/#{fetch(:application)} stop"
-    end
-  end
-
-  desc 'Restart the application services'
-  task :restart do
-    on roles(:app) do
-      execute "bash /etc/init.d/#{fetch(:application)} stop; bash /etc/init.d/#{fetch(:application)} start"
-    end
-  end
-
-  desc 'Display logs for a certain process - arg example: PROCESS=web-1'
-  task :logs do
-    on roles(:app) do
-      execute "cd #{current_path}/log && cat #{ENV['PROCESS']}.log"
-    end
-  end
-end
-
 namespace :deploy do
-  after :publishing, 'foreman:export'
-  after :publishing, :restart
-  after :finishing, 'deploy:cleanup'
+  desc 'Initial Deploy'
+  task :initial do
+    on roles(:app) do
+      before 'deploy:restart', 'puma:start'
+      invoke 'deploy'
+    end
+  end
 
-  desc 'Zero-downtime restart of Unicorn'
+  desc 'Restart application'
   task :restart do
-    invoke 'foreman:restart'
+    on roles(:app), in: :sequence, wait: 5 do
+      invoke 'puma:restart'
+    end
   end
 
-  desc 'Start unicorn'
-  task :start do
-    invoke 'foreman:start'
-  end
-
-  desc 'Stop unicorn'
-  task :stop do
-    invoke 'foreman:stop'
-  end
+  after  :finishing,    :compile_assets
+  after  :finishing,    :cleanup
+  after  :finishing,    :restart
 end
+
+# ps aux | grep puma    # Get puma pid
+# kill -s SIGUSR2 pid   # Restart puma
+# kill -s SIGTERM pid   # Stop puma
