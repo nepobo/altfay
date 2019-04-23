@@ -25,11 +25,13 @@ $(document).on("turbolinks:load", function(){
       uid: $(".background").attr("room")
     }, {
       received: function(data){
+        console.log(data)
         if(data.action = "started"){
           request_to_join_meeting();
         }
       }
     });
+    console.log(App.waiting);
   }
 });
 

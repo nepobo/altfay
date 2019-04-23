@@ -21,7 +21,7 @@ ru_RU:
     attributes:
       user:
         accepted_terms: "Условия и положения."
-  bigbluebutton: BigBlueButton
+  altfay: Altfay
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   cookies:
