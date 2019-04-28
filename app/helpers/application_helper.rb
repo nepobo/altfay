@@ -23,7 +23,7 @@ module ApplicationHelper
     "#{Rails.configuration.relative_url_root}/auth/#{provider}"
   end
 
-  # Determine if Greenlight is configured to allow user signups.
+  # Determine if application is configured to allow user signups.
   def allow_user_signup?
     Rails.configuration.allow_user_signup
   end

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module SessionsHelper
-  # Logs a user into GreenLight.
   def login(user)
     session[:user_id] = user.id
 
@@ -32,7 +31,6 @@ module SessionsHelper
     end
   end
 
-  # Logs current user out of GreenLight.
   def logout
     session.delete(:user_id) if current_user
   end

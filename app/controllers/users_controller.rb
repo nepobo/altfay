@@ -9,7 +9,7 @@ class UsersController < ApplicationController
 
   # POST /u
   def create
-    # Verify that GreenLight is configured to allow user signup.
+    # Verify that application is configured to allow user signup.
     return unless Rails.configuration.allow_user_signup
 
     @user = User.new(user_params)

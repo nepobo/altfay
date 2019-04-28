@@ -18,7 +18,7 @@ namespace :conf do
     end
     passed
 
-    # Tries to establish a connection to the BBB server from Greenlight
+    # Tries to establish a connection to the BBB server
     print "Checking Connection"
     test_request(ENV['BIGBLUEBUTTON_ENDPOINT'])
     passed
