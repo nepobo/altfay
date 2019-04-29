@@ -39,3 +39,28 @@
   vertical-align: middle;
   padding-top: 12px;
 }
+
+@media (max-width: 480px) {
+  #createRoomModal {
+     .room-client-selector .dropdown {
+       display: block;
+       width: 100%;
+       button#dropdown-trigger {
+         width: 100%;
+       }
+     }
+     .custom-switch-description {
+      margin-left: 0px;
+     }
+  }
+  
+  form.invite-form {
+    .invite-link-input {
+      width: 100%;
+    }
+    div#copy {
+      width: 100%;
+      margin: 10px 0 0 0 !important;
+    }
+  }
+}

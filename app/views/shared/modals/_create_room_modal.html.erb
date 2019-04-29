@@ -18,7 +18,7 @@
             </div>
             
             <% if Rails.configuration.room_features.include? "default-client" %>
-              <label class="mt-3 mb-3 w-100 text-left d-inline-block pl-0">
+              <label class="mt-3 mb-3 w-100 text-left d-inline-block pl-0 room-client-selector">
                 <input type="hidden" name="room[client]" id="room_client">
                 <span id="room-settings-dropdown-label" class="custom-switch-description"><%= t("modal.room_settings.client")%></span>
                 <div id="dropdown-div" class="dropdown float-right">
