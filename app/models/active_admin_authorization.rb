@@ -1,7 +1,7 @@
 class ActiveAdminAuthorization < ActiveAdmin::AuthorizationAdapter
 
   def authorized?(action, subject = nil)
-    user.admin?
+    user.try(:admin?)
   end
 
 end
