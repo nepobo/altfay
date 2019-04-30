@@ -81,6 +81,10 @@ class User < ApplicationRecord
       end
     end
   end
+  
+  def admin? 
+    true
+  end  
 
   def all_recordings
     pag_num = Rails.configuration.pagination_number

@@ -67,6 +67,9 @@ gem 'redcarpet'
 # For health check endpoint
 gem "health_check"
 
+#superadmin dashboard
+gem 'activeadmin'
+
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'
