@@ -5,11 +5,13 @@ module SessionsHelper
     session[:user_id] = user.id
 
     # If there are not terms, or the user has accepted them, check for email verification
-    if !Rails.configuration.terms || user.accepted_terms
-      check_email_verified(user)
-    else
-      redirect_to terms_path
-    end
+    #if !Rails.configuration.terms || user.accepted_terms
+    #  check_email_verified(user)
+    #else
+    #  redirect_to terms_path
+    #end
+    
+    redirect_to user.main_room
   end
 
   # If email verification is disabled, or the user has verified, go to their room
