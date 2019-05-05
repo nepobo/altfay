@@ -82,6 +82,9 @@ end
 # Environment configuration.
 gem 'dotenv-rails'
 
+#Role management library
+gem 'rolify'
+
 group :test do
   # Include Rspec and other testing utilities.
   gem 'rspec-rails', '~> 3.7'

@@ -32,6 +32,11 @@
 							<%= link_to edit_user_path(current_user), class: "dropdown-item" do %>
 								<i class="dropdown-icon fas fa-cog"></i> <%= t("header.dropdown.settings") %>
 							<% end %>
+							<% if current_user.has_role? :admin %>
+								<%= link_to "/admin", class: "dropdown-item" do %>
+									<i class="dropdown-icon fas fa-users-cog"></i> <%= t("header.dropdown.admin_dashboard") %>
+								<% end %>
+							<% end %>
 							<div class="dropdown-divider"></div>
 							<%= link_to logout_path, class: "dropdown-item" do %>
 								<i class="dropdown-icon fas fa-sign-out-alt"></i> <%= t("header.dropdown.signout") %>

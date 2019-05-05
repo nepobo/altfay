@@ -298,6 +298,7 @@ GEM
       http-cookie (>= 1.0.2, < 2.0)
       mime-types (>= 1.16, < 4.0)
       netrc (~> 0.8)
+    rolify (5.2.0)
     rspec-core (3.7.1)
       rspec-support (~> 3.7.0)
     rspec-expectations (3.7.0)
@@ -447,6 +448,7 @@ DEPENDENCIES
   redcarpet
   redis (~> 3.0)
   remote_syslog_logger
+  rolify
   rspec-rails (~> 3.7)
   rubocop
   sass-rails (~> 5.0)
