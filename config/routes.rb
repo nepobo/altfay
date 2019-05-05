@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  ActiveAdmin.routes(self)
   get 'health_check', to: 'health_check/health_check#index'
 
   # Error routes.

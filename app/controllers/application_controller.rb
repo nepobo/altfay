@@ -6,7 +6,7 @@ class ApplicationController < ActionController::Base
   include SessionsHelper
 
   before_action :migration_error?
-  before_action :set_locale
+  before_action :set_locale, if: :current_user
   before_action :set_user_domain
 
   # Force SSL for loadbalancer configurations.
@@ -100,4 +100,8 @@ class ApplicationController < ActionController::Base
     end
   end
   helper_method :set_user_domain
+  
+  def admin_access_denied(exception)
+    redirect_to root_path, alert: exception.message
+  end
 end
