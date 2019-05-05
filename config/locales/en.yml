@@ -233,3 +233,9 @@ en:
     resend: Resend verification email
     signin: Please sign in to access your account.
     title: Verify your email
+  active_admin:
+    header:
+      back_to_site: Back to site
+    dashboard_welcome:
+      welcome: Wellcome to Fay
+      call_to_action: ""  

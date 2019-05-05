@@ -207,3 +207,9 @@ ru_RU:
     resend: Отправить подтверждение повторно
     signin: Для доступа к профилю пожалуйста выполните вход.
     title: Подтвердить Ваш email
+  active_admin:
+    header:
+      back_to_site: Вернуться на сайт
+    dashboard_welcome:
+      welcome: Добро пожаловать в AltFay
+      call_to_action: ""   
