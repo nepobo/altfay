@@ -23,7 +23,7 @@ set :deploy_via, :remote_cache
 set :keep_releases, 5
 
 set :linked_files, %w(.env config/database.yml)
-set :linked_dirs, %w(bin log tmp/pids tmp/cache tmp/sockets vendor/bundle public/uploads public/system)
+set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle public/uploads public/system)
 
 # ----- RBENV ----------
 set :rbenv_type, :user
