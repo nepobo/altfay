@@ -7,12 +7,16 @@ ActiveAdmin.register User do
     column :name
     column :email
     column :created_at
-    actions 
+    actions do |user|
+      item "Rooms", admin_user_rooms_path(user), class: "member_link"
+    end
   end
   
   show do
     attributes_table do
-      row :main_room
+      row 'main room' do
+        user.main_room.name
+      end  
       row :name
       row :username
       row :email
@@ -43,8 +47,6 @@ ActiveAdmin.register User do
   end
   
   controller do
-    def find_resource
-      User.where(uid: params[:id]).first!
-    end
+    defaults finder: :find_by_uid
   end
 end
