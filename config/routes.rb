@@ -2,6 +2,15 @@
 
 Rails.application.routes.draw do
   ActiveAdmin.routes(self)
+  
+  namespace :admin do 
+    resources :users do 
+      resources :rooms do 
+        resources :recordings, only: :index
+      end  
+    end  
+  end  
+  
   get 'health_check', to: 'health_check/health_check#index'
 
   # Error routes.

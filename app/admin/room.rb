@@ -12,6 +12,9 @@ ActiveAdmin.register Room do
     column :sessions
     column :last_session
     column :created_at
+    actions do |room|
+      item "Recordings", admin_user_room_recordings_path(room.owner, room), class: "member_link"
+    end
   end
   
   filter :name

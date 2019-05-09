@@ -1,0 +1,58 @@
+<% if @recordings.blank? %>
+  <div class="no-record">No recordings.</div>
+<% else %>
+  <table class="table table-borded tabl">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class="date">Recorded Date</th>
+        <th>Thumbnails</th>
+        <th>Length</th>
+        <th>Participants</th>
+        <th>Visibility</th>
+        <th>Formats</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recordings.each do |recording| %>
+        <tr>
+          <td>
+            <% if recording[:metadata][:name] %>
+              <%= recording[:metadata][:name] %>
+            <% else %>
+              <%= recording[:name] %>
+            <% end %>
+          </td>
+          <td class="date">
+            <%= recording_date(recording[:startTime]) %>
+          </td>
+          <td>
+            <% if recording_thumbnails? %>
+              <% p = recording[:playbacks].find do |p| p.key?(:preview) end %>
+              <% if p %>
+                <% safe_recording_images(p[:preview][:images][:image]).take(2).each do |img| %>
+                  <%= image_tag(img[:content].strip, class: "thumbnail px-2") %>
+                <% end %>
+              <% end %>
+            <% end %>
+          </td>
+          <td><%= recording_length(recording[:playbacks]) %></td>
+          <td><%= recording[:participants] || "-" %></td>
+          <td><%= recording[:metadata][:"gl-listed"] == "true" ? "Public" : "Unlisted" %></td>
+          <td>
+            <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
+            <% sorted_formats.each do |p| %>
+              <%= link_to p[:type].capitalize, p[:url], class: "btn btn-sm btn-primary", target: "_blank" %>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to delete_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID]), method: :delete, data: { confirm: "Are you sure?" } do %>
+              <%= t("delete") %>
+            <% end %>
+          </td>  
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

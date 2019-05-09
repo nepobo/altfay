@@ -34,6 +34,7 @@ class RecordingsController < ApplicationController
 
   # Ensure the user is logged into the room they are accessing.
   def verify_room_ownership
-    redirect_to root_path unless @room.owned_by?(current_user)
+    redirect_to root_path unless ( @room.owned_by?(current_user) ||
+                                   current_user.admin? )
   end
 end
