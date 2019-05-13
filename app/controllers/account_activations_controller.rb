@@ -7,9 +7,21 @@ class AccountActivationsController < ApplicationController
   before_action :find_user
 
   # GET /account_activations
-  def show
+  def new
     render :verify
   end
+  
+  def request_code
+    sms = SmsService.new({ user: @user,
+                           phone: user_params[:phone] })
+
+    if sms.perform
+      render "pin_validation/phone_verification"
+    else
+      flash[:error] = sms.error_message
+      redirect_back_or account_activation_path(@user)
+    end
+  end  
 
   # GET /account_activations/edit
   def edit
@@ -47,12 +59,12 @@ class AccountActivationsController < ApplicationController
   def ensure_unauthenticated
     redirect_to current_user.main_room if current_user
   end
-
-  def email_params
-    params.require(:email).permit(:email, :token)
+  
+  def user_params
+    params.require(:user).permit(:phone)
   end
 
   def find_user
-    @user = User.find_by!(email: params[:email], provider: @user_domain)
+    @user = User.find_by!(uid: params[:user_uid])
   end
 end

@@ -18,8 +18,8 @@ class UsersController < ApplicationController
     # Handle error on user creation.
     render(:new) && return unless @user.save
 
-    # Sign in automatically if email verification is disabled.
-    login(@user) && return unless Rails.configuration.enable_email_verification
+    # Sign in automatically if sms verification is disabled.
+    login(@user) && return unless Rails.configuration.enable_sms_verification
 
     # Start email verification and redirect to root.
     begin
@@ -131,7 +131,7 @@ class UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :image, :password, :password_confirmation,
+    params.require(:user).permit(:name, :email, :phone, :image, :password, :password_confirmation,
       :new_password, :provider, :accepted_terms, :language)
   end
 end

@@ -65,6 +65,8 @@ module Fay
 
     # Determine if app should enable email verification
     config.enable_email_verification = (ENV['ALLOW_MAIL_NOTIFICATIONS'] == "true")
+    
+    config.enable_sms_verification = (ENV['ALLOW_SMS_NOTIFICATIONS'] == "true")
 
     # Determine if app should allow non-omniauth signup/login.
     config.allow_user_signup = (ENV['ALLOW_GREENLIGHT_ACCOUNTS'] == "true")

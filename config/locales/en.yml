@@ -18,6 +18,7 @@ en:
   docs: Documentation
   email: Email
   email_sent: Email Sent! (Please check your Spam folder if you haven't received it)
+  phone: Phone
   enter_your_name: Enter your name!
   errors:
     internal:
@@ -230,9 +231,9 @@ en:
     already_verified: Account has already been verified
     invalid: Invalid verification link
     not_verified: Your account has not been verified yet.
-    resend: Resend verification email
+    resend: Resend verification pin
     signin: Please sign in to access your account.
-    title: Verify your email
+    title: Verify your phone
   active_admin:
     header:
       back_to_site: Back to site

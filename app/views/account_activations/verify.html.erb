@@ -6,7 +6,14 @@
       </div>
       <div class="card-body">
         <p><%= t("verify.not_verified") %></p>
-        <%= render "/shared/components/resend_button" %>
+        <%= form_for @user, url: account_activation_request_code_path(@user), remote: true, method: :post do |f|  %>
+          <div class="form-group">
+            <%= f.label t("phone"), class: "form-label" %>
+            <%= f.phone_field :phone, class: "form-control #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
+            <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:phone).first %></div>
+          </div>
+          <%= f.submit t("verify.accept"), class: "btn btn-primary float-right ml-2" %>
+        <% end %>
       </div>
     </div>
   </div>
