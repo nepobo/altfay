@@ -240,6 +240,7 @@ en:
     submit_code_title: We've sent the sms code to you. Please put it in the box below.
     get_code: Get code
     incorrect_pin_code: Incorrect PIN code
+    sms_time_delivery_error: Please wait 2 minutes before request new code
   active_admin:
     header:
       back_to_site: Back to site

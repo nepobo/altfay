@@ -10,9 +10,16 @@ class SmsService
 
   def generate_pin
     @code = rand(100..99999).to_s.rjust(5, "0")
-    Pin.create(code: @code,
-               user_id: @user.id
-              )
+    pin = Pin.new(code: @code, user_id: @user.id)
+    
+    last_pin = @users.pins.last
+
+    if last_pin && last_pin.created_at > Time.now - 2.minutes
+      @message = I18n.t('verify.sms_time_delivery_error')
+      return false
+    end
+    
+    pin.save
   end
 
   def send_sms    
