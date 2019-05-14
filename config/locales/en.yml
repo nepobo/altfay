@@ -90,14 +90,14 @@ en:
     user:
       password_reset:
         title: 'Password reset'
-        welcome: It seems like you forgot your password for %{bigbluebutton}
+        welcome: It seems like you forgot your password for %{altfay}
         message: 'If this is true, please click the link below to reset your password:'
         reset_link: Reset Password
         expire: This link will expire in two hours.
         ignore: You can safely ignore this email if you did not request a password reset.
       verify_email:
-        welcome: Welcome to %{bigbluebutton}, %{name}!
-        success: You have successfully registered your %{bigbluebutton} account. Your username is %{email}.
+        welcome: Welcome to %{altfay}, %{name}!
+        success: You have successfully registered your %{altfay} account. Your username is %{email}.
         verify: To verify your account, just click the button below.
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
