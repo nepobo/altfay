@@ -18,19 +18,10 @@ class UsersController < ApplicationController
     # Handle error on user creation.
     render(:new) && return unless @user.save
 
-    # Sign in automatically if sms verification is disabled.
-    login(@user) && return unless Rails.configuration.enable_sms_verification
-
-    # Start email verification and redirect to root.
-    begin
-      @user.send_activation_email(user_verification_link)
-    rescue => e
-      logger.error "Error in email delivery: #{e}"
-      flash[:alert] = I18n.t(params[:message], default: I18n.t("delivery_error"))
-    else
-      flash[:success] = I18n.t("email_sent")
-    end
-    redirect_to(root_path)
+    redirect_to(account_activation_url(@user)) && return if Rails.configuration.enable_sms_verification
+    
+    login(@user)
+    redirect_to(current_user.main_room)
   end
 
   # GET /signup

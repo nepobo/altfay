@@ -15,7 +15,7 @@ class SmsService
               )
   end
 
-  def send_sms
+  def send_sms    
     url = URI.parse("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone.gsub(/[\D]/, '')}&text=#{@code}")
 
     req = Net::HTTP::Get.new(url.to_s)
@@ -24,7 +24,7 @@ class SmsService
     }
 
     if res.body =~ /^(202|207)/
-      @message = "Проблема с отправкой смс"
+      @message = I18n.t("verify.sms_delivery_error")
       return false
     end
     return true

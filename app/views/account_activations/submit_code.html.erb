@@ -1,0 +1,19 @@
+<div class="container pt-5">
+  <div class="col-md-8 offset-2">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><%= t("verify.title") %></h3>
+      </div>
+      <div class="card-body">
+        <p><%= t("verify.submit_code_title") %></p>
+        <%= form_tag(account_activation_submit_code_path(@user), method: :post) do %>
+          <div class="form-group">
+            <%= label_tag t("code"), nil, class: "form-label" %>
+            <%= text_field_tag :code, nil, class: "form-control", placeholder: t("code"), autofocus: true %>
+          </div>
+          <%= submit_tag t("verify.accept"), class: "btn btn-primary float-right ml-2" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

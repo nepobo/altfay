@@ -20,6 +20,7 @@ en:
   email_sent: Email Sent! (Please check your Spam folder if you haven't received it)
   phone: Phone
   enter_your_name: Enter your name!
+  code: Code
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.
@@ -234,6 +235,11 @@ en:
     resend: Resend verification pin
     signin: Please sign in to access your account.
     title: Verify your phone
+    sms_delivery_error: Sms delivery error, please try later
+    pin_is_expired: Pin code is expired. Please request another one.
+    submit_code_title: We've sent the sms code to you. Please put it in the box below.
+    get_code: Get code
+    incorrect_pin_code: Incorrect PIN code
   active_admin:
     header:
       back_to_site: Back to site
