@@ -31,7 +31,7 @@
             </div>
             <div class="form-group">
               <%= f.label t("phone"), class: "form-label" %>
-              <%= f.phone_field :phone, class: "form-control #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
+              <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
               <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:phone).first %></div>
             </div>
             <div class="form-group">

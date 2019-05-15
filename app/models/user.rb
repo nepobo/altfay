@@ -10,6 +10,7 @@ class User < ApplicationRecord
   attr_accessor :reset_token
   after_create :initialize_main_room
   before_save { email.try(:downcase!) }
+  before_save :sanitize_phone
 
   before_destroy :destroy_rooms
 
@@ -26,7 +27,6 @@ class User < ApplicationRecord
   validates :phone, phone: { possible: true, types: :mobile }
 
   validates :password, length: { minimum: 6 }, confirmation: true, if: :greenlight_account?, on: :create
-  validate :phone_format
 
   # Bypass validation if omniauth
   validates :accepted_terms, acceptance: true,
@@ -123,7 +123,7 @@ class User < ApplicationRecord
   end
 
   def activated?
-    return true unless Rails.configuration.enable_email_verification
+    return true unless Rails.configuration.enable_sms_verification
     email_verified
   end
 
@@ -208,12 +208,10 @@ class User < ApplicationRecord
 
   private
   
-  def phone_format
-    regex = Regexp.new "^[0-9()+-]*$"
-    if !regex.match(self.phone).present? 
-      errors.add :phone, I18n.t('errors.validation.incorrect_phone_format')
-    end   
-  end
+  def sanitize_phone
+    return unless phone
+    self.phone.gsub!(/\s+/, "")
+  end  
 
   def create_reset_activation_digest(token)
     # Create the digest and persist it.

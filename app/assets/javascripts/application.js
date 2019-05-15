@@ -15,4 +15,6 @@
 //= require tabler
 //= require tabler.plugins
 //= require jquery_ujs
+//= require cleave.min
+//= require cleave-phone.ru
 //= require_tree .
