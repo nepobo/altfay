@@ -232,8 +232,11 @@ ru_RU:
     submit_code_title: На Ваш номер телефона отправлен код. Введите его в поле ниже
     get_code: Получить код
     incorrect_pin_code: Неверный пин-код
-    sms_time_delivery_error: Пожалуйста, подождите 2 минуты перед тем, как запрашивать новое смс
+    sms_time_delivery_error: Пожалуйста, подождите %{delay_time} минуты перед тем, как запрашивать новое смс
     incorrect_phone_number: Неверный номер телефона
+    request_new_code: Запросить новый код
+    request_new_code_title: Вы можете запросить новый код по истечении 
+    seconds: секунд
   active_admin:
     header:
       back_to_site: Вернуться на сайт

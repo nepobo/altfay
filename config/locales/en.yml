@@ -242,8 +242,11 @@ en:
     submit_code_title: We've sent the sms code to you. Please put it in the box below.
     get_code: Get code
     incorrect_pin_code: Incorrect PIN code
-    sms_time_delivery_error: Please wait 2 minutes before request new code
+    sms_time_delivery_error: Please wait %{delay_time} minutes before request new code
     incorrect_phone_number: Incorrect phone number
+    request_new_code: Request new code
+    request_new_code_title: You can request new code across
+    seconds: seconds
   active_admin:
     header:
       back_to_site: Back to site

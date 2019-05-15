@@ -7,7 +7,11 @@ class AccountActivationsController < ApplicationController
   skip_before_filter :ensure_user_activated?
 
   def new
-    render :request_code
+    if @user.allowed_to_send_new_pin?
+      render :request_code
+    else
+      redirect_to account_activation_submit_code_path(@user)
+    end    
   end
   
   def request_code
@@ -23,7 +27,10 @@ class AccountActivationsController < ApplicationController
   end
   
   def submit_code
-    render(:submit_code) && return unless request.post? 
+    unless request.post? 
+      @new_pin_time_left = calculate_time_left_to_new_pin 
+      render(:submit_code) && return
+    end
     
     v = ValidatePin.new(params[:code], @user)
 
@@ -42,4 +49,9 @@ class AccountActivationsController < ApplicationController
   def find_user
     @user = User.find_by!(uid: params[:user_uid])
   end
+  
+  def calculate_time_left_to_new_pin
+    last_pin = @user.pins.last
+    (last_pin.created_at + User::SMS_DELIVERY_DELAY_IN_MINUTES.minutes - Time.now).round
+  end  
 end

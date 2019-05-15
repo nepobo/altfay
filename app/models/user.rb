@@ -7,6 +7,9 @@ class User < ApplicationRecord
   include ::APIConcern
   include ::BbbApi
 
+  SMS_DELIVERY_DELAY_IN_MINUTES = 2
+  SMS_PIN_EXPIRATION_IN_MINUTES = 5
+
   attr_accessor :reset_token
   after_create :initialize_main_room
   before_save { email.try(:downcase!) }
@@ -205,6 +208,13 @@ class User < ApplicationRecord
   def phone_e164
     Phonelib.parse(self.phone).e164
   end
+  
+  def allowed_to_send_new_pin?
+    return true unless pins.any?
+    last_pin = pins.last
+    return true if last_pin.created_at <= Time.now - SMS_DELIVERY_DELAY_IN_MINUTES.minutes
+    false
+  end  
 
   private
   

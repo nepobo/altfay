@@ -1,4 +1,4 @@
-class SmsService
+class SmsService  
   def initialize(params)
     @user = params[:user]
     @phone = params[:phone]
@@ -14,8 +14,9 @@ class SmsService
     
     last_pin = @user.pins.last
 
-    if last_pin && last_pin.created_at > Time.now - 2.minutes
-      @message = I18n.t('verify.sms_time_delivery_error')
+    if last_pin && last_pin.created_at > Time.now - User::SMS_DELIVERY_DELAY_IN_MINUTES.minutes
+      @message = I18n.t('verify.sms_time_delivery_error', 
+                         delay_time: User::SMS_DELIVERY_DELAY_IN_MINUTES)
       return false
     end
     
