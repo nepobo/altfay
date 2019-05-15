@@ -2,6 +2,7 @@
 
 class MainController < ApplicationController
   # before_action :redirect_to_room
+  skip_before_filter :ensure_user_activated?
 
   # GET /
   def index

@@ -40,6 +40,8 @@ en:
     unprocessable:
       message: Oops! Request is unprocessable.
       help: Unfortunately this isn't a valid request.
+    validation:
+      incorrect_phone_format: Phone format is incorrect, you can use 0-9,+,-,() symbols only without spaces  
   expired_reset_token: Password reset link has expired!
   features:
     title: Features

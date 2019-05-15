@@ -17,11 +17,8 @@ class UsersController < ApplicationController
 
     # Handle error on user creation.
     render(:new) && return unless @user.save
-
-    redirect_to(account_activation_url(@user)) && return if Rails.configuration.enable_sms_verification
     
     login(@user)
-    redirect_to(current_user.main_room)
   end
 
   # GET /signup

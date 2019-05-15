@@ -47,8 +47,9 @@ Rails.application.routes.draw do
     get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
     post '/:user_uid/account_activations', to: 'account_activations#request_code', 
                                            as: :account_activation_request_code
-    post '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
-                                                       as: :account_activation_submit_code
+    match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
+                                                        via: [:get, :post],
+                                                        as: :account_activation_submit_code
   end
 
   # Handles Omniauth authentication.

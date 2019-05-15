@@ -23,7 +23,9 @@ class SmsService
   end
 
   def send_sms
-    url = URI.parse("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone.gsub(/[\D]/, '')}&text=#{@code}")
+    return true
+    
+    url = URI.parse("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone_e164.gsub(/[\D]/, '')}&text=#{@code}")
 
     req = Net::HTTP::Get.new(url.to_s)
     res = Net::HTTP.start(url.host, url.port) {|http|
@@ -48,6 +50,7 @@ class SmsService
       @message = I18n.t("verify.incorrect_phone_number")
       return false
     end
+    @phone_e164 = phone.e164
     @user.update_attributes(phone: @phone)  
   end
 end

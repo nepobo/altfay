@@ -20,7 +20,7 @@ ru_RU:
   email_sent: Email отправлен! (Пожалуйста проверьте папку со спамом если Вы не получили письмо)
   phone: Телефон
   enter_your_name: Введите Ваше имя!
-  code: Code
+  code: Код
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.
@@ -39,6 +39,8 @@ ru_RU:
     unprocessable:
       message: Ой! Запрос невозможно обработать.
       help: "К сожалению, это неверный запрос."
+    validation:
+      incorrect_phone_format: Неверный формат телефона, вы можете использовать 0-9,+,-,() символы, без пробелов
   expired_reset_token: Ссылка для сброса пароля истекла!
   features:
     title: Возможности

@@ -2,6 +2,7 @@
 
 class SessionsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: [:omniauth, :fail]
+  skip_before_filter :ensure_user_activated?, only: :destroy
 
   # GET /users/logout
   def destroy
@@ -16,7 +17,6 @@ class SessionsController < ApplicationController
     redirect_to(root_path, alert: I18n.t("invalid_login_method")) && return unless user.greenlight_account?
     redirect_to(root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,
       session_params[:password])
-    redirect_to(account_activation_path(user)) && return unless user.activated?
     login(user)
   end
 

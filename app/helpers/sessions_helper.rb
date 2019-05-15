@@ -4,18 +4,15 @@ module SessionsHelper
   def login(user)
     session[:user_id] = user.id
 
-    # If there are not terms, or the user has accepted them, check for email verification
-    #if !Rails.configuration.terms || user.accepted_terms
-    #  check_email_verified(user)
-    #else
-    #  redirect_to terms_path
-    #end
-    
-    redirect_to user.main_room
+    if Rails.configuration.enable_sms_verification
+      check_phone_verified(user)
+    else 
+      redirect_to user.main_room
+    end
   end
 
   # If email verification is disabled, or the user has verified, go to their room
-  def check_email_verified(user)
+  def check_phone_verified(user)
     if user.activated?
       # Get the url to redirect the user to
       url = if cookies[:return_to] && cookies[:return_to] != root_url
@@ -29,7 +26,7 @@ module SessionsHelper
 
       redirect_to url
     else
-      redirect_to resend_path
+      redirect_to account_activation_url(user)
     end
   end
 
