@@ -5,14 +5,14 @@ class SmsService
   end
 
   def perform
-    generate_pin && send_sms
+    validate_phone && generate_pin && send_sms
   end
 
   def generate_pin
     @code = rand(100..99999).to_s.rjust(5, "0")
     pin = Pin.new(code: @code, user_id: @user.id)
     
-    last_pin = @users.pins.last
+    last_pin = @user.pins.last
 
     if last_pin && last_pin.created_at > Time.now - 2.minutes
       @message = I18n.t('verify.sms_time_delivery_error')
@@ -22,7 +22,7 @@ class SmsService
     pin.save
   end
 
-  def send_sms    
+  def send_sms
     url = URI.parse("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone.gsub(/[\D]/, '')}&text=#{@code}")
 
     req = Net::HTTP::Get.new(url.to_s)
@@ -41,5 +41,13 @@ class SmsService
   def error_message
     @message
   end
-
+  
+  def validate_phone
+    phone = Phonelib.parse(@phone)
+    unless phone.valid? 
+      @message = I18n.t("verify.incorrect_phone_number")
+      return false
+    end
+    @user.update_attributes(phone: @phone)  
+  end
 end

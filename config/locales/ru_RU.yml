@@ -231,6 +231,7 @@ ru_RU:
     get_code: Получить код
     incorrect_pin_code: Неверный пин-код
     sms_time_delivery_error: Пожалуйста, подождите 2 минуты перед тем, как запрашивать новое смс
+    incorrect_phone_number: Неверный номер телефона
   active_admin:
     header:
       back_to_site: Вернуться на сайт

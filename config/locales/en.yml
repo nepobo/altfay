@@ -241,6 +241,7 @@ en:
     get_code: Get code
     incorrect_pin_code: Incorrect PIN code
     sms_time_delivery_error: Please wait 2 minutes before request new code
+    incorrect_phone_number: Incorrect phone number
   active_admin:
     header:
       back_to_site: Back to site

@@ -23,6 +23,7 @@ class User < ApplicationRecord
   validates :email, length: { maximum: 256 }, allow_blank: true,
                     uniqueness: { case_sensitive: false, scope: :provider },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
+  validates :phone, phone: { possible: true, types: :mobile }
 
   validates :password, length: { minimum: 6 }, confirmation: true, if: :greenlight_account?, on: :create
 
@@ -198,6 +199,10 @@ class User < ApplicationRecord
   # Returns a random token.
   def self.new_token
     SecureRandom.urlsafe_base64
+  end
+  
+  def phone_e164
+    Phonelib.parse(self.phone).e164
   end
 
   private
