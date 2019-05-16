@@ -3,13 +3,8 @@
 class RoomsController < ApplicationController
   include RecordingsHelper
 
-  before_action :validate_accepted_terms, unless: -> { !Rails.configuration.terms }
-  before_action :validate_verified_email, except: [:show, :join],
-                unless: -> { !Rails.configuration.enable_email_verification }
   before_action :find_room, except: :create
   before_action :verify_room_ownership, except: [:create, :show, :join, :logout]
-  before_action :verify_room_owner_verified, only: [:show, :join],
-                unless: -> { !Rails.configuration.enable_email_verification }
 
   # POST /
   def create
@@ -209,30 +204,6 @@ class RoomsController < ApplicationController
     else
       # Redirect unauthenticated users to root.
       redirect_to root_path
-    end
-  end
-
-  def validate_accepted_terms
-    if current_user
-      redirect_to terms_path unless current_user.accepted_terms
-    end
-  end
-
-  def validate_verified_email
-    if current_user
-      redirect_to account_activation_path(current_user) unless current_user.activated?
-    end
-  end
-
-  def verify_room_owner_verified
-    unless @room.owner.activated?
-      flash[:alert] = t("room.unavailable")
-
-      if current_user
-        redirect_to current_user.main_room
-      else
-        redirect_to root_path
-      end
     end
   end
 end

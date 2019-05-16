@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
   before_action :migration_error?
   before_action :set_locale, if: :current_user
   before_action :set_user_domain
+  before_action :ensure_user_activated?, if: :current_user
 
   # Force SSL for loadbalancer configurations.
   before_action :redirect_to_https
@@ -104,4 +105,9 @@ class ApplicationController < ActionController::Base
   def admin_access_denied(exception)
     redirect_to root_path, alert: exception.message
   end
+  
+  def ensure_user_activated?
+    return if current_user.activated?
+    redirect_to account_activation_path(current_user)
+  end  
 end

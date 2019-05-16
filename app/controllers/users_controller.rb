@@ -17,20 +17,8 @@ class UsersController < ApplicationController
 
     # Handle error on user creation.
     render(:new) && return unless @user.save
-
-    # Sign in automatically if email verification is disabled.
-    login(@user) && return unless Rails.configuration.enable_email_verification
-
-    # Start email verification and redirect to root.
-    begin
-      @user.send_activation_email(user_verification_link)
-    rescue => e
-      logger.error "Error in email delivery: #{e}"
-      flash[:alert] = I18n.t(params[:message], default: I18n.t("delivery_error"))
-    else
-      flash[:success] = I18n.t("email_sent")
-    end
-    redirect_to(root_path)
+    
+    login(@user)
   end
 
   # GET /signup
@@ -131,7 +119,7 @@ class UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :image, :password, :password_confirmation,
+    params.require(:user).permit(:name, :email, :phone, :image, :password, :password_confirmation,
       :new_password, :provider, :accepted_terms, :language)
   end
 end

@@ -7,20 +7,27 @@ class User < ApplicationRecord
   include ::APIConcern
   include ::BbbApi
 
+  SMS_DELIVERY_DELAY_IN_MINUTES = 2
+  SMS_PIN_EXPIRATION_IN_MINUTES = 5
+
   attr_accessor :reset_token
   after_create :initialize_main_room
   before_save { email.try(:downcase!) }
+  before_save :sanitize_phone
 
   before_destroy :destroy_rooms
 
   has_many :rooms
+  has_many :pins, dependent: :destroy
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 
   validates :name, length: { maximum: 256 }, presence: true
   validates :provider, presence: true
+  validates :phone, presence: true
   validates :email, length: { maximum: 256 }, allow_blank: true,
                     uniqueness: { case_sensitive: false, scope: :provider },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
+  validates :phone, phone: { possible: true, types: :mobile }
 
   validates :password, length: { minimum: 6 }, confirmation: true, if: :greenlight_account?, on: :create
 
@@ -119,7 +126,7 @@ class User < ApplicationRecord
   end
 
   def activated?
-    return true unless Rails.configuration.enable_email_verification
+    return true unless Rails.configuration.enable_sms_verification
     email_verified
   end
 
@@ -197,8 +204,25 @@ class User < ApplicationRecord
   def self.new_token
     SecureRandom.urlsafe_base64
   end
+  
+  def phone_e164
+    Phonelib.parse(self.phone).e164
+  end
+  
+  def allowed_to_send_new_pin?
+    return true unless pins.any?
+    last_pin = pins.last
+    return true if last_pin.error_message.present?
+    return true if last_pin.created_at <= Time.now - SMS_DELIVERY_DELAY_IN_MINUTES.minutes
+    false
+  end  
 
   private
+  
+  def sanitize_phone
+    return unless phone
+    self.phone.gsub!(/\s+/, "")
+  end  
 
   def create_reset_activation_digest(token)
     # Create the digest and persist it.

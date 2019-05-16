@@ -30,8 +30,13 @@
               <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:name).first %></div>
             </div>
             <div class="form-group">
+              <%= f.label t("phone"), class: "form-label" %>
+              <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
+              <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:phone).first %></div>
+            </div>
+            <div class="form-group">
               <%= f.label t("email"), class: "form-label" %>
-              <%= f.text_field :email, class: "form-control #{form_is_invalid?(@user, :email)}", placeholder: t("email") %>
+              <%= f.email_field :email, class: "form-control #{form_is_invalid?(@user, :email)}", placeholder: t("email") %>
               <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:email).first %></div>
             </div>
             <div class="form-group">

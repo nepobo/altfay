@@ -85,6 +85,9 @@ gem 'dotenv-rails'
 #Role management library
 gem 'rolify'
 
+#phone validation
+gem 'phonelib'
+
 group :test do
   # Include Rspec and other testing utilities.
   gem 'rspec-rails', '~> 3.7'

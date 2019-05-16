@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190505105245) do
+ActiveRecord::Schema.define(version: 20190516053358) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string   "namespace"
@@ -24,6 +24,15 @@ ActiveRecord::Schema.define(version: 20190505105245) do
     t.index ["author_type", "author_id"], name: "index_active_admin_comments_on_author_type_and_author_id"
     t.index ["namespace"], name: "index_active_admin_comments_on_namespace"
     t.index ["resource_type", "resource_id"], name: "index_active_admin_comments_on_resource_type_and_resource_id"
+  end
+
+  create_table "pins", force: :cascade do |t|
+    t.integer  "user_id"
+    t.string   "code",          limit: 5
+    t.datetime "created_at",              null: false
+    t.datetime "updated_at",              null: false
+    t.string   "error_message"
+    t.index ["user_id"], name: "index_pins_on_user_id"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -76,6 +85,8 @@ ActiveRecord::Schema.define(version: 20190505105245) do
     t.datetime "reset_sent_at"
     t.string   "activation_digest"
     t.datetime "activated_at"
+    t.string   "phone"
+    t.boolean  "phone_verified",    default: false
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
   end

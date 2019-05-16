@@ -1,0 +1,54 @@
+class SmsService  
+  def initialize(params)
+    @user = params[:user]
+    @phone = params[:phone]
+  end
+
+  def perform
+    validate_phone && generate_pin && send_sms
+  end
+
+  def generate_pin
+    @code = rand(100..99999).to_s.rjust(5, "0")
+    @pin = Pin.new(code: @code, user_id: @user.id)
+    
+    last_pin = @user.pins.last
+
+    if last_pin && last_pin.created_at > Time.now - User::SMS_DELIVERY_DELAY_IN_MINUTES.minutes
+      @message = I18n.t('verify.sms_time_delivery_error', 
+                         delay_time: User::SMS_DELIVERY_DELAY_IN_MINUTES)
+      return false
+    end
+    
+    @pin.save
+  end
+
+  def send_sms  
+    url = URI.parse("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone_e164.gsub(/[\D]/, '')}&text=#{@code}")
+
+    req = Net::HTTP::Get.new(url.to_s)
+    res = Net::HTTP.start(url.host, url.port) {|http|
+      http.request(req)
+    }
+
+    return true if res.body =~ /^(100|101|102|103)/
+    
+    @pin.update_attributes(error_message: res.body)
+    @message = I18n.t("verify.sms_delivery_error")
+    false
+  end
+
+  def error_message
+    @message
+  end
+  
+  def validate_phone
+    phone = Phonelib.parse(@phone)
+    unless phone.valid? 
+      @message = I18n.t("verify.incorrect_phone_number")
+      return false
+    end
+    @phone_e164 = phone.e164
+    @user.update_attributes(phone: @phone)  
+  end
+end

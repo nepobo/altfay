@@ -241,6 +241,7 @@ GEM
     parser (2.5.1.0)
       ast (~> 2.4.0)
     pg (0.21.0)
+    phonelib (0.6.33)
     popper_js (1.14.5)
     powerpack (0.1.2)
     public_suffix (3.0.3)
@@ -441,6 +442,7 @@ DEPENDENCIES
   omniauth-microsoft-office365 (~> 0.0.7)
   omniauth-twitter
   pg (~> 0.18)
+  phonelib
   puma (~> 3.0)
   rails (~> 5.0.7)
   rails-controller-testing
