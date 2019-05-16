@@ -10,7 +10,7 @@ class SmsService
 
   def generate_pin
     @code = rand(100..99999).to_s.rjust(5, "0")
-    pin = Pin.new(code: @code, user_id: @user.id)
+    @pin = Pin.new(code: @code, user_id: @user.id)
     
     last_pin = @user.pins.last
 
@@ -20,7 +20,7 @@ class SmsService
       return false
     end
     
-    pin.save
+    @pin.save
   end
 
   def send_sms  
@@ -31,12 +31,11 @@ class SmsService
       http.request(req)
     }
 
-    if res.body =~ /^(202|207)/
-      @message = I18n.t("verify.sms_delivery_error")
-      return false
-    end
-    return true
-
+    return true if res.body =~ /^(100|101|102|103)/
+    
+    @pin.update_attributes(error_message: res.body)
+    @message = I18n.t("verify.sms_delivery_error")
+    false
   end
 
   def error_message
