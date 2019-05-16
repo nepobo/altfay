@@ -215,6 +215,12 @@ class User < ApplicationRecord
     return true if last_pin.error_message.present?
     return true if last_pin.created_at <= Time.now - SMS_DELIVERY_DELAY_IN_MINUTES.minutes
     false
+  end
+  
+  def change_password(opts)
+    self.password = opts[:password]
+    self.password_confirmation = opts[:password_confirmation]
+    save(validate: false)
   end  
 
   private

@@ -32,13 +32,17 @@ class PasswordResetsController < ApplicationController
     if params[:user][:password].empty?
       flash.now[:alert] = I18n.t("password_empty_notice")
       render 'edit'
+    elsif params[:user][:password].length < 6
+      flash.now[:alert] = I18n.t("password_short_notice")
+      render 'edit'  
     elsif params[:user][:password] != params[:user][:password_confirmation]
       flash.now[:alert] = I18n.t("password_different_notice")
       render 'edit'
-    elsif current_user.update_attributes(user_params)
+    elsif current_user.change_password(user_params)
       flash[:success] = I18n.t("password_reset_success")
       redirect_to root_path
     else
+      flash.now[:alert] = I18n.t("unable_to_change_password")
       render 'edit'
     end
   end
@@ -71,7 +75,6 @@ class PasswordResetsController < ApplicationController
   # Confirms a valid user.
   def valid_user
     unless current_user.authenticated?(:reset, params[:id])
-      current_user&.activate unless current_user&.activated?
       redirect_to root_url
     end
   end

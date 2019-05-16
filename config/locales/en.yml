@@ -145,6 +145,8 @@ en:
   password_empty_notice: Password cannot be empty.
   password_reset_success: Password has been reset.
   password_different_notice: Password Confirmation does not match.
+  unable_to_change_password: Unable to change password
+  password_short_notice: Password is too short, minimum 6 symblos required 
   provider:
     google: Google
     microsoft_office365: Office 365

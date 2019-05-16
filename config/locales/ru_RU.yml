@@ -136,6 +136,8 @@ ru_RU:
   password_empty_notice: Пароль не может быть пустым
   password_reset_success: Пароль был сброшен
   password_different_notice: Подтверждение пароля не совпадает.
+  unable_to_change_password: Ошибка при смене пароля
+  password_short_notice: Минимальная длина пароля должна составлять 6 символов
   provider:
     google: Google
     microsoft_office365: Office 365

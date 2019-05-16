@@ -23,7 +23,9 @@ class SmsService
     @pin.save
   end
 
-  def send_sms  
+  def send_sms 
+    return true if Rails.env.development?
+     
     url = URI.parse("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone_e164.gsub(/[\D]/, '')}&text=#{@code}")
 
     req = Net::HTTP::Get.new(url.to_s)
