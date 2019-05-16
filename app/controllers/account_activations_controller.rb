@@ -3,6 +3,7 @@
 class AccountActivationsController < ApplicationController
   include Verifier
 
+  before_action :ensure_unauthenticated
   before_action :find_user
   skip_before_filter :ensure_user_activated?
 
@@ -46,6 +47,10 @@ class AccountActivationsController < ApplicationController
   end  
 
   private
+  
+  def ensure_unauthenticated
+    redirect_to(current_user.main_room) && return if current_user && current_user.activated?
+  end
 
   def find_user
     @user = User.find_by!(uid: params[:user_uid])
