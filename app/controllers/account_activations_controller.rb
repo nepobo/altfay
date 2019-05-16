@@ -36,6 +36,7 @@ class AccountActivationsController < ApplicationController
 
     if v.perform
       @user.activate
+      UserMailer.wellcome_email(@user).deliver_now
       flash[:success] = I18n.t("verify.activated")
       login(@user)
     else

@@ -107,7 +107,6 @@ class ApplicationController < ActionController::Base
   end
   
   def ensure_user_activated?
-    return unless Rails.configuration.enable_sms_verification
     return if current_user.activated?
     redirect_to account_activation_path(current_user)
   end  
