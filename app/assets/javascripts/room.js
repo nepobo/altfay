@@ -89,15 +89,6 @@ $(document).on('turbolinks:load', function(){
     } else { //default option
       $("#room_mute_on_join").prop("checked", false)
     }
-
-    //set dropdown value
-    if (settings.joinViaHtml5) {
-      updateDropdown($(".dropdown-item[value='html5']"))
-    } else if (settings.joinViaHtml5 === false) {
-      updateDropdown($(".dropdown-item[value='flash']"))
-    } else { //default option
-      updateDropdown($(".dropdown-item[value='default']"))
-    }
   }
 });
 
