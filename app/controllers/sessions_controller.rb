@@ -2,12 +2,16 @@
 
 class SessionsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: [:omniauth, :fail]
-  skip_before_filter :ensure_user_activated?, only: :destroy
+  skip_before_filter :ensure_user_activated?, only: [:new, :destroy]
+  before_filter :ensure_unauthenticated, only: :new
 
+  def new
+  end  
+  
   # GET /users/logout
   def destroy
     logout
-    redirect_to root_path
+    redirect_to after_logout_url
   end
 
   # POST /users/login
@@ -38,5 +42,9 @@ class SessionsController < ApplicationController
 
   def session_params
     params.require(:session).permit(:email, :password)
+  end
+  
+  def ensure_unauthenticated
+    redirect_to current_user.main_room if current_user
   end
 end

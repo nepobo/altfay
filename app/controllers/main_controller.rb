@@ -6,12 +6,7 @@ class MainController < ApplicationController
 
   # GET /
   def index
-  end
-
-  private
-
-  def redirect_to_room
-    # If the user is logged in already, move them along to their room.
     redirect_to room_path(current_user.room) if current_user
+    redirect_to login_path 
   end
 end

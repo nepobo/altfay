@@ -33,6 +33,14 @@ module SessionsHelper
   def logout
     session.delete(:user_id) if current_user
   end
+  
+  def after_logout_url
+    if Rails.env.production?
+      app_config.cms_url
+    else 
+      login_url
+    end    
+  end  
 
   # Retrieves the current user.
   def current_user

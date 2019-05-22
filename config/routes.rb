@@ -20,6 +20,7 @@ Rails.application.routes.draw do
 
   # Signup routes.
   get '/signup', to: 'users#new', as: :signup
+  get '/login', to: 'sessions#new', as: :login
   post '/signup', to: 'users#create', as: :create_user
 
   # Redirect to terms page
