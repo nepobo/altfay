@@ -64,6 +64,7 @@ ru_RU:
       settings: Настройки
       signout: Выйти
       admin_dashboard: Суперадмин
+      schedule: Расписание
   home_room: Домашняя комната
   info_update_success: Информация успешно обновлена.
   invalid_credentials: "Не удалось войти из-за некорректных учетных данных. Вы уверены в правильности их ввода?"

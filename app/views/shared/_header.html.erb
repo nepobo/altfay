@@ -31,6 +31,9 @@
 							<%= link_to get_user_recordings_path(current_user), class: "dropdown-item" do %>
 								<i class="dropdown-icon fas fa-video"></i> <%= t("room.recordings") %>
 							<% end %>
+							<%= link_to user_schedule_path(current_user), class: "dropdown-item" do %>
+								<i class="dropdown-icon fas fa-calendar-check"></i> <%= t("header.dropdown.schedule") %>
+							<% end %>
 							<%= link_to edit_user_path(current_user), class: "dropdown-item" do %>
 								<i class="dropdown-icon fas fa-cog"></i> <%= t("header.dropdown.settings") %>
 							<% end %>

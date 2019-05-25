@@ -54,14 +54,4 @@
   </div>
 </div>
 
-<div class="container">
-  <div class="row">
-    <div class="col-md-12">
-      <%= month_calendar do |date| %>
-        <%= date %>
-      <% end %>
-    </div>  
-  </div>  
-</div>
-
 <%= render "shared/sessions", recordings: @recordings, only_public: false, user_recordings: false %>
