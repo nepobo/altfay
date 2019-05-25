@@ -42,7 +42,10 @@
 
   <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
     <%= render "shared/header" %>
-
+    <% if current_user %>
+      <%= render "shared/top_menu" %>
+    <% end %>
+      
     <div class="wrapper">
       <% unless Rails.configuration.banner_message.blank? %>
         <div class="alert alert-icon alert-danger text-center mb-0">

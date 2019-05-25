@@ -44,6 +44,7 @@ gem 'redis', '~> 3.0'
 gem 'bcrypt', '~> 3.1.7'
 
 gem 'rails-i18n', '~> 5.1'
+gem 'active_link_to'
 
 # Authentication.
 gem 'omniauth'
