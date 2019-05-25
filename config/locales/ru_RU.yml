@@ -240,9 +240,65 @@ ru_RU:
     request_new_code: Запросить новый код
     request_new_code_title: Вы можете запросить новый код по истечении 
     seconds: секунд
+  simple_calendar:
+    previous: << Пред.
+    next: След.>>  
   active_admin:
     header:
       back_to_site: Вернуться на сайт
     dashboard_welcome:
       welcome: Добро пожаловать в AltFay
-      call_to_action: ""   
+      call_to_action: "" 
+  date:
+    abbr_day_names:
+    - Вс
+    - Пн
+    - Вт
+    - Ср
+    - Чт
+    - Пт
+    - Сб
+    abbr_month_names:
+    - 
+    - янв.
+    - февр.
+    - марта
+    - апр.
+    - мая
+    - июня
+    - июля
+    - авг.
+    - сент.
+    - окт.
+    - нояб.
+    - дек.
+    day_names:
+    - воскресенье
+    - понедельник
+    - вторник
+    - среда
+    - четверг
+    - пятница
+    - суббота
+    formats:
+      default: "%d.%m.%Y"
+      long: "%-d %B %Y"
+      short: "%-d %b"
+    month_names:
+    - 
+    - январь
+    - февраль
+    - март
+    - апрель
+    - май
+    - июнь
+    - июль
+    - август
+    - сентябрь
+    - октябрь
+    - ноябрь
+    - декабрь
+    order:
+    - :day
+    - :month
+    - :year      
