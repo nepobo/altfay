@@ -51,8 +51,8 @@ Rails.application.routes.draw do
     match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
                                                         via: [:get, :post],
                                                         as: :account_activation_submit_code
-    get '/:user_uid/schedule', to: 'schedule_items#schedule', as: :user_schedule
-    get '/:user_uid/schedule/items', to: 'schedule_items#index', as: :schedule_items                                                  
+    get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
+    post '/:user_uid/schedule', to: 'schedule_items#create'                                                
   end
 
   # Handles Omniauth authentication.
