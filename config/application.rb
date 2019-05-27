@@ -88,5 +88,7 @@ module Fay
 
     # The maximum number of rooms included in one bbbapi call
     config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 25 : ENV['PAGINATION_NUMBER'].to_i
+    
+    config.assets.paths << Rails.root.join("app", "assets", "fonts")
   end
 end

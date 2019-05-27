@@ -17,7 +17,12 @@
             <%= active_link_to user_schedule_path(current_user), class: "nav-link" do %>
               <i class="fe fe-calendar"></i> <%= t("header.dropdown.schedule") %>
             <% end %>
-          </li>  
+          </li>
+          <li class="nav-item">
+            <%= active_link_to user_pages_path(current_user), class: "nav-link" do %>
+              <i class="fe fe-book"></i> <%= t("header.dropdown.pages") %>
+            <% end %>
+          </li> 
         </ul>
       </div>
     </div>

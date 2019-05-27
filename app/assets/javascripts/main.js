@@ -3,7 +3,6 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-
   // Only run on the main page.
   if (controller == "main" && action == "index"){
     var cycleImages = function(){
