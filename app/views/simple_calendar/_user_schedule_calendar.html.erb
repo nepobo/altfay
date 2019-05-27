@@ -1,12 +1,10 @@
 <div class="simple-calendar user-schedule">
   <div class="calendar-heading">
-    <%= link_to t('simple_calendar.previous', default: 'Previous'), calendar.url_for_previous_view %>
-    <% if calendar.number_of_weeks == 1 %>
-      <span class="calendar-title">Week <%= calendar.week_number %></span>
-    <%else%>
-        <span class="calendar-title">Week <%= calendar.week_number %> - <%= calendar.end_week %></span>
-    <%end%>
-        <%= link_to t('simple_calendar.next', default: 'Next'), calendar.url_for_next_view %>
+    <%= link_to t('simple_calendar.previous', default: 'Previous'), calendar.url_for_previous_view unless calendar.date_range.include?(Date.current) %>
+    <span class="calendar-title">
+      <%= [l(calendar.start_date_s, format: "%d %B %Y"), l(calendar.end_date_s, format: "%d %B %Y")].join(" - ") %>
+    </span>
+    <%= link_to t('simple_calendar.next', default: 'Next'), calendar.url_for_next_view %>
   </div>
 
   <table class="table table-striped" id="userSchedule">
@@ -14,7 +12,7 @@
       <tr>
         <th style="width: 10%;"></th>
         <% date_range.slice(0, 7).each do |day| %>
-          <th><%= t('date.abbr_day_names')[day.wday] %></th>
+          <th><%= t('date.abbr_day_names')[day.wday] %>, <small><%= l(day, format: "%d %b") %></small></th>
         <% end %>
       </tr>
     </thead>
@@ -25,8 +23,8 @@
           <tr>
             <td class="hour"><%= [hour, "00"].join(".") %></td>
             <% week.each do |day| %>
-              <%= content_tag :td, class: calendar.td_classes_for(day) do %>
-                <%# block.call day, sorted_events.fetch(day, []) %>
+              <% s_item = sorted_events.fetch(day, []).select { |ev| ev.start_hour == hour }.try(:first) %>
+              <%= content_tag :td, class: calendar.td_classes_for(day, hour), data: {hour: hour, day: day, id: s_item.try(:id)} do %>
               <% end %>
             <% end %>
           </tr>

@@ -52,7 +52,8 @@ Rails.application.routes.draw do
                                                         via: [:get, :post],
                                                         as: :account_activation_submit_code
     get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
-    post '/:user_uid/schedule', to: 'schedule_items#create'                                                
+    post '/:user_uid/schedule', to: 'schedule_items#create'
+    delete '/:user_uid/schedule', to: 'schedule_items#destroy'                                                
   end
 
   # Handles Omniauth authentication.
