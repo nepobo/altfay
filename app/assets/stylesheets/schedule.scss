@@ -1,0 +1,18 @@
+.simple-calendar.user-schedule {
+  .day {
+    height: 40px;
+  }
+  td {
+    width: 13%;
+  }
+  td.hour {
+    width: 9%;
+  }
+  td:hover {
+    //background-color: #467fcf;
+    cursor: pointer;
+  }
+  td.selected {
+    background-color: #467fcf;
+  }
+}

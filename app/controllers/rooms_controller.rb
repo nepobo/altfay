@@ -5,7 +5,7 @@ class RoomsController < ApplicationController
 
   before_action :find_room, except: :create
   before_action :verify_room_ownership, except: [:create, :show, :join, :logout]
-
+  
   # POST /
   def create
     redirect_to(root_path) && return unless current_user

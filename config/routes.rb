@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   end  
   
   get 'health_check', to: 'health_check/health_check#index'
-
+  
   # Error routes.
   match '/404', to: 'errors#not_found', via: :all
   match '/422', to: 'errors#unprocessable', via: :all
@@ -51,6 +51,9 @@ Rails.application.routes.draw do
     match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
                                                         via: [:get, :post],
                                                         as: :account_activation_submit_code
+    get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
+    post '/:user_uid/schedule', to: 'schedule_items#create'
+    delete '/:user_uid/schedule', to: 'schedule_items#destroy'                                                
   end
 
   # Handles Omniauth authentication.

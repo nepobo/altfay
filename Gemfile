@@ -43,6 +43,9 @@ gem 'redis', '~> 3.0'
 # Use ActiveModel has_secure_password
 gem 'bcrypt', '~> 3.1.7'
 
+gem 'rails-i18n', '~> 5.1'
+gem 'active_link_to'
+
 # Authentication.
 gem 'omniauth'
 gem 'omniauth-twitter'
@@ -57,6 +60,7 @@ gem 'bigbluebutton-api-ruby'
 # Front-end.
 gem 'bootstrap', '~> 4.3.1'
 gem 'tabler-rubygem'
+gem "simple_calendar", "~> 2.0"
 
 # For detecting the users preferred language.
 gem 'http_accept_language'
