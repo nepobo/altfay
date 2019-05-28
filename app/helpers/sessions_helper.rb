@@ -7,7 +7,7 @@ module SessionsHelper
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 
-      redirect_to user.main_room
+      redirect_to dashboard_room_path(user.main_room)
     end
   end
 
@@ -15,10 +15,10 @@ module SessionsHelper
   def check_phone_verified(user)
     if user.activated?
       # Get the url to redirect the user to
-      url = if cookies[:return_to] && cookies[:return_to] != root_url
+      url = if cookies[:return_to] && cookies[:return_to] != dashboard_root_url
         cookies[:return_to]
       else
-        user.main_room
+        dashboard_room_url(user.main_room)
       end
 
       # Delete the cookie if it exists
@@ -26,7 +26,7 @@ module SessionsHelper
 
       redirect_to url
     else
-      redirect_to account_activation_url(user)
+      redirect_to dashboard_account_activation_url(user)
     end
   end
 
@@ -35,11 +35,11 @@ module SessionsHelper
   end
   
   def after_logout_url
-    if Rails.env.production?
-      app_config.cms_url
-    else 
-      login_url
-    end    
+    #if Rails.env.production?
+    #  app_config.cms_url
+    #else 
+    dashboard_login_url
+    #end    
   end  
 
   # Retrieves the current user.

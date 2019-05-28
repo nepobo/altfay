@@ -81,9 +81,9 @@ class ApplicationController < ActionController::Base
     invite_msg = I18n.t("invite_message")
     {
       user_is_moderator: false,
-      meeting_logout_url: request.base_url + logout_room_path(@room),
+      meeting_logout_url: request.base_url + logout_dashboard_room_path(@room),
       meeting_recorded: true,
-      moderator_message: "#{invite_msg}\n\n#{request.base_url + room_path(@room)}",
+      moderator_message: "#{invite_msg}\n\n#{request.base_url + dashboard_room_path(@room)}",
     }
   end
 
@@ -103,11 +103,11 @@ class ApplicationController < ActionController::Base
   helper_method :set_user_domain
   
   def admin_access_denied(exception)
-    redirect_to root_path, alert: exception.message
+    redirect_to dashboard_root_path, alert: exception.message
   end
   
   def ensure_user_activated?
     return if current_user.activated?
-    redirect_to account_activation_path(current_user)
+    redirect_to dashboard_account_activation_path(current_user)
   end  
 end
