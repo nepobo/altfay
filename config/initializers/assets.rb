@@ -10,6 +10,4 @@ Rails.application.config.assets.version = '1.0'
 
 # Precompile additional assets.
 # application.js, application.css, and all non-JS/CSS in app/assets folder are already added.
-Rails.application.config.assets.precompile += %w(grapes.js grapes.min.css pages/pages.js 
-                                                 grapesjs-preset-webpage.min.js  
-                                                 grapesjs-preset-webpage.min.css )
+#Rails.application.config.assets.precompile += %w()
