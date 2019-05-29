@@ -19,11 +19,11 @@ module Fay
     config.exceptions_app = routes
 
     # Configure I18n localization.
-    config.i18n.available_locales = [:ru_RU, :en]
-    config.i18n.default_locale = :ru_RU
+    config.i18n.available_locales = [:ru, :en]
+    config.i18n.default_locale = :ru
 
     config.i18n.available_locales.each do |locale|
-      config.i18n.fallbacks[locale] = [locale, :ru_RU]
+      config.i18n.fallbacks[locale] = [locale, :ru]
     end
 
     # Check if a loadbalancer is configured.

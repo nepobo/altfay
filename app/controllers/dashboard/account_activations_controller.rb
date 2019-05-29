@@ -5,7 +5,7 @@ class Dashboard::AccountActivationsController < DashboardController
 
   before_action :ensure_unauthenticated
   before_action :find_user
-  skip_before_filter :ensure_user_activated?
+  skip_before_action :ensure_user_activated?
 
   def new
     if @user.allowed_to_send_new_pin?

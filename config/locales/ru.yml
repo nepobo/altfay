@@ -1,6 +1,6 @@
 # Locale.
 
-ru_RU:
+ru:
   activerecord:
     attributes:
       user:
