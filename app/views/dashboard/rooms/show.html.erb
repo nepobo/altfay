@@ -27,7 +27,7 @@
       </div>
       <div class="col-lg-3 col-sm-12 force-bottom mt-5">
         <% if @is_running %>
-          <%= button_to t("room.join"), dashboard_room_path(@room), class: "btn btn-primary btn-block px-7 start-button float-right" %>
+          <%= button_to t("room.join"), join_dashboard_room_path(@room), class: "btn btn-primary btn-block px-7 start-button float-right" %>
         <% else %>
           <%= button_to t("room.start"), start_dashboard_room_path(@room), class: "btn btn-primary btn-block px-7 start-button float-right" %>
         <% end %>

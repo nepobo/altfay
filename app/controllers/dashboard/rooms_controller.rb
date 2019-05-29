@@ -69,7 +69,7 @@ class Dashboard::RoomsController < DashboardController
     end
   end
 
-  # POST /:room_uid
+  # POST /:room_uid/join
   def join
     opts = default_meeting_options
     unless @room.owned_by?(current_user)

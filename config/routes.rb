@@ -66,8 +66,8 @@ Rails.application.routes.draw do
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
       member do
-        post 'join'
-        patch 'update', as: :update
+        post '/', to: 'rooms#join', as: :join
+        patch '/', to: 'rooms#update', as: :update
         post 'update_settings'
         post 'start'
         get 'logout'
