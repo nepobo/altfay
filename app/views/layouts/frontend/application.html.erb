@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<%= render "/refinery/html_tag" %>
+  <% site_bar = render('/refinery/site_bar', :head => true) -%>
+  <head>
+    <%= render "/refinery/head" %>
+    <%= render "/refinery/javascripts" %>
+  </head>
+  <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
+    <%= site_bar -%>
+    <div class="page-mask">
+      <div class="page-loader">
+        <div class="spinner"></div>
+          Loading...
+      </div>
+    </div>
+    <div id="page_container" class="wrap">
+      <header id="header" role="banner">
+        <%= render "/refinery/header" -%>
+      </header>
+      <main id="page" role="main">
+        <%= render "refinery/breadcrumbs" unless is_home_page(@page) %>
+        <%= yield %>  
+      </main>
+      <footer role="contentinfo" id="footer">
+        <%= render "/refinery/footer" -%>
+      </footer>
+      <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>  
+    </div>
+  </body>
+</html>

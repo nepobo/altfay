@@ -1,0 +1,13 @@
+<% content_for :breadcrumbs_page_title, @page.title %>
+
+<% content_for :breadcrumbs do %>
+  <ul>
+    <li><%= link_to t('main_page_title'), refinery.root_path %></li>
+    <% @page.ancestors.collect do |p| %>
+      <li><%= link_to p.title, p.url %></li>
+    <% end %>
+    <li><%= @page.title %></li>
+  </ul>
+<% end %>
+
+<%= render '/refinery/content_page' %>

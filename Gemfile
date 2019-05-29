@@ -61,6 +61,9 @@ gem 'bigbluebutton-api-ruby'
 gem 'bootstrap', '~> 4.3.1'
 gem 'tabler-rubygem'
 gem "simple_calendar", "~> 2.0"
+gem 'bootstrap-sass', '3.3.7'
+gem 'sassc-rails', '>= 2.1.0'
+gem 'font-awesome-rails'
 
 # For detecting the users preferred language.
 gem 'http_accept_language'
@@ -127,3 +130,13 @@ gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem 'coveralls', require: false
 
 gem 'random_password'
+
+# Refinery CMS
+#gem 'refinerycms', '4.0.0'
+# Optionally, specify additional Refinery CMS Extensions here:
+#gem 'refinerycms-acts-as-indexed', ['~> 3.0', '>= 3.0.0']
+#gem 'refinerycms-wymeditor', ['~> 2.0', '>= 2.0.0']
+#gem 'refinerycms-authentication-devise', '~> 2.0'
+#gem 'refinerycms-blog', git: 'https://github.com/refinery/refinerycms-blog', branch: 'master'
+#gem 'refinerycms-inquiries', git: 'https://github.com/refinery/refinerycms-inquiries', branch: 'master'
+#gem 'refinerycms-page-images', '~> 4.0.0', git: 'https://github.com/refinery/refinerycms-page-images', branch: 'master'
