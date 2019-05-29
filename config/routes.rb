@@ -103,8 +103,8 @@ Rails.application.routes.draw do
     root to: 'main#index'
   end
   
-  scope module: 'frontend' do
-    root to: 'dashboard/main#index'
-  end
+  #scope module: 'frontend' do
+  #  root to: 'dashboard/main#index'
+  #end
     
 end

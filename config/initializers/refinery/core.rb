@@ -31,11 +31,11 @@ Refinery::Core.configure do |config|
 
   # Specify a different backend path than the default of "refinery".
   # Make sure you clear the `tmp/cache` directory after changing this setting.
-  # config.backend_route = "refinery"
+  config.backend_route = "cms_admin"
 
   # Specify a different Refinery::Core::Engine mount path than the default of "/".
   # Make sure you clear the `tmp/cache` directory after changing this setting.
-  config.mounted_path = "cms_admin"
+  #config.mounted_path = "/"
 
   # Specify the order Refinery plugins appear in the admin view.
   # Plugins in the list are placed, as ordered, before any plugins not in the list.

@@ -8,8 +8,9 @@
 <%= csrf_meta_tags if Refinery::Core.authenticity_token_on_frontend -%>
 <%= yield :meta %>
 
-<%= stylesheet_link_tag "application" %>
+<%= stylesheet_link_tag "frontend" %>
 <%= yield :stylesheets %>
+<%= javascript_include_tag "frontend" %>
 
 <%= render '/refinery/google_analytics' %>
 <%#= render '/refinery/matomo_analytics' %>
