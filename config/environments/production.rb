@@ -68,7 +68,6 @@ Rails.application.configure do
 
   # Tell Action Mailer to use smtp server, if configured
   if config.respond_to?(:action_mailer)
-  if config.respond_to?(:action_mailer)
       config.action_mailer.delivery_method = ENV['SMTP_SERVER'].present? ? :smtp : :sendmail
 
       ActionMailer::Base.smtp_settings = {
@@ -80,45 +79,43 @@ Rails.application.configure do
         authentication: ENV['SMTP_AUTH'],
         enable_starttls_auto: ENV['SMTP_STARTTLS_AUTO'],
       }
-
-      # Don't care if the mailer can't send.
-      config.action_mailer.raise_delivery_errors = true
-
-      # Use a real queuing backend for Active Job (and separate queues per environment)
-      # config.active_job.queue_adapter     = :resque
-      # config.active_job.queue_name_prefix = "greenlight-2_0_#{Rails.env}"
-      config.action_mailer.perform_caching = false
-
-      # Ignore bad email addresses and do not raise email delivery errors.
-      # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-      # config.action_mailer.raise_delivery_errors = false
-
-      # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
-      # the I18n.default_locale when a translation cannot be found).
-      config.i18n.fallbacks = true
-
-      # Send deprecation notices to registered listeners.
-      config.active_support.deprecation = :notify
-
-      # Use default logging formatter so that PID and timestamp are not suppressed.
-      config.log_formatter = ::Logger::Formatter.new
-
-      # Use a different logger for distributed setups.
-      # require 'syslog/logger'
-      # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
-
-      if ENV["RAILS_LOG_TO_STDOUT"] == "true"
-        logger = ActiveSupport::Logger.new(STDOUT)
-        logger.formatter = config.log_formatter
-        config.logger = ActiveSupport::TaggedLogging.new(logger)
-      elsif ENV["RAILS_LOG_REMOTE_NAME"] && ENV["RAILS_LOG_REMOTE_PORT"]
-        require 'remote_syslog_logger'
-        logger_program = ENV["RAILS_LOG_REMOTE_TAG"] || "greenlight-#{ENV['RAILS_ENV']}
   end
-  end"
-    config.logger = RemoteSyslogLogger.new(ENV["RAILS_LOG_REMOTE_NAME"],
-      ENV["RAILS_LOG_REMOTE_PORT"], program: logger_program)
-  end
+  
+  # Don't care if the mailer can't send.
+  config.action_mailer.raise_delivery_errors = true
+
+  # Use a real queuing backend for Active Job (and separate queues per environment)
+  # config.active_job.queue_adapter     = :resque
+  # config.active_job.queue_name_prefix = "greenlight-2_0_#{Rails.env}"
+  config.action_mailer.perform_caching = false
+
+  # Ignore bad email addresses and do not raise email delivery errors.
+  # Set this to true and configure the email server for immediate delivery to raise delivery errors.
+  # config.action_mailer.raise_delivery_errors = false
+  
+  # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
+  # the I18n.default_locale when a translation cannot be found).
+  config.i18n.fallbacks = true
+
+  # Send deprecation notices to registered listeners.
+  config.active_support.deprecation = :notify
+
+  # Use default logging formatter so that PID and timestamp are not suppressed.
+  config.log_formatter = ::Logger::Formatter.new
+
+  # Use a different logger for distributed setups.
+  # require 'syslog/logger'
+  # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
+
+  if ENV["RAILS_LOG_TO_STDOUT"] == "true"
+    logger = ActiveSupport::Logger.new(STDOUT)
+    logger.formatter = config.log_formatter
+    config.logger = ActiveSupport::TaggedLogging.new(logger)
+  elsif ENV["RAILS_LOG_REMOTE_NAME"] && ENV["RAILS_LOG_REMOTE_PORT"]
+    require 'remote_syslog_logger'
+    logger_program = ENV["RAILS_LOG_REMOTE_TAG"] || "greenlight-#{ENV['RAILS_ENV']}"
+    config.logger = RemoteSyslogLogger.new(ENV["RAILS_LOG_REMOTE_NAME"], ENV["RAILS_LOG_REMOTE_PORT"], program: logger_program)
+  end    
 
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
