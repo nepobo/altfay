@@ -141,6 +141,6 @@ gem 'refinerycms', '~> 4.0'
 gem 'refinerycms-acts-as-indexed', ['~> 3.0', '>= 3.0.0']
 gem 'refinerycms-wymeditor', ['~> 2.0', '>= 2.0.0']
 gem 'refinerycms-authentication-devise', '~> 2.0'
-#gem 'refinerycms-blog', git: 'https://github.com/refinery/refinerycms-blog', branch: 'master'
-#gem 'refinerycms-inquiries', git: 'https://github.com/refinery/refinerycms-inquiries', branch: 'master'
-#gem 'refinerycms-page-images', '~> 4.0.0', git: 'https://github.com/refinery/refinerycms-page-images', branch: 'master'
+gem 'refinerycms-blog', git: 'https://github.com/refinery/refinerycms-blog', branch: 'master'
+gem 'refinerycms-inquiries', git: 'https://github.com/refinery/refinerycms-inquiries', branch: 'master'
+gem 'refinerycms-page-images', '~> 4.0.0', git: 'https://github.com/refinery/refinerycms-page-images', branch: 'master'

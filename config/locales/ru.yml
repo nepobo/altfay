@@ -258,6 +258,15 @@ ru:
     header:
       login: Войти
       registration: Регистрация
+    footer:
+      about: О нас
+      twitter: Twitter
+      contact_us: Контакты
+      address: Адрес
+      phone: Телефон
+      email: Email
+      subscribe: Подписаться
+      join: Подписаться
     main_page_title: Главная    
   date:
     abbr_day_names:
