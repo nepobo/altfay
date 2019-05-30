@@ -4,7 +4,7 @@ ActiveAdmin.setup do |config|
   # Set the title that is displayed on the main layout
   # for each of the active admin pages.
   #
-  config.site_title = "Fay"
+  config.site_title = "Altfay"
 
   # Set the link url for the title. For example, to take
   # users to your main site. Defaults to no link.
@@ -103,7 +103,7 @@ ActiveAdmin.setup do |config|
   # will call the method to return the path.
   #
   # Default:
-  config.logout_link_path = :logout_path
+  config.logout_link_path = :dashboard_logout_path
 
   # This setting changes the http method used when rendering the
   # link. For example :get, :delete, :put, etc..
@@ -229,7 +229,7 @@ ActiveAdmin.setup do |config|
   #
   config.namespace :admin do |admin|
     admin.build_menu :utility_navigation do |menu|
-       menu.add label: I18n.t("active_admin.header.back_to_site"), url: "/"
+       menu.add label: I18n.t("active_admin.header.back_to_site"), url: "/dashboard"
     end
   end
   #

@@ -1,0 +1,19 @@
+<div class="container pt-5">
+  <div class="col-md-8 offset-2">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><%= t("verify.title") %></h3>
+      </div>
+      <div class="card-body">
+        <p><%= t("verify.not_verified") %></p>
+        <%= form_tag(dashboard_account_activation_request_code_path(@user), method: :post) do %>
+          <div class="form-group">
+            <%= label_tag t("phone"), nil, class: "form-label" %>
+            <%= phone_field_tag :phone, @user.phone, class: "form-control phone-input", placeholder: t("phone") %>
+          </div>
+          <%= submit_tag t("verify.get_code"), class: "btn btn-primary float-right ml-2" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

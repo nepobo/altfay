@@ -1,0 +1,17 @@
+<% content_for :breadcrumbs_page_title, @page.title %>
+
+<% content_for :breadcrumbs do %>
+  <ul>
+    <li><%= link_to t('frontend.main_page_title'), refinery.root_path %></li>
+    <li><%= @page.title %></li>
+  </ul>
+<% end %>
+
+<% content_for :body do %>
+  <%= raw @page.content_for(Refinery::Pages.default_parts.first[:slug].to_sym) if Refinery::Pages.default_parts.any? %>
+
+  <div class='inquiries'>
+    <%= render "/refinery/inquiries/inquiries/form", inquiry: @inquiry %>
+  </div>
+<% end %>
+<%= render "/refinery/content_page" %>

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+
   ActiveAdmin.routes(self)
   
   namespace :admin do 
@@ -9,79 +10,83 @@ Rails.application.routes.draw do
         resources :recordings, only: :index
       end  
     end  
-  end  
-  
-  get 'health_check', to: 'health_check/health_check#index'
-  
-  # Error routes.
-  match '/404', to: 'errors#not_found', via: :all
-  match '/422', to: 'errors#unprocessable', via: :all
-  match '/500', to: 'errors#internal_error', via: :all
-
-  # Signup routes.
-  get '/signup', to: 'users#new', as: :signup
-  get '/login', to: 'sessions#new', as: :login
-  post '/signup', to: 'users#create', as: :create_user
-
-  # Redirect to terms page
-  match '/terms', to: 'users#terms', via: [:get, :post]
-
-  # Password reset resources.
-  resources :password_resets, only: [:new, :create, :edit, :update]
-
-  # User resources.
-  scope '/u' do
-    # Handles login of greenlight provider accounts.
-    post '/login', to: 'sessions#create', as: :create_session
-
-    # Log the user out of the session.
-    get '/logout', to: 'sessions#destroy'
-
-    # Account management.
-    get '/:user_uid/edit', to: 'users#edit', as: :edit_user
-    patch '/:user_uid/edit', to: 'users#update', as: :update_user
-    delete '/:user_uid', to: 'users#destroy', as: :delete_user
-
-    # All user recordings
-    get '/:user_uid/recordings', to: 'users#recordings', as: :get_user_recordings
-    
-    get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
-    post '/:user_uid/account_activations', to: 'account_activations#request_code', 
-                                           as: :account_activation_request_code
-    match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
-                                                        via: [:get, :post],
-                                                        as: :account_activation_submit_code
-    get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
-    post '/:user_uid/schedule', to: 'schedule_items#create'
-    delete '/:user_uid/schedule', to: 'schedule_items#destroy'
-    
-    get '/:user_uid/pages', to: 'pages#index', as: :user_pages                                         
   end
+  
+  namespace :dashboard do
+    get 'health_check', to: 'health_check/health_check#index'
+    
+    # Error routes.
+    match '/404', to: 'errors#not_found', via: :all
+    match '/422', to: 'errors#unprocessable', via: :all
+    match '/500', to: 'errors#internal_error', via: :all
 
-  # Handles Omniauth authentication.
-  match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
-  get '/auth/failure', to: 'sessions#omniauth_fail'
+    # Signup routes.
+    get '/signup', to: 'users#new', as: :signup
+    get '/login', to: 'sessions#new', as: :login
+    post '/signup', to: 'users#create', as: :create_user
 
-  # Room resources.
-  resources :rooms, only: [:create, :show, :destroy], param: :room_uid, path: '/'
+    # Redirect to terms page
+    match '/terms', to: 'users#terms', via: [:get, :post]
 
-  # Extended room routes.
-  scope '/:room_uid' do
-    post '/', to: 'rooms#join'
-    patch '/', to: 'rooms#update', as: :update_room
-    post '/update_settings', to: 'rooms#update_settings'
-    post '/start', to: 'rooms#start', as: :start_room
-    get '/logout', to: 'rooms#logout', as: :logout_room
-  end
+    # Password reset resources.
+    resources :password_resets, only: [:new, :create, :edit, :update]
 
-  # Recording operations routes
-  scope '/:meetingID' do
-    # Manage recordings
-    scope '/:record_id' do
-      post '/', to: 'recordings#update_recording', as: :update_recording
-      delete '/', to: 'recordings#delete_recording', as: :delete_recording
+    # User resources.
+    scope '/u' do
+      # Handles login of greenlight provider accounts.
+      post '/login', to: 'sessions#create', as: :create_session
+
+      # Log the user out of the session.
+      get '/logout', to: 'sessions#destroy'
+
+      # Account management.
+      get '/:user_uid/edit', to: 'users#edit', as: :edit_user
+      patch '/:user_uid/edit', to: 'users#update', as: :update_user
+      delete '/:user_uid', to: 'users#destroy', as: :delete_user
+
+      # All user recordings
+      get '/:user_uid/recordings', to: 'users#recordings', as: :get_user_recordings
+      
+      get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
+      post '/:user_uid/account_activations', to: 'account_activations#request_code', 
+                                             as: :account_activation_request_code
+      match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
+                                                          via: [:get, :post],
+                                                          as: :account_activation_submit_code
+      get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
+      post '/:user_uid/schedule', to: 'schedule_items#create'
+      delete '/:user_uid/schedule', to: 'schedule_items#destroy'
+      
+      get '/:user_uid/pages', to: 'pages#index', as: :user_pages                                         
     end
-  end
 
-  root to: 'main#index'
+    # Handles Omniauth authentication.
+    match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
+    get '/auth/failure', to: 'sessions#omniauth_fail'
+
+    # Room resources.
+    resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
+      member do
+        post '/', to: 'rooms#join', as: :join
+        patch '/', to: 'rooms#update', as: :update
+        post 'update_settings'
+        post 'start'
+        get 'logout'
+      end
+    end  
+    
+    # Recording operations routes
+    scope '/:meetingID' do
+      # Manage recordings
+      scope '/:record_id' do
+        post '/', to: 'recordings#update_recording', as: :update_recording
+        delete '/', to: 'recordings#delete_recording', as: :delete_recording
+      end
+    end
+    
+    root to: 'main#index'
+  end
+    
+  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
+    
 end

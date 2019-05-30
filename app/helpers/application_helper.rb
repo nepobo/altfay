@@ -79,4 +79,8 @@ module ApplicationHelper
     @translations ||= I18n.backend.send(:translations)
     @translations[I18n.locale].with_indifferent_access[:javascript] || {}
   end
+  
+  def is_home_page(page)
+    page && page.link_url == "/"
+  end
 end

@@ -13,16 +13,17 @@ module Fay
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
     # -- all .rb files in that directory are automatically loaded.
+    config.load_defaults 5.1
 
     # Use custom error routes.
     config.exceptions_app = routes
 
     # Configure I18n localization.
-    config.i18n.available_locales = [:ru_RU, :en]
-    config.i18n.default_locale = :ru_RU
+    config.i18n.available_locales = [:ru, :en]
+    config.i18n.default_locale = :ru
 
     config.i18n.available_locales.each do |locale|
-      config.i18n.fallbacks[locale] = [locale, :ru_RU]
+      config.i18n.fallbacks[locale] = [locale, :ru]
     end
 
     # Check if a loadbalancer is configured.
@@ -89,6 +90,6 @@ module Fay
     # The maximum number of rooms included in one bbbapi call
     config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 25 : ENV['PAGINATION_NUMBER'].to_i
     
-    #config.assets.paths << Rails.root.join("app", "assets", "fonts")
+    config.assets.paths << Rails.root.join("app", "assets", "fonts")
   end
 end

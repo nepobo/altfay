@@ -1,71 +1,30 @@
 <!DOCTYPE html>
-<html>
+<%= render "/refinery/html_tag" %>
+  <% site_bar = render('/refinery/site_bar', :head => true) -%>
   <head>
-    <title><%= t("altfay") %></title>
-    <%= csrf_meta_tags %>
-    <%= action_cable_meta_tag %>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
-
-    <!-- Global javascript variables and helpers. -->
-    <script type="text/javascript">
-      window.Fay = {};
-      window.Fay.WEBSOCKET_HOST = "<%= ENV['WEBSOCKET_HOST'] %>"
-      window.Fay.RELATIVE_ROOT = "<%= relative_root %>"
-    </script>
-
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
-
-    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= yield :stylesheets %>
-    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
-    <%= yield :javascripts %>
-    
-    <script type="text/javascript">
-      // Rail-ish function to translate a string, according to the Rails locales
-      window.t = function t(key) {
-        if (!key) {
-          return "";
-        }
-
-        var keys = key.split('.');
-        var value = <%= current_translations.to_json.html_safe %>; // Add I18n variables
-        
-        keys.forEach(key => {
-          if (value) {
-            value = value[key];
-          }
-        });
-
-        return value ? value : "";
-      }
-    </script>
+    <%= render "/refinery/head" %>
+    <%= render "/refinery/javascripts" %>
   </head>
-
-  <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
-    <%= render "shared/header" %>
-    <% if current_user %>
-      <%= render "shared/top_menu" %>
-    <% end %>
-      
-    <div class="wrapper">
-      <% unless Rails.configuration.banner_message.blank? %>
-        <div class="alert alert-icon alert-danger text-center mb-0">
-          <div class="flash alert d-inline">
-            <p class="d-inline"><%= Rails.configuration.banner_message %></p>
-          </div>
-        </div>
-      <% end %>
-      
-      <%= render 'shared/flash_messages' unless flash.empty? %>
-
-      <%= yield %>
-
-      <% if current_user %>
-        <%= render "shared/modals/create_room_modal" %>
-      <% end %>
+  <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
+    <%= site_bar -%>
+    <div class="page-mask">
+      <div class="page-loader">
+        <div class="spinner"></div>
+          Loading...
+      </div>
     </div>
-
-    <%= render "shared/footer" %>
+    <div id="page_container" class="wrap">
+      <header id="header" role="banner">
+        <%= render "/refinery/header" -%>
+      </header>
+      <main id="page" role="main">
+        <%= render "refinery/breadcrumbs" unless is_home_page(@page) %>
+        <%= yield %>  
+      </main>
+      <footer role="contentinfo" id="footer">
+        <%= render "/refinery/footer" -%>
+      </footer>
+      <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>  
+    </div>
   </body>
 </html>
