@@ -1,13 +1,6 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  # This line mounts Refinery's routes at the root of your application.
-  # This means, any requests to the root URL of your application will go to Refinery::PagesController#home.
-  # If you would like to change where this extension is mounted, simply change the
-  # configuration option `mounted_path` to something different in config/initializers/refinery/core.rb
-  #
-  # We ask that you don't use the :as option here, as Refinery relies on it being the default of "refinery"
-  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
 
   ActiveAdmin.routes(self)
   
@@ -82,15 +75,6 @@ Rails.application.routes.draw do
       end
     end  
     
-    # Extended room routes.
-    #scope '/:room_uid' do
-    #  post '/', to: 'rooms#join'
-    #  patch '/', to: 'rooms#update', as: :update_room
-    #  post '/update_settings', to: 'rooms#update_settings'
-    #  post '/start', to: 'rooms#start', as: :start_room
-    #  get '/logout', to: 'rooms#logout', as: :logout_room
-    #end
-
     # Recording operations routes
     scope '/:meetingID' do
       # Manage recordings
@@ -102,9 +86,7 @@ Rails.application.routes.draw do
     
     root to: 'main#index'
   end
-  
-  #scope module: 'frontend' do
-  #  root to: 'dashboard/main#index'
-  #end
+    
+  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
     
 end

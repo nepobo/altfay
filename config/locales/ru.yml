@@ -258,6 +258,7 @@ ru:
     header:
       login: Войти
       registration: Регистрация
+      hi: Привет, %{name}
     footer:
       about: О нас
       twitter: Twitter
