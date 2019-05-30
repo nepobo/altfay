@@ -295,7 +295,7 @@ img { max-width: 100% }
     background-size: cover;
 }
 
-.pattern-overlay { background-image: asset-url("bg_off.png") }
+.pattern-overlay { background-image: asset-url("frontend/bg_off.png") }
 
 .pattern-overlay p { color: #fff }
 
@@ -1686,7 +1686,7 @@ span.color {
    ================================================== */
 
 #footer {
-    background: asset-url("ft-bg.jpg") 50% 0 no-repeat fixed;
+    background: asset-url("frontend/ft-bg.jpg") 50% 0 no-repeat fixed;
     margin: 0 auto;
     background-position: center center;
     background-size: cover;
@@ -1954,7 +1954,7 @@ ul.why li:before {
 
 .services-big div.content-box div.content-box-icon {
     border: 1px solid #ddd;
-    background: asset-url("bg_off.png") repeat;
+    background: asset-url("frontend/bg_off.png") repeat;
     border-radius: 2px;
     display: block;
     float: none;
@@ -1995,7 +1995,7 @@ ul.why li:before {
 
 .blog-divider {
     margin: 35px 0;
-    background: asset-url("bg_off.png") repeat;
+    background: asset-url("frontend/bg_off.png") repeat;
     content: "";
     height: 5px;
 }
@@ -2504,7 +2504,7 @@ ul#projects-carousel {
 
 .post-body {
     padding: 4px;
-    background: asset-url("bg_off.png") repeat;
+    background: asset-url("frontend/bg_off.png") repeat;
     border: 1px solid #DDDDDD;
     border-radius: 3px;
 }
@@ -5078,7 +5078,7 @@ input[type=submit].btn-block { width: 100% }
 }
 
 .pricing_plan h3 {
-    background-image: asset-url("bg_off.png");
+    background-image: asset-url("frontend/bg_off.png");
     border-radius: 6px 6px 0px 0px;
     padding: 60px 5px;
     margin: 20px;

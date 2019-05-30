@@ -264,6 +264,11 @@ en:
   schedule:
     schedule: Schedule
     tip: Specify hours accessible for records
+  frontend:
+    header:
+      login: Login
+      registration: Sign Up
+    main_page_title: Home  
   date:
     abbr_day_names:
     - Sun

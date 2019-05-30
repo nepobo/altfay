@@ -253,7 +253,12 @@ ru:
       call_to_action: ""
   schedule:
     schedule: Расписание
-    tip: Укажите часы, доступные для записи     
+    tip: Укажите часы, доступные для записи  
+  frontend:
+    header:
+      login: Войти
+      registration: Регистрация
+    main_page_title: Главная    
   date:
     abbr_day_names:
     - Вс
