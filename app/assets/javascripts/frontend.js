@@ -11,7 +11,7 @@
 // about supported directives.
 //
 //= require rails-ujs
-//= require turbolinks
+// require turbolinks
 //= require frontend/jquery.min
 //= require frontend/jquery-migrate-1.0.0
 //= require frontend/jquery-ui
