@@ -7,12 +7,6 @@
   </head>
   <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
     <%= site_bar -%>
-    <div class="page-mask">
-      <div class="page-loader">
-        <div class="spinner"></div>
-          Loading...
-      </div>
-    </div>
     <div id="page_container" class="wrap">
       <header id="header" role="banner">
         <%= render "/refinery/header" -%>

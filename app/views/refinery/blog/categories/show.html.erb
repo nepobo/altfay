@@ -1,0 +1,27 @@
+<% content_for :breadcrumbs_page_title, @category.title %>
+
+<% content_for :breadcrumbs do %>
+  <ul>
+    <li><%= link_to t('frontend.main_page_title'), refinery.root_path %></li>
+    <li><%= link_to @page.title, @page.url %></li>
+    <li><%= @category.title %></li>
+  </ul>
+<% end %>
+
+<div class="content margin-top60 margin-bottom60">
+  <div class="container">
+    <div class="row">
+      <% if @posts.any? %>
+        <div class="sidebar col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <%= render "/refinery/blog/shared/categories" %> 
+        </div>  
+        <div class="posts-block col-lg-8 col-md-8 col-sm-8 col-xs-12">
+          <%= render :partial => "/refinery/blog/shared/post", :collection => @posts %>
+          <%= will_paginate @posts %>
+        </div>  
+      <% else %>
+        <p><%= t('.no_blog_articles_yet') %></p>
+      <% end %>
+    </div>
+  </div>
+</div> 

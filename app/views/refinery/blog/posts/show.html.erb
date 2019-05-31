@@ -8,22 +8,16 @@
   </ul>
 <% end %>
 
-<% content_for :body do %>
-  <div id="show_blog_post">
-    <%= render 'post' %>
+<div class="content margin-top60 margin-bottom60">
+  <div class="container">
+    <div class="row">
+      <div class="sidebar col-lg-4 col-md-4 col-sm-4 col-xs-12">
+        <%= render "/refinery/blog/shared/posts" %>
+        <%= render '/refinery/blog/shared/body_content_right' %>  
+      </div>  
+      <div class="posts-block col-lg-8 col-md-8 col-sm-8 col-xs-12">
+        <%= render 'post' %>
+      </div>  
+    </div>
   </div>
-
-  <%= render 'comments' %>
-<% end %>
-
-<%= render '/refinery/blog/shared/body_content_right' %>
-
-<%= render "/refinery/content_page", :remove_automatic_sections => true %>
-
-<% content_for :stylesheets, stylesheet_link_tag('refinery/blog/frontend') %>
-<% content_for :javascripts do %>
-  <%# enable AJAX'd post nav at your own risk until html5 history API implemented. %>
-  <%#= javascript_include_tag('refinery/blog/frontend') %>
-  <script src="http://w.sharethis.com/button/buttons.js"></script>
-  <script>stLight.options({publisher:'<%= Refinery::Blog.share_this_key %>'});</script>
-<% end if Refinery::Blog::Post::ShareThis.enabled? %>
+</div> 

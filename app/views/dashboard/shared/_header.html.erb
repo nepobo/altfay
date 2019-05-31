@@ -1,8 +1,7 @@
 <div class="header py-4">
 	<div class="container">
 		<div class="d-flex">
-			<%= link_to (current_user ? dashboard_room_path(current_user.main_room) : dashboard_root_path), class: "header-brand" do %>
-				<%#= image_tag(Rails.configuration.branding_image,class: "header-brand-img") %>
+			<%= link_to refinery.root_path, class: "header-brand" do %>
 				<%= t('altfay') %> 
 			<% end %>
 

@@ -1,0 +1,29 @@
+<% if @posts.many? %>
+  <div class="widget tabs">
+    <div id="horizontal-tabs">
+      <ul class="tabs">
+        <li id="tab1" class="current"><%= t('.other') %></li>
+      </ul>
+      <div class="contents">
+        <div class="tabscontent" id="content1" style="display: block;">
+          <ul id="blog_posts" class="posts">
+            <% @posts.each do |post| %>
+              <li>
+                <% image = post.images.first %>
+                <%= link_to refinery.blog_post_path(post) do %>
+                  <% if image.present? %>
+                    <%= image_tag image.url, class: "img-thumbnail recent-post-img" %>
+                  <% else %>
+                    <img class="img-thumbnail recent-post-img" alt="" src="img/recent-post-img.jpg">
+                  <% end %>
+                <% end %>
+                <p><%= link_to post.title, refinery.blog_post_path(post) %></p>
+                <span class="color"><%= l(post.published_at.to_date, :format => :long) %></span>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>        
+<% end %>
