@@ -29,5 +29,5 @@ Refinery::Inquiries.configure do |config|
   config.filter_spam = false
 
   # Toggle recaptcha support with your recaptcha "Site key"
-  config.recaptcha_site_key = '6LdAcqYUAAAAABgWUQP45mkE9qvBHB_PvINJW8Ge'
+  config.recaptcha_site_key = '6LcOfKYUAAAAAIJNcTGKMUWAfdnukfV6jCi8b-_Z'
 end
