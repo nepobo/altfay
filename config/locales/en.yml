@@ -278,7 +278,9 @@ en:
       email: Email
       subscribe: Subscribe
       join: Join
-    main_page_title: Home  
+    main_page_title: Home
+    contact:
+      send_email: Send Us an Email  
   date:
     abbr_day_names:
     - Sun

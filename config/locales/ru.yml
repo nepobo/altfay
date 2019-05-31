@@ -268,7 +268,9 @@ ru:
       email: Email
       subscribe: Подписаться
       join: Подписаться
-    main_page_title: Главная    
+    main_page_title: Главная
+    contact:
+      send_email: Отправить сообщение 
   date:
     abbr_day_names:
     - Вс

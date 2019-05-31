@@ -12,7 +12,7 @@ Refinery::Inquiries.configure do |config|
   # config.show_placeholders = true
 
   # Configure whether to show flash notice after submitting inquiry
-  # config.show_flash_notice = false
+  config.show_flash_notice = true
 
   # Configure whether inquiries marked as spam should also send a notification mail
   # config.send_notifications_for_inquiries_marked_as_spam = false
@@ -26,8 +26,8 @@ Refinery::Inquiries.configure do |config|
   # config.page_path_thank_you = "/contact/thank_you"
 
   # Toggle the spam filter
-  # config.filter_spam = true
+  config.filter_spam = false
 
   # Toggle recaptcha support with your recaptcha "Site key"
-  # config.recaptcha_site_key = nil
+  config.recaptcha_site_key = '6LdAcqYUAAAAABgWUQP45mkE9qvBHB_PvINJW8Ge'
 end
