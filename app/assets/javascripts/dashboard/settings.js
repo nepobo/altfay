@@ -11,6 +11,7 @@ $(document).on('turbolinks:load', function(){
     settingsButtons.each(function(i, btn) {
       if(!$(btn).hasClass("active")){ $(settingsViews[i]).hide(); }
       $(btn).click(function(){
+        console.log($(btn))
         $(btn).addClass("active");
         settingsViews.each(function(i, view){
           if($(view).attr("id") == $(btn).attr("id")){

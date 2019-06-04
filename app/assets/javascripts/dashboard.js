@@ -17,4 +17,5 @@
 //= require jquery_ujs
 //= require cleave.min
 //= require cleave-phone.ru
+//= require moment
 //= require_tree ./dashboard

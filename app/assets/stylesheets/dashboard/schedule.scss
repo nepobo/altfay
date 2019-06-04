@@ -1,18 +1,41 @@
 .simple-calendar.user-schedule {
+  tr {
+    line-height: 10px;
+  }
   .day {
-    height: 40px;
+    height: 10px;
+    line-height: 10px;
   }
   td {
     width: 13%;
+    button.close {
+     line-height: 0.5;
+     color: #fff;
+     text-shadow: none;
+    }
+  }
+  td.hour, td.minutes {
+    width: 5%;
   }
   td.hour {
-    width: 9%;
+    vertical-align: middle;
+    font-size: 24px;
   }
-  td:hover {
-    //background-color: #467fcf;
+  td:not(.hour):not(.minutes):not(.selected):hover {
     cursor: pointer;
   }
   td.selected {
+    color: #fff;
     background-color: #467fcf;
+    border-top: none;
+    border-bottom: none;
+    &.first {
+      border-top-color: #dddddd;
+      border-top-style: solid;
+      border-top-width: 1px;
+    }
+    &:hover {
+      cursor: default;
+    }
   }
 }

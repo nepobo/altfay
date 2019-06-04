@@ -3,53 +3,61 @@ $(document).on('turbolinks:load', function(){
   var action = $("body").data('action');
 
   if(controller == "dashboard/schedule_items" && action == "index"){
-    $("#userSchedule td").on('click', function(e) {
+    $(document).on("click" , "#userSchedule td", function(e) {
+      e.preventDefault();
       var day = $(this).data("day");
       var hour = $(this).data("hour");
+      var minutes = $(this).data("minutes");
       var itemId = $(this).attr("data-id");
       if ($(this).hasClass('selected') && itemId) {
-        send_delete_schedule_item_request(this, itemId)
+        return false;
       } else {
-        send_create_schedule_item_request(this, day, hour);
+        send_create_schedule_item_request(day, hour, minutes);
       }  
-    })
+    });
+    
+    $(document).on("click" , "#userSchedule button.close", function(e) {
+      e.preventDefault();
+      var itemId = $(this).attr("data-id");
+      send_delete_schedule_item_request(itemId)
+    });
   }  
 });  
 
-var send_create_schedule_item_request = function(elem, day, hour){
+var send_create_schedule_item_request = function(day, hour, minutes){
+  var start_date = getUrlVars()["start_date"];
+  var data = { schedule_item: { hour: hour, day: day, minutes: minutes } };
+  if (start_date) { data.start_date = start_date };
   $.ajax({
     url: window.location.pathname,
     type: 'POST',
-    data: {
-      schedule_item: { hour: hour, day: day }
-    },
-    dataType: 'json',
+    data: data,
+    dataType: 'script',
     headers: {
       'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
     }
   })  
-  .done(function(data) {
-    $(elem).attr("data-id", data["id"]);
-    $(elem).addClass("selected");
-  })
-  .fail(function() {return false})  
-}
+};
 
-var send_delete_schedule_item_request = function(elem, itemId) {
+var send_delete_schedule_item_request = function(itemId) {
+  var start_date = getUrlVars()["start_date"];
+  var data = { schedule_item_id: itemId };
+  if (start_date) { data.start_date = start_date };
   $.ajax({
     url: window.location.pathname,
     type: 'DELETE',
-    data: {
-      schedule_item_id: itemId
-    },
-    dataType: 'json',
+    data: data,
+    dataType: 'script',
     headers: {
       'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
     }
-  })  
-  .done(function(data) {
-    $(elem).removeAttr("data-id");
-    $(elem).removeClass("selected");
   })
-  .fail(function() {return false}) 
-} 
+};
+
+function getUrlVars() {
+  var vars = {};
+  var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
+      vars[key] = value;
+  });
+  return vars;
+};

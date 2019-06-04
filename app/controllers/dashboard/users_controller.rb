@@ -44,7 +44,6 @@ class Dashboard::UsersController < DashboardController
     if params[:setting] == "password"
       # Update the users password.
       errors = {}
-
       if @user.authenticate(user_params[:password])
         # Verify that the new passwords match.
         if user_params[:new_password] == user_params[:password_confirmation]
@@ -57,7 +56,6 @@ class Dashboard::UsersController < DashboardController
         # Original password is incorrect, can't update.
         errors[:password] = "is incorrect"
       end
-
       if errors.empty? && @user.save
         # Notify the user that their account has been updated.
         flash[:success] = I18n.t("info_update_success")
@@ -65,18 +63,16 @@ class Dashboard::UsersController < DashboardController
       else
         # Append custom errors.
         errors.each { |k, v| @user.errors.add(k, v) }
-        render :edit, params: { settings: params[:settings] }
+        render :edit, params: { setting: params[:setting] }
       end
-    elsif user_params[:email] != @user.email && @user.update_attributes(user_params)
-      @user.update_attributes(email_verified: false)
-      flash[:success] = I18n.t("info_update_success")
-      redirect_to dashboard_edit_user_path(@user)
-    elsif @user.update_attributes(user_params)
-      update_locale(@user)
-      flash[:success] = I18n.t("info_update_success")
-      redirect_to dashboard_edit_user_path(@user)
-    else
-      render :edit, params: { settings: params[:settings] }
+    else 
+      #@user.update_attributes(email_verified: false)
+      if @user.update_attributes(user_params)
+        flash[:success] = I18n.t("info_update_success")
+        redirect_to dashboard_edit_user_path(@user, setting: params[:setting])
+      else 
+        render :edit, params: { setting: params[:setting] }
+      end  
     end
   end
 
@@ -120,6 +116,6 @@ class Dashboard::UsersController < DashboardController
 
   def user_params
     params.require(:user).permit(:name, :email, :phone, :image, :password, :password_confirmation,
-      :new_password, :provider, :accepted_terms, :language)
+      :new_password, :provider, :accepted_terms, :language, :lesson_duration)
   end
 end

@@ -1,11 +1,23 @@
 class ScheduleItem < ApplicationRecord
   belongs_to :user
   validates :start_time, :end_time, presence: true
-  validates_uniqueness_of :start_time, scope: :user_id
+  validate :time_is_free
   
   scope :for_period, -> (start_date, end_date) { where(start_time: (start_date..end_date)) } 
   
   def start_hour
     start_time.hour
-  end  
+  end
+  
+  def include_time?(time)
+    time >= self.start_time && time < self.end_time
+  end
+    
+  private 
+  
+    def time_is_free
+      items = ScheduleItem.where(start_time: (self.start_time...self.end_time))
+      return if items.empty?
+      errors.add(:start_time, "This date is busy.")                      
+    end  
 end

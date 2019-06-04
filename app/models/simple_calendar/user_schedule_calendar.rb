@@ -19,15 +19,15 @@ class SimpleCalendar::UserScheduleCalendar < SimpleCalendar::Calendar
     (starting..ending).to_a
   end
   
-  def td_classes_for(day, hour)
-    today = Date.current
-
+  def td_classes_for(day, hour, minutes)
+    time = day + hour.to_i.hours + minutes.to_i.minutes 
     td_class = ['day']
     td_class << "wday-#{day.wday.to_s}"
-    td_class << 'selected' if sorted_events.fetch(day, [])
-                                             .select { |ev| ev.start_hour == hour }
-                                             .any?
-
+    event = sorted_events.fetch(day, [])
+                         .select { |ev| ev.include_time?(time) }
+                         .try(:first)
+    td_class << 'selected' if event
+    td_class << 'first' if event && event.start_time == time
     td_class
   end
   

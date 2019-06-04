@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190530151905) do
+ActiveRecord::Schema.define(version: 20190603130144) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -380,6 +380,7 @@ ActiveRecord::Schema.define(version: 20190530151905) do
     t.datetime "activated_at"
     t.string "phone"
     t.boolean "phone_verified", default: false
+    t.integer "lesson_duration", default: 60
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
   end

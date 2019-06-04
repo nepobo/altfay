@@ -204,6 +204,7 @@ en:
       image_url: Profile Image URL
       subtitle: Update your Account Info
       title: Account Info
+      schedule: Schedule
     delete:
       button: Yes, I would like to delete my account.
       disclaimer: If you choose to delete your account, it will <b>NOT</b> be recoverable. All information regarding your account, including settings, rooms, and recording will be removed.
@@ -219,6 +220,10 @@ en:
       old: Old Password
       subtitle: Change your Password
       title: Password
+    schedule:
+      lesson_duration: Lesson duration
+      subtitle: Schedule Settings
+      minutes: minutes
     title: Settings
   signup:
     password_confirm: Password Confirmation

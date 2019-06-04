@@ -7,10 +7,10 @@
     <%= link_to t('simple_calendar.next', default: 'Next'), calendar.url_for_next_view %>
   </div>
 
-  <table class="table table-striped" id="userSchedule">
+  <table class="table table-striped" id="userSchedule" >
     <thead>
       <tr>
-        <th style="width: 10%;"></th>
+        <th style="width: 5%;" colspan="2"></th>
         <% date_range.slice(0, 7).each do |day| %>
           <th><%= t('date.abbr_day_names')[day.wday] %>, <small><%= l(day, format: "%d %b") %></small></th>
         <% end %>
@@ -20,14 +20,26 @@
     <tbody>
       <% date_range.each_slice(7) do |week| %>
         <% (8..20).each do |hour| %>
-          <tr>
-            <td class="hour"><%= [hour, "00"].join(".") %></td>
-            <% week.each do |day| %>
-              <% s_item = sorted_events.fetch(day, []).select { |ev| ev.start_hour == hour }.try(:first) %>
-              <%= content_tag :td, class: calendar.td_classes_for(day, hour), data: {hour: hour, day: day, id: s_item.try(:id)} do %>
+          <% ["00", "15", "30", "45"].each_with_index do |minutes, index| %>
+            <tr>
+              <% if index.zero? %>
+                <td class="hour" rowspan="4"><%= hour %></td>
               <% end %>
-            <% end %>
-          </tr>
+              <td class="minutes"><%= minutes %></td>
+              <% week.each do |day| %>
+                <% time = day + hour.to_i.hour + minutes.to_i.minutes %>
+                <% s_item = sorted_events.fetch(day, []).select { |ev| ev.include_time?(time) }.try(:first) %>
+                <%= content_tag :td, class: calendar.td_classes_for(day, hour, minutes), data: {hour: hour, day: day, minutes: minutes, id: s_item.try(:id)} do %>
+                  <% if s_item && s_item.start_time == time %>
+                    <%#= [s_item.start_time.strftime("%k.%M"), s_item.end_time.strftime("%k.%M")].join("-")  %> 
+                    <button type="button" class="close" data-id=<%= s_item.try(:id) %>>
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  <% end %>
+                <% end %>
+              <% end %>
+            </tr>
+          <% end %>
         <% end %>
       <% end %>
     </tbody>

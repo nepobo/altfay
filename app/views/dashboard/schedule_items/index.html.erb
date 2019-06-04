@@ -4,9 +4,9 @@
       <div class="col-md-12">
         <h1><%= t("schedule.schedule") %></h1>
         <p><%= t("schedule.tip") %></p>
-        <%= SimpleCalendar::UserScheduleCalendar.new(self, {events: @schedule_items}).render do |date| %>
-          <%= date %>
-        <% end %>
+        <div id="schedule">
+          <%= render partial: 'schedule_items', locals: {schedule_items: @schedule_items} %>
+        </div>  
       </div>  
     </div>  
   </div> 
