@@ -1,1 +1,5 @@
-$("#schedule").html("<%= escape_javascript render(partial: "schedule_items", locals: {schedule_items: @schedule_items}) %>");
+<% if @schedule_item.errors.messages.empty? %>
+  $("#schedule").html("<%= escape_javascript render(partial: 'schedule_items', locals: {schedule_items: @schedule_items}) %>");
+<% else %>
+  swal("<%= t("schedule.create.error") %>", "<%= t("schedule.create.error_message") %>", "error");
+<% end %>

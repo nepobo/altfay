@@ -3,7 +3,7 @@ $(document).on('turbolinks:load', function(){
   var action = $("body").data('action');
 
   if(controller == "dashboard/schedule_items" && action == "index"){
-    $(document).on("click" , "#userSchedule td", function(e) {
+    $("#schedule").on("click" , "table#userSchedule td", function(e) {
       e.preventDefault();
       var day = $(this).data("day");
       var hour = $(this).data("hour");
@@ -16,7 +16,7 @@ $(document).on('turbolinks:load', function(){
       }  
     });
     
-    $(document).on("click" , "#userSchedule button.close", function(e) {
+    $("#schedule").on("click" , "table#userSchedule button.close", function(e) {
       e.preventDefault();
       var itemId = $(this).attr("data-id");
       send_delete_schedule_item_request(itemId)

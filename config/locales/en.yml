@@ -269,6 +269,11 @@ en:
   schedule:
     schedule: Schedule
     tip: Specify hours accessible for records
+    create:
+      error_message: Unable to create the lesson
+      error: Error
+    destroy:
+      error_message: Unable to remove the lesson  
   frontend:
     header:
       login: Login

@@ -18,4 +18,5 @@
 //= require cleave.min
 //= require cleave-phone.ru
 //= require moment
+//= require sweetalert
 //= require_tree ./dashboard

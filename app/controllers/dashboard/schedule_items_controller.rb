@@ -12,16 +12,16 @@ class Dashboard::ScheduleItemsController < DashboardController
     end_time = start_time + current_user.lesson_duration.minutes
     @schedule_item = current_user.schedule_items.new(start_time: start_time, end_time: end_time)
     @schedule_item.save
-    @schedule_items = find_schedule_items
+    @schedule_items = @schedule_item.errors.messages.empty? ? find_schedule_items : []
     respond_to do |format|
       format.js
     end
   end
   
   def destroy
-    @schedule_item = current_user.schedule_items.find_by_id params[:schedule_item_id]
-    @schedule_item.destroy if @schedule_item
-    @schedule_items = find_schedule_items
+    schedule_item = current_user.schedule_items.find_by_id params[:schedule_item_id]
+    @success = schedule_item && schedule_item.destroy
+    @schedule_items = @success ? find_schedule_items : []
     respond_to do |format|
       format.js
     end

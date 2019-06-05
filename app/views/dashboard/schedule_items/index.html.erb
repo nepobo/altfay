@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-md-12">
         <h1><%= t("schedule.schedule") %></h1>
-        <p><%= t("schedule.tip") %></p>
+        <p><%= raw t("schedule.tip", minutes: current_user.lesson_duration, url: ("<a href=#{dashboard_update_user_path(current_user, setting: :schedule)}>настройках</a>").html_safe) %></p>
         <div id="schedule">
           <%= render partial: 'schedule_items', locals: {schedule_items: @schedule_items} %>
         </div>  
