@@ -18,7 +18,9 @@ $(document).on('turbolinks:load', function(){
     });
     
     $("#schedule").on("click" , "table#userSchedule button.close", function(e) {
-      e.preventDefault();
+      //e.preventDefault();
+      if ($(this).hasClass('disabled')) { return false };
+      $(this).addClass('disabled');
       var itemId = $(this).attr("data-id");
       send_delete_schedule_item_request(itemId)
     });

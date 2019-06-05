@@ -58,6 +58,12 @@
        &.hour {
          font-size: 14px;
        }
+       &.selected {
+         button {
+           font-size: 21px;
+           margin-right: 5px;
+         }
+       }
      }
   }
 }   
