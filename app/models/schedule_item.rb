@@ -16,8 +16,7 @@ class ScheduleItem < ApplicationRecord
   private 
   
     def time_is_free
-      items = ScheduleItem.where(start_time: (self.start_time...self.end_time))
-      puts items
+      items = ScheduleItem.where(user_id: user.id, start_time: (self.start_time...self.end_time))
       return if items.empty?
       errors.add(:start_time, "This time is busy.")                      
     end  
