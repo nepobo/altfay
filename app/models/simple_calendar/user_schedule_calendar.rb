@@ -28,6 +28,7 @@ class SimpleCalendar::UserScheduleCalendar < SimpleCalendar::Calendar
                          .try(:first)
     td_class << 'selected' if event
     td_class << 'first' if event && event.start_time == time
+    td_class << 'disabled' if day < Date.current
     td_class
   end
   

@@ -5,6 +5,7 @@ $(document).on('turbolinks:load', function(){
   if(controller == "dashboard/schedule_items" && action == "index"){
     $("#schedule").on("click" , "table#userSchedule td", function(e) {
       e.preventDefault();
+      if ($(this).hasClass('disabled')) { return false };
       var day = $(this).data("day");
       var hour = $(this).data("hour");
       var minutes = $(this).data("minutes");

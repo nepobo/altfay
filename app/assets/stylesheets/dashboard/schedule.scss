@@ -21,7 +21,7 @@
     vertical-align: middle;
     font-size: 24px;
   }
-  td:not(.hour):not(.minutes):not(.selected):hover {
+  td:not(.hour):not(.minutes):not(.selected):not(.disabled):hover {
     cursor: pointer;
   }
   td.selected {
@@ -34,6 +34,19 @@
     }
     &:hover {
       cursor: default;
+    }
+  }
+  td.disabled {
+    &:hover {
+      cursor: default;
+    }
+    background-color: #EFEFEF;
+    &.selected {
+      background-color: #84B3F6;
+      border-top: 1px solid #84B3F6;
+    }
+    button {
+      display: none;
     }
   }
 }
