@@ -27,15 +27,24 @@
   td.selected {
     color: #fff;
     background-color: #467fcf;
-    border-top: none;
+    border-top: 1px solid #467fcf;
     border-bottom: none;
     &.first {
-      border-top-color: #dddddd;
-      border-top-style: solid;
-      border-top-width: 1px;
+      border-top: 1px solid #dddddd;
     }
     &:hover {
       cursor: default;
     }
   }
 }
+
+@media (max-width: 430px) {
+  .simple-calendar.user-schedule {
+     td {
+       padding: 4px 1px;  
+       &.hour {
+         font-size: 14px;
+       }
+     }
+  }
+}   
