@@ -12,6 +12,11 @@ class ScheduleItem < ApplicationRecord
   def include_time?(time)
     time >= self.start_time && time < self.end_time
   end
+  
+  def duration
+    #in minutes
+    (self.end_time - self.start_time) / 60
+  end  
     
   private 
   

@@ -74,4 +74,19 @@ form#lesson-duration-form {
        }
      }
   }
-}   
+} 
+
+@media (max-width: 991px) {
+  .simple-calendar.user-schedule {
+     td {
+       &.selected {
+         button {
+           font-size: 18px;
+         }
+       }
+       span.lesson-duration {
+         font-size: 12px;
+       }
+     }
+  }
+} 

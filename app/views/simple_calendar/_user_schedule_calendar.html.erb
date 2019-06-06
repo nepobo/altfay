@@ -31,8 +31,11 @@
                   <% time = day + hour.to_i.hour + minutes.to_i.minutes %>
                   <% s_item = sorted_events.fetch(day, []).select { |ev| ev.include_time?(time) }.try(:first) %>
                   <%= content_tag :td, class: calendar.td_classes_for(day, hour, minutes), data: {hour: hour, day: day, minutes: minutes, id: s_item.try(:id)} do %>
+                    <% if s_item && time == s_item.end_time - 15.minutes && s_item.duration > 15 %> 
+                      <span class="lesson-duration"><%= s_item.end_time.strftime("%k.%M") %></span>
+                    <% end %>
                     <% if s_item && s_item.start_time == time %>
-                      <%#= [s_item.start_time.strftime("%k.%M"), s_item.end_time.strftime("%k.%M")].join("-")  %> 
+                      <span class="lesson-duration"><%= s_item.start_time.strftime("%k.%M") %></span>
                       <button type="button" class="close" data-id=<%= s_item.try(:id) %>>
                         <span aria-hidden="true">×</span>
                       </button>
