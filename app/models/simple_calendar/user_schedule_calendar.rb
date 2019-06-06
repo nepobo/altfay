@@ -29,6 +29,7 @@ class SimpleCalendar::UserScheduleCalendar < SimpleCalendar::Calendar
     td_class << 'selected' if event
     td_class << 'first' if event && event.start_time == time
     td_class << 'disabled' if day < Date.current
+    td_class << 'hour-end' if minutes.to_i == 45
     td_class
   end
   

@@ -26,7 +26,7 @@
                 <% if index.zero? %>
                   <td class="hour" rowspan="4"><%= hour %></td>
                 <% end %>
-                <td class="minutes"><%= minutes %></td>
+                <td class="<%= minutes == "45" ? "minutes hour-end" : "minutes" %>" ><%= minutes %></td>
                 <% week.each do |day| %>
                   <% time = day + hour.to_i.hour + minutes.to_i.minutes %>
                   <% s_item = sorted_events.fetch(day, []).select { |ev| ev.include_time?(time) }.try(:first) %>
