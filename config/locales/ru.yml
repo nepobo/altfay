@@ -212,7 +212,7 @@ ru:
       subtitle: Изменить пароль
       title: Пароль
     schedule:
-      lesson_duration: Длительность урока
+      lesson_duration: Длительность занятия
       subtitle: Изменить настройки расписания 
       minutes: минут
     title: Настройки
@@ -263,7 +263,9 @@ ru:
       error_message: Невозможно добавить занятие. Попробуйте выбрать другое время, чтобы избежать наложения занятий. 
       error: Ошибка
     destroy:
-      error_message: Невозможно удалить зянятие  
+      error_message: Невозможно удалить зянятие
+    update_lesson_duration:
+      error_message: Невозможно изменить длительность занятия  
   frontend:
     header:
       login: Войти

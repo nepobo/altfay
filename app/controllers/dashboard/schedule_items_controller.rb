@@ -25,7 +25,17 @@ class Dashboard::ScheduleItemsController < DashboardController
     respond_to do |format|
       format.js
     end
-  end    
+  end
+  
+  def set_lesson_duration
+    respond_to do |format|
+      if current_user.update_attributes(lesson_duration: params[:duration])
+        format.json { render json: {success: true} , status: :ok }
+      else
+        format.json { render json: {success: false, error_message: t("schedule.update_lesson_duration.error_message")}, status: :unprocessable_entity }
+      end
+    end
+  end  
 
   private
 

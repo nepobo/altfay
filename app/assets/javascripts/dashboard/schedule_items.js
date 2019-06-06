@@ -24,6 +24,22 @@ $(document).on('turbolinks:load', function(){
       var itemId = $(this).attr("data-id");
       send_delete_schedule_item_request(itemId)
     });
+    
+    $("#user_lesson_duration").on("change", function(e) {
+      var duration = this.value;
+      var form = this.closest("form");
+      $.ajax({
+        url: $("form").attr("action"),
+        type: 'POST',
+        data: {duration: duration},
+        dataType: 'json',
+        headers: {
+          'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+        }
+      })
+      .done(function(data) { return true })
+      .fail(function(data) { swal("", data.error_message, "error") })
+    })
   }  
 });  
 

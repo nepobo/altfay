@@ -51,6 +51,14 @@
   }
 }
 
+form#lesson-duration-form {
+  .form-group {
+    label, div {
+      display: inline-block;
+    }
+  }  
+}
+
 @media (max-width: 430px) {
   .simple-calendar.user-schedule {
      td {

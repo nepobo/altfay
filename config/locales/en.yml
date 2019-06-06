@@ -273,7 +273,9 @@ en:
       error_message: Unable to create the lesson
       error: Error
     destroy:
-      error_message: Unable to remove the lesson  
+      error_message: Unable to remove the lesson
+    update_lesson_duration:
+      error_message: Unable to update lesson duration   
   frontend:
     header:
       login: Login

@@ -56,7 +56,8 @@ Rails.application.routes.draw do
       get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
       post '/:user_uid/schedule', to: 'schedule_items#create'
       delete '/:user_uid/schedule', to: 'schedule_items#destroy'
-      
+      post '/:user_uid/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
+        
       get '/:user_uid/pages', to: 'pages#index', as: :user_pages                                         
     end
 
