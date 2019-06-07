@@ -20,21 +20,21 @@
       height: 10px;
       line-height: 10px;
       &.hour-end {
-        border-bottom: 2px solid #dddddd;
+        border-bottom: 1px solid #dddddd;
       }
     }
     &.minutes {
       width: 5%;
       border-bottom: 1px solid #dddddd;
       &.hour-end {
-        border-bottom: 2px solid #dddddd;
+        border-bottom: 1px solid #dddddd;
       }
     }
     &.hour {
       vertical-align: middle;
       font-size: 24px;
       width: 5%;
-      border-bottom: 2px solid #dddddd;
+      border-bottom: 1px solid #dddddd;
     }
     &.selected {
       color: #fff;
