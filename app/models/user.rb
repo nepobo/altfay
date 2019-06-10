@@ -35,6 +35,8 @@ class User < ApplicationRecord
   # Bypass validation if omniauth
   validates :accepted_terms, acceptance: true,
                              unless: -> { !greenlight_account? || !Rails.configuration.terms }
+                               
+  mount_uploader :avatar, AvatarUploader                             
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)

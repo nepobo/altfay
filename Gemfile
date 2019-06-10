@@ -66,6 +66,10 @@ gem "simple_calendar", "~> 2.0"
 gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 
+#files upload
+gem 'carrierwave'
+gem 'mini_magick'
+
 # For detecting the users preferred language.
 gem 'http_accept_language'
 
