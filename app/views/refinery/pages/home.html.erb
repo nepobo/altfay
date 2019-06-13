@@ -1,1 +1,5 @@
-<%= render '/refinery/content_page' %>
+<% if personal_page.present? %>
+  <%= render 'personal_pages/page' %>
+<% else %>  
+  <%= render '/refinery/content_page' %>
+<% end %>

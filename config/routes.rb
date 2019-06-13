@@ -1,6 +1,11 @@
 # frozen_string_literal: true
+require 'trainer_constraint'
 
 Rails.application.routes.draw do
+  
+  constraints subdomain: 'www' do
+    get ':any', to: redirect(subdomain: nil, path: '/%{any}'), any: /.*/
+  end
 
   ActiveAdmin.routes(self)
   
@@ -87,7 +92,6 @@ Rails.application.routes.draw do
     
     root to: 'main#index'
   end
-    
-  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
-    
+      
+  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path 
 end

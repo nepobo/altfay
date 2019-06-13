@@ -3,7 +3,7 @@ require 'bigbluebutton_api'
 class DashboardController < ApplicationController
   before_action :migration_error?
   #before_action :set_locale, if: :current_user
-  before_action :set_user_domain
+  #before_action :set_user_domain
   before_action :ensure_user_activated?, if: :current_user
 
   # Force SSL for loadbalancer configurations.
@@ -89,14 +89,14 @@ class DashboardController < ApplicationController
     end
   end
 
-  def set_user_domain
-    @user_domain = if Rails.env.test? || !Rails.configuration.loadbalanced_configuration
-      "greenlight"
-    else
-      parse_user_domain(request.host)
-    end
-  end
-  helper_method :set_user_domain
+  #def set_user_domain
+  #  @user_domain = if Rails.env.test? || !Rails.configuration.loadbalanced_configuration
+  #    "greenlight"
+  #  else
+  #    parse_user_domain(request.host)
+  #  end
+  #end
+  #helper_method :set_user_domain
   
   def ensure_user_activated?
     return if current_user.activated?

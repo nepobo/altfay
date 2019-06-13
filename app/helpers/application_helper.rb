@@ -83,4 +83,8 @@ module ApplicationHelper
   def is_home_page(page)
     page && page.link_url == "/"
   end
+  
+  def personal_page
+    @personal_page ||= PersonalPage.find_by_subdomain(request.subdomain)
+  end  
 end
