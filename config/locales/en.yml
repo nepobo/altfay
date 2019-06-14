@@ -68,6 +68,7 @@ en:
       schedule: Schedule
       rooms: Rooms
       pages: Pages
+      personal_page: Personal Page
   home_room: Home Room
   info_update_success: Information successfully updated.
   invalid_user: Login failed due to user not found. Are you sure the email account is correct?

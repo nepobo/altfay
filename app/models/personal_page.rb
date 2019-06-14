@@ -8,4 +8,6 @@ class PersonalPage < ApplicationRecord
   validates :subdomain, presence: true, uniqueness: true
   validates :subdomain, format: /\A[a-z]+[a-z\d\-]*\z/
   validates :subdomain, exclusion: { in: RESERVED_DOMAINS, message: 'That subdomain is not available. Please choose another.' }
+  
+  mount_uploader :user_avatar, PersonalPageAvatarUploader 
 end

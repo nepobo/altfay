@@ -67,6 +67,7 @@ ru:
       schedule: Расписание
       rooms: Комнаты
       pages: Страницы
+      personal_page: Персональная страница
   home_room: Домашняя комната
   info_update_success: Информация успешно обновлена.
   invalid_user: Пользователь с таким email не найден

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190613155109) do
+ActiveRecord::Schema.define(version: 20190614074551) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -29,6 +29,10 @@ ActiveRecord::Schema.define(version: 20190613155109) do
   create_table "personal_pages", force: :cascade do |t|
     t.integer "user_id"
     t.string "subdomain"
+    t.string "user_avatar"
+    t.boolean "published"
+    t.text "short_description"
+    t.text "description"
     t.index ["user_id"], name: "index_personal_pages_on_user_id"
   end
 
