@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-require 'trainer_constraint'
 
 Rails.application.routes.draw do
   
@@ -90,8 +89,8 @@ Rails.application.routes.draw do
       end
     end
     
-    root to: 'main#index'
+    root to: 'main#index', as: :root
   end
       
-  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path 
+  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
 end

@@ -4,12 +4,12 @@
       <div class="phone-login pull-right">
           <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
           <% if current_user %>
-            <%= link_to current_user.name, "/dashboard" %>
+            <%= link_to current_user.name, main_app.dashboard_root_url(subdomain: false) %>
           <% else %>
-            <%= link_to "/dashboard/login" do %>
+            <%= link_to main_app.dashboard_login_url(subdomain: false) do %>
               <i class="fa fa-sign-in"></i> <%= t('frontend.header.login') %>
             <% end %>  
-            <%= link_to "/dashboard/signup" do %>
+            <%= link_to main_app.dashboard_signup_url(subdomain: false) do %>
               <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
             <% end %>
           <% end %>   
