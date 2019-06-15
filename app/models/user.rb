@@ -25,9 +25,9 @@ class User < ApplicationRecord
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 
   validates :name, length: { maximum: 256 }, presence: true
-  validates :phone, presence: true
-  validates :email, length: { maximum: 256 }, allow_blank: true,
-                    uniqueness: { case_sensitive: false, scope: :provider },
+  validates :phone, :email, presence: true
+  validates :email, length: { maximum: 256 },
+                    uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
   validates :phone, phone: { possible: true, types: :mobile }
 

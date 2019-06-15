@@ -5,6 +5,12 @@ ru:
     attributes:
       user:
         accepted_terms: "Условия и положения."
+      personal_page:
+        subdomain: Субдомен
+        user_avatar: Аватар
+        published: Страница опубликована
+        short_description: Краткое описание
+        description: Описание
   bigbluebutton: BigBlueButton
   altfay: Altfay
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
@@ -251,7 +257,29 @@ ru:
     seconds: секунд
   simple_calendar:
     previous: << Пред.
-    next: След.>>  
+    next: След.>> 
+  personal_page:
+    attributes:
+      subdomain: Субдомен
+      published: Показывать страницу
+      user_avatar: Аватар
+      description: Описание
+      short_description: Краткое описание
+    title: Настройки персональной страницы
+    subdomain:
+      title: Основные настройки
+      subtitle: Обновить основные данные персональной страницы
+    short_description: 
+      title: Краткое описание
+      subtitle: Изменить краткое описание
+    description:
+      title: Описание
+      subtitle: Изменить описание
+    preview: Посмотреть страницу  
+    error_messages:
+      subdomain_exclusion: не доступен, пожалуйста, укажите другой
+    successfully_updated: Настройки страницы успешно изменены
+    unable_to_update: Ошибка при изменении настройки страницы
   active_admin:
     header:
       back_to_site: Вернуться на сайт

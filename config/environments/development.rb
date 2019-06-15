@@ -76,5 +76,5 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
   
-  config.cms_url ="http://localhost:5000"
+  config.host = "altfay.local"
 end
