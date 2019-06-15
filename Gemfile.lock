@@ -165,6 +165,8 @@ GEM
       mime-types (>= 1.16)
     childprocess (1.0.1)
       rake (< 13.0)
+    ckeditor (5.0.0)
+      orm_adapter (~> 0.5.0)
     coderay (1.1.2)
     coffee-rails (4.2.2)
       coffee-script (>= 2.2.0)
@@ -635,6 +637,7 @@ DEPENDENCIES
   capistrano3-puma
   capybara (~> 2.13)
   carrierwave
+  ckeditor
   coffee-rails (~> 4.2)
   coveralls
   dotenv-rails
