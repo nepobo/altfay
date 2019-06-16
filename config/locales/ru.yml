@@ -280,6 +280,11 @@ ru:
       subdomain_exclusion: не доступен, пожалуйста, укажите другой
     successfully_updated: Настройки страницы успешно изменены
     unable_to_update: Ошибка при изменении настройки страницы
+    frontend:
+      tabs:
+        description: Обо мне
+        files: Файлы
+        schedule: Расписание
   active_admin:
     header:
       back_to_site: Вернуться на сайт

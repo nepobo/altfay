@@ -32,4 +32,5 @@
 //= require frontend/waypoints.min
 //= require frontend/wow
 //= require frontend/jquery.fitvids
+//= require frontend/product
 //= require frontend/custom
