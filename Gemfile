@@ -71,6 +71,8 @@ gem 'ckeditor', github: 'galetahub/ckeditor'
 gem 'carrierwave'
 gem 'mini_magick'
 
+gem 'translit'
+
 # For detecting the users preferred language.
 gem 'http_accept_language'
 

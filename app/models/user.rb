@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'bbb_api'
+require 'translit'
 
 class User < ApplicationRecord
   rolify
@@ -254,6 +255,7 @@ class User < ApplicationRecord
   end
   
   def initialize_personal_page
-    create_personal_page(subdomain: self.name.downcase.gsub(" ", ""))
+    subdomain = Translit.convert(self.name.downcase.gsub(" ", ""), :english)
+    create_personal_page(subdomain: subdomain)
   end  
 end
