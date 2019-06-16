@@ -1,6 +1,13 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  
+  mount Ckeditor::Engine => '/ckeditor'
+  
+  # Redirect www to root
+  constraints subdomain: 'www' do
+    get ':any', to: redirect(subdomain: nil, path: '/%{any}'), any: /.*/
+  end
 
   ActiveAdmin.routes(self)
   
@@ -58,7 +65,8 @@ Rails.application.routes.draw do
       delete '/:user_uid/schedule', to: 'schedule_items#destroy'
       post '/:user_uid/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
         
-      get '/:user_uid/pages', to: 'pages#index', as: :user_pages                                         
+      get '/:user_uid/personal_page', to: 'personal_pages#edit', as: :edit_personal_page
+      put '/:user_uid/personal_page', to: 'personal_pages#update', as: :update_personal_page                                         
     end
 
     # Handles Omniauth authentication.
@@ -85,9 +93,8 @@ Rails.application.routes.draw do
       end
     end
     
-    root to: 'main#index'
+    root to: 'main#index', as: :root
   end
-    
+      
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
-    
 end

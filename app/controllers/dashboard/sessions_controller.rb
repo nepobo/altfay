@@ -11,12 +11,12 @@ class Dashboard::SessionsController < DashboardController
   # GET /users/logout
   def destroy
     logout
-    redirect_to after_logout_url
+    redirect_to refinery.root_url
   end
 
   # POST /users/login
   def create
-    user = User.find_by(email: session_params[:email], provider: @user_domain)
+    user = User.find_by(email: session_params[:email])
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_user")) && return unless user
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_login_method")) && return unless user.greenlight_account?
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,

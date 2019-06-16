@@ -18,11 +18,11 @@
               <i class="fe fe-calendar"></i> <%= t("header.dropdown.schedule") %>
             <% end %>
           </li>
-          <!--<li class="nav-item">
-            <%#= active_link_to dashboard_user_pages_path(current_user), class: "nav-link" do %>
-              <i class="fe fe-book"></i> <%#= t("header.dropdown.pages") %>
-            <%# end %>
-          </li> -->
+          <li class="nav-item">
+            <%= active_link_to dashboard_edit_personal_page_path(current_user), class: "nav-link" do %>
+              <i class="fe fe-book"></i> <%= t("header.dropdown.personal_page") %>
+            <% end %>
+          </li>
         </ul>
       </div>
     </div>

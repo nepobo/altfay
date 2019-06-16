@@ -1,5 +1,5 @@
 //Gallaxy v1.3.0
-$(document).on('turbolinks:load', function(){
+jQuery(document).ready(function () {
 
     jQuery('body').css('overflowY','hidden');
         jQuery.waitForImages.hasImgProperties = ['background','backgroundImage'];
@@ -317,7 +317,7 @@ $('.bxslider').bxSlider({
 
 
 
-$(document).on('turbolinks:load', function(){
+jQuery(document).ready(function (){
 		$("a[rel^='prettyPhoto']").prettyPhoto({
 			animation_speed: 'fast', /* fast/slow/normal */
 			slideshow: 5000, /* false OR interval time in ms */
@@ -408,7 +408,7 @@ $(document).on('turbolinks:load', function(){
 /*	Hover Overlay
 /*----------------------------------------------------*/
 
-$(document).on('turbolinks:load', function(){
+jQuery(document).ready(function () {
 	
 	jQuery('.portfolio-item').hover(function () {
 			jQuery(this).find( '.portfolio-item-hover' ).animate({
@@ -526,7 +526,7 @@ $(document).on('turbolinks:load', function(){
 /*	Sticky Menu
 /*----------------------------------------------------*/
 
-	$(document).on('turbolinks:load', function(){
+	jQuery(document).ready(function () {
 		jQuery(".main-header").sticky({topSpacing:0});
 	});
 
@@ -569,9 +569,6 @@ $(document).on('turbolinks:load', function(){
 		limit: 1,
 		autoRefresh: false
 	});
-
-
-
 
 
 /*----------------------------------------------------*/
@@ -691,7 +688,7 @@ $("#contact").submit(function (e) {
     e.preventDefault();
     var name = $("#name").val();
     var email = $("#email").val();
-	var subject = $("#subject").val();
+	  var subject = $("#subject").val();
     var text = $("#text").val();
     var dataString = 'name=' + name + '&email=' + email + '&subject=' + subject + '&text=' + text;
 	

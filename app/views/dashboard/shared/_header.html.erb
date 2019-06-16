@@ -36,16 +36,8 @@
 						</div>
 					</div>
         <% else %>
-          <% allow_greenlight_accounts = allow_greenlight_accounts? %>
-          <% if Rails.configuration.omniauth_ldap %>
-            <%= link_to t("login"), omniauth_login_url(:ldap), :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button" %>
-          <% elsif allow_greenlight_accounts %>
-            <%= link_to t("login"), dashboard_login_path, :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button"%>
-          <% else %>
-            <%= link_to t("login"), omniauth_login_url(:bn_launcher), :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button" %>
-          <% end %>
-
-          <% if allow_user_signup? && allow_greenlight_accounts %>
+          <%= link_to t("login"), dashboard_login_path, :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button"%>
+          <% if allow_user_signup? %>
             <%= link_to t("signup.title"), dashboard_signup_path, :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button" %>
           <% end %>
 

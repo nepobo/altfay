@@ -5,6 +5,12 @@ ru:
     attributes:
       user:
         accepted_terms: "Условия и положения."
+      personal_page:
+        subdomain: Субдомен
+        user_avatar: Аватар
+        published: Страница опубликована
+        short_description: Краткое описание
+        description: Описание
   bigbluebutton: BigBlueButton
   altfay: Altfay
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
@@ -67,8 +73,10 @@ ru:
       schedule: Расписание
       rooms: Комнаты
       pages: Страницы
+      personal_page: Персональная страница
   home_room: Домашняя комната
   info_update_success: Информация успешно обновлена.
+  invalid_user: Пользователь с таким email не найден
   invalid_credentials: "Не удалось войти из-за некорректных учетных данных. Вы уверены в правильности их ввода?"
   invalid_login_method: Не удалось войти из-за несоответствия аккаунта. Вам необходимо выполнить вход с использованием omniauth.
   invite_message: "Для приглашения на встречу отправьте следующую ссылку:"
@@ -249,7 +257,34 @@ ru:
     seconds: секунд
   simple_calendar:
     previous: << Пред.
-    next: След.>>  
+    next: След.>> 
+  personal_page:
+    attributes:
+      subdomain: Субдомен
+      published: Показывать страницу
+      user_avatar: Аватар
+      description: Описание
+      short_description: Краткое описание
+    title: Настройки персональной страницы
+    subdomain:
+      title: Основные настройки
+      subtitle: Обновить основные настройки
+    short_description: 
+      title: Краткое описание
+      subtitle: Изменить краткое описание
+    description:
+      title: Описание
+      subtitle: Изменить описание
+    preview: Посмотреть страницу  
+    error_messages:
+      subdomain_exclusion: не доступен, пожалуйста, укажите другой
+    successfully_updated: Настройки страницы успешно изменены
+    unable_to_update: Ошибка при изменении настройки страницы
+    frontend:
+      tabs:
+        description: Обо мне
+        files: Файлы
+        schedule: Расписание
   active_admin:
     header:
       back_to_site: Вернуться на сайт
@@ -271,6 +306,7 @@ ru:
       login: Войти
       registration: Регистрация
       hi: Привет, %{name}
+      edit_personal_page: Редактировать страницу
     footer:
       about: О нас
       twitter: Twitter

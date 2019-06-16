@@ -1,0 +1,125 @@
+<% user = personal_page.try(:owner) %>
+
+<div class="breadcrumb-wrapper">
+  <div class="pattern-overlay">
+      <div class="container">
+          <div class="row">
+              <div class="col-lg-6 col-md-6 col-xs-12 col-sm-6">
+                  <h2 class="title"><%= user.name %></h2>
+              </div>
+              <div class="col-lg-6 col-md-6 col-xs-12 col-sm-6">
+                  <div class="breadcrumbs pull-right">
+                    <ul>
+                      <li><%= link_to t('frontend.main_page_title'), refinery.root_url(subdomain: false) %></li>
+                      <li><%= user.name %></li>
+                    </ul>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!--<div class="slogan margin-bottom100">
+  <div class="pattern-overlay">
+      <div class="container">
+          <div class="row">
+              <div class="slogan-content">
+                  <div class="col-lg-9 col-md-9">
+                     <h2 class="slogan-title">Found a reason to work with me? Lets's start!</h2>
+                  </div>
+                  <div class="col-lg-3 col-md-3">
+                      <div class="get-started">
+                        <a class="btn-special btn-grey pull-right" href="#">BUY NOW</a>
+                      </div>
+                  </div>
+                  <div class="clearfix"></div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div> -->
+
+<div class="content-about margin-top60">
+    <div class="container">
+        <div class="row">
+            <div class="posts-block col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="team-member">
+                    <div class="team-member-holder">
+                        <div class="team-member-image">
+                            <%= image_tag user.avatar.url, alt: user.name %>
+                            <!--<div class="team-member-links">
+                                <div class="team-member-links-list">
+                                    <a target="_blank" class="facebook team-member-links-item" href="#"><i class="fa fa-facebook"></i></a>
+                                    <a target="_blank" class="twitter team-member-links-item" href="#"><i class="fa fa-twitter"></i></a>
+                                    <a target="_blank" class="linkedin team-member-links-item" href="#"><i class="fa fa-linkedin"></i></a>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Left Section End -->
+            <!-- welcome Section Start -->
+            <div class="welcome col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                <h2 class="shorter"><%= user.name %></h2>
+                <h4 class="color">Психолог</h4>
+                <!--<div class="star-divider star-divider-small">
+                    <div class="star-divider-icon">
+                        <i class=" fa fa-star"></i>
+                    </div>
+                </div>-->
+                <div>
+                  <%= raw personal_page.short_description %>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--<div class="star">
+  <div class="container">
+      <div class="row text-center">
+          <div class="col-md-6 col-md-offset-3">
+              <div class="star-divider margin-topminus30">
+                  <div class="star-divider-icon">
+                      <i class=" fa fa-star"></i>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div> -->
+
+<div class="container">
+  <div class="row margin-bottom60">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <!-- Tabs -->
+        <div class="widget tabs animate_afc animate_start">
+            <div id="horizontal-tabs">
+                <ul class="tabs">
+                    <li id="tab1" class="current"><%= t("personal_page.frontend.tabs.description") %></li>
+                    <li id="tab2"><%= t("personal_page.frontend.tabs.files") %></li>
+                    <li id="tab3"><%= t("personal_page.frontend.tabs.schedule") %></li>
+                </ul>
+                <div class="contents">
+                    <div class="tabscontent" id="content1" style="display: block;">
+                        <%= raw personal_page.description %>
+                    </div>
+                    <div class="tabscontent" id="content2">
+                      <div>
+                        Здесь будет файловый архив      
+                      </div>
+                    </div>
+                    <div class="tabscontent" id="content3">
+                      <div>
+                        Здесь будет расписание тренера    
+                      </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /Tabs -->
+    </div>
+  </div>
+</div>  

@@ -11,22 +11,23 @@ class User < ApplicationRecord
   SMS_PIN_EXPIRATION_IN_MINUTES = 5
 
   attr_accessor :reset_token
+  after_create :initialize_personal_page
   after_create :initialize_main_room
   before_save { email.try(:downcase!) }
   before_save :sanitize_phone
 
   before_destroy :destroy_rooms
 
+  has_one :personal_page
   has_many :rooms
   has_many :pins, dependent: :destroy
   has_many :schedule_items, dependent: :destroy
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 
   validates :name, length: { maximum: 256 }, presence: true
-  validates :provider, presence: true
-  validates :phone, presence: true
-  validates :email, length: { maximum: 256 }, allow_blank: true,
-                    uniqueness: { case_sensitive: false, scope: :provider },
+  validates :phone, :email, presence: true
+  validates :email, length: { maximum: 256 },
+                    uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
   validates :phone, phone: { possible: true, types: :mobile }
 
@@ -251,4 +252,8 @@ class User < ApplicationRecord
     self.main_room = Room.create!(owner: self, name: I18n.t("home_room"))
     save
   end
+  
+  def initialize_personal_page
+    create_personal_page(subdomain: self.name.downcase.gsub(" ", ""))
+  end  
 end

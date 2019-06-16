@@ -1,0 +1,13 @@
+<%= form_for @page, url: dashboard_update_personal_page_path(current_user), method: :put do |f|  %>
+  <%= hidden_field_tag :form, "description" %>
+  <div class="row">  
+    <div class="col-md-12">
+      <div class="form-group mb-0">
+        <%= f.cktext_area :description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.description") %>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <%= f.submit t("update"), class: "btn btn-primary" %>
+  </div>
+<% end %>

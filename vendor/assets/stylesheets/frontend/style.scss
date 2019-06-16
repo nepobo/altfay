@@ -289,7 +289,7 @@ img { max-width: 100% }
 
 .product-lead,
 .breadcrumb-wrapper {
-    background: url(../img/px1.jpg) 50% 0 no-repeat fixed;
+    background:  asset-url("frontend/px1.jpg") 50% 0 no-repeat fixed;
     margin: 0 auto;
     background-position: center center;
     background-size: cover;
@@ -1331,7 +1331,7 @@ ol.commentlist li:first-child {
    ================================================== */
 
 .slogan {
-    background: url(../img/px1.jpg) 50% 0 no-repeat fixed;
+    background:  asset-url("frontend/px1.jpg") 50% 0 no-repeat fixed;
     margin: 0 auto;
     background-position: center center;
     background-size: cover;
@@ -1809,7 +1809,7 @@ a.scrollup:focus i {
 
 .contact-us {
     margin: 15px 0 0;
-    background: url("../img/contact-map.png") no-repeat center bottom;
+    background:  asset-url("frontend/contact-map.png") no-repeat center bottom;
 }
 
 .business-hour i { margin-right: 5px }

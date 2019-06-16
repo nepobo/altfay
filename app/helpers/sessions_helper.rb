@@ -34,14 +34,6 @@ module SessionsHelper
     session.delete(:user_id) if current_user
   end
   
-  def after_logout_url
-    #if Rails.env.production?
-    #  app_config.cms_url
-    #else 
-    dashboard_login_url
-    #end    
-  end  
-
   # Retrieves the current user.
   def current_user
     @current_user ||= User.find_by(id: session[:user_id])

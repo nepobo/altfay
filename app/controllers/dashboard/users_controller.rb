@@ -13,7 +13,7 @@ class Dashboard::UsersController < DashboardController
     return unless Rails.configuration.allow_user_signup
 
     @user = User.new(user_params)
-    @user.provider = @user_domain
+    #@user.provider = @user_domain
 
     # Handle error on user creation.
     render(:new) && return unless @user.save

@@ -4,9 +4,22 @@ require 'bigbluebutton_api'
 class ApplicationController < ActionController::Base
   include SessionsHelper
   
+  before_action :check_subdomain
+  
   protect_from_forgery with: :exception
   
   def admin_access_denied(exception)
     redirect_to dashboard_root_path, alert: exception.message
   end
+  
+  def check_subdomain
+    unless params[:controller] == "refinery/pages" && params[:action] == "home"
+      return if request.subdomain.blank?
+      if params[:controller].include?('refinery')
+        redirect_to refinery.url_for(subdomain: nil)
+      else 
+        redirect_to subdomain: nil
+      end    
+    end  
+  end  
 end

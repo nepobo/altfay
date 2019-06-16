@@ -1,15 +1,27 @@
 <div class="top-bar">
   <div class="slidedown collapse">
     <div class="container">
+      <div class="pull-left">
+        <ul class="social pull-left">
+            <li class="facebook"><a href="#"><i class="fa fa-facebook"></i></a></li>
+            <li class="twitter"><a href="#"><i class="fa fa-twitter"></i></a></li>
+            <li class="dribbble"><a href="#"><i class="fa fa-vk"></i></a></li>
+            <li class="linkedin"><a href="#"><i class="fa fa-linkedin"></i></a></li>
+            <!--<li class="rss"><a href="#"><i class="fa fa-rss"></i></a></li>-->
+        </ul>
+      </div> 
       <div class="phone-login pull-right">
           <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
           <% if current_user %>
-            <%= link_to current_user.name, "/dashboard" %>
+            <% if personal_page && personal_page.owner == current_user %>
+              <%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(current_user, subdomain: false) %>
+            <% end %>
+            <%= link_to current_user.name, main_app.dashboard_root_url(subdomain: false) %>
           <% else %>
-            <%= link_to "/dashboard/login" do %>
+            <%= link_to main_app.dashboard_login_url(subdomain: false) do %>
               <i class="fa fa-sign-in"></i> <%= t('frontend.header.login') %>
             <% end %>  
-            <%= link_to "/dashboard/signup" do %>
+            <%= link_to main_app.dashboard_signup_url(subdomain: false) do %>
               <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
             <% end %>
           <% end %>   
@@ -30,7 +42,7 @@
     <!-- Logo -->
     <div class="logo pull-left">
         <h1>
-          <%= link_to Refinery::Core.site_name, refinery.root_path %>
+          <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false) %>
         </h1>
     </div>
     <!-- /Logo -->

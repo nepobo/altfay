@@ -5,6 +5,12 @@ en:
     attributes:
       user:
         accepted_terms: "Terms and Conditions"
+      personal_page:
+        subdomain: Subdomain
+        user_avatar: Avatar
+        published: Published
+        short_description: Short description
+        description: Description  
   bigbluebutton: BigBlueButton
   altfay: Altfay
   bigbluebutton_exception: Oops, there was an error when starting the meeting!
@@ -68,6 +74,7 @@ en:
       schedule: Schedule
       rooms: Rooms
       pages: Pages
+      personal_page: Personal Page
   home_room: Home Room
   info_update_success: Information successfully updated.
   invalid_user: Login failed due to user not found. Are you sure the email account is correct?
@@ -260,6 +267,33 @@ en:
   simple_calendar:
     previous: Previous
     next: Next
+  personal_page:
+    attributes:
+      subdomain: Subdomain
+      published: Publish page
+      user_avatar: Avatar
+      description: Description
+      short_description: Short description
+    title: Personal page settings
+    subdomain:
+      title: Main settings
+      subtitle: Change main settings
+    short_description: 
+      title: Short description
+      subtitle: Change short description
+    description:
+      title: Description
+      subtitle: Change description
+    preview: View page
+    error_messages:
+      subdomain_exclusion: is not available. Please choose another
+    successfully_updated: Personal page successfully updated
+    unable_to_update: Unable to update the page
+    frontend:
+      tabs:
+        description: About
+        files: Files
+        schedule: Schedule
   active_admin:
     header:
       back_to_site: Back to site
@@ -281,6 +315,7 @@ en:
       login: Login
       registration: Sign Up
       hi: Hi, %{name}
+      edit_personal_page: Edit page
     footer:
       about: About
       twitter: Twitter
