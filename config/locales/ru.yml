@@ -301,6 +301,7 @@ ru:
       login: Войти
       registration: Регистрация
       hi: Привет, %{name}
+      edit_personal_page: Редактировать страницу
     footer:
       about: О нас
       twitter: Twitter

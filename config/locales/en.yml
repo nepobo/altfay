@@ -310,6 +310,7 @@ en:
       login: Login
       registration: Sign Up
       hi: Hi, %{name}
+      edit_personal_page: Edit page
     footer:
       about: About
       twitter: Twitter

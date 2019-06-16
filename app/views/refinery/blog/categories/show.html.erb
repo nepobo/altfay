@@ -2,7 +2,7 @@
 
 <% content_for :breadcrumbs do %>
   <ul>
-    <li><%= link_to t('frontend.main_page_title'), refinery.root_path %></li>
+    <li><%= link_to t('frontend.main_page_title'), refinery.root_url(subdomain: false) %></li>
     <li><%= link_to @page.title, @page.url %></li>
     <li><%= @category.title %></li>
   </ul>

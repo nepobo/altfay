@@ -63,23 +63,15 @@
             <!-- welcome Section Start -->
             <div class="welcome col-lg-8 col-md-8 col-sm-8 col-xs-12">
                 <h2 class="shorter"><%= user.name %></h2>
-                <h4 class="color">Web Designer</h4>
+                <h4 class="color">Психолог</h4>
                 <!--<div class="star-divider star-divider-small">
                     <div class="star-divider-icon">
                         <i class=" fa fa-star"></i>
                     </div>
                 </div>-->
-                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
-                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
-                    when an unknown printer took a galley of type and scrambled it to make a type 
-                    specimen book. 
-                </p>
-                <ul class="list icons list-unstyled">
-                    <li><i class="fa fa-check"></i> Fusce sit amet orci quis arcu vestibulum vestibulum sed ut felis.</li>
-                    <li><i class="fa fa-check"></i> Phasellus in risus quis lectus iaculis vulputate id quis nisl.</li>
-                    <li><i class="fa fa-check"></i> Iaculis vulputate id quis nisl.</li>
-                    <li><i class="fa fa-check"></i> Iaculis vulputate id.</li>
-                </ul>
+                <div>
+                  <%= raw personal_page.short_description %>
+                </div>  
             </div>
         </div>
     </div>
@@ -112,22 +104,17 @@
                 </ul>
                 <div class="contents">
                     <div class="tabscontent" id="content1" style="display: block;">
-                        <p>
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. 
-                        </p>
-                        <p>
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. 
-                        </p>
+                        <%= raw personal_page.description %>
                     </div>
                     <div class="tabscontent" id="content2">
-                        <p>
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. 
-                        </p>
+                      <div>
+                        Здесь будет файловый архив      
+                      </div>
                     </div>
                     <div class="tabscontent" id="content3">
-                        <div>
-                          sds
-                        </div>  
+                      <div>
+                        Здесь будет расписание тренера    
+                      </div>  
                     </div>
                 </div>
             </div>
