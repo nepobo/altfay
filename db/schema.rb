@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190617073710) do
+ActiveRecord::Schema.define(version: 20190617082159) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -49,15 +49,6 @@ ActiveRecord::Schema.define(version: 20190617073710) do
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
     t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
-  end
-
-  create_table "pins", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "code", limit: 5
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "error_message"
-    t.index ["user_id"], name: "index_pins_on_user_id"
   end
 
   create_table "refinery_authentication_devise_roles", force: :cascade do |t|
@@ -348,14 +339,6 @@ ActiveRecord::Schema.define(version: 20190617073710) do
     t.index ["user_id"], name: "index_rooms_on_user_id"
   end
 
-  create_table "schedule_items", force: :cascade do |t|
-    t.integer "user_id"
-    t.datetime "start_time"
-    t.datetime "end_time"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "seo_meta", force: :cascade do |t|
     t.integer "seo_meta_id"
     t.string "seo_meta_type"
@@ -392,6 +375,23 @@ ActiveRecord::Schema.define(version: 20190617073710) do
     t.text "short_description"
     t.text "description"
     t.index ["user_id"], name: "index_user_personal_pages_on_user_id"
+  end
+
+  create_table "user_pins", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "code", limit: 5
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "error_message"
+    t.index ["user_id"], name: "index_user_pins_on_user_id"
+  end
+
+  create_table "user_schedule_items", force: :cascade do |t|
+    t.integer "user_id"
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|

@@ -22,7 +22,7 @@ class User < ApplicationRecord
   has_one :page, class_name: User::PersonalPage
   has_many :rooms
   has_many :pins, dependent: :destroy
-  has_many :schedule_items, dependent: :destroy
+  has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 
   validates :name, length: { maximum: 256 }, presence: true

@@ -1,4 +1,6 @@
-class ScheduleItem < ApplicationRecord
+class User::ScheduleItem < ApplicationRecord
+  self.table_name = "user_schedule_items"
+  
   belongs_to :user
   validates :start_time, :end_time, presence: true
   validate :time_is_free
@@ -21,7 +23,7 @@ class ScheduleItem < ApplicationRecord
   private 
   
     def time_is_free
-      items = ScheduleItem.where(user_id: user.id, start_time: (self.start_time...self.end_time))
+      items = User::ScheduleItem.where(user_id: user.id, start_time: (self.start_time...self.end_time))
       return if items.empty?
       errors.add(:start_time, "This time is busy.")                      
     end  

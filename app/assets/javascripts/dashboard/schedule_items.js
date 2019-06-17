@@ -2,7 +2,7 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/schedule_items" && action == "index"){
+  if(controller == "dashboard/users/schedule_items" && action == "index"){
     $("#schedule").on("click" , "table#userSchedule td", function(e) {
       e.preventDefault();
       if ($(this).hasClass('disabled')) { return false };

@@ -10,7 +10,7 @@ class SmsService
 
   def generate_pin
     @code = rand(100..99999).to_s.rjust(5, "0")
-    @pin = Pin.new(code: @code, user_id: @user.id)
+    @pin = User::Pin.new(code: @code, user_id: @user.id)
     
     last_pin = @user.pins.last
 

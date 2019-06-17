@@ -1,4 +1,4 @@
-class Dashboard::ScheduleItemsController < DashboardController
+class Dashboard::Users::ScheduleItemsController < DashboardController
   
   def index      
     @schedule_items = find_schedule_items
