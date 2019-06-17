@@ -256,6 +256,8 @@ class User < ApplicationRecord
   
   def initialize_personal_page
     subdomain = Translit.convert(self.name.downcase.gsub(" ", ""), :english)
-    create_personal_page(subdomain: subdomain)
+    subdomain = self.uid if User::PersonalPage.exists?(subdomain: subdomain)
+    subdomain = self.uid unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
+    create_page(subdomain: subdomain)
   end  
 end
