@@ -97,4 +97,10 @@ Rails.application.routes.draw do
   end
       
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
+  
+  Refinery::Core::Engine.routes.draw do
+    get "positions/:permalink", to: "positions#show", as: "refinery_position"
+    #get "positions/:permalink/:trainer_permalink", to: "trainers#show", as: "refinery_position_trainer"
+    get "trainers", to: "trainers#index", as: "refinery_trainers"
+  end 
 end
