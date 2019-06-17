@@ -19,7 +19,7 @@ class User < ApplicationRecord
 
   before_destroy :destroy_rooms
 
-  has_one :personal_page
+  has_one :page, class_name: User::PersonalPage
   has_many :rooms
   has_many :pins, dependent: :destroy
   has_many :schedule_items, dependent: :destroy

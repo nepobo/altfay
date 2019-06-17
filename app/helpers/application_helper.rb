@@ -70,6 +70,6 @@ module ApplicationHelper
   end
   
   def personal_page
-    @personal_page ||= PersonalPage.find_by_subdomain(request.subdomain)
+    @personal_page ||= User::PersonalPage.find_by_subdomain(request.subdomain)
   end  
 end

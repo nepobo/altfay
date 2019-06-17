@@ -1,4 +1,4 @@
-class PersonalPageAvatarUploader < CarrierWave::Uploader::Base
+class UserPersonalPageAvatarUploader < CarrierWave::Uploader::Base
   include CarrierWave::MiniMagick
 
   storage :file

@@ -6,7 +6,7 @@ Refinery::PagesController.class_eval do
 
     def find_personal_pages
       return unless @page.view_template == "trainers"
-      @personal_pages = PersonalPage.all 
+      @personal_pages = User::PersonalPage.all 
     end
 
 end

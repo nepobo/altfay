@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190617070828) do
+ActiveRecord::Schema.define(version: 20190617073710) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -49,16 +49,6 @@ ActiveRecord::Schema.define(version: 20190617070828) do
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
     t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
-  end
-
-  create_table "personal_pages", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "subdomain"
-    t.string "user_avatar"
-    t.boolean "published"
-    t.text "short_description"
-    t.text "description"
-    t.index ["user_id"], name: "index_personal_pages_on_user_id"
   end
 
   create_table "pins", force: :cascade do |t|
@@ -392,6 +382,16 @@ ActiveRecord::Schema.define(version: 20190617070828) do
     t.string "name"
     t.integer "taggings_count", default: 0
     t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
+  create_table "user_personal_pages", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "subdomain"
+    t.string "user_avatar"
+    t.boolean "published"
+    t.text "short_description"
+    t.text "description"
+    t.index ["user_id"], name: "index_user_personal_pages_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
