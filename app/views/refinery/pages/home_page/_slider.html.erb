@@ -1,9 +1,9 @@
 <% slideshow = Refinery::ImageSlideshows::ImageSlideshow.includes(:image_slides).find_by_title('Home Page Slideshow') %>
 <div class="flickity-carousel">
-  <% slideshow && slideshow.image_slides.each do |image_slide| %>
+  <% slideshow && slideshow.image_slides.each_with_index do |image_slide, index| %>
     <% slide_height = [slideshow.height || 300, 'px'].join %>
     <% slide_width = slideshow.width.present? ? [slideshow.width, 'px'].join : '100%' %>  
-    <div class="carousel-cell">  
+    <div class="carousel-cell" style="display: <%= index.zero? ? 'block' : 'none' %>">  
       <div class="slide-content" style="height: <%= slide_height %>; width: <%= slide_width %>; background: no-repeat center/100% url(<%= image_slide.image.url %>); background-size: cover;">
         <% if image_slide.link_url.present? %>
           <%= link_to image_slide.link_url do %>
@@ -22,6 +22,7 @@
 <%= content_for :javascripts_end do %>
   <script type="text/javascript">
     jQuery(window).load(function() {
+        jQuery('.flickity-carousel carousel-cell').show();
         jQuery('.flickity-carousel').flickity({
           <%= raw slideshow.js_config %>
         });
