@@ -22,7 +22,7 @@
 <%= content_for :javascripts_end do %>
   <script type="text/javascript">
     jQuery(window).load(function() {
-        jQuery('.flickity-carousel carousel-cell').show();
+        jQuery('.flickity-carousel .carousel-cell').show();
         jQuery('.flickity-carousel').flickity({
           <%= raw slideshow.js_config %>
         });
