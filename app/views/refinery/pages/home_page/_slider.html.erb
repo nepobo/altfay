@@ -7,10 +7,10 @@
       <div class="slide-content" style="height: <%= slide_height %>; width: <%= slide_width %>; background: no-repeat center/100% url(<%= image_slide.image.url %>); background-size: cover;">
         <% if image_slide.link_url.present? %>
           <%= link_to image_slide.link_url do %>
-            <p><%= raw image_slide.body %></p>
+            <%= raw image_slide.body %>
           <% end %> 
         <% else %>
-            <p><%= raw image_slide.body %></p>
+            <%= raw image_slide.body %>
         <% end %>   
       </div>
     </div>  
