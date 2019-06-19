@@ -311,6 +311,7 @@ en:
     update_lesson_duration:
       error_message: Unable to update lesson duration   
   frontend:
+    trainers: Trainers
     header:
       login: Login
       registration: Sign Up

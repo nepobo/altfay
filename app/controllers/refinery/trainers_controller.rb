@@ -1,13 +1,14 @@
 class Refinery::TrainersController < ApplicationController
   def index
-    per_page = params[:show_by].present? ? params[:show_by] : 6
-    products = if params[:search].present? 
-      find_products_by_search_text
-    else   
-      Shoppe::Product.includes(:product_categories, :variants).root.active
-    end    
-    @products = products.order(price: params[:price_order] || :asc).
-                         paginate(page: params[:page], per_page: per_page)
+    #per_page = params[:show_by].present? ? params[:show_by] : 6
+    #products = if params[:search].present? 
+    #  find_products_by_search_text
+    #else   
+    #  Shoppe::Product.includes(:product_categories, :variants).root.active
+    #end    
+    #@products = products.order(price: params[:price_order] || :asc).
+    #                     paginate(page: params[:page], per_page: per_page)
+    @personal_pages = User::PersonalPage.all 
   end
 
   def show

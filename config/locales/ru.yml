@@ -302,6 +302,7 @@ ru:
     update_lesson_duration:
       error_message: Невозможно изменить длительность занятия  
   frontend:
+    trainers: Тренеры
     header:
       login: Войти
       registration: Регистрация
