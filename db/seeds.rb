@@ -16,3 +16,6 @@ Refinery::Blog::Engine.load_seed
 
 # Added by Refinery CMS Inquiries engine
 Refinery::Inquiries::Engine.load_seed
+
+# Added by Refinery CMS Image Slides extension
+Refinery::ImageSlideshows::Engine.load_seed

@@ -6,7 +6,7 @@ class ApplicationController < ActionController::Base
   
   before_action :check_subdomain
   
-  protect_from_forgery with: :exception
+  protect_from_forgery with: :exception, prepend: true
   
   def admin_access_denied(exception)
     redirect_to dashboard_root_path, alert: exception.message

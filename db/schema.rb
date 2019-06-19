@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190617082159) do
+ActiveRecord::Schema.define(version: 20190619053739) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -180,6 +180,40 @@ ActiveRecord::Schema.define(version: 20190617082159) do
     t.string "page_type", default: "page"
     t.index ["image_id"], name: "index_refinery_image_pages_on_image_id"
     t.index ["page_id"], name: "index_refinery_image_pages_on_page_id"
+  end
+
+  create_table "refinery_image_slide_translations", force: :cascade do |t|
+    t.integer "refinery_image_slide_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.string "caption"
+    t.string "link_url"
+    t.text "body"
+    t.index ["locale"], name: "index_refinery_image_slide_translations_on_locale"
+    t.index ["refinery_image_slide_id"], name: "index_5ac35453397a11bd57cdf12fa8d7a3d98afd3e0e"
+  end
+
+  create_table "refinery_image_slides", force: :cascade do |t|
+    t.string "title"
+    t.integer "position"
+    t.integer "image_slideshow_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "image_id"
+    t.string "caption"
+    t.string "link_url"
+  end
+
+  create_table "refinery_image_slideshows", force: :cascade do |t|
+    t.string "title"
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "js_config"
+    t.string "height"
+    t.string "width"
   end
 
   create_table "refinery_image_translations", force: :cascade do |t|
