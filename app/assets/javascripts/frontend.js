@@ -30,6 +30,7 @@
 //= require frontend/jquery.countTo
 //= require frontend/imagesloaded.pkgd.min
 //= require frontend/waypoints.min
+//= require frontend/flickity.pkgd
 //= require frontend/wow
 //= require frontend/jquery.fitvids
 //= require frontend/product

@@ -1,11 +1,11 @@
 
 $(document).ready(function(){
-    $('#demo-simpleLens-gallery .simpleLens-thumbnails-container img').simpleGallery({
-        loading_image: 'img/loader.gif'
-    });
-    $('#demo-simpleLens-gallery .simpleLens-big-image').simpleLens({
-        loading_image: 'img/loader.gif'
-    });
+    //$('#demo-simpleLens-gallery .simpleLens-thumbnails-container img').simpleGallery({
+    //    loading_image: 'img/loader.gif'
+    //});
+    //$('#demo-simpleLens-gallery .simpleLens-big-image').simpleLens({
+    //    loading_image: 'img/loader.gif'
+    //});
 
     //Add your review
     function addReview() {
@@ -40,21 +40,21 @@ function display(view) {
             $(element).parent().addClass("col-fullwidth");
         });     
         $('.display').html('<span><b>Display:</b></span><a class="btn-small btn-pad" onclick="display(\'grid\');"><i class="fa fa-th"></i></a><a class="list btn-small btn-color btn-pad active"><i class="fa fa-th-list"></i></a>');
-        $.totalStorage('display', 'list'); 
+        //$.totalStorage('display', 'list'); 
     } else {
         $('.product-list').attr('class', 'product-grid');
         $('.products-block  .product-block').each(function(index, element) {
             $(element).parent().removeClass("col-fullwidth");  
         }); 
         $('.display').html('<span><b>Display:</b></span><a class="btn-small btn-color btn-pad active"><i class="fa fa-th"></i></a><a class="list btn-small btn-pad" onclick="display(\'list\');"><i class="fa fa-th-list"></i></a>');
-        $.totalStorage('display', 'grid');
+        //$.totalStorage('display', 'grid');
     }
 }
 
-view = $.totalStorage('display');
-if (view) {
-    display(view);
-} else {
-    display('grid');
-}
+//view = $.totalStorage('display');
+//if (view) {
+//    display(view);
+//} else {
+//    display('grid');
+//}
 //-->
