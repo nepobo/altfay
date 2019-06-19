@@ -1,20 +1,6 @@
 <% if personal_page.present? %>
   <%= render 'personal_pages/page' %>
 <% else %>
-  <% main_slideshow = Refinery::ImageSlideshows::ImageSlideshow.includes(:image_slides).find_by_title('Home Page Slideshow') %>
-  <div class="carousel">
-    <% main_slideshow.image_slides.each_with_index do |image_slide, index| %>
-      <%#= link_to image_slide.link_url do %>
-        <div class="carousel-cell" style="width: 100%">
-          <div style="background: no-repeat center/100% url(<%= image_slide.image.url %>); background-size: contain;">
-            <h1><%= "Slide #{index}" %></h2>
-            <%#= image_tag image_slide.image.url, :alt => image_slide.title, :title => image_slide.caption %>
-          </div>  
-        </div>
-      <%# end %>
-    <% end %>
-  </div>
-  </br>
-  </br>
+  <%= render '/refinery/pages/home_page/slider' %>
   <%= render '/refinery/content_page' %>
 <% end %>

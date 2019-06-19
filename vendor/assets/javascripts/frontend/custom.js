@@ -1,19 +1,19 @@
 //Gallaxy v1.3.0
 jQuery(document).ready(function () {
     
-    jQuery('.carousel').flickity({
+    //jQuery('.flickity-carousel').flickity({
       // options
-      cellAlign: 'center',
-      contain: true,
+    //  cellAlign: 'center',
+    //  contain: true,
       //imagesLoaded: true,
       //lazyLoad: 1,
-      adaptiveHeight: true,
-      autoPlay: 7000,
-      wrapAround: true,
-      prevNextButtons: false,
-      pageDots: true
+    //  adaptiveHeight: true,
+    //  autoPlay: 5000,
+    //  wrapAround: true,
+    //  prevNextButtons: false,
+    //  pageDots: true
       //draggable: '>1'
-    });
+    //});
 
     jQuery('body').css('overflowY','hidden');
         jQuery.waitForImages.hasImgProperties = ['background','backgroundImage'];
