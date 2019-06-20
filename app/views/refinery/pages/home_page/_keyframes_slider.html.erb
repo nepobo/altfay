@@ -1,0 +1,12 @@
+<section class="sect-banner">
+	<!-- Slider animation -->
+	<ul class="kf-slider">
+		<li></li>
+		<li></li>
+		<li></li>
+	</ul>
+	<div class="v-center">
+		<h1><%= ::Refinery::Setting.find_or_set(:home_page_slider_title, '') %></h1>
+		<p><%= ::Refinery::Setting.find_or_set(:home_page_slider_text, '') %></p>	
+	</div>
+</section>

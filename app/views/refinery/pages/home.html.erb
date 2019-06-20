@@ -1,6 +1,7 @@
 <% if personal_page.present? %>
   <%= render 'personal_pages/page' %>
 <% else %>
-  <%= render '/refinery/pages/home_page/slider' %>
+  <%#= render '/refinery/pages/home_page/slider' %>
+  <%= render '/refinery/pages/home_page/keyframes_slider' %>
   <%= render '/refinery/content_page' %>
 <% end %>
