@@ -109,7 +109,7 @@ en:
         ignore: You can safely ignore this email if you did not request a password reset.
       verify_email:
         welcome: Welcome to %{altfay}, %{name}!
-        success: You have successfully registered your %{altfay} account. Your username is %{email}.
+        success: You have successfully registered your %{altfay} account. Your username is %{phone}.
         verify: To verify your account, just click the button below.
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
