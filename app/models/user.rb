@@ -13,15 +13,16 @@ class User < ApplicationRecord
   SMS_PIN_EXPIRATION_IN_MINUTES = 5
 
   attr_accessor :reset_token
-  after_create :initialize_personal_page
   after_create :initialize_main_room
+  after_create :initialize_personal_page
+  after_create :set_phone_e164
   before_save { email.try(:downcase!) }
   before_save :sanitize_phone
-  after_save :globalize_phone, if: :saved_change_to_phone?
+  after_save :set_phone_e164, if: :saved_change_to_phone?
 
   before_destroy :destroy_rooms
 
-  has_one :page, class_name: User::PersonalPage
+  has_one :page, class_name: User::PersonalPage, dependent: :destroy
   has_many :rooms
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
@@ -47,56 +48,12 @@ class User < ApplicationRecord
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
 
-  class << self
-    # Generates a user from omniauth.
-    def from_omniauth(auth)
-      # Provider is the customer name if in loadbalanced config mode
-      provider = auth['provider'] == "bn_launcher" ? auth['info']['customer'] : auth['provider']
-      find_or_initialize_by(social_uid: auth['uid'], provider: provider).tap do |u|
-        u.name = auth_name(auth) unless u.name
-        u.username = auth_username(auth) unless u.username
-        u.email = auth_email(auth)
-        u.image = auth_image(auth)
-        u.email_verified = true
-        u.save!
-      end
-    end
-
-    private
-
-    # Provider attributes.
-    def auth_name(auth)
-      case auth['provider']
-      when :microsoft_office365
-        auth['info']['display_name']
-      else
-        auth['info']['name']
-      end
-    end
-
-    def auth_username(auth)
-      case auth['provider']
-      when :google
-        auth['info']['email'].split('@').first
-      when :bn_launcher
-        auth['info']['username']
-      else
-        auth['info']['nickname']
-      end
-    end
-
-    def auth_email(auth)
-      auth['info']['email']
-    end
-
-    def auth_image(auth)
-      case auth['provider']
-      when :twitter
-        auth['info']['image'].gsub("http", "https").gsub("_normal", "")
-      else
-        auth['info']['image'] unless auth['provider'] == :microsoft_office365
-      end
-    end
+  class << self    
+    def find_by_phone_number(phone_number)
+      cphone = Phonelib.parse(phone_number)
+      return nil unless cphone.valid?
+      User.find_by(phone_e164: cphone.e164)
+    end  
   end
   
   def admin? 
@@ -137,14 +94,14 @@ class User < ApplicationRecord
 
   # Activates an account and initialize a users main room
   def activate
-    update_attribute(:email_verified, true)
+    update_attribute(:phone_verified, true)
     update_attribute(:activated_at, Time.zone.now)
     save
   end
 
   def activated?
     return true unless Rails.configuration.enable_sms_verification
-    email_verified
+    phone_verified
   end
 
   def send_activation_email(url)
@@ -233,9 +190,10 @@ class User < ApplicationRecord
     self.phone.gsub!(/\s+/, "")
   end
   
-  def globalize_phone
+  def set_phone_e164
     cphone = Phonelib.parse(self.phone)
-    update_attribute(:phone_e164, cphone.e164)
+    update_attributes(phone_e164: cphone.e164, phone_verified: false)
+    SmsService.new({ user: self, phone: self.phone }).perform
   end
 
   def create_reset_activation_digest(token)
@@ -267,8 +225,9 @@ class User < ApplicationRecord
   
   def initialize_personal_page
     subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
-    subdomain = self.uid if User::PersonalPage.exists?(subdomain: subdomain)
-    subdomain = self.uid unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
+    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
+    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
+    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
     create_page(subdomain: subdomain)
   end  
 end
