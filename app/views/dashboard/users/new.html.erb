@@ -24,11 +24,22 @@
             </div>
           <% end %>
           <%= form_for @user, url: dashboard_create_user_path, method: :post do |f|  %>
-            <div class="form-group">
-              <%= f.label t("settings.account.fullname"), class: "form-label" %>
-              <%= f.text_field :name, class: "form-control #{form_is_invalid?(@user, :name)}", placeholder: t("settings.account.fullname") %>
-              <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:name).first %></div>
-            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <%= f.label t("settings.account.first_name"), class: "form-label" %>
+                  <%= f.text_field :first_name, class: "form-control #{form_is_invalid?(@user, :first_name)}", placeholder: t("settings.account.first_name") %>
+                  <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:first_name).first %></div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <%= f.label t("settings.account.last_name"), class: "form-label" %>
+                  <%= f.text_field :last_name, class: "form-control #{form_is_invalid?(@user, :last_name)}", placeholder: t("settings.account.last_name") %>
+                  <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:last_name).first %></div>
+                </div>
+              </div>    
+            </div>  
             <div class="form-group">
               <%= f.label t("phone"), class: "form-label" %>
               <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>

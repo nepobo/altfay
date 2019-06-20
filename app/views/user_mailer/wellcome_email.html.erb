@@ -3,7 +3,7 @@
       <%= image_tag(Rails.configuration.branding_image) %>
 
       <h1 style="margin-bottom:30px">
-        <%= t('mailer.user.verify_email.welcome', altfay: t('altfay'), name: @user.name) %>
+        <%= t('mailer.user.verify_email.welcome', altfay: t('altfay'), name: @user.full_name) %>
       </h1>
 
       <p>

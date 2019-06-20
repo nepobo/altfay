@@ -205,6 +205,8 @@ en:
   settings:
     account:
       fullname: Fullname
+      first_name: First Name
+      last_name: Last Name
       language: Language
       provider: Provider
       image: Image
@@ -294,6 +296,9 @@ en:
         description: About
         files: Files
         schedule: Schedule
+  user:
+    phone:
+      has_already_been_taken: has has already been taken      
   active_admin:
     header:
       back_to_site: Back to site

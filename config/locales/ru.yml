@@ -5,6 +5,11 @@ ru:
     attributes:
       user:
         accepted_terms: "Условия и положения."
+        phone: Номер телефона
+        first_name: Имя
+        last_name: Фамилия
+        password: Пароль
+        password_confirmation: Подтверждение пароля
       personal_page:
         subdomain: Субдомен
         user_avatar: Аватар
@@ -197,6 +202,8 @@ ru:
   settings:
     account:
       fullname: Полное имя
+      first_name: Имя
+      last_name: Фамилия
       language: Язык
       provider: Провайдер
       image: Аватар
@@ -285,6 +292,9 @@ ru:
         description: Обо мне
         files: Файлы
         schedule: Расписание
+  user:
+    phone:
+      has_already_been_taken: уже занят
   active_admin:
     header:
       back_to_site: Вернуться на сайт

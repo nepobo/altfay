@@ -7,6 +7,7 @@ class User < ApplicationRecord
   rolify
   include ::APIConcern
   include ::BbbApi
+  include ActiveModel::Dirty
 
   SMS_DELIVERY_DELAY_IN_MINUTES = 2
   SMS_PIN_EXPIRATION_IN_MINUTES = 5
@@ -16,6 +17,7 @@ class User < ApplicationRecord
   after_create :initialize_main_room
   before_save { email.try(:downcase!) }
   before_save :sanitize_phone
+  after_save :globalize_phone, if: :saved_change_to_phone?
 
   before_destroy :destroy_rooms
 
@@ -25,18 +27,20 @@ class User < ApplicationRecord
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 
-  validates :name, length: { maximum: 256 }, presence: true
+  validates :first_name, length: { maximum: 256 }, presence: true
+  validates :last_name, length: { maximum: 256 }, presence: true
   validates :phone, :email, presence: true
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
   validates :phone, phone: { possible: true, types: :mobile }
+  validate :phone_uniqueness
 
-  validates :password, length: { minimum: 6 }, confirmation: true, if: :greenlight_account?, on: :create
+  validates :password, length: { minimum: 6 }, confirmation: true, on: :create
 
   # Bypass validation if omniauth
-  validates :accepted_terms, acceptance: true,
-                             unless: -> { !greenlight_account? || !Rails.configuration.terms }
+  #validates :accepted_terms, acceptance: true,
+  #                           unless: -> { !Rails.configuration.terms }
                                
   mount_uploader :avatar, AvatarUploader                             
 
@@ -96,7 +100,15 @@ class User < ApplicationRecord
   end
   
   def admin? 
-    true
+    has_role? :admin
+  end
+  
+  def name
+    self.first_name
+  end
+  
+  def full_name
+    [self.first_name, self.last_name].join(' ')
   end  
 
   def all_recordings
@@ -185,16 +197,6 @@ class User < ApplicationRecord
     end
   end
 
-  def greenlight_account?
-    return true unless provider # For testing cases when provider is set to null
-    return provider == "greenlight" unless Rails.configuration.loadbalanced_configuration
-    # No need to retrive the provider info if the provider is whitelisted
-    return true if launcher_allow_user_signup_whitelisted?(provider)
-    # Proceed with fetching the provider info
-    provider_info = retrieve_provider_info(provider, 'api2', 'getUserGreenlightCredentials')
-    provider_info['provider'] == 'greenlight'
-  end
-
   def activation_token
     # Create the token.
     create_reset_activation_digest(User.new_token)
@@ -209,11 +211,7 @@ class User < ApplicationRecord
   def self.new_token
     SecureRandom.urlsafe_base64
   end
-  
-  def phone_e164
-    Phonelib.parse(self.phone).e164
-  end
-  
+    
   def allowed_to_send_new_pin?
     return true unless pins.any?
     last_pin = pins.last
@@ -233,13 +231,26 @@ class User < ApplicationRecord
   def sanitize_phone
     return unless phone
     self.phone.gsub!(/\s+/, "")
-  end  
+  end
+  
+  def globalize_phone
+    cphone = Phonelib.parse(self.phone)
+    update_attribute(:phone_e164, cphone.e164)
+  end
 
   def create_reset_activation_digest(token)
     # Create the digest and persist it.
     self.activation_digest = User.digest(token)
     save
     token
+  end
+  
+  def phone_uniqueness
+    cphone = Phonelib.parse(self.phone)
+    return unless cphone.valid?
+    users_scope = User.where(phone_e164: cphone.e164)
+    users_scope = users_scope.where.not(id: self.id) unless new_record?
+    errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
   end
 
   # Destory a users rooms when they are removed.
@@ -255,7 +266,7 @@ class User < ApplicationRecord
   end
   
   def initialize_personal_page
-    subdomain = Translit.convert(self.name.downcase.gsub(" ", ""), :english)
+    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
     subdomain = self.uid if User::PersonalPage.exists?(subdomain: subdomain)
     subdomain = self.uid unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
     create_page(subdomain: subdomain)

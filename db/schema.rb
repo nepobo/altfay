@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190619053739) do
+ActiveRecord::Schema.define(version: 20190620091258) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -428,32 +428,8 @@ ActiveRecord::Schema.define(version: 20190619053739) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "users", force: :cascade do |t|
-    t.integer "room_id"
-    t.string "provider"
-    t.string "uid"
-    t.string "name"
-    t.string "username"
-    t.string "email"
-    t.string "social_uid"
-    t.string "image"
-    t.string "password_digest"
-    t.boolean "accepted_terms", default: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "email_verified", default: false
-    t.string "language", default: "default"
-    t.string "reset_digest"
-    t.datetime "reset_sent_at"
-    t.string "activation_digest"
-    t.datetime "activated_at"
-    t.string "phone"
-    t.boolean "phone_verified", default: false
-    t.integer "lesson_duration", default: 60
-    t.string "avatar"
-    t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
-    t.index ["room_id"], name: "index_users_on_room_id"
-  end
+# Could not dump table "users" because of following StandardError
+#   Unknown type 'srtring' for column 'first_name'
 
   create_table "users_roles", id: false, force: :cascade do |t|
     t.integer "user_id"

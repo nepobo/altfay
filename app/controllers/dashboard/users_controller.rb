@@ -115,7 +115,7 @@ class Dashboard::UsersController < DashboardController
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :phone, :image, :password, :password_confirmation,
+    params.require(:user).permit(:first_name, :last_name, :email, :phone, :image, :password, :password_confirmation,
       :new_password, :provider, :accepted_terms, :language, :avatar)
   end
 end

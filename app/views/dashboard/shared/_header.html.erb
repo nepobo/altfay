@@ -14,7 +14,7 @@
 					<% end %>
 					<div class="dropdown">
 						<a href="#" class="nav-link pr-0" data-toggle="dropdown">
-							<span id="user-avatar" class="avatar d-none"><%= current_user.name.first %></span>
+							<span id="user-avatar" class="avatar d-none"><%= current_user.name %></span>
 							<%= image_tag(current_user.avatar.thumb.url, id: "user-image", class: "avatar") %>
 							<span class="ml-2 d-none d-lg-block">
 								<span class="text-default username"><%= current_user.name %></span>
