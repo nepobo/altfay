@@ -9,9 +9,6 @@ class User < ApplicationRecord
   include ::BbbApi
   include ActiveModel::Dirty
 
-  SMS_DELIVERY_DELAY_IN_MINUTES = 2
-  SMS_PIN_EXPIRATION_IN_MINUTES = 5
-
   attr_accessor :reset_token
   after_create :initialize_main_room
   after_create :initialize_personal_page
@@ -169,11 +166,11 @@ class User < ApplicationRecord
     SecureRandom.urlsafe_base64
   end
     
-  def allowed_to_send_new_pin?
+  def allowed_to_send_new_pin_for_action?(action)
     return true unless pins.any?
-    last_pin = pins.last
+    last_pin = pins.where(action_type: action).last
     return true if last_pin.error_message.present?
-    return true if last_pin.created_at <= Time.now - SMS_DELIVERY_DELAY_IN_MINUTES.minutes
+    return true if last_pin.created_at <= Time.now - User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES.minutes
     false
   end
   

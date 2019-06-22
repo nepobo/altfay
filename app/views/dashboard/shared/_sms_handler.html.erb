@@ -1,0 +1,58 @@
+<div class="form-group">
+  <%= label_tag t("code"), nil, class: "form-label" %>
+  <%= text_field_tag :code, nil, class: "form-control", placeholder: t("code"), autofocus: true %>
+</div>
+<div>
+  <small id="timer-container">
+    <%= I18n.t('verify.request_new_code_title') %>
+    <span id="timer"><%= User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES * 60 %></span>
+    <%= I18n.t('verify.seconds') %>
+  </small>
+  <%= link_to I18n.t('verify.request_new_code'), "#", id: "resend-code", data: { link: dashboard_resend_code_url }, style: "display: none;" %>
+</div>  
+<%= submit_tag t("verify.accept"), class: "btn btn-primary float-right ml-2" %>
+
+<script type="text/javascript">
+  function smsTimer() {
+    $("#resend-code").hide();
+    var counter = "<%= User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES * 60 %>";
+    var interval = setInterval(function() {
+      counter = counter - 1;
+      if (counter === 0) {
+        $('#timer-container').hide();
+        $("#resend-code").fadeIn();
+        clearInterval(interval);
+      }
+      $('#timer').text(counter);
+    }, 1000);
+  };
+
+  $(function() {
+    smsTimer();
+  });
+
+  $("#resend-code").on("click", function (e) {
+    e.preventDefault();
+    var link = $("#resend-code").data("link");
+    $.ajax({
+      url: link,
+      type: 'POST',
+      dataType: 'json',
+      headers: {
+        'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+      }
+    })
+    .done(function(data) { 
+      $(".wrapper").prepend( "<div class='alert alert-icon alert-success text-center mb-0'><div class='flash success d-inline'>" + data.message + "</div></div>" );
+      $(".alert").delay(3000).slideUp();
+      smsTimer();
+      $('#timer-container').fadeIn();
+    })
+    .fail(function(data) { 
+      $(".wrapper").prepend( "<div class='alert alert-icon alert-danger text-center mb-0'><div class='flash alert d-inline'>" + data.responseJSON.message + "</div></div>" );
+      $(".alert").delay(3000).slideUp();
+      smsTimer();
+      $('#timer-container').fadeIn();
+    })
+  });
+</script>

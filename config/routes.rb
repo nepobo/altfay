@@ -57,8 +57,8 @@ Rails.application.routes.draw do
       get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
       post '/:user_uid/account_activations', to: 'account_activations#request_code', 
                                              as: :account_activation_request_code
-      match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code', 
-                                                          via: [:get, :post],
+      match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code',
+                                                          via: [:get, :post],  
                                                           as: :account_activation_submit_code
     end
     
@@ -87,6 +87,8 @@ Rails.application.routes.draw do
       end
     end  
     
+    post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
+    
     # Recording operations routes
     scope '/:meetingID' do
       # Manage recordings
@@ -95,7 +97,7 @@ Rails.application.routes.draw do
         delete '/', to: 'recordings#delete_recording', as: :delete_recording
       end
     end
-    
+        
     root to: 'main#index', as: :root
   end
       

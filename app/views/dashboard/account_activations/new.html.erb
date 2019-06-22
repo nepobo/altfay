@@ -6,11 +6,7 @@
       </div>
       <div class="card-body">
         <p><%= t("verify.not_verified") %></p>
-        <%= form_tag(dashboard_account_activation_request_code_path(@user), method: :post) do %>
-          <div class="form-group">
-            <%= label_tag t("phone"), nil, class: "form-label" %>
-            <%= phone_field_tag :phone, @user.phone, class: "form-control phone-input", placeholder: t("phone") %>
-          </div>
+        <%= form_tag(dashboard_account_activation_request_code_path(current_user), method: :post) do %>
           <%= submit_tag t("verify.get_code"), class: "btn btn-primary float-right ml-2" %>
         <% end %>
       </div>
