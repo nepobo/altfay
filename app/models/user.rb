@@ -174,7 +174,7 @@ class User < ApplicationRecord
     false
   end
   
-  def change_password(opts)
+  def save_password(opts)
     self.password = opts[:password]
     self.password_confirmation = opts[:password_confirmation]
     save(validate: false)
@@ -190,7 +190,7 @@ class User < ApplicationRecord
   def set_phone_e164
     cphone = Phonelib.parse(self.phone)
     update_attributes(phone_e164: cphone.e164, phone_verified: false)
-    SmsService.new({ user: self, phone: self.phone }).perform
+    SmsService.new({ user: self, action_type: "activate_account" }).perform
   end
 
   def create_reset_activation_digest(token)

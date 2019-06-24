@@ -150,6 +150,7 @@ en:
       name_placeholder: Enter a new room name...
   name_update_success: Room name successfully changed!
   no_user_email_exists: There is no existing user with the email specified. Please make sure you typed it correctly.
+  no_user_phone_exists: There is no existing user with the phone specified. Please make sure you typed it correctly.
   omniauth_error: An error occured while authenticating with omniauth. Please try again or contact an administrator!
   password: Password
   password_empty_notice: Password cannot be empty.
@@ -266,6 +267,8 @@ en:
     request_new_code: Request new code
     request_new_code_title: You can request new code across
     seconds: seconds
+    password_reset:
+      title: Please confirm the password changing
   simple_calendar:
     previous: Previous
     next: Next

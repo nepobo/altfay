@@ -15,7 +15,6 @@ class Dashboard::AccountActivationsController < DashboardController
   
   def request_code
     sms = SmsService.new({ user: current_user,
-                           phone: params[:phone],
                            action_type: "activate_account" })
 
     if sms.perform

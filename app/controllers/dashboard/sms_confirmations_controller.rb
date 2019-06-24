@@ -2,8 +2,8 @@ class Dashboard::SmsConfirmationsController < DashboardController
   skip_before_action :ensure_user_activated?, only: :resend_code
   
   def resend_code
-    sms  = SmsService.new({ user: current_user,
-                            phone: current_user.phone,
+    user = User.find_by_phone_number params[:phone]
+    sms  = SmsService.new({ user: user,
                             action_type: "resend_code" })
 
     respond_to do |format|

@@ -23,7 +23,7 @@ Rails.application.routes.draw do
     get 'health_check', to: 'health_check/health_check#index'
     
     # Error routes.
-    match '/404', to: 'errors#not_found', via: :all
+    match '/404', to: 'errors#not_found', via: :all, as: :not_found_page
     match '/422', to: 'errors#unprocessable', via: :all
     match '/500', to: 'errors#internal_error', via: :all
 
@@ -36,7 +36,9 @@ Rails.application.routes.draw do
     match '/terms', to: 'users#terms', via: [:get, :post]
 
     # Password reset resources.
-    resources :password_resets, only: [:new, :create, :edit, :update]
+    resources :password_resets, only: [:new, :create, :edit, :update] do 
+      post :verify, as: :verify, on: :member
+    end  
 
     # User resources.
     scope '/u' do
