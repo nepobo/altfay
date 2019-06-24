@@ -15,16 +15,16 @@ module SessionsHelper
   def check_phone_verified(user)
     if user.activated?
       # Get the url to redirect the user to
-      url = if cookies[:return_to] && cookies[:return_to] != dashboard_root_url
-        cookies[:return_to]
-      else
-        dashboard_room_url(user.main_room)
-      end
+      #url = if cookies[:return_to] && cookies[:return_to] != dashboard_root_url
+      #  cookies[:return_to]
+      #else
+      #  dashboard_room_url(user.main_room)
+      #end
 
       # Delete the cookie if it exists
-      cookies.delete :return_to if cookies[:return_to]
+      #cookies.delete :return_to if cookies[:return_to]
 
-      redirect_to url
+      redirect_to dashboard_room_url(user.main_room)
     else
       redirect_to dashboard_account_activation_url(user)
     end

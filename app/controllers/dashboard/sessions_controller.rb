@@ -16,7 +16,7 @@ class Dashboard::SessionsController < DashboardController
 
   # POST /users/login
   def create
-    user = User.find_by(email: session_params[:email])
+    user = User.find_by_phone_number(session_params[:phone])
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_user")) && return unless user
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,
       session_params[:password])
@@ -40,7 +40,7 @@ class Dashboard::SessionsController < DashboardController
   private
 
   def session_params
-    params.require(:session).permit(:email, :password)
+    params.require(:session).permit(:phone, :password)
   end
   
   def ensure_unauthenticated

@@ -7,8 +7,8 @@
         </div>
         <div class="card-body background">
           <%= form_for(:password_reset, url: dashboard_password_resets_path) do |f| %>
-            <%= f.label t("forgot_password.email"), class: "form-label" %>
-            <%= f.email_field :email, class: "form-control" %>
+            <%= f.label t("phone"), class: "form-label" %>
+            <%= f.text_field :phone, class: "form-control phone-input" %>
             <br>
       
             <%= f.submit t("forgot_password.submit"), class: "btn btn-primary" %>

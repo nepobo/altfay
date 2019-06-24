@@ -18,18 +18,18 @@
     <br>
     <div class="row">
       <div class="col-12">
-        <%= f.label t("email"), class: "form-label" %>
+        <%= f.label t("phone"), class: "form-label" %>
         <div class="input-icon">
-          <%= f.text_field :email, class: "form-control #{form_is_invalid?(@user, :email)}", placeholder: t("email") %>
+          <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
         </div>
       </div> 
     </div>
     <br>
     <div class="row">
       <div class="col-12">
-        <%= f.label t("phone"), class: "form-label" %>
+        <%= f.label t("email"), class: "form-label" %>
         <div class="input-icon">
-          <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
+          <%= f.text_field :email, class: "form-control #{form_is_invalid?(@user, :email)}", placeholder: t("email") %>
         </div>
       </div> 
     </div>

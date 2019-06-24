@@ -19,7 +19,7 @@ class ValidatePin
   end
 
   def check_date
-    if Time.now > @pin.created_at + User::SMS_PIN_EXPIRATION_IN_MINUTES.minutes
+    if Time.now > @pin.created_at + User::Pin::SMS_PIN_EXPIRATION_IN_MINUTES.minutes
       @message = I18n.t("verify.pin_is_expired")
       return false
     end

@@ -66,7 +66,6 @@ class Dashboard::UsersController < DashboardController
         render :edit, params: { setting: params[:setting] }
       end
     else 
-      #@user.update_attributes(email_verified: false)
       if @user.update_attributes(user_params)
         flash[:success] = I18n.t("info_update_success")
         redirect_to dashboard_edit_user_path(@user, setting: params[:setting])

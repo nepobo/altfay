@@ -77,7 +77,7 @@ en:
       personal_page: Personal Page
   home_room: Home Room
   info_update_success: Information successfully updated.
-  invalid_user: Login failed due to user not found. Are you sure the email account is correct?
+  invalid_user: Login failed due to user not found. Are you sure the phone number is correct?
   invalid_credentials: Login failed due to invalid credentials. Are you sure you entered them correctly?
   invalid_login_method: Login failed due to account mismatch. You need to log in with omniauth.
   invite_message: "To invite someone to the meeting, send them this link:"
@@ -109,7 +109,7 @@ en:
         ignore: You can safely ignore this email if you did not request a password reset.
       verify_email:
         welcome: Welcome to %{altfay}, %{name}!
-        success: You have successfully registered your %{altfay} account. Your username is %{email}.
+        success: You have successfully registered your %{altfay} account. Your username is %{phone}.
         verify: To verify your account, just click the button below.
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
@@ -150,6 +150,7 @@ en:
       name_placeholder: Enter a new room name...
   name_update_success: Room name successfully changed!
   no_user_email_exists: There is no existing user with the email specified. Please make sure you typed it correctly.
+  no_user_phone_exists: There is no existing user with the phone specified. Please make sure you typed it correctly.
   omniauth_error: An error occured while authenticating with omniauth. Please try again or contact an administrator!
   password: Password
   password_empty_notice: Password cannot be empty.
@@ -266,6 +267,8 @@ en:
     request_new_code: Request new code
     request_new_code_title: You can request new code across
     seconds: seconds
+    password_reset:
+      title: Please confirm the password changing
   simple_calendar:
     previous: Previous
     next: Next
