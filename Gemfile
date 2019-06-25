@@ -73,8 +73,8 @@ gem 'mini_magick'
 
 #globalization
 gem 'friendly_id', '~> 5.2.4'
-gem 'globalize', '~> 5.1.0'
-gem 'friendly_id-globalize'
+#gem 'globalize', '~> 5.1.0'
+#gem 'friendly_id-globalize'
 gem 'babosa'
 gem 'translit'
 
