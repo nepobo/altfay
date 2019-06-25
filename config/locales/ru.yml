@@ -298,6 +298,8 @@ ru:
   user:
     phone:
       has_already_been_taken: уже занят
+    email:
+      has_already_been_taken: уже занят  
   active_admin:
     header:
       back_to_site: Вернуться на сайт

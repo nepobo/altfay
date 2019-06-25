@@ -28,9 +28,9 @@ Rails.application.routes.draw do
     match '/500', to: 'errors#internal_error', via: :all
 
     # Signup routes.
-    get '/signup', to: 'users#new', as: :signup
+    get '/signup', to: 'registrations#new', as: :signup
     get '/login', to: 'sessions#new', as: :login
-    post '/signup', to: 'users#create', as: :create_user
+    post '/signup', to: 'registrations#create', as: :create_user
 
     # Redirect to terms page
     match '/terms', to: 'users#terms', via: [:get, :post]

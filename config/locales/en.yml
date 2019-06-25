@@ -301,7 +301,9 @@ en:
         schedule: Schedule
   user:
     phone:
-      has_already_been_taken: has has already been taken      
+      has_already_been_taken: has has already been taken
+    email:
+      has_already_been_taken: has has already been taken
   active_admin:
     header:
       back_to_site: Back to site
