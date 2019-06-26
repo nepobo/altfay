@@ -1,6 +1,16 @@
 # Locale.
 
 ru:
+  activemodel:
+    attributes:
+      registration:
+        accepted_terms: "Условия и положения."
+        phone: Номер телефона
+        first_name: Имя
+        last_name: Фамилия
+        password: Пароль
+        password_confirmation: Подтверждение пароля
+        occupation_ids: Направления
   activerecord:
     attributes:
       user:
@@ -10,6 +20,8 @@ ru:
         last_name: Фамилия
         password: Пароль
         password_confirmation: Подтверждение пароля
+        occupation_ids: Направления
+        phone_verified: Номер телефона подтверждён
       personal_page:
         subdomain: Субдомен
         user_avatar: Аватар
@@ -32,6 +44,7 @@ ru:
   phone: Телефон
   enter_your_name: Введите Ваше имя!
   code: Код
+  occupations: Направления
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.

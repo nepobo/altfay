@@ -1,6 +1,10 @@
 # Locale.
 
 en:
+  activemodel:
+    attributes:
+      registration:
+        occupation_ids: Occupations
   activerecord:
     attributes:
       user:
@@ -10,7 +14,7 @@ en:
         user_avatar: Avatar
         published: Published
         short_description: Short description
-        description: Description  
+        description: Description   
   bigbluebutton: BigBlueButton
   altfay: Altfay
   bigbluebutton_exception: Oops, there was an error when starting the meeting!
@@ -27,6 +31,7 @@ en:
   phone: Phone
   enter_your_name: Enter your name!
   code: Code
+  occupations: Occupations
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.

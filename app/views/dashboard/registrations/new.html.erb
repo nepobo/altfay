@@ -34,6 +34,11 @@
               <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:email).first %></div>
             </div>
             <div class="form-group">
+              <%= f.label t("occupations"), class: "form-label" %>
+              <%= f.select :occupation_ids, Occupation.all.collect {|o| [ o.title, o.id ] }, {include_blank: false}, {class: "form-control multiselect",  multiple: "multiple"} %>
+              <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:occupation_ids).first %></div>
+            </div>  
+            <div class="form-group">
               <%= f.label t("password"), class: "form-label" %>
               <%= f.password_field :password, class: "form-control #{form_is_invalid?(@registration, :password)}", placeholder: t("password") %>
               <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:password).first %></div>

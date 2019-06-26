@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190625173418) do
+ActiveRecord::Schema.define(version: 20190626060609) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -57,6 +57,11 @@ ActiveRecord::Schema.define(version: 20190625173418) do
     t.datetime "updated_at", null: false
     t.string "slug"
     t.index ["slug"], name: "index_occupations_on_slug", unique: true
+  end
+
+  create_table "occupations_users", id: false, force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "occupation_id", null: false
   end
 
   create_table "refinery_authentication_devise_roles", force: :cascade do |t|

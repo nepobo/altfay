@@ -4,7 +4,7 @@ class Registration
   include ActiveModel::Model
   
   attr_accessor(
-    :first_name, :last_name, :email, :phone, 
+    :first_name, :last_name, :email, :phone, :occupation_ids,
     :password, :password_confirmation
   )
   
@@ -12,7 +12,7 @@ class Registration
     
   validates :first_name, length: { maximum: 256 }, presence: true
   validates :last_name, length: { maximum: 256 }, presence: true
-  validates :phone, :email, presence: true
+  validates :phone, :email, :occupation_ids, presence: true
   validates :email, length: { maximum: 256 },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
   validates :phone, phone: { possible: true, types: :mobile }
@@ -55,6 +55,7 @@ class Registration
 		hash[:last_name] = last_name
     hash[:email] = email
     hash[:phone] = phone
+    hash[:occupation_ids] = occupation_ids
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     cphone = Phonelib.parse(phone)
