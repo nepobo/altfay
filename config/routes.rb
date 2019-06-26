@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require 'subdomain_route'
 
 Rails.application.routes.draw do
   
@@ -109,5 +110,13 @@ Rails.application.routes.draw do
     get "positions/:permalink", to: "positions#show", as: "refinery_position"
     #get "positions/:permalink/:trainer_permalink", to: "trainers#show", as: "refinery_position_trainer"
     get "trainers", to: "trainers#index", as: "refinery_trainers"
+    
+    constraints(SubdomainRoute) do
+      root to: 'personal_pages#index', as: "refinery_personal_page" 
+      get "about", to: "personal_pages#about", as: "refinery_personal_page_about"
+      get "schedule", to: "personal_pages#schedule", as: "refinery_personal_page_schedule"
+      get "blog", to: "personal_pages#blog", as: "refinery_personal_page_blog"
+      get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
+    end  
   end 
 end
