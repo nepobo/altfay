@@ -2,6 +2,9 @@ class Refinery::PersonalPagesController < ApplicationController
   include ApplicationHelper
   layout "personal_page"
   
+  before_action :check_page_present
+  before_action :check_page_published
+  
   def index
   end  
   
@@ -18,7 +21,16 @@ class Refinery::PersonalPagesController < ApplicationController
     @schedule_items = find_schedule_items
   end
   
-  private 
+  private
+    def check_page_present
+      redirect_to refinery.root_url(subdomain: false) unless personal_page.present?
+    end  
+  
+    def check_page_published
+      #allow to page owner view page even it is not published 
+      return if current_user == personal_page.owner
+      redirect_to refinery.root_url(subdomain: false) unless personal_page.published?
+    end  
   
     def find_schedule_items
       start_date = params[:start_date].present? ? 
