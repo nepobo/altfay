@@ -70,6 +70,7 @@ gem 'ckeditor', github: 'galetahub/ckeditor'
 #files upload
 gem 'carrierwave'
 gem 'mini_magick'
+gem 'file_validators'
 
 #globalization
 gem 'friendly_id', '~> 5.2.4'

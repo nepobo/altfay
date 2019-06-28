@@ -65,14 +65,16 @@ Rails.application.routes.draw do
                                                           as: :account_activation_submit_code
     end
     
-    scope module: 'users', path: 'u' do
-      get '/:user_uid/personal_page', to: 'personal_pages#edit', as: :edit_personal_page
-      put '/:user_uid/personal_page', to: 'personal_pages#update', as: :update_personal_page 
+    scope module: 'users' do
+      get '/personal_page', to: 'personal_pages#edit', as: :edit_personal_page
+      put '/personal_page', to: 'personal_pages#update', as: :update_personal_page 
       
-      get '/:user_uid/schedule', to: 'schedule_items#index', as: :user_schedule
-      post '/:user_uid/schedule', to: 'schedule_items#create'
-      delete '/:user_uid/schedule', to: 'schedule_items#destroy'
-      post '/:user_uid/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
+      get '/schedule', to: 'schedule_items#index', as: :user_schedule
+      post '/schedule', to: 'schedule_items#create'
+      delete '/schedule', to: 'schedule_items#destroy'
+      post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
+      
+      resources :documents
     end 
 
     # Handles Omniauth authentication.
@@ -107,6 +109,9 @@ Rails.application.routes.draw do
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
   Refinery::Core::Engine.routes.draw do
+  namespace :user do
+    resources :documents
+  end
     get "positions/:permalink", to: "positions#show", as: "refinery_position"
     #get "positions/:permalink/:trainer_permalink", to: "trainers#show", as: "refinery_position_trainer"
     get "trainers", to: "trainers#index", as: "refinery_trainers"

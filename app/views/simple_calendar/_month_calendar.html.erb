@@ -22,7 +22,7 @@
               <% if defined?(Haml) && respond_to?(:block_is_haml?) && block_is_haml?(block) %>
                 <% capture_haml(day, sorted_events.fetch(day, []), &block) %>
               <% else %>
-                <%= link_to dashboard_schedule_items_path(current_user, date: day) do %>
+                <%= link_to dashboard_schedule_items_path(date: day) do %>
                   <% block.call day, sorted_events.fetch(day, []) %>
                 <% end %>  
               <% end %>

@@ -1,0 +1,41 @@
+<% url = @document.new_record? ? dashboard_documents_path : dashboard_document_path(@document) %>
+
+<%= form_for @document, as: :document, url: url, method: @document.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+  <div class="card-body">
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :title, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.text_field :title, class: "form-control #{form_is_invalid?(@document, :title)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:title).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :access_level, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control #{form_is_invalid?(@document, :access_level)}" } %>
+          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:access_level).first %></div>
+        </div>
+      </div>
+      <br/>
+      <%= f.label :attachment, class: "form-label" %>
+      <div class="row">
+        <div class="col-md-12">
+          <label class="form-label"><%= @document.attachment.file.filename unless @document.new_record? %></label>
+          <%= f.file_field :attachment %>
+          <%= f.hidden_field :attachment_cache %>
+          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:attachment).first %></div>
+        </div>
+      </div> 
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), :back, class: "btn btn-link" %>
+       <%= f.submit @document.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190626060609) do
+ActiveRecord::Schema.define(version: 20190628080718) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -412,6 +412,16 @@ ActiveRecord::Schema.define(version: 20190626060609) do
     t.string "name"
     t.integer "taggings_count", default: 0
     t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
+  create_table "user_documents", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "access_level"
+    t.string "title"
+    t.string "attachment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_documents_on_user_id"
   end
 
   create_table "user_personal_pages", force: :cascade do |t|
