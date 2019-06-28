@@ -15,6 +15,7 @@ class Refinery::PersonalPagesController < ApplicationController
   end
   
   def documents
+    @documents = personal_page.owner.documents.where(access_level: 0)
   end
   
   def schedule
