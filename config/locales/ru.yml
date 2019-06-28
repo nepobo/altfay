@@ -348,6 +348,13 @@ ru:
     main_page_title: Главная
     contact:
       send_email: Отправить сообщение 
+    personal_page:
+      menu:
+        information: Информация
+        schedule: Расписание
+        documents: Документы
+        articles: Статьи
+        contact: Контакты
   date:
     abbr_day_names:
     - Вс

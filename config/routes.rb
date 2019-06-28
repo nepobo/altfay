@@ -113,10 +113,10 @@ Rails.application.routes.draw do
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 
-      get "about", to: "personal_pages#about", as: "refinery_personal_page_about"
       get "schedule", to: "personal_pages#schedule", as: "refinery_personal_page_schedule"
-      get "blog", to: "personal_pages#blog", as: "refinery_personal_page_blog"
+      get "articles", to: "personal_pages#articles", as: "refinery_personal_page_articles"
       get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
+      get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
     end  
   end 
 end

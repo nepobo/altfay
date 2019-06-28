@@ -343,7 +343,14 @@ en:
       join: Join
     main_page_title: Home
     contact:
-      send_email: Send Us an Email  
+      send_email: Send Us an Email
+    personal_page:
+      menu:
+        information: Information
+        schedule: Schedule
+        documents: Documents
+        articles: Articles
+        contact: Contact
   date:
     abbr_day_names:
     - Sun

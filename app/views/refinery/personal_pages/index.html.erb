@@ -1,24 +1,24 @@
 <% user = personal_page.try(:owner) %>
 
-<div class="breadcrumb-wrapper">
+<!-- <div class="breadcrumb-wrapper">
   <div class="pattern-overlay">
       <div class="container">
           <div class="row">
               <div class="col-lg-6 col-md-6 col-xs-12 col-sm-6">
-                  <h2 class="title"><%= user.full_name %></h2>
+                  <h2 class="title"><%#= user.full_name %></h2>
               </div>
               <div class="col-lg-6 col-md-6 col-xs-12 col-sm-6">
                   <div class="breadcrumbs pull-right">
                     <ul>
-                      <li><%= link_to t('frontend.main_page_title'), refinery.root_url(subdomain: false) %></li>
-                      <li><%= user.full_name %></li>
+                      <li><%#= link_to t('frontend.main_page_title'), refinery.root_url(subdomain: false) %></li>
+                      <li><%#= user.full_name %></li>
                     </ul>
                   </div>
               </div>
           </div>
       </div>
   </div>
-</div>
+</div> -->
 
 <!--<div class="slogan margin-bottom100">
   <div class="pattern-overlay">
@@ -94,32 +94,7 @@
 <div class="container">
   <div class="row margin-bottom60">
     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-        <!-- Tabs -->
-        <div class="widget tabs animate_afc animate_start">
-            <div id="horizontal-tabs">
-                <ul class="tabs">
-                    <li id="tab1" class="current"><%= t("personal_page.frontend.tabs.description") %></li>
-                    <li id="tab2"><%= t("personal_page.frontend.tabs.files") %></li>
-                    <li id="tab3"><%= t("personal_page.frontend.tabs.schedule") %></li>
-                </ul>
-                <div class="contents">
-                    <div class="tabscontent" id="content1" style="display: block;">
-                        <%= raw personal_page.description %>
-                    </div>
-                    <div class="tabscontent" id="content2">
-                      <div>
-                        Здесь будет файловый архив      
-                      </div>
-                    </div>
-                    <div class="tabscontent" id="content3">
-                      <div>
-                        Здесь будет расписание тренера    
-                      </div>  
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- /Tabs -->
+        <%= raw personal_page.description %>
     </div>
   </div>
 </div>  

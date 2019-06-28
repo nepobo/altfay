@@ -1,0 +1,9 @@
+<% owner = personal_page.owner %>
+<% content_for :breadcrumbs_page_title, t('frontend.personal_page.menu.contact') %>
+
+<% content_for :breadcrumbs do %>
+  <ul>
+    <li><%= link_to owner.full_name, refinery.root_path(subdomain: personal_page.subdomain) %></li>
+    <li><%= t('frontend.personal_page.menu.contact') %></li>
+  </ul>
+<% end %>

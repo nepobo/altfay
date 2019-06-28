@@ -12,7 +12,7 @@
         <%= render "/refinery/personal_pages/header" -%>
       </header>
       <main id="page" role="main">
-        <%= render "refinery/breadcrumbs" unless is_home_page(@page) %>
+        <%= render "refinery/breadcrumbs" unless params['action'] == 'index' %>
         <%= yield %>  
       </main>
       <footer role="contentinfo" id="footer">

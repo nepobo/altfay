@@ -1,17 +1,18 @@
+<% owner = personal_page.owner %>
+
 <div class="top-bar">
   <div class="slidedown collapse">
     <div class="container">
       <div class="pull-left">
-        <!--<ul class="social pull-left">
+        <ul class="social pull-left">
             <li class="facebook"><a href="#"><i class="fa fa-facebook"></i></a></li>
             <li class="twitter"><a href="#"><i class="fa fa-twitter"></i></a></li>
             <li class="facebook"><a href="#"><i class="fa fa-vk"></i></a></li>
             <li class="linkedin"><a href="#"><i class="fa fa-linkedin"></i></a></li>
-            <li class="rss"><a href="#"><i class="fa fa-rss"></i></a></li>
-        </ul> -->
+        </ul>
       </div> 
       <div class="phone-login pull-right">
-          <!-- <a><i class="fa fa-phone"></i> <%#= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a> -->
+          <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
           <% if current_user %>
             <% if personal_page && personal_page.owner == current_user %>
               <%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(current_user, subdomain: false) %>
@@ -53,12 +54,24 @@
         </a> 
     </div>
     
-    <% cache [I18n.locale, 'main_menu', @page, Refinery::Page.fast_menu.map(&:updated_at).max] do %>
-      <%=
-        main_menu = Refinery::Pages::MenuPresenter.new(refinery_menu_pages, self)
-        main_menu.menu_role = 'navigation'
-        main_menu.to_html
-      %>
-    <% end %>
+    <nav id="menu" class="collapse navbar-collapse menu" role="navigation">
+      <ul class="nav navbar-nav">
+        <li>
+          <%= link_to t("frontend.personal_page.menu.information"), refinery_personal_page_url(subdomain: personal_page.subdomain), id: (params[:action] == 'index' ? 'current' : nil) %>
+        </li>
+        <li>
+          <%= link_to t("frontend.personal_page.menu.schedule"), refinery_personal_page_schedule_url(subdomain: personal_page.subdomain), id: (params[:action] == 'schedule' ? 'current' : nil) %>
+        </li>
+        <li>
+          <%= link_to t("frontend.personal_page.menu.articles"), refinery_personal_page_articles_url(subdomain: personal_page.subdomain), id: (params[:action] == 'articles' ? 'current' : nil) %>
+        </li>
+        <li>
+          <%= link_to t("frontend.personal_page.menu.documents"), refinery_personal_page_documents_url(subdomain: personal_page.subdomain), id: (params[:action] == 'documents' ? 'current' : nil) %>
+        </li>
+        <li>
+          <%= link_to t("frontend.personal_page.menu.contact"), refinery_personal_page_contact_url(subdomain: personal_page.subdomain), id: (params[:action] == 'contact' ? 'current' : nil) %>
+        </li>
+      </ul>
+    </nav>  
   </div>
 </div>
