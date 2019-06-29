@@ -27,7 +27,7 @@
                     <td><%= document.title %></td>
                     <td><%= document.description %></td>
                     <td class="text-center">
-                      <%= link_to t("download"), document.attachment.url, class: "btn btn-color btn-sm" %>
+                      <%= link_to t("download"), document.attachment.url, class: "btn btn-color btn-sm", target: "_blank" %>
                     </td>
                   </tr>
                <% end %>
