@@ -7,11 +7,13 @@ ru:
         title: Название
         attachment: Файл
         access_level: Уровень доступа
+        description: Описание
     label:
       document:
         title: Название
         attachment: Файл
         access_level: Уровень доступа
+        description: Описание
   activemodel:
     attributes:
       registration:
@@ -44,6 +46,8 @@ ru:
         attachment: Файл  
   bigbluebutton: BigBlueButton
   altfay: Altfay
+  dashboard: Панель управления
+  download: Скачать
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   cookies:
@@ -348,6 +352,7 @@ ru:
       title: Название
       access_level: Уровень доступа
       attachment: Файл
+      description: Описание
   active_admin:
     header:
       back_to_site: Вернуться на сайт

@@ -9,14 +9,14 @@
     <%= site_bar -%>
     <div id="page_container" class="wrap">
       <header id="header" role="banner">
-        <%= render "/refinery/personal_pages/header" -%>
+        <%= render "/refinery/header" -%>
       </header>
       <main id="page" role="main">
         <%= render "refinery/breadcrumbs" unless params['action'] == 'index' %>
         <%= yield %>  
       </main>
       <footer role="contentinfo" id="footer">
-        <%= render "/refinery/personal_pages/footer" -%>
+        <%= render "/refinery/footer" -%>
       </footer>
       <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>  
     </div>

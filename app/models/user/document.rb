@@ -6,6 +6,7 @@ class User::Document < ApplicationRecord
   validates :title, :access_level, presence: true
   validates :access_level, numericality: { only_integer: true }
   validates_inclusion_of :access_level, in: 0..10
+  validates :description, length: { maximum: 500 }
                                            
   mount_uploader :attachment, UserDocumentsAttachmentUploader
   validates :attachment, 
