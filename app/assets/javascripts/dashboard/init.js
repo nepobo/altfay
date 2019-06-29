@@ -5,5 +5,7 @@ $(document).on('turbolinks:load', function(){
       phone: true,
       phoneRegionCode: 'RU'
     })
-  }
+  };
+  
+  $('select.multiselect').selectpicker();
 })  

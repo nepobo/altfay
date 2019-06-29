@@ -7,29 +7,6 @@ class Dashboard::UsersController < DashboardController
   before_action :find_user, only: [:edit, :update, :destroy]
   before_action :ensure_unauthenticated, only: [:new, :create]
 
-  # POST /u
-  def create
-    # Verify that application is configured to allow user signup.
-    return unless Rails.configuration.allow_user_signup
-
-    @user = User.new(user_params)
-    #@user.provider = @user_domain
-
-    # Handle error on user creation.
-    render(:new) && return unless @user.save
-    
-    login(@user)
-  end
-
-  # GET /signup
-  def new
-    if Rails.configuration.allow_user_signup
-      @user = User.new
-    else
-      redirect_to dashboard_root_path
-    end
-  end
-
   # GET /u/:user_uid/edit
   def edit
     if current_user

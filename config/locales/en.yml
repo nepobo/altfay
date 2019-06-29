@@ -1,6 +1,10 @@
 # Locale.
 
 en:
+  activemodel:
+    attributes:
+      registration:
+        occupation_ids: Occupations
   activerecord:
     attributes:
       user:
@@ -10,7 +14,7 @@ en:
         user_avatar: Avatar
         published: Published
         short_description: Short description
-        description: Description  
+        description: Description   
   bigbluebutton: BigBlueButton
   altfay: Altfay
   bigbluebutton_exception: Oops, there was an error when starting the meeting!
@@ -27,6 +31,7 @@ en:
   phone: Phone
   enter_your_name: Enter your name!
   code: Code
+  occupations: Occupations
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.
@@ -301,7 +306,9 @@ en:
         schedule: Schedule
   user:
     phone:
-      has_already_been_taken: has has already been taken      
+      has_already_been_taken: has has already been taken
+    email:
+      has_already_been_taken: has has already been taken
   active_admin:
     header:
       back_to_site: Back to site
@@ -336,7 +343,14 @@ en:
       join: Join
     main_page_title: Home
     contact:
-      send_email: Send Us an Email  
+      send_email: Send Us an Email
+    personal_page:
+      menu:
+        information: Information
+        schedule: Schedule
+        documents: Documents
+        articles: Articles
+        contact: Contact
   date:
     abbr_day_names:
     - Sun

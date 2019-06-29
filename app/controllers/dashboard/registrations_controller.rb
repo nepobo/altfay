@@ -1,0 +1,29 @@
+class Dashboard::RegistrationsController < DashboardController
+  before_action :ensure_unauthenticated, only: [:new, :create]
+  
+  def new
+    @registration = Registration.new
+  end
+  
+  def create
+    @registration = Registration.new(registration_params)
+	  if @registration.register
+       login(@registration.user)
+    else 
+       render :new 
+    end    
+  end
+
+  private
+
+  def ensure_unauthenticated
+    redirect_to dashboard_room_url(current_user.main_room) if current_user
+  end
+
+  def registration_params
+    params.require(:registration).permit(:first_name, :last_name, :email, 
+                                         :phone, :password, :password_confirmation,
+                                         occupation_ids: [])
+  end
+end
+  

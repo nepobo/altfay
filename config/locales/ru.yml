@@ -1,6 +1,29 @@
 # Locale.
 
 ru:
+  helpers:
+    placeholder:
+      document:
+        title: Название
+        attachment: Файл
+        access_level: Уровень доступа
+        description: Описание
+    label:
+      document:
+        title: Название
+        attachment: Файл
+        access_level: Уровень доступа
+        description: Описание
+  activemodel:
+    attributes:
+      registration:
+        accepted_terms: "Условия и положения."
+        phone: Номер телефона
+        first_name: Имя
+        last_name: Фамилия
+        password: Пароль
+        password_confirmation: Подтверждение пароля
+        occupation_ids: Направления
   activerecord:
     attributes:
       user:
@@ -10,14 +33,21 @@ ru:
         last_name: Фамилия
         password: Пароль
         password_confirmation: Подтверждение пароля
+        occupation_ids: Направления
+        phone_verified: Номер телефона подтверждён
       personal_page:
         subdomain: Субдомен
         user_avatar: Аватар
         published: Страница опубликована
         short_description: Краткое описание
         description: Описание
+      document:
+        title: Название
+        attachment: Файл  
   bigbluebutton: BigBlueButton
   altfay: Altfay
+  dashboard: Панель управления
+  download: Скачать
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   cookies:
@@ -32,6 +62,7 @@ ru:
   phone: Телефон
   enter_your_name: Введите Ваше имя!
   code: Код
+  occupations: Направления
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.
@@ -79,6 +110,7 @@ ru:
       rooms: Комнаты
       pages: Страницы
       personal_page: Персональная страница
+      documents: Документы
   home_room: Домашняя комната
   info_update_success: Информация успешно обновлена.
   invalid_user: Пользователь с таким номером телефона не найден
@@ -244,6 +276,9 @@ ru:
   test_install: >
     Эта сборка использует предварительно настроенный тестовый сервер, Вы должны заменить его на свой собственный. Подробности смотрите здесь %{href}.
   update: Обновить
+  create: Создать
+  edit: Редактировать
+  destroy: Удалить
   verify:
     accept: Подтвердить
     activated: Профиль подтвержден!
@@ -298,6 +333,26 @@ ru:
   user:
     phone:
       has_already_been_taken: уже занят
+    email:
+      has_already_been_taken: уже занят
+  document:
+    documents: Документы
+    no_matched_documents: Не удалось найти документы
+    no_user_documents: У Вас сейчас нет документов
+    new_document_title: Создать документ
+    edit_document_title: Изменить документ
+    create_document_success: Документ успешно создан
+    create_document_error: При создании документа произошла ошибка
+    update_document_success: Документ успешно изменён
+    update_document_error: При изменении документа произошла ошибка
+    destroy_document_success: Документ успешно удалён
+    destroy_document_error: При удалении документа произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить документ?
+    table:
+      title: Название
+      access_level: Уровень доступа
+      attachment: Файл
+      description: Описание
   active_admin:
     header:
       back_to_site: Вернуться на сайт
@@ -333,6 +388,13 @@ ru:
     main_page_title: Главная
     contact:
       send_email: Отправить сообщение 
+    personal_page:
+      menu:
+        information: Информация
+        schedule: Расписание
+        documents: Документы
+        articles: Статьи
+        contact: Контакты
   date:
     abbr_day_names:
     - Вс

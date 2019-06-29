@@ -19,4 +19,6 @@
 //= require cleave-phone.ru
 //= require moment
 //= require sweetalert
+//= require bootstrap-select
+//= require bs-defaults-ru_RU
 //= require_tree ./dashboard

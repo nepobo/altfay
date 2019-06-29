@@ -1,0 +1,17 @@
+<tr>
+  <td class="text-left">
+    <text id='document-text'>
+      <%= document.title %>
+    </text>
+  </td>
+  <td class="text-left">
+    <%= link_to document.attachment.file.filename, document.attachment.url %>
+  </td>
+  <td class="text-left">
+    <%= document.access_level %>
+  </td>
+  <td class="text-right">
+    <%= link_to t("edit"), edit_dashboard_document_path(document), class: "btn btn-secondary btn-sm" %>
+    <%= link_to t("destroy"), dashboard_document_path(document), method: :delete, data: { confirm: t("document.destroy_confirm_text") }, class: "btn btn-secondary btn-sm"  %>
+  </td>
+</tr>

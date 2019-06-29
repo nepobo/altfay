@@ -1,10 +1,12 @@
 ActiveAdmin.register User do
-  permit_params :room_id, :name, :username, :email, :social_uid,
-                :accepted_terms, :email_verified, :language
+  permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
+                :accepted_terms, :phone_verified, occupation_ids: []
   
   index do
     id_column
-    column :name
+    column :first_name
+    column :last_name
+    column :phone
     column :email
     column :created_at
     actions do |user|
@@ -17,31 +19,36 @@ ActiveAdmin.register User do
       row 'main room' do
         user.main_room.name
       end  
-      row :name
-      row :username
+      row :first_name
+      row :last_name
+      row :phone
       row :email
-      row :social_uid
+      row :occupation_ids do |user|
+        user.occupations.map(&:title).join(', ')
+      end  
       row :accepted_terms
-      row :email_verified
-      row :language
+      row :phone_verified
       row :created_at
       row :updated_at
     end
   end
   
+  filter :phone
   filter :email
-  filter :name
+  filter :first_name
+  filter :last_name
     
   form do |f|
     f.semantic_errors *f.object.errors.keys
     f.inputs do
       f.input :main_room, :collection => f.resource.rooms
-      f.input :name
-      f.input :username
+      f.input :first_name
+      f.input :last_name
+      f.input :phone
       f.input :email
-      f.input :language
+      f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
       f.input :accepted_terms
-      f.input :email_verified
+      f.input :phone_verified
     end
     f.actions
   end

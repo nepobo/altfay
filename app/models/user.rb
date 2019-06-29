@@ -23,6 +23,8 @@ class User < ApplicationRecord
   has_many :rooms
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
+  has_many :documents, class_name: User::Document, dependent: :destroy
+  has_and_belongs_to_many :occupations
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 
   validates :first_name, length: { maximum: 256 }, presence: true

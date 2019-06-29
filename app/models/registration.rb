@@ -1,0 +1,74 @@
+require 'translit'
+
+class Registration
+  include ActiveModel::Model
+  
+  attr_accessor(
+    :first_name, :last_name, :email, :phone, :occupation_ids,
+    :password, :password_confirmation
+  )
+  
+  attr_reader :user
+    
+  validates :first_name, length: { maximum: 256 }, presence: true
+  validates :last_name, length: { maximum: 256 }, presence: true
+  validates :phone, :email, :occupation_ids, presence: true
+  validates :email, length: { maximum: 256 },
+                    format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
+  validates :phone, phone: { possible: true, types: :mobile }
+  validate :phone_uniqueness
+  validate :email_uniqueness
+
+  validates :password, length: { minimum: 6 }, confirmation: true                 
+  
+  def register()
+    return false if invalid?
+    ActiveRecord::Base.transaction do
+      create_user
+      create_user_personal_page 
+    end
+    SmsService.new({ user: @user, action_type: "activate_account" }).perform
+    true
+  rescue ActiveRecord::StatementInvalid => e
+    errors.add(:base, e.message)
+    false
+  end
+  
+  private
+  
+  def phone_uniqueness
+    cphone = Phonelib.parse(self.phone)
+    return unless cphone.valid?
+    users_scope = User.where(phone_e164: cphone.e164)
+    errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
+  end
+  
+  def email_uniqueness
+    if User.where("LOWER(email) = ?", email.downcase).any?
+      errors.add :email, I18n.t("user.email.has_already_been_taken")
+    end
+  end
+  
+  def create_user
+    hash = {}
+		hash[:first_name] = first_name
+		hash[:last_name] = last_name
+    hash[:email] = email
+    hash[:phone] = phone
+    hash[:occupation_ids] = occupation_ids
+    hash[:password] = password
+    hash[:password_confirmation] = password_confirmation
+    cphone = Phonelib.parse(phone)
+    hash[:phone_e164] = cphone.e164  
+		@user ||= User.new(hash)
+		@user.save!
+  end
+    
+  def create_user_personal_page
+    subdomain = Translit.convert(@user.last_name.downcase.gsub(" ", ""), :english)
+    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
+    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
+    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
+    @user.create_page(subdomain: subdomain)
+  end
+end  

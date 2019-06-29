@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190621120757) do
+ActiveRecord::Schema.define(version: 20190629091909) do
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -49,6 +49,19 @@ ActiveRecord::Schema.define(version: 20190621120757) do
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
     t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "occupations", force: :cascade do |t|
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "slug"
+    t.index ["slug"], name: "index_occupations_on_slug", unique: true
+  end
+
+  create_table "occupations_users", id: false, force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "occupation_id", null: false
   end
 
   create_table "refinery_authentication_devise_roles", force: :cascade do |t|
@@ -401,6 +414,17 @@ ActiveRecord::Schema.define(version: 20190621120757) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "user_documents", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "access_level"
+    t.string "title"
+    t.string "attachment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "description", limit: 500
+    t.index ["user_id"], name: "index_user_documents_on_user_id"
+  end
+
   create_table "user_personal_pages", force: :cascade do |t|
     t.integer "user_id"
     t.string "subdomain"
@@ -429,8 +453,35 @@ ActiveRecord::Schema.define(version: 20190621120757) do
     t.datetime "updated_at", null: false
   end
 
-# Could not dump table "users" because of following StandardError
-#   Unknown type 'srtring' for column 'first_name'
+  create_table "users", force: :cascade do |t|
+    t.integer "room_id"
+    t.string "provider"
+    t.string "uid"
+    t.string "name"
+    t.string "username"
+    t.string "email"
+    t.string "social_uid"
+    t.string "image"
+    t.string "password_digest"
+    t.boolean "accepted_terms", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "email_verified", default: false
+    t.string "language", default: "default"
+    t.string "reset_digest"
+    t.datetime "reset_sent_at"
+    t.string "activation_digest"
+    t.datetime "activated_at"
+    t.string "phone"
+    t.boolean "phone_verified", default: false
+    t.integer "lesson_duration", default: 60
+    t.string "avatar"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "phone_e164"
+    t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
+    t.index ["room_id"], name: "index_users_on_room_id"
+  end
 
   create_table "users_roles", id: false, force: :cascade do |t|
     t.integer "user_id"
