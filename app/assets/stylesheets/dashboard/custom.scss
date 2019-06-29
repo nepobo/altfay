@@ -2,3 +2,15 @@
   background-color: #fff;
   border: 1px solid rgba(0, 40, 100, 0.12);
 }
+
+@media screen and (max-width: 767px) { 
+  .dashboard-article-buttons {
+    display: block !important;
+    div.text-muted {
+      margin-top: 5px;
+      .btn {
+        margin-bottom: 5px;
+      }
+    }
+  }
+}

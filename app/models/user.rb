@@ -24,6 +24,7 @@ class User < ApplicationRecord
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
+  has_many :articles, class_name: User::Article, dependent: :destroy
   has_and_belongs_to_many :occupations
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
 

@@ -1,0 +1,29 @@
+<div class="documents pb-5">
+  <div class="container pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("article.articles"), search: true %>
+    <div class="row">
+      <div class="col-md-12 text-right mb-3">
+        <%= link_to t("article.new_article_title"), new_dashboard_article_path, class: "btn btn-primary" %>
+      </div>  
+    </div>  
+    <div class="row">
+      <div class="col-12">
+        <% if @articles.empty? %>
+          <div class="text-center h4 p-6 font-weight-normal">
+              <%= t("article.no_user_articles") %>
+          </div>
+        <% else %>
+          <% @articles.each do |article| %>
+              <%= render "dashboard/users/articles/article", article: article %>
+          <% end %>
+          <div class="row">
+            <div class="col-md-12 text-center">
+              <%= paginate @articles %>
+            </div>  
+          </div>  
+        <% end %>        
+      </div>
+    </div>
+  </div>
+</div>

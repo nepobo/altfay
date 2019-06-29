@@ -25,7 +25,12 @@
           </li>
           <li class="nav-item">
             <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
-              <i class="fe fe-book"></i> <%= t("header.dropdown.documents") %>
+              <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= active_link_to dashboard_articles_path, class: "nav-link" do %>
+              <i class="fe fe-edit-3"></i> <%= t("article.articles") %>
             <% end %>
           </li>
         </ul>

@@ -8,12 +8,24 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+      article:
+        title: Заголовок
+        content: Содержание
+        published: Опубликовано
+        teaser: Краткое описание
+        hero_image: Изображение  
     label:
       document:
         title: Название
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+      article:
+        title: Заголовок
+        content: Содержание
+        published: Опубликовано
+        teaser: Краткое описание
+        hero_image: Изображение  
   activemodel:
     attributes:
       registration:
@@ -43,11 +55,27 @@ ru:
         description: Описание
       document:
         title: Название
-        attachment: Файл  
+        attachment: Файл
+      article:
+        title: Заголовок
+        content: Содержание
+        published: Опубликовано
+        teaser: Краткое описание
+        hero_image: Изображение
+  views:
+    pagination:
+      first: "&laquo; First"
+      last: "Last &raquo;"
+      previous: "&lsaquo; Prev"
+      next: "Next &rsaquo;"
+      truncate: "&hellip;"      
   bigbluebutton: BigBlueButton
   altfay: Altfay
   dashboard: Панель управления
   download: Скачать
+  created: Дата создания
+  yes: Да
+  no: Нет
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   cookies:
@@ -353,6 +381,26 @@ ru:
       access_level: Уровень доступа
       attachment: Файл
       description: Описание
+  article:
+    articles: Статьи
+    no_matched_articles: Не удалось найти статьи
+    no_user_articles: У Вас сейчас нет статей
+    new_article_title: Создать статью
+    edit_article_title: Изменить статью
+    create_article_success: Статья успешно создана
+    create_article_error: При создании статьи произошла ошибка
+    update_article_success: Статья успешно изменена
+    update_article_error: При изменении статьи произошла ошибка
+    destroy_article_success: Статья успешно удалена
+    destroy_article_error: При удалении статьи произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить статью?
+    publish_article_success: Статья успешно опубликована
+    publish_article_error: Ошибка при публикации статьи
+    unpublish_article_success: Статья успешно снята с публикации
+    unpublish_article_error: Ошибка
+    published: Опубликовано
+    publish: Опубликовать
+    unpublish: Снять с публикации 
   active_admin:
     header:
       back_to_site: Вернуться на сайт

@@ -75,6 +75,12 @@ Rails.application.routes.draw do
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
       
       resources :documents
+      resources :articles do 
+        member do 
+          put :publish, as: :publish
+          put :unpublish, as: :unpublish
+        end  
+      end  
     end 
 
     # Handles Omniauth authentication.
@@ -109,9 +115,6 @@ Rails.application.routes.draw do
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
   Refinery::Core::Engine.routes.draw do
-  namespace :user do
-    resources :documents
-  end
     get "positions/:permalink", to: "positions#show", as: "refinery_position"
     #get "positions/:permalink/:trainer_permalink", to: "trainers#show", as: "refinery_position_trainer"
     get "trainers", to: "trainers#index", as: "refinery_trainers"
