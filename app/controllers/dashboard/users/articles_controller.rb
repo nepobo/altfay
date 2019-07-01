@@ -2,7 +2,18 @@ class Dashboard::Users::ArticlesController < DashboardController
   before_action :find_article, only: [:edit, :update, :destroy, :publish, :unpublish]
   
   def index
-    @articles = current_user.articles.ordered.page(params[:page]).per(1)
+    @articles = if params[:search] 
+      current_user.articles
+                  .ordered
+                  .with_title(params[:search])
+                  .page(params[:page])
+                  .per(5)
+    else 
+      current_user.articles
+                  .ordered
+                  .page(params[:page])
+                  .per(5)
+    end  
   end
   
   def new

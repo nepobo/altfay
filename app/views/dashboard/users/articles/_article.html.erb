@@ -15,7 +15,7 @@
         <% else %>
           <%= link_to t("article.publish"), publish_dashboard_article_path(article), method: :put, class: "btn btn-secondary btn-sm" %>
         <% end %>
-        <%= link_to t("destroy"), dashboard_article_path(article), method: :delete, data: { confirm: t("article.destroy_confirm_text") }, class: "btn btn-secondary btn-sm"  %>
+        <%= link_to t("destroy"), dashboard_article_path(article), method: :delete, data: { confirm: t("article.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
       </div>
     </div>
   </div>

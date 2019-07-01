@@ -7,6 +7,6 @@
     per_page:      number of items to fetch per page
     remote:        data-remote
 -%>
-<li class="page<%= ' current' if page.current? %> page-item">
-  <%= link_to_unless page.current?, page, url, {remote: remote, rel: page.rel} %>
+<li class="page-item<%= ' active' if page.current? %>">
+  <%= link_to page, url, {remote: remote, rel: page.rel, class: "page-link"} %>
 </li>

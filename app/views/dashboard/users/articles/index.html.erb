@@ -8,21 +8,8 @@
       </div>  
     </div>  
     <div class="row">
-      <div class="col-12">
-        <% if @articles.empty? %>
-          <div class="text-center h4 p-6 font-weight-normal">
-              <%= t("article.no_user_articles") %>
-          </div>
-        <% else %>
-          <% @articles.each do |article| %>
-              <%= render "dashboard/users/articles/article", article: article %>
-          <% end %>
-          <div class="row">
-            <div class="col-md-12 text-center">
-              <%= paginate @articles %>
-            </div>  
-          </div>  
-        <% end %>        
+      <div class="col-12" id="articles">
+        <%= render "articles", articles: @articles %>        
       </div>
     </div>
   </div>

@@ -12,6 +12,6 @@
   </td>
   <td class="text-right">
     <%= link_to t("edit"), edit_dashboard_document_path(document), class: "btn btn-secondary btn-sm" %>
-    <%= link_to t("destroy"), dashboard_document_path(document), method: :delete, data: { confirm: t("document.destroy_confirm_text") }, class: "btn btn-secondary btn-sm"  %>
+    <%= link_to t("destroy"), dashboard_document_path(document), method: :delete, data: { confirm: t("document.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
   </td>
 </tr>

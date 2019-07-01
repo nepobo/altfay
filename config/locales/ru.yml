@@ -76,6 +76,7 @@ ru:
   created: Дата создания
   yes: Да
   no: Нет
+  search: Поиск...
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   cookies:
@@ -385,6 +386,7 @@ ru:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи
     no_user_articles: У Вас сейчас нет статей
+    no_user_articles_found: Статьи по запросу `%{search}` не найдены
     new_article_title: Создать статью
     edit_article_title: Изменить статью
     create_article_success: Статья успешно создана

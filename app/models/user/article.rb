@@ -14,6 +14,7 @@ class User::Article < ApplicationRecord
          
   scope :published, -> { where(published: true) }       
   scope :ordered, -> { order(created_at: :desc) }
+  scope :with_title, -> (search) { where("title ILIKE ?", "%#{search}%") }
   
   def publish
     update_attributes(published: true, published_at: Time.current)
