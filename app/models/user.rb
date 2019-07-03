@@ -25,15 +25,18 @@ class User < ApplicationRecord
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
+  has_many :workspace_users, foreign_key: :tutor_id, dependent: :destroy
   has_and_belongs_to_many :occupations
   belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
+  belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
 
   validates :first_name, length: { maximum: 256 }, presence: true
   validates :last_name, length: { maximum: 256 }, presence: true
-  validates :phone, :email, presence: true
+  validates :phone, presence: true
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
-                    format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
+                    format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
+                    allow_blank: true
   validates :phone, phone: { possible: true, types: :mobile }
   validate :phone_uniqueness
 
@@ -58,6 +61,14 @@ class User < ApplicationRecord
   
   def admin? 
     has_role? :admin
+  end
+  
+  def tutor? 
+    has_role? :tutor
+  end
+  
+  def pupil? 
+    has_role? :pupil
   end
   
   def name

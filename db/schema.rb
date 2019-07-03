@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190629111119) do
+ActiveRecord::Schema.define(version: 20190703121406) do
+
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "plpgsql"
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -435,7 +438,7 @@ ActiveRecord::Schema.define(version: 20190629111119) do
     t.string "attachment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.text "description", limit: 500
+    t.text "description"
     t.index ["user_id"], name: "index_user_documents_on_user_id"
   end
 
@@ -493,6 +496,7 @@ ActiveRecord::Schema.define(version: 20190629111119) do
     t.string "first_name"
     t.string "last_name"
     t.string "phone_e164"
+    t.integer "main_tutor_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
   end
@@ -503,6 +507,13 @@ ActiveRecord::Schema.define(version: 20190629111119) do
     t.index ["role_id"], name: "index_users_roles_on_role_id"
     t.index ["user_id", "role_id"], name: "index_users_roles_on_user_id_and_role_id"
     t.index ["user_id"], name: "index_users_roles_on_user_id"
+  end
+
+  create_table "workspace_users", force: :cascade do |t|
+    t.integer "tutor_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
 end

@@ -30,8 +30,8 @@ Rails.application.routes.draw do
 
     # Signup routes.
     get '/signup', to: 'registrations#new', as: :signup
-    get '/login', to: 'sessions#new', as: :login
     post '/signup', to: 'registrations#create', as: :create_user
+    get '/login', to: 'sessions#new', as: :login
 
     # Redirect to terms page
     match '/terms', to: 'users#terms', via: [:get, :post]
@@ -53,6 +53,9 @@ Rails.application.routes.draw do
       get '/:user_uid/edit', to: 'users#edit', as: :edit_user
       patch '/:user_uid/edit', to: 'users#update', as: :update_user
       delete '/:user_uid', to: 'users#destroy', as: :delete_user
+      
+      get '/:user_uid/signup', to: 'workspace_user_registrations#new', as: :workspace_user_signup
+      post '/:user_uid/signup', to: 'workspace_user_registrations#create', as: :create_workspace_user
 
       # All user recordings
       get '/:user_uid/recordings', to: 'users#recordings', as: :get_user_recordings

@@ -34,7 +34,7 @@ class Dashboard::AccountActivationsController < DashboardController
 
     if v.perform
       current_user.activate
-      UserMailer.wellcome_email(current_user).deliver_now
+      UserMailer.wellcome_email(current_user).deliver_now if current_user.email.present?
       flash[:success] = I18n.t("verify.activated")
       redirect_to dashboard_room_path(current_user.main_room)
     else

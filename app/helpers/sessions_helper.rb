@@ -7,7 +7,8 @@ module SessionsHelper
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 
-      redirect_to dashboard_room_path(user.main_room)
+      room = user.tutor? ? user.main_room : user.main_tutor.main_room
+      redirect_to dashboard_room_path(room)
     end
   end
 
@@ -23,8 +24,10 @@ module SessionsHelper
 
       # Delete the cookie if it exists
       #cookies.delete :return_to if cookies[:return_to]
-
-      redirect_to dashboard_room_url(user.main_room)
+      
+      room = user.tutor? ? user.main_room : user.main_tutor.main_room
+      redirect_to dashboard_room_path(room)
+      #redirect_to dashboard_room_url(user.main_room)
     else
       redirect_to dashboard_account_activation_url(user)
     end

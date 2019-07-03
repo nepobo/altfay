@@ -32,6 +32,8 @@ class Dashboard::RoomsController < DashboardController
 
   # GET /:room_uid
   def show
+    redirect_to(dashboard_workspace_user_signup_path(@room.owner)) && return unless current_user
+    
     if current_user && @room.owned_by?(current_user)
       recs = @room.recordings
 

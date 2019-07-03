@@ -25,7 +25,8 @@ class Registration
     return false if invalid?
     ActiveRecord::Base.transaction do
       create_user
-      create_user_personal_page 
+      create_user_personal_page
+      @user.add_role :tutor
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
