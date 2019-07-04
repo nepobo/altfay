@@ -16,12 +16,13 @@ class WorkspaceUserRegistration
   def register()
     return false if invalid?
     ActiveRecord::Base.transaction do
-      @password = '123456'
+      @password = rand(100..99999).to_s.rjust(6, "0")
       create_user
       @user.add_role :pupil
       WorkspaceUser.create(user_id: @user.id, tutor_id: main_tutor_id)
+      SmsInformationService.new({ user: @user, text: I18n.t('sms.wellcome_text', password: @password, name: first_name) }).perform
+      SmsService.new({ user: @user, action_type: "activate_account" }).perform
     end
-    SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
   rescue ActiveRecord::StatementInvalid => e
     errors.add(:base, e.message)
@@ -39,8 +40,8 @@ class WorkspaceUserRegistration
     
   def create_user
     hash = {}
-		hash[:first_name] = first_name
-		hash[:last_name] = last_name
+		hash[:first_name] = first_name.capitalize
+		hash[:last_name] = last_name.capitalize
     hash[:phone] = phone
     hash[:main_tutor_id] = main_tutor_id
     hash[:password] = @password

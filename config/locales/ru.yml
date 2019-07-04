@@ -80,6 +80,8 @@ ru:
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
+  sms:
+    wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
     cookie_info: "Cookie помогают нам предоставлять наши сервисы. Используя наши сервисы, Вы разрешаете нам использовать файлы cookie."
     cookie_button: Я согласен
