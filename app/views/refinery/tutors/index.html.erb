@@ -16,9 +16,9 @@
               <div class="widget category">
                   <h3 class="title">Категории</h3>
                   <ul class="category-list slide">
-                      <li><a href="#">Психологи</a></li>
-                      <li><a href="#">Психоаналитики</a></li>
-                      <li><a href="#">Психологи-косультанты</a></li>
+                    <% Occupation.all.each do |occupation| %>
+                      <li><%= link_to occupation.title, refinery_occupation_path(occupation) %></li>
+                    <% end %>  
                   </ul>                                    
               </div>
               <!-- /Category Widget End -->
@@ -48,17 +48,17 @@
                   <div class="products-block">
                       <div class="row product-items">
                           <!-- Product Items -->
-                          <% @personal_pages.each do |page| %>
+                          <% @tutors.each do |tutor| %>
                             <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 product-cols first">
                                 <div class="product-block">
                                     <div class="image ">
-                                        <span class="product-label product-label-special">
+                                        <!--<span class="product-label product-label-special">
                                         <span>TOP</span>
-                                        </span>
+                                        </span>-->
                                         <!-- Swap image -->
                                         <div class="flip">
-                                          <%= link_to refinery.root_url(subdomain: page.subdomain) do %>
-                                            <%= image_tag page.user_avatar.thumb.url, class: "front", alt: page.owner.name %>
+                                          <%= link_to refinery.root_url(subdomain: tutor.page.subdomain) do %>
+                                            <%= image_tag tutor.page.user_avatar.thumb.url, class: "front", alt: tutor.full_name, style: "max-width: 200px;"%>
                                           <% end %>  
                                         </div>
                                         <!-- /Swap image -->
@@ -66,30 +66,31 @@
                                     <div class="product-meta">
                                         <div class="left">
                                             <h3 class="name">
-                                              <%= link_to refinery.root_url(subdomain: page.subdomain) do %>
-                                                <%= page.owner.name %>
+                                              <%= link_to refinery.root_url(subdomain: tutor.page.subdomain) do %>
+                                                <%= tutor.full_name %>
                                               <% end %>
                                             </h3>
-                                            <!--<div class="price">
-                                                <span class="price-old">$119.50</span>
-                                                <span class="price-new">$107.75</span>
-                                                <span class="price-tax">Ex Tax: $90.00</span>
-                                            </div> -->
+                                            <div class="price">
+                                               <span class="price-new">
+                                                 <%= tutor.occupations.map(&:title).join(', ') %>
+                                               </span>
+                                            </div>   
                                         </div>
                                         <div class="right">
                                             <div class="rating">
                                                <%= image_tag "frontend/stars-5.png" %>
                                             </div>
-                                            <p class="description">
-                                                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                                            </p>
+                                            <!--<p class="description">
+                                               <%#= raw tutor.page.short_description %>
+                                            </p>-->
                                             <div class="action">
-                                                <div class="cart">
-                                                    <!-- <input type="button" value="" onclick="addToCart('');" class="product-icon fa fa-shopping-cart shopping-cart" /> -->
-                                                  <!--  <button class="btn btn-shopping-cart">
+                                                <%= link_to 'Посмотреть', refinery.root_url(subdomain: tutor.page.subdomain), class: "btn btn-color" %>
+                                                <!--<div class="cart">
+                                                  <input type="button" value="" onclick="addToCart('');" class="product-icon fa fa-shopping-cart shopping-cart" />
+                                                  <button class="btn btn-shopping-cart">
                                                     <span class="fa fa-shopping-cart product-icon hidden-sm">&nbsp;</span>
                                                     <span>Add to Cart</span>
-                                                  </button> -->
+                                                  </button>
                                                 </div>
                                                 <div class="button-group">
                                                     <div class="wishlist">
@@ -102,7 +103,7 @@
                                                         <span>Add to Compare</span>
                                                         </a>
                                                     </div>
-                                                </div>
+                                                </div>-->
                                             </div>
                                         </div>
                                     </div>
@@ -114,7 +115,7 @@
                   </div>
               </div>
               <!-- .product-grid End-->
-              <div class="row">
+              <!--<div class="row">
                   <div class="pagination-centered padding-bottom30">
                       <ul class="pagination">
                           <li class="disabled"><a href="#">«</a></li>
@@ -126,7 +127,7 @@
                           <li><a href="#">»</a></li>
                       </ul>
                   </div>
-              </div>
+              </div> -->
           </div>
           <!-- /Products End -->
       </div>

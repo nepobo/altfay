@@ -8,6 +8,7 @@ ActiveAdmin.register User do
     column :last_name
     column :phone
     column :email
+    column :tutor?
     column :created_at
     actions do |user|
       item "Rooms", admin_user_rooms_path(user), class: "member_link"

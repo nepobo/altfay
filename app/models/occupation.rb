@@ -7,6 +7,8 @@ class Occupation < ApplicationRecord
   validates :title, presence: true
   validates :slug, :title, uniqueness: true
   
+  scope :ordered, -> { order(:title) }
+  
   def should_generate_new_friendly_id?
     title_changed?
   end

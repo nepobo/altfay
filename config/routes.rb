@@ -118,9 +118,8 @@ Rails.application.routes.draw do
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
   Refinery::Core::Engine.routes.draw do
-    get "positions/:permalink", to: "positions#show", as: "refinery_position"
-    #get "positions/:permalink/:trainer_permalink", to: "trainers#show", as: "refinery_position_trainer"
-    get "trainers", to: "trainers#index", as: "refinery_trainers"
+    get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
+    get "tutors", to: "tutors#index", as: "refinery_tutors"
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 
