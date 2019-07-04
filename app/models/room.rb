@@ -28,7 +28,7 @@ class Room < ApplicationRecord
 
   # Determines the invite path for the room.
   def invite_path
-    "#{Rails.configuration.relative_url_root}/dashboard/rooms/#{CGI.escape(uid)}"
+    "#{Rails.configuration.relative_url_root}/dashboard/rooms/#{CGI.escape(uid)}?locale=ru"
   end
 
   # Creates a meeting on the BigBlueButton server.

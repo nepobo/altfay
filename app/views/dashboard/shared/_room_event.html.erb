@@ -10,7 +10,7 @@
 
     <div class="row">
       <div class="col-lg-6 col-md-8 col-sm-12 form-inline mb-5 align-top">
-        <span class="avatar" style="background-image: url(<%= @room.owner.avatar.url %>)"></span>
+        <span class="avatar" style="background-image: url(<%= @room.owner.avatar.thumb.url %>)"></span>
         <h5 class="font-weight-normal ml-4 mt-3"><%= @room.owner.full_name %> (<%= t("room.owner") %>)</h5>
       </div>
 

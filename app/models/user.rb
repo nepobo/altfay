@@ -114,6 +114,11 @@ class User < ApplicationRecord
     return true unless Rails.configuration.enable_sms_verification
     phone_verified
   end
+  
+  def default_room
+    return main_room if tutor?
+    main_tutor.present? ? main_tutor.main_room : main_room
+  end  
 
   def send_activation_email(url)
     UserMailer.verify_email(self, url).deliver

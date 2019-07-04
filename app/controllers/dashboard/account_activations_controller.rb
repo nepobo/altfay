@@ -36,7 +36,7 @@ class Dashboard::AccountActivationsController < DashboardController
       current_user.activate
       UserMailer.wellcome_email(current_user).deliver_now if current_user.email.present?
       flash[:success] = I18n.t("verify.activated")
-      redirect_to dashboard_room_path(current_user.main_room)
+      redirect_to dashboard_room_path(current_user.default_room)
     else
       flash[:alert] = v.error_message
       render :verify_code
@@ -46,7 +46,7 @@ class Dashboard::AccountActivationsController < DashboardController
   private
   
   def ensure_unauthenticated
-    redirect_to(dashboard_room_path(current_user.main_room)) && return if current_user && current_user.activated?
+    redirect_to(dashboard_room_path(current_user.default_room)) && return if current_user && current_user.activated?
   end
   
   #def calculate_time_left_to_new_pin
