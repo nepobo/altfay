@@ -1,44 +1,26 @@
 <% user = personal_page.try(:owner) %>
 
-<!-- <div class="breadcrumb-wrapper">
-  <div class="pattern-overlay">
-      <div class="container">
-          <div class="row">
-              <div class="col-lg-6 col-md-6 col-xs-12 col-sm-6">
-                  <h2 class="title"><%#= user.full_name %></h2>
-              </div>
-              <div class="col-lg-6 col-md-6 col-xs-12 col-sm-6">
-                  <div class="breadcrumbs pull-right">
-                    <ul>
-                      <li><%#= link_to t('frontend.main_page_title'), refinery.root_url(subdomain: false) %></li>
-                      <li><%#= user.full_name %></li>
-                    </ul>
-                  </div>
-              </div>
-          </div>
-      </div>
+<% if user.id == 9 %>
+  <div class="slogan margin-bottom70">
+    <div class="pattern-overlay">
+        <div class="container">
+            <div class="row">
+                <div class="slogan-content">
+                    <div class="col-lg-9 col-md-9">
+                       <h2 class="slogan-title">Для участия в семинаре, перейдите по ссылке</h2>
+                    </div>
+                    <div class="col-lg-3 col-md-3">
+                        <div class="get-started">
+                          <%= link_to "Присоединиться", main_app.dashboard_room_path(user.main_room), class: "btn-special btn-grey pull-right" %>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
   </div>
-</div> -->
-
-<div class="slogan margin-bottom70">
-  <div class="pattern-overlay">
-      <div class="container">
-          <div class="row">
-              <div class="slogan-content">
-                  <div class="col-lg-9 col-md-9">
-                     <h2 class="slogan-title">Для участия в семинаре, перейдите по ссылке</h2>
-                  </div>
-                  <div class="col-lg-3 col-md-3">
-                      <div class="get-started">
-                        <%= link_to "Присоединиться", main_app.dashboard_room_path(user.main_room), class: "btn-special btn-grey pull-right" %>
-                      </div>
-                  </div>
-                  <div class="clearfix"></div>
-              </div>
-          </div>
-      </div>
-  </div>
-</div>
+<% end %>
 
 <div class="content-about margin-top60">
     <div class="container">
@@ -47,7 +29,7 @@
                 <div class="team-member">
                     <div class="team-member-holder">
                         <div class="team-member-image">
-                            <%= image_tag personal_page.user_avatar.url, alt: user.name %>
+                            <%= image_tag personal_page.user_avatar.thumb.url, alt: user.name %>
                             <!--<div class="team-member-links">
                                 <div class="team-member-links-list">
                                     <a target="_blank" class="facebook team-member-links-item" href="#"><i class="fa fa-facebook"></i></a>
