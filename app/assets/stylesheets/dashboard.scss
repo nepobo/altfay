@@ -116,6 +116,14 @@ a {
   height: $footer-height;
   color: white;
   background-color: $button-color-blue;
+  
+  @media screen and (max-width: 767px) { 
+    height: 80px;
+  }
+  
+  @media screen and (max-width: 500px) { 
+    height: 110px;
+  } 
 
   #cookies-agree-button {
     background-color: green !important;
