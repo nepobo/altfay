@@ -1,5 +1,5 @@
-<div class="top-bar">
-  <div class="slidedown collapse">
+<div class="top-bar hidden-xs">
+  <div>
     <div class="container">
       <div class="pull-left">
         <ul class="social pull-left">
@@ -12,19 +12,7 @@
       </div> 
       <div class="phone-login pull-right">
           <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
-          <% if current_user %>
-            <% if personal_page && personal_page.owner == current_user %>
-              <%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(subdomain: false) %>
-            <% end %>
-            <%= link_to t("dashboard"), main_app.dashboard_root_url(subdomain: false) %>
-          <% else %>
-            <%= link_to main_app.dashboard_login_url(subdomain: false) do %>
-              <i class="fa fa-sign-in"></i> <%= t('frontend.header.login') %>
-            <% end %>  
-            <%= link_to main_app.dashboard_signup_url(subdomain: false) do %>
-              <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
-            <% end %>
-          <% end %>   
+          <%= render 'refinery/top_header_menu' %> 
       </div>
     </div>
   </div>
@@ -32,13 +20,6 @@
 
 <div class="main-header">
   <div class="container">
-    <!-- TopNav -->
-    <div class="topnav navbar-header">
-        <a class="navbar-toggle down-button" data-toggle="collapse" data-target=".slidedown">
-        <i class="fa fa-angle-down icon-current"></i>
-        </a> 
-    </div>
-    <!-- /TopNav-->
     <!-- Logo -->
     <div class="logo pull-left">
         <h1>
@@ -68,12 +49,14 @@
           <li>
             <%= link_to t("frontend.personal_page.menu.documents"), refinery_personal_page_documents_url(subdomain: personal_page.subdomain), id: (params[:action] == 'documents' ? 'current' : nil) %>
           </li>
-          <!--<li>
-            <%#= link_to t("frontend.personal_page.menu.contact"), refinery_personal_page_contact_url(subdomain: personal_page.subdomain), id: (params[:action] == 'contact' ? 'current' : nil) %>
-          </li> -->
         </ul>
       </nav>
-    <% else %>  
+    <% else %>
+      <nav class="collapse navbar-collapse menu registrations-links">
+        <ul class="nav navbar-nav sf-menu">
+          <%= render 'refinery/top_header_mobile_menu' %> 
+        </ul>
+      </nav>  
       <% cache [I18n.locale, 'main_menu', @page, Refinery::Page.fast_menu.map(&:updated_at).max] do %>
         <%=
           main_menu = Refinery::Pages::MenuPresenter.new(refinery_menu_pages, self)

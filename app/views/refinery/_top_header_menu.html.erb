@@ -1,0 +1,13 @@
+<% if current_user %>
+  <% if personal_page && personal_page.owner == current_user %>
+    <%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(subdomain: false) %>
+  <% end %>
+  <%= link_to t("dashboard"), main_app.dashboard_root_url(subdomain: false) %>
+<% else %>
+  <%= link_to main_app.dashboard_login_url(subdomain: false) do %>
+    <i class="fa fa-sign-in"></i> <%= t('frontend.header.login') %>
+  <% end %>  
+  <%= link_to main_app.dashboard_signup_url(subdomain: false) do %>
+    <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
+  <% end %>
+<% end %>  
