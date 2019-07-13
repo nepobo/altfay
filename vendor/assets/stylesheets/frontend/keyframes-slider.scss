@@ -57,29 +57,29 @@
     background-position: 50%;
     z-index: 0;
     opacity: 0;
-    -webkit-animation: fade-out 9s infinite both;
-    -moz-animation: fade-out 9s infinite both;
-    animation: fade-out 9s infinite both;
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
+    -webkit-animation: fade-out 12s infinite both;
+    -moz-animation: fade-out 12s infinite both;
+    animation: fade-out 12s infinite both; }
+    /*background-image: asset-url("frontend/keyframes-slider/picture1"); }
     @media (min-width: 58em) {
       .sect-banner ul.kf-slider li {
-        background-image: asset-url("frontend/keyframes-slider/picture1"); } }
+        background-image: asset-url("frontend/keyframes-slider/picture1"); } } */
   .sect-banner ul.kf-slider li:nth-child(2) {
-    background-image: asset-url("frontend/keyframes-slider/picture2");
-    -webkit-animation-delay: 3s;
-    -moz-animation-delay: 3s;
-    animation-delay: 3s; }
-    @media (min-width: 58em) {
+    /*background-image: asset-url("frontend/keyframes-slider/picture2");*/
+    -webkit-animation-delay: 4s;
+    -moz-animation-delay: 4s;
+    animation-delay: 4s; }
+    /*@media (min-width: 58em) {
       .sect-banner ul.kf-slider li:nth-child(2) {
-        background-image: asset-url("frontend/keyframes-slider/picture2"); } }
+        background-image: asset-url("frontend/keyframes-slider/picture2"); } } */
   .sect-banner ul.kf-slider li:nth-child(3) {
-    background-image: asset-url("frontend/keyframes-slider/picture3");
-    -webkit-animation-delay: 6s;
-    -moz-animation-delay: 6s;
-    animation-delay: 6s; }
-    @media (min-width: 58em) {
+    /*background-image: asset-url("frontend/keyframes-slider/picture3");*/
+    -webkit-animation-delay: 8s;
+    -moz-animation-delay: 8s;
+    animation-delay: 8s; }
+    /*@media (min-width: 58em) {
       .sect-banner ul.kf-slider li:nth-child(3) {
-        background-image: asset-url("frontend/keyframes-slider/picture3"); } }
+        background-image: asset-url("frontend/keyframes-slider/picture3"); } } */
   .sect-banner .banner-bg {
     height: 100% !important;
     width: 100%;
@@ -136,6 +136,7 @@
 /*----------------------------------------------   
 --Keyframes Slider - Sm
 -----------------------------------------------  */
+/*
 @-webkit-keyframes slider-sm {
   0% {
     background-image: asset-url("frontend/keyframes-slider/picture1"); }
@@ -166,6 +167,7 @@
 /*----------------------------------------------   
 --Keyframes Slider - Lg
 -----------------------------------------------  */
+/*
 @-webkit-keyframes slider-lg {
   0% {
     background-image: asset-url("frontend/keyframes-slider/picture1"); }
@@ -193,3 +195,4 @@
     background-image: asset-url("frontend/keyframes-slider/picture3"); }
   100% {
     background-image: asset-url("frontend/keyframes-slider/picture1"); } }
+*/
