@@ -8,5 +8,10 @@ module UsersHelper
       options << [title, duration]
     end
     options
+  end
+  
+  def occupations(user)
+    return "" if user.occupations.empty?
+    return user.occupations.map { |o| o.title.downcase }.join(", ")
   end  
 end

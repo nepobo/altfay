@@ -12,10 +12,21 @@ class Refinery::PersonalPagesController < ApplicationController
   end
   
   def articles
+    @articles = personal_page.owner.articles.published.ordered
   end
   
+  def article
+    @article = personal_page.owner.articles.find_by_slug params[:slug]
+  end  
+  
   def documents
-    @documents = personal_page.owner.documents.where(access_level: 0)
+    @documents = if current_user
+      #TODO here we have to show documents with access level lower 
+      # then access level of current user. put this finder into model
+      personal_page.owner.documents.where(access_level: 0)
+    else   
+      personal_page.owner.documents.where(access_level: 0)
+    end  
   end
   
   def schedule

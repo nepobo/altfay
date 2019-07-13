@@ -80,6 +80,7 @@ ru:
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
+  read_more: Читать
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -451,6 +452,8 @@ ru:
         documents: Документы
         articles: Статьи
         contact: Контакты
+      no_articles: У данного тренера ещё нет статей
+      no_documents: К сожалению, доступных документов не найдено  
   date:
     abbr_day_names:
     - Вс

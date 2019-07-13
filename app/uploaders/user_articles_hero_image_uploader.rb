@@ -11,7 +11,7 @@ class UserArticlesHeroImageUploader < CarrierWave::Uploader::Base
      ActionController::Base.helpers.asset_path("dashboard/fallbacks/avatar/" + [version_name, "default.jpg"].compact.join('_'))
   end
 
-  process resize_to_limit: [960, 960]
+  process resize_to_limit: [1200, 1200]
 
   def extension_whitelist
      %w(jpg jpeg png)

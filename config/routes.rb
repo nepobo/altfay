@@ -125,6 +125,7 @@ Rails.application.routes.draw do
       root to: 'personal_pages#index', as: "refinery_personal_page" 
       get "schedule", to: "personal_pages#schedule", as: "refinery_personal_page_schedule"
       get "articles", to: "personal_pages#articles", as: "refinery_personal_page_articles"
+      get "articles/:slug", to: "personal_pages#article", as: "refinery_personal_page_article"
       get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
       get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
     end  

@@ -1,9 +1,12 @@
 class User::Article < ApplicationRecord
   self.table_name = "user_articles"
+  extend FriendlyId
+  friendly_id :title, use: :slugged
   
   belongs_to :author, class_name: 'User', foreign_key: :user_id
   
   validates :title, :content, :teaser, presence: true
+  validates :slug, uniqueness: true
                                            
   mount_uploader :hero_image, UserArticlesHeroImageUploader
   validates :hero_image, 

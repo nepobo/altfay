@@ -12,7 +12,14 @@
   <div class="container">
     <div class="row">
       <div class="col-md-12">
-        <h1><%= t("article.articles") %></h1>
+        <% if @articles.any? %>
+          <div class="posts-block col-md-12">
+            <%= render partial: "/refinery/personal_pages/article", collection: @articles %>
+            <%#= will_paginate @articles %>
+          </div>
+        <% else %>
+          <%= t("frontend.personal_page.no_articles") %>
+        <% end %>
       </div>  
     </div>  
   </div> 
