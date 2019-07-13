@@ -15,7 +15,7 @@ gem 'puma', '~> 3.7'
 
 # Use SQLite as the primary database.
 group :development, :test do
-  gem 'sqlite3'
+  gem 'pg', '~> 0.18'
 end
 
 # Use SCSS for stylesheets
