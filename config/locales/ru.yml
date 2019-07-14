@@ -453,7 +453,8 @@ ru:
         articles: Статьи
         contact: Контакты
       no_articles: У данного тренера ещё нет статей
-      no_documents: К сожалению, доступных документов не найдено  
+      no_documents: К сожалению, доступных документов не найдено
+      occupations_title: Специалист в области
   date:
     abbr_day_names:
     - Вс

@@ -1,4 +1,5 @@
 //Gallaxy v1.3.0
+
 jQuery(document).ready(function () {
     
     //jQuery('.flickity-carousel').flickity({
@@ -16,10 +17,10 @@ jQuery(document).ready(function () {
     //});
 
     jQuery('body').css('overflowY','hidden');
-        jQuery.waitForImages.hasImgProperties = ['background','backgroundImage'];
-        jQuery('body').waitForImages(function() {
+    jQuery.waitForImages.hasImgProperties = ['background','backgroundImage'];
+    jQuery('body').waitForImages(function() {
         // All descendant images have loaded, now slide up.
-//                        alert("done");
+        //alert("done");
         jQuery(".page-mask").fadeOut(500);
         jQuery('body').css('overflowY','auto');
     });
@@ -45,8 +46,39 @@ jQuery(document).ready(function () {
         'use strict';
          jQuery(".fit-vids").fitVids();
     });
-
-
+    
+    jQuery('.accordionMod').each(function (index) {
+      console.log(index);
+        var thisBox = jQuery(this).children(),
+            thisMainIndex = index + 1;
+        jQuery(this).attr('id', 'accordion' + thisMainIndex);
+        thisBox.each(function (i) {
+            var thisIndex = i + 1,
+                thisParentIndex = thisMainIndex,
+                thisMain = jQuery(this).parent().attr('id'),
+                thisTriggers = jQuery(this).find('.accordion-toggle'),
+                thisBoxes = jQuery(this).find('.accordion-inner');
+            jQuery(this).addClass('panel');
+            thisBoxes.wrap('<div id=\"collapseBox' + thisParentIndex + '_' + thisIndex + '\" class=\"panel-collapse collapse\" />');
+            thisTriggers.wrap('<div class=\"panel-heading\" />');
+            thisTriggers.attr('data-toggle', 'collapse').attr('data-parent', '#' + thisMain).attr('data-target', '#collapseBox' + thisParentIndex + '_' + thisIndex);
+        });
+        jQuery('.accordion-toggle').prepend('<span class=\"icon\" />');
+        jQuery("div.accordion-item:first-child .accordion-toggle").addClass("current");
+        jQuery("div.accordion-item:first-child .icon").addClass("iconActive");
+        jQuery("div.accordion-item:first-child .panel-collapse").addClass("in");
+        jQuery('.accordionMod .accordion-toggle').click(function () {
+        if (jQuery(this).parent().parent().find('.panel-collapse').is('.in')) {
+           jQuery(this).removeClass('current');
+           jQuery(this).find('.icon').removeClass('iconActive');
+        } else {
+           jQuery(this).addClass('current');
+           jQuery(this).find('.icon').addClass('iconActive');
+        }
+          jQuery(this).parent().parent().siblings().find('.accordion-toggle').removeClass('current');
+          jQuery(this).parent().parent().siblings().find('.accordion-toggle > .icon').removeClass('iconActive');
+        });
+    });
 
 
 /*----------------------------------------------------*/
@@ -97,13 +129,11 @@ jQuery(document).ready(function () {
         }); 
     });
 
-
-
 /*----------------------------------------------------*/
 /*	Keyframe animations enable
 /*----------------------------------------------------*/
 
-jQuery().waypoint && jQuery("body").imagesLoaded(function () {
+    jQuery().waypoint && jQuery("body").imagesLoaded(function () {
         jQuery(".animate_afc, .animate_afl, .animate_afr, .animate_aft, .animate_afb, .animate_wfc, .animate_hfc, .animate_rfc, .animate_rfl, .animate_rfr").waypoint(function () {
             if (!jQuery(this).hasClass("animate_start")) {
                 var e = jQuery(this);
@@ -116,8 +146,6 @@ jQuery().waypoint && jQuery("body").imagesLoaded(function () {
             triggerOnce: !0
         })
     });
-
-
 
 /*----------------------------------------------------*/
 /*	Flickr Feed
@@ -137,7 +165,6 @@ jQuery().waypoint && jQuery("body").imagesLoaded(function () {
 //		$('a[rel^="prettyPhoto"]').prettyPhoto();
 //	});
 
-
 	
 /*----------------------------------------------------*/
 /*	Superfish Mainmenu Section
@@ -146,12 +173,6 @@ jQuery().waypoint && jQuery("body").imagesLoaded(function () {
     jQuery(function () {
         jQuery('ul.sf-menu').stop().superfish();
     });
-	
-
-
-/*----------------------------------------------------*/
-/*	Revolution Slider Nav Arrow Show Hide
-/*----------------------------------------------------*/
 
     jQuery('.fullwidthbanner-container').hover(function () {
         jQuery('.tp-leftarrow').stop().animate({
@@ -168,168 +189,30 @@ jQuery().waypoint && jQuery("body").imagesLoaded(function () {
             "opacity": 0
         }, 'easeIn');
     }
-
     );
 	
-
-
-
-
 /*----------------------------------------------------*/
 /*	Accordion Section
 /*----------------------------------------------------*/
-
-    jQuery('.accordionMod').each(function (index) {
-        var thisBox = jQuery(this).children(),
-            thisMainIndex = index + 1;
-        jQuery(this).attr('id', 'accordion' + thisMainIndex);
-        thisBox.each(function (i) {
-            var thisIndex = i + 1,
-                thisParentIndex = thisMainIndex,
-                thisMain = jQuery(this).parent().attr('id'),
-                thisTriggers = jQuery(this).find('.accordion-toggle'),
-                thisBoxes = jQuery(this).find('.accordion-inner');
-            jQuery(this).addClass('panel');
-            thisBoxes.wrap('<div id=\"collapseBox' + thisParentIndex + '_' + thisIndex + '\" class=\"panel-collapse collapse\" />');
-            thisTriggers.wrap('<div class=\"panel-heading\" />');
-            thisTriggers.attr('data-toggle', 'collapse').attr('data-parent', '#' + thisMain).attr('data-target', '#collapseBox' + thisParentIndex + '_' + thisIndex);
-        });
-        jQuery('.accordion-toggle').prepend('<span class=\"icon\" />');
-		jQuery("div.accordion-item:first-child .accordion-toggle").addClass("current");
-		jQuery("div.accordion-item:first-child .icon").addClass("iconActive");
-		jQuery("div.accordion-item:first-child .panel-collapse").addClass("in");
-        jQuery('.accordionMod .accordion-toggle').click(function () {
-            if (jQuery(this).parent().parent().find('.panel-collapse').is('.in')) {
-                jQuery(this).removeClass('current');
-                jQuery(this).find('.icon').removeClass('iconActive');
-            } else {
-                jQuery(this).addClass('current');
-                jQuery(this).find('.icon').addClass('iconActive');
-            }
-            jQuery(this).parent().parent().siblings().find('.accordion-toggle').removeClass('current');
-            jQuery(this).parent().parent().siblings().find('.accordion-toggle > .icon').removeClass('iconActive');
-        });
+    
+    $('.bxslider').bxSlider({
+      pagerCustom: '#bx-pager',
+      control: true,
+      nextText: '<i class="fa fa-angle-right"></i>',
+      prevText: '<i class="fa fa-angle-left"></i>'
     });
 
+    /*----------------------------------------------------*/
+    /*	Carousel Section
+    /*----------------------------------------------------*/
 
- 
+     jQuery('.portfolio-carousel').carousel({interval: false, wrap: false});
+     jQuery('.product-carousel').carousel({interval: false, wrap: false});
+     jQuery('.product-zoom-carousel').carousel({interval: false, wrap: false});  
+     jQuery('.client-carousel').carousel({interval: false, wrap: false});
+     jQuery('.testimonials-carousel').carousel({interval: 5000, pause: "hover"});
 
-});
-
-$('.bxslider').bxSlider({
-  pagerCustom: '#bx-pager',
-  control: true,
-  nextText: '<i class="fa fa-angle-right"></i>',
-  prevText: '<i class="fa fa-angle-left"></i>'
-});
-
-/*----------------------------------------------------*/
-/*	Revolution Slider Triggering
-/*----------------------------------------------------*/
-
-/*Query(document).ready(function() {
-                
-                    
-                                
-                    jQuery('.fullwidthbanner').show().revolution(
-                    {
-                        dottedOverlay:"none",
-                        delay: 9000,
-                        startwidth: 1170,
-                        startheight: 470,
-                        hideThumbs:200,
-                        
-                        thumbWidth:100,
-                        thumbHeight:50,
-                        thumbAmount:5,
-                        
-                        navigationType:"bullet",
-                        navigationArrows:"solo",
-                        navigationStyle:"preview2",
-                        
-                        touchenabled:"on",
-                        onHoverStop:"on",
-                        
-                        swipe_velocity: 0.7,
-                        swipe_min_touches: 1,
-                        swipe_max_touches: 1,
-                        drag_block_vertical: false,
-                                                
-                        parallax:"mouse",
-                        parallaxBgFreeze:"on",
-                        parallaxLevels:[7,4,3,2,5,4,3,2,1,0],
-                                                
-                        keyboardNavigation:"off",
-                        
-                        navigationHAlign:"center",
-                        navigationVAlign:"bottom",
-                        navigationHOffset:0,
-                        navigationVOffset:20,
-
-                        soloArrowLeftHalign:"left",
-                        soloArrowLeftValign:"center",
-                        soloArrowLeftHOffset:20,
-                        soloArrowLeftVOffset:0,
-
-                        soloArrowRightHalign:"right",
-                        soloArrowRightValign:"center",
-                        soloArrowRightHOffset:20,
-                        soloArrowRightVOffset:0,
-                                
-                        shadow:0,
-                        fullWidth:"on",
-                        fullScreen:"off",
-
-                        spinner:"spinner4",
-                        
-                        stopLoop:"off",
-                        stopAfterLoops:-1,
-                        stopAtSlide:-1,
-
-                        shuffle:"off",
-                        
-                        autoHeight:"off",                       
-                        forceFullWidth:"off",                       
-                                                
-                                                
-                                                
-                        hideThumbsOnMobile:"off",
-                        hideNavDelayOnMobile:1500,                      
-                        hideBulletsOnMobile:"off",
-                        hideArrowsOnMobile:"off",
-                        hideThumbsUnderResolution:0,
-                        
-                        hideSliderAtLimit:0,
-                        hideCaptionAtLimit:0,
-                        hideAllCaptionAtLilmit:0,
-                        startWithSlide:0,
-                        videoJsPath:"js/revolution-slider/videojs/",
-                        fullScreenOffsetContainer: ""   
-                    });
-                    
-                    
-                    
-                                    
-                }); //ready
-                
-
-*/
-
-
-
-
-
-/*----------------------------------------------------*/
-/*	Carousel Section
-/*----------------------------------------------------*/
-
-	// jQuery('.portfolio-carousel').carousel({interval: false, wrap: false});
-	// jQuery('.product-carousel').carousel({interval: false, wrap: false});
-    // jQuery('.product-zoom-carousel').carousel({interval: false, wrap: false});  
-	// jQuery('.client-carousel').carousel({interval: false, wrap: false});
-	// jQuery('.testimonials-carousel').carousel({interval: 5000, pause: "hover"});
-
-
+}); //End document ready
 
 jQuery(document).ready(function (){
 		$("a[rel^='prettyPhoto']").prettyPhoto({
@@ -412,11 +295,7 @@ jQuery(document).ready(function (){
 			custom_markup: '',
 			social_tools: '<div class="pp_social"><div class="twitter"><a href="http://twitter.com/share" class="twitter-share-button" data-count="none">Tweet</a><script type="text/javascript" src="http://platform.twitter.com/widgets.js"></script></div><div class="facebook"><iframe src="http://www.facebook.com/plugins/like.php?locale=en_US&href='+location.href+'&amp;layout=button_count&amp;show_faces=true&amp;width=500&amp;action=like&amp;font&amp;colorscheme=light&amp;height=23" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:500px; height:23px;" allowTransparency="true"></iframe></div></div>' /* html or false to disable */
 		});
-	});
-
-
-
-
+});
 
 /*----------------------------------------------------*/
 /*	Hover Overlay
@@ -437,22 +316,19 @@ jQuery(document).ready(function () {
 			
 	});
 	
-	
 	jQuery('.portfolio-item').hover(function () {
        jQuery(this).find(".fullscreen").stop().animate({'top' : '60%', 'opacity' : 1}, 250, 'easeOutBack');
         
     }, function () {
         jQuery(this).find(".fullscreen").stop().animate({'top' : '65%', 'opacity' : 0}, 150, 'easeOutBack');
         
-    });
-	
-	
+  });
+		
 	jQuery('.blog-showcase ul li').each(function () {
 		jQuery(this).on('hover', function () {
 			jQuery(this).siblings('li').removeClass('blog-first-el').end().addClass('blog-first-el');
 		});
 	});
-	
 	
 	jQuery('.blog-showcase-thumb').hover(function () {
         jQuery(this).find( '.post-item-hover' ).animate({
@@ -462,11 +338,8 @@ jQuery(document).ready(function () {
     }, function () {
         jQuery(this).find( '.post-item-hover' ).animate({
             "opacity": 0
-        }, 100, 'easeInOutCubic');
-        
-    });
-	
-
+        }, 100, 'easeInOutCubic');      
+  });
 	
 	jQuery('.blog-showcase-thumb').hover(function () {
        jQuery(this).find(".fullscreen").stop().animate({'top' : '57%', 'opacity' : 1}, 250, 'easeOutBack');
@@ -474,9 +347,7 @@ jQuery(document).ready(function () {
     }, function () {
         jQuery(this).find(".fullscreen").stop().animate({'top' : '65%', 'opacity' : 0}, 150, 'easeOutBack');
         
-    });
-
-
+  });
 
 /* Post Image overlay */	
 	
@@ -484,72 +355,54 @@ jQuery(document).ready(function () {
         jQuery(this).find( '.img-hover' ).animate({
             "opacity": 0.8
         }, 100, 'easeInOutCubic');
-		
-        
     }, function () {
         jQuery(this).find( '.img-hover' ).animate({
             "opacity": 0
-        }, 100, 'easeInOutCubic');
-        
-    });
-	
+        }, 100, 'easeInOutCubic');  
+  });
 	
 	jQuery('.post-image').hover(function () {
        jQuery(this).find(".fullscreen").stop().animate({'top' : '55%', 'opacity' : 1}, 250, 'easeOutBack');
         
-    }, function () {
-        jQuery(this).find(".fullscreen").stop().animate({'top' : '65%', 'opacity' : 0}, 150, 'easeOutBack');
+  }, function () {
+      jQuery(this).find(".fullscreen").stop().animate({'top' : '65%', 'opacity' : 0}, 150, 'easeOutBack');
         
-    });
+  });
 	
-
 /*Mobile device topnav opener*/
 	
 	jQuery( ".down-button" ).click(function() {
     jQuery( ".down-button .icon-current" ).toggleClass("fa fa-angle-up fa fa-angle-down");
-});
-
-
+ });
 
 /*----------------------------------------------------*/
 /*	Parallax section
 /*----------------------------------------------------*/
-    jQuery('.product-lead').parallax("50%", 0.1);
-    jQuery('#services').parallax("50%", 0.1);
+  jQuery('.product-lead').parallax("50%", 0.1);
+  jQuery('#services').parallax("50%", 0.1);
 	jQuery('.our-clients').parallax("50%", 0.1);
 	jQuery('.service-reasons').parallax("50%", 0.1);
-
 	jQuery("a[data-rel^='prettyPhoto']").prettyPhoto({overlay_gallery: false});
-	
-	
 
 /*----------------------------------------------------*/
 /*	Tootltip Initialize
 /*----------------------------------------------------*/
-
-
-
-    jQuery("[data-toggle='tooltip']").tooltip();
+  jQuery("[data-toggle='tooltip']").tooltip();
 
 });
-
-
-
 
 /*----------------------------------------------------*/
 /*	Sticky Menu
 /*----------------------------------------------------*/
 
-	jQuery(document).ready(function () {
-		jQuery(".main-header").sticky({topSpacing:0});
-	});
-
-
+jQuery(document).ready(function () {
+	jQuery(".main-header").sticky({topSpacing:0});
+});
 
 /*----------------------------------------------------*/
 /*	Scroll To Top Section
 /*----------------------------------------------------*/
-	$(document).on('turbolinks:load', function(){
+jQuery(document).ready(function () {
 	
 		jQuery(window).scroll(function () {
 			if (jQuery(this).scrollTop() > 100) {
@@ -566,29 +419,24 @@ jQuery(document).ready(function () {
 			return false;
 		});
 	
-	});
-
-
+});
 
 /*----------------------------------------------------*/
 /*	Twitter Section
 /*----------------------------------------------------*/
-
-	jQuery('#tweets').tweetMachine('', {
-		backendScript:  'http://demo.fifothemes.com/pixma/ajax/getFromTwitter.php',
-		endpoint: 'statuses/user_timeline',
-		user_name: 'FIFOThemes',
-		include_retweets: true,
-		exclude_replies: false,
-		limit: 1,
-		autoRefresh: false
-	});
-
+jQuery('#tweets').tweetMachine('', {
+	backendScript:  'http://demo.fifothemes.com/pixma/ajax/getFromTwitter.php',
+	endpoint: 'statuses/user_timeline',
+	user_name: 'FIFOThemes',
+	include_retweets: true,
+	exclude_replies: false,
+	limit: 1,
+	autoRefresh: false
+});
 
 /*----------------------------------------------------*/
 /*	Tabs Control Section
 /*----------------------------------------------------*/
-
 
 	jQuery("#horizontal-tabs").tytabs({
 		tabinit: "1",
@@ -675,8 +523,6 @@ jQuery(document).ready(function () {
 		});
 	}); 
 
-
-
 	/*----------------------------------------------------*/
 	/*	Jquery Google map Section
 	/*----------------------------------------------------*/
@@ -693,12 +539,10 @@ jQuery(document).ready(function () {
 		}]
 	});
 
-
-
 	/*----------------------------------------------------*/
 	/*	Contact Form Section
 	/*----------------------------------------------------*/
-$("#contact").submit(function (e) {
+ $("#contact").submit(function (e) {
     e.preventDefault();
     var name = $("#name").val();
     var email = $("#email").val();
@@ -726,6 +570,5 @@ $("#contact").submit(function (e) {
         $('.error').fadeIn(1000).delay(5000).fadeOut(1000);
 
     }
-
     return false;
 });
