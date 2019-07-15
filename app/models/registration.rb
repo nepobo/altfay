@@ -4,7 +4,7 @@ class Registration
   include ActiveModel::Model
   
   attr_accessor(
-    :first_name, :last_name, :email, :phone, :occupation_ids,
+    :first_name, :last_name, :email, :role, :phone, :occupation_ids,
     :password, :password_confirmation
   )
   
