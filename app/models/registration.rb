@@ -6,7 +6,7 @@ class Registration
   
   attr_accessor(
     :first_name, :last_name, :email, :role, :phone, :occupation_ids,
-    :password, :password_confirmation
+    :accepted_terms, :password, :password_confirmation
   )
   
   attr_reader :user
@@ -22,7 +22,9 @@ class Registration
   validate :phone_uniqueness
   validate :email_uniqueness
   validates :occupation_ids, presence: true, if: :tutor?
-  validates :password, length: { minimum: 6 }, confirmation: true                 
+  validates :password, length: { minimum: 6 }, confirmation: true
+  validates :accepted_terms, acceptance: true,
+                             unless: -> { !Rails.configuration.terms }           
   
   def register()
     return false if invalid?
@@ -65,6 +67,7 @@ class Registration
     hash[:email] = email
     hash[:phone] = phone
     hash[:occupation_ids] = occupation_ids if tutor?
+    hash[:accepted_terms] = accepted_terms
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     cphone = Phonelib.parse(phone)

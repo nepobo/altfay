@@ -41,10 +41,8 @@ class User < ApplicationRecord
   validate :phone_uniqueness
 
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
-
-  # Bypass validation if omniauth
-  #validates :accepted_terms, acceptance: true,
-  #                           unless: -> { !Rails.configuration.terms }
+  validates :accepted_terms, acceptance: true,
+                             unless: -> { !Rails.configuration.terms }
                                
   mount_uploader :avatar, AvatarUploader                             
 
