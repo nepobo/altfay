@@ -2,6 +2,7 @@ require 'translit'
 
 class Registration
   include ActiveModel::Model
+  include ActiveModel::Validations::Callbacks
   
   attr_accessor(
     :first_name, :last_name, :email, :role, :phone, :occupation_ids,
@@ -9,16 +10,18 @@ class Registration
   )
   
   attr_reader :user
+  
+  before_validation { occupation_ids.reject! { |o| o.empty? } }
     
-  validates :first_name, length: { maximum: 256 }, presence: true
-  validates :last_name, length: { maximum: 256 }, presence: true
-  validates :phone, :email, :occupation_ids, presence: true
+  validates :first_name, :last_name, length: { maximum: 256 }, presence: true
+  validates :phone, presence: true
   validates :email, length: { maximum: 256 },
-                    format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i }
+                    format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
+                    allow_blank: true
   validates :phone, phone: { possible: true, types: :mobile }
   validate :phone_uniqueness
   validate :email_uniqueness
-
+  validates :occupation_ids, presence: true, if: :tutor?
   validates :password, length: { minimum: 6 }, confirmation: true                 
   
   def register()
@@ -26,7 +29,7 @@ class Registration
     ActiveRecord::Base.transaction do
       create_user
       create_user_personal_page
-      @user.add_role :tutor
+      @user.add_role self.role.to_sym
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
@@ -37,6 +40,10 @@ class Registration
   
   private
   
+  def tutor?
+    role == 'tutor'
+  end
+    
   def phone_uniqueness
     cphone = Phonelib.parse(self.phone)
     return unless cphone.valid?
@@ -45,6 +52,7 @@ class Registration
   end
   
   def email_uniqueness
+    return if self.email.blank?
     if User.where("LOWER(email) = ?", email.downcase).any?
       errors.add :email, I18n.t("user.email.has_already_been_taken")
     end
@@ -56,7 +64,7 @@ class Registration
 		hash[:last_name] = last_name
     hash[:email] = email
     hash[:phone] = phone
-    hash[:occupation_ids] = occupation_ids
+    hash[:occupation_ids] = occupation_ids if tutor?
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     cphone = Phonelib.parse(phone)

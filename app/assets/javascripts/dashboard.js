@@ -21,4 +21,5 @@
 //= require sweetalert
 //= require bootstrap-select
 //= require bs-defaults-ru_RU
+//= require helpers
 //= require_tree ./dashboard
