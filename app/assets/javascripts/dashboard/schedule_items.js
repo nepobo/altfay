@@ -72,11 +72,3 @@ var send_delete_schedule_item_request = function(itemId) {
     }
   })
 };
-
-function getUrlVars() {
-  var vars = {};
-  var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
-      vars[key] = value;
-  });
-  return vars;
-};

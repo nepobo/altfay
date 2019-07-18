@@ -37,7 +37,6 @@ env
 .idea
 .idea/**
 
-config/terms.md
 coverage*
 
 # Ignore Byebug command history file.

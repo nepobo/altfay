@@ -29,7 +29,7 @@ ru:
   activemodel:
     attributes:
       registration:
-        accepted_terms: "Условия и положения."
+        accepted_terms: "Соглашение на обработку персональных данных"
         phone: Номер телефона
         first_name: Имя
         last_name: Фамилия
@@ -39,7 +39,7 @@ ru:
   activerecord:
     attributes:
       user:
-        accepted_terms: "Условия и положения."
+        accepted_terms: "Соглашение на обработку персональных данных."
         phone: Номер телефона
         first_name: Имя
         last_name: Фамилия
@@ -303,9 +303,10 @@ ru:
     title: Зарегистрироваться
     with: "Зарегистрироваться используя %{provider}"
   terms:
-    accept: "Я принимаю %{href}"
-    accept_existing: Я принимаю условия и положения.
-    title: Условия и положения.
+    accept: Я ознакомился с %{href}&#8194;и принимаю его условия.
+    accept_existing: Я принимаю соглашение на обработку персональных данных.
+    title: соглашением на обработку персональных данных 
+    main_title: Соглашение на обработку персональных данных 
   test_install: >
     Эта сборка использует предварительно настроенный тестовый сервер, Вы должны заменить его на свой собственный. Подробности смотрите здесь %{href}.
   update: Обновить
@@ -425,7 +426,11 @@ ru:
     destroy:
       error_message: Невозможно удалить зянятие
     update_lesson_duration:
-      error_message: Невозможно изменить длительность занятия  
+      error_message: Невозможно изменить длительность занятия
+  registration:
+    register_as_title: Создать профиль как
+    event_creator: Организатор мероприятия
+    event_attendee: Участник мероприятия
   frontend:
     trainers: Тренеры
     header:

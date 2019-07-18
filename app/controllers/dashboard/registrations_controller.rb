@@ -2,7 +2,7 @@ class Dashboard::RegistrationsController < DashboardController
   before_action :ensure_unauthenticated, only: [:new, :create]
   
   def new
-    @registration = Registration.new
+    @registration = Registration.new(role: params[:role])
   end
   
   def create
@@ -21,9 +21,9 @@ class Dashboard::RegistrationsController < DashboardController
   end
 
   def registration_params
-    params.require(:registration).permit(:first_name, :last_name, :email, 
+    params.require(:registration).permit(:first_name, :last_name, :email, :role, 
                                          :phone, :password, :password_confirmation,
-                                         occupation_ids: [])
+                                         :accepted_terms, occupation_ids: [])
   end
 end
   
