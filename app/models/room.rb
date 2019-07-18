@@ -96,7 +96,7 @@ class Room < ApplicationRecord
   def participants
     res = bbb.get_meeting_info(bbb_id, nil)
     res[:attendees].map do |att|
-      User.find_by(uid: att[:userID], name: att[:fullName])
+      User.find_by(uid: att[:userID])
     end
   rescue BigBlueButton::BigBlueButtonException
     # The meeting is most likely not running.
