@@ -26,7 +26,9 @@ class Dashboard::WorkspaceUserRegistrationsController < DashboardController
   end  
 
   def registration_params
-    params.require(:workspace_user_registration).permit(:first_name, :last_name, :phone, :main_tutor_id)
+    params.require(:workspace_user_registration).permit(:first_name, :last_name, 
+                                                        :phone, :main_tutor_id,
+                                                        :accepted_terms )
   end
 end
   
