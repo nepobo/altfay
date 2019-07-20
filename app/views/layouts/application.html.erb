@@ -4,6 +4,8 @@
   <head>
     <%= render "/refinery/head" %>
     <%= render "/refinery/javascripts" %>
+
+    <%= render "/shared/yandex_metrics" %>
   </head>
   <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
     <%= site_bar -%>
@@ -18,12 +20,12 @@
       </header>
       <main id="page" role="main">
         <%= render "refinery/breadcrumbs" unless is_home_page(@page) %>
-        <%= yield %>  
+        <%= yield %>
       </main>
       <footer role="contentinfo" id="footer">
         <%= render "/refinery/footer" -%>
       </footer>
-      <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>  
+      <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>
     </div>
     <%= javascript_include_tag "frontend" %>
     <%= yield :javascripts_end %>
