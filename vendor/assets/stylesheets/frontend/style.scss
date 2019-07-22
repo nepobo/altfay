@@ -378,7 +378,7 @@ header .top-bar {
     padding: 0;
 }
 
-.topnav .navbar-toggle i { line-height: 20px }
+.topnav .navbar-toggle i, .topnav .navbar-toggle em { line-height: 20px }
 
 .dropdown-menu > li > a { margin-right: 0 }
 
@@ -398,9 +398,9 @@ header .top-bar {
 
 .phone-login a { margin-right: 20px }
 
-.phone-login i.icon-phone { font-size: 14px }
+.phone-login i.icon-phone, .phone-login em.icon-phone  { font-size: 14px }
 
-.phone-login i { margin-right: 3px }
+.phone-login i, .phone-login em { margin-right: 3px }
 
 header .social,
 footer .social {
@@ -2582,7 +2582,7 @@ a.portfolio-item-link {
     cursor: default;
 }
 
-.ch-info-wrap i {
+.ch-info-wrap i, .ch-info-wrap em {
     color: #FFFFFF;
     font-size: 28px;
     line-height: 70px;
@@ -2812,7 +2812,7 @@ footer .social li.rss:hover { background: #f60 }
     border-radius: 50%;
 }
 
-.member-social a i {
+.member-social a i, .member-social a em {
     display: block!important;
     line-height: 38px;
     font-size: 20px;
@@ -3150,7 +3150,7 @@ div.content-box div.content-box-icon:hover i,
 
 .star-divider-icon { text-align: center }
 
-.star-divider-icon i {
+.star-divider-icon i, .star-divider-icon em {
     background: none repeat scroll 0 0 #FFFFFF;
     border-radius: 100px;
     color: #D5D5D5;
@@ -3183,7 +3183,7 @@ div.content-box div.content-box-icon:hover i,
 
 div.content-box-about { clear: both }
 
-.content-box-about-icon i {
+.content-box-about-icon i, .content-box-about-icon em {
     color: #fff;
     float: left;
     font-size: 36px;
@@ -3253,7 +3253,7 @@ div.content-box-about div.content-box-about-icon {
 
 div.content-box-about div.content-box-about-info { padding-left: 90px }
 
-div.content-box-about div.content-box-about-icon i {
+div.content-box-about div.content-box-about-icon i, div.content-box-about div.content-box-about-icon em {
     -webkit-transition: color .5s ease-in-out;
     -moz-transition: color .5s ease-in-out;
     -o-transition: color .5s ease-in-out;
@@ -5190,9 +5190,9 @@ input[type=submit].btn-block { width: 100% }
 
 .sidebar-nav li a:hover { color: #fff }
 
-.sidebar-nav li a i { padding-right: 10px }
+.sidebar-nav li a i, .sidebar-nav li a em { padding-right: 10px }
 
-.sidebar-nav li a i:hover {
+.sidebar-nav li a i:hover, .sidebar-nav li a em:hover {
     color: #fff;
     padding-right: 10px;
 }
@@ -5432,7 +5432,7 @@ input[type=submit].btn-block { width: 100% }
 .shopping-cart-table-button.table a {
     line-height:22px;
 }
-.shopping-cart-table-button.table a i {
+.shopping-cart-table-button.table a i, .shopping-cart-table-button.table a em {
     font-size:17px;
     line-height:20px;
     vertical-align:top;
@@ -5440,7 +5440,7 @@ input[type=submit].btn-block { width: 100% }
 .shopping-cart-table-button.table .update {
     float:right;
 }
-.shopping-cart-table-button.table .update i {
+.shopping-cart-table-button.table .update i, .shopping-cart-table-button.table .update em {
     font-size:12px;
 }
 
@@ -5487,9 +5487,9 @@ input[type=submit].btn-block { width: 100% }
     margin-top: 5px;
 }
 
-.img-thumbnail .bg-images i { margin: 9px 0 0 9px }
+.img-thumbnail .bg-images i, .img-thumbnail .bg-images em { margin: 9px 0 0 9px }
 
-.img-thumbnail.img-circle .bg-images i { margin: 17% 0 0 17% }
+.img-thumbnail.img-circle .bg-images i, .img-thumbnail.img-circle .bg-images em { margin: 17% 0 0 17% }
 
 .img-thumbnail.img-rounded,
 .img-thumbnail.img-rounded img,
