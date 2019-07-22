@@ -3,6 +3,7 @@ require 'bigbluebutton_api'
 class DashboardController < ApplicationController
   before_action :migration_error?
   #before_action :set_locale, if: :current_user
+  before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
 
   # Force SSL for loadbalancer configurations.
@@ -92,4 +93,12 @@ class DashboardController < ApplicationController
     return if current_user.activated?
     redirect_to dashboard_account_activation_path(current_user)
   end
+  
+  def ensure_user_logged_in
+    return if current_user
+    if params[:controller] == "dashboard/rooms" && params[:action] == "show"
+      session[:return_to] = request.url
+    end
+    redirect_to dashboard_login_path 
+  end  
 end

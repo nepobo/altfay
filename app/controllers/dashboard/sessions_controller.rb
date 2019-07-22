@@ -3,6 +3,7 @@
 class Dashboard::SessionsController < DashboardController
   skip_before_action :verify_authenticity_token, only: [:omniauth, :fail]
   skip_before_action :ensure_user_activated?, only: [:new, :destroy]
+  skip_before_action :ensure_user_logged_in
   before_action :ensure_unauthenticated, only: :new
 
   def new

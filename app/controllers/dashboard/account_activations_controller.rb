@@ -36,7 +36,8 @@ class Dashboard::AccountActivationsController < DashboardController
       current_user.activate
       send_registration_email
       flash[:success] = I18n.t("verify.activated")
-      redirect_to dashboard_room_path(current_user.default_room)
+      #redirect_to dashboard_room_path(current_user.default_room)
+      redirect_to_back_or_room_url
     else
       flash[:alert] = v.error_message
       render :verify_code

@@ -30,6 +30,11 @@
                 </div>
               </div>
             <% end %>
+            <div class="form-group text-center">
+              <div class="input-icon">
+                <%= link_to t("modal.login.dont_have_an_account_yet"), dashboard_signup_path(role: "pupil") %>
+              </div>
+            </div>
             <div class="form-footer">
               <%= f.submit t("login"), class: "btn btn-outline-primary btn-block btn-pill" %>
             </div>

@@ -32,8 +32,6 @@ class Dashboard::RoomsController < DashboardController
 
   # GET /:room_uid
   def show
-    redirect_to(dashboard_workspace_user_signup_path(@room.owner)) && return unless current_user
-    
     if current_user && @room.owned_by?(current_user)
       recs = @room.recordings
 
@@ -82,6 +80,7 @@ class Dashboard::RoomsController < DashboardController
         # Join name not passed.
         return
       end
+      @room.owner.add_workspace_user(current_user)
     end
 
     # create or update cookie with join name
