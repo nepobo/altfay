@@ -21,6 +21,7 @@ class User < ApplicationRecord
 
   has_one :page, class_name: User::PersonalPage, dependent: :destroy
   has_many :rooms
+  has_many :lessons, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy

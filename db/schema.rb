@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190703121406) do
+ActiveRecord::Schema.define(version: 20190718122055) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -52,6 +52,25 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
     t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "lesson_types", force: :cascade do |t|
+    t.string "user_id"
+    t.string "title"
+    t.integer "duration"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "lessons", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "lesson_type_id"
+    t.string "title"
+    t.text "description"
+    t.string "slug"
+    t.datetime "start_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "occupations", force: :cascade do |t|
@@ -381,6 +400,7 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.string "room_settings", default: "{ }"
     t.string "moderator_pw"
     t.string "attendee_pw"
+    t.integer "lesson_id"
     t.index ["bbb_id"], name: "index_rooms_on_bbb_id"
     t.index ["last_session"], name: "index_rooms_on_last_session"
     t.index ["name"], name: "index_rooms_on_name"
@@ -418,7 +438,7 @@ ActiveRecord::Schema.define(version: 20190703121406) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.string "user_id"
+    t.integer "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
