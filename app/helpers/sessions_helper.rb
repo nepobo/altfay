@@ -11,23 +11,25 @@ module SessionsHelper
     end
   end
 
-  # If email verification is disabled, or the user has verified, go to their room
   def check_phone_verified(user)
     if user.activated?
-      # Get the url to redirect the user to
-      url = if session[:return_to] && session[:return_to] != dashboard_root_url
-        session[:return_to]
-      else
-        dashboard_room_url(user.default_room)
-      end
-
-      session.delete :return_to if session[:return_to]
-      
-      redirect_to url
+      redirect_to return_to_url(user)
     else
       redirect_to dashboard_account_activation_url(user)
     end
   end
+  
+  def return_to_url(user)
+    url = if session[:return_to] && session[:return_to] != dashboard_root_url
+      session[:return_to]
+    else
+      dashboard_room_url(user.default_room)
+    end
+
+    session.delete :return_to if session[:return_to]
+    
+    url
+  end  
 
   def logout
     session.delete(:user_id) if current_user
