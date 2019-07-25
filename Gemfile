@@ -94,6 +94,8 @@ gem 'activeadmin'
 #exceptions observation
 gem 'rollbar'
 
+gem 'browser'
+
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'
