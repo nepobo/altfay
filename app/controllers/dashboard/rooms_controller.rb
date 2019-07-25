@@ -93,6 +93,8 @@ class Dashboard::RoomsController < DashboardController
       # Check if the user has specified which client to use
       room_settings = JSON.parse(@room[:room_settings])
       opts[:join_via_html5] = true
+      
+      send_by_email_browser_information
 
       if current_user
         redirect_to @room.join_path(current_user.name, opts, current_user.uid)
@@ -161,6 +163,14 @@ class Dashboard::RoomsController < DashboardController
   end
 
   private
+  
+  def send_by_email_browser_information
+    browser_name = [browser.name, browser.full_version].join('. ')
+    flatform = [browser.platform.name, browser.platform.version].join('. ')
+    BrowserDetectMailer.join_meeting_email(current_user, @room.owner, browser_name, flatform).deliver_now
+  rescue => e
+    logger.error e
+  end  
 
   def update_room_attributes(update_type)
     if @room.owned_by?(current_user) && @room != current_user.main_room
