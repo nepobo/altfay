@@ -4,6 +4,11 @@
       <div class="col-lg">
         <ul class="nav nav-tabs border-0 flex-column flex-lg-row">
           <li class="nav-item">
+            <%= active_link_to dashboard_meetings_path, class: "nav-link" do %>
+              <i class="fe fe-grid"></i> <%= t("header.dropdown.meetings") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
             <%= active_link_to dashboard_room_path(current_user.main_room), class: "nav-link" do %>
               <i class="fe fe-grid"></i> <%= t("header.dropdown.rooms") %>
             <% end %>

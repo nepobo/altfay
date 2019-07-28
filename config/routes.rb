@@ -101,6 +101,16 @@ Rails.application.routes.draw do
       end
     end  
     
+    resources :meetings, param: :meeting_uid do
+      member do
+        post '/', to: 'meetings#join', as: :join
+        patch '/', to: 'meetings#update', as: :update
+        post 'update_settings'
+        post 'start'
+        get 'logout'
+      end
+    end 
+    
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
     
     # Recording operations routes

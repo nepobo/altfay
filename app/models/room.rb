@@ -3,6 +3,7 @@ require 'bbb_api'
 
 class Room < ApplicationRecord
   include ::APIConcern
+  include ::UidConcern
   include ::BbbApi
 
   before_create :setup
@@ -128,7 +129,7 @@ class Room < ApplicationRecord
 
   # Generates a uid for the room and BigBlueButton.
   def setup
-    self.uid = random_room_uid
+    self.uid = random_uid
     self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + Time.now.to_i.to_s).to_s
     self.moderator_pw = RandomPassword.generate(length: 12)
     self.attendee_pw = RandomPassword.generate(length: 12)
@@ -138,16 +139,5 @@ class Room < ApplicationRecord
   def delete_all_recordings
     record_ids = recordings.map { |r| r[:recordID] }
     delete_recording(record_ids) unless record_ids.empty?
-  end
-
-  # Generates a three character uid chunk.
-  def uid_chunk
-    charset = ("a".."z").to_a - %w(b i l o s) + ("2".."9").to_a - %w(5 8)
-    (0...3).map { charset.to_a[rand(charset.size)] }.join
-  end
-
-  # Generates a random room uid that uses the users name.
-  def random_room_uid
-    [owner.name_chunk, uid_chunk, uid_chunk].join('-').downcase
   end
 end

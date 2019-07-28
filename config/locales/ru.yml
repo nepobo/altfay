@@ -88,6 +88,7 @@ ru:
     cookie_button: Я согласен
   copy: Копировать
   delete: Удалить
+  start: Начать
   delivery_error: При отправке email произошла ошибка. Пожалуйста свяжитесь с администратором!
   docs: Документация
   email: Email
@@ -141,6 +142,7 @@ ru:
       admin_dashboard: Суперадмин
       schedule: Расписание
       rooms: Комнаты
+      meetings: Конференции
       pages: Страницы
       personal_page: Персональная страница
       documents: Документы
@@ -388,6 +390,16 @@ ru:
       access_level: Уровень доступа
       attachment: Файл
       description: Описание
+  meeting:
+    meetings: Конференции
+    upcoming: Предстоящие конференции
+    previous: Прошедшие конференции
+    name: Название
+    start_time: Время начала
+    id: Идентификатор конференции
+    no_meetings_found: Конференции не найдены
+    new_meeting_title: Запланировать новую конференцию
+    destroy_confirm_text: Вы действитльно хотите удалить конференцию?
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи

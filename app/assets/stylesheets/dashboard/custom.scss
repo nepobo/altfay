@@ -18,3 +18,17 @@
 form.new_registration .custom-switch {
   padding-left: 0px;
 }
+
+.submenu-list-group {
+  border-bottom: 1px solid rgba(0, 40, 100, 0.12);
+  .list-group-item {
+    border: none;
+    padding: 0.75rem 1.25rem 0.75rem 0;
+    a { color: rgb(73, 80, 87); }
+    &.active {
+      background-color: #fff;
+      border-bottom: 2px solid #467fcf;
+      a { color: #467fcf; }
+    }
+  }
+}

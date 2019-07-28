@@ -1,21 +1,23 @@
 class Meeting < ApplicationRecord
-  extend FriendlyId
-  friendly_id :title, use: :slugged
+  include ::UidConcern
   
-  after_create :initialize_room
+  before_create :setup
+  after_create :add_room
 
-  validates :title, presence: true
+  validates :name, :start_time, presence: true
 
-  belongs_to :tutor, class_name: 'User', foreign_key: :user_id
+  belongs_to :owner, class_name: 'User', foreign_key: :user_id
   has_one :room, dependent: :destroy
   
-  def to_param
-    id
+  accepts_nested_attributes_for :room
+    
+  private
+    
+  def setup
+    self.uid = random_uid
   end
   
-  private
-  
-  def initialize_room
-    create_room(owner: tutor, name: title)
+  def add_room
+    create_room(owner: owner, name: name)
   end  
 end  

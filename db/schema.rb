@@ -56,12 +56,14 @@ ActiveRecord::Schema.define(version: 20190718122055) do
 
   create_table "meetings", force: :cascade do |t|
     t.integer "user_id"
-    t.string "title"
+    t.string "name"
     t.text "description"
-    t.string "slug"
+    t.string "uid"
     t.datetime "start_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["uid"], name: "index_meetings_on_uid"
+    t.index ["user_id"], name: "index_meetings_on_user_id"
   end
 
   create_table "occupations", force: :cascade do |t|
