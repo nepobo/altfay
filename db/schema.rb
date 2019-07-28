@@ -54,17 +54,8 @@ ActiveRecord::Schema.define(version: 20190718122055) do
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
-  create_table "lesson_types", force: :cascade do |t|
-    t.string "user_id"
-    t.string "title"
-    t.integer "duration"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "lessons", force: :cascade do |t|
+  create_table "meetings", force: :cascade do |t|
     t.integer "user_id"
-    t.integer "lesson_type_id"
     t.string "title"
     t.text "description"
     t.string "slug"
@@ -400,9 +391,10 @@ ActiveRecord::Schema.define(version: 20190718122055) do
     t.string "room_settings", default: "{ }"
     t.string "moderator_pw"
     t.string "attendee_pw"
-    t.integer "lesson_id"
+    t.integer "meeting_id"
     t.index ["bbb_id"], name: "index_rooms_on_bbb_id"
     t.index ["last_session"], name: "index_rooms_on_last_session"
+    t.index ["meeting_id"], name: "index_rooms_on_meeting_id"
     t.index ["name"], name: "index_rooms_on_name"
     t.index ["sessions"], name: "index_rooms_on_sessions"
     t.index ["uid"], name: "index_rooms_on_uid"

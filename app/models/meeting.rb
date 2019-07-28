@@ -1,4 +1,4 @@
-class Lesson < ApplicationRecord
+class Meeting < ApplicationRecord
   extend FriendlyId
   friendly_id :title, use: :slugged
   
@@ -7,7 +7,6 @@ class Lesson < ApplicationRecord
   validates :title, presence: true
 
   belongs_to :tutor, class_name: 'User', foreign_key: :user_id
-  belongs_to :lesson_type, required: false
   has_one :room, dependent: :destroy
   
   def to_param
@@ -17,6 +16,6 @@ class Lesson < ApplicationRecord
   private
   
   def initialize_room
-    Room.create!(owner: tutor, name: title)
+    create_room(owner: tutor, name: title)
   end  
 end  

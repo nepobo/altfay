@@ -10,7 +10,7 @@ class Room < ApplicationRecord
   before_destroy :delete_all_recordings
 
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
-  belongs_to :lesson, required: false
+  belongs_to :meeting, required: false
 
   META_LISTED = "gl-listed"
 
