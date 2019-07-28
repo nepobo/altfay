@@ -197,6 +197,11 @@ class User < ApplicationRecord
     self.password_confirmation = opts[:password_confirmation]
     save(validate: false)
   end  
+  
+  def add_workspace_user(user)
+    return if workspace_users.find_by_user_id(user.id).present?
+    workspace_users.create(user_id: user.id)
+  end
 
   private
   
@@ -230,7 +235,7 @@ class User < ApplicationRecord
   def destroy_rooms
     rooms.destroy_all
   end
-
+  
   # Initializes a room for the user and assign a BigBlueButton user id.
   def initialize_main_room
     self.uid = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"

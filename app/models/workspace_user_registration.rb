@@ -2,7 +2,8 @@ class WorkspaceUserRegistration
   include ActiveModel::Model
   
   attr_accessor(
-    :first_name, :last_name, :phone, :password, :password_confirmation, :main_tutor_id
+    :first_name, :last_name, :phone, :password, :password_confirmation, 
+    :main_tutor_id, :accepted_terms
   )
   
   attr_reader :user
@@ -12,6 +13,8 @@ class WorkspaceUserRegistration
   validates :phone, presence: true
   validates :phone, phone: { possible: true, types: :mobile }
   validate :phone_uniqueness
+  validates :accepted_terms, acceptance: true,
+                             unless: -> { !Rails.configuration.terms } 
            
   def register()
     return false if invalid?
@@ -46,6 +49,7 @@ class WorkspaceUserRegistration
     hash[:main_tutor_id] = main_tutor_id
     hash[:password] = @password
     hash[:password_confirmation] = @password_confirmation
+    hash[:accepted_terms] = accepted_terms
     cphone = Phonelib.parse(phone)
     hash[:phone_e164] = cphone.e164  
 		@user ||= User.new(hash)

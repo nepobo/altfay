@@ -11,7 +11,9 @@
         </ul>
       </div> 
       <div class="phone-login pull-right">
-          <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
+          <% if ::Refinery::Setting.find_or_set(:show_phone_on_header, false) %>
+            <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
+          <% end %>
           <%= render 'refinery/top_header_menu' %> 
       </div>
     </div>

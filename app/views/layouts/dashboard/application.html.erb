@@ -17,9 +17,10 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
 
     <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
+
     <%= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload' %>
-    
+
     <script type="text/javascript">
       // Rail-ish function to translate a string, according to the Rails locales
       window.t = function t(key) {
@@ -29,7 +30,7 @@
 
         var keys = key.split('.');
         var value = <%= current_translations.to_json.html_safe %>; // Add I18n variables
-        
+
         keys.forEach(key => {
           if (value) {
             value = value[key];
@@ -39,6 +40,8 @@
         return value ? value : "";
       }
     </script>
+
+    <%= render "/shared/yandex_metrics" %>
   </head>
 
   <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
@@ -46,7 +49,7 @@
     <% if current_user && current_user.tutor? %>
       <%= render "dashboard/shared/top_menu" %>
     <% end %>
-      
+
     <div class="wrapper">
       <% unless Rails.configuration.banner_message.blank? %>
         <div class="alert alert-icon alert-danger text-center mb-0">
@@ -55,7 +58,7 @@
           </div>
         </div>
       <% end %>
-      
+
       <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
 
       <%= yield %>

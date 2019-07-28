@@ -198,6 +198,7 @@ ru:
       or: или
       with: "Зарегистрироваться используя %{provider}"
       forgot_password: "Забыли пароль?"
+      dont_have_an_account_yet: Ещё не зарегистрировались?
     rename_recording:
     room_settings:
       title: Настройки комнаты
