@@ -33,6 +33,15 @@
         </div>
       </div> 
     </div>
+    <br>
+    <div class="row">
+      <div class="col-12">
+        <%= f.label :time_zone, class: "form-label" %>
+        <div class="input-icon">
+          <%= f.time_zone_select :time_zone, nil, {}, class: "form-control #{form_is_invalid?(@user, :time_zone)}" %>
+        </div>
+      </div> 
+    </div>
     <!--
     <br>
     <%#= f.label t("settings.account.provider"), class: "form-label" %>

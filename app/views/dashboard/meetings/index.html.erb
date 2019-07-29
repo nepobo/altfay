@@ -3,12 +3,16 @@
     <div class="row">
       <div class="col-md-12">
         <ul class="list-group list-group-horizontal submenu-list-group">
-          <li class="list-group-item active"><%= link_to t("meeting.upcoming"), dashboard_meetings_path(type: 'upcoming') %></li>
-          <li class="list-group-item"><%= link_to t("meeting.previous"), dashboard_meetings_path(type: 'previous') %></li>
+          <li class="list-group-item <%= 'active' if params[:type] == 'upcoming' || params[:type].blank? %>">
+            <%= link_to t("meeting.upcoming"), dashboard_meetings_path(type: 'upcoming') %>
+          </li>
+          <li class="list-group-item <%= 'active' if params[:type] == 'previous' %>">
+            <%= link_to t("meeting.previous"), dashboard_meetings_path(type: 'previous') %>
+          </li>
           <li class="list-group-item"><%= t("meeting.personal_meeting_room") %></li>
         </ul>
       </div>  
-    </div>  
+    </div>
 
     <%#= render "dashboard/shared/components/subtitle", subtitle: t("meeting.meetings"), search: true %>
     <div class="row">

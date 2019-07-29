@@ -14,7 +14,7 @@ class Room < ApplicationRecord
   belongs_to :meeting, required: false
 
   META_LISTED = "gl-listed"
-
+  
   # Determines if a user owns a room.
   def owned_by?(user)
     return false if user.nil?

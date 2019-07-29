@@ -10,6 +10,18 @@ class Meeting < ApplicationRecord
   has_one :room, dependent: :destroy
   
   accepts_nested_attributes_for :room
+  
+  scope :upcoming, -> { where("start_time >= ?", Time.current) }
+  scope :previous, -> { where("start_time < ?", Time.current) }
+  
+  def owned_by?(user)
+    return false if user.nil?
+    owner == user 
+  end
+  
+  def running?
+    room.running?
+  end  
     
   private
     

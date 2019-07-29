@@ -5,6 +5,7 @@ class DashboardController < ApplicationController
   #before_action :set_locale, if: :current_user
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
+  around_action :set_time_zone, if: :current_user
 
   # Force SSL for loadbalancer configurations.
   before_action :redirect_to_https
@@ -100,5 +101,9 @@ class DashboardController < ApplicationController
       session[:return_to] = request.url
     end
     redirect_to dashboard_login_path 
-  end  
+  end
+  
+  def set_time_zone(&block)
+    Time.use_zone(current_user.time_zone, &block)
+  end
 end

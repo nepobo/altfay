@@ -66,6 +66,7 @@ gem "simple_calendar", "~> 2.0"
 gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
+gem 'bootstrap4-datetime-picker-rails'
 
 #files upload
 gem 'carrierwave'

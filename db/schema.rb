@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190718122055) do
+ActiveRecord::Schema.define(version: 20190729073253) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -62,6 +62,8 @@ ActiveRecord::Schema.define(version: 20190718122055) do
     t.datetime "start_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "time_zone", default: "UTC"
+    t.boolean "public"
     t.index ["uid"], name: "index_meetings_on_uid"
     t.index ["user_id"], name: "index_meetings_on_user_id"
   end
@@ -511,6 +513,7 @@ ActiveRecord::Schema.define(version: 20190718122055) do
     t.string "last_name"
     t.string "phone_e164"
     t.integer "main_tutor_id"
+    t.string "time_zone", default: "UTC"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
   end

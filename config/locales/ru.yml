@@ -13,7 +13,11 @@ ru:
         content: Содержание
         published: Опубликовано
         teaser: Краткое описание
-        hero_image: Изображение  
+        hero_image: Изображение
+      meeting:
+        name: Название
+        description: Описание
+        start_time: Время начала
     label:
       document:
         title: Название
@@ -25,7 +29,11 @@ ru:
         content: Содержание
         published: Опубликовано
         teaser: Краткое описание
-        hero_image: Изображение  
+        hero_image: Изображение
+      meeting:
+        name: Название
+        description: Описание
+        start_time: Время начала   
   activemodel:
     attributes:
       registration:
@@ -47,6 +55,7 @@ ru:
         password_confirmation: Подтверждение пароля
         occupation_ids: Направления
         phone_verified: Номер телефона подтверждён
+        time_zone: Часовой пояс
       personal_page:
         subdomain: Субдомен
         user_avatar: Аватар
@@ -62,6 +71,11 @@ ru:
         published: Опубликовано
         teaser: Краткое описание
         hero_image: Изображение
+      meeting:
+        name: Название
+        description: Описание
+        start_time: Время начала
+        time_zone: Часовой пояс
   views:
     pagination:
       first: "&laquo; First"
@@ -396,10 +410,20 @@ ru:
     previous: Прошедшие конференции
     name: Название
     start_time: Время начала
+    description: Описание
     id: Идентификатор конференции
     no_meetings_found: Конференции не найдены
     new_meeting_title: Запланировать новую конференцию
     destroy_confirm_text: Вы действитльно хотите удалить конференцию?
+    create_meeting_success: Конференция успешно создана
+    create_meeting_error: Проблемы при создании конференции
+    update_meeting_success: Конференция успешно изменена
+    update_meeting_error: При изменении конференции произошла ошибка
+    edit_meeting_title: Изменить настройки конференции
+    participants: Участники
+    main_settings: Основные настройки
+    records: Записи
+    time_zone: Часовой пояс
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи
@@ -525,4 +549,4 @@ ru:
     order:
     - :day
     - :month
-    - :year      
+    - :year

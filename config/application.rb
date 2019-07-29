@@ -3,7 +3,7 @@
 require_relative 'boot'
 
 require 'rails/all'
-
+#require 'lib/i18n_time_zone'
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)

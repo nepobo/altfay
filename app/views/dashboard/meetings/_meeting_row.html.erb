@@ -3,7 +3,7 @@
     <%= link_to meeting.name, dashboard_meeting_path(meeting) %>
   </td>
   <td class="text-left">
-    <%= meeting.start_time %>
+    <%= l(meeting.start_time, format: :long)  %>
   </td>
   <td class="text-left">
     <%= meeting.uid %>

@@ -6,7 +6,8 @@ $(document).on('turbolinks:load', function(){
   if ( (controller == "dashboard/users" && action == "edit") || 
        (controller == "dashboard/users" && action == "update") ||
        (controller == "dashboard/users/personal_pages" && action == "edit") ||
-       (controller == "dashboard/users/personal_pages" && action == "update") ) {
+       (controller == "dashboard/users/personal_pages" && action == "update") ||
+       (controller == "dashboard/meetings" && action == "show")  ) {
     var settingsButtons = $('.setting-btn');
     var settingsViews = $('.setting-view');
 
@@ -19,7 +20,7 @@ $(document).on('turbolinks:load', function(){
             $(view).show();
           } else {
             $(settingsButtons[i]).removeClass("active");
-            $(view).hide();
+            $(view).hide();1
           }
         });
       });

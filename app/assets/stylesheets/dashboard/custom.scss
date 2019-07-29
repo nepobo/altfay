@@ -32,3 +32,10 @@ form.new_registration .custom-switch {
     }
   }
 }
+
+.form-control {
+  &.date-time-input {
+    display: inline-block;
+    width: auto;
+  }
+}

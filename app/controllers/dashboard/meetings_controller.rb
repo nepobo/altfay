@@ -3,47 +3,52 @@
 class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
 
-  before_action :find_meeting, except: [:index, :create]
+  before_action :find_meeting, except: [:index, :create, :new]
   #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
   
   def index
-    @meetings = current_user.meetings
+    @meetings = if params[:type] == 'previous' 
+      current_user.meetings.previous
+    else 
+      current_user.meetings.upcoming
+    end    
+  end
+  
+  def new
+    @meeting = current_user.meetings.new
+    @meeting.time_zone = current_user.time_zone
+    @room = @meeting.build_room
   end  
   
-  # POST /
   def create
-    redirect_to(dashboard_root_path) && return unless current_user
+    @meeting = current_user.meetings.new(meeting_params)
+    #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
 
-    @meeting = Meeting.new(name: room_params[:name])
-    @room.owner = current_user
-    @room.room_settings = create_room_settings_string(room_params[:mute_on_join])
-
-    if @room.save
-      if room_params[:auto_join] == "1"
-        start
-      else
-        flash[:success] = I18n.t("room.create_room_success")
-        redirect_to dashboard_room_path(@room)
-      end
+    if @meeting.save
+      #if room_params[:auto_join] == "1"
+      #  start
+      #else
+        flash[:success] = I18n.t("meeting.create_meeting_success")
+        redirect_to dashboard_meeting_path(@meeting)
+      #end
     else
-      flash[:alert] = I18n.t("room.create_room_error")
-      redirect_to dashboard_room_path(current_user.main_room)
+      flash[:alert] = I18n.t("meeting.create_meeting_error")
+      render :new
     end
   end
+  
+  def edit
+  end 
 
-  # GET /:room_uid
   def show
-    if current_user && @room.owned_by?(current_user)
-      recs = @room.recordings
+    if current_user && @meeting.owned_by?(current_user)
+      recs = @meeting.room.recordings
 
       @recordings = recs
-      @is_running = @room.running?
+      @is_running = @meeting.running?
     else
-      # Get users name
       @name = if current_user
-        current_user.name
-      elsif cookies.encrypted[:greenlight_name]
-        cookies.encrypted[:greenlight_name]
+        current_user.full_name
       else
         ""
       end
@@ -52,21 +57,13 @@ class Dashboard::MeetingsController < DashboardController
     end
   end
 
-  # PATCH /:room_uid
   def update
-    if params[:setting] == "rename_block"
-      @room = Room.find_by!(uid: params[:room_block_uid])
-      update_room_attributes("name")
-    elsif params[:setting] == "rename_header"
-      update_room_attributes("name")
-    elsif params[:setting] == "rename_recording"
-      @room.update_recording(params[:record_id], "meta_name" => params[:record_name])
-    end
-
-    if request.referrer
-      redirect_to request.referrer
+    if @meeting.update_attributes(meeting_params)
+      flash[:success] = I18n.t("meeting.update_meeting_success")
+      redirect_to dashboard_meeting_path(@meeting)
     else
-      redirect_to dashboard_room_path(@room)
+      flash.now[:error] = I18n.t("meeting.update_meeting_error")
+      render :edit 
     end
   end
 

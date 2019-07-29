@@ -1,0 +1,33 @@
+<div class="container pt-6">
+  <%= render "dashboard/shared/components/subtitle", subtitle: @meeting.name, search: false %>
+  
+  <div class="row">
+    <div class="col-lg-3 mb-4">
+      <div class="list-group list-group-transparent mb-0">
+        <button id="main_settings" class="list-group-item list-group-item-action setting-btn <%= "active" if !params[:form] || params[:form] == "main_settings"%>">
+          <span class="icon mr-3"><i class="fas fa-wrench"></i></span><%= t("meeting.main_settings") %>
+        </button>
+        
+        <button id="participants" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:form] == "participants"%>">
+          <span class="icon mr-3"><i class="fas fa-users"></i></i></span><%= t("meeting.participants") %>
+        </button>
+        
+        <button id="records" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:form] == "records"%>">
+          <span class="icon mr-3"><i class="fas fa-video"></i></i></span><%= t("meeting.records") %>
+        </button>
+      
+        <br/>
+        <%= link_to t("start"), "#", class: "btn btn-primary btn-block" %> 
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <%= render "dashboard/meetings/forms/form_view", form_id: "main_settings", form_title: t("meeting.main_settings") %>
+
+      <%= render "dashboard/meetings/forms/form_view", form_id: "participants", form_title: t("meeting.participants") %>
+      
+      <%= render "dashboard/meetings/forms/form_view", form_id: "records", form_title: t("meeting.records") %>
+    </div>
+  </div>
+
+</div>
