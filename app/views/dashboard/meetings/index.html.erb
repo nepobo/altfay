@@ -9,7 +9,9 @@
           <li class="list-group-item <%= 'active' if params[:type] == 'previous' %>">
             <%= link_to t("meeting.previous"), dashboard_meetings_path(type: 'previous') %>
           </li>
-          <li class="list-group-item"><%= t("meeting.personal_meeting_room") %></li>
+          <li class="list-group-item">
+            <%= link_to t("meeting.default_meeting"), dashboard_meeting_path(current_user.default_meeting) %>
+          </li>
         </ul>
       </div>  
     </div>
@@ -36,7 +38,6 @@
                   <th class="text-left" data-header="<%= t("meeting.id") %>" >
                     <%= t("meeting.id") %>
                   </th>
-                  <th class="text-center"><i class="icon-settings"></i></th>
                 </tr>
               </thead>
               <tbody id="meetings-table">

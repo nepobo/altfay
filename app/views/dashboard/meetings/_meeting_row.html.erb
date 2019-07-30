@@ -8,8 +8,4 @@
   <td class="text-left">
     <%= meeting.uid %>
   </td>
-  <td class="text-right">
-    <%= link_to t("start"), "#", class: "btn btn-secondary btn-sm" %>
-    <%= link_to t("destroy"), dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
-  </td>
 </tr>

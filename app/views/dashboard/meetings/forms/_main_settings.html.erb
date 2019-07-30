@@ -4,11 +4,15 @@
       <dt><%= t("meeting.name") %></dt>
       <dd><%= @meeting.name %></dd>
       
-      <dt><%= t("meeting.description") %></dt>
-      <dd><%= @meeting.description %></dd>
+      <% if @meeting.description.present? %>
+        <dt><%= t("meeting.description") %></dt>
+        <dd><%= @meeting.description %></dd>
+      <% end %>
       
-      <dt><%= t("meeting.start_time") %></dt>
-      <dd><%= l(@meeting.start_time, format: :long) %></dd>
+      <% if @meeting.start_time.present? %>
+        <dt><%= t("meeting.start_time") %></dt>
+        <dd><%= l(@meeting.start_time, format: :long) %></dd>
+      <% end %>
       
       <dt><%= t("meeting.time_zone") %></dt>
       <dd><%= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
@@ -17,5 +21,6 @@
 </div>  
 
 <div class="card-footer text-right">
+  <%= link_to t("destroy"), dashboard_meeting_path(@meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-danger" unless @meeting.default?  %>
   <%= link_to t("edit"), edit_dashboard_meeting_path(@meeting), class: "btn btn-primary" %>
 </div>

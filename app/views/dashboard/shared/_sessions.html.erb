@@ -1,7 +1,9 @@
 <div class="sessions pb-5">
-  <div class="container pt-6">
-
-    <%= render "dashboard/shared/components/subtitle", subtitle: (only_public ? t("recording.visibility.public") + " " : "") + t("room.recordings"), search: true %>
+  <div class="container">
+    
+    <% if search %>
+      <%= render "dashboard/shared/components/subtitle", subtitle: (only_public ? t("recording.visibility.public") + " " : "") + t("room.recordings"), search: true %>
+    <% end %>
     <div class="row">
       <div class="col-12">
         <div class="card">

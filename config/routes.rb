@@ -104,8 +104,7 @@ Rails.application.routes.draw do
     resources :meetings, param: :meeting_uid do
       member do
         post '/', to: 'meetings#join', as: :join
-        patch '/', to: 'meetings#update', as: :update
-        post 'update_settings'
+        patch '/', to: 'meetings#rename_recording', as: :rename_recording
         post 'start'
         get 'logout'
       end

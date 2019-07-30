@@ -6,9 +6,6 @@ class DashboardController < ApplicationController
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
   around_action :set_time_zone, if: :current_user
-
-  # Force SSL for loadbalancer configurations.
-  before_action :redirect_to_https
   
   layout 'dashboard/application'
   
@@ -62,11 +59,6 @@ class DashboardController < ApplicationController
   end
   helper_method :recording_thumbnails?
 
-  def allow_greenlight_users?
-    Rails.configuration.greenlight_accounts
-  end
-  helper_method :allow_greenlight_users?
-
   # Determines if a form field needs the is-invalid class.
   def form_is_invalid?(obj, key)
     'is-invalid' unless obj.errors.messages[key].empty?
@@ -78,16 +70,11 @@ class DashboardController < ApplicationController
     invite_msg = I18n.t("invite_message")
     {
       user_is_moderator: false,
-      meeting_logout_url: request.base_url + logout_dashboard_room_path(@room),
+      meeting_logout_url: request.base_url + logout_dashboard_meeting_path(@meeting),
       meeting_recorded: true,
-      moderator_message: "#{invite_msg}\n\n#{request.base_url + dashboard_room_path(@room)}",
+      moderator_message: "#{invite_msg}\n\n#{request.base_url + dashboard_meeting_path(@meeting)}",
+      join_via_html5: true
     }
-  end
-
-  def redirect_to_https
-    if Rails.configuration.loadbalanced_configuration && request.headers["X-Forwarded-Proto"] == "http"
-      redirect_to protocol: "https://"
-    end
   end
   
   def ensure_user_activated?

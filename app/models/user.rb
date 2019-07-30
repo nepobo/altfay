@@ -10,17 +10,8 @@ class User < ApplicationRecord
   include ActiveModel::Dirty
 
   attr_accessor :reset_token
-  after_create :initialize_main_room
-  after_create :initialize_personal_page
-  after_create :set_phone_e164
-  before_save { email.try(:downcase!) }
-  before_save :sanitize_phone
-  after_save :set_phone_e164, if: :saved_change_to_phone?
-
-  before_destroy :destroy_rooms
-
+  
   has_one :page, class_name: User::PersonalPage, dependent: :destroy
-  has_many :rooms
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
@@ -28,8 +19,15 @@ class User < ApplicationRecord
   has_many :articles, class_name: User::Article, dependent: :destroy
   has_many :workspace_users, foreign_key: :tutor_id, dependent: :destroy
   has_and_belongs_to_many :occupations
-  belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
+  belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
+  
+  after_create :initialize_default_meeting
+  after_create :initialize_personal_page
+  after_create :set_phone_e164
+  before_save { email.try(:downcase!) }
+  before_save :sanitize_phone
+  after_save :set_phone_e164, if: :saved_change_to_phone?
 
   validates :first_name, length: { maximum: 256 }, presence: true
   validates :last_name, length: { maximum: 256 }, presence: true
@@ -81,22 +79,22 @@ class User < ApplicationRecord
   def all_recordings
     pag_num = Rails.configuration.pagination_number
 
-    pag_loops = rooms.length / pag_num - 1
+    pag_loops = meetings.length / pag_num - 1
 
     res = { recordings: [] }
 
     (0..pag_loops).each do |i|
-      pag_rooms = rooms[pag_num * i, pag_num]
+      pag_meetings = meetings[pag_num * i, pag_num]
 
       # bbb.get_recordings returns an object
       # take only the array portion of the object that is returned
-      full_res = bbb.get_recordings(meetingID: pag_rooms.pluck(:bbb_id))
+      full_res = bbb.get_recordings(meetingID: pag_meetings.pluck(:bbb_id))
       res[:recordings].push(*full_res[:recordings])
     end
 
-    last_pag_room = rooms[pag_num * (pag_loops + 1), rooms.length % pag_num]
+    last_pag_meeting = meetings[pag_num * (pag_loops + 1), meetings.length % pag_num]
 
-    full_res = bbb.get_recordings(meetingID: last_pag_room.pluck(:bbb_id))
+    full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
     res[:recordings].push(*full_res[:recordings])
 
     format_recordings(res)
@@ -114,11 +112,6 @@ class User < ApplicationRecord
     phone_verified
   end
   
-  def default_room
-    return main_room if tutor?
-    main_tutor.present? ? main_tutor.main_room : main_room
-  end  
-
   def send_activation_email(url)
     UserMailer.verify_email(self, url).deliver
   end
@@ -147,9 +140,8 @@ class User < ApplicationRecord
     reset_sent_at < 2.hours.ago
   end
 
-  # Retrives a list of all a users rooms that are not the main room, sorted by last session date.
-  def secondary_rooms
-    secondary = (rooms - [main_room])
+  def secondary_meetings
+    secondary = (meetings - [default_meeting])
     no_session, session = secondary.partition { |r| r.last_session.nil? }
     sorted = session.sort_by(&:last_session)
     sorted + no_session
@@ -230,16 +222,10 @@ class User < ApplicationRecord
     users_scope = users_scope.where.not(id: self.id) unless new_record?
     errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
   end
-
-  # Destory a users rooms when they are removed.
-  def destroy_rooms
-    rooms.destroy_all
-  end
   
-  # Initializes a room for the user and assign a BigBlueButton user id.
-  def initialize_main_room
+  def initialize_default_meeting
     self.uid = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
-    self.main_room = Room.create!(owner: self, name: I18n.t("home_room"))
+    self.default_meeting = Meeting.create!(owner: self, name: I18n.t("default_meeting", name: self.full_name))
     save
   end
   

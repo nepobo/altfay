@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190729073253) do
+ActiveRecord::Schema.define(version: 20190730081103) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -64,6 +64,14 @@ ActiveRecord::Schema.define(version: 20190729073253) do
     t.datetime "updated_at", null: false
     t.string "time_zone", default: "UTC"
     t.boolean "public"
+    t.string "bbb_id"
+    t.integer "sessions", default: 0
+    t.datetime "last_session"
+    t.string "settings", default: "{ }"
+    t.string "moderator_pw"
+    t.string "attendee_pw"
+    t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
+    t.index ["name"], name: "index_meetings_on_name"
     t.index ["uid"], name: "index_meetings_on_uid"
     t.index ["user_id"], name: "index_meetings_on_user_id"
   end
@@ -514,6 +522,8 @@ ActiveRecord::Schema.define(version: 20190729073253) do
     t.string "phone_e164"
     t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
+    t.integer "meeting_id"
+    t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
   end

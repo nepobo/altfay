@@ -103,6 +103,7 @@ ru:
   copy: Копировать
   delete: Удалить
   start: Начать
+  join: Присоединиться
   delivery_error: При отправке email произошла ошибка. Пожалуйста свяжитесь с администратором!
   docs: Документация
   email: Email
@@ -161,6 +162,7 @@ ru:
       personal_page: Персональная страница
       documents: Документы
   home_room: Домашняя комната
+  default_meeting: "Конференция %{name}"
   info_update_success: Информация успешно обновлена.
   invalid_user: Пользователь с таким номером телефона не найден
   invalid_credentials: "Не удалось войти из-за некорректных учетных данных. Вы уверены в правильности их ввода?"
@@ -243,9 +245,9 @@ ru:
     twitter: Twitter
   recording:
     email: Отправить ссылку на запись
-    no_recordings: "Эта комната не содержит %{inject}записей."
+    no_recordings: "Эта конференция не содержит %{inject}записей."
     no_user_recordings: У Вас сейчас нет записей.
-    no_matched_recordings: "Не далось найти записей соответствующих запросу %{inject}."
+    no_matched_recordings: "Не удалось найти записей соответствующих запросу %{inject}."
     recorded_on: "Записано %{date}"
     table:
       name: Наименование
@@ -424,6 +426,7 @@ ru:
     main_settings: Основные настройки
     records: Записи
     time_zone: Часовой пояс
+    default_meeting: Быстрая конференция
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи

@@ -17,7 +17,11 @@
         </button>
       
         <br/>
-        <%= link_to t("start"), "#", class: "btn btn-primary btn-block" %> 
+        <% if @is_running %>
+          <%= button_to t("join"), join_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
+        <% else %>
+          <%= button_to t("start"), start_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
+        <% end %>
       </div>
     </div>
 
