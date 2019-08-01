@@ -54,9 +54,6 @@ Rails.application.routes.draw do
       patch '/:user_uid/edit', to: 'users#update', as: :update_user
       delete '/:user_uid', to: 'users#destroy', as: :delete_user
       
-      get '/:user_uid/signup', to: 'workspace_user_registrations#new', as: :workspace_user_signup
-      post '/:user_uid/signup', to: 'workspace_user_registrations#create', as: :create_workspace_user
-
       # All user recordings
       get '/:user_uid/recordings', to: 'users#recordings', as: :get_user_recordings
       

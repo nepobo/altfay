@@ -17,7 +17,10 @@ class User < ApplicationRecord
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
-  has_many :workspace_users, foreign_key: :tutor_id, dependent: :destroy
+  has_many :pupil_subscriptions, foreign_key: :tutor_id, dependent: :destroy
+  has_many :pupils, through: :pupil_subscriptions
+  has_many :tutor_subscriptions, dependent: :destroy
+  has_many :tutors, through: :tutor_subscriptions
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
@@ -188,9 +191,10 @@ class User < ApplicationRecord
     save(validate: false)
   end  
   
-  def add_workspace_user(user)
-    return if workspace_users.find_by_user_id(user.id).present?
-    workspace_users.create(user_id: user.id)
+  def add_pupil(user)
+    return unless tutor?
+    return if pupil_subscriptions.find_by_user_id(user.id).present?
+    pupil_subscriptions.create(user_id: user.id)
   end
 
   private

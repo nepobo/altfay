@@ -89,7 +89,7 @@ class Dashboard::MeetingsController < DashboardController
       #  return
       #end
       @join_name = current_user.full_name
-      @meeting.owner.add_workspace_user(current_user)
+      @meeting.owner.add_subscriber(current_user)
     end
 
     if @room.running? || @room.owned_by?(current_user)

@@ -2,11 +2,13 @@
   <div class="container pt-6">
 
     <%= render "dashboard/shared/components/subtitle", subtitle: t("document.documents"), search: true %>
-    <div class="row">
-      <div class="col-md-12 text-right mb-3">
-        <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
-      </div>  
-    </div>  
+    <% if policy(User::Document.new).create? %>
+      <div class="row">
+        <div class="col-md-12 text-right mb-3">
+          <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
+        </div>  
+      </div>
+    <% end %>    
     <div class="row">
       <div class="col-12">
         <div class="card">

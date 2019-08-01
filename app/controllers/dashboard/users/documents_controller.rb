@@ -7,6 +7,7 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   def new
     @document = current_user.documents.new
+    authorize @document
   end
   
   def edit  
@@ -14,6 +15,7 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   def create
     @document = current_user.documents.new(document_params)
+    authorize @document
     if @document.save
       flash[:success] = I18n.t("document.create_document_success")
       redirect_to dashboard_documents_path
@@ -24,6 +26,7 @@ class Dashboard::Users::DocumentsController < DashboardController
   end
   
   def update
+    authorize @document
     if @document.update_attributes(document_params)
       flash[:success] = I18n.t("document.update_document_success")
       redirect_to dashboard_documents_path
@@ -34,6 +37,7 @@ class Dashboard::Users::DocumentsController < DashboardController
   end  
   
   def destroy
+    authorize @document
     if @document.destroy
       flash[:success] = I18n.t("document.destroy_document_success")
     else

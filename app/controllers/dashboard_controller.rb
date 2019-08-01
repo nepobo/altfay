@@ -1,6 +1,9 @@
 require 'bigbluebutton_api'
 
 class DashboardController < ApplicationController
+  include Pundit
+  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  
   before_action :migration_error?
   #before_action :set_locale, if: :current_user
   before_action :ensure_user_logged_in
@@ -93,4 +96,13 @@ class DashboardController < ApplicationController
   def set_time_zone(&block)
     Time.use_zone(current_user.time_zone, &block)
   end
+  
+  private 
+  
+  def user_not_authorized(exception)
+   policy_name = exception.policy.class.to_s.underscore
+
+   flash[:alert] = I18n.t("not_authorized")
+   redirect_to(request.referrer || dashboard_root_path)
+ end
 end

@@ -91,6 +91,7 @@ ru:
   yes: Да
   no: Нет
   search: Поиск...
+  not_authorized: Вы не авторизованы для выполнения этого действия
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
@@ -448,9 +449,6 @@ ru:
     published: Опубликовано
     publish: Опубликовать
     unpublish: Снять с публикации 
-  workspace_user:
-    registration:
-      subtitle: Заполните данные, чтобы зайти на конференцию  
   active_admin:
     header:
       back_to_site: Вернуться на сайт

@@ -120,6 +120,9 @@ gem 'rolify'
 #phone validation
 gem 'phonelib'
 
+#authorization
+gem "pundit"
+
 group :test do
   # Include Rspec and other testing utilities.
   gem 'rspec-rails', '~> 3.7'
