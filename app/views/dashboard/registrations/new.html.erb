@@ -7,6 +7,7 @@
         </div>
         <div class="card-body background">
           <%= form_for @registration, url: dashboard_create_user_path, method: :post do |f|  %>
+            <%= f.hidden_field :time_zone, value: cookies["browser.timezone"] %>
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">

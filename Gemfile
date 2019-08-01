@@ -68,6 +68,8 @@ gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
 gem 'bootstrap4-datetime-picker-rails'
 
+gem 'browser-timezone-rails'
+
 #files upload
 gem 'carrierwave'
 gem 'mini_magick'

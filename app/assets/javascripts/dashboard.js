@@ -24,5 +24,7 @@
 //= require sweetalert
 //= require bootstrap-select
 //= require bs-defaults-ru_RU
+//= require js.cookie
+//= require browser_timezone_rails/set_time_zone
 //= require helpers
 //= require_tree ./dashboard

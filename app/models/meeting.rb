@@ -6,7 +6,7 @@ class Meeting < ApplicationRecord
   include ::BbbApi
   
   META_LISTED = "gl-listed"
-  
+      
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   
   before_create :setup
@@ -25,11 +25,7 @@ class Meeting < ApplicationRecord
   def running?
     bbb.is_meeting_running?(bbb_id)
   end
-  
-  def default?
-    owner.default_meeting == self 
-  end  
-  
+    
   # Determines the invite path for the meeting.
   def invite_path
     "#{Rails.configuration.relative_url_root}/dashboard/meetings/#{CGI.escape(uid)}?locale=ru"

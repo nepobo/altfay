@@ -22,8 +22,6 @@ class User < ApplicationRecord
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
   
-  after_create :initialize_default_meeting
-  after_create :initialize_personal_page
   after_create :set_phone_e164
   before_save { email.try(:downcase!) }
   before_save :sanitize_phone
@@ -222,18 +220,4 @@ class User < ApplicationRecord
     users_scope = users_scope.where.not(id: self.id) unless new_record?
     errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
   end
-  
-  def initialize_default_meeting
-    self.uid = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
-    self.default_meeting = Meeting.create!(owner: self, name: I18n.t("default_meeting", name: self.full_name))
-    save
-  end
-  
-  def initialize_personal_page
-    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
-    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
-    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
-    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
-    create_page(subdomain: subdomain)
-  end  
 end

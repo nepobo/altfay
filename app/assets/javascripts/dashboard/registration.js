@@ -13,7 +13,6 @@ $(document).on('turbolinks:load', function(){
     };
     
     var role = $("input[name='registration[role]']:checked").val();
-    console.log(role);
     if (role && role === "tutor") {
       showTutorRegForm();
     } else if (role && role === "pupil") {

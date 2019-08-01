@@ -71,5 +71,12 @@ module ApplicationHelper
   
   def personal_page
     @personal_page ||= User::PersonalPage.find_by_subdomain(request.subdomain)
+  end
+  
+  def browser_time_zone
+    browser_tz = ActiveSupport::TimeZone.find_tzinfo(cookies["browser.timezone"])
+    ActiveSupport::TimeZone.all.find { |zone| zone.tzinfo == browser_tz } || Time.zone
+  rescue TZInfo::UnknownTimezone, TZInfo::InvalidTimezoneIdentifier
+    Time.zone
   end  
 end
