@@ -1,7 +1,0 @@
-<%
-# shared/sessions is a partial, meaning it can't be rendered through the controller
-# without losing all css
-%>
-<div class="pt-6">
-  <%= render "dashboard/shared/sessions", recordings: @recordings, only_public: false, user_recordings: true, search: true %>
-</div>  
