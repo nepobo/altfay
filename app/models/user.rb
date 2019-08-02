@@ -17,9 +17,11 @@ class User < ApplicationRecord
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
-  has_many :pupil_subscriptions, foreign_key: :tutor_id, dependent: :destroy
+  has_many :pupil_subscriptions, class_name: 'Subscription',
+                                 foreign_key: :tutor_id, 
+                                 dependent: :destroy
   has_many :pupils, through: :pupil_subscriptions
-  has_many :tutor_subscriptions, dependent: :destroy
+  has_many :tutor_subscriptions, class_name: "Subscription", dependent: :destroy
   has_many :tutors, through: :tutor_subscriptions
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
@@ -43,6 +45,9 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
+                               
+  scope :ordered, -> { order(:first_name, :last_name) }
+  scope :search_by_full_name, -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
                                
   mount_uploader :avatar, AvatarUploader                             
 

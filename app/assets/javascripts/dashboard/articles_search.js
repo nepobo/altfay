@@ -2,7 +2,8 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/users/articles" && action == "index" ){
+  if(controller == "dashboard/users/articles" && action == "index" ||
+     controller == "dashboard/users/pupils" && action == "index" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){

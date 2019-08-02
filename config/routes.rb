@@ -80,7 +80,9 @@ Rails.application.routes.draw do
           put :publish, as: :publish
           put :unpublish, as: :unpublish
         end  
-      end  
+      end
+      resources :tutors, only: :index
+      resources :pupils, only: :index
     end 
 
     # Handles Omniauth authentication.

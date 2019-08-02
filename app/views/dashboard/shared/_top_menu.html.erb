@@ -13,6 +13,20 @@
               <i class="fe fe-video"></i> <%= t("room.recordings") %>
             <% end %>
           </li>
+          <% if policy(User::Pupil).index? %>
+            <li class="nav-item">
+              <%= active_link_to dashboard_pupils_path, class: "nav-link" do %>
+                <i class="fe fe-users"></i> <%= t("pupil.pupils") %>
+              <% end %>
+            </li>
+          <% end %>
+          <% if policy(User::Tutor).index? %>
+            <li class="nav-item">
+              <%= active_link_to dashboard_pupils_path, class: "nav-link" do %>
+                <i class="fe fe-users"></i> <%= t("tutor.tutors") %>
+              <% end %>
+            </li>
+          <% end %>
           <% if policy(User::ScheduleItem).index? %>
             <li class="nav-item">
               <%= active_link_to dashboard_user_schedule_path, class: "nav-link" do %>

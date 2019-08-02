@@ -1,0 +1,32 @@
+<div class="documents pb-5">
+  <div class="container pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("pupil.pupils"), search: true %>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+              <thead>
+                <tr>
+                  <th><%= t("pupil.name") %></th>
+                  <th><%= t("pupil.phone") %></th>
+                  <th><%= t("pupil.email") %></th>
+                  <th><%= t("pupil.access_level") %></th>
+                </tr>
+              </thead>
+              <tbody id="pupils-table">
+                <%= render 'list', pupils: @pupils %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate @pupils %>
+      </div>  
+    </div>
+  </div>
+</div>

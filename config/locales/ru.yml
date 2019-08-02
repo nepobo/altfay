@@ -448,7 +448,17 @@ ru:
     unpublish_article_error: Ошибка
     published: Опубликовано
     publish: Опубликовать
-    unpublish: Снять с публикации 
+    unpublish: Снять с публикации
+  tutor:
+    tutors: Тренеры
+  pupil:
+    pupils: Подписчики
+    name: Имя
+    phone: Номер телефона
+    email: Email
+    access_level: Уровень доступа
+    no_pupils: У Вас нет подписчиков
+    no_pupils_found: Подписчики по имени `%{search}` не найдены
   active_admin:
     header:
       back_to_site: Вернуться на сайт
