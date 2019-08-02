@@ -451,14 +451,15 @@ ru:
     unpublish: Снять с публикации
   tutor:
     tutors: Тренеры
-  pupil:
-    pupils: Подписчики
+  subscription:
+    title: Подписчики
     name: Имя
     phone: Номер телефона
     email: Email
     access_level: Уровень доступа
-    no_pupils: У Вас нет подписчиков
-    no_pupils_found: Подписчики по имени `%{search}` не найдены
+    no_subscriptions: У Вас нет подписчиков
+    no_subscriptions_found: Подписчики по имени `%{search}` не найдены
+    update_access_level_error: Ошибка при изменении уровня доступа
   active_admin:
     header:
       back_to_site: Вернуться на сайт

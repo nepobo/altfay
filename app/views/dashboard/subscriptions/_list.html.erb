@@ -1,0 +1,33 @@
+<% if @subscriptions.empty? %>
+  <tr>
+    <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+      <% if params[:search] %>
+        <%= t("subscription.no_subscriptions_found", search: params[:search]) %>
+      <% else %>  
+        <%= t("subscription.no_subscriptions") %>
+      <% end %>
+    </td>
+  </tr>
+<% else %>
+  <% @subscriptions.each do |subscription| %>
+    <tr>
+      <% pupil = subscription.pupil %>
+      <td class="text-left">
+        <%= pupil.full_name %>
+      </td>
+      <td class="text-left">
+        <%= pupil.phone_e164 %>
+      </td>
+      <td class="text-left">
+        <%= pupil.email %>
+      </td>
+      <td class="text-left">
+        <%= form_for subscription, url: update_access_level_dashboard_subscription_path(subscription), method: :put, remote: true do |f| %>
+          <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control", style: "width: 70px;" } %>
+        <% end %>  
+      </td>
+      <td class="text-left">
+      </td>
+    </tr>
+  <% end %>
+<% end %>

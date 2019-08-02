@@ -47,7 +47,8 @@ class User < ApplicationRecord
                              unless: -> { !Rails.configuration.terms }
                                
   scope :ordered, -> { order(:first_name, :last_name) }
-  scope :search_by_full_name, -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
+  scope :search_by_full_name, 
+    -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
                                
   mount_uploader :avatar, AvatarUploader                             
 
@@ -59,7 +60,7 @@ class User < ApplicationRecord
       cphone = Phonelib.parse(phone_number)
       return nil unless cphone.valid?
       User.find_by(phone_e164: cphone.e164)
-    end  
+    end
   end
   
   def admin? 

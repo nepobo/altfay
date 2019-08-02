@@ -83,6 +83,11 @@ Rails.application.routes.draw do
       end
       resources :tutors, only: :index
       resources :pupils, only: :index
+      resources :subscriptions, only: :index do 
+        member do
+          put :update_access_level, as: :update_access_level
+        end
+      end  
     end 
 
     # Handles Omniauth authentication.
@@ -110,7 +115,7 @@ Rails.application.routes.draw do
     end 
     
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
-    
+        
     # Recording operations routes
     scope '/:meetingID' do
       # Manage recordings

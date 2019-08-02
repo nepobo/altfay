@@ -1,7 +1,7 @@
 <div class="documents pb-5">
   <div class="container pt-6">
 
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("pupil.pupils"), search: true %>
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.title"), search: true %>
     <div class="row">
       <div class="col-12">
         <div class="card">
@@ -9,14 +9,14 @@
             <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
               <thead>
                 <tr>
-                  <th><%= t("pupil.name") %></th>
-                  <th><%= t("pupil.phone") %></th>
-                  <th><%= t("pupil.email") %></th>
-                  <th><%= t("pupil.access_level") %></th>
+                  <th><%= t("subscription.name") %></th>
+                  <th><%= t("subscription.phone") %></th>
+                  <th><%= t("subscription.email") %></th>
+                  <th><%= t("subscription.access_level") %></th>
                 </tr>
               </thead>
-              <tbody id="pupils-table">
-                <%= render 'list', pupils: @pupils %>
+              <tbody id="subscriptions-table">
+                <%= render 'list', subscriptions: @subscriptions %>
               </tbody>
             </table>
           </div>
@@ -25,7 +25,7 @@
     </div>
     <div class="row">
       <div class="col-md-12 text-center">
-        <%= paginate @pupils %>
+        <%= paginate @subscriptions %>
       </div>  
     </div>
   </div>
