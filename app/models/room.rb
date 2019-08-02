@@ -1,0 +1,143 @@
+# frozen_string_literal: true
+require 'bbb_api'
+
+class Room < ApplicationRecord
+  include ::APIConcern
+  include ::UidConcern
+  include ::BbbApi
+
+  before_create :setup
+
+  before_destroy :delete_all_recordings
+
+  belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  belongs_to :meeting, required: false
+
+  META_LISTED = "gl-listed"
+  
+  # Determines if a user owns a room.
+  def owned_by?(user)
+    return false if user.nil?
+    user.rooms.include?(self)
+  end
+
+  # Checks if a room is running on the BigBlueButton server.
+  def running?
+    bbb.is_meeting_running?(bbb_id)
+  end
+
+  # Determines the invite path for the room.
+  def invite_path
+    "#{Rails.configuration.relative_url_root}/dashboard/rooms/#{CGI.escape(uid)}?locale=ru"
+  end
+
+  # Creates a meeting on the BigBlueButton server.
+  def start_session(options = {})
+    create_options = {
+      record: options[:meeting_recorded].to_s,
+      logoutURL: options[:meeting_logout_url] || '',
+      moderatorPW: moderator_pw,
+      attendeePW: attendee_pw,
+      moderatorOnlyMessage: options[:moderator_message],
+      muteOnStart: options[:mute_on_start] || false,
+      "meta_#{META_LISTED}": false,
+    }
+
+    # Send the create request.
+    begin
+      meeting = bbb.create_meeting(name, bbb_id, create_options)
+      # Update session info.
+      unless meeting[:messageKey] == 'duplicateWarning'
+        update_attributes(sessions: sessions + 1, last_session: DateTime.now)
+      end
+    rescue BigBlueButton::BigBlueButtonException => exc
+      puts "BigBlueButton failed on create: #{exc.key}: #{exc.message}"
+      raise exc
+    end
+  end
+
+  # Returns a URL to join a user into a meeting.
+  def join_path(name, options = {}, uid = nil)
+    # Create the meeting, even if it's running
+    start_session(options)
+
+    # Set meeting options.
+    options[:meeting_logout_url] ||= nil
+    options[:moderator_message] ||= ''
+    options[:user_is_moderator] ||= false
+    options[:meeting_recorded] ||= false
+
+    return call_invalid_res unless bbb
+
+    # Get the meeting info.
+    meeting_info = bbb.get_meeting_info(bbb_id, nil)
+
+    # Determine the password to use when joining.
+    password = if options[:user_is_moderator]
+      meeting_info[:moderatorPW]
+    else
+      meeting_info[:attendeePW]
+    end
+
+    # Generate the join URL.
+    join_opts = {}
+    join_opts[:userID] = uid if uid
+    join_opts[:joinViaHtml5] = true
+
+    bbb.join_meeting_url(bbb_id, name, password, join_opts)
+  end
+
+  # Notify waiting users that a meeting has started.
+  def notify_waiting
+    ActionCable.server.broadcast("#{uid}_waiting_channel", action: "started")
+  end
+
+  # Retrieves all the users in a room.
+  def participants
+    res = bbb.get_meeting_info(bbb_id, nil)
+    res[:attendees].map do |att|
+      User.find_by(uid: att[:userID])
+    end
+  rescue BigBlueButton::BigBlueButtonException
+    # The meeting is most likely not running.
+    []
+  end
+
+  # Fetches all recordings for a room.
+  def recordings
+    res = bbb.get_recordings(meetingID: bbb_id)
+
+    format_recordings(res)
+  end
+
+  # Fetches a rooms public recordings.
+  def public_recordings
+    recordings.select { |r| r[:metadata][:"gl-listed"] == "true" }
+  end
+
+  def update_recording(record_id, meta)
+    meta[:recordID] = record_id
+    bbb.send_api_request("updateRecordings", meta)
+  end
+
+  # Deletes a recording from a room.
+  def delete_recording(record_id)
+    bbb.delete_recordings(record_id)
+  end
+
+  private
+
+  # Generates a uid for the room and BigBlueButton.
+  def setup
+    self.uid = random_uid
+    self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + Time.now.to_i.to_s).to_s
+    self.moderator_pw = RandomPassword.generate(length: 12)
+    self.attendee_pw = RandomPassword.generate(length: 12)
+  end
+
+  # Deletes all recordings associated with the room.
+  def delete_all_recordings
+    record_ids = recordings.map { |r| r[:recordID] }
+    delete_recording(record_ids) unless record_ids.empty?
+  end
+end

@@ -1,0 +1,62 @@
+<div class="documents pb-5">
+  <div class="container pt-6">
+    <div class="row">
+      <div class="col-md-12">
+        <ul class="list-group list-group-horizontal submenu-list-group">
+          <li class="list-group-item <%= 'active' if params[:type] == 'upcoming' || params[:type].blank? %>">
+            <%= link_to t("meeting.upcoming"), dashboard_meetings_path(type: 'upcoming') %>
+          </li>
+          <li class="list-group-item <%= 'active' if params[:type] == 'previous' %>">
+            <%= link_to t("meeting.previous"), dashboard_meetings_path(type: 'previous') %>
+          </li>
+          <li class="list-group-item">
+            <%= link_to t("meeting.default_meeting"), dashboard_meeting_path(current_user.default_meeting) %>
+          </li>
+        </ul>
+      </div>  
+    </div>
+
+    <%#= render "dashboard/shared/components/subtitle", subtitle: t("meeting.meetings"), search: true %>
+    <div class="row">
+      <div class="col-md-12 mt-4 mb-4">
+        <%= link_to t("meeting.new_meeting_title"), new_dashboard_meeting_path, class: "btn btn-primary" %>
+      </div>  
+    </div>  
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+              <thead>
+                <tr>
+                  <th data-header="<%= t("meeting.name") %>">
+                    <%= t("meeting.name") %>
+                  </th>
+                  <th class="text-left" data-header="<%= t("meeting.start_time") %>">
+                    <%= t("meeting.start_time") %>
+                  </th>
+                  <th class="text-left" data-header="<%= t("meeting.id") %>" >
+                    <%= t("meeting.id") %>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="meetings-table">
+                <% if @meetings.empty? %>
+                  <tr>
+                    <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+                        <%= t("meeting.no_meetings_found") %>
+                    </td>
+                  </tr>
+                <% else %>
+                  <% @meetings.each do |meeting| %>
+                      <%= render "meeting_row", meeting: meeting %>
+                  <% end %>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
