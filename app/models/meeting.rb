@@ -6,10 +6,15 @@ class Meeting < ApplicationRecord
   include ::BbbApi
   
   META_LISTED = "gl-listed"
+  
+  attr_accessor :meeting_participants
       
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  has_many :participants, class_name: Meeting::Participant, dependent: :destroy
   
   before_create :setup
+  after_create :add_participants#, unless: :public_meeting?
+  after_update :update_participants, unless: :public_meeting?
   before_destroy :delete_all_recordings
 
   validates :name, presence: true
@@ -93,7 +98,7 @@ class Meeting < ApplicationRecord
   end
 
   # Retrieves all the users in a room.
-  def participants
+  def bbb_participants
     res = bbb.get_meeting_info(bbb_id, nil)
     res[:attendees].map do |att|
       User.find_by(uid: att[:userID])
@@ -124,6 +129,14 @@ class Meeting < ApplicationRecord
   def delete_recording(record_id)
     bbb.delete_recordings(record_id)
   end
+  
+  def public_meeting?
+    self.public?
+  end  
+  
+  def meeting_participants=(ids)
+    @meeting_participant_ids = ids  
+  end  
     
   private
   
@@ -140,5 +153,17 @@ class Meeting < ApplicationRecord
   def delete_all_recordings
     record_ids = recordings.map { |r| r[:recordID] }
     delete_recording(record_ids) unless record_ids.empty?
-  end  
+  end
+  
+  def add_participants
+    (@meeting_participant_ids || []).each do |p_id|
+      participants.create(user_id: p_id)
+    end  
+  end
+  
+  def update_participants
+    participants_to_destroy = participants.where.not(user_id: @meeting_participant_ids)
+    participants_to_destroy.destroy_all
+    add_participants
+  end   
 end  

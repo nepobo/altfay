@@ -428,6 +428,8 @@ ru:
     records: Записи
     time_zone: Часовой пояс
     default_meeting: Быстрая конференция
+    public_title: Доступна для всех подписчиков
+    all_pupils: Все подписчики 
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи

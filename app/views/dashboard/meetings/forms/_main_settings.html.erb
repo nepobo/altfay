@@ -13,9 +13,12 @@
         <dt><%= t("meeting.start_time") %></dt>
         <dd><%= l(@meeting.start_time, format: :long) %></dd>
       <% end %>
-      
+            
       <dt><%= t("meeting.time_zone") %></dt>
       <dd><%= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
+      
+      <dt><%= t("meeting.participants") %></dt>
+      <dd><%= @meeting.public? ? t("meeting.all_pupils") : @meeting.participants.map { |p| p.user.full_name }.join(', ') %></dd>
     </dl>
   </div>  
 </div>  

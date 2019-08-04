@@ -15,7 +15,7 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def new
-    @meeting = current_user.meetings.new
+    @meeting = current_user.meetings.new(public: true)
     @meeting.time_zone = current_user.time_zone
   end  
   
@@ -163,7 +163,7 @@ class Dashboard::MeetingsController < DashboardController
 
   def meeting_params
     params.require(:meeting).permit(:name, :description, :start_time, 
-                                    :time_zone, :public)
+                                    :time_zone, :public, meeting_participants: [])
   end
 
   def find_meeting

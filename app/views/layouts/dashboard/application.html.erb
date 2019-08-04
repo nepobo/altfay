@@ -46,7 +46,7 @@
 
   <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
     <%= render "dashboard/shared/header" %>
-    <%= render "dashboard/shared/top_menu" %>
+    <%= render "dashboard/shared/top_menu" if current_user %>
 
     <div class="wrapper">
       <% unless Rails.configuration.banner_message.blank? %>
@@ -61,9 +61,6 @@
 
       <%= yield %>
 
-      <% if current_user && current_user.tutor? %>
-        <%= render "dashboard/shared/modals/create_room_modal" %>
-      <% end %>
     </div>
 
     <%= render "dashboard/shared/footer" %>

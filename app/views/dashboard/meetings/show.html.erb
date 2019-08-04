@@ -8,10 +8,12 @@
           <span class="icon mr-3"><i class="fas fa-wrench"></i></span><%= t("meeting.main_settings") %>
         </button>
         
-        <button id="participants" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:form] == "participants"%>">
-          <span class="icon mr-3"><i class="fas fa-users"></i></i></span><%= t("meeting.participants") %>
+        <!--
+        <button id="participants" class="list-group-item list-group-item-action setting-btn <%#= "active" if params[:form] == "participants"%>">
+          <span class="icon mr-3"><i class="fas fa-users"></i></i></span><%#= t("meeting.participants") %>
         </button>
-        
+        -->  
+          
         <button id="records" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:form] == "records"%>">
           <span class="icon mr-3"><i class="fas fa-video"></i></i></span><%= t("meeting.records") %>
         </button>
@@ -28,7 +30,7 @@
     <div class="col-lg-9">
       <%= render "dashboard/meetings/forms/form_view", form_id: "main_settings", form_title: t("meeting.main_settings") %>
 
-      <%= render "dashboard/meetings/forms/form_view", form_id: "participants", form_title: t("meeting.participants") %>
+      <%#= render "dashboard/meetings/forms/form_view", form_id: "participants", form_title: t("meeting.participants") %>
       
       <%= render "dashboard/meetings/forms/form_view", form_id: "records", form_title: t("meeting.records") %>
     </div>
