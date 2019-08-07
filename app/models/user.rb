@@ -63,6 +63,15 @@ class User < ApplicationRecord
     end
   end
   
+  def accessible_meetings
+    return meetings if tutor?
+    Meeting.left_outer_joins(:participants)
+           .owned_by(tutors.pluck(:id))
+           .where("meeting_participants.user_id = ?", self.id)
+           .or(Meeting.left_outer_joins(:participants).where("public IS TRUE"))
+           .ordered
+  end  
+  
   def admin? 
     has_role? :admin
   end
@@ -197,7 +206,7 @@ class User < ApplicationRecord
     save(validate: false)
   end  
   
-  def add_pupil(user)
+  def add_subscriber(user)
     return unless tutor?
     return if pupil_subscriptions.find_by_user_id(user.id).present?
     pupil_subscriptions.create(user_id: user.id)

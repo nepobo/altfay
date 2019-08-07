@@ -429,7 +429,13 @@ ru:
     time_zone: Часовой пояс
     default_meeting: Быстрая конференция
     public_title: Доступна для всех подписчиков
-    all_pupils: Все подписчики 
+    all_pupils: Все подписчики
+    tutor: Тренер
+    started_message: Конференция уже началась
+    wait:
+      message: Конференция ещё не началась
+      start_time_message: Время начала %{start_time}
+      auto: "Когда конференция начнется, Вы присоединитесь автоматически."
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи

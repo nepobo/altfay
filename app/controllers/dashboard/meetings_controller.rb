@@ -8,19 +8,21 @@ class Dashboard::MeetingsController < DashboardController
   
   def index
     @meetings = if params[:type] == 'previous' 
-      current_user.meetings.previous
+      current_user.accessible_meetings.previous
     else 
-      current_user.meetings.upcoming
+      current_user.accessible_meetings.upcoming
     end    
   end
   
   def new
     @meeting = current_user.meetings.new(public: true)
+    authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
   end  
   
   def create
     @meeting = current_user.meetings.new(meeting_params)
+    authorize @meeting, :create?
     #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
 
     if @meeting.save
@@ -46,12 +48,6 @@ class Dashboard::MeetingsController < DashboardController
       @recordings = recs
       @is_running = @meeting.running?
     else
-      @name = if current_user
-        current_user.full_name
-      else
-        ""
-      end
-
       render :join
     end
   end
@@ -81,20 +77,13 @@ class Dashboard::MeetingsController < DashboardController
   def join
     opts = default_meeting_options
     unless @meeting.owned_by?(current_user)
-      # Assign join name if passed.
-      #if params[@meeting.invite_path]
-      #  @join_name = params[@meeting.invite_path][:join_name]
-      #elsif !params[:join_name]
-        # Join name not passed.
-      #  return
-      #end
       @join_name = current_user.full_name
       @meeting.owner.add_subscriber(current_user)
     end
 
-    if @room.running? || @room.owned_by?(current_user)
+    if @meeting.running? || @meeting.owned_by?(current_user)
       # Determine if the user needs to join as a moderator.
-      opts[:user_is_moderator] = @room.owned_by?(current_user)
+      opts[:user_is_moderator] = @meeting.owned_by?(current_user)
 
       # Check if the user has specified which client to use
       settings = JSON.parse(@meeting[:settings])
@@ -102,12 +91,7 @@ class Dashboard::MeetingsController < DashboardController
       
       send_by_email_browser_information
 
-      #if current_user
       redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
-      #else
-      #  join_name = params[:join_name] || params[@room.invite_path][:join_name]
-      #  redirect_to @room.join_path(join_name, opts)
-      #end
     else
       # They need to wait until the meeting begins.
       render :wait

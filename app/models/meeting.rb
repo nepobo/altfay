@@ -21,6 +21,9 @@ class Meeting < ApplicationRecord
   
   scope :upcoming, -> { where("start_time >= ?", Time.current) }
   scope :previous, -> { where("start_time < ?", Time.current) }
+  scope :public_for_subscribers, -> { where(public: true) }
+  scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
+  scope :ordered, -> { order(start_time: :asc) }
   
   def owned_by?(user)
     return false if user.nil?
@@ -162,6 +165,7 @@ class Meeting < ApplicationRecord
   end
   
   def update_participants
+    return unless @meeting_participant_ids.present?
     participants_to_destroy = participants.where.not(user_id: @meeting_participant_ids)
     participants_to_destroy.destroy_all
     add_participants
