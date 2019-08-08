@@ -147,7 +147,8 @@ class Dashboard::MeetingsController < DashboardController
 
   def meeting_params
     params.require(:meeting).permit(:name, :description, :start_time, 
-                                    :time_zone, :public, meeting_participants: [])
+                                    :time_zone, :public, :recurring, 
+                                    meeting_participants: [])
   end
 
   def find_meeting

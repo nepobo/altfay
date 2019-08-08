@@ -3,22 +3,27 @@
     <dl>
       <dt><%= t("meeting.name") %></dt>
       <dd><%= @meeting.name %></dd>
-      
-      <% if @meeting.description.present? %>
-        <dt><%= t("meeting.description") %></dt>
-        <dd><%= @meeting.description %></dd>
-      <% end %>
-      
+            
       <% if @meeting.start_time.present? %>
         <dt><%= t("meeting.start_time") %></dt>
-        <dd><%= l(@meeting.start_time, format: :long) %></dd>
+        <dd><%= l(@meeting.start_time, format: :long) %>, <%= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
       <% end %>
-            
-      <dt><%= t("meeting.time_zone") %></dt>
-      <dd><%= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
+      
+      <!--      
+      <dt><%#= t("meeting.time_zone") %></dt>
+      <dd><%#= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
+      -->
       
       <dt><%= t("meeting.participants") %></dt>
       <dd><%= @meeting.public? ? t("meeting.all_pupils") : @meeting.participants.map { |p| p.user.full_name }.join(', ') %></dd>
+      
+      <dt><%= t("meeting.recurring") %></dt>
+      <dd><%= @meeting.recurring %></dd>
+      
+      <% if @meeting.description.present? %>
+        <dt><%= t("meeting.description") %></dt>
+        <dd><%= raw @meeting.description %></dd>
+      <% end %>
     </dl>
   </div>  
 </div>  

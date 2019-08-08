@@ -7,7 +7,9 @@ class Meeting < ApplicationRecord
   
   META_LISTED = "gl-listed"
   
-  attr_accessor :meeting_participants
+  attr_accessor :meeting_participants, :time
+  
+  serialize :recurring, Hash
       
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   has_many :participants, class_name: Meeting::Participant, dependent: :destroy
@@ -25,6 +27,33 @@ class Meeting < ApplicationRecord
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
   
+  def recurring=(value)
+    if RecurringSelect.is_valid_rule?(value)
+      super(RecurringSelect.dirty_hash_to_rule(value).to_hash)
+    else
+      super(nil)
+    end    
+  end
+  
+  def rule
+    IceCube::Rule.from_hash recurring
+  end
+  
+  def schedule(start)
+    schedule = IceCube::Schedule.new(start)
+    schedule.add_recurrence_rule(rule)
+    schedule
+  end  
+  
+  def calendar_events(start)
+    return [self] if recurring.empty?
+    start_date = start.beginning_of_month
+    end_date = start.end_of_month
+    schedule(start_date).occurrences(end_date).map do |date|
+      Meeting.new(id: id, uid: uid, name: name, start_time: date, time: start_time.strftime("%H:%M"))
+    end   
+  end
+    
   def owned_by?(user)
     return false if user.nil?
     owner == user 

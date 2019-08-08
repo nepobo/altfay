@@ -67,6 +67,7 @@ gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
 gem 'bootstrap4-datetime-picker-rails'
+gem 'recurring_select'
 
 gem 'browser-timezone-rails'
 

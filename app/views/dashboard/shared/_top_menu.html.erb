@@ -9,6 +9,11 @@
             <% end %>
           </li>
           <li class="nav-item">
+            <%= active_link_to dashboard_calendar_path, class: "nav-link" do %>
+              <i class="fe fe-calendar"></i> <%= t("header.dropdown.calendar") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
             <%= active_link_to dashboard_get_user_recordings_path(current_user), class: "nav-link" do %>
               <i class="fe fe-video"></i> <%= t("room.recordings") %>
             <% end %>
