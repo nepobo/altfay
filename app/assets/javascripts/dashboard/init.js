@@ -51,6 +51,29 @@ $(document).on('turbolinks:load', function(){
       }
   });
   
+  $.fn.recurring_select.texts = {
+    locale_iso_code: "ru",
+    repeat: "Повторять",
+    frequency: "Частота",
+    daily: "Ежедневно",
+    weekly: "Каждую неделю",
+    monthly: "Каждый месяц",
+    yearly: "Ежегодно",
+    every: "Каждый(е)",
+    days: "день/дня",
+    weeks_on: "Неделя(и) по",
+    months: "месяц(ы)",
+    years: "год(ы)",
+    first_day_of_week: 1,
+    day_of_month: "День месяца",
+    day_of_week: "День недели",
+    cancel: "Отмена",
+    ok: "OK",
+    summary: "Расписание",
+    days_first_letter: ["В", "П", "В", "С", "Ч", "П", "С"],
+    order: ["1ый", "2ой", "3ий", "4ый", "5ый", "Последний"]
+  }
+  
   $('#datetimepicker').datetimepicker({
     locale: 'ru',
     defaultDate: moment("12-25-1995", "MM-DD-YYYY"),

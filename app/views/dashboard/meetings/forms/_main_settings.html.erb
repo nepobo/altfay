@@ -18,7 +18,7 @@
       <dd><%= @meeting.public? ? t("meeting.all_pupils") : @meeting.participants.map { |p| p.user.full_name }.join(', ') %></dd>
       
       <dt><%= t("meeting.recurring") %></dt>
-      <dd><%= @meeting.recurring %></dd>
+      <dd><%= @meeting.schedule_rule_title %></dd>
       
       <% if @meeting.description.present? %>
         <dt><%= t("meeting.description") %></dt>

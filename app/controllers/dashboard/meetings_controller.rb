@@ -7,11 +7,8 @@ class Dashboard::MeetingsController < DashboardController
   #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
   
   def index
-    @meetings = if params[:type] == 'previous' 
-      current_user.accessible_meetings.previous
-    else 
-      current_user.accessible_meetings.upcoming
-    end    
+    @meetings = current_user.accessible_meetings
+    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(params.fetch(:start_date, Time.zone.now).to_date) }   
   end
   
   def new

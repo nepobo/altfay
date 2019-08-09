@@ -18,6 +18,7 @@ ru:
         name: Название
         description: Описание
         start_time: Время начала
+        recurring: Расписание
     label:
       document:
         title: Название
@@ -33,7 +34,8 @@ ru:
       meeting:
         name: Название
         description: Описание
-        start_time: Время начала   
+        start_time: Время начала
+        recurring: Расписание
   activemodel:
     attributes:
       registration:
@@ -76,13 +78,19 @@ ru:
         description: Описание
         start_time: Время начала
         time_zone: Часовой пояс
+        recurring: Расписание
   views:
     pagination:
       first: "&laquo; First"
       last: "Last &raquo;"
       previous: "&lsaquo; Prev"
       next: "Next &rsaquo;"
-      truncate: "&hellip;"      
+      truncate: "&hellip;"
+  recurring_select:
+    not_recurring: Разовая конференция
+    set_schedule: Задать расписание
+    or: Или
+    change_schedule: Изменить расписание      
   bigbluebutton: BigBlueButton
   altfay: Altfay
   dashboard: Панель управления
@@ -432,6 +440,8 @@ ru:
     all_pupils: Все подписчики
     tutor: Тренер
     started_message: Конференция уже началась
+    recurring: Расписание
+    one_time_meeting: Разовая конференция
     wait:
       message: Конференция ещё не началась
       start_time_message: Время начала %{start_time}

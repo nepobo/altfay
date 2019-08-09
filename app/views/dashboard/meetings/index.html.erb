@@ -1,22 +1,5 @@
-<div class="documents pb-5">
-  <div class="container pt-6">
-    <div class="row">
-      <div class="col-md-12">
-        <ul class="list-group list-group-horizontal submenu-list-group">
-          <li class="list-group-item <%= 'active' if params[:type] == 'upcoming' || params[:type].blank? %>">
-            <%= link_to t("meeting.upcoming"), dashboard_meetings_path(type: 'upcoming') %>
-          </li>
-          <li class="list-group-item <%= 'active' if params[:type] == 'previous' %>">
-            <%= link_to t("meeting.previous"), dashboard_meetings_path(type: 'previous') %>
-          </li>
-          <!--<li class="list-group-item">
-            <%#= link_to t("meeting.default_meeting"), dashboard_meeting_path(current_user.default_meeting) %>
-          </li>-->
-        </ul>
-      </div>  
-    </div>
-
-    <%#= render "dashboard/shared/components/subtitle", subtitle: t("meeting.meetings"), search: true %>
+<div class="my-3 my-md-5">
+  <div class="container">
     <div class="row">
       <div class="col-md-12 mt-4 mb-4">
         <% if policy(Meeting).create? %>
@@ -25,17 +8,17 @@
       </div>  
     </div>
     <div class="row">
-      <div class="col-12">
-        <div class="card">
-          <div class="table-responsive">
-            <% if current_user.tutor? %>
-              <%= render "tutor_meetings_list", meetings: @meetings %>
-            <% else %>
-              <%= render "pupil_meetings_list", meetings: @meetings %>
-            <% end %>   
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+      <div class="col-md-12">
+        <%= month_calendar events: @calendar_events do |day, events| %>
+          <div><%= l(day, format: :short) %></div>
+          <% events = events.sort_by{ |e| e.start_time } %>
+          <% events.each do |event| %>
+            <div>
+              <%= link_to "#{event.start_time.strftime("%H:%M")} - #{event.name}" , dashboard_meeting_path(event) %>
+            </div>  
+          <% end %>
+        <% end %> 
+      </div>  
+    </div>  
+  </div> 
 </div>

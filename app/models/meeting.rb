@@ -7,7 +7,7 @@ class Meeting < ApplicationRecord
   
   META_LISTED = "gl-listed"
   
-  attr_accessor :meeting_participants, :time
+  attr_accessor :meeting_participants
   
   serialize :recurring, Hash
       
@@ -29,7 +29,7 @@ class Meeting < ApplicationRecord
   
   def recurring=(value)
     if RecurringSelect.is_valid_rule?(value)
-      super(RecurringSelect.dirty_hash_to_rule(value).to_hash)
+      super(RecurringSelect.dirty_hash_to_rule(value).try(:to_hash))
     else
       super(nil)
     end    
@@ -38,6 +38,14 @@ class Meeting < ApplicationRecord
   def rule
     IceCube::Rule.from_hash recurring
   end
+  
+  def schedule_rule_title
+    return I18n.t("meeting.one_time_meeting") if recurring.empty?
+    rule.to_s
+  rescue => e 
+    logger.error e
+    "-"
+  end  
   
   def schedule(start)
     schedule = IceCube::Schedule.new(start)
@@ -50,7 +58,10 @@ class Meeting < ApplicationRecord
     start_date = start.beginning_of_month
     end_date = start.end_of_month
     schedule(start_date).occurrences(end_date).map do |date|
-      Meeting.new(id: id, uid: uid, name: name, start_time: date, time: start_time.strftime("%H:%M"))
+      hour = start_time.hour
+      minutes = start_time.min
+      stime = date + hour.hours + minutes.minutes
+      Meeting.new(id: id, uid: uid, name: name, start_time: stime)
     end   
   end
     
