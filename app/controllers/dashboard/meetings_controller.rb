@@ -39,14 +39,13 @@ class Dashboard::MeetingsController < DashboardController
   end 
 
   def show
-    if current_user && @meeting.owned_by?(current_user)
-      recs = @meeting.recordings
-
-      @recordings = recs
-      @is_running = @meeting.running?
-    else
+    @is_running = @meeting.running?
+    if @meeting.owned_by?(current_user)
+      @recordings = @meeting.recordings
+    else 
+      @recordings = @meeting.public_recordings  
       render :join
-    end
+    end  
   end
 
   def update
@@ -151,18 +150,4 @@ class Dashboard::MeetingsController < DashboardController
   def find_meeting
     @meeting = Meeting.find_by!(uid: params[:meeting_uid])
   end
-
-  #def verify_meeting_ownership
-  #  bring_to_room unless @meeting.owned_by?(current_user)
-  #end
-
-  #def bring_to_room
-  #  if current_user
-  #    # Redirect authenticated users to their room.
-  #    redirect_to dashboard_room_path(current_user.main_room)
-  #  else
-  #    # Redirect unauthenticated users to root.
-  #    redirect_to dashboard_root_path
-  #  end
-  #end
 end

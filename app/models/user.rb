@@ -95,12 +95,13 @@ class User < ApplicationRecord
   def all_recordings
     pag_num = Rails.configuration.pagination_number
 
-    pag_loops = meetings.length / pag_num - 1
+    meeting_list  = accessible_meetings
+    pag_loops = meeting_list.length / pag_num - 1
 
     res = { recordings: [] }
 
     (0..pag_loops).each do |i|
-      pag_meetings = meetings[pag_num * i, pag_num]
+      pag_meetings = meeting_list[pag_num * i, pag_num]
 
       # bbb.get_recordings returns an object
       # take only the array portion of the object that is returned
@@ -108,11 +109,12 @@ class User < ApplicationRecord
       res[:recordings].push(*full_res[:recordings])
     end
 
-    last_pag_meeting = meetings[pag_num * (pag_loops + 1), meetings.length % pag_num]
+    last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
 
     full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
     res[:recordings].push(*full_res[:recordings])
 
+    return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if pupil?
     format_recordings(res)
   end
 

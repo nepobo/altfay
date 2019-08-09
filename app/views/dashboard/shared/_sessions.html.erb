@@ -2,7 +2,7 @@
   <div class="container">
     
     <% if search %>
-      <%= render "dashboard/shared/components/subtitle", subtitle: (only_public ? t("recording.visibility.public") + " " : "") + t("room.recordings"), search: true %>
+      <%= render "dashboard/shared/components/subtitle", subtitle: t("room.recordings"), search: true %>
     <% end %>
     <div class="row">
       <div class="col-12">
@@ -31,7 +31,7 @@
               <tbody id="recording-table">
                 <tr id="no_recordings_found" style="display: none;">
                   <td colspan="7" class="text-center h4 p-6 font-weight-normal" >
-                    <%= t("recording.no_matched_recordings", inject: only_public ? t("recording.visibility.public").downcase + " "  : "") %>
+                    <%= t("recording.no_matched_recordings") %>
                   </td>
                 </tr>
                 <% if recordings.empty? %>
@@ -40,7 +40,7 @@
                       <% if user_recordings %>
                         <%= t("recording.no_user_recordings") %>
                       <% else %>
-                        <%= t("recording.no_recordings", inject: only_public ? t("recording.visibility.public").downcase + " "  : "") %>
+                        <%= t("recording.no_recordings") %>
                       <% end %>
                     </td>
                   </tr>

@@ -53,10 +53,7 @@ Rails.application.routes.draw do
       get '/:user_uid/edit', to: 'users#edit', as: :edit_user
       patch '/:user_uid/edit', to: 'users#update', as: :update_user
       delete '/:user_uid', to: 'users#destroy', as: :delete_user
-      
-      # All user recordings
-      get '/:user_uid/recordings', to: 'users#recordings', as: :get_user_recordings
-      
+            
       get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
       post '/:user_uid/account_activations', to: 'account_activations#request_code', 
                                              as: :account_activation_request_code
@@ -113,6 +110,8 @@ Rails.application.routes.draw do
         get 'logout'
       end
     end 
+    
+    get '/recordings', to: 'recordings#index', as: :recordings
     
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
         

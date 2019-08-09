@@ -61,15 +61,6 @@ class Dashboard::UsersController < DashboardController
     redirect_to dashboard_root_path
   end
 
-  # GET /u/:user_uid/recordings
-  def recordings
-    if current_user && current_user.uid == params[:user_uid]
-      @recordings = current_user.all_recordings
-    else
-      redirect_to dashboard_root_path
-    end
-  end
-
   # GET | POST /terms
   def terms
     redirect_to '/404' unless Rails.configuration.terms

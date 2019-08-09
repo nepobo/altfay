@@ -1,10 +1,15 @@
 # frozen_string_literal: true
 
 class Dashboard::RecordingsController < DashboardController
-  before_action :find_meeting
-  before_action :verify_meeting_ownership
+  before_action :find_meeting, only: [:update_recording, :delete_recording]
+  before_action :verify_meeting_ownership, only: [:update_recording, :delete_recording]
 
   META_LISTED = "gl-listed"
+  
+  def index 
+    @recordings = current_user.all_recordings
+    @only_public = current_user.pupil?
+  end  
 
   # POST /:meetingID/:record_id
   def update_recording

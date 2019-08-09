@@ -254,9 +254,9 @@ ru:
     twitter: Twitter
   recording:
     email: Отправить ссылку на запись
-    no_recordings: "Эта конференция не содержит %{inject}записей."
+    no_recordings: "Доступных записей не найдено."
     no_user_recordings: У Вас сейчас нет записей.
-    no_matched_recordings: "Не удалось найти записей соответствующих запросу %{inject}."
+    no_matched_recordings: "Не удалось найти записей соответствующих запросу."
     recorded_on: "Записано %{date}"
     table:
       name: Наименование
