@@ -444,7 +444,7 @@ ru:
     one_time_meeting: Разовая конференция
     wait:
       message: Конференция ещё не началась
-      start_time_message: Время начала %{start_time}
+      start_time_message: Время начала %{start_date}, %{start_time}
       auto: "Когда конференция начнется, Вы присоединитесь автоматически."
   article:
     articles: Статьи

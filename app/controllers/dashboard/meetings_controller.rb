@@ -8,7 +8,10 @@ class Dashboard::MeetingsController < DashboardController
   
   def index
     @meetings = current_user.accessible_meetings
-    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(params.fetch(:start_date, Time.zone.now).to_date) }   
+    start = params.fetch(:start_date, Time.zone.now).to_date
+    start_date = start.beginning_of_month
+    end_date = start.end_of_month
+    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) }   
   end
   
   def new
@@ -40,6 +43,7 @@ class Dashboard::MeetingsController < DashboardController
 
   def show
     @is_running = @meeting.running?
+    @date = params[:date]
     if @meeting.owned_by?(current_user)
       @recordings = @meeting.recordings
     else 

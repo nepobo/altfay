@@ -53,10 +53,8 @@ class Meeting < ApplicationRecord
     schedule
   end  
   
-  def calendar_events(start)
+  def calendar_events(start_date, end_date)
     return [self] if recurring.empty?
-    start_date = start.beginning_of_month
-    end_date = start.end_of_month
     schedule(start_date).occurrences(end_date).map do |date|
       hour = start_time.hour
       minutes = start_time.min
