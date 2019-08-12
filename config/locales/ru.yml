@@ -415,6 +415,7 @@ ru:
       access_level: Уровень доступа
       attachment: Файл
       description: Описание
+      tutor: Тренер
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции

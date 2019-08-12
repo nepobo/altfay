@@ -2,7 +2,11 @@ class Dashboard::Users::DocumentsController < DashboardController
   before_action :find_document, only: [:edit, :update, :destroy]
   
   def index
-    @documents = current_user.documents.all
+    if current_user.tutor? 
+      @documents = current_user.documents.all
+    else 
+      @documents = User::Document.accessible_for(current_user)
+    end    
   end
   
   def new
