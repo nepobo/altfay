@@ -469,6 +469,10 @@ ru:
     unpublish: Снять с публикации
   tutor:
     tutors: Тренеры
+    name: Имя
+    occupations: Направления
+    no_tutors: Вы еще не подписаны ни на одного тренера
+    no_tutors_found: Тренеры с именем `%{search}` не найдены
   subscription:
     title: Подписчики
     name: Имя

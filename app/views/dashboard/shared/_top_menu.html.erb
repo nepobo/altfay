@@ -13,17 +13,17 @@
               <i class="fe fe-video"></i> <%= t("room.recordings") %>
             <% end %>
           </li>
+          <% if policy(User::Tutor).index? %>
+            <li class="nav-item">
+              <%= active_link_to dashboard_tutors_path, class: "nav-link" do %>
+                <i class="fe fe-users"></i> <%= t("tutor.tutors") %>
+              <% end %>
+            </li>
+          <% end %>
           <% if policy(Subscription).index? %>
             <li class="nav-item">
               <%= active_link_to dashboard_subscriptions_path, class: "nav-link" do %>
                 <i class="fe fe-users"></i> <%= t("subscription.title") %>
-              <% end %>
-            </li>
-          <% end %>
-          <% if policy(User::Tutor).index? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_pupils_path, class: "nav-link" do %>
-                <i class="fe fe-users"></i> <%= t("tutor.tutors") %>
               <% end %>
             </li>
           <% end %>

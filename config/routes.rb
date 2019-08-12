@@ -79,7 +79,6 @@ Rails.application.routes.draw do
         end  
       end
       resources :tutors, only: :index
-      resources :pupils, only: :index
       resources :subscriptions, only: :index do 
         member do
           put :update_access_level, as: :update_access_level
