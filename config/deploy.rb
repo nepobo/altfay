@@ -1,12 +1,11 @@
 set :application, 'fay'
 set :repo_url, "git@github.com:ivanfefilov/#{fetch(:application)}.git"
 
-ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }
+#ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }
 
 set :deploy_to, "/opt/rails/#{fetch(:application)}"
 #set :scm, :git
 set :ssh_options, forward_agent: true
-set :rails_env, 'production'
 
 set :puma_threads, [4, 16]
 set :puma_workers, 2

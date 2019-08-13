@@ -1,4 +1,6 @@
 set :stage, :production
+set :branch, "master"
+set :rails_env, "production"
 
 role :app, %w{176.58.122.182}
 role :web, %w{176.58.122.182}
