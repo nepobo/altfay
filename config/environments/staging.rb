@@ -125,5 +125,5 @@ Rails.application.configure do
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
   
-  config.host = "staging-altfay.com"
+  config.host = "beta-altfay.com"
 end
