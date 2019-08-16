@@ -3,6 +3,11 @@
 
     <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.title"), search: true %>
     <div class="row">
+      <div class="col-md-12 mb-4">
+        <%= link_to t("subscription.invite_title"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#inviteModal"} %>  
+      </div>  
+    </div>
+    <div class="row">
       <div class="col-12">
         <div class="card">
           <div class="table-responsive">
@@ -30,3 +35,5 @@
     </div>
   </div>
 </div>
+
+<%= render "invite_modal" %>

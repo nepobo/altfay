@@ -483,6 +483,8 @@ ru:
     no_subscriptions: У Вас нет подписчиков
     no_subscriptions_found: Подписчики по имени `%{search}` не найдены
     update_access_level_error: Ошибка при изменении уровня доступа
+    invite_title: Пригласить
+    invite_help_text: Введите номер телефона человека, которого хотите пригласить
   active_admin:
     header:
       back_to_site: Вернуться на сайт
