@@ -6,6 +6,7 @@ class Dashboard::UsersController < DashboardController
 
   before_action :find_user, only: [:edit, :update, :destroy]
   before_action :ensure_unauthenticated, only: [:new, :create]
+  skip_before_action :ensure_user_logged_in, only: :terms
 
   # GET /u/:user_uid/edit
   def edit
