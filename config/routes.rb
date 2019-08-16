@@ -78,13 +78,14 @@ Rails.application.routes.draw do
           put :unpublish, as: :unpublish
         end  
       end
-      resources :tutors, only: :index
-      resources :subscriptions, only: :index do 
-        member do
-          put :update_access_level, as: :update_access_level
-        end
-      end  
-    end 
+      resources :tutors, only: :index  
+    end
+    
+    resources :subscriptions, only: :index do 
+      member do
+        put :update_access_level, as: :update_access_level
+      end
+    end
 
     # Handles Omniauth authentication.
     #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
