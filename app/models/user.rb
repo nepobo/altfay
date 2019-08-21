@@ -17,12 +17,15 @@ class User < ApplicationRecord
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
-  has_many :pupil_subscriptions, class_name: 'Subscription',
+  has_many :pupil_subscriptions, class_name: Subscription,
                                  foreign_key: :tutor_id, 
                                  dependent: :destroy
   has_many :pupils, through: :pupil_subscriptions
-  has_many :tutor_subscriptions, class_name: "Subscription", dependent: :destroy
+  has_many :tutor_subscriptions, class_name: Subscription, dependent: :destroy
   has_many :tutors, through: :tutor_subscriptions
+  has_many :invitations, class_name: Invitation,
+                         foreign_key: :tutor_id,
+                         dependent: :destroy
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
@@ -68,7 +71,9 @@ class User < ApplicationRecord
     Meeting.left_outer_joins(:participants)
            .owned_by(tutors.pluck(:id))
            .where("meeting_participants.user_id = ?", self.id)
-           .or(Meeting.left_outer_joins(:participants).where("public IS TRUE"))
+           .or(Meeting.left_outer_joins(:participants)
+                      .owned_by(tutors.pluck(:id))
+                      .where("public IS TRUE"))
            .ordered
   end  
   
@@ -96,10 +101,12 @@ class User < ApplicationRecord
     pag_num = Rails.configuration.pagination_number
 
     meeting_list  = accessible_meetings
+    return [] if meeting_list.empty?
+    
     pag_loops = meeting_list.length / pag_num - 1
 
     res = { recordings: [] }
-
+    
     (0..pag_loops).each do |i|
       pag_meetings = meeting_list[pag_num * i, pag_num]
 
@@ -110,7 +117,7 @@ class User < ApplicationRecord
     end
 
     last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
-
+    
     full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
     res[:recordings].push(*full_res[:recordings])
 
@@ -213,6 +220,11 @@ class User < ApplicationRecord
     return if pupil_subscriptions.find_by_user_id(user.id).present?
     pupil_subscriptions.create(user_id: user.id)
   end
+  
+  def approve_invitation(invitation)
+    invitation.tutor.add_subscriber(self)
+    invitation.update_attributes(approved_at: Time.current, user_id: self.id)
+  end  
 
   private
   

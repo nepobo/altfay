@@ -483,8 +483,20 @@ ru:
     no_subscriptions: У Вас нет подписчиков
     no_subscriptions_found: Подписчики по имени `%{search}` не найдены
     update_access_level_error: Ошибка при изменении уровня доступа
-    invite_title: Пригласить
-    invite_help_text: Введите номер телефона человека, которого хотите пригласить
+  invitation:
+    invite_btn_title: Пригласить подписчика
+    title: Пригласить
+    invite_help_text: Введите номер телефона
+    create_invitation_success: Приглашение успешно отправлено
+    create_invitation_error: Произошла ошибка при отправке приглашения
+    sms_text: "%{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение"
+    was_successfully_approved: Вы успешно подписаны на тренера %{tutor_name}
+    unable_to_find_invitation: Приглашение не найдено или оно не активно
+    show:
+      title: Вы получили приглашение от %{tutor_name}
+      approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}
+      login: войдите
+      signup: пройдите регистрацию 
   active_admin:
     header:
       back_to_site: Вернуться на сайт

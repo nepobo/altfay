@@ -4,7 +4,7 @@
     <%= render "dashboard/shared/components/subtitle", subtitle: t("document.documents"), search: true %>
     <% if policy(User::Document.new).create? %>
       <div class="row">
-        <div class="col-md-12 text-right mb-3">
+        <div class="col-md-12 text-left mb-3">
           <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
         </div>  
       </div>

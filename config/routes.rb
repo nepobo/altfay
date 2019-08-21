@@ -90,6 +90,8 @@ Rails.application.routes.draw do
     # Handles Omniauth authentication.
     #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
     #get '/auth/failure', to: 'sessions#omniauth_fail'
+    
+    resources :invitations, only: [:show, :create]
 
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do

@@ -3,7 +3,7 @@
 module SessionsHelper
   def login(user)
     session[:user_id] = user.id
-
+    
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 
@@ -76,5 +76,5 @@ module SessionsHelper
       else
         hd_opts
       end
-  end
+  end 
 end

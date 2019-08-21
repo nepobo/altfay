@@ -1,7 +1,7 @@
 class SmsInformationService  
-  def initialize(params)
-    @user = params[:user]
-    @text = params[:text]
+  def initialize(phone, text)
+    @phone= phone
+    @text = text
   end
 
   def perform
@@ -11,7 +11,7 @@ class SmsInformationService
   def send_sms 
     return true if Rails.env.development?
      
-    url = URI.parse(URI.escape("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@user.phone_e164.gsub(/[\D]/, '')}&msg=#{@text}"))
+    url = URI.parse(URI.escape("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone.gsub(/[\D]/, '')}&msg=#{@text}"))
 
     req = Net::HTTP::Get.new(url.to_s)
     res = Net::HTTP.start(url.host, url.port) {|http|
