@@ -125,7 +125,12 @@ class Dashboard::MeetingsController < DashboardController
 
   def logout
     # Redirect the correct page.
-    redirect_to dashboard_meeting_path(@meeting)
+    url = if current_user.tutor?
+      dashboard_meeting_path(@meeting)
+    else
+      dashboard_meetings_path
+    end    
+    redirect_to url
   end
 
   private

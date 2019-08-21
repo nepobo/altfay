@@ -8,7 +8,7 @@
       </div>  
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="col-md-12 meetings-table">
         <%= month_calendar events: @calendar_events do |day, events| %>
           <div><%= l(day, format: :short) %></div>
           <% events = events.sort_by{ |e| e.start_time } %>
