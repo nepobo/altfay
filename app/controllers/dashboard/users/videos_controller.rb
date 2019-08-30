@@ -57,7 +57,8 @@ class Dashboard::Users::VideosController < DashboardController
     end  
 
     def video_params
-      params.require(:video).permit(:title, :file, :access_level, :description)
+      params.require(:video).permit(:title, :file_orig_name, :access_level, 
+                                    :description, :file_url, :file_size, :file_type)
     end
 
 end

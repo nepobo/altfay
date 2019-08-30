@@ -530,7 +530,8 @@ ActiveRecord::Schema.define(version: 20190829063721) do
     t.string "title"
     t.text "description"
     t.integer "access_level", default: 0
-    t.string "file_name"
+    t.string "file_orig_name"
+    t.string "file_url"
     t.integer "file_size"
     t.string "file_type", limit: 32
     t.datetime "created_at", null: false

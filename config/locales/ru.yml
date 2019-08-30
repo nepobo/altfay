@@ -8,6 +8,11 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+      video:
+        title: Название
+        file: Файл
+        access_level: Уровень доступа
+        description: Описание  
       article:
         title: Заголовок
         content: Содержание
@@ -25,6 +30,11 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+      video:
+        title: Название
+        file: Файл
+        access_level: Уровень доступа
+        description: Описание  
       article:
         title: Заголовок
         content: Содержание
@@ -67,6 +77,10 @@ ru:
       document:
         title: Название
         attachment: Файл
+      video:
+        title: Название
+        description: Описание
+        file: Файл  
       article:
         title: Заголовок
         content: Содержание
@@ -417,6 +431,25 @@ ru:
       attachment: Файл
       description: Описание
       tutor: Тренер
+  video:
+    videos: Видео
+    no_user_videos: Видео не найдены
+    new_video_title: Добавить видео
+    edit_video_title: Изменить видео
+    create_video_success: Видео успешно добавлено
+    create_video_error: При добавлении видео произошла ошибка
+    update_video_success: Видео успешно изменено
+    update_video_error: При изменении видео произошла ошибка
+    destroy_video_success: Видео успешно удалено
+    destroy_video_error: При удалении видео произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить видео?
+    browser_warning_text: Внимание! Ваш браузер не поддерживает загрузку видео на данной странице.
+    table:
+      title: Название
+      access_level: Уровень доступа
+      attachment: Файл
+      description: Описание
+      tutor: Тренер    
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции

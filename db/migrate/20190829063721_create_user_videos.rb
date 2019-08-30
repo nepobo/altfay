@@ -5,7 +5,8 @@ class CreateUserVideos < ActiveRecord::Migration[5.1]
       t.string :title
       t.text :description
       t.integer :access_level, default: 0
-      t.string :file_name
+      t.string :file_orig_name
+      t.string :file_url
       t.integer :file_size
       t.string :file_type, limit: 32
       

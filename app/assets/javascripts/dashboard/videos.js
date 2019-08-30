@@ -13,6 +13,7 @@ $(document).on('turbolinks:load', function(){
     var progressBar     = progress.querySelector(".progress-bar");
     var alertBox        = document.querySelector("#support-alert");
     var uploadList      = document.querySelector("#upload-list");
+    var submitBtn       = document.querySelector("input[type=submit]");
 
     if (!tus.isSupported) {
       alertBox.classList.remove("hidden");
@@ -62,6 +63,7 @@ $(document).on('turbolinks:load', function(){
       }
 
       toggleBtn.textContent = "pause upload";
+      $(".progress").show();
 
       var options = {
         endpoint: endpoint,
@@ -74,13 +76,13 @@ $(document).on('turbolinks:load', function(){
         },
         onError : function (error) {
           if (error.originalRequest) {
-            if (window.confirm("Failed because: " + error + "\nDo you want to retry?")) {
+            if (window.confirm("Ошибка при загрузке файла: " + error + "\nВы хотите продолжить?")) {
               upload.start();
               uploadIsRunning = true;
               return;
             }
           } else {
-            window.alert("Failed because: " + error);
+            window.alert("Ошибка при загрузке файла: " + error);
           }
 
           reset();
@@ -92,13 +94,19 @@ $(document).on('turbolinks:load', function(){
         },
         onSuccess: function () {
           var anchor = document.createElement("a");
-          anchor.textContent = "Download " + upload.file.name + " (" + upload.file.size + " bytes)";
+          anchor.textContent = upload.file.name + " (" + upload.file.size + " bytes)";
           anchor.href = upload.url;
-          anchor.className = "btn btn-success";
+          anchor.className = "";
           uploadList.appendChild(anchor);
+          //submitBtn.removeAttribute("disabled");
+          $("input[name='video[file_orig_name]']").val(upload.file.name);
+          $("input[name='video[file_url]']").val(upload.url);
+          $("input[name='video[file_size]']").val(upload.file.size);
+          $("input[name='video[file_type]']").val(upload.file.type);
+          
           console.log(upload);
 
-          reset();
+          //reset();
         }
       };
 
