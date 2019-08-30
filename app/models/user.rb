@@ -16,6 +16,7 @@ class User < ApplicationRecord
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
+  has_many :videos, class_name: User::Video, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
   has_many :pupil_subscriptions, class_name: Subscription,
                                  foreign_key: :tutor_id, 

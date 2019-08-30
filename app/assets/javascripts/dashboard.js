@@ -27,5 +27,6 @@
 //= require js.cookie
 //= require browser_timezone_rails/set_time_zone
 //= require recurring_select
+//= require tus
 //= require helpers
 //= require_tree ./dashboard

@@ -170,6 +170,7 @@ ru:
       pages: Страницы
       personal_page: Персональная страница
       documents: Документы
+      videos: Видео
   home_room: Домашняя комната
   default_meeting: "Конференция %{name}"
   info_update_success: Информация успешно обновлена.

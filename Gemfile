@@ -124,6 +124,9 @@ gem 'phonelib'
 #authorization
 gem "pundit"
 
+#gem 'shrine', '~> 2.9'
+#gem 'shrine-tus', '~> 1.2'
+
 group :test do
   # Include Rspec and other testing utilities.
   gem 'rspec-rails', '~> 3.7'

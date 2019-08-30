@@ -1,0 +1,24 @@
+<div class="documents pb-5">
+  <div class="container pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("video.videos"), search: true %>
+    <% if policy(User::Video.new).create? %>
+      <div class="row">
+        <div class="col-md-12 text-left mb-3">
+          <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
+        </div>  
+      </div>
+    <% end %>    
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <% if current_user.tutor? %>
+            <%= render "tutor_list", videos: @videos %>
+          <% else %>
+            <%#= render "pupil_list", videos: @videos %>
+          <% end %>  
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

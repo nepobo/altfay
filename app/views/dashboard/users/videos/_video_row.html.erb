@@ -1,0 +1,15 @@
+<tr>
+  <td class="text-left">
+    <%= video.title %>
+  </td>
+  <td class="text-left">
+    <%= video.description %>
+  </td>
+  <td class="text-left">
+    <%= video.access_level %>
+  </td>
+  <td class="text-right">
+    <%= link_to t("edit"), edit_dashboard_video_path(video), class: "btn btn-secondary btn-sm" %>
+    <%= link_to t("destroy"), dashboard_video_path(video), method: :delete, data: { confirm: t("video.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
+  </td>
+</tr>
