@@ -34,7 +34,7 @@ ru:
         title: Название
         file: Файл
         access_level: Уровень доступа
-        description: Описание  
+        description: Описание
       article:
         title: Заголовок
         content: Содержание
@@ -80,7 +80,7 @@ ru:
       video:
         title: Название
         description: Описание
-        file: Файл  
+        file: Файл
       article:
         title: Заголовок
         content: Содержание
@@ -449,7 +449,9 @@ ru:
       access_level: Уровень доступа
       attachment: Файл
       description: Описание
-      tutor: Тренер    
+      tutor: Тренер
+    errors:
+      file_cant_be_blank: не может быть пустым 
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции

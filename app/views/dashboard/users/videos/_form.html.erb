@@ -41,6 +41,7 @@
       <div class="row">
         <div class="col-md-12">
           <%= f.file_field :file %>
+          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:file).first %></div>
         </div>
       </div>
       <br/>
@@ -55,21 +56,19 @@
           <button class="btn btn-default" id="toggle-btn">start upload</button>
         </div>
       </div>
-      <div class="row" style="display: none">
+      <div class="row" >
         <div class="col-md-12">
-          <hr />
-          <h3>Uploads</h3>
           <p id="upload-list">
-            Succesful uploads will be listed here. Try one!
+            <%= link_to(@video.file_orig_name, @video.file_url, target: "_blank") unless @video.new_record?  %>
           </p>
-        </div>  
-      </div>  
+        </div>
+      </div> 
     </div>
   </div>  
   <div class="card-footer text-right">
     <div class="d-flex">
        <%= link_to t("cancel"), :back, class: "btn btn-link" %>
-       <%= f.submit @video.new_record? ? t("create") : t("update"), disabled: true, class: "btn btn-primary ml-auto" %>              
+       <%= f.submit @video.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
     </div>
   </div>
 <% end %>

@@ -5,10 +5,13 @@ class User::Video < ApplicationRecord
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   
+  after_save :set_file_uid, if: :saved_change_to_file_url?
+  
   validates :title, presence: true
   validates :access_level, numericality: { only_integer: true }
   validates_inclusion_of :access_level, in: 0..10
   validates :description, length: { maximum: 500 }
+  validate :file_presence 
                                              
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?
@@ -21,5 +24,19 @@ class User::Video < ApplicationRecord
   
   def to_param
     id
-  end                                                 
+  end
+  
+  private 
+  
+  def file_presence
+    unless file_url.present? && file_orig_name.present?
+      errors.add :file, I18n.t("video.errors.file_cant_be_blank")
+    end   
+  end  
+  
+  def set_file_uid                                            
+    update_attributes(file_uid: self.file_url.gsub(app_config.media_server_url, ""))
+  rescue => e  
+    logger.error(e.inspect)  
+  end  
 end

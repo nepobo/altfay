@@ -126,4 +126,6 @@ Rails.application.configure do
   #end
   
   config.host = "beta-altfay.com"
+  
+  config.media_server_url = "https://media.beta-altfay.com/files/"
 end
