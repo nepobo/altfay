@@ -1,0 +1,48 @@
+<div class="documents pb-5">
+  <div class="container pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("video.fragment.fragments"), search: true %>
+    <div class="row">
+      <div class="col-md-12 text-right mb-3">
+        <%= link_to t("video.fragment.new_fragment_title"), new_dashboard_video_fragment_path(@video), class: "btn btn-primary" %>
+      </div>  
+    </div>  
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+              <thead>
+                <tr>
+                  <th>
+                    <%= t("video.fragment.title") %>
+                  </th>
+                  <th class="text-left">
+                    <%= t("video.fragment.time_from") %>
+                  </th>
+                  <th class="text-left" >
+                    <%= t("video.fragment.time_to") %>
+                  </th>
+                  <th class="text-center"><i class="icon-settings"></i></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if @fragments.empty? %>
+                  <tr>
+                    <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+                        <%= t("video.fragment.no_fragments") %>
+                    </td>
+                  </tr>
+                <% else %>
+                  <% @fragments.each do |fragment| %>
+                      <%= render "dashboard/users/fragments/fragment_row", fragment: fragment, video: @video %>
+                  <% end %>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -3,7 +3,8 @@ class User::Video < ApplicationRecord
   
   attr_accessor :file
   
-  belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  belongs_to :owner, class_name: User, foreign_key: :user_id
+  has_many :fragments, class_name: User::Video::Fragment, foreign_key: :video_id
   
   after_save :set_file_uid, if: :saved_change_to_file_url?
   

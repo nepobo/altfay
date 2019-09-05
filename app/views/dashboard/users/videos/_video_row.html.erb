@@ -10,6 +10,7 @@
   </td>
   <td class="text-right">
     <%= link_to t("edit"), edit_dashboard_video_path(video), class: "btn btn-secondary btn-sm" %>
+    <%= link_to t("video.fragment.fragments"), dashboard_video_fragments_path(video), class: "btn btn-secondary btn-sm" %>
     <%= link_to t("destroy"), dashboard_video_path(video), method: :delete, data: { confirm: t("video.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
   </td>
 </tr>

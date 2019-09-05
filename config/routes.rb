@@ -72,7 +72,9 @@ Rails.application.routes.draw do
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
             
       resources :documents
-      resources :videos
+      resources :videos do 
+        resources :fragments
+      end
       resources :articles do 
         member do 
           put :publish, as: :publish
