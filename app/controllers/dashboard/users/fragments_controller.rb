@@ -3,7 +3,7 @@ class Dashboard::Users::FragmentsController < DashboardController
   before_action :find_fragment, only: [:edit, :update, :destroy]
   
   def index
-    @fragments = current_user.videos.all
+    @fragments = @video.fragments.all
   end
   
   def new
@@ -14,7 +14,7 @@ class Dashboard::Users::FragmentsController < DashboardController
   end
   
   def create
-    @fragment = video.fragments.new(fragment_params)
+    @fragment = @video.fragments.new(fragment_params)
     if @fragment.save
       flash[:success] = I18n.t("video.fragment.create_success")
       redirect_to dashboard_video_fragments_path(@video)
@@ -40,7 +40,7 @@ class Dashboard::Users::FragmentsController < DashboardController
     else
       flash[:success] = I18n.t("video.fragment.destroy_error")
     end
-    redirect_to dashboard_video_fragments_path(@fragment)
+    redirect_to dashboard_video_fragments_path(@video)
   end          
 
   private

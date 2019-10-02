@@ -12,7 +12,11 @@ ru:
         title: Название
         file: Файл
         access_level: Уровень доступа
-        description: Описание  
+        description: Описание
+      fragment:
+        title: Название
+        time_from: Время начала
+        time_to: Время конец  
       article:
         title: Заголовок
         content: Содержание
@@ -35,6 +39,10 @@ ru:
         file: Файл
         access_level: Уровень доступа
         description: Описание
+      fragment:
+        title: Название
+        time_from: Время начала
+        time_to: Время конец   
       article:
         title: Заголовок
         content: Содержание
@@ -451,7 +459,22 @@ ru:
       description: Описание
       tutor: Тренер
     errors:
-      file_cant_be_blank: не может быть пустым 
+      file_cant_be_blank: не может быть пустым
+    fragment:
+      fragments: Фрагменты
+      title: Название
+      time_from: Время начала
+      time_to: Время конец
+      new_fragment_title: Новый фрагмент
+      edit_fragment_title: Редакировать фрагмент
+      no_fragments: Фрагменты не найдены
+      create_success: Фрагмент успешно создан
+      create_error: При создании фрагмента произошла ошибка
+      update_success: Фрагмент успешно изменён
+      update_error: При изменении фрагмента проиошла ошибка
+      destroy_success: Фрагмент успешно удалён
+      destroy_error: При удалении фрагмента произошла ошибка
+      destroy_confirm_text: Вы действительно хотите удалить фрагмент?      
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции
