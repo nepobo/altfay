@@ -1,5 +1,6 @@
 class Dashboard::Users::VideosController < DashboardController
   before_action :find_video, only: [:edit, :show, :update, :destroy]
+  breadcrumb I18n.t("video.videos"), :dashboard_videos_path, except: :index
   
   def index
     @videos = if params[:search] 

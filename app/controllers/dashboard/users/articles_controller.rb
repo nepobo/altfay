@@ -1,5 +1,6 @@
 class Dashboard::Users::ArticlesController < DashboardController
   before_action :find_article, only: [:edit, :update, :destroy, :publish, :unpublish]
+  breadcrumb I18n.t("article.articles"), :dashboard_articles_path, except: :index
   
   def index
     @articles = if params[:search] 

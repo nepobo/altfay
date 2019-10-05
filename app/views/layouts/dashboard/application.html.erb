@@ -56,7 +56,9 @@
           </div>
         </div>
       <% end %>
-
+    
+      <%= render 'dashboard/shared/breadcrumbs' %>
+      
       <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
 
       <%= yield %>

@@ -1,6 +1,10 @@
 class Dashboard::Users::TimeStampsController < DashboardController
   before_action :find_video
   before_action :find_time_stamp, only: [:edit, :show, :update, :destroy]
+  breadcrumb I18n.t("video.videos"), :dashboard_videos_path
+  breadcrumb -> { User::Video.find_by_id(params[:video_id]).try(:title) }, 
+             -> { dashboard_video_path(@video) }
+  breadcrumb I18n.t("video.time_stamps.time_stamps"), -> { dashboard_video_time_stamps_path(params[:video_id]) }         
   
   def index
     @time_stamps = @video.time_stamps.all
