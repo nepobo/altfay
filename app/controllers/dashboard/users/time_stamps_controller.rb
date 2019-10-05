@@ -1,6 +1,6 @@
 class Dashboard::Users::TimeStampsController < DashboardController
   before_action :find_video
-  before_action :find_time_stamp, only: [:edit, :update, :destroy]
+  before_action :find_time_stamp, only: [:edit, :show, :update, :destroy]
   
   def index
     @time_stamps = @video.time_stamps.all
@@ -12,6 +12,9 @@ class Dashboard::Users::TimeStampsController < DashboardController
   
   def edit
   end
+  
+  def show
+  end  
   
   def create
     @time_stamp = @video.time_stamps.new(time_stamp_params)

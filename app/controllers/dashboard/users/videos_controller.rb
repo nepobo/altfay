@@ -1,5 +1,5 @@
 class Dashboard::Users::VideosController < DashboardController
-  before_action :find_video, only: [:edit, :update, :destroy]
+  before_action :find_video, only: [:edit, :show, :update, :destroy]
   
   def index
     @videos = if params[:search] 
@@ -17,6 +17,9 @@ class Dashboard::Users::VideosController < DashboardController
                   .per(10)
     end
   end
+  
+  def show
+  end  
   
   def new
     @video = current_user.videos.new

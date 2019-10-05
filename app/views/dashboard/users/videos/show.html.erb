@@ -1,0 +1,17 @@
+<div class="my-3 my-md-5">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <%= @video.title %>
+      </h1>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mt-3 text-center">
+        <video controls >
+          <source src="<%= @video.link %>" type="<%= @video.file_type %>">
+          Your browser doesn't support HTML5 video tag.
+        </video>
+      </div>
+    </div>    
+  </div>  
+</div>

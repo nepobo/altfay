@@ -1,6 +1,6 @@
 <tr>
   <td class="text-left">
-    <%= time_stamp.title %>
+    <%= link_to time_stamp.title, dashboard_video_time_stamp_path(video, time_stamp) %>
   </td>
   <td class="text-left">
     <%= time_stamp.time_from %>

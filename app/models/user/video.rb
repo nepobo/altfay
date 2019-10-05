@@ -30,6 +30,10 @@ class User::Video < ApplicationRecord
     id
   end
   
+  def link
+    [app_config.media_server_url, self.file_uid].join
+  end  
+  
   private 
   
   def file_presence
