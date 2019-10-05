@@ -73,7 +73,7 @@ Rails.application.routes.draw do
             
       resources :documents
       resources :videos do 
-        resources :fragments
+        resources :time_stamps
       end
       resources :articles do 
         member do 

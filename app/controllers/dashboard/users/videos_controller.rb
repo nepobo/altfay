@@ -4,12 +4,14 @@ class Dashboard::Users::VideosController < DashboardController
   def index
     @videos = if params[:search] 
       current_user.videos
+                  .includes(:time_stamps)
                   .ordered
                   .find_by_title(params[:search])
                   .page(params[:page])
                   .per(10)
     else 
       current_user.videos
+                  .includes(:time_stamps)
                   .ordered
                   .page(params[:page])
                   .per(10)

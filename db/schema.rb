@@ -525,14 +525,14 @@ ActiveRecord::Schema.define(version: 20190905150121) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "user_video_fragments", force: :cascade do |t|
+  create_table "user_video_time_stamps", force: :cascade do |t|
     t.integer "video_id"
     t.string "title"
     t.float "time_from"
     t.float "time_to"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["video_id"], name: "index_user_video_fragments_on_video_id"
+    t.index ["video_id"], name: "index_user_video_time_stamps_on_video_id"
   end
 
   create_table "user_videos", force: :cascade do |t|

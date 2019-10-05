@@ -13,7 +13,7 @@ ru:
         file: Файл
         access_level: Уровень доступа
         description: Описание
-      fragment:
+      time_stamp:
         title: Название
         time_from: Время начала
         time_to: Время конец  
@@ -39,7 +39,7 @@ ru:
         file: Файл
         access_level: Уровень доступа
         description: Описание
-      fragment:
+      time_stamp:
         title: Название
         time_from: Время начала
         time_to: Время конец   
@@ -458,23 +458,24 @@ ru:
       attachment: Файл
       description: Описание
       tutor: Тренер
+      time_stamps_count: Временные метки
     errors:
       file_cant_be_blank: не может быть пустым
-    fragment:
-      fragments: Фрагменты
+    time_stamps:
+      time_stamps: Временные метки
       title: Название
       time_from: Время начала
       time_to: Время конец
-      new_fragment_title: Новый фрагмент
-      edit_fragment_title: Редакировать фрагмент
-      no_fragments: Фрагменты не найдены
-      create_success: Фрагмент успешно создан
-      create_error: При создании фрагмента произошла ошибка
-      update_success: Фрагмент успешно изменён
-      update_error: При изменении фрагмента проиошла ошибка
-      destroy_success: Фрагмент успешно удалён
-      destroy_error: При удалении фрагмента произошла ошибка
-      destroy_confirm_text: Вы действительно хотите удалить фрагмент?      
+      new_time_stamp_title: Новая метка
+      edit_time_stamp_title: Редакировать метку
+      no_time_stamps: Временные метки не найдены
+      create_success: Метка успешно создана
+      create_error: При создании метки произошла ошибка
+      update_success: Метка успешно изменена
+      update_error: При изменении метки проиошла ошибка
+      destroy_success: Метка успешно удалена
+      destroy_error: При удалении метки произошла ошибка
+      destroy_confirm_text: Вы действительно хотите удалить метку?      
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции

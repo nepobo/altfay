@@ -1,0 +1,60 @@
+class Dashboard::Users::TimeStampsController < DashboardController
+  before_action :find_video
+  before_action :find_time_stamp, only: [:edit, :update, :destroy]
+  
+  def index
+    @time_stamps = @video.time_stamps.all
+  end
+  
+  def new
+    @time_stamp = @video.time_stamps.new
+  end
+  
+  def edit
+  end
+  
+  def create
+    @time_stamp = @video.time_stamps.new(time_stamp_params)
+    if @time_stamp.save
+      flash[:success] = I18n.t("video.time_stamps.create_success")
+      redirect_to dashboard_video_time_stamps_path(@video)
+    else
+      flash.now[:error] = I18n.t("video.time_stamps.create_error")
+      render :new
+    end    
+  end
+  
+  def update
+    if @time_stamp.update_attributes(time_stamp_params)
+      flash[:success] = I18n.t("video.time_stamps.update_success")
+      redirect_to dashboard_video_time_stamps_path(@video)
+    else
+      flash.now[:error] = I18n.t("video.time_stamps.update_error")
+      render :edit 
+    end
+  end  
+  
+  def destroy
+    if @time_stamp.destroy
+      flash[:success] = I18n.t("video.time_stamps.destroy_success")
+    else
+      flash[:success] = I18n.t("video.time_stamps.destroy_error")
+    end
+    redirect_to dashboard_video_time_stamps_path(@video)
+  end          
+
+  private
+  
+    def find_video
+      @video = current_user.videos.find params[:video_id]
+    end
+    
+    def find_time_stamp
+      @time_stamp = @video.time_stamps.find params[:id]
+    end  
+
+    def time_stamp_params
+      params.require(:time_stamp).permit(:title, :time_from, :time_to)
+    end
+
+end
