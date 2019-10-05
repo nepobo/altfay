@@ -2,11 +2,18 @@ class Dashboard::Users::VideosController < DashboardController
   before_action :find_video, only: [:edit, :update, :destroy]
   
   def index
-    if current_user.tutor? 
-      @videos = current_user.videos.all
+    @videos = if params[:search] 
+      current_user.videos
+                  .ordered
+                  .find_by_title(params[:search])
+                  .page(params[:page])
+                  .per(10)
     else 
-      @videos = User::Video.accessible_for(current_user)
-    end    
+      current_user.videos
+                  .ordered
+                  .page(params[:page])
+                  .per(10)
+    end
   end
   
   def new

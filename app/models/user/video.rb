@@ -12,7 +12,10 @@ class User::Video < ApplicationRecord
   validates :access_level, numericality: { only_integer: true }
   validates_inclusion_of :access_level, in: 0..10
   validates :description, length: { maximum: 500 }
-  validate :file_presence 
+  validate :file_presence
+  
+  scope :ordered, -> { order(created_at: :desc) }
+  scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
                                              
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?

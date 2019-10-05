@@ -4,7 +4,8 @@ $(document).on('turbolinks:load', function(){
 
   if(controller == "dashboard/users/articles" && action == "index" ||
      controller == "dashboard/users/subscriptions" && action == "index" || 
-     controller == "dashboard/users/tutors" && action == "index" ) {
+     controller == "dashboard/users/tutors" && action == "index" ||
+     controller == "dashboard/users/videos" && action == "index" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){
