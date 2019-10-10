@@ -7,7 +7,9 @@ class Dashboard::Users::TimeStampsController < DashboardController
   breadcrumb I18n.t("video.time_stamps.time_stamps"), -> { dashboard_video_time_stamps_path(params[:video_id]) }         
   
   def index
-    @time_stamps = @video.time_stamps.all
+    @time_stamps = @video.time_stamps.not_default.ordered
+    @time_stamps = @time_stamps.find_by_title(params[:search]) if params.key?(:search)
+    @time_stamps = @time_stamps.page(params[:page]).per(10)
   end
   
   def new

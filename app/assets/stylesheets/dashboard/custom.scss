@@ -56,4 +56,11 @@ form.new_registration .custom-switch {
 ol.breadcrumb {
   background: none;
   padding: 1.5rem 0 0 0;
-} 
+}
+
+a[aria-expanded=true] .fa-chevron-down {
+   display: none;
+}
+a[aria-expanded=false] .fa-chevron-up {
+   display: none;
+}

@@ -3,6 +3,7 @@
     <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
       <thead>
         <tr>
+          <th></th>
           <th>
             <%= t("video.table.title") %>
           </th>
@@ -18,7 +19,7 @@
           <th class="text-center"><i class="icon-settings"></i></th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="videoList">
         <% if videos.empty? %>
           <tr>
             <td colspan="7" class="text-center h4 p-6 font-weight-normal">

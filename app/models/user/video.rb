@@ -7,6 +7,7 @@ class User::Video < ApplicationRecord
   has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
   
   after_save :set_file_uid, if: :saved_change_to_file_url?
+  after_create :create_default_time_stamp
   
   validates :title, presence: true
   validates :access_level, numericality: { only_integer: true }
@@ -46,5 +47,9 @@ class User::Video < ApplicationRecord
     update_attributes(file_uid: self.file_url.gsub(app_config.media_server_url, ""))
   rescue => e  
     logger.error(e.inspect)  
-  end  
+  end
+  
+  def create_default_time_stamp
+    time_stamps.create(title: self.title, default: true)
+  end 
 end
