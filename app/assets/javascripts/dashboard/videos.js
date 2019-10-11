@@ -56,7 +56,8 @@ $(document).on('turbolinks:load', function(){
         return;
       }
 
-      var endpoint = "http://localhost:4000/files";
+      var endpoint = $('#new_video').data('endpoint');
+      var userId = $('#new_video').data('user');
       var chunkSize = 5*1024*1024;
       if (isNaN(chunkSize)) {
         chunkSize = Infinity;
@@ -72,7 +73,11 @@ $(document).on('turbolinks:load', function(){
         retryDelays: [0, 1000, 3000, 5000],
         metadata: {
           filename: file.name,
-          filetype: file.type
+          filetype: file.type,
+          user_id: userId
+        },
+        headers: {
+          //'Authorization': '12345'
         },
         onError : function (error) {
           if (error.originalRequest) {
