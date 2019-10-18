@@ -2,6 +2,12 @@
 $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
+  
+  if ( (controller == "dashboard/users/videos" || controller == "dashboard/users/time_stamps")  && action == "show") {
+    $("#video").on('contextmenu', function(e) {
+      e.preventDefault();
+    });
+  };
 
   if(controller == "dashboard/users/videos" && (action == "new" || action == "create" || action == "edit")) {
     var upload          = null;
@@ -55,6 +61,8 @@ $(document).on('turbolinks:load', function(){
       if (!file) {
         return;
       }
+      
+      submitBtn.disabled = true;
 
       var endpoint = $('#new_video').data('endpoint');
       var userId = $('#new_video').data('user');
@@ -89,7 +97,7 @@ $(document).on('turbolinks:load', function(){
           } else {
             window.alert("Ошибка при загрузке файла: " + error);
           }
-
+          
           reset();
         },
         onProgress: function (bytesUploaded, bytesTotal) {
@@ -108,10 +116,8 @@ $(document).on('turbolinks:load', function(){
           $("input[name='video[file_url]']").val(upload.url);
           $("input[name='video[file_size]']").val(upload.file.size);
           $("input[name='video[file_type]']").val(upload.file.type);
-          
-          console.log(upload);
-
-          //reset();
+          //console.log(upload);
+          reset();
         }
       };
 
@@ -125,8 +131,9 @@ $(document).on('turbolinks:load', function(){
       toggleBtn.textContent = "start upload";
       upload = null;
       uploadIsRunning = false;
+      submitBtn.disabled = false;
     }
-
+    
   }  
   
 });

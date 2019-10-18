@@ -32,7 +32,7 @@
     <td></td>  
     <td class="text-left">
       <% time_stamps.each do |time_stamp| %>
-        <div><%= link_to time_stamp.title_with_stamps, time_stamp.link %></div>
+        <div><%= link_to time_stamp.title_with_stamps, dashboard_video_time_stamp_path(video, time_stamp) %></div>
       <% end %>
     </td>
     <td></td>

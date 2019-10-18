@@ -10,9 +10,9 @@ class User::Video::TimeStamp < ApplicationRecord
   scope :ordered, -> { order(:time_from) }
   scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
     
-  def link
-    return video.link if self.default
-    video.link.concat("#t=#{self.time_from},#{self.time_to}")
+  def url
+    return video.url if self.default
+    video.url.concat("#t=#{self.time_from},#{self.time_to}")
   end
   
   def title_with_stamps

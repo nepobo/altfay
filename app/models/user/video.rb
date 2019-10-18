@@ -31,8 +31,8 @@ class User::Video < ApplicationRecord
     id
   end
   
-  def link
-    [app_config.media_server_url, self.file_uid].join
+  def url
+    [app_config.media_server_upload_endpoint, self.file_uid].join
   end  
   
   private 
@@ -44,7 +44,7 @@ class User::Video < ApplicationRecord
   end  
   
   def set_file_uid                                            
-    update_attributes(file_uid: self.file_url.gsub(app_config.media_server_url, ""))
+    update_attributes(file_uid: self.file_url.gsub(app_config.media_server_upload_endpoint, ""))
   rescue => e  
     logger.error(e.inspect)  
   end

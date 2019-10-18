@@ -17,10 +17,10 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
 
     <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
-
+    
     <%= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload' %>
-
+    
     <script type="text/javascript">
       // Rail-ish function to translate a string, according to the Rails locales
       window.t = function t(key) {
@@ -66,5 +66,6 @@
     </div>
 
     <%= render "dashboard/shared/footer" %>
+    <%= yield :footer_javascripts %>
   </body>
 </html>

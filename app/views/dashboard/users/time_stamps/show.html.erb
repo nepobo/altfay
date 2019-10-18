@@ -1,3 +1,7 @@
+<% content_for :footer_javascripts do %>
+  <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
+<% end %> 
+
 <% breadcrumb @time_stamp.title, dashboard_video_time_stamp_path(@video, @time_stamp) %>
 
 <div class="my-3 my-md-5">
@@ -9,9 +13,12 @@
     </div>
     <div class="row">
       <div class="col-md-12 mt-3 text-center">
-        <video controls >
-          <source src="<%= @time_stamp.link %>" type="<%= @time_stamp.video.file_type %>">
-          Your browser doesn't support HTML5 video tag.
+        <video id='video' class='video-js' controls preload='auto' width='640' height='264' data-setup='{}'>
+          <source src="<%= @time_stamp.url %>" type="<%= @time_stamp.video.file_type %>">
+          <p class='vjs-no-js'>
+            To view this video please enable JavaScript, and consider upgrading to a web browser that
+            <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
+          </p>
         </video>
       </div>
     </div>    

@@ -7,7 +7,7 @@
 <%= form_for @video, 
     as: :video, url: 
     url, method: @video.new_record? ? :post : :put, 
-    html: {class: "card", data: {user: current_user.id, endpoint: app_config.media_server_url} } do |f|  %>
+    html: {class: "card", data: {user: current_user.id, endpoint: app_config.media_server_upload_endpoint} } do |f|  %>
   <div class="card-body">
     <%= f.hidden_field :file_orig_name %>
     <%= f.hidden_field :file_url %>

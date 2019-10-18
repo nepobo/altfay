@@ -126,6 +126,6 @@ Rails.application.configure do
   #end
   
   config.host = "altfay.com"
-  
-  config.media_server_url = "https://media.altfay.com/files/"
+  config.media_server_url = "https://media.altfay.com/"
+  config.media_server_upload_endpoint = "https://media.altfay.com/files/"
 end
