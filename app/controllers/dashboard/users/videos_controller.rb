@@ -3,6 +3,7 @@ class Dashboard::Users::VideosController < DashboardController
   breadcrumb I18n.t("video.videos"), :dashboard_videos_path, except: :index
   
   def index
+    authorize User::Video, :index?
     @videos = if params[:search] 
       current_user.videos
                   .includes(:time_stamps)

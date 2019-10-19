@@ -6,7 +6,8 @@ $(document).on('turbolinks:load', function(){
      controller == "dashboard/users/subscriptions" && action == "index" || 
      controller == "dashboard/users/tutors" && action == "index" ||
      controller == "dashboard/users/videos" && action == "index" ||
-     controller == "dashboard/users/time_stamps" && action == "index" ) {
+     controller == "dashboard/users/time_stamps" && action == "index" ||
+     controller == "dashboard/users/pupil_videos" && action == "index" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){

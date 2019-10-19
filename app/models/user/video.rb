@@ -7,6 +7,7 @@ class User::Video < ApplicationRecord
   has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
   
   after_save :set_file_uid, if: :saved_change_to_file_url?
+  after_save :update_default_time_stamp, if: :saved_change_to_title
   after_create :create_default_time_stamp
   before_destroy :destroy_video_on_media_server
   
@@ -38,23 +39,29 @@ class User::Video < ApplicationRecord
   
   private 
   
-  def file_presence
-    unless file_url.present? && file_orig_name.present?
-      errors.add :file, I18n.t("video.errors.file_cant_be_blank")
-    end   
-  end  
+   def file_presence
+     unless file_url.present? && file_orig_name.present?
+       errors.add :file, I18n.t("video.errors.file_cant_be_blank")
+     end   
+   end  
   
-  def set_file_uid                                            
-    update_attributes(file_uid: self.file_url.gsub(app_config.media_server_upload_endpoint, ""))
-  rescue => e  
-    logger.error(e.inspect)  
-  end
+   def set_file_uid                                            
+     update_attributes(file_uid: self.file_url.gsub(app_config.media_server_upload_endpoint, ""))
+   rescue => e  
+     logger.error(e.inspect)  
+   end
   
-  def create_default_time_stamp
-    time_stamps.create(title: self.title, default: true)
-  end
+   def create_default_time_stamp
+     time_stamps.create(title: self.title, default: true)
+   end
   
-  def destroy_video_on_media_server
-    Media::DestroyVideo.new(self).perform
-  end  
+   def destroy_video_on_media_server
+     Media::DestroyVideo.new(self).perform
+   end
+  
+   def update_default_time_stamp
+     ts = time_stamps.default.first
+     return unless ts
+     ts.update_attributes(title: self.title)
+   end   
 end

@@ -6,8 +6,18 @@ class User::Video::TimeStamp < ApplicationRecord
   validates :title, presence: true
     
   scope :not_default, -> { where(default: false) }
+  scope :default, -> { where(default: true) }
   scope :ordered, -> { order(:time_from_min, :time_from_sec) }
   scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
+  
+  def self.accessible_for(user)
+    return none unless user.tutor_subscriptions.any?
+    sql = user.tutor_subscriptions.map do |subscription|
+      "videos.user_id = #{subscription.tutor_id} AND videos.access_level <= #{subscription.access_level}"
+    end
+    sql.join(' OR ') 
+    joins(:video).where(sql)
+  end
     
   def url
     return video.url if self.default

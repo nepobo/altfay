@@ -1,4 +1,8 @@
 class User::VideoPolicy < ApplicationPolicy
+  def index?
+    user.tutor?
+  end
+  
   def create?
     user.tutor?
   end

@@ -75,6 +75,7 @@ Rails.application.routes.draw do
       resources :videos do 
         resources :time_stamps
       end
+      resources :pupil_videos, only: [:index, :show]
       resources :articles do 
         member do 
           put :publish, as: :publish
