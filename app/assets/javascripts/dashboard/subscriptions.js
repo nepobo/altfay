@@ -2,7 +2,7 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/users/subscriptions" && action == "index" ){
+  if(controller == "dashboard/subscriptions" && action == "index" ){
     $("select#subscription_access_level").on("change", function(){
       var access_level = this.value;
       var form = this.closest("form");
