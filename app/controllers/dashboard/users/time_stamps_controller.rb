@@ -63,7 +63,8 @@ class Dashboard::Users::TimeStampsController < DashboardController
     end  
 
     def time_stamp_params
-      params.require(:time_stamp).permit(:title, :time_from, :time_to)
+      params.require(:time_stamp).permit(:title, :time_from_min, :time_from_sec,
+                                         :time_t0_min, :time_to_sec)
     end
 
 end

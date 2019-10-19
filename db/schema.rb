@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20191010072841) do
+ActiveRecord::Schema.define(version: 20191019141205) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -528,11 +528,13 @@ ActiveRecord::Schema.define(version: 20191010072841) do
   create_table "user_video_time_stamps", force: :cascade do |t|
     t.integer "video_id"
     t.string "title"
-    t.float "time_from"
-    t.float "time_to"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "default", default: false
+    t.integer "time_from_min", default: 0
+    t.integer "time_from_sec", default: 0
+    t.integer "time_to_min", default: 0
+    t.integer "time_to_sec", default: 0
     t.index ["video_id"], name: "index_user_video_time_stamps_on_video_id"
   end
 

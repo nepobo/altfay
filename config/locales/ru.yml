@@ -15,7 +15,7 @@ ru:
         description: Описание
       time_stamp:
         title: Название
-        time_from: Время начала
+        time_from: Время начала 
         time_to: Время конец  
       article:
         title: Заголовок
@@ -41,8 +41,8 @@ ru:
         description: Описание
       time_stamp:
         title: Название
-        time_from: Время начала
-        time_to: Время конец   
+        time_from: Время начала (минуты, секунды)
+        time_to: Время конец (минуты, секунды)
       article:
         title: Заголовок
         content: Содержание

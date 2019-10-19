@@ -3,10 +3,10 @@
     <%= link_to time_stamp.title, dashboard_video_time_stamp_path(video, time_stamp) %>
   </td>
   <td class="text-left">
-    <%= time_stamp.time_from %>
+    <%= time_stamp.time_from_s %>
   </td>
   <td class="text-left">
-    <%= time_stamp.time_to %>
+    <%= time_stamp.time_to_s %>
   </td>
   <td class="text-right">
     <%= link_to t("edit"), edit_dashboard_video_time_stamp_path(video, time_stamp), class: "btn btn-secondary btn-sm" %>
