@@ -8,6 +8,7 @@ class User::Video < ApplicationRecord
   
   after_save :set_file_uid, if: :saved_change_to_file_url?
   after_create :create_default_time_stamp
+  before_destroy :destroy_video_on_media_server
   
   validates :title, presence: true
   validates :access_level, numericality: { only_integer: true }
@@ -51,5 +52,9 @@ class User::Video < ApplicationRecord
   
   def create_default_time_stamp
     time_stamps.create(title: self.title, default: true)
-  end 
+  end
+  
+  def destroy_video_on_media_server
+    Media::DestroyVideo.new(self).perform
+  end  
 end
