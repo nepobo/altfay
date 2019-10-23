@@ -31,13 +31,16 @@ class Media::Request
   def build_http_agent
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = (uri.scheme == 'https') 
-    request_data = if data.any? 
+    http
+  end
+  
+  def request_data
+    if data.any? 
       data.each.collect{|a,b| "#{a}=#{b}"}.join("&")
     else   
       ""
     end
-    http
-  end
+  end  
   
   def headers
     headers = {'Authorization' => ENV["MEDIA_SERVER_API_KEY"], 

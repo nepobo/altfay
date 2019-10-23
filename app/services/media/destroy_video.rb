@@ -7,9 +7,10 @@ class Media::DestroyVideo
   def perform
     url = "#{app_config.media_server_url}/api/v1/videos/#{@video.file_uid}.json"
     response = Media::Request.new(url).delete
+    return false unless response.present?
     result = JSON.parse(response.body)
     result["success"]
-  rescue Exception => e
-    false
+  rescue JSON::ParserError => e 
+    false  
   end
 end

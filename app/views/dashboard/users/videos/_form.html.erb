@@ -4,6 +4,12 @@
   <%= t("video.browser_warning_text")  %>
 </div>
 
+<% if @video.errors.full_messages_for(:base).any? %>
+  <div class="alert alert-danger">
+    <%= @video.errors.full_messages_for(:base).first %>
+  </div>
+<% end %>
+
 <%= form_for @video, 
     as: :video, url: 
     url, method: @video.new_record? ? :post : :put, 

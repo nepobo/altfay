@@ -461,6 +461,8 @@ ru:
       time_stamps_count: Временные метки
     errors:
       file_cant_be_blank: не может быть пустым
+      unable_to_upload: Возникли проблемы при загрузке видео
+      unable_to_destroy: Невозможно удалить видео
     time_stamps:
       time_stamps: Временные метки
       title: Название

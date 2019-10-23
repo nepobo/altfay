@@ -38,7 +38,7 @@ class Dashboard::Users::VideosController < DashboardController
       flash[:success] = I18n.t("video.create_video_success")
       redirect_to dashboard_videos_path
     else
-      flash.now[:error] = I18n.t("video.create_video_error")
+      flash.now[:alert] = I18n.t("video.create_video_error")
       render :new
     end    
   end
@@ -49,7 +49,7 @@ class Dashboard::Users::VideosController < DashboardController
       flash[:success] = I18n.t("video.update_video_success")
       redirect_to dashboard_videos_path
     else
-      flash.now[:error] = I18n.t("video.update_video_error")
+      flash.now[:alert] = I18n.t("video.update_video_error")
       render :edit 
     end
   end  
@@ -59,7 +59,7 @@ class Dashboard::Users::VideosController < DashboardController
     if @video.destroy
       flash[:success] = I18n.t("video.destroy_video_success")
     else
-      flash[:success] = I18n.t("video.destroy_video_error")
+      flash[:alert] = I18n.t("video.destroy_video_error")
     end
     redirect_to dashboard_videos_path
   end          

@@ -6,11 +6,12 @@ class User::Video < ApplicationRecord
   belongs_to :owner, class_name: User, foreign_key: :user_id
   has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
   
-  after_save :set_file_uid, if: :saved_change_to_file_url?
+  before_save :set_file_uid, if: :file_url_change_to_be_saved
+  before_create :move_video_to_permanent_store
+  before_destroy :destroy_video_on_media_server
   after_save :update_default_time_stamp, if: :saved_change_to_title
   after_create :create_default_time_stamp
-  before_destroy :destroy_video_on_media_server
-  
+    
   validates :title, presence: true
   validates :access_level, numericality: { only_integer: true }
   validates_inclusion_of :access_level, in: 0..10
@@ -46,7 +47,7 @@ class User::Video < ApplicationRecord
    end  
   
    def set_file_uid                                            
-     update_attributes(file_uid: self.file_url.gsub(app_config.media_server_upload_endpoint, ""))
+     self.file_uid = self.file_url.gsub(app_config.media_server_upload_endpoint, "")
    rescue => e  
      logger.error(e.inspect)  
    end
@@ -56,8 +57,18 @@ class User::Video < ApplicationRecord
    end
   
    def destroy_video_on_media_server
-     Media::DestroyVideo.new(self).perform
+     unless Media::DestroyVideo.new(self).perform
+       errors.add :base, I18n.t("video.errors.unable_to_destroy")
+       throw(:abort) 
+     end   
    end
+   
+   def move_video_to_permanent_store
+     unless Media::MoveVideoToPermanentStore.new(self).perform
+       errors.add :base, I18n.t("video.errors.unable_to_upload")
+       throw(:abort)
+     end 
+   end   
   
    def update_default_time_stamp
      ts = time_stamps.default.first

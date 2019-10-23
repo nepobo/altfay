@@ -8,7 +8,8 @@ class Dashboard::InvitationsController < DashboardController
       redirect_to(dashboard_root_path) && return
     end  
     if current_user && current_user.approve_invitation(@invitation)
-      flash[:success] = I18n.t("invitation.was_successfully_approved", tutor_name: @invitation.tutor.full_name)
+      flash[:success] = I18n.t("invitation.was_successfully_approved", 
+                                tutor_name: @invitation.tutor.full_name)
       redirect_to dashboard_root_path
     end
     session[:invitation_key] = params[:id]
@@ -19,7 +20,7 @@ class Dashboard::InvitationsController < DashboardController
     if invitation.save && invitation.send_invitation
       flash[:success] = I18n.t("invitation.create_invitation_success")
     else
-      flash[:error] = I18n.t("invitation.create_invitation_error")
+      flash[:alert] = I18n.t("invitation.create_invitation_error")
     end   
     redirect_back(fallback_location: dashboard_subscriptions_path)
   end
