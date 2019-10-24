@@ -1,6 +1,6 @@
 <% breadcrumb @meeting.name, dashboard_meeting_path(@meeting, date: params[:date]) %>
 
-<div class="container pt-6">
+<div class="container-fluid pt-6">
   <%= render "dashboard/shared/components/subtitle", subtitle: @meeting.name, search: false %>
   
   <div class="row">

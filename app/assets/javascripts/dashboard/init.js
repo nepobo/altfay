@@ -7,6 +7,10 @@ $(document).on('turbolinks:load', function(){
     })
   };
   
+  $('#sidebarCollapse').on('click', function () {
+      $('#sidebar').toggleClass('active');
+  });
+  
   $('select.multiselect').selectpicker();
   
   $.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {

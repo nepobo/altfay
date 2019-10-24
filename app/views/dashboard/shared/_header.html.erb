@@ -1,10 +1,10 @@
 <div class="header py-4">
-	<div class="container">
+	<div class="container-fluid">
 		<div class="d-flex">
-			<%= link_to refinery.root_path, class: "header-brand" do %>
-				<%= t('altfay') %> 
-			<% end %>
-
+			<button type="button" id="sidebarCollapse" class="btn btn-primary">
+					<i class="fas fa-align-left"></i>
+			</button>
+			
 			<div class="d-flex ml-auto">
 				<% if current_user  %>
 					<div class="dropdown">
@@ -12,7 +12,7 @@
 							<span id="user-avatar" class="avatar d-none"><%= current_user.name %></span>
 							<%= image_tag(current_user.avatar.thumb.url, id: "user-image", class: "avatar") %>
 							<span class="ml-2 d-none d-lg-block">
-								<span class="text-default username"><%= current_user.name %></span>
+								<span class="username"><%= current_user.name %></span>
 							</span>
 						</a>
 						<div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow" x-placement="bottom-end">
@@ -39,9 +39,6 @@
           <%= render "dashboard/shared/modals/login_modal" %>
         <% end %>
       </div>
-			<a href="#" class="header-toggler d-lg-none ml-3 ml-lg-0" data-toggle="collapse" data-target="#headerMenuCollapse">
-        <span class="header-toggler-icon"></span>
-      </a>
     </div>
   </div>
 </div>

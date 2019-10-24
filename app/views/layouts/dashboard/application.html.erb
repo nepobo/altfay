@@ -45,27 +45,28 @@
   </head>
 
   <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
-    <%= render "dashboard/shared/header" %>
-    <%= render "dashboard/shared/top_menu" if current_user %>
 
     <div class="wrapper">
-      <% unless Rails.configuration.banner_message.blank? %>
-        <div class="alert alert-icon alert-danger text-center mb-0">
-          <div class="flash alert d-inline">
-            <p class="d-inline"><%= Rails.configuration.banner_message %></p>
-          </div>
-        </div>
-      <% end %>
-    
-      <%= render 'dashboard/shared/breadcrumbs' %>
       
-      <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
+      <%= render 'dashboard/shared/sidebar_menu' if current_user %>
 
-      <%= yield %>
+      <!-- Page Content -->
+      <div id="content" >
+        <%= render "dashboard/shared/header" %>
+        <%#= render "dashboard/shared/top_menu" if current_user %>
+                
+        <div class="content-wrapper">
+          <%= render 'dashboard/shared/breadcrumbs' %>
+        
+          <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
 
+          <%= yield %>
+        
+        </div>
+        
+        <%= render "dashboard/shared/footer" %>
     </div>
 
-    <%= render "dashboard/shared/footer" %>
     <%= yield :footer_javascripts %>
   </body>
 </html>
