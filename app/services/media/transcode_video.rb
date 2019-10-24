@@ -1,11 +1,11 @@
-class Media::MoveVideoToPermanentStore
+class Media::TranscodeVideo
   
   def initialize(video)
     @video = video
   end  
   
   def perform
-    url = "#{app_config.media_server_url}/api/v1/videos/#{@video.file_uid}/move.json"
+    url = "#{app_config.media_server_url}/api/v1/videos/#{@video.file_uid}/transcode.json"
     response = Media::Request.new(url).post
     return false unless response.present?
     result = JSON.parse(response.body)

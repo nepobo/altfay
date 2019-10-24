@@ -7,10 +7,10 @@ class User::Video < ApplicationRecord
   has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
   
   before_save :set_file_uid, if: :file_url_change_to_be_saved
-  before_create :move_video_to_permanent_store
   before_destroy :destroy_video_on_media_server
   after_save :update_default_time_stamp, if: :saved_change_to_title
   after_create :create_default_time_stamp
+  after_create :transcode_video
     
   validates :title, presence: true
   validates :access_level, numericality: { only_integer: true }
@@ -63,11 +63,8 @@ class User::Video < ApplicationRecord
      end   
    end
    
-   def move_video_to_permanent_store
-     unless Media::MoveVideoToPermanentStore.new(self).perform
-       errors.add :base, I18n.t("video.errors.unable_to_upload")
-       throw(:abort)
-     end 
+   def transcode_video
+     Media::TranscodeVideo.new(self).perform
    end   
   
    def update_default_time_stamp
