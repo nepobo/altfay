@@ -2,6 +2,8 @@ class Dashboard::RegistrationsController < DashboardController
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in
   
+  layout "login"
+  
   def new
     @registration = Registration.new(role: params[:role])
   end

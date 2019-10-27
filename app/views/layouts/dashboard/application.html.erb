@@ -44,7 +44,11 @@
     <%= render "/shared/yandex_metrics" %>
   </head>
 
-  <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
+  <body class="app-background dashboard" 
+        data-controller="<%= params[:controller] %>" 
+        data-action="<%= params[:action] %>" 
+        data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
+  >
 
     <div class="wrapper">
       

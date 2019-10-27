@@ -4,6 +4,8 @@ class Dashboard::PasswordResetsController < DashboardController
   skip_before_action :ensure_user_logged_in
   before_action :find_user,  only: [:edit, :update]
   before_action :authenticated?, only: [:edit, :update]
+  
+  layout "login"
 
   def index
   end

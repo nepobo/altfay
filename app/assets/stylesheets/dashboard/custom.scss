@@ -49,6 +49,7 @@ form.new_registration .custom-switch {
 
 .meetings-table {
   overflow-x: auto;
+  background-color: #fff;
 }
 
 .hidden { display: none }
@@ -63,4 +64,9 @@ a[aria-expanded=true] .fa-chevron-down {
 }
 a[aria-expanded=false] .fa-chevron-up {
    display: none;
+}
+
+#schedule {
+  background-color: #fff;
+  padding: 10px 0;
 }

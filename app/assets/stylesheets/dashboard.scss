@@ -55,12 +55,8 @@ a {
   pointer-events: none;
 }
 
-.header {
+body.dashboard .header {
   height: $header-height;
-  background-color: #467fcf;
-  .username {
-    color: #fff;
-  }
 }
 
 .content-wrapper {
@@ -138,9 +134,15 @@ a {
   }
 }
 
-.wrapper {
+body.dashboard .wrapper {
   display: flex;
   align-items: stretch;
+}
+
+body.login .wrapper {
+  position: relative;
+  height: auto;
+  min-height: calc(100% - #{$header-height} - #{$footer-height});
 }
 
 #content {
@@ -157,7 +159,7 @@ a {
   .sidebar-header {
     padding: 20px;
     height: $header-height;
-    background: #587FB6;
+    background: #467FCF;
     color: #fff;
     text-align: center;
   }
