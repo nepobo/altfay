@@ -3,6 +3,8 @@ class User::Video < ApplicationRecord
   
   attr_accessor :file
   
+  enum status: [ :uploaded, :transcoding, :ready, :failed ]
+  
   belongs_to :owner, class_name: User, foreign_key: :user_id
   has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
   
@@ -35,9 +37,13 @@ class User::Video < ApplicationRecord
   end
   
   def url
-    [app_config.media_server_upload_endpoint, self.file_uid].join
-  end  
+    [app_config.media_server_url, "videos/", self.file_uid].join
+  end
   
+  def image_url
+    [app_config.media_server_url, "videos/", self.file_uid, "/get_image"].join
+  end
+    
   private 
   
    def file_presence
@@ -64,6 +70,7 @@ class User::Video < ApplicationRecord
    end
    
    def transcode_video
+     transcoding!
      Media::TranscodeVideo.new(self).perform
    end   
   

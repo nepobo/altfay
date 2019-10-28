@@ -132,6 +132,16 @@ Rails.application.routes.draw do
         
     root to: 'main#index', as: :root
   end
+  
+  namespace :api, :defaults => {:format => :json} do
+     namespace :v1 do
+       resources :videos do
+         member do 
+           post :update_transcoding_status
+         end 
+       end 
+     end
+  end
       
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   

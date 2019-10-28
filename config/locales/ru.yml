@@ -452,13 +452,13 @@ ru:
     destroy_video_error: При удалении видео произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить видео?
     browser_warning_text: Внимание! Ваш браузер не поддерживает загрузку видео на данной странице.
-    table:
-      title: Название
-      access_level: Уровень доступа
-      attachment: Файл
-      description: Описание
-      tutor: Тренер
-      time_stamps_count: Временные метки
+    title: Название
+    access_level: Уровень доступа
+    attachment: Файл
+    description: Описание
+    tutor: Тренер
+    time_stamps_count: Временные метки
+    status: Статус
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео
