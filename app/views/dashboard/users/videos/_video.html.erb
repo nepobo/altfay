@@ -5,12 +5,15 @@
     <div class="text-muted"><%= truncate(video.description) %></div>
     <div class="d-flex align-items-center pt-5 mt-auto dashboard-article-buttons">
       <div>
-        <span class="d-block"><%= t("created") %>: <small class="text-muted"><%= l(video.created_at, format: :short) %></small></span>
-        <span class="d-block"><%= t("video.status") %>: <small class="text-muted"><%= video_human_status(video) %></small></span>
+        <span class="d-block"><%= t("video.created_at") %>: <small class="text-muted"><%= l(video.created_at, format: :short) %></small></span>
+        <% unless video.ready? %>
+          <span class="d-block"><%= t("video.status") %>: <small class="text-muted"><%= video_human_status(video) %></small></span>
+        <% end %>
         <span class="d-block"><%= t("video.access_level") %>: <small class="text-muted"><%= video.access_level %></small></span>
       </div>
       <div class="ml-auto text-muted">
         <%= link_to t("edit"), edit_dashboard_video_path(video), class: "btn btn-secondary btn-sm" %>
+        <%= link_to t("video.time_stamps.time_stamps"), dashboard_video_time_stamps_path(video), class: "btn btn-secondary btn-sm" %>
         <%= link_to t("destroy"), dashboard_video_path(video), method: :delete, data: { confirm: t("video.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
       </div>
     </div>

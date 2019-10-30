@@ -43,6 +43,18 @@ class User::Video < ApplicationRecord
   def image_url
     [app_config.media_server_url, "videos/", self.file_uid, "/get_image"].join
   end
+  
+  def ready?
+    status == "ready"
+  end
+  
+  def failed?
+    status == "failed"
+  end
+  
+  def transcoding?
+    ["uploaded", "transcoding"].include?(status)
+  end    
     
   private 
   

@@ -1,0 +1,15 @@
+<% if video.failed? %>
+  <h3><%= I18n.t("video.video_transcoding_failed") %></h3>
+<% elsif video.transcoding? %>
+  <h3><%= I18n.t("video.video_transcoding_in_progress") %></h3>
+<% else %>
+  <div class="video-js-responsive-container vjs-hd">
+    <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{"controls": true, "preload": "auto"}'>
+      <source src="<%= url %>" type="video/mp4">
+      <p class='vjs-no-js'>
+        To view this video please enable JavaScript, and consider upgrading to a web browser that
+        <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
+      </p>
+    </video>
+  </div>
+<% end %>

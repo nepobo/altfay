@@ -10,13 +10,13 @@ class Dashboard::Users::VideosController < DashboardController
                   .ordered
                   .find_by_title(params[:search])
                   .page(params[:page])
-                  .per(10)
+                  .per(5)
     else 
       current_user.videos
                   .includes(:time_stamps)
                   .ordered
                   .page(params[:page])
-                  .per(10)
+                  .per(5)
     end
   end
   

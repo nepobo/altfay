@@ -13,15 +13,7 @@
     </div>
     <div class="row">
       <div class="col-md-12 mt-3 text-center">
-        <div class="video-js-responsive-container vjs-hd">
-          <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{"controls": true, "preload": "auto"}'>
-            <source src="<%= @video.url %>" type="video/mp4">
-            <p class='vjs-no-js'>
-              To view this video please enable JavaScript, and consider upgrading to a web browser that
-              <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
-            </p>
-          </video>
-        </div>
+        <%= render "dashboard/shared/video", video: @video, url: @video.url %>
       </div>
     </div>    
   </div>  

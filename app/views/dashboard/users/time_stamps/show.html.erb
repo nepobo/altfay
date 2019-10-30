@@ -13,13 +13,7 @@
     </div>
     <div class="row">
       <div class="col-md-12 mt-3 text-center">
-        <video id='video' class='video-js' controls preload='auto' width='640' height='264' data-setup='{}'>
-          <source src="<%= @time_stamp.url %>" type="<%= @time_stamp.video.file_type %>">
-          <p class='vjs-no-js'>
-            To view this video please enable JavaScript, and consider upgrading to a web browser that
-            <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
-          </p>
-        </video>
+        <%= render "dashboard/shared/video", video: @time_stamp.video, url: @time_stamp.url %>
       </div>
     </div>    
   </div>  
