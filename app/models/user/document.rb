@@ -15,6 +15,8 @@ class User::Document < ApplicationRecord
             less_than_or_equal_to: 5.megabytes 
          }
   
+  scope :free, -> { where(access_level: 0) }       
+  
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?
     sql = user.tutor_subscriptions.map do |subscription|

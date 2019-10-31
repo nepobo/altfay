@@ -22,6 +22,7 @@ class User::Video < ApplicationRecord
   
   scope :ordered, -> { order(created_at: :desc) }
   scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
+  scope :free, -> { where(access_level: 0) }    
                                              
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?

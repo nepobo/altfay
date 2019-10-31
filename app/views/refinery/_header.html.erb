@@ -51,6 +51,9 @@
           <li>
             <%= link_to t("frontend.personal_page.menu.documents"), refinery_personal_page_documents_url(subdomain: personal_page.subdomain), id: (params[:action] == 'documents' ? 'current' : nil) %>
           </li>
+          <li>
+            <%= link_to t("frontend.personal_page.menu.videos"), refinery_personal_page_videos_url(subdomain: personal_page.subdomain), id: (params[:action] == 'videos' ? 'current' : nil) %>
+          </li>
         </ul>
       </nav>
     <% else %>
