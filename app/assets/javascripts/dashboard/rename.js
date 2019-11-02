@@ -2,7 +2,10 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/rooms" && action == "show" || controller == "dashboard/rooms" && action == "update" || controller == "dashboard/users" && action == "recordings"){
+  if ( controller == "dashboard/rooms" && action == "show" || 
+       controller == "dashboard/rooms" && action == "update" || 
+       controller == "dashboard/users" && action == "recordings" || 
+       controller == "dashboard/meetings" && action == "show" ) {
 
     // Set a room header rename event
     var configure_room_header = function(room_title){
@@ -112,7 +115,7 @@ $(document).on('turbolinks:load', function(){
           setting: "rename_recording",
           record_id: element.data('recordid'),
           record_name: element.find('text').text(),
-          room_uid: element.data('room-uid'),
+          meeting_uid: element.data('meeting-uid'),
         }, element.data('path'));
       }
     }

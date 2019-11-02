@@ -5,7 +5,7 @@ class Registration
   include ActiveModel::Validations::Callbacks
   
   attr_accessor(
-    :first_name, :last_name, :email, :role, :phone, :occupation_ids,
+    :first_name, :last_name, :email, :role, :phone, :occupation_ids, :time_zone,
     :accepted_terms, :password, :password_confirmation
   )
   
@@ -30,7 +30,9 @@ class Registration
     return false if invalid?
     ActiveRecord::Base.transaction do
       create_user
+      set_time_zone
       create_user_personal_page
+      create_default_meeting
       @user.add_role self.role.to_sym
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
@@ -62,6 +64,7 @@ class Registration
   
   def create_user
     hash = {}
+    hash[:uid] = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
 		hash[:first_name] = first_name
 		hash[:last_name] = last_name
     hash[:email] = email
@@ -82,5 +85,20 @@ class Registration
     subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
     subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
     @user.create_page(subdomain: subdomain)
+  end
+  
+  def set_time_zone
+    user_time_zone = ActiveSupport::TimeZone::MAPPING.key(time_zone)
+    return unless user_time_zone
+    @user.time_zone = user_time_zone 
+    @user.save!
+  end
+  
+  def create_default_meeting
+    meeting = Meeting.create!(owner: @user,
+                              default: true,
+                              name: I18n.t("default_meeting", name: @user.full_name))
+    @user.default_meeting = meeting
+    @user.save!
   end
 end  

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190703121406) do
+ActiveRecord::Schema.define(version: 20190819054125) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -52,6 +52,51 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
     t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "invitations", force: :cascade do |t|
+    t.integer "tutor_id"
+    t.integer "user_id"
+    t.string "phone", limit: 32
+    t.string "phone_e164", limit: 32
+    t.string "key", limit: 40
+    t.datetime "approved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_invitations_on_key"
+  end
+
+  create_table "meeting_participants", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "meeting_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_participants_on_meeting_id"
+    t.index ["user_id"], name: "index_meeting_participants_on_user_id"
+  end
+
+  create_table "meetings", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.text "description"
+    t.string "uid"
+    t.datetime "start_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "time_zone", default: "UTC"
+    t.boolean "public"
+    t.string "bbb_id"
+    t.integer "sessions", default: 0
+    t.datetime "last_session"
+    t.string "settings", default: "{ }"
+    t.string "moderator_pw"
+    t.string "attendee_pw"
+    t.boolean "default"
+    t.text "recurring"
+    t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
+    t.index ["name"], name: "index_meetings_on_name"
+    t.index ["uid"], name: "index_meetings_on_uid"
+    t.index ["user_id"], name: "index_meetings_on_user_id"
   end
 
   create_table "occupations", force: :cascade do |t|
@@ -381,8 +426,10 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.string "room_settings", default: "{ }"
     t.string "moderator_pw"
     t.string "attendee_pw"
+    t.integer "meeting_id"
     t.index ["bbb_id"], name: "index_rooms_on_bbb_id"
     t.index ["last_session"], name: "index_rooms_on_last_session"
+    t.index ["meeting_id"], name: "index_rooms_on_meeting_id"
     t.index ["name"], name: "index_rooms_on_name"
     t.index ["sessions"], name: "index_rooms_on_sessions"
     t.index ["uid"], name: "index_rooms_on_uid"
@@ -398,6 +445,14 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.datetime "updated_at", null: false
     t.index ["id"], name: "index_seo_meta_on_id"
     t.index ["seo_meta_id", "seo_meta_type"], name: "id_type_index_on_seo_meta"
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.integer "tutor_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "access_level", default: 0
   end
 
   create_table "taggings", id: :serial, force: :cascade do |t|
@@ -418,7 +473,7 @@ ActiveRecord::Schema.define(version: 20190703121406) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.string "user_id"
+    t.integer "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -497,6 +552,9 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.string "last_name"
     t.string "phone_e164"
     t.integer "main_tutor_id"
+    t.string "time_zone", default: "UTC"
+    t.integer "meeting_id"
+    t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
   end
@@ -507,13 +565,6 @@ ActiveRecord::Schema.define(version: 20190703121406) do
     t.index ["role_id"], name: "index_users_roles_on_role_id"
     t.index ["user_id", "role_id"], name: "index_users_roles_on_user_id_and_role_id"
     t.index ["user_id"], name: "index_users_roles_on_user_id"
-  end
-
-  create_table "workspace_users", force: :cascade do |t|
-    t.integer "tutor_id"
-    t.integer "user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
   end
 
 end

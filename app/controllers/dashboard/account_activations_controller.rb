@@ -35,6 +35,7 @@ class Dashboard::AccountActivationsController < DashboardController
     if v.perform
       current_user.activate
       send_registration_email
+      approve_invitation if session[:invitation_key].present?
       flash[:success] = I18n.t("verify.activated")
       redirect_to return_to_url(current_user)
     else
@@ -46,7 +47,7 @@ class Dashboard::AccountActivationsController < DashboardController
   private
   
   def ensure_unauthenticated
-    redirect_to(dashboard_room_path(current_user.default_room)) && return if current_user && current_user.activated?
+    redirect_to(dashboard_meetings_path) && return if current_user && current_user.activated?
   end
   
   def send_registration_email
@@ -54,6 +55,16 @@ class Dashboard::AccountActivationsController < DashboardController
     UserMailer.wellcome_email(current_user).deliver_now
   rescue => e
     logger.error "Error in email delivery: #{e}"
+  end
+  
+  def approve_invitation
+    invitation = Invitation.find_by_key session[:invitation_key]
+    return unless invitation
+    current_user.approve_invitation(invitation)
+  rescue => e
+    logger.error "Error in approving invitation: #{e}"
+  ensure 
+    session.delete :invitation_key
   end
   
   #def calculate_time_left_to_new_pin

@@ -1,0 +1,27 @@
+<% if @tutors.empty? %>
+  <tr>
+    <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+      <% if params[:search] %>
+        <%= t("tutor.no_tutors_found", search: params[:search]) %>
+      <% else %>  
+        <%= t("tutor.no_tutors") %>
+      <% end %>
+    </td>
+  </tr>
+<% else %>
+  <% @tutors.each do |tutor| %>
+    <tr>
+      <td class="text-left">
+        <%= tutor.full_name %>
+      </td>
+      <td class="text-left">
+        <%= occupations(tutor) %>
+      </td>
+      <td class="float-right">
+        <%= link_to refinery.root_url(subdomain: tutor.page.subdomain), class: "btn btn-secondary btn-sm", target: "_blank" do  %>
+          <i class='fas fa-external-link-alt'></i>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+<% end %>

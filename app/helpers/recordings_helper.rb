@@ -27,7 +27,7 @@ module RecordingsHelper
     Array.wrap(images)
   end
 
-  def room_uid_from_bbb(bbb_id)
-    Room.find_by(bbb_id: bbb_id)[:uid]
+  def meeting_uid_from_bbb(bbb_id)
+    Meeting.find_by(bbb_id: bbb_id)[:uid]
   end
 end

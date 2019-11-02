@@ -18,8 +18,14 @@
 //= require cleave.min
 //= require cleave-phone.ru
 //= require moment
+//= require moment-timezone-with-data
+//= require tempusdominus-bootstrap-4
+//= require moment/ru.js
 //= require sweetalert
 //= require bootstrap-select
 //= require bs-defaults-ru_RU
+//= require js.cookie
+//= require browser_timezone_rails/set_time_zone
+//= require recurring_select
 //= require helpers
 //= require_tree ./dashboard

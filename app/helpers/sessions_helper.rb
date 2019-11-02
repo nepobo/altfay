@@ -3,11 +3,11 @@
 module SessionsHelper
   def login(user)
     session[:user_id] = user.id
-
+    
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 
-      redirect_to dashboard_room_path(user.default_room)
+      redirect_to dashboard_meetings_path
     end
   end
 
@@ -23,7 +23,7 @@ module SessionsHelper
     url = if session[:return_to] && session[:return_to] != dashboard_root_url
       session[:return_to]
     else
-      dashboard_room_url(user.default_room)
+      dashboard_meetings_url
     end
 
     session.delete :return_to if session[:return_to]
@@ -76,5 +76,5 @@ module SessionsHelper
       else
         hd_opts
       end
-  end
+  end 
 end

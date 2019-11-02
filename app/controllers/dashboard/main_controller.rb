@@ -6,7 +6,7 @@ class Dashboard::MainController < DashboardController
 
   # GET /
   def index
-    redirect_to(dashboard_room_path(current_user.main_room)) && return if current_user
+    redirect_to(dashboard_meetings_path) && return if current_user
     redirect_to dashboard_login_path 
   end
 end

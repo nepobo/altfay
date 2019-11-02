@@ -151,7 +151,14 @@ GEM
       autoprefixer-rails (>= 9.1.0)
       popper_js (>= 1.14.3, < 2)
       sassc-rails (>= 2.0.0)
+    bootstrap4-datetime-picker-rails (0.3.1)
+      jquery-rails (~> 4.2, >= 4.2.0)
+      moment-timezone-rails (~> 1.0)
+      momentjs-rails (>= 2.10.5, <= 3.0.0)
     browser (2.6.1)
+    browser-timezone-rails (1.1.0)
+      js_cookie_rails
+      rails (>= 3.1)
     builder (3.2.3)
     byebug (11.0.1)
     capistrano (3.11.0)
@@ -285,6 +292,7 @@ GEM
     httpclient (2.8.3)
     i18n (0.9.5)
       concurrent-ruby (~> 1.0)
+    ice_cube (0.16.3)
     inherited_resources (1.10.0)
       actionpack (>= 5.0, < 6.0)
       has_scope (~> 0.6)
@@ -300,6 +308,8 @@ GEM
       thor (>= 0.14, < 2.0)
     jquery-ui-rails (5.0.5)
       railties (>= 3.2.16)
+    js_cookie_rails (2.2.0)
+      railties (>= 3.1)
     json (2.2.0)
     jwt (2.2.1)
     kaminari (1.1.1)
@@ -337,6 +347,10 @@ GEM
     mobility (0.8.7)
       i18n (>= 0.6.10, < 2)
       request_store (~> 1.0)
+    moment-timezone-rails (1.0.0)
+      momentjs-rails (>= 2.10.5, <= 3.0.0)
+    momentjs-rails (2.20.1)
+      railties (>= 3.1)
     multi_json (1.13.1)
     multi_xml (0.6.0)
     multipart-post (2.1.1)
@@ -390,6 +404,8 @@ GEM
     popper_js (1.14.5)
     public_suffix (3.1.0)
     puma (3.12.1)
+    pundit (2.0.0)
+      activesupport (>= 3.0.0)
     pyu-ruby-sasl (0.0.3.3)
     rack (2.0.7)
     rack-test (1.1.0)
@@ -437,6 +453,12 @@ GEM
     rb-fsevent (0.10.3)
     rb-inotify (0.10.0)
       ffi (~> 1.0)
+    recurring_select (2.1.0)
+      coffee-rails (>= 3.1)
+      ice_cube (>= 0.11)
+      jquery-rails (>= 3.0)
+      rails (>= 3.2)
+      sass-rails (>= 4.0)
     redcarpet (3.4.0)
     redis (4.1.2)
     refinerycms (4.0.3)
@@ -650,7 +672,9 @@ DEPENDENCIES
   bigbluebutton-api-ruby
   binding_of_caller
   bootstrap (~> 4.3.1)
+  bootstrap4-datetime-picker-rails
   browser
+  browser-timezone-rails
   byebug
   capistrano (~> 3.11)
   capistrano-bundler
@@ -684,9 +708,11 @@ DEPENDENCIES
   pg (~> 0.18)
   phonelib
   puma (~> 3.7)
+  pundit
   rails (~> 5.1.6)
   rails-controller-testing
   random_password
+  recurring_select
   redcarpet
   redis (~> 4.0)
   refinerycms (~> 4.0)

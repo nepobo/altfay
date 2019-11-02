@@ -15,6 +15,15 @@ class User::Document < ApplicationRecord
             less_than_or_equal_to: 5.megabytes 
          }
   
+  def self.accessible_for(user)
+    return none unless user.tutor_subscriptions.any?
+    sql = user.tutor_subscriptions.map do |subscription|
+      "user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level}"
+    end
+    sql.join(' OR ') 
+    where(sql)
+  end  
+  
   def to_param
     id
   end                                                 

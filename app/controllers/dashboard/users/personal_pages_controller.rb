@@ -1,12 +1,15 @@
 # frozen_string_literal: true
 
 class Dashboard::Users::PersonalPagesController < DashboardController
+
   def edit 
     @page = current_user.page
+    authorize @page
   end
   
   def update
     @page = current_user.page
+    authorize @page
     if @page.update_attributes(page_params)
       flash[:success] = I18n.t("personal_page.successfully_updated")
       redirect_to dashboard_edit_personal_page_path(form: params[:form])

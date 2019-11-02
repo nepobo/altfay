@@ -1,13 +1,14 @@
 require 'bigbluebutton_api'
 
 class DashboardController < ApplicationController
+  include Pundit
+  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  
   before_action :migration_error?
   #before_action :set_locale, if: :current_user
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
-
-  # Force SSL for loadbalancer configurations.
-  before_action :redirect_to_https
+  around_action :set_time_zone, if: :current_user
   
   layout 'dashboard/application'
   
@@ -61,11 +62,6 @@ class DashboardController < ApplicationController
   end
   helper_method :recording_thumbnails?
 
-  def allow_greenlight_users?
-    Rails.configuration.greenlight_accounts
-  end
-  helper_method :allow_greenlight_users?
-
   # Determines if a form field needs the is-invalid class.
   def form_is_invalid?(obj, key)
     'is-invalid' unless obj.errors.messages[key].empty?
@@ -77,16 +73,11 @@ class DashboardController < ApplicationController
     invite_msg = I18n.t("invite_message")
     {
       user_is_moderator: false,
-      meeting_logout_url: request.base_url + logout_dashboard_room_path(@room),
+      meeting_logout_url: request.base_url + logout_dashboard_meeting_path(@meeting),
       meeting_recorded: true,
-      moderator_message: "#{invite_msg}\n\n#{request.base_url + dashboard_room_path(@room)}",
+      moderator_message: "#{invite_msg}\n\n#{request.base_url + dashboard_meeting_path(@meeting)}",
+      join_via_html5: true
     }
-  end
-
-  def redirect_to_https
-    if Rails.configuration.loadbalanced_configuration && request.headers["X-Forwarded-Proto"] == "http"
-      redirect_to protocol: "https://"
-    end
   end
   
   def ensure_user_activated?
@@ -100,5 +91,18 @@ class DashboardController < ApplicationController
       session[:return_to] = request.url
     end
     redirect_to dashboard_login_path 
-  end  
+  end
+  
+  def set_time_zone(&block)
+    Time.use_zone(current_user.time_zone, &block)
+  end
+  
+  private 
+  
+  def user_not_authorized(exception)
+   policy_name = exception.policy.class.to_s.underscore
+
+   flash[:alert] = I18n.t("not_authorized")
+   redirect_to(request.referrer || dashboard_root_path)
+ end
 end

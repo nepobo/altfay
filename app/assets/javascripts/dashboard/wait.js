@@ -3,15 +3,31 @@ $(document).on("turbolinks:load", function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/rooms" && action == "join"){
+  if(controller == "dashboard/meetings" && action == "join"){
     App.waiting = App.cable.subscriptions.create({
       channel: "WaitingChannel",
-      uid: $(".background").attr("room")
+      uid: $(".background").attr("meeting")
     }, {
       received: function(data){
         console.log(data)
         if(data.action = "started"){
           request_to_join_meeting();
+        }
+      }
+    });
+    console.log(App.waiting);
+  }
+  
+  if(controller == "dashboard/meetings" && action == "show"){
+    App.waiting = App.cable.subscriptions.create({
+      channel: "WaitingChannel",
+      uid: $(".background").attr("meeting")
+    }, {
+      received: function(data){
+        console.log(data)
+        if(data.action = "started"){
+          $("#not-started-conf-message").hide();
+          $("#started-conf-message").show();
         }
       }
     });
@@ -25,9 +41,6 @@ var request_to_join_meeting = function(){
   $.ajax({
     url: window.location.pathname,
     type: 'POST',
-    data: {
-      join_name: $(".background").attr("join-name")
-    },
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')

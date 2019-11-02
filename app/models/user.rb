@@ -10,25 +10,30 @@ class User < ApplicationRecord
   include ActiveModel::Dirty
 
   attr_accessor :reset_token
-  after_create :initialize_main_room
-  after_create :initialize_personal_page
-  after_create :set_phone_e164
-  before_save { email.try(:downcase!) }
-  before_save :sanitize_phone
-  after_save :set_phone_e164, if: :saved_change_to_phone?
-
-  before_destroy :destroy_rooms
-
+  
   has_one :page, class_name: User::PersonalPage, dependent: :destroy
-  has_many :rooms
+  has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
-  has_many :workspace_users, foreign_key: :tutor_id, dependent: :destroy
+  has_many :pupil_subscriptions, class_name: Subscription,
+                                 foreign_key: :tutor_id, 
+                                 dependent: :destroy
+  has_many :pupils, through: :pupil_subscriptions
+  has_many :tutor_subscriptions, class_name: Subscription, dependent: :destroy
+  has_many :tutors, through: :tutor_subscriptions
+  has_many :invitations, class_name: Invitation,
+                         foreign_key: :tutor_id,
+                         dependent: :destroy
   has_and_belongs_to_many :occupations
-  belongs_to :main_room, class_name: 'Room', foreign_key: :room_id, required: false
+  belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
+  
+  after_create :set_phone_e164
+  before_save { email.try(:downcase!) }
+  before_save :sanitize_phone
+  after_save :set_phone_e164, if: :saved_change_to_phone?
 
   validates :first_name, length: { maximum: 256 }, presence: true
   validates :last_name, length: { maximum: 256 }, presence: true
@@ -44,6 +49,10 @@ class User < ApplicationRecord
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
                                
+  scope :ordered, -> { order(:first_name, :last_name) }
+  scope :search_by_full_name, 
+    -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
+                               
   mount_uploader :avatar, AvatarUploader                             
 
   # We don't want to require password validations on all accounts.
@@ -54,8 +63,19 @@ class User < ApplicationRecord
       cphone = Phonelib.parse(phone_number)
       return nil unless cphone.valid?
       User.find_by(phone_e164: cphone.e164)
-    end  
+    end
   end
+  
+  def accessible_meetings
+    return meetings if tutor?
+    Meeting.left_outer_joins(:participants)
+           .owned_by(tutors.pluck(:id))
+           .where("meeting_participants.user_id = ?", self.id)
+           .or(Meeting.left_outer_joins(:participants)
+                      .owned_by(tutors.pluck(:id))
+                      .where("public IS TRUE"))
+           .ordered
+  end  
   
   def admin? 
     has_role? :admin
@@ -80,24 +100,28 @@ class User < ApplicationRecord
   def all_recordings
     pag_num = Rails.configuration.pagination_number
 
-    pag_loops = rooms.length / pag_num - 1
+    meeting_list  = accessible_meetings
+    return [] if meeting_list.empty?
+    
+    pag_loops = meeting_list.length / pag_num - 1
 
     res = { recordings: [] }
-
+    
     (0..pag_loops).each do |i|
-      pag_rooms = rooms[pag_num * i, pag_num]
+      pag_meetings = meeting_list[pag_num * i, pag_num]
 
       # bbb.get_recordings returns an object
       # take only the array portion of the object that is returned
-      full_res = bbb.get_recordings(meetingID: pag_rooms.pluck(:bbb_id))
+      full_res = bbb.get_recordings(meetingID: pag_meetings.pluck(:bbb_id))
       res[:recordings].push(*full_res[:recordings])
     end
 
-    last_pag_room = rooms[pag_num * (pag_loops + 1), rooms.length % pag_num]
-
-    full_res = bbb.get_recordings(meetingID: last_pag_room.pluck(:bbb_id))
+    last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
+    
+    full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
     res[:recordings].push(*full_res[:recordings])
 
+    return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if pupil?
     format_recordings(res)
   end
 
@@ -113,11 +137,6 @@ class User < ApplicationRecord
     phone_verified
   end
   
-  def default_room
-    return main_room if tutor?
-    main_tutor.present? ? main_tutor.main_room : main_room
-  end  
-
   def send_activation_email(url)
     UserMailer.verify_email(self, url).deliver
   end
@@ -146,9 +165,8 @@ class User < ApplicationRecord
     reset_sent_at < 2.hours.ago
   end
 
-  # Retrives a list of all a users rooms that are not the main room, sorted by last session date.
-  def secondary_rooms
-    secondary = (rooms - [main_room])
+  def secondary_meetings
+    secondary = (meetings - [default_meeting])
     no_session, session = secondary.partition { |r| r.last_session.nil? }
     sorted = session.sort_by(&:last_session)
     sorted + no_session
@@ -197,10 +215,16 @@ class User < ApplicationRecord
     save(validate: false)
   end  
   
-  def add_workspace_user(user)
-    return if workspace_users.find_by_user_id(user.id).present?
-    workspace_users.create(user_id: user.id)
+  def add_subscriber(user)
+    return unless tutor?
+    return if pupil_subscriptions.find_by_user_id(user.id).present?
+    pupil_subscriptions.create(user_id: user.id)
   end
+  
+  def approve_invitation(invitation)
+    invitation.tutor.add_subscriber(self)
+    invitation.update_attributes(approved_at: Time.current, user_id: self.id)
+  end  
 
   private
   
@@ -229,24 +253,4 @@ class User < ApplicationRecord
     users_scope = users_scope.where.not(id: self.id) unless new_record?
     errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
   end
-
-  # Destory a users rooms when they are removed.
-  def destroy_rooms
-    rooms.destroy_all
-  end
-  
-  # Initializes a room for the user and assign a BigBlueButton user id.
-  def initialize_main_room
-    self.uid = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
-    self.main_room = Room.create!(owner: self, name: I18n.t("home_room"))
-    save
-  end
-  
-  def initialize_personal_page
-    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
-    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
-    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
-    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
-    create_page(subdomain: subdomain)
-  end  
 end

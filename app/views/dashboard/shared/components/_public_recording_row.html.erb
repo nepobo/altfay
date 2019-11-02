@@ -1,6 +1,6 @@
 <tr>
   <td>
-    <div id="recording-title" class="form-inline edit_hover_class" data-recordid="<%= recording[:recordID] %>" data-room-uid="<%= room_uid_from_bbb(recording[:meetingID]) %>" data-path="<%= update_dashboard_room_path(room_uid: room_uid_from_bbb(recording[:meetingID])) %>">
+    <div id="recording-title" class="form-inline edit_hover_class" data-recordid="<%= recording[:recordID] %>" data-meeting-uid="<%= meeting_uid_from_bbb(recording[:meetingID]) %>" data-path="<%= rename_recording_dashboard_meeting_path(meeting_uid: meeting_uid_from_bbb(recording[:meetingID])) %>">
       <text>
         <% if recording[:metadata][:name] %>
           <%= recording[:metadata][:name] %>
@@ -17,7 +17,10 @@
     <td>
       <% p = recording[:playbacks].find do |p| p.key?(:preview) end %>
       <% if p %>
-        <% p[:preview][:images][:image].each do |img| %>
+        <%# p[:preview][:images][:image].each do |img| %>
+          <%#= image_tag(img[:content].strip, class: "thumbnail px-2") %>
+        <%# end %>
+        <% safe_recording_images(p[:preview][:images][:image]).each do |img| %>
           <%= image_tag(img[:content].strip, class: "thumbnail px-2") %>
         <% end %>
       <% end %>

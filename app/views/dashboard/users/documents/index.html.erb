@@ -2,50 +2,21 @@
   <div class="container pt-6">
 
     <%= render "dashboard/shared/components/subtitle", subtitle: t("document.documents"), search: true %>
-    <div class="row">
-      <div class="col-md-12 text-right mb-3">
-        <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
-      </div>  
-    </div>  
+    <% if policy(User::Document.new).create? %>
+      <div class="row">
+        <div class="col-md-12 text-left mb-3">
+          <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
+        </div>  
+      </div>
+    <% end %>    
     <div class="row">
       <div class="col-12">
         <div class="card">
-          <div class="table-responsive">
-            <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
-              <thead>
-                <tr>
-                  <th data-header="<%= t("document.table.title") %>">
-                    <%= t("document.table.title") %>
-                  </th>
-                  <th class="text-left" data-header="<%= t("document.table.attachment") %>">
-                    <%= t("document.table.attachment") %>
-                  </th>
-                  <th class="text-left" data-header="<%= t("document.table.access_level") %>" >
-                    <%= t("document.table.access_level") %>
-                  </th>
-                  <th class="text-center"><i class="icon-settings"></i></th>
-                </tr>
-              </thead>
-              <tbody id="documents-table">
-                <tr id="no_documents_found" style="display: none;">
-                  <td colspan="7" class="text-center h4 p-6 font-weight-normal" >
-                    <%= t("document.no_matched_documents") %>
-                  </td>
-                </tr>
-                <% if @documents.empty? %>
-                  <tr>
-                    <td colspan="7" class="text-center h4 p-6 font-weight-normal">
-                        <%= t("document.no_user_documents") %>
-                    </td>
-                  </tr>
-                <% else %>
-                  <% @documents.each do |document| %>
-                      <%= render "dashboard/users/documents/document_row", document: document %>
-                  <% end %>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
+          <% if current_user.tutor? %>
+            <%= render "tutor_list", documents: @documents %>
+          <% else %>
+            <%= render "pupil_list", documents: @documents %>
+          <% end %>  
         </div>
       </div>
     </div>

@@ -80,7 +80,7 @@ class Dashboard::RoomsController < DashboardController
         # Join name not passed.
         return
       end
-      @room.owner.add_workspace_user(current_user)
+      @room.owner.add_subscriber(current_user)
     end
 
     # create or update cookie with join name

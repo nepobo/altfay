@@ -1,0 +1,211 @@
+require 'bbb_api'
+
+class Meeting < ApplicationRecord
+  include ::APIConcern
+  include ::UidConcern
+  include ::BbbApi
+  
+  META_LISTED = "gl-listed"
+  
+  attr_accessor :meeting_participants
+  
+  serialize :recurring, Hash
+      
+  belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  has_many :participants, class_name: Meeting::Participant, dependent: :destroy
+  
+  before_create :setup
+  after_create :add_participants#, unless: :public_meeting?
+  after_update :update_participants, unless: :public_meeting?
+  before_destroy :delete_all_recordings
+
+  validates :name, presence: true
+  
+  scope :upcoming, -> { where("start_time >= ?", Time.current) }
+  scope :previous, -> { where("start_time < ?", Time.current) }
+  scope :public_for_subscribers, -> { where(public: true) }
+  scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
+  scope :ordered, -> { order(start_time: :asc) }
+  
+  def recurring=(value)
+    if RecurringSelect.is_valid_rule?(value)
+      super(RecurringSelect.dirty_hash_to_rule(value).try(:to_hash))
+    else
+      super(nil)
+    end    
+  end
+  
+  def rule
+    IceCube::Rule.from_hash recurring
+  end
+  
+  def schedule_rule_title
+    return I18n.t("meeting.one_time_meeting") if recurring.empty?
+    rule.to_s
+  rescue => e 
+    logger.error e
+    "-"
+  end  
+  
+  def schedule(start)
+    schedule = IceCube::Schedule.new(start)
+    schedule.add_recurrence_rule(rule)
+    schedule
+  end  
+  
+  def calendar_events(start_date, end_date)
+    return [self] if recurring.empty?
+    schedule(start_date).occurrences(end_date).map do |date|
+      hour = start_time.hour
+      minutes = start_time.min
+      stime = date + hour.hours + minutes.minutes
+      Meeting.new(id: id, uid: uid, name: name, start_time: stime)
+    end   
+  end
+    
+  def owned_by?(user)
+    return false if user.nil?
+    owner == user 
+  end
+  
+  def running?
+    bbb.is_meeting_running?(bbb_id)
+  end
+    
+  # Determines the invite path for the meeting.
+  def invite_path
+    "#{Rails.configuration.relative_url_root}/dashboard/meetings/#{CGI.escape(uid)}?locale=ru"
+  end
+  
+  # Creates a meeting on the BigBlueButton server.
+  def start_session(options = {})
+    create_options = {
+      record: options[:meeting_recorded].to_s,
+      logoutURL: options[:meeting_logout_url] || '',
+      moderatorPW: moderator_pw,
+      attendeePW: attendee_pw,
+      moderatorOnlyMessage: options[:moderator_message],
+      muteOnStart: options[:mute_on_start] || false,
+      "meta_#{META_LISTED}": false,
+    }
+
+    # Send the create request.
+    begin
+      meeting = bbb.create_meeting(name, bbb_id, create_options)
+      # Update session info.
+      unless meeting[:messageKey] == 'duplicateWarning'
+        update_attributes(sessions: sessions + 1, last_session: DateTime.now)
+      end
+    rescue BigBlueButton::BigBlueButtonException => exc
+      puts "BigBlueButton failed on create: #{exc.key}: #{exc.message}"
+      raise exc
+    end
+  end
+
+  # Returns a URL to join a user into a meeting.
+  def join_path(name, options = {}, uid = nil)
+    # Create the meeting, even if it's running
+    start_session(options)
+
+    # Set meeting options.
+    options[:meeting_logout_url] ||= nil
+    options[:moderator_message] ||= ''
+    options[:user_is_moderator] ||= false
+    options[:meeting_recorded] ||= false
+
+    return call_invalid_res unless bbb
+
+    # Get the meeting info.
+    meeting_info = bbb.get_meeting_info(bbb_id, nil)
+
+    # Determine the password to use when joining.
+    password = if options[:user_is_moderator]
+      meeting_info[:moderatorPW]
+    else
+      meeting_info[:attendeePW]
+    end
+
+    # Generate the join URL.
+    join_opts = {}
+    join_opts[:userID] = uid if uid
+    join_opts[:joinViaHtml5] = true
+
+    bbb.join_meeting_url(bbb_id, name, password, join_opts)
+  end
+
+  # Notify waiting users that a meeting has started.
+  def notify_waiting
+    ActionCable.server.broadcast("#{uid}_waiting_channel", action: "started")
+  end
+
+  # Retrieves all the users in a room.
+  def bbb_participants
+    res = bbb.get_meeting_info(bbb_id, nil)
+    res[:attendees].map do |att|
+      User.find_by(uid: att[:userID])
+    end
+  rescue BigBlueButton::BigBlueButtonException
+    # The meeting is most likely not running.
+    []
+  end
+
+  # Fetches all recordings for a meeting.
+  def recordings
+    res = bbb.get_recordings(meetingID: bbb_id)
+
+    format_recordings(res)
+  end
+
+  # Fetches a meeting public recordings.
+  def public_recordings
+    recordings.select { |r| r[:metadata][:"gl-listed"] == "true" }
+  end
+
+  def update_recording(record_id, meta)
+    meta[:recordID] = record_id
+    bbb.send_api_request("updateRecordings", meta)
+  end
+
+  # Deletes a recording from a room.
+  def delete_recording(record_id)
+    bbb.delete_recordings(record_id)
+  end
+  
+  def public_meeting?
+    self.public?
+  end  
+  
+  def meeting_participants=(ids)
+    @meeting_participant_ids = ids  
+  end  
+    
+  private
+  
+  # Generates a uid for the meeting and BigBlueButton.  
+  def setup
+    self.uid = random_uid
+    self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + Time.now.to_i.to_s).to_s
+    self.moderator_pw = RandomPassword.generate(length: 12)
+    self.attendee_pw = RandomPassword.generate(length: 12)
+    self.time_zone = owner.time_zone if time_zone.blank?
+  end
+  
+  # Deletes all recordings associated with the meeting.
+  def delete_all_recordings
+    record_ids = recordings.map { |r| r[:recordID] }
+    delete_recording(record_ids) unless record_ids.empty?
+  end
+  
+  def add_participants
+    (@meeting_participant_ids || []).each do |p_id|
+      participants.create(user_id: p_id)
+    end  
+  end
+  
+  def update_participants
+    return unless @meeting_participant_ids.present?
+    participants_to_destroy = participants.where.not(user_id: @meeting_participant_ids)
+    participants_to_destroy.destroy_all
+    add_participants
+  end   
+end  

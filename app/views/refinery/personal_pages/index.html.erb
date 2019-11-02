@@ -1,6 +1,6 @@
 <% user = personal_page.try(:owner) %>
 
-<%# if user.id == 9 %>
+<% if false %>
   <div class="slogan margin-bottom70">
     <div class="pattern-overlay">
         <div class="container">
@@ -11,7 +11,7 @@
                     </div>
                     <div class="col-lg-3 col-md-3">
                         <div class="get-started">
-                          <%= link_to "Присоединиться", main_app.dashboard_room_path(user.main_room), class: "btn-special btn-grey pull-right" %>
+                          <%= link_to "Присоединиться", "#", class: "btn-special btn-grey pull-right" %>
                         </div>
                     </div>
                     <div class="clearfix"></div>
@@ -20,7 +20,7 @@
         </div>
     </div>
   </div>
-<%# end %>
+<% end %>
 
 <div class="content-about margin-top60">
     <div class="container">

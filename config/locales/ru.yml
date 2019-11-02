@@ -13,7 +13,12 @@ ru:
         content: Содержание
         published: Опубликовано
         teaser: Краткое описание
-        hero_image: Изображение  
+        hero_image: Изображение
+      meeting:
+        name: Название
+        description: Описание
+        start_time: Время начала
+        recurring: Расписание
     label:
       document:
         title: Название
@@ -25,7 +30,12 @@ ru:
         content: Содержание
         published: Опубликовано
         teaser: Краткое описание
-        hero_image: Изображение  
+        hero_image: Изображение
+      meeting:
+        name: Название
+        description: Описание
+        start_time: Время начала
+        recurring: Расписание
   activemodel:
     attributes:
       registration:
@@ -47,6 +57,7 @@ ru:
         password_confirmation: Подтверждение пароля
         occupation_ids: Направления
         phone_verified: Номер телефона подтверждён
+        time_zone: Часовой пояс
       personal_page:
         subdomain: Субдомен
         user_avatar: Аватар
@@ -62,13 +73,24 @@ ru:
         published: Опубликовано
         teaser: Краткое описание
         hero_image: Изображение
+      meeting:
+        name: Название
+        description: Описание
+        start_time: Время начала
+        time_zone: Часовой пояс
+        recurring: Расписание
   views:
     pagination:
       first: "&laquo; First"
       last: "Last &raquo;"
       previous: "&lsaquo; Prev"
       next: "Next &rsaquo;"
-      truncate: "&hellip;"      
+      truncate: "&hellip;"
+  recurring_select:
+    not_recurring: Разовая конференция
+    set_schedule: Задать расписание
+    or: Или
+    change_schedule: Изменить расписание      
   bigbluebutton: BigBlueButton
   altfay: Altfay
   dashboard: Панель управления
@@ -77,6 +99,7 @@ ru:
   yes: Да
   no: Нет
   search: Поиск...
+  not_authorized: Вы не авторизованы для выполнения этого действия
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
@@ -88,6 +111,8 @@ ru:
     cookie_button: Я согласен
   copy: Копировать
   delete: Удалить
+  start: Начать
+  join: Присоединиться
   delivery_error: При отправке email произошла ошибка. Пожалуйста свяжитесь с администратором!
   docs: Документация
   email: Email
@@ -141,10 +166,12 @@ ru:
       admin_dashboard: Суперадмин
       schedule: Расписание
       rooms: Комнаты
+      meetings: Конференции
       pages: Страницы
       personal_page: Персональная страница
       documents: Документы
   home_room: Домашняя комната
+  default_meeting: "Конференция %{name}"
   info_update_success: Информация успешно обновлена.
   invalid_user: Пользователь с таким номером телефона не найден
   invalid_credentials: "Не удалось войти из-за некорректных учетных данных. Вы уверены в правильности их ввода?"
@@ -227,9 +254,9 @@ ru:
     twitter: Twitter
   recording:
     email: Отправить ссылку на запись
-    no_recordings: "Эта комната не содержит %{inject}записей."
+    no_recordings: "Доступных записей не найдено."
     no_user_recordings: У Вас сейчас нет записей.
-    no_matched_recordings: "Не далось найти записей соответствующих запросу %{inject}."
+    no_matched_recordings: "Не удалось найти записей соответствующих запросу."
     recorded_on: "Записано %{date}"
     table:
       name: Наименование
@@ -388,6 +415,38 @@ ru:
       access_level: Уровень доступа
       attachment: Файл
       description: Описание
+      tutor: Тренер
+  meeting:
+    meetings: Конференции
+    upcoming: Предстоящие конференции
+    previous: Прошедшие конференции
+    name: Название
+    start_time: Время начала
+    description: Описание
+    id: Идентификатор конференции
+    no_meetings_found: Конференции не найдены
+    new_meeting_title: Запланировать новую конференцию
+    destroy_confirm_text: Вы действитльно хотите удалить конференцию?
+    create_meeting_success: Конференция успешно создана
+    create_meeting_error: Проблемы при создании конференции
+    update_meeting_success: Конференция успешно изменена
+    update_meeting_error: При изменении конференции произошла ошибка
+    edit_meeting_title: Изменить настройки конференции
+    participants: Участники
+    main_settings: Основные настройки
+    records: Записи
+    time_zone: Часовой пояс
+    default_meeting: Быстрая конференция
+    public_title: Доступна для всех подписчиков
+    all_pupils: Все подписчики
+    tutor: Тренер
+    started_message: Конференция уже началась
+    recurring: Расписание
+    one_time_meeting: Разовая конференция
+    wait:
+      message: Конференция ещё не началась
+      start_time_message: Время начала %{start_date}, %{start_time}
+      auto: "Когда конференция начнется, Вы присоединитесь автоматически."
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи
@@ -408,10 +467,36 @@ ru:
     unpublish_article_error: Ошибка
     published: Опубликовано
     publish: Опубликовать
-    unpublish: Снять с публикации 
-  workspace_user:
-    registration:
-      subtitle: Заполните данные, чтобы зайти на конференцию  
+    unpublish: Снять с публикации
+  tutor:
+    tutors: Тренеры
+    name: Имя
+    occupations: Направления
+    no_tutors: Вы еще не подписаны ни на одного тренера
+    no_tutors_found: Тренеры с именем `%{search}` не найдены
+  subscription:
+    title: Подписчики
+    name: Имя
+    phone: Номер телефона
+    email: Email
+    access_level: Уровень доступа
+    no_subscriptions: У Вас нет подписчиков
+    no_subscriptions_found: Подписчики по имени `%{search}` не найдены
+    update_access_level_error: Ошибка при изменении уровня доступа
+  invitation:
+    invite_btn_title: Пригласить подписчика
+    title: Пригласить
+    invite_help_text: Введите номер телефона
+    create_invitation_success: Приглашение успешно отправлено
+    create_invitation_error: Произошла ошибка при отправке приглашения
+    sms_text: "%{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение"
+    was_successfully_approved: Вы успешно подписаны на тренера %{tutor_name}
+    unable_to_find_invitation: Приглашение не найдено или оно не активно
+    show:
+      title: Вы получили приглашение от %{tutor_name}
+      approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}
+      login: войдите
+      signup: пройдите регистрацию 
   active_admin:
     header:
       back_to_site: Вернуться на сайт
@@ -513,4 +598,4 @@ ru:
     order:
     - :day
     - :month
-    - :year      
+    - :year

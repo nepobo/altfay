@@ -66,6 +66,10 @@ gem "simple_calendar", "~> 2.0"
 gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
+gem 'bootstrap4-datetime-picker-rails'
+gem 'recurring_select'
+
+gem 'browser-timezone-rails'
 
 #files upload
 gem 'carrierwave'
@@ -116,6 +120,9 @@ gem 'rolify'
 
 #phone validation
 gem 'phonelib'
+
+#authorization
+gem "pundit"
 
 group :test do
   # Include Rspec and other testing utilities.
