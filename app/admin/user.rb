@@ -17,9 +17,6 @@ ActiveAdmin.register User do
   
   show do
     attributes_table do
-      row 'main room' do
-        user.main_room.name
-      end  
       row :first_name
       row :last_name
       row :phone
@@ -42,7 +39,6 @@ ActiveAdmin.register User do
   form do |f|
     f.semantic_errors *f.object.errors.keys
     f.inputs do
-      f.input :main_room, :collection => f.resource.rooms
       f.input :first_name
       f.input :last_name
       f.input :phone
