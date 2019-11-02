@@ -14,6 +14,7 @@ class Dashboard::InvitationsController < DashboardController
       redirect_to dashboard_root_path
     end
     session[:invitation_key] = params[:id]
+    render layout: "login"
   end
   
   def create
