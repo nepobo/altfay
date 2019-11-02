@@ -24,11 +24,11 @@ class Refinery::PersonalPagesController < ApplicationController
   end
   
   def videos
-    @videos = personal_page.owner.videos.free
+    @videos = personal_page.owner.videos.free.ready_for_sharing
   end
   
   def video
-    @video = personal_page.owner.videos.free.find_by_id params[:id]
+    @video = personal_page.owner.videos.free.ready_for_sharing.find_by_id params[:id]
     unless @video 
       flash[:alert] = I18n.t("video.errors.unable_to_find_video")
       redirect_to refinery_personal_page_videos_path

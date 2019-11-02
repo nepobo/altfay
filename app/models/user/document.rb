@@ -20,7 +20,7 @@ class User::Document < ApplicationRecord
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?
     sql = user.tutor_subscriptions.map do |subscription|
-      "user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level}"
+      "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
     end
     sql.join(' OR ') 
     where(sql)

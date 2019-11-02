@@ -22,15 +22,16 @@ class User::Video < ApplicationRecord
   
   scope :ordered, -> { order(created_at: :desc) }
   scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
-  scope :free, -> { where(access_level: 0) }    
+  scope :free, -> { where(access_level: 0) }
+  scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?
     sql = user.tutor_subscriptions.map do |subscription|
-      "user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level}"
+      "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
     end
     sql.join(' OR ')
-    where(sql).where(status: "ready")
+    where(sql).ready_for_sharing
   end
   
   def self.find_by_time_stamp_title(title)
