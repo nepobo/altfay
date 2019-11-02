@@ -218,6 +218,7 @@ class User < ApplicationRecord
   end  
   
   def add_subscriber(user)
+    return unless user.present?
     return unless tutor?
     return if self == user
     return if has_subscriber?(user)
@@ -225,6 +226,7 @@ class User < ApplicationRecord
   end
   
   def has_subscriber?(user)
+    return false unless user.present?
     pupil_subscriptions.find_by_user_id(user.id).present?
   end  
   
