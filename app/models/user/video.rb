@@ -29,8 +29,7 @@ class User::Video < ApplicationRecord
     return none unless user.tutor_subscriptions.any?
     sql = user.tutor_subscriptions.map do |subscription|
       "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
-    end
-    sql.join(' OR ')
+    end.join(' OR ')
     where(sql).ready_for_sharing
   end
   
