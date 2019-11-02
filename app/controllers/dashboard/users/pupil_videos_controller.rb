@@ -5,7 +5,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
   def index
     base_scope = User::Video.accessible_for(current_user)
     @videos = if params[:search] 
-      base_scope.find_by_title(params[:search])
+      base_scope.find_by_time_stamp_title(params[:search])
                 .page(params[:page])
                 .per(10)
     else 
@@ -29,6 +29,6 @@ class Dashboard::Users::PupilVideosController < DashboardController
   
     def find_video
       @video = User::Video.accessible_for(current_user).find params[:id]
-      @time_stamp = @video.time_stamps.find params[:ts] if params.key?(:ts)
+      @time_stamp = @video.time_stamps.find_by_id params[:ts] if params.key?(:ts)
     end  
 end

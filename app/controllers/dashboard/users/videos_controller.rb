@@ -21,6 +21,14 @@ class Dashboard::Users::VideosController < DashboardController
   end
   
   def show
+    @time_stamp = @video.time_stamps.find_by_id params[:ts] if params.key?(:ts)
+    if @time_stamp.present? 
+      @video_title = [@video.title, @time_stamp.title].join(". ")
+      @url = @time_stamp.url
+    else 
+      @video_title = @video.title
+      @url = @video.url
+    end
   end  
   
   def new

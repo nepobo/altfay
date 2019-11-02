@@ -29,8 +29,13 @@ class User::Video < ApplicationRecord
     sql = user.tutor_subscriptions.map do |subscription|
       "user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level}"
     end
-    sql.join(' OR ') 
-    where(sql)
+    sql.join(' OR ')
+    where(sql).where(status: "ready")
+  end
+  
+  def self.find_by_time_stamp_title(title)
+     joins(:time_stamps).
+      where("user_video_time_stamps.title ILIKE ?", "%#{title}%").group("user_videos.id").ordered
   end  
   
   def to_param

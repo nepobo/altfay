@@ -3,12 +3,24 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
   
-  if ( (controller == "dashboard/users/videos" || controller == "dashboard/users/time_stamps")  && action == "show") {
+  if ( ( controller == "dashboard/users/videos" || 
+         controller == "dashboard/users/time_stamps" || 
+         controller == "dashboard/users/pupil_videos" ) && 
+         action == "show"
+     ) 
+  {
     $("#video").on('contextmenu', function(e) {
       e.preventDefault();
     });
   };
-
+  
+  if ((controller == "dashboard/users/pupil_videos" || controller == "dashboard/users/videos") && action == "show") {
+    $("#videoTimeLineSelect").on("change", function(e) {
+      console.log("sdsd")
+      this.closest("form").submit();
+    })  
+  };
+  
   if(controller == "dashboard/users/videos" && (action == "new" || action == "create" || action == "edit")) {
     var upload          = null;
     var uploadIsRunning = false;

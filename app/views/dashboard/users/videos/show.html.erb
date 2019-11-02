@@ -8,12 +8,25 @@
   <div class="container-fluid">
     <div class="page-header">
       <h1 class="page-title">
-        <%= @video.title %>
+        <%= @video_title %>
       </h1>
     </div>
+    
+    <% if @video.time_stamps.not_default.any? %>
+      <%= form_tag dashboard_video_url(@video), method: :get, id: 'videoTimeLineSelect', class: "" do %>
+        <div class="row">
+          <%= label_tag 'ts', t("video.time_stamps.time_stamps"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
+          <div class="col-sm-4 col-md-3">
+            <%= select_tag :ts, options_from_collection_for_select(@video.time_stamps.not_default, :id, :title, @time_stamp.try(:id)), include_blank: t("video.from_begining"), class: "form-control custom-select" %>
+          </div>  
+        </div>
+        <br/>
+      <% end %>
+    <% end %>
+    
     <div class="row">
       <div class="col-md-12 mt-3 text-center">
-        <%= render "dashboard/shared/video", video: @video, url: @video.url %>
+        <%= render "dashboard/shared/video", video: @video, url: @url %>
       </div>
     </div>    
   </div>  

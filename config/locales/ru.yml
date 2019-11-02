@@ -465,7 +465,8 @@ ru:
     status: Статус
     created_at: Добавлено
     video_transcoding_failed: Ошибка при обработке видео.
-    video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут. 
+    video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.
+    from_begining: C начала 
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео

@@ -2,7 +2,7 @@
   <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
 <% end %> 
 
-<% breadcrumb @video_title, "#" %>
+<% breadcrumb @video.title, dashboard_pupil_video_path(@video) %>
 
 <div class="my-3 my-md-5">
   <div class="container-fluid">
@@ -11,15 +11,22 @@
         <%= @video_title %>
       </h1>
     </div>
+
+    <% if @video.time_stamps.not_default.any? %>
+      <%= form_tag dashboard_pupil_video_url(@video), method: :get, id: 'videoTimeLineSelect', class: "" do %>
+        <div class="row">
+          <%= label_tag 'ts', t("video.time_stamps.time_stamps"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
+          <div class="col-sm-4 col-md-3">
+            <%= select_tag :ts, options_from_collection_for_select(@video.time_stamps.not_default, :id, :title, @time_stamp.try(:id)), include_blank: t("video.from_begining"), class: "form-control custom-select" %>
+          </div>  
+        </div>
+        <br/>
+      <% end %>
+    <% end %>
+    
     <div class="row">
       <div class="col-md-12 mt-3 text-center">
-        <video id='video' class='video-js' controls preload='auto' width='640' height='264' data-setup='{}'>
-          <source src="<%= @url %>" type="<%= @video.file_type %>">
-          <p class='vjs-no-js'>
-            To view this video please enable JavaScript, and consider upgrading to a web browser that
-            <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
-          </p>
-        </video>
+        <%= render "dashboard/shared/video", video: @video, url: @url %>
       </div>
     </div>    
   </div>  
