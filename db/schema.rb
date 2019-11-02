@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20190819054125) do
+ActiveRecord::Schema.define(version: 20191101151332) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -63,6 +63,7 @@ ActiveRecord::Schema.define(version: 20190819054125) do
     t.datetime "approved_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "sent_times", default: 0
     t.index ["key"], name: "index_invitations_on_key"
   end
 
@@ -523,6 +524,35 @@ ActiveRecord::Schema.define(version: 20190819054125) do
     t.datetime "end_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "user_video_time_stamps", force: :cascade do |t|
+    t.integer "video_id"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "default", default: false
+    t.integer "time_from_min", default: 0
+    t.integer "time_from_sec", default: 0
+    t.integer "time_to_min", default: 0
+    t.integer "time_to_sec", default: 0
+    t.index ["video_id"], name: "index_user_video_time_stamps_on_video_id"
+  end
+
+  create_table "user_videos", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "title"
+    t.text "description"
+    t.integer "access_level", default: 0
+    t.string "file_orig_name"
+    t.string "file_url"
+    t.integer "file_size"
+    t.string "file_type", limit: 32
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "file_uid"
+    t.integer "status", default: 0
+    t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 
   create_table "users", id: :serial, force: :cascade do |t|

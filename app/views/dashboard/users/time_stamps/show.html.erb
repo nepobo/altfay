@@ -1,0 +1,20 @@
+<% content_for :footer_javascripts do %>
+  <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
+<% end %> 
+
+<% breadcrumb @time_stamp.title, dashboard_video_time_stamp_path(@video, @time_stamp) %>
+
+<div class="my-3 my-md-5">
+  <div class="container-fluid">
+    <div class="page-header">
+      <h1 class="page-title">
+        <%= @time_stamp.title %>
+      </h1>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mt-3 text-center">
+        <%= render "dashboard/shared/video", video: @time_stamp.video, url: @time_stamp.url %>
+      </div>
+    </div>    
+  </div>  
+</div>

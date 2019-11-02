@@ -5,6 +5,7 @@ class Dashboard::MeetingsController < DashboardController
 
   before_action :find_meeting, except: [:index, :create, :new]
   #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
+  breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
   
   def index
     @meetings = current_user.accessible_meetings

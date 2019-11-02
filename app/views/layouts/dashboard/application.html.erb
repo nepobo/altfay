@@ -17,10 +17,10 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
 
     <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
-
+    
     <%= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload' %>
-
+    
     <script type="text/javascript">
       // Rail-ish function to translate a string, according to the Rails locales
       window.t = function t(key) {
@@ -44,25 +44,33 @@
     <%= render "/shared/yandex_metrics" %>
   </head>
 
-  <body class="app-background" data-controller="<%= params[:controller] %>" data-action="<%= params[:action] %>" data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>">
-    <%= render "dashboard/shared/header" %>
-    <%= render "dashboard/shared/top_menu" if current_user %>
+  <body class="app-background dashboard" 
+        data-controller="<%= params[:controller] %>" 
+        data-action="<%= params[:action] %>" 
+        data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
+  >
 
     <div class="wrapper">
-      <% unless Rails.configuration.banner_message.blank? %>
-        <div class="alert alert-icon alert-danger text-center mb-0">
-          <div class="flash alert d-inline">
-            <p class="d-inline"><%= Rails.configuration.banner_message %></p>
-          </div>
+      
+      <%= render 'dashboard/shared/sidebar_menu' if current_user %>
+
+      <!-- Page Content -->
+      <div id="content" >
+        <%= render "dashboard/shared/header" %>
+        <%#= render "dashboard/shared/top_menu" if current_user %>
+                
+        <div class="content-wrapper">
+          <%= render 'dashboard/shared/breadcrumbs' %>
+        
+          <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
+
+          <%= yield %>
+        
         </div>
-      <% end %>
-
-      <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
-
-      <%= yield %>
-
+        
+        <%= render "dashboard/shared/footer" %>
     </div>
 
-    <%= render "dashboard/shared/footer" %>
+    <%= yield :footer_javascripts %>
   </body>
 </html>

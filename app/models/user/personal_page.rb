@@ -3,7 +3,7 @@
 class User::PersonalPage < ApplicationRecord
   self.table_name = "user_personal_pages"
   
-  RESERVED_DOMAINS = %w(www app help admin)
+  RESERVED_DOMAINS = %w(www app help admin media online)
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   

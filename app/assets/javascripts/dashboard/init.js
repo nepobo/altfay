@@ -7,6 +7,15 @@ $(document).on('turbolinks:load', function(){
     })
   };
   
+  $('#sidebarCollapse').on('click', function () {
+      $('#sidebar').toggleClass('active');
+  });
+  
+  //$(".alert" ).fadeOut(10000);
+  $(".alert").delay(3000).slideUp(500, function(){
+     $(".alert").alert('close');
+  });
+  
   $('select.multiselect').selectpicker();
   
   $.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {

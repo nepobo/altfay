@@ -16,6 +16,7 @@ class User < ApplicationRecord
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
   has_many :documents, class_name: User::Document, dependent: :destroy
+  has_many :videos, class_name: User::Video, dependent: :destroy
   has_many :articles, class_name: User::Article, dependent: :destroy
   has_many :pupil_subscriptions, class_name: Subscription,
                                  foreign_key: :tutor_id, 
@@ -26,6 +27,7 @@ class User < ApplicationRecord
   has_many :invitations, class_name: Invitation,
                          foreign_key: :tutor_id,
                          dependent: :destroy
+  has_many :incoming_invitations, class_name: Invitation, dependent: :destroy                                            
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
@@ -217,40 +219,45 @@ class User < ApplicationRecord
   
   def add_subscriber(user)
     return unless tutor?
-    return if pupil_subscriptions.find_by_user_id(user.id).present?
+    return if self == user
+    return if has_subscriber?(user)
     pupil_subscriptions.create(user_id: user.id)
   end
   
+  def has_subscriber?(user)
+    pupil_subscriptions.find_by_user_id(user.id).present?
+  end  
+  
   def approve_invitation(invitation)
-    invitation.tutor.add_subscriber(self)
+    subscription = invitation.tutor.add_subscriber(self)
     invitation.update_attributes(approved_at: Time.current, user_id: self.id)
   end  
-
+  
   private
   
-  def sanitize_phone
-    return unless phone
-    self.phone.gsub!(/\s+/, "")
-  end
+    def sanitize_phone
+      return unless phone
+      self.phone.gsub!(/\s+/, "")
+    end
   
-  def set_phone_e164
-    cphone = Phonelib.parse(self.phone)
-    update_attributes(phone_e164: cphone.e164, phone_verified: false)
-    SmsService.new({ user: self, action_type: "activate_account" }).perform
-  end
+    def set_phone_e164
+      cphone = Phonelib.parse(self.phone)
+      update_attributes(phone_e164: cphone.e164, phone_verified: false)
+      SmsService.new({ user: self, action_type: "activate_account" }).perform
+    end
 
-  def create_reset_activation_digest(token)
-    # Create the digest and persist it.
-    self.activation_digest = User.digest(token)
-    save
-    token
-  end
+    def create_reset_activation_digest(token)
+      # Create the digest and persist it.
+      self.activation_digest = User.digest(token)
+      save
+      token
+    end
   
-  def phone_uniqueness
-    cphone = Phonelib.parse(self.phone)
-    return unless cphone.valid?
-    users_scope = User.where(phone_e164: cphone.e164)
-    users_scope = users_scope.where.not(id: self.id) unless new_record?
-    errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
-  end
+    def phone_uniqueness
+      cphone = Phonelib.parse(self.phone)
+      return unless cphone.valid?
+      users_scope = User.where(phone_e164: cphone.e164)
+      users_scope = users_scope.where.not(id: self.id) unless new_record?
+      errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
+    end
 end

@@ -1,9 +1,9 @@
 <div class="documents pb-5">
-  <div class="container pt-6">
+  <div class="container-fluid pt-6">
 
     <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.title"), search: true %>
     <div class="row">
-      <div class="col-md-12 mb-4">
+      <div class="col-md-12 mb-4 text-right">
         <%= link_to t("invitation.invite_btn_title"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#inviteModal"} %>  
       </div>  
     </div>
@@ -18,6 +18,7 @@
                   <th><%= t("subscription.phone") %></th>
                   <th><%= t("subscription.email") %></th>
                   <th><%= t("subscription.access_level") %></th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody id="subscriptions-table">

@@ -77,4 +77,7 @@ Rails.application.configure do
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
   
   config.host = "altfay.local"
+  
+  config.media_server_url = "http://localhost:4000/"
+  config.media_server_upload_endpoint = "http://localhost:4000/files/"
 end

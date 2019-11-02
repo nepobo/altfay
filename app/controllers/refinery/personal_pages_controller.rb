@@ -20,14 +20,23 @@ class Refinery::PersonalPagesController < ApplicationController
   end  
   
   def documents
-    @documents = if current_user
-      #TODO here we have to show documents with access level lower 
-      # then access level of current user. put this finder into model
-      personal_page.owner.documents.where(access_level: 0)
-    else   
-      personal_page.owner.documents.where(access_level: 0)
-    end  
+    @documents = personal_page.owner.documents.free
   end
+  
+  def videos
+    @videos = personal_page.owner.videos.free
+  end
+  
+  def video
+    @video = personal_page.owner.videos.free.find_by_id params[:id]
+    unless @video 
+      flash[:alert] = I18n.t("video.errors.unable_to_find_video")
+      redirect_to refinery_personal_page_videos_path
+      return
+    end
+    @time_stamp = @video.time_stamps.find_by_id(params[:ts]) if params.key?(:ts)
+    @url = @time_stamp.present? ? @time_stamp.url : @video.url
+  end  
   
   def schedule
     @schedule_items = find_schedule_items

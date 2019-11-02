@@ -17,9 +17,9 @@
              <table class="table table-striped  table-responsive text-left">
                <thead>
                  <tr class="first last">
-                   <th><%= t("document.table.title") %></th>
-                   <th><%= t("document.table.description") %></th>
-                   <th class="text-center"><i class="icon-settings"></i></th>
+                   <th><%#= t("document.table.title") %></th>
+                   <th><%#= t("document.table.description") %></th>
+                   <th></th>
                  </tr>
                </thead>
                <tbody>
@@ -27,7 +27,7 @@
                     <tr>
                       <td><%= document.title %></td>
                       <td><%= document.description %></td>
-                      <td class="text-center">
+                      <td class="pull-right">
                         <%= link_to t("download"), document.attachment.url, class: "btn btn-color btn-sm", target: "_blank" %>
                       </td>
                     </tr>

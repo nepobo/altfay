@@ -15,6 +15,10 @@ jQuery(document).ready(function () {
     //  pageDots: true
       //draggable: '>1'
     //});
+    
+  $("#video").on('contextmenu', function(e) {
+    e.preventDefault();
+  });
 
     jQuery('body').css('overflowY','hidden');
     jQuery.waitForImages.hasImgProperties = ['background','backgroundImage'];

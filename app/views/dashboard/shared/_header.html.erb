@@ -1,47 +1,35 @@
 <div class="header py-4">
-	<div class="container">
+	<div class="container-fluid">
 		<div class="d-flex">
-			<%= link_to refinery.root_path, class: "header-brand" do %>
-				<%= t('altfay') %> 
-			<% end %>
-
+			<button type="button" id="sidebarCollapse" class="btn btn-default">
+				<i class="fas fa-align-left"></i>
+			</button>
+			
 			<div class="d-flex ml-auto">
-				<% if current_user  %>
-					<div class="dropdown">
-						<a href="#" class="nav-link pr-0" data-toggle="dropdown">
-							<span id="user-avatar" class="avatar d-none"><%= current_user.name %></span>
-							<%= image_tag(current_user.avatar.thumb.url, id: "user-image", class: "avatar") %>
-							<span class="ml-2 d-none d-lg-block">
-								<span class="text-default username"><%= current_user.name %></span>
-							</span>
-						</a>
-						<div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow" x-placement="bottom-end">
-							<%= link_to dashboard_edit_user_path(current_user), class: "dropdown-item" do %>
-								<i class="dropdown-icon fas fa-cog"></i> <%= t("header.dropdown.settings") %>
+				<div class="dropdown">
+					<a href="#" class="nav-link pr-0" data-toggle="dropdown">
+						<span id="user-avatar" class="avatar d-none"><%= current_user.name %></span>
+						<%= image_tag(current_user.avatar.thumb.url, id: "user-image", class: "avatar") %>
+						<span class="ml-2 d-none d-lg-block">
+							<span class="text-default username"><%= current_user.name %></span>
+						</span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow" x-placement="bottom-end">
+						<%= link_to dashboard_edit_user_path(current_user), class: "dropdown-item" do %>
+							<i class="dropdown-icon fas fa-cog"></i> <%= t("header.dropdown.settings") %>
+						<% end %>
+						<% if current_user.has_role? :admin %>
+							<%= link_to "/admin", class: "dropdown-item" do %>
+								<i class="dropdown-icon fas fa-users-cog"></i> <%= t("header.dropdown.admin_dashboard") %>
 							<% end %>
-							<% if current_user.has_role? :admin %>
-								<%= link_to "/admin", class: "dropdown-item" do %>
-									<i class="dropdown-icon fas fa-users-cog"></i> <%= t("header.dropdown.admin_dashboard") %>
-								<% end %>
-							<% end %>
-							<div class="dropdown-divider"></div>
-							<%= link_to dashboard_logout_path, class: "dropdown-item" do %>
-								<i class="dropdown-icon fas fa-sign-out-alt"></i> <%= t("header.dropdown.signout") %>
-							<% end %>
-						</div>
+						<% end %>
+						<div class="dropdown-divider"></div>
+						<%= link_to dashboard_logout_path, class: "dropdown-item" do %>
+							<i class="dropdown-icon fas fa-sign-out-alt"></i> <%= t("header.dropdown.signout") %>
+						<% end %>
 					</div>
-        <% else %>
-          <%= link_to t("login"), dashboard_login_path, :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button"%>
-          <% if allow_user_signup? %>
-            <%= link_to t("signup.title"), dashboard_signup_path, :class => "btn btn-pill btn-outline-primary mx-2 sign-in-button" %>
-          <% end %>
-
-          <%= render "dashboard/shared/modals/login_modal" %>
-        <% end %>
+				</div>
       </div>
-			<a href="#" class="header-toggler d-lg-none ml-3 ml-lg-0" data-toggle="collapse" data-target="#headerMenuCollapse">
-        <span class="header-toggler-icon"></span>
-      </a>
     </div>
   </div>
 </div>

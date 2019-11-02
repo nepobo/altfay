@@ -5,6 +5,8 @@ class Dashboard::SessionsController < DashboardController
   skip_before_action :ensure_user_activated?, only: [:new, :destroy]
   skip_before_action :ensure_user_logged_in
   before_action :ensure_unauthenticated, only: :new
+  
+  layout "login"
 
   def new
   end  

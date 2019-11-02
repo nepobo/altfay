@@ -46,6 +46,20 @@
               <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
             <% end %>
           </li>
+          <% if current_user.tutor? %>
+            <li class="nav-item">
+              <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
+                <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
+              <% end %>
+            </li>
+          <% end %>
+          <% if current_user.pupil? %>
+            <li class="nav-item">
+              <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
+                <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
+              <% end %>
+            </li>
+          <% end %>    
           <% if policy(User::Article).index? %>
             <li class="nav-item">
               <%= active_link_to dashboard_articles_path, class: "nav-link" do %>

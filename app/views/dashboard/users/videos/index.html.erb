@@ -1,0 +1,18 @@
+<div class="documents pb-5">
+  <div class="container-fluid pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("video.videos"), search: true %>
+    <% if policy(User::Video.new).create? %>
+      <div class="row">
+        <div class="col-md-12 text-right mb-3">
+          <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
+        </div>  
+      </div>
+    <% end %>    
+    <div class="row">
+      <div class="col-12" id="videos">
+        <%= render "list", videos: @videos %>
+      </div>
+    </div>
+  </div>
+</div>

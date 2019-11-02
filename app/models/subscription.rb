@@ -1,5 +1,5 @@
-class Subscription < ApplicationRecord
-  belongs_to :pupil, class_name: 'User', foreign_key: :user_id
+class Subscription < ApplicationRecord  
+  belongs_to :pupil, class_name: 'User', foreign_key: :user_id, required: false
   belongs_to :tutor, class_name: 'User', foreign_key: :tutor_id
   
   validates :access_level, numericality: { only_integer: true }

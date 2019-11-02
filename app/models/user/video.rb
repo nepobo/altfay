@@ -1,0 +1,100 @@
+class User::Video < ApplicationRecord
+  self.table_name = "user_videos"
+  
+  attr_accessor :file
+  
+  enum status: [ :uploaded, :transcoding, :ready, :failed ]
+  
+  belongs_to :owner, class_name: User, foreign_key: :user_id
+  has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
+  
+  before_save :set_file_uid, if: :file_url_change_to_be_saved
+  before_destroy :destroy_video_on_media_server
+  after_save :update_default_time_stamp, if: :saved_change_to_title
+  after_create :create_default_time_stamp
+  after_create :transcode_video
+    
+  validates :title, presence: true
+  validates :access_level, numericality: { only_integer: true }
+  validates_inclusion_of :access_level, in: 0..10
+  validates :description, length: { maximum: 500 }
+  validate :file_presence
+  
+  scope :ordered, -> { order(created_at: :desc) }
+  scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
+  scope :free, -> { where(access_level: 0) }    
+                                             
+  def self.accessible_for(user)
+    return none unless user.tutor_subscriptions.any?
+    sql = user.tutor_subscriptions.map do |subscription|
+      "user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level}"
+    end
+    sql.join(' OR ')
+    where(sql).where(status: "ready")
+  end
+  
+  def self.find_by_time_stamp_title(title)
+     joins(:time_stamps).
+      where("user_video_time_stamps.title ILIKE ?", "%#{title}%").group("user_videos.id").ordered
+  end  
+  
+  def to_param
+    id
+  end
+  
+  def url
+    [app_config.media_server_url, "videos/", self.file_uid].join
+  end
+  
+  def image_url
+    [app_config.media_server_url, "videos/", self.file_uid, "/get_image"].join
+  end
+  
+  def ready?
+    status == "ready"
+  end
+  
+  def failed?
+    status == "failed"
+  end
+  
+  def transcoding?
+    ["uploaded", "transcoding"].include?(status)
+  end    
+    
+  private 
+  
+   def file_presence
+     unless file_url.present? && file_orig_name.present?
+       errors.add :file, I18n.t("video.errors.file_cant_be_blank")
+     end   
+   end  
+  
+   def set_file_uid                                            
+     self.file_uid = self.file_url.gsub(app_config.media_server_upload_endpoint, "")
+   rescue => e  
+     logger.error(e.inspect)  
+   end
+  
+   def create_default_time_stamp
+     time_stamps.create(title: self.title, default: true)
+   end
+  
+   def destroy_video_on_media_server
+     unless Media::DestroyVideo.new(self).perform
+       errors.add :base, I18n.t("video.errors.unable_to_destroy")
+       throw(:abort) 
+     end   
+   end
+   
+   def transcode_video
+     transcoding!
+     Media::TranscodeVideo.new(self).perform
+   end   
+  
+   def update_default_time_stamp
+     ts = time_stamps.default.first
+     return unless ts
+     ts.update_attributes(title: self.title)
+   end   
+end

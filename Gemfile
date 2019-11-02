@@ -68,6 +68,7 @@ gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
 gem 'bootstrap4-datetime-picker-rails'
 gem 'recurring_select'
+gem 'loaf'
 
 gem 'browser-timezone-rails'
 
@@ -123,6 +124,9 @@ gem 'phonelib'
 
 #authorization
 gem "pundit"
+
+#gem 'shrine', '~> 2.9'
+#gem 'shrine-tus', '~> 1.2'
 
 group :test do
   # Include Rspec and other testing utilities.

@@ -8,6 +8,15 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+      video:
+        title: Название
+        file: Файл
+        access_level: Уровень доступа
+        description: Описание
+      time_stamp:
+        title: Название
+        time_from: Время начала 
+        time_to: Время конец  
       article:
         title: Заголовок
         content: Содержание
@@ -25,6 +34,15 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+      video:
+        title: Название
+        file: Файл
+        access_level: Уровень доступа
+        description: Описание
+      time_stamp:
+        title: Название
+        time_from: Время начала (минуты, секунды)
+        time_to: Время конец (минуты, секунды)
       article:
         title: Заголовок
         content: Содержание
@@ -67,6 +85,10 @@ ru:
       document:
         title: Название
         attachment: Файл
+      video:
+        title: Название
+        description: Описание
+        file: Файл
       article:
         title: Заголовок
         content: Содержание
@@ -99,6 +121,7 @@ ru:
   yes: Да
   no: Нет
   search: Поиск...
+  view: Смотреть
   not_authorized: Вы не авторизованы для выполнения этого действия
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
@@ -170,6 +193,7 @@ ru:
       pages: Страницы
       personal_page: Персональная страница
       documents: Документы
+      videos: Видео
   home_room: Домашняя комната
   default_meeting: "Конференция %{name}"
   info_update_success: Информация успешно обновлена.
@@ -341,6 +365,9 @@ ru:
   create: Создать
   edit: Редактировать
   destroy: Удалить
+  approve: Принять
+  refuse: Отклонить
+  unsubscribe: Удалить подписку
   verify:
     accept: Подтвердить
     activated: Профиль подтвержден!
@@ -400,7 +427,7 @@ ru:
   document:
     documents: Документы
     no_matched_documents: Не удалось найти документы
-    no_user_documents: У Вас сейчас нет документов
+    no_user_documents: Документы не найдены
     new_document_title: Создать документ
     edit_document_title: Изменить документ
     create_document_success: Документ успешно создан
@@ -416,6 +443,50 @@ ru:
       attachment: Файл
       description: Описание
       tutor: Тренер
+  video:
+    videos: Видео
+    no_user_videos: Видео не найдены
+    new_video_title: Добавить видео
+    edit_video_title: Изменить видео
+    create_video_success: Видео успешно добавлено
+    create_video_error: При добавлении видео произошла ошибка
+    update_video_success: Видео успешно изменено
+    update_video_error: При изменении видео произошла ошибка
+    destroy_video_success: Видео успешно удалено
+    destroy_video_error: При удалении видео произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить видео?
+    browser_warning_text: Внимание! Ваш браузер не поддерживает загрузку видео на данной странице.
+    title: Название
+    access_level: Уровень доступа
+    attachment: Файл
+    description: Описание
+    tutor: Тренер
+    time_stamps_count: Временные метки
+    status: Статус
+    created_at: Добавлено
+    video_transcoding_failed: Ошибка при обработке видео.
+    video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.
+    from_begining: C начала 
+    errors:
+      file_cant_be_blank: не может быть пустым
+      unable_to_upload: Возникли проблемы при загрузке видео
+      unable_to_destroy: Невозможно удалить видео
+      unable_to_find_video: Видео не найдено
+    time_stamps:
+      time_stamps: Временные метки
+      title: Название
+      time_from: Время начала
+      time_to: Время конец
+      new_time_stamp_title: Новая метка
+      edit_time_stamp_title: Редакировать метку
+      no_time_stamps: Временные метки не найдены
+      create_success: Метка успешно создана
+      create_error: При создании метки произошла ошибка
+      update_success: Метка успешно изменена
+      update_error: При изменении метки проиошла ошибка
+      destroy_success: Метка успешно удалена
+      destroy_error: При удалении метки произошла ошибка
+      destroy_confirm_text: Вы действительно хотите удалить метку?      
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции
@@ -469,13 +540,16 @@ ru:
     publish: Опубликовать
     unpublish: Снять с публикации
   tutor:
+    tutor: Тренер
     tutors: Тренеры
+    personal_page: Страница тренера
     name: Имя
     occupations: Направления
-    no_tutors: Вы еще не подписаны ни на одного тренера
+    no_tutors: Подписки не найдены
     no_tutors_found: Тренеры с именем `%{search}` не найдены
   subscription:
     title: Подписчики
+    pupil_title: Подписки
     name: Имя
     phone: Номер телефона
     email: Email
@@ -483,7 +557,16 @@ ru:
     no_subscriptions: У Вас нет подписчиков
     no_subscriptions_found: Подписчики по имени `%{search}` не найдены
     update_access_level_error: Ошибка при изменении уровня доступа
+    destroy_confirm_text: Вы действительно хотите удалить %{name}?
+    destroy_success: "%{name} удалён из ваших подписчиков"
+    destroy_error: Ошибка при удалении %{name}
+    create_success: Приглашение успешно отправлено
+    create_error: При отправке приглашения произошла ошибка
+    unsubscribe_success: Подписка успешно удалена
+    unsubscribe_error: Невозможно удалить подписку
+    unsubscribe_confirm_text: Вы действительно хотите удалить подписку?
   invitation:
+    created_at: Дата
     invite_btn_title: Пригласить подписчика
     title: Пригласить
     invite_help_text: Введите номер телефона
@@ -492,6 +575,13 @@ ru:
     sms_text: "%{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение"
     was_successfully_approved: Вы успешно подписаны на тренера %{tutor_name}
     unable_to_find_invitation: Приглашение не найдено или оно не активно
+    refuse_confirm_text: Вы уверены что хотите отклонить приглашение?
+    approve_success: Приглашение принято
+    approve_error: Невозможно принять приглашение
+    new_invitations: Приглашения от тренеров
+    invalid_phone: Некорректный номер телефона
+    user_is_already_invited: Вы уже отправляли приглашение на данный номер
+    user_is_already_subscribed: Данный пользователь уже является вашим подписчиком
     show:
       title: Вы получили приглашение от %{tutor_name}
       approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}
@@ -543,9 +633,17 @@ ru:
         documents: Документы
         articles: Статьи
         contact: Контакты
+        videos: Видео
+      subscription_slogan: Хотите заниматься с тренером?
+      subscribe_button: Подписаться
       no_articles: У данного тренера ещё нет статей
       no_documents: К сожалению, доступных документов не найдено
+      no_videos: К сожалению, доступных видео файлов не найдено
       occupations_title: Специалист в области
+      subscription:
+        warning_modal_title: Вы не авторизованы
+        warning_modal_text: Войдите или зарегистрируйтесь, чтобы подписаться на тренера
+        success_modal_title: Вы успешно подписались на тренера
   date:
     abbr_day_names:
     - Вс

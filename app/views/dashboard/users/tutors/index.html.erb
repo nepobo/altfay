@@ -1,7 +1,10 @@
 <div class="documents pb-5">
-  <div class="container pt-6">
+  <div class="container-fluid pt-6">
 
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("tutor.tutors"), search: true %>
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.pupil_title"), search: true %>
+    <% if @invitations.any? %>
+      <%= render "invitations", invitations: @invitations %>
+    <% end %>
     <div class="row">
       <div class="col-12">
         <div class="card">
@@ -9,7 +12,7 @@
             <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
               <thead>
                 <tr>
-                  <th><%= t("tutor.name") %></th>
+                  <th><%= t("tutor.tutor") %></th>
                   <th><%= t("tutor.occupations") %></th>
                   <th></th>
                 </tr>

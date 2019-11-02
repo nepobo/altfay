@@ -72,16 +72,25 @@ Rails.application.routes.draw do
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
             
       resources :documents
+      resources :videos do 
+        resources :time_stamps
+      end
+      resources :pupil_videos, only: [:index, :show]
       resources :articles do 
         member do 
           put :publish, as: :publish
           put :unpublish, as: :unpublish
         end  
       end
-      resources :tutors, only: :index  
+      resources :tutors, only: :index do 
+        member do
+          post :subscribe
+          delete :unsubscribe
+        end
+      end  
     end
     
-    resources :subscriptions, only: :index do 
+    resources :subscriptions, only: [:index, :destroy] do 
       member do
         put :update_access_level, as: :update_access_level
       end
@@ -91,7 +100,12 @@ Rails.application.routes.draw do
     #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
     #get '/auth/failure', to: 'sessions#omniauth_fail'
     
-    resources :invitations, only: [:show, :create]
+    resources :invitations, only: [:show, :create] do 
+      member do 
+        post :approve
+        post :refuse
+      end  
+    end  
 
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
@@ -128,6 +142,16 @@ Rails.application.routes.draw do
         
     root to: 'main#index', as: :root
   end
+  
+  namespace :api, :defaults => {:format => :json} do
+     namespace :v1 do
+       resources :videos do
+         member do 
+           post :update_transcoding_status
+         end 
+       end 
+     end
+  end
       
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
@@ -143,6 +167,8 @@ Rails.application.routes.draw do
       get "articles", to: "personal_pages#articles", as: "refinery_personal_page_articles"
       get "articles/:slug", to: "personal_pages#article", as: "refinery_personal_page_article"
       get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
+      get "videos", to: "personal_pages#videos", as: "refinery_personal_page_videos"
+      get "videos/:id", to: "personal_pages#video", as: "refinery_personal_page_video"
       get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
     end  
   end 

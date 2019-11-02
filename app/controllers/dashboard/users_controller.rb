@@ -70,6 +70,8 @@ class Dashboard::UsersController < DashboardController
       current_user.update_attributes(accepted_terms: true)
       login(current_user)
     end
+    
+    render layout: "login"
   end
 
   private

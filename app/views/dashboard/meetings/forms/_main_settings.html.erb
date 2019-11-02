@@ -6,7 +6,11 @@
             
       <% if @meeting.start_time.present? %>
         <dt><%= t("meeting.start_time") %></dt>
-        <dd><%= l(@meeting.start_time, format: :long) %>, <%= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
+        <dd>
+          <%= l(params[:date].try(:to_date) || @meeting.start_time.to_date, format: :long) %>
+          , <%= @meeting.start_time.strftime("%H:%M") %>
+          <%= ActiveSupport::TimeZone[@meeting.time_zone] %>
+        </dd>
       <% end %>
       
       <!--      
