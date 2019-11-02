@@ -1,4 +1,4 @@
-<% user = personal_page.try(:owner) %>
+<% tutor = personal_page.try(:owner) %>
 
 <div class="slogan margin-bottom70">
   <div class="pattern-overlay">
@@ -6,12 +6,21 @@
           <div class="row">
               <div class="slogan-content">
                   <div class="col-lg-9 col-md-9">
-                     <h2 class="slogan-title">Для участия в семинаре, перейдите по ссылке</h2>
+                     <h2 class="slogan-title"><%= tutor.full_name %><%#= t("frontend.personal_page.subscription_slogan") %></h2>
                   </div>
                   <div class="col-lg-3 col-md-3">
-                      <div class="get-started">
-                        <%= link_to "Присоединиться", "#", class: "btn-special btn-grey pull-right" %>
-                      </div>
+                      <% unless tutor.has_subscriber?(current_user) || tutor == current_user %>
+                        <div class="get-started">
+                          <%= link_to t("frontend.personal_page.subscribe_button"),
+                                      main_app.subscribe_dashboard_tutor_path(tutor.id), 
+                                      method: :post, 
+                                      remote: true, 
+                                      data: {turbolinks: false},
+                                      class: "btn-special btn-grey pull-right",
+                                      id: "subscribeBtn"
+                          %>
+                        </div>
+                      <% end %>
                   </div>
                   <div class="clearfix"></div>
               </div>
@@ -28,7 +37,7 @@
                 <div class="team-member">
                     <div class="team-member-holder">
                         <div class="team-member-image">
-                            <%= image_tag personal_page.user_avatar.thumb.url, alt: user.name %>
+                            <%= image_tag personal_page.user_avatar.thumb.url, alt: tutor.name %>
                             <!--<div class="team-member-links">
                                 <div class="team-member-links-list">
                                     <a target="_blank" class="facebook team-member-links-item" href="#"><i class="fa fa-facebook"></i></a>
@@ -43,13 +52,13 @@
             <!-- Left Section End -->
             <!-- welcome Section Start -->
             <div class="welcome col-lg-8 col-md-8 col-sm-8 col-xs-12">
-                <h2 class="shorter"><%= user.full_name %></h2>
-                <h4><%= t("frontend.personal_page.occupations_title") %>: <span class="color"><%= occupations(user) %></span></h4>
-                <!--<div class="star-divider star-divider-small">
+                <!--<h2 class="shorter"><%#= tutor.full_name %></h2>-->
+                <h4><%= t("frontend.personal_page.occupations_title") %>: <span class="color"><%= occupations(tutor) %></span></h4>
+                <div class="star-divider star-divider-small">
                     <div class="star-divider-icon">
                         <i class=" fa fa-star"></i>
                     </div>
-                </div>-->
+                </div>
                 <div>
                   <%= raw personal_page.short_description %>
                 </div>  
@@ -58,19 +67,21 @@
     </div>
 </div>
 
-<!--<div class="star">
-  <div class="container">
-      <div class="row text-center">
-          <div class="col-md-6 col-md-offset-3">
-              <div class="star-divider margin-topminus30">
-                  <div class="star-divider-icon">
-                      <i class=" fa fa-star"></i>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </div>
-</div> -->              
+<% if personal_page.description.present? %>
+  <div class="star">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="star-divider margin-topminus30">
+                    <div class="star-divider-icon">
+                        <i class=" fa fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div> 
+<% end %>  
 
 <div class="container">
   <div class="row margin-bottom60">

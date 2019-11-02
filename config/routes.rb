@@ -82,10 +82,15 @@ Rails.application.routes.draw do
           put :unpublish, as: :unpublish
         end  
       end
-      resources :tutors, only: :index  
+      resources :tutors, only: :index do 
+        member do
+          post :subscribe
+          delete :unsubscribe
+        end
+      end  
     end
     
-    resources :subscriptions, only: :index do 
+    resources :subscriptions, only: [:index, :destroy] do 
       member do
         put :update_access_level, as: :update_access_level
       end
@@ -95,7 +100,12 @@ Rails.application.routes.draw do
     #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
     #get '/auth/failure', to: 'sessions#omniauth_fail'
     
-    resources :invitations, only: [:show, :create]
+    resources :invitations, only: [:show, :create] do 
+      member do 
+        post :approve
+        post :refuse
+      end  
+    end  
 
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do

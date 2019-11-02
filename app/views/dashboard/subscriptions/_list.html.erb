@@ -26,8 +26,9 @@
           <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control", style: "width: 70px;" } %>
         <% end %>  
       </td>
-      <td class="text-left">
-      </td>
+      <td class="text-right">
+        <%= link_to t("destroy"), dashboard_subscription_path(subscription), method: :delete, data: { confirm: t("subscription.destroy_confirm_text", name: subscription.pupil.full_name) }, class: "btn btn-sm btn-danger"  %>
+      </td>  
     </tr>
   <% end %>
 <% end %>

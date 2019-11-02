@@ -1,0 +1,17 @@
+<% unless current_user.present? && @subscription.present? %>
+  swal({
+    title: "<%= t("frontend.personal_page.subscription.warning_modal_title") %>",
+    text: "<%= t("frontend.personal_page.subscription.warning_modal_text") %>",
+    type: "warning",
+    confirmButtonClass: "btn btn-color"
+  })
+<% end %>
+
+<% if @subscription.present? %>
+  swal({
+    title: "<%= t("frontend.personal_page.subscription.success_modal_title") %>",
+    type: "success",
+    confirmButtonClass: "btn btn-color"
+  });
+  $("#subscribeBtn").remove();
+<% end %>  

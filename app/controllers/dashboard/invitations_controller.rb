@@ -1,4 +1,5 @@
 class Dashboard::InvitationsController < DashboardController
+  before_action :find_pupil_invitation, only: [:approve, :refuse]
   skip_before_action :ensure_user_logged_in, only: :show
 
   def show
@@ -16,20 +17,36 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def create
-    invitation = current_user.invitations.new(invitation_params)
-    if invitation.save && invitation.send_invitation
+    invitation_service = InviteUser.new(current_user, invitation_params[:phone])
+    if invitation_service.perform
       flash[:success] = I18n.t("invitation.create_invitation_success")
     else
-      flash[:alert] = I18n.t("invitation.create_invitation_error")
+      flash[:alert] = invitation_service.error_message 
     end   
     redirect_back(fallback_location: dashboard_subscriptions_path)
   end
   
+  def approve
+    if @invitation && @invitation.approve
+      flash[:success] = I18n.t("invitation.approve_success")
+    else
+      flash[:alert] = I18n.t("invitation.approve_error")
+    end
+    redirect_back(fallback_location: dashboard_tutors_path)
+  end
+  
+  def refuse
+    @invitation.refuse
+    redirect_back(fallback_location: dashboard_tutors_path)
+  end  
+  
   protected
-  
-  
-  def invitation_params
-    params.require(:invitation).permit(:phone)
-	end    
-  
+    
+    def invitation_params
+      params.require(:invitation).permit(:phone)
+	  end
+    
+    def find_pupil_invitation
+      @invitation = Invitation.where(user_id: current_user.id).first
+    end
 end

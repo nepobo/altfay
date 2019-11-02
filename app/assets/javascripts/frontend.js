@@ -10,13 +10,15 @@
 // Read Sprockets README (https://github.com/rails/sprockets#sprockets-directives) for details
 // about supported directives.
 //
-//= require rails-ujs
+// require rails-ujs
 //= require frontend/jquery.min
 //= require frontend/jquery-migrate-1.0.0
 //= require frontend/jquery-ui
 //= require frontend/bootstrap
 //= require frontend/jquery.parallax
 //= require frontend/jquery.wait
+//= require jquery_ujs
+//= require sweetalert
 //= require frontend/fappear 
 //= require frontend/modernizr-2.6.2.min
 //= require frontend/jquery.bxslider.min

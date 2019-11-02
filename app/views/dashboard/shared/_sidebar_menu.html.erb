@@ -19,7 +19,7 @@
     <% if policy(User::Tutor).index? %>
       <li>
         <%= active_link_to dashboard_tutors_path, class: "nav-link" do %>
-          <i class="fe fe-users"></i> <%= t("tutor.tutors") %>
+          <i class="fe fe-users"></i> <%= t("subscription.pupil_title") %>
         <% end %>
       </li>
     <% end %>

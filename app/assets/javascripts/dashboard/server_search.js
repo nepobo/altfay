@@ -3,7 +3,7 @@ $(document).on('turbolinks:load', function(){
   var action = $("body").data('action');
 
   if(controller == "dashboard/users/articles" && action == "index" ||
-     controller == "dashboard/users/subscriptions" && action == "index" || 
+     controller == "dashboard/subscriptions" && action == "index" || 
      controller == "dashboard/users/tutors" && action == "index" ||
      controller == "dashboard/users/videos" && action == "index" ||
      controller == "dashboard/users/time_stamps" && action == "index" ||
