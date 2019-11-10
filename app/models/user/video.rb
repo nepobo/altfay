@@ -12,7 +12,7 @@ class User::Video < ApplicationRecord
   before_destroy :destroy_video_on_media_server
   after_save :update_default_time_stamp, if: :saved_change_to_title
   after_create :create_default_time_stamp
-  after_create :transcode_video
+  after_create :create_video_on_media_server
     
   validates :title, presence: true
   validates :access_level, numericality: { only_integer: true }
@@ -87,9 +87,9 @@ class User::Video < ApplicationRecord
      end   
    end
    
-   def transcode_video
+   def create_video_on_media_server
      transcoding!
-     Media::TranscodeVideo.new(self).perform
+     Media::CreateVideo.new(self).perform
    end   
   
    def update_default_time_stamp
