@@ -34,7 +34,7 @@ Refinery::Images.configure do |config|
 
   config.dragonfly_name = :refinery_images
   # config.dragonfly_verify_urls = true
-  # config.dragonfly_secret = "838050b9d36ddb4d29ecbc8b9d33560e7aa486091afc5c1e"
+  config.dragonfly_secret = ENV["DRAGONFLY_SECRET"]
   # config.dragonfly_url_host = ""
   # config.dragonfly_datastore_root_path = "/home/ivan/projects/fay/public/system/refinery/images"
   # config.dragonfly_url_format = "/system/refinery/images/:job/:basename.:ext"
