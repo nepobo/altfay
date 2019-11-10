@@ -126,7 +126,6 @@ $(document).on('turbolinks:load', function(){
           //submitBtn.removeAttribute("disabled");
           $("input[name='video[file_orig_name]']").val(upload.file.name);
           $("input[name='video[file_url]']").val(upload.url);
-          $("input[name='video[file_size]']").val(upload.file.size);
           $("input[name='video[file_type]']").val(upload.file.type);
           //console.log(upload);
           reset();
