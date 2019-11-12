@@ -7,6 +7,8 @@ $(document).on('turbolinks:load', function(){
     })
   };
   
+  $('#sidebar-menu').metisMenu();
+  
   $('#sidebarCollapse').on('click', function () {
       $('#sidebar').toggleClass('active');
   });

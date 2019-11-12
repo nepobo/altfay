@@ -5,67 +5,69 @@
     <% end %>
   </div>
 
-  <ul class="list-unstyled components">
+  <ul class="list-unstyled components" id="sidebar-menu">
     <li>
-      <%= active_link_to dashboard_meetings_path, class: "nav-link" do %>
+      <%= active_link_to dashboard_meetings_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
         <i class="fe fe-grid"></i> <%= t("header.dropdown.meetings") %>
       <% end %>
     </li>
     <li>
-      <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
+      <%= active_link_to dashboard_recordings_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
         <i class="fe fe-video"></i> <%= t("room.recordings") %>
       <% end %>
     </li>
     <% if policy(User::Tutor).index? %>
       <li>
-        <%= active_link_to dashboard_tutors_path, class: "nav-link" do %>
+        <%= active_link_to dashboard_tutors_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-users"></i> <%= t("subscription.pupil_title") %>
         <% end %>
       </li>
     <% end %>
     <% if policy(Subscription).index? %>
       <li>
-        <%= active_link_to dashboard_subscriptions_path, class: "nav-link" do %>
+        <%= active_link_to dashboard_subscriptions_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-users"></i> <%= t("subscription.title") %>
         <% end %>
       </li>
     <% end %>
     <% if policy(User::ScheduleItem).index? %>
       <li>
-        <%= active_link_to dashboard_user_schedule_path, class: "nav-link" do %>
+        <%= active_link_to dashboard_user_schedule_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-calendar"></i> <%= t("header.dropdown.schedule") %>
         <% end %>
       </li>
     <% end %>  
     <% if policy(current_user.page).update? %>
       <li>
-        <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link" do %>
+        <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-book"></i> <%= t("header.dropdown.personal_page") %>
         <% end %>
       </li>
     <% end %>  
     <li>
-      <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
+      <%= active_link_to dashboard_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
         <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
       <% end %>
     </li>
     <% if current_user.tutor? %>
       <li>
-        <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
-          <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
-        <% end %>
-      </li>
+        <a href="#" aria-expanded="false" class="has-arrow"><i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %></a>
+        <ul class="second-level">
+          <li><%= active_link_to t("header.dropdown.videos.files"), dashboard_videos_path, class: "nav-link", class_active: 'mm-active',  wrap_tag: :li %></li>
+          <li><%#= active_link_to t("header.dropdown.videos.categories"), "#", class: "nav-link", class_active: 'mm-active',  wrap_tag: :li %></li>
+        </ul> 
+      </li> 
     <% end %>
     <% if current_user.pupil? %>
       <li>
-        <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
+        <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
         <% end %>
       </li>
     <% end %>    
     <% if policy(User::Article).index? %>
       <li>
-        <%= active_link_to dashboard_articles_path, class: "nav-link" do %>
+        <%= active_link_to dashboard_articles_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-edit-3"></i> <%= t("article.articles") %>
         <% end %>
       </li>
