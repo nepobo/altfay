@@ -6,7 +6,11 @@ class User::Video < ApplicationRecord
   enum status: [ :uploaded, :transcoding, :ready, :failed ]
   
   belongs_to :owner, class_name: User, foreign_key: :user_id
-  has_many :time_stamps, class_name: User::Video::TimeStamp, foreign_key: :video_id
+  belongs_to :category, class_name: User::VideoCategory,
+                        foreign_key: :category_id,
+                        required: false
+  has_many :time_stamps, class_name: "User::Video::TimeStamp", 
+                         foreign_key: :video_id
   
   before_save :set_file_uid, if: :file_url_change_to_be_saved
   before_destroy :destroy_video_on_media_server

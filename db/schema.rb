@@ -10,12 +10,12 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20191101151332) do
+ActiveRecord::Schema.define(version: 20191113170117) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
-  create_table "active_admin_comments", id: :serial, force: :cascade do |t|
+  create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
     t.text "body"
     t.string "resource_type"
@@ -109,11 +109,11 @@ ActiveRecord::Schema.define(version: 20191101151332) do
   end
 
   create_table "occupations_users", id: false, force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "occupation_id", null: false
+    t.integer "user_id", null: false
+    t.integer "occupation_id", null: false
   end
 
-  create_table "refinery_authentication_devise_roles", id: :serial, force: :cascade do |t|
+  create_table "refinery_authentication_devise_roles", force: :cascade do |t|
     t.string "title"
   end
 
@@ -124,7 +124,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["user_id", "role_id"], name: "refinery_roles_users_user_id_role_id"
   end
 
-  create_table "refinery_authentication_devise_user_plugins", id: :serial, force: :cascade do |t|
+  create_table "refinery_authentication_devise_user_plugins", force: :cascade do |t|
     t.integer "user_id"
     t.string "name"
     t.integer "position"
@@ -132,7 +132,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["user_id", "name"], name: "refinery_user_plugins_user_id_name", unique: true
   end
 
-  create_table "refinery_authentication_devise_users", id: :serial, force: :cascade do |t|
+  create_table "refinery_authentication_devise_users", force: :cascade do |t|
     t.string "username", null: false
     t.string "email", null: false
     t.string "encrypted_password", null: false
@@ -152,7 +152,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["slug"], name: "index_refinery_authentication_devise_users_on_slug"
   end
 
-  create_table "refinery_blog_categories", id: :serial, force: :cascade do |t|
+  create_table "refinery_blog_categories", force: :cascade do |t|
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string "slug"
@@ -160,7 +160,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["slug"], name: "index_refinery_blog_categories_on_slug"
   end
 
-  create_table "refinery_blog_categories_blog_posts", id: :serial, force: :cascade do |t|
+  create_table "refinery_blog_categories_blog_posts", force: :cascade do |t|
     t.integer "blog_category_id"
     t.integer "blog_post_id"
     t.index ["blog_category_id", "blog_post_id"], name: "index_blog_categories_blog_posts_on_bc_and_bp"
@@ -177,7 +177,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["refinery_blog_category_id"], name: "index_a0315945e6213bbe0610724da0ee2de681b77c31"
   end
 
-  create_table "refinery_blog_comments", id: :serial, force: :cascade do |t|
+  create_table "refinery_blog_comments", force: :cascade do |t|
     t.integer "blog_post_id"
     t.boolean "spam"
     t.string "name"
@@ -204,7 +204,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["refinery_blog_post_id"], name: "index_refinery_blog_post_translations_on_refinery_blog_post_id"
   end
 
-  create_table "refinery_blog_posts", id: :serial, force: :cascade do |t|
+  create_table "refinery_blog_posts", force: :cascade do |t|
     t.string "title"
     t.text "body"
     t.boolean "draft"
@@ -289,7 +289,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["refinery_image_id"], name: "index_refinery_image_translations_on_refinery_image_id"
   end
 
-  create_table "refinery_images", id: :serial, force: :cascade do |t|
+  create_table "refinery_images", force: :cascade do |t|
     t.string "image_mime_type"
     t.string "image_name"
     t.integer "image_size"
@@ -300,7 +300,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.datetime "updated_at"
   end
 
-  create_table "refinery_inquiries_inquiries", id: :serial, force: :cascade do |t|
+  create_table "refinery_inquiries_inquiries", force: :cascade do |t|
     t.string "name"
     t.string "email"
     t.string "phone"
@@ -322,7 +322,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["refinery_page_part_id"], name: "index_refinery_page_part_translations_on_refinery_page_part_id"
   end
 
-  create_table "refinery_page_parts", id: :serial, force: :cascade do |t|
+  create_table "refinery_page_parts", force: :cascade do |t|
     t.integer "refinery_page_id"
     t.string "slug"
     t.integer "position"
@@ -346,7 +346,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["refinery_page_id"], name: "index_refinery_page_translations_on_refinery_page_id"
   end
 
-  create_table "refinery_pages", id: :serial, force: :cascade do |t|
+  create_table "refinery_pages", force: :cascade do |t|
     t.integer "parent_id"
     t.string "path"
     t.boolean "show_in_menu", default: true
@@ -380,7 +380,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["refinery_resource_id"], name: "index_refinery_resource_translations_on_refinery_resource_id"
   end
 
-  create_table "refinery_resources", id: :serial, force: :cascade do |t|
+  create_table "refinery_resources", force: :cascade do |t|
     t.string "file_mime_type"
     t.string "file_name"
     t.integer "file_size"
@@ -390,7 +390,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.datetime "updated_at"
   end
 
-  create_table "refinery_settings", id: :serial, force: :cascade do |t|
+  create_table "refinery_settings", force: :cascade do |t|
     t.string "name"
     t.text "value"
     t.boolean "destroyable", default: true
@@ -404,7 +404,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["name"], name: "index_refinery_settings_on_name"
   end
 
-  create_table "roles", id: :serial, force: :cascade do |t|
+  create_table "roles", force: :cascade do |t|
     t.string "name"
     t.string "resource_type"
     t.integer "resource_id"
@@ -415,7 +415,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
   end
 
-  create_table "rooms", id: :serial, force: :cascade do |t|
+  create_table "rooms", force: :cascade do |t|
     t.integer "user_id"
     t.string "name"
     t.string "uid"
@@ -437,7 +437,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["user_id"], name: "index_rooms_on_user_id"
   end
 
-  create_table "seo_meta", id: :serial, force: :cascade do |t|
+  create_table "seo_meta", force: :cascade do |t|
     t.integer "seo_meta_id"
     t.string "seo_meta_type"
     t.string "browser_title"
@@ -456,7 +456,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.integer "access_level", default: 0
   end
 
-  create_table "taggings", id: :serial, force: :cascade do |t|
+  create_table "taggings", force: :cascade do |t|
     t.integer "tag_id"
     t.string "taggable_type"
     t.integer "taggable_id"
@@ -467,14 +467,14 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
   end
 
-  create_table "tags", id: :serial, force: :cascade do |t|
+  create_table "tags", force: :cascade do |t|
     t.string "name"
     t.integer "taggings_count", default: 0
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.integer "user_id"
+    t.string "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -508,7 +508,7 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["user_id"], name: "index_user_personal_pages_on_user_id"
   end
 
-  create_table "user_pins", id: :serial, force: :cascade do |t|
+  create_table "user_pins", force: :cascade do |t|
     t.integer "user_id"
     t.string "code", limit: 5
     t.datetime "created_at", null: false
@@ -518,12 +518,22 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.index ["user_id"], name: "index_user_pins_on_user_id"
   end
 
-  create_table "user_schedule_items", id: :serial, force: :cascade do |t|
+  create_table "user_schedule_items", force: :cascade do |t|
     t.integer "user_id"
     t.datetime "start_time"
     t.datetime "end_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "user_video_categories", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "ancestry"
+    t.index ["ancestry"], name: "index_user_video_categories_on_ancestry"
+    t.index ["user_id"], name: "index_user_video_categories_on_user_id"
   end
 
   create_table "user_video_time_stamps", force: :cascade do |t|
@@ -552,10 +562,11 @@ ActiveRecord::Schema.define(version: 20191101151332) do
     t.datetime "updated_at", null: false
     t.string "file_uid"
     t.integer "status", default: 0
+    t.integer "category_id"
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 
-  create_table "users", id: :serial, force: :cascade do |t|
+  create_table "users", force: :cascade do |t|
     t.integer "room_id"
     t.string "provider"
     t.string "uid"

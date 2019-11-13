@@ -1,0 +1,16 @@
+class User::VideoCategory < ApplicationRecord
+  self.table_name = "user_video_categories"
+  
+  has_ancestry
+  
+  belongs_to :owner, class_name: User, foreign_key: :user_id
+  has_many :videos, class_name: User::Video
+  
+  validates :title, presence: true
+  
+  scope :ordered, -> { order(title: :desc) }
+  
+  def to_param
+    id
+  end  
+end    

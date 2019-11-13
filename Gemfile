@@ -166,6 +166,8 @@ gem 'coveralls', require: false
 
 gem 'random_password'
 
+gem 'ancestry'
+
 # Refinery CMS
 gem 'refinerycms', '~> 4.0'
 # Optionally, specify additional Refinery CMS Extensions here:

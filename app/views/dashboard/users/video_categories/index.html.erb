@@ -1,0 +1,18 @@
+<div class="documents pb-5">
+  <div class="container-fluid pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("video_categories.video_categories"), search: false %>
+    <div class="row">
+      <div class="col-md-12 text-right mb-3">
+        <%= link_to t("video_categories.new_video_category"), new_dashboard_video_category_path, class: "btn btn-primary" %>
+      </div>  
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <%= video_categories_list(@categories) %> 
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
