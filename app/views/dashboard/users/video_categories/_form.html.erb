@@ -18,7 +18,7 @@
         <div class="col-md-12">
           <%= f.label :parent_id, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.select(:parent_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), prompt: "Select parent category", selected: @category.parent ) %>
+          <%= f.select(:parent_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), {prompt: t("video_category.select_parent_category"), selected: @category.parent}, {class: "form-control #{form_is_invalid?(@category, :parent_id)}"}) %>
           <div class="invalid-feedback d-block"><%= @category.errors.full_messages_for(:parent_id).first %></div>
         </div>
       </div>

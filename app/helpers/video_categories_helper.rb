@@ -9,12 +9,22 @@ module VideoCategoriesHelper
     result
   end
   
-  def video_categories_list(categories)
-    content_tag :ul do
+  def video_categories_list(categories, level=0)
+    ul_class = level.zero? ? '' : 'collapse'
+    content_tag(:ul, class: "list-group #{ul_class}", id: "menu#{level}") do
       buffer = ActiveSupport::SafeBuffer.new
-      categories.each do |category, sub_categories|
-        buffer << content_tag(:li, category.title)
-        buffer << video_categories_list(sub_categories) if sub_categories.present?
+      categories.each_with_index do |(category, sub_categories), index|
+        li_tag = content_tag(:li, class: "list-group-item") do
+          if sub_categories.any? 
+            content_tag(:a, data: {toggle: "collapse"}, aria: {expanded: "false", controls: "#menu#{level+1}"}, href: "#menu#{level+1}") do 
+              [content_tag(:i, "", class: "fe fe-plus"), content_tag(:i, "", class: "fe fe-minus")].join.html_safe
+            end + category.title 
+          else 
+            category.title
+          end  
+        end
+        buffer << li_tag
+        buffer << video_categories_list(sub_categories, level+1) if sub_categories.present?
       end
       buffer
     end  

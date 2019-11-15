@@ -4,11 +4,11 @@ class User::VideoCategory < ApplicationRecord
   has_ancestry
   
   belongs_to :owner, class_name: User, foreign_key: :user_id
-  has_many :videos, class_name: User::Video
+  has_many :videos, class_name: User::Video, dependent: :nullify
   
   validates :title, presence: true
   
-  scope :ordered, -> { order(title: :desc) }
+  scope :ordered, -> { order(:created_at) }
   
   def to_param
     id

@@ -13,6 +13,8 @@ ru:
         file: Файл
         access_level: Уровень доступа
         description: Описание
+      video_category:
+        title: Название
       time_stamp:
         title: Название
         time_from: Время начала 
@@ -39,6 +41,9 @@ ru:
         file: Файл
         access_level: Уровень доступа
         description: Описание
+      video_category:
+        title: Название
+        parent_id: Родительская категория
       time_stamp:
         title: Название
         time_from: Время начала (минуты, секунды)
@@ -89,6 +94,9 @@ ru:
         title: Название
         description: Описание
         file: Файл
+      video_category:
+        title: Название
+        parent_id: Родительская категория  
       article:
         title: Заголовок
         content: Содержание
@@ -191,12 +199,16 @@ ru:
       rooms: Комнаты
       meetings: Конференции
       pages: Страницы
-      personal_page: Персональная страница
+      personal_page: 
+        title: Персональная страница
+        subdomain: Основные настройки
+        short_description: Краткое описание
+        description: Описание
       documents: Документы
       videos: 
         videos: Видео
         files: Файлы
-        categories: Категории
+        categories: Категории видео
   home_room: Домашняя комната
   default_meeting: "Конференция %{name}"
   info_update_success: Информация успешно обновлена.
@@ -490,6 +502,17 @@ ru:
       destroy_success: Метка успешно удалена
       destroy_error: При удалении метки произошла ошибка
       destroy_confirm_text: Вы действительно хотите удалить метку?      
+  video_category:
+    video_categories: Категории видео
+    add_new_category: Добавить категорию
+    new_category: Новая категория
+    select_parent_category: Укажите родительскую категорию
+    create_success: Категория успешно добавлена
+    create_error: Возникли ошибки при добавлении категории
+    update_success: Категория успешно изменена
+    update_error: Категория не может быть изменена
+    destroy_success: Категория успешно удалена
+    destroy_error: Возникли ошибки при удалении категории
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции

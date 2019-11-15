@@ -1,9 +1,6 @@
 class Dashboard::Users::VideoCategoriesController < DashboardController
   before_action :find_category, only: [:edit, :show, :update, :destroy]
-  #breadcrumb I18n.t("video_category.video_categories"), :dashboard_video_categories_path
-  #breadcrumb -> { User::Video.find_by_id(params[:video_id]).try(:title) }, 
-  #           -> { dashboard_video_path(@video) }
-  #breadcrumb I18n.t("video.time_stamps.time_stamps"), -> { dashboard_video_time_stamps_path(params[:video_id]) }         
+  breadcrumb I18n.t("video_category.video_categories"), :dashboard_video_categories_path, except: :index        
   
   def index
     @categories = current_user.video_categories.ordered.arrange

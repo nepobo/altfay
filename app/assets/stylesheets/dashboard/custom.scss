@@ -59,11 +59,15 @@ ol.breadcrumb {
   padding: 1.5rem 0 0 0;
 }
 
-a[aria-expanded=true] .fa-chevron-down {
-   display: none;
+a[aria-expanded=true] {
+  .fa-chevron-down, .fe.fe-plus {
+    display: none;
+  }  
 }
-a[aria-expanded=false] .fa-chevron-up {
-   display: none;
+a[aria-expanded=false] {
+  .fa-chevron-up, .fe.fe-minus {
+    display: none;
+  }  
 }
 
 #schedule {
