@@ -115,9 +115,9 @@ a[aria-expanded=false] {
 }
 
 .index-page-action-btns {
-  float: right;
+  a { float: right; }
   @media screen and (max-width: 767px) { 
-    float: left;
+    a { float: left; }
     margin-top: 5px;
   }
 } 
