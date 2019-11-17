@@ -9,6 +9,9 @@
         <% unless video.ready? %>
           <span class="d-block"><%= t("video.status") %>: <small class="text-muted"><%= video_human_status(video) %></small></span>
         <% end %>
+        <% if video.category.present? %>
+          <span class="d-block"><%= t("video.category") %>: <small class="text-muted"><%= video.category.full_title %></small></span>
+        <% end %>
         <span class="d-block"><%= t("video.access_level") %>: <small class="text-muted"><%= video.access_level %></small></span>
       </div>
       <div class="ml-auto text-muted">

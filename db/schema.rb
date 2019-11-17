@@ -562,7 +562,7 @@ ActiveRecord::Schema.define(version: 20191113170117) do
     t.datetime "updated_at", null: false
     t.string "file_uid"
     t.integer "status", default: 0
-    t.integer "category_id"
+    t.integer "video_category_id"
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 

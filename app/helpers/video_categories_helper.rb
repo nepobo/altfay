@@ -9,22 +9,27 @@ module VideoCategoriesHelper
     result
   end
   
-  def video_categories_list(categories, level=0)
-    ul_class = level.zero? ? '' : 'collapse'
-    content_tag(:ul, class: "list-group #{ul_class}", id: "menu#{level}") do
+  def video_categories_list(categories, category=nil, level=0)
+    ul_class = level.zero? ? '' : 'collapse show'
+    content_tag(:ul, class: "list-group #{ul_class} level#{level}", id: "menu#{level}-#{category.try(:id)}") do
       buffer = ActiveSupport::SafeBuffer.new
       categories.each_with_index do |(category, sub_categories), index|
-        li_tag = content_tag(:li, class: "list-group-item") do
-          if sub_categories.any? 
-            content_tag(:a, data: {toggle: "collapse"}, aria: {expanded: "false", controls: "#menu#{level+1}"}, href: "#menu#{level+1}") do 
+        li_tag = content_tag(:li, class: "list-group-item level#{level}") do
+          cat_name = if sub_categories.any? 
+            content_tag(:a, data: {toggle: "collapse"}, aria: {expanded: "true", controls: "#menu#{level+1}-#{category.try(:id)}"}, href: "#menu#{level+1}-#{category.try(:id)}") do 
               [content_tag(:i, "", class: "fe fe-plus"), content_tag(:i, "", class: "fe fe-minus")].join.html_safe
             end + category.title 
           else 
             category.title
-          end  
+          end
+          buttons = content_tag(:div, class: "actions") do 
+            [content_tag(:a, I18n.t("edit"), href: edit_dashboard_video_category_path(category), class: "btn btn-secondary btn-sm"),
+             content_tag(:a, I18n.t("destroy"), href: dashboard_video_category_path(category), data: { confirm: I18n.t("video_category.destroy_confirm_text"), method: :delete }, class: "btn btn-sm btn-danger")].join.html_safe
+          end
+          [cat_name, buttons].join.html_safe 
         end
         buffer << li_tag
-        buffer << video_categories_list(sub_categories, level+1) if sub_categories.present?
+        buffer << video_categories_list(sub_categories, category, level+1) if sub_categories.present?
       end
       buffer
     end  

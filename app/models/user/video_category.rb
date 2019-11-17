@@ -12,5 +12,10 @@ class User::VideoCategory < ApplicationRecord
   
   def to_param
     id
+  end
+  
+  def full_title
+    return self.title unless ancestors?
+    [ancestors.pluck(:title).flatten, self.title].join("/") 
   end  
 end    

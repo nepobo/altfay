@@ -92,3 +92,32 @@ a[aria-expanded=false] {
   top: 0;
   left: 0;
 }
+
+#videoCategories {
+  .list-group-item {
+    padding: 0.75rem 0.75rem !important;
+  }
+  li.list-group-item {
+    &.level1 {padding-left: 40px !important};
+    &.level2 {padding-left: 60px !important};
+    &.level3 {padding-left: 80px !important};
+    &.level4 {padding-left: 100px !important};
+    a i {
+      font-size: 16px;
+      font-weight: bolder;
+      margin-right: 7px;
+    }
+  }
+  .actions {
+    display: inline-block;
+    float: right;
+  }
+}
+
+.index-page-action-btns {
+  float: right;
+  @media screen and (max-width: 767px) { 
+    float: left;
+    margin-top: 5px;
+  }
+} 

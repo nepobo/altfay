@@ -41,6 +41,7 @@ ru:
         file: Файл
         access_level: Уровень доступа
         description: Описание
+        video_category_id: Категория
       video_category:
         title: Название
         parent_id: Родительская категория
@@ -94,6 +95,7 @@ ru:
         title: Название
         description: Описание
         file: Файл
+        video_category_id: Категория
       video_category:
         title: Название
         parent_id: Родительская категория  
@@ -476,12 +478,14 @@ ru:
     attachment: Файл
     description: Описание
     tutor: Тренер
+    category: Категория
     time_stamps_count: Временные метки
     status: Статус
     created_at: Добавлено
     video_transcoding_failed: Ошибка при обработке видео.
     video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.
-    from_begining: C начала 
+    from_begining: C начала
+    select_category: Укажите категорию
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео
@@ -505,6 +509,7 @@ ru:
   video_category:
     video_categories: Категории видео
     add_new_category: Добавить категорию
+    edit_category: Редактировать категорию
     new_category: Новая категория
     select_parent_category: Укажите родительскую категорию
     create_success: Категория успешно добавлена
@@ -513,6 +518,8 @@ ru:
     update_error: Категория не может быть изменена
     destroy_success: Категория успешно удалена
     destroy_error: Возникли ошибки при удалении категории
+    destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
+    all_categories: Все категории
   meeting:
     meetings: Конференции
     upcoming: Предстоящие конференции

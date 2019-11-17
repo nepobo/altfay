@@ -4,7 +4,17 @@
     <%= render "dashboard/shared/components/subtitle", subtitle: t("video.videos"), search: true %>
     <% if policy(User::Video.new).create? %>
       <div class="row">
-        <div class="col-md-12 text-right mb-3">
+        <div class="col-md-8">
+          <%= form_tag dashboard_videos_path, method: :get, remote: true, id: 'videoCategoryFilter' do %>
+            <div class="row">
+              <%= label_tag t("video.category"), nil, class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
+              <div class="col-sm-6 col-md-6">
+                <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(current_user.video_categories.ordered.arrange), nil), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+              </div>  
+            </div>
+          <% end %>
+        </div>  
+        <div class="col-md-4 mb-3 index-page-action-btns">
           <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
         </div>  
       </div>

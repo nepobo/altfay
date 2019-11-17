@@ -38,6 +38,15 @@
       <br/>
       <div class="row">
         <div class="col-md-12">
+          <%= f.label :video_category_id, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.select(:video_category_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), {prompt: t("video.select_category"), include_blank: true, selected: @video.category.try(:id)}, {class: "form-control #{form_is_invalid?(@video, :video_category_id)}"}) %>
+          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:video_category_id).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
           <%= f.label :access_level, class: "form-label" %>
           <span class="form-required"></span>
           <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control #{form_is_invalid?(@video, :access_level)}" } %>

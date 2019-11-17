@@ -5,9 +5,9 @@ class User::Video < ApplicationRecord
   
   enum status: [ :uploaded, :transcoding, :ready, :failed ]
   
-  belongs_to :owner, class_name: User, foreign_key: :user_id
-  belongs_to :category, class_name: User::VideoCategory,
-                        foreign_key: :category_id,
+  belongs_to :owner, class_name: "User", foreign_key: :user_id
+  belongs_to :category, class_name: "User::VideoCategory",
+                        foreign_key: :video_category_id,
                         required: false
   has_many :time_stamps, class_name: "User::Video::TimeStamp", 
                          foreign_key: :video_id
@@ -40,6 +40,13 @@ class User::Video < ApplicationRecord
   def self.find_by_time_stamp_title(title)
      joins(:time_stamps).
       where("user_video_time_stamps.title ILIKE ?", "%#{title}%").group("user_videos.id").ordered
+  end
+  
+  def self.find_by_category(category_id)
+    category = User::VideoCategory.find_by_id category_id
+    return all unless category
+    cat_ids = [category.id, category.child_ids].flatten
+    where(video_category_id: cat_ids)
   end  
   
   def to_param

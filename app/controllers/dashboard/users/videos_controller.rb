@@ -4,20 +4,12 @@ class Dashboard::Users::VideosController < DashboardController
   
   def index
     authorize User::Video, :index?
-    @videos = if params[:search] 
-      current_user.videos
-                  .includes(:time_stamps)
-                  .ordered
-                  .find_by_title(params[:search])
-                  .page(params[:page])
-                  .per(5)
-    else 
-      current_user.videos
-                  .includes(:time_stamps)
-                  .ordered
-                  .page(params[:page])
-                  .per(5)
-    end
+    base_scope = current_user.videos
+    base_scope = base_scope.find_by_category(params[:category]) if params[:category].present?
+    base_scope = base_scope.find_by_title(params[:search]) if params[:search].present?
+    @videos = base_scope.ordered
+                        .page(params[:page])
+                        .per(5)             
   end
   
   def show
@@ -80,7 +72,7 @@ class Dashboard::Users::VideosController < DashboardController
 
     def video_params
       params.require(:video).permit(:title, :file_orig_name, :access_level, 
-                                    :description, :file_url, :file_type)
+                                    :description, :file_url, :file_type, :video_category_id)
     end
 
 end

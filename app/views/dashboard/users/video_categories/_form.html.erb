@@ -1,6 +1,7 @@
 <% url = @category.new_record? ? dashboard_video_categories_path : dashboard_video_category_path(@category) %>
+<% method = @category.new_record? ? :post : :put %>
 
-<%= form_for @category, as: :video_category, url: url, method: @category.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+<%= form_for @category, as: :video_category, url: url, method: method, html: {class: "card"} do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <div class="row">
@@ -18,7 +19,7 @@
         <div class="col-md-12">
           <%= f.label :parent_id, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.select(:parent_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), {prompt: t("video_category.select_parent_category"), selected: @category.parent}, {class: "form-control #{form_is_invalid?(@category, :parent_id)}"}) %>
+          <%= f.select(:parent_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), {prompt: t("video_category.select_parent_category"), include_blank: true, selected: @category.parent.try(:id)}, {class: "form-control #{form_is_invalid?(@category, :parent_id)}"}) %>
           <div class="invalid-feedback d-block"><%= @category.errors.full_messages_for(:parent_id).first %></div>
         </div>
       </div>
