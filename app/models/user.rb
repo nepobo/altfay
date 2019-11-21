@@ -70,7 +70,6 @@ class User < ApplicationRecord
   end
   
   def accessible_meetings
-    authored_meetings = tutor? ? meetings : none
     subscription_meetings = 
             Meeting.left_outer_joins(:participants)
            .owned_by(tutors.pluck(:id))
@@ -79,7 +78,7 @@ class User < ApplicationRecord
                       .owned_by(tutors.pluck(:id))
                       .where("public IS TRUE"))
            .ordered
-    authored_meetings + subscription_meetings       
+    meetings + subscription_meetings       
   end  
   
   def admin? 
