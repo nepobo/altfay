@@ -11,7 +11,7 @@ class Dashboard::InvitationsController < DashboardController
     if current_user && current_user.approve_invitation(@invitation)
       flash[:success] = I18n.t("invitation.was_successfully_approved", 
                                 tutor_name: @invitation.tutor.full_name)
-      redirect_to dashboard_root_path
+      redirect_to(dashboard_root_path) && return
     end
     session[:invitation_key] = params[:id]
     render layout: "login"
