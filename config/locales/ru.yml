@@ -586,7 +586,7 @@ ru:
     no_tutors_found: Тренеры с именем `%{search}` не найдены
   subscription:
     title: Подписчики
-    pupil_title: Подписки
+    pupil_title: Мои подписки
     name: Имя
     phone: Номер телефона
     email: Email

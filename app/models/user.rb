@@ -70,14 +70,16 @@ class User < ApplicationRecord
   end
   
   def accessible_meetings
-    return meetings if tutor?
-    Meeting.left_outer_joins(:participants)
+    authored_meetings = tutor? ? meetings : none
+    subscription_meetings = 
+            Meeting.left_outer_joins(:participants)
            .owned_by(tutors.pluck(:id))
            .where("meeting_participants.user_id = ?", self.id)
            .or(Meeting.left_outer_joins(:participants)
                       .owned_by(tutors.pluck(:id))
                       .where("public IS TRUE"))
            .ordered
+    authored_meetings + subscription_meetings       
   end  
   
   def admin? 
