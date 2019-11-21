@@ -1,0 +1,9 @@
+<%= week_calendar events: events do |day, events| %>
+  <div><%= l(day, format: :short) %></div>
+  <% events = events.sort_by{ |e| e.start_time } %>
+  <% events.each do |event| %>
+    <div>
+      <%= link_to "#{event.start_time.strftime("%H:%M")} - #{event.name}" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
+    </div>  
+  <% end %>
+<% end %> 

@@ -1,0 +1,15 @@
+<% today_events = events.select {|e| e.start_time.try(:to_date) == Date.current }.sort_by {|e| e.start_time } %>
+<% if today_events.any? %>
+  <ul class="list-group">
+    <% today_events.each do |event| %>
+      <li class="list-group-item">
+        <%= link_to "#{event.start_time.strftime("%H:%M")} - #{event.name}" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
+        <% unless event.owner == current_user %>
+          <%= t("meeting.tutor") %> - <%= event.owner.full_name %>
+        <% end %>  
+      </li>
+    <% end %>  
+  </ul>
+<% else %>
+  <%= t("meeting.no_meetings_today") %>  
+<% end %>

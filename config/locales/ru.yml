@@ -521,6 +521,10 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
   meeting:
+    today: Сегодня
+    for_week: Неделя
+    for_month: Месяц
+    no_meetings_today: У вас нет конференций сегодня
     meetings: Конференции
     upcoming: Предстоящие конференции
     previous: Прошедшие конференции

@@ -3,9 +3,12 @@
     <%= t("video.no_user_videos") %> 
   </div>
 <% else %>
-  <% videos.each do |video| %>
-    <%= render "dashboard/users/videos/video", video: video %>
-  <% end %>
+  <div class="row">
+    <br/>
+    <% videos.each do |video| %>
+      <%= render "dashboard/users/videos/video", video: video %>
+    <% end %>
+  </div>  
   <div class="row">
     <div class="col-md-12 text-center">
       <%= paginate videos %>

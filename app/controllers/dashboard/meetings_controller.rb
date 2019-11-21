@@ -12,7 +12,8 @@ class Dashboard::MeetingsController < DashboardController
     start = params.fetch(:start_date, Time.zone.now).to_date
     start_date = start.beginning_of_month
     end_date = start.end_of_month
-    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) }   
+    @mode = params[:mode]
+    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
   end
   
   def new
@@ -45,6 +46,7 @@ class Dashboard::MeetingsController < DashboardController
   def show
     @is_running = @meeting.running?
     @date = params[:date]
+    @mode = params[:mode]
     if @meeting.owned_by?(current_user)
       @recordings = @meeting.recordings
     else 
@@ -136,28 +138,28 @@ class Dashboard::MeetingsController < DashboardController
 
   private
   
-  def send_by_email_browser_information
-    browser_name = [browser.name, browser.full_version].join('. ')
-    flatform = [browser.platform.name, browser.platform.version].join('. ')
-    BrowserDetectMailer.join_meeting_email(current_user, @meeting.owner, browser_name, flatform).deliver_now
-  rescue => e
-    logger.error e
-  end  
+    def send_by_email_browser_information
+      browser_name = [browser.name, browser.full_version].join('. ')
+      flatform = [browser.platform.name, browser.platform.version].join('. ')
+      BrowserDetectMailer.join_meeting_email(current_user, @meeting.owner, browser_name, flatform).deliver_now
+    rescue => e
+      logger.error e
+    end  
 
-  def create_room_settings_string(mute_res)
-    room_settings = {}
-    room_settings["muteOnStart"] = mute_res == "1" ? true : false
-    room_settings["joinViaHtml5"] = true
-    room_settings.to_json
-  end
+    def create_room_settings_string(mute_res)
+      room_settings = {}
+      room_settings["muteOnStart"] = mute_res == "1" ? true : false
+      room_settings["joinViaHtml5"] = true
+      room_settings.to_json
+    end
 
-  def meeting_params
-    params.require(:meeting).permit(:name, :description, :start_time, 
-                                    :time_zone, :public, :recurring, 
-                                    meeting_participants: [])
-  end
+    def meeting_params
+      params.require(:meeting).permit(:name, :description, :start_time, 
+                                      :time_zone, :public, :recurring, 
+                                      meeting_participants: [])
+    end
 
-  def find_meeting
-    @meeting = Meeting.find_by!(uid: params[:meeting_uid])
-  end
+    def find_meeting
+      @meeting = Meeting.find_by!(uid: params[:meeting_uid])
+    end
 end

@@ -6,17 +6,36 @@
         <% end %>  
       </div>  
     </div>
-    <div class="row">
-      <div class="col-md-12 meetings-table">
-        <%= month_calendar events: @calendar_events do |day, events| %>
-          <div><%= l(day, format: :short) %></div>
-          <% events = events.sort_by{ |e| e.start_time } %>
-          <% events.each do |event| %>
-            <div>
-              <%= link_to "#{event.start_time.strftime("%H:%M")} - #{event.name}" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
-            </div>  
-          <% end %>
-        <% end %> 
-      </div>  
-    </div>  
+    <div class="card">
+      <div class="card-header">
+        <ul class="nav nav-pills card-header-pills">
+          <li class="nav-item">
+            <%= active_link_to dashboard_meetings_path, class: "nav-link", active: { mode: nil } do %>
+              <%= t("meeting.today") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= active_link_to dashboard_meetings_path(mode: 'week'), class: "nav-link", active: { mode: 'week' } do %>
+              <%= t("meeting.for_week") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "nav-link", active: { mode: 'month' } do %>
+              <%= t("meeting.for_month") %>
+            <% end %>
+          </li>
+        </ul>
+      </div>
+      <div class="card-body">
+        <div class="meetings-table">
+          <% if @mode == "week" %>
+            <%= render "week_calendar", events: @calendar_events %>
+          <% elsif @mode == "month" %>
+            <%= render "month_calendar", events: @calendar_events %>
+          <% else %>
+            <%= render "today_calendar", events: @calendar_events %>
+          <% end %>  
+        </div>
+      </div>
+    </div> 
   </div> 

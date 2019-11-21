@@ -1,0 +1,38 @@
+<div class="row">
+  <div class="col-md-12">
+    <dl>
+      <dt><%= t("meeting.name") %></dt>
+      <dd><%= meeting.name %></dd>
+            
+      <% if meeting.start_time.present? %>
+        <dt><%= t("meeting.start_time") %></dt>
+        <dd>
+          <%= l(params[:date].try(:to_date) || meeting.start_time.to_date, format: :long) %>
+          , <%= meeting.start_time.strftime("%H:%M") %>
+          <%= ActiveSupport::TimeZone[@meeting.time_zone] %>
+        </dd>
+      <% end %>
+      
+      <!--      
+      <dt><%#= t("meeting.time_zone") %></dt>
+      <dd><%#= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
+      -->
+      
+      <dt><%= t("meeting.participants") %></dt>
+      <dd><%= meeting.public? ? t("meeting.all_pupils") : meeting.participants.map { |p| p.user.full_name }.join(', ') %></dd>
+      
+      <dt><%= t("meeting.recurring") %></dt>
+      <dd><%= meeting.schedule_rule_title %></dd>
+      
+      <% if meeting.description.present? %>
+        <dt><%= t("meeting.description") %></dt>
+        <dd><%= raw meeting.description %></dd>
+      <% end %>
+    </dl>
+  </div>  
+</div>  
+
+<div class="card-footer text-right">
+  <%= link_to t("destroy"), dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-danger" unless meeting.default?  %>
+  <%= link_to t("edit"), edit_dashboard_meeting_path(meeting), class: "btn btn-primary" %>
+</div>

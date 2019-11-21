@@ -2,15 +2,34 @@
   <div class="container-fluid pt-6">
 
     <%= render "dashboard/shared/components/subtitle", subtitle: t("video_category.video_categories"), search: false %>
-    <div class="row">
-      <div class="col-md-12 text-right mb-3">
-        <%= link_to t("video_category.add_new_category"), new_dashboard_video_category_path, class: "btn btn-primary" %>
-      </div>  
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <div class="card" id="videoCategories">
-          <%= video_categories_list(@categories) %> 
+    
+    <div class="card">
+      <div class="card-header">
+        <ul class="nav nav-pills card-header-pills">
+          <li class="nav-item">
+            <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
+              <%= t("header.dropdown.videos.videos") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
+              <%= t("header.dropdown.videos.categories") %>
+            <% end %>
+          </li>
+        </ul>
+      </div>
+      <div class="card-body grey-bk">
+        <div class="row">
+          <div class="col-md-12 text-right mb-3">
+            <%= link_to t("video_category.add_new_category"), new_dashboard_video_category_path, class: "btn btn-primary" %>
+          </div>  
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="card" id="videoCategories">
+              <%= video_categories_list(@categories) %> 
+            </div>
+          </div>
         </div>
       </div>
     </div>

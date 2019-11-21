@@ -51,17 +51,15 @@
     </li>
     <% if current_user.tutor? %>
       <li>
-        <a href="#" aria-expanded="false" class="has-arrow"><i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %></a>
-        <ul class="second-level">
-          <li><%= active_link_to t("header.dropdown.videos.files"), dashboard_videos_path, class: "nav-link", class_active: 'mm-active',  wrap_tag: :li %></li>
-          <li><%= active_link_to t("header.dropdown.videos.categories"), dashboard_video_categories_path, class: "nav-link", class_active: 'mm-active',  wrap_tag: :li %></li>
-        </ul> 
-      </li> 
+        <%= active_link_to dashboard_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+          <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
+        <% end %>
+      </li>
     <% end %>
     <% if current_user.pupil? %>
       <li>
         <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-          <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
+          <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
         <% end %>
       </li>
     <% end %>    
