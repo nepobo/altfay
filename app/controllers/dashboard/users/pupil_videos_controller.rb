@@ -4,15 +4,12 @@ class Dashboard::Users::PupilVideosController < DashboardController
   
   def index
     base_scope = User::Video.accessible_for(current_user)
-    @videos = if params[:search] 
-      base_scope.find_by_time_stamp_title(params[:search])
-                .page(params[:page])
-                .per(10)
-    else 
-      base_scope.ordered
-                .page(params[:page])
-                .per(10)
-    end
+    base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present?
+    base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
+    base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
+    @videos = base_scope.ordered.page(params[:page]).per(10)
+    @categories = base_scope.map(&:category).uniq
+    @tutors = current_user.tutors
   end
   
   def show

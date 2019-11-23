@@ -131,7 +131,11 @@ ru:
   yes: Да
   no: Нет
   search: Поиск...
+  quick_search: быстрый поиск...
   view: Смотреть
+  apply: Применить
+  reset_filters: Сбросить фильтры
+  filters: Фильтры
   not_authorized: Вы не авторизованы для выполнения этого действия
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
@@ -579,6 +583,7 @@ ru:
   tutor:
     tutor: Тренер
     tutors: Тренеры
+    all_tutors: Все тренеры
     personal_page: Страница тренера
     name: Имя
     occupations: Направления

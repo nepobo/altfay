@@ -11,24 +11,24 @@ class User < ApplicationRecord
 
   attr_accessor :reset_token
   
-  has_one :page, class_name: User::PersonalPage, dependent: :destroy
+  has_one :page, class_name: "User::PersonalPage", dependent: :destroy
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
-  has_many :schedule_items, class_name: User::ScheduleItem, dependent: :destroy
-  has_many :documents, class_name: User::Document, dependent: :destroy
-  has_many :videos, class_name: User::Video, dependent: :destroy
-  has_many :articles, class_name: User::Article, dependent: :destroy
-  has_many :pupil_subscriptions, class_name: Subscription,
+  has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
+  has_many :documents, class_name: "User::Document", dependent: :destroy
+  has_many :videos, class_name: "User::Video", dependent: :destroy
+  has_many :articles, class_name: "User::Article", dependent: :destroy
+  has_many :pupil_subscriptions, class_name: "Subscription",
                                  foreign_key: :tutor_id, 
                                  dependent: :destroy
   has_many :pupils, through: :pupil_subscriptions
-  has_many :tutor_subscriptions, class_name: Subscription, dependent: :destroy
+  has_many :tutor_subscriptions, class_name: "Subscription", dependent: :destroy
   has_many :tutors, through: :tutor_subscriptions
-  has_many :invitations, class_name: Invitation,
+  has_many :invitations, class_name: "Invitation",
                          foreign_key: :tutor_id,
                          dependent: :destroy
-  has_many :incoming_invitations, class_name: Invitation, dependent: :destroy
-  has_many :video_categories, class_name: User::VideoCategory, dependent: :destroy                                          
+  has_many :incoming_invitations, class_name: "Invitation", dependent: :destroy
+  has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy                                          
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
