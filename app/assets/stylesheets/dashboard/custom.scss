@@ -59,12 +59,12 @@ ol.breadcrumb {
   padding: 1.5rem 0 0 0;
 }
 
-a[aria-expanded=true] {
+a[aria-expanded=true], button[aria-expanded=true] {
   .fa-chevron-down, .fe.fe-plus {
     display: none;
   }  
 }
-a[aria-expanded=false] {
+a[aria-expanded=false], button[aria-expanded=false] {
   .fa-chevron-up, .fe.fe-minus {
     display: none;
   }  

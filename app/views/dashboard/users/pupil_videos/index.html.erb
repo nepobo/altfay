@@ -5,13 +5,15 @@
     <% filters_expanded = params[:tutor_id].present? || params[:video_category_id].present? %>
     <div class="row filters-row">
       <div class="col-sm-12">
-        <div class="input-group mb-3">
+        <div class="input-group mb-3" id="search_bar">
           <div class="input-group-prepend">
             <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
+              <i class="fa fa-chevron-up"></i>
+              <i class="fa fa-chevron-down"></i>
               <%= t("filters") %>
             </button>
           </div>
-          <input type="text" id="search_bar" class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
+          <input type="text"  class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
         </div>
         <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
           <div class="card card-body">
@@ -23,12 +25,14 @@
                     <%= select_tag :tutor_id, options_for_select(@tutors.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("tutor.all_tutors"), class: "form-control custom-select" %>
                   </div>
                 </div>
-                <div class="col-sm-6">
-                  <div class="form-group">
-                    <%= label_tag t("video.category"), nil, class: "form-label" %>
-                    <%= select_tag :video_category_id, options_for_select(@categories.map { |cat| [cat.full_title, cat.id] }, params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+                <% if params[:tutor_id].present? && @categories.any? %>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <%= label_tag t("video.category"), nil, class: "form-label" %>
+                      <%= select_tag :video_category_id, options_for_select(@categories.map { |cat| [cat.full_title, cat.id] }, params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+                    </div>
                   </div>
-                </div>
+                <% end %>  
                 <div class="col-md-12">
                   <button type="submit" class="btn btn-primary"><%= t("apply") %></button>
                   <%= link_to t("reset_filters"), dashboard_pupil_videos_path, class: "btn-default btn" %>

@@ -4,7 +4,7 @@
     <% today_events.each do |event| %>
       <li class="list-group-item">
         <%= link_to "#{event.start_time.strftime("%H:%M")} - #{event.name}" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
-        <% unless event.owner == current_user %>
+        <% if event.owner.present? && event.owner != current_user %>
           <%= t("meeting.tutor") %> - <%= event.owner.full_name %>
         <% end %>  
       </li>
