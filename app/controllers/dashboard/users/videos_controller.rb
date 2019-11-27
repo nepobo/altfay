@@ -12,7 +12,7 @@ class Dashboard::Users::VideosController < DashboardController
     @videos = if params[:video_category_id].present? 
       base_scope.ordered
     else 
-      base_scope.ordered.page(params[:page]).per(10) 
+      base_scope.ordered.page(params[:page]).per(12) 
     end  
   end
   
