@@ -125,3 +125,16 @@ a[aria-expanded=false], button[aria-expanded=false] {
 .card-body.grey-bk {
   background-color: #F5F7FB;
 }
+
+@media screen and (max-width: 576px) { 
+  .card-header.with-search {
+    padding: 1.5rem 1.5rem;
+    ul.card-header-pills {
+      margin: 0rem 0rem 1rem 0rem;
+    }
+  }  
+  form#videoCategoryFilter {
+    label { display: none; }
+    margin-bottom: 5px;
+  }  
+}

@@ -47,7 +47,7 @@ class Dashboard::Users::VideosController < DashboardController
     authorize @video
     if @video.update_attributes(video_params)
       flash[:success] = I18n.t("video.update_video_success")
-      redirect_to dashboard_videos_path
+      redirect_to dashboard_video_path(@video)
     else
       flash.now[:alert] = I18n.t("video.update_video_error")
       render :edit 

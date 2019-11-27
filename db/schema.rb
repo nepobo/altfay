@@ -474,7 +474,7 @@ ActiveRecord::Schema.define(version: 20191113170117) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.integer "user_id"
+    t.string "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"

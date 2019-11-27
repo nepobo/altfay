@@ -1,16 +1,43 @@
 <div class="documents pb-5">
   <div class="container-fluid pt-6">
 
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("video.time_stamps.time_stamps"), search: true %>
-    <div class="row">
-      <div class="col-md-12 text-right mb-3">
-        <%= link_to t("video.time_stamps.new_time_stamp_title"), new_dashboard_video_time_stamp_path(@video), class: "btn btn-primary" %>
-      </div>  
-    </div>  
-    <div class="row">
-      <div class="col-12" id="timeStamps">
-        <%= render "list", time_stamps: @time_stamps, video: @video %>
+    <%#= render "dashboard/shared/components/subtitle", subtitle: t("video.time_stamps.time_stamps"), search: true %>
+    <div class="card">
+      <div class="card-header row with-search">  
+        <div class="col-sm-8 col-12">
+          <ul class="nav nav-pills card-header-pills">
+            <li class="nav-item">
+              <%= active_link_to dashboard_video_path(@video), class: "nav-link", active: :exclusive do %>
+                <%= t("meeting.main_settings") %>
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= active_link_to dashboard_video_time_stamps_path(@video), class: "nav-link" do %>
+                <%= t("video.time_stamps.time_stamps") %>
+              <% end %>
+            </li>
+          </ul>
+        </div>
+        <div id="search_bar" class="col-sm-4 col-12">
+          <div class="input-icon">
+            <input type="text" class="form-control btn-pill" placeholder="<%= t('search') %>">
+            <span class="input-icon-addon"><i class="fas fa-search"></i></span>
+          </div>
+        </div>  
+      </div>
+      <div class="card-body grey-bk">
+        <div class="row">
+          <div class="col-md-12 text-right mb-3">
+            <%= link_to t("video.time_stamps.new_time_stamp_title"), new_dashboard_video_time_stamp_path(@video), class: "btn btn-primary" %>
+          </div>  
+        </div>    
+        <div class="row">
+          <div class="col-12" id="timeStamps">
+            <%= render "list", time_stamps: @time_stamps, video: @video %>
+          </div>
+        </div>
       </div>
     </div>
+    
   </div>
 </div>
