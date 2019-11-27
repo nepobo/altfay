@@ -5,13 +5,26 @@
 <% else %>
   <div class="row">
     <br/>
-    <% videos.each do |video| %>
-      <%= render "dashboard/users/videos/video", video: video %>
-    <% end %>
-  </div>  
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <%= paginate videos %>
-    </div>  
-  </div>  
+    <% if @category.present? && @category.descendants.any? %>
+      <% videos.group_by(&:category).each do |category, cat_videos| %>
+        <div class="col-sm-12 text-center">
+          <%= category.title %>
+        </div> 
+        <% cat_videos.each do |video| %>
+          <%= render "dashboard/users/videos/video", video: video %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <% videos.each do |video| %>
+        <%= render "dashboard/users/videos/video", video: video %>
+      <% end %>
+    <% end %>  
+  </div> 
+  <% if videos.respond_to?(:total_pages) %> 
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate videos %>
+      </div>  
+    </div>
+  <% end %>    
 <% end %>

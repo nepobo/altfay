@@ -5,22 +5,26 @@ class Dashboard::Users::VideosController < DashboardController
   def index
     authorize User::Video, :index?
     base_scope = current_user.videos
-    base_scope = base_scope.find_by_category(params[:category]) if params[:category].present?
-    base_scope = base_scope.find_by_title(params[:search]) if params[:search].present?
-    @videos = base_scope.ordered
-                        .page(params[:page])
-                        .per(5)             
+    base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
+    base_scope = base_scope.find_by_access_level(params[:access_level]) if params[:access_level].present?
+    base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
+    @category = current_user.video_categories.find_by_id params[:video_category_id]
+    @videos = if params[:video_category_id].present? 
+      base_scope.ordered
+    else 
+      base_scope.ordered.page(params[:page]).per(10) 
+    end  
   end
   
   def show
-    @time_stamp = @video.time_stamps.find_by_id params[:ts] if params.key?(:ts)
-    if @time_stamp.present? 
-      @video_title = [@video.title, @time_stamp.title].join(". ")
-      @url = @time_stamp.url
-    else 
-      @video_title = @video.title
-      @url = @video.url
-    end
+    #@time_stamp = @video.time_stamps.find_by_id params[:ts] if params.key?(:ts)
+    #if @time_stamp.present? 
+    #  @video_title = [@video.title, @time_stamp.title].join(". ")
+    #  @url = @time_stamp.url
+    #else 
+    @video_title = @video.title
+    @url = @video.url
+    #end
   end  
   
   def new

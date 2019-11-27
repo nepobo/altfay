@@ -490,6 +490,7 @@ ru:
     video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.
     from_begining: C начала
     select_category: Укажите категорию
+    all_access_levels: Всё уровни доступа
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео
@@ -583,7 +584,7 @@ ru:
   tutor:
     tutor: Тренер
     tutors: Тренеры
-    all_tutors: Все тренеры
+    all_tutors: Все тренеры по подпискам
     personal_page: Страница тренера
     name: Имя
     occupations: Направления

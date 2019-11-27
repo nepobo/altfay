@@ -46,7 +46,7 @@
               <dt><%= t("video.title") %></dt>
               <dd><%= @video.title %></dd>
               <dt><%= t("video.category") %></dt>
-              <dd><%= @video.category.full_title %></dd>
+              <dd><%= @video.category.full_title if @video.category.present? %></dd>
               <dt><%= t("video.access_level") %></dt>
               <dd><%= @video.access_level %></dd>
               <dt><%= t("video.status") %></dt>

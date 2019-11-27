@@ -27,7 +27,8 @@ class User::Video < ApplicationRecord
   scope :ordered, -> { order(created_at: :desc) }
   scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
-  scope :find_by_category, -> (category_id) { where(video_category_id: category_id) } 
+  scope :find_by_category, -> (category_id) { where(video_category_id: category_id) }
+  scope :find_by_access_level, -> (access_level) { where(access_level: access_level) } 
   scope :free, -> { where(access_level: 0) }
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
@@ -47,7 +48,7 @@ class User::Video < ApplicationRecord
   def self.find_by_category(category_id)
     category = User::VideoCategory.find_by_id category_id
     return all unless category
-    cat_ids = [category.id, category.child_ids].flatten
+    cat_ids = [category.id, category.descendant_ids].flatten
     where(video_category_id: cat_ids)
   end  
   

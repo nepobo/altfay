@@ -138,3 +138,23 @@ a[aria-expanded=false], button[aria-expanded=false] {
     margin-bottom: 5px;
   }  
 }
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#videos {
+  .video-box {
+    .card-title {
+      margin-bottom: 10px;
+    }
+    .video-category {
+      height: 20px;
+    }
+    p {
+      margin-bottom: 0px;
+    }
+  }
+}

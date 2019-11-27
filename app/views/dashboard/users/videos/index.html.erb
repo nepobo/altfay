@@ -27,7 +27,7 @@
         </div> -->
       </div>
       <div class="card-body grey-bk">
-        <% filters_expanded = params[:category_id].present? || params[:access_level].present? %>
+        <% filters_expanded = params[:video_category_id].present? || params[:access_level].present? %>
         <div class="row filters-row">
           <div class="col-sm-9">
             <div class="input-group mb-3" id="search_bar">
@@ -52,7 +52,7 @@
                     <div class="col-sm-6">
                       <div class="form-group">
                         <%= label_tag t("video.category"), nil, class: "form-label" %>
-                        <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(current_user.video_categories.ordered.arrange), nil), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+                        <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(current_user.video_categories.ordered.arrange), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
                       </div>
                     </div>
                     <div class="col-sm-6">

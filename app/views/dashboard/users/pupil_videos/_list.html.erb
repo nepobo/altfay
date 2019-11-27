@@ -3,12 +3,27 @@
     <%= t("video.no_user_videos") %> 
   </div>
 <% else %>
-  <% videos.each do |video| %>
-    <%= render "dashboard/users/pupil_videos/video", video: video %>
-  <% end %>
   <div class="row">
-    <div class="col-md-12 text-center">
-      <%= paginate videos %>
-    </div>  
+    <% if @category.present? && @category.descendants.any? %>
+      <% videos.group_by(&:category).each do |category, cat_videos| %>
+        <div class="col-sm-12 text-center">
+          <%= category.title %>
+        </div> 
+        <% cat_videos.each do |video| %>
+          <%= render "dashboard/users/pupil_videos/video", video: video %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <% videos.each do |video| %>
+        <%= render "dashboard/users/pupil_videos/video", video: video %>
+      <% end %>
+    <% end %> 
   </div>  
+  <% if videos.respond_to?(:total_pages) %> 
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate videos %>
+      </div>  
+    </div>
+  <% end %>    
 <% end %>
