@@ -4,7 +4,7 @@ class Dashboard::Users::TimeStampsController < DashboardController
   breadcrumb I18n.t("video.videos"), :dashboard_videos_path
   breadcrumb -> { User::Video.find_by_id(params[:video_id]).try(:title) }, 
              -> { dashboard_video_path(@video) }
-  breadcrumb I18n.t("video.time_stamps.time_stamps"), -> { dashboard_video_time_stamps_path(params[:video_id]) }         
+  #breadcrumb I18n.t("video.time_stamps.time_stamps"), -> { dashboard_video_time_stamps_path(params[:video_id]) }         
   
   def index
     @time_stamps = @video.time_stamps.not_default.ordered
@@ -13,7 +13,12 @@ class Dashboard::Users::TimeStampsController < DashboardController
   end
   
   def new
+    prev_stamp = @video.time_stamps.ordered.last
     @time_stamp = @video.time_stamps.new
+    if prev_stamp.present?
+      @time_stamp.time_from_min = prev_stamp.time_to_min
+      @time_stamp.time_from_sec = prev_stamp.time_to_sec + 1
+    end  
   end
   
   def edit

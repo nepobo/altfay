@@ -1,41 +1,77 @@
 <div class="documents pb-5">
   <div class="container-fluid pt-6">
 
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("video.videos"), search: true %>
+    <%#= render "dashboard/shared/components/subtitle", subtitle: t("video.videos"), search: true %>
     
     <div class="card">
-      <div class="card-header">
-        <ul class="nav nav-pills card-header-pills">
-          <li class="nav-item">
-            <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
-              <%= t("header.dropdown.videos.videos") %>
-            <% end %>
-          </li>
-          <li class="nav-item">
-            <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
-              <%= t("header.dropdown.videos.categories") %>
-            <% end %>
-          </li>
-        </ul>
+      <div class="card-header row with-search">  
+        <div class="col-sm-8 col-12">
+          <ul class="nav nav-pills card-header-pills">
+            <li class="nav-item">
+              <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
+                <%= t("header.dropdown.videos.videos") %>
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
+                <%= t("header.dropdown.videos.categories") %>
+              <% end %>
+            </li>
+          </ul>
+        </div>
+        <!--<div id="search_bar" class="col-sm-4 col-12">
+          <div class="input-icon">
+            <input type="text" class="form-control btn-pill" placeholder="<%#= t('search') %>">
+            <span class="input-icon-addon"><i class="fas fa-search"></i></span>
+          </div>
+        </div> -->
       </div>
       <div class="card-body grey-bk">
-        <% if policy(User::Video.new).create? %>
-          <div class="row">
-            <div class="col-md-8">
-              <%= form_tag dashboard_videos_path, method: :get, remote: true, id: 'videoCategoryFilter' do %>
-                <div class="row">
-                  <%= label_tag t("video.category"), nil, class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
-                  <div class="col-sm-6 col-md-6">
-                    <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(current_user.video_categories.ordered.arrange), nil), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
-                  </div>  
-                </div>
-              <% end %>
-            </div>  
-            <div class="col-md-4 mb-6 index-page-action-btns">
-              <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
-            </div>  
+        <% filters_expanded = params[:video_category_id].present? || params[:access_level].present? %>
+        <div class="row filters-row">
+          <div class="col-sm-9">
+            <div class="input-group mb-3" id="search_bar">
+              <div class="input-group-prepend">
+                <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
+                  <i class="fa fa-chevron-up"></i>
+                  <i class="fa fa-chevron-down"></i>
+                  <%= t("filters") %>
+                </button>
+              </div>
+              <input type="text"  class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
+            </div>
           </div>
-        <% end %>    
+          <div class="col-sm-3 text-right">
+            <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
+          </div>
+          <div class="col-sm-12">
+            <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
+              <div class="card card-body">
+                <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters' do %>
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <%= label_tag t("video.category"), nil, class: "form-label" %>
+                        <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(current_user.video_categories.ordered.arrange), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <%= label_tag t("video.access_level"), nil, class: "form-label" %>
+                        <%= select_tag :access_level, options_for_select((0..10).map { |level| [level, level] }, params[:access_level]), include_blank: t("video.all_access_levels"), class: "form-control custom-select" %>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <button type="submit" class="btn btn-primary"><%= t("apply") %></button>
+                      <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" %>
+                    </div>  
+                  </div>      
+                <% end %>
+              </div>
+            </div>
+          </div>  
+        </div>
+        <br/>   
         <div class="row">
           <div class="col-12" id="videos">
             <%= render "list", videos: @videos %>

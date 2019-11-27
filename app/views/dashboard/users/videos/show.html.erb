@@ -2,32 +2,71 @@
   <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
 <% end %> 
 
-<% breadcrumb @video.title, edit_dashboard_video_path(@video) %>
+<% breadcrumb @video.title, dashboard_video_path(@video) %>
 
 <div class="my-3 my-md-5">
   <div class="container-fluid">
-    <div class="page-header">
+    <!--<div class="page-header">
       <h1 class="page-title">
-        <%= @video_title %>
+        <%#= @video_title %>
       </h1>
-    </div>
+    </div> -->
     
-    <% if @video.time_stamps.not_default.any? %>
-      <%= form_tag dashboard_video_url(@video), method: :get, id: 'videoTimeLineSelect', class: "" do %>
+    <!--<%# if @video.time_stamps.not_default.any? %>
+      <%#= form_tag dashboard_video_url(@video), method: :get, id: 'videoTimeLineSelect', class: "" do %>
         <div class="row">
-          <%= label_tag 'ts', t("video.time_stamps.time_stamps"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
+          <%#= label_tag 'ts', t("video.time_stamps.time_stamps"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
           <div class="col-sm-4 col-md-3">
-            <%= select_tag :ts, options_from_collection_for_select(@video.time_stamps.not_default, :id, :title, @time_stamp.try(:id)), include_blank: t("video.from_begining"), class: "form-control custom-select" %>
+            <%#= select_tag :ts, options_from_collection_for_select(@video.time_stamps.not_default, :id, :title, @time_stamp.try(:id)), include_blank: t("video.from_begining"), class: "form-control custom-select" %>
           </div>  
         </div>
         <br/>
-      <% end %>
-    <% end %>
+      <%# end %>
+    <%# end %>-->
     
-    <div class="row">
-      <div class="col-md-12 mt-3 text-center">
-        <%= render "dashboard/shared/video", video: @video, url: @url %>
+    <div class="card">
+      <div class="card-header">
+        <ul class="nav nav-pills card-header-pills">
+          <li class="nav-item">
+            <%= active_link_to dashboard_video_path(@video), class: "nav-link" do %>
+              <%= t("meeting.main_settings") %>
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= active_link_to dashboard_video_time_stamps_path(@video), class: "nav-link" do %>
+              <%= t("video.time_stamps.time_stamps") %>
+            <% end %>
+          </li>
+        </ul>
       </div>
-    </div>    
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <dl>
+              <dt><%= t("video.title") %></dt>
+              <dd><%= @video.title %></dd>
+              <dt><%= t("video.category") %></dt>
+              <dd><%= @video.category.full_title if @video.category.present? %></dd>
+              <dt><%= t("video.access_level") %></dt>
+              <dd><%= @video.access_level %></dd>
+              <dt><%= t("video.status") %></dt>
+              <dd><%= video_human_status(@video) %></dd>
+              <dt><%= t("video.created_at") %></dt>
+              <dd><%= l(@video.created_at, format: :short) %></dd>
+              <dt><%= t("video.description") %></dt>
+              <dd><%= @video.description %></dd>
+            </dl>
+          </div>
+          <div class="col-md-6">
+            <%= render "dashboard/shared/video", video: @video, url: @url %>
+          </div>  
+        </div>
+      </div>
+      <div class="card-footer text-right">
+        <%= link_to t("destroy"), dashboard_video_path(@video), method: :delete, data: { confirm: t("video.destroy_confirm_text") }, class: "btn btn-danger"  %>
+        <%= link_to t("edit"), edit_dashboard_video_path(@video), class: "btn btn-primary" %>
+      </div>
+    </div>
+ 
   </div>  
 </div>

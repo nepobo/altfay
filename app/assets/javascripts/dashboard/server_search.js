@@ -24,14 +24,14 @@ $(document).on('turbolinks:load', function(){
           'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
         }
       })
-      .done(function(data) { 
-        if (controller == "dashboard/users/videos" && action == "index") {  
-          categoryFilter = $("select#video_category_id");
-          if (categoryFilter) {
-            categoryFilter.val("");
-          }
-        }  
-      })
+      //.done(function(data) { 
+      //  if (controller == "dashboard/users/videos" && action == "index") {  
+      //    categoryFilter = $("select#video_category_id");
+      //    if (categoryFilter) {
+      //      categoryFilter.val("");
+      //    }
+      //  }  
+      //})
     });
   }
 });
