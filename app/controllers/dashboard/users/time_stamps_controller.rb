@@ -13,7 +13,12 @@ class Dashboard::Users::TimeStampsController < DashboardController
   end
   
   def new
+    prev_stamp = @video.time_stamps.ordered.last
     @time_stamp = @video.time_stamps.new
+    if prev_stamp.present?
+      @time_stamp.time_from_min = prev_stamp.time_to_min
+      @time_stamp.time_from_sec = prev_stamp.time_to_sec + 1
+    end  
   end
   
   def edit
