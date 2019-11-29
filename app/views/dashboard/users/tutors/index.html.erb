@@ -2,6 +2,11 @@
   <div class="container-fluid pt-6">
 
     <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.pupil_title"), search: true %>
+    <div class="row">
+      <div class="col-md-12 text-right mb-3">
+        <%= link_to t("tutor.find_tutor"), refinery.refinery_tutors_path, class: "btn btn-primary" %>
+      </div>  
+    </div>
     <% if @invitations.any? %>
       <%= render "invitations", invitations: @invitations %>
     <% end %>
