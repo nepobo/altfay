@@ -10,6 +10,7 @@ ActiveAdmin.register User do
     column :email
     column :tutor?
     column :created_at
+    actions
   end
   
   show do

@@ -5,7 +5,7 @@ class Dashboard::RegistrationsController < DashboardController
   layout "login"
   
   def new
-    @registration = Registration.new(role: params[:role])
+    @registration = Registration.new
   end
   
   def create
