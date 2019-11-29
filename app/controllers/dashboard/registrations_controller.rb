@@ -24,9 +24,9 @@ class Dashboard::RegistrationsController < DashboardController
   end
 
   def registration_params
-    params.require(:registration).permit(:first_name, :last_name, :email, :role, 
+    params.require(:registration).permit(:first_name, :last_name, :email, 
                                          :phone, :password, :password_confirmation,
-                                         :accepted_terms, :time_zone, occupation_ids: [] )
+                                         :accepted_terms, :time_zone )
   end
 end
   

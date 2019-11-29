@@ -1,6 +1,6 @@
 ActiveAdmin.register User do
   permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
-                :accepted_terms, :phone_verified, occupation_ids: []
+                :accepted_terms, :phone_verified, role_ids: [], occupation_ids: []
   
   index do
     id_column
@@ -10,9 +10,6 @@ ActiveAdmin.register User do
     column :email
     column :tutor?
     column :created_at
-    actions do |user|
-      item "Rooms", admin_user_rooms_path(user), class: "member_link"
-    end
   end
   
   show do
@@ -21,6 +18,9 @@ ActiveAdmin.register User do
       row :last_name
       row :phone
       row :email
+      row :roles do |user|
+      	user.roles.collect {|r| r.name.capitalize }.to_sentence
+      end
       row :occupation_ids do |user|
         user.occupations.map(&:title).join(', ')
       end  
@@ -43,6 +43,9 @@ ActiveAdmin.register User do
       f.input :last_name
       f.input :phone
       f.input :email
+      #f.input :roles, as: :check_boxes
+      f.input :roles, :collection => Role.where.not(name: 'admin'),
+      	:label_method => lambda { |el| t "simple_form.options.user.roles.#{el.name}" }
       f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
       f.input :accepted_terms
       f.input :phone_verified

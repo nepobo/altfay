@@ -5,14 +5,12 @@ class Registration
   include ActiveModel::Validations::Callbacks
   
   attr_accessor(
-    :first_name, :last_name, :email, :role, :phone, :occupation_ids, :time_zone,
+    :first_name, :last_name, :email, :phone, :time_zone,
     :accepted_terms, :password, :password_confirmation
   )
   
   attr_reader :user
-  
-  before_validation { occupation_ids.reject! { |o| o.empty? } }
-    
+      
   validates :first_name, :last_name, length: { maximum: 256 }, presence: true
   validates :phone, presence: true
   validates :email, length: { maximum: 256 },
@@ -21,7 +19,6 @@ class Registration
   validates :phone, phone: { possible: true, types: :mobile }
   validate :phone_uniqueness
   validate :email_uniqueness
-  validates :occupation_ids, presence: true, if: :tutor?
   validates :password, length: { minimum: 6 }, confirmation: true
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }           
@@ -33,7 +30,8 @@ class Registration
       set_time_zone
       create_user_personal_page
       create_default_meeting
-      @user.add_role self.role.to_sym
+      #activate pupil role by default for new users
+      @user.add_role :pupil
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
@@ -43,11 +41,7 @@ class Registration
   end
   
   private
-  
-  def tutor?
-    role == 'tutor'
-  end
-    
+      
   def phone_uniqueness
     cphone = Phonelib.parse(self.phone)
     return unless cphone.valid?
@@ -69,7 +63,6 @@ class Registration
 		hash[:last_name] = last_name
     hash[:email] = email
     hash[:phone] = phone
-    hash[:occupation_ids] = occupation_ids if tutor?
     hash[:accepted_terms] = accepted_terms
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation

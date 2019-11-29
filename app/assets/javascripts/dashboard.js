@@ -31,3 +31,12 @@
 //= require tus
 //= require helpers
 //= require_tree ./dashboard
+
+
+function setIntervalWithTurbolinks(intervalFunction, milliseconds) {
+  var interval = setInterval(intervalFunction, milliseconds);
+  $(document).on('turbolinks:before-cache turbolinks:before-render', function() {
+    clearTimeout(interval)
+  });
+  return interval;
+}

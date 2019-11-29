@@ -18,7 +18,7 @@
   function smsTimer() {
     $("#resend-code").hide();
     var counter = "<%= User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES * 60 %>";
-    var interval = setInterval(function() {
+    var interval = setIntervalWithTurbolinks(function() {
       counter = counter - 1;
       if (counter === 0) {
         $('#timer-container').hide();
@@ -46,13 +46,13 @@
       }
     })
     .done(function(data) { 
-      $(".wrapper").prepend( "<div class='alert alert-icon alert-success text-center mb-0'><div class='flash success d-inline'>" + data.message + "</div></div>" );
+      $(".content-wrapper").prepend( "<div class='alert alert-icon alert-success text-center mb-0'><div class='flash success d-inline'>" + data.message + "</div></div>" );
       $(".alert").delay(3000).slideUp();
       smsTimer();
       $('#timer-container').fadeIn();
     })
     .fail(function(data) { 
-      $(".wrapper").prepend( "<div class='alert alert-icon alert-danger text-center mb-0'><div class='flash alert d-inline'>" + data.responseJSON.message + "</div></div>" );
+      $(".content-wrapper").prepend( "<div class='alert alert-icon alert-danger text-center mb-0'><div class='flash alert d-inline'>" + data.responseJSON.message + "</div></div>" );
       $(".alert").delay(3000).slideUp();
       smsTimer();
       $('#timer-container').fadeIn();
