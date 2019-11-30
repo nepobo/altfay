@@ -146,6 +146,14 @@ a[aria-expanded=false], button[aria-expanded=false] {
 }
 
 #videos {
+  hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .category-name {
+    font-weight: 400;
+    font-size: 16px;
+  }
   .video-box {
     .card-title {
       margin-bottom: 10px;
@@ -156,5 +164,6 @@ a[aria-expanded=false], button[aria-expanded=false] {
     p {
       margin-bottom: 0px;
     }
+    .card-body { padding: 0.5rem 1rem; }
   }
 }
