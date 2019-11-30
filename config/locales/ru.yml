@@ -213,6 +213,7 @@ ru:
       documents: Документы
       videos: 
         videos: Видео
+        subscription_videos: Видео по подпискам
         files: Файлы
         categories: Категории видео
   home_room: Домашняя комната
@@ -466,6 +467,7 @@ ru:
       tutor: Тренер
   video:
     videos: Видео
+    subscription_videos: Видео по подпискам
     no_user_videos: Видео не найдены
     new_video_title: Добавить видео
     edit_video_title: Изменить видео
@@ -598,6 +600,7 @@ ru:
     phone: Номер телефона
     email: Email
     access_level: Уровень доступа
+    you_have_already_subscribed: Вы подписаны на данного тренера
     no_subscriptions: У Вас нет подписчиков
     no_subscriptions_found: Подписчики по имени `%{search}` не найдены
     update_access_level_error: Ошибка при изменении уровня доступа

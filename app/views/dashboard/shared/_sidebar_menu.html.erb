@@ -56,13 +56,11 @@
         <% end %>
       </li>
     <% end %>
-    <% if current_user.pupil? %>
-      <li>
-        <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-          <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
-        <% end %>
-      </li>
-    <% end %>    
+    <li>
+      <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+        <i class="fe fe-film"></i> <%= t("header.dropdown.videos.subscription_videos") %>
+      <% end %>
+    </li> 
     <% if policy(User::Article).index? %>
       <li>
         <%= active_link_to dashboard_articles_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>

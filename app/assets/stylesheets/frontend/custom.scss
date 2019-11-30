@@ -55,3 +55,26 @@
   top: 0;
   left: 0;
 }
+
+.slogan-content {
+  .subscribed-title {
+    color: #fff;
+    margin-top: 20px;
+  }
+}
+
+.tutor-box {
+  .left {
+    border-bottom: none;
+    margin-bottom: 10px;
+    .name {
+      height: 40px !important;
+    }
+  }
+  .occupations {
+    font-weight: 700;
+    color: #777777;
+    font-size: 12px;
+    height: 30px;
+  }
+}

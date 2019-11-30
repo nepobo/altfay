@@ -22,6 +22,10 @@
                                       id: "subscribeBtn"
                           %>
                         </div>
+                      <% else %>
+                        <h5 class="subscribed-title">
+                          <%= t("subscription.you_have_already_subscribed") %>
+                        </h5>  
                       <% end %>
                   </div>
                   <div class="clearfix"></div>
