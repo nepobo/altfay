@@ -5,7 +5,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
   def index
     base_scope = User::Video.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present?
-    category_ids = base_scope.map{|v| [v.category.try(:id)] + v.category.try(:ancestor_ids)}
+    category_ids = base_scope.map{|v| [v.category.try(:id)] + (v.category.try(:ancestor_ids) || [])}
                              .flatten
                              .compact
                              .uniq
