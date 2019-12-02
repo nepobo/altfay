@@ -86,6 +86,7 @@ class Meeting < ApplicationRecord
       attendeePW: attendee_pw,
       moderatorOnlyMessage: options[:moderator_message],
       muteOnStart: options[:mute_on_start] || false,
+      welcome: I18n.t("meeting.wellcome_text", meeting_name: self.name),
       "meta_#{META_LISTED}": false,
     }
 
