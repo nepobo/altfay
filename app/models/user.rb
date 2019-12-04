@@ -104,7 +104,7 @@ class User < ApplicationRecord
   def all_recordings
     pag_num = Rails.configuration.pagination_number
 
-    meeting_list  = accessible_meetings
+    meeting_list  = accessible_meetings.select { |m| m.bbb_participants.include?(self) }
     return [] if meeting_list.empty?
     
     pag_loops = meeting_list.length / pag_num - 1
@@ -125,7 +125,7 @@ class User < ApplicationRecord
     full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
     res[:recordings].push(*full_res[:recordings])
 
-    return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if pupil?
+    #return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if pupil?
     format_recordings(res)
   end
 
