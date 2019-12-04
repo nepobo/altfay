@@ -38,15 +38,15 @@
     </div>
     <%= recording[:participants] %>
   </td>
-  <!--<td class="text-left">
+  <td class="text-left">
     <div class="dropdown">
-      <%# if recording[:metadata][:"gl-listed"] == "true" %>
-        <i class="dropdown-icon fas fa-globe px-2"></i> <%#= t("recording.visibility.public") %>
-      <%# else %>
-        <i class="dropdown-icon fas fa-link px-2"></i> <%#= t("recording.visibility.unlisted") %>
-      <%# end %>
+      <% if recording[:metadata][:"gl-listed"] == "true" %>
+        <i class="dropdown-icon fas fa-globe px-2"></i> <%= t("recording.visibility.public") %>
+      <% else %>
+        <i class="dropdown-icon fas fa-link px-2"></i> <%= t("recording.visibility.unlisted") %>
+      <% end %>
     </div>
-  </td> --> 
+  </td>
   <td>
     <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
     <% p = recording[:playbacks].find do |p| p.key?(:length) end %>

@@ -7,7 +7,7 @@
     <div class="row">
       <div class="col-12">
         <div class="card">
-          <div>
+          <div class="table-responsive">
             <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
               <thead>
                 <tr>
@@ -23,9 +23,9 @@
                   </th>
                   <th class="text-left"><%= t("recording.table.visibility") %></th>
                   <th><%= t("recording.table.formats") %></th>
-                  <%# unless only_public %>
-                    <!--<th class="text-center"><i class="icon-settings"></i></th>-->
-                  <%# end %>
+                  <% unless only_public %>
+                    <th class="text-center"><i class="icon-settings"></i></th>
+                  <% end %>
                 </tr>
               </thead>
               <tbody id="recording-table">
@@ -46,11 +46,11 @@
                   </tr>
                 <% else %>
                   <% recordings.each do |recording| %>
-                    <%# if only_public %>
+                    <% if only_public %>
                       <%= render "dashboard/shared/components/public_recording_row", recording: recording %>
-                    <%# else %>
-                      <%#= render "dashboard/shared/components/recording_row", recording: recording %>
-                    <%# end %>
+                    <% else %>
+                      <%= render "dashboard/shared/components/recording_row", recording: recording %>
+                    <% end %>
                   <% end %>
                 <% end %>
               </tbody>
