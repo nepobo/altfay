@@ -4,11 +4,11 @@
     <% if search %>
       <%= render "dashboard/shared/components/subtitle", subtitle: t("room.recordings"), search: true %>
     <% end %>
-    <div class="row">
-      <div class="col-12">
-        <div class="card">
+    <div class="card">
+      <div class="row">
+        <div class="col-12">
           <div class="table-responsive">
-            <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+            <table class="table table-hover table-outline table-vcenter card-table">
               <thead>
                 <tr>
                   <th data-header="<%= t("recording.table.name") %>" data-order="none"><%= t("recording.table.name") %></th>
