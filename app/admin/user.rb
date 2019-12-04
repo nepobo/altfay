@@ -44,9 +44,9 @@ ActiveAdmin.register User do
       f.input :last_name
       f.input :phone
       f.input :email
-      #f.input :roles, as: :check_boxes
-      f.input :roles, :collection => Role.where.not(name: 'admin'),
-      	:label_method => lambda { |el| t "simple_form.options.user.roles.#{el.name}" }
+      f.input :role_ids, as: :check_boxes, collection: Role.all
+        #:collection => Role.where.not(name: 'admin'),
+      	#:label_method => lambda { |el| t "simple_form.options.user.roles.#{el.name}" }
       f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
       f.input :accepted_terms
       f.input :phone_verified
