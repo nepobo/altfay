@@ -538,6 +538,7 @@ ru:
     name: Название
     start_time: Время начала
     description: Описание
+    wellcome_text: Добро пожаловать на конференцию %{meeting_name}
     id: Идентификатор конференции
     no_meetings_found: Конференции не найдены
     new_meeting_title: Запланировать новую конференцию

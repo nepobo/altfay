@@ -6,7 +6,9 @@ ActiveAdmin.register User do
     id_column
     column :first_name
     column :last_name
-    column :phone
+    column "phone" do |user|
+      user.phone_e164
+    end  
     column :email
     column :tutor?
     column :created_at
@@ -17,7 +19,9 @@ ActiveAdmin.register User do
     attributes_table do
       row :first_name
       row :last_name
-      row :phone
+      row "phone" do |user|
+        user.phone_e164
+      end  
       row :email
       row :roles do |user|
       	user.roles.collect {|r| r.name.capitalize }.to_sentence
