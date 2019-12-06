@@ -37,7 +37,7 @@
         <% end %>
       </li>
     <% end %>  
-    <% if policy(current_user.page).update? %>
+    <% if current_user.try(:page) && policy(current_user.page).update? %>
       <li>
         <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
           <i class="fe fe-book"></i> <%= t("header.dropdown.personal_page.title") %>
