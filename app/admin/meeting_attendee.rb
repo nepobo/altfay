@@ -3,7 +3,7 @@ ActiveAdmin.register Meeting::Attendee do
   
   permit_params :user_id, :meeting_id
   
-  actions :index, :new, :create, :edit, :update
+  actions :index, :new, :create, :edit, :update, :destroy
   
   index do
     selectable_column
@@ -28,6 +28,13 @@ ActiveAdmin.register Meeting::Attendee do
     def new
       @meeting = Meeting.find_by_uid params[:meeting_id]
       @meeting_attendee = @meeting.attendees.new
+      @users = @meeting.owner.pupils.ordered
+      @meetings = @meeting.owner.meetings
+    end
+    
+    def edit
+      @meeting = Meeting.find_by_uid params[:meeting_id]
+      @meeting_attendee = @meeting.attendees.find params[:id]
       @users = @meeting.owner.pupils.ordered
       @meetings = @meeting.owner.meetings
     end
