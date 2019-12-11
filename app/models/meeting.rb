@@ -11,8 +11,9 @@ class Meeting < ApplicationRecord
   
   serialize :recurring, Hash
       
-  belongs_to :owner, class_name: 'User', foreign_key: :user_id
-  has_many :participants, class_name: Meeting::Participant, dependent: :destroy
+  belongs_to :owner, class_name: "User", foreign_key: :user_id
+  has_many :participants, class_name: "Meeting::Participant", dependent: :destroy
+  has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
   before_create :setup
   after_create :add_participants#, unless: :public_meeting?
@@ -26,6 +27,8 @@ class Meeting < ApplicationRecord
   scope :public_for_subscribers, -> { where(public: true) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
+  
+  alias_method :meeting_attendees, :attendees
   
   def recurring=(value)
     if RecurringSelect.is_valid_rule?(value)
@@ -179,6 +182,12 @@ class Meeting < ApplicationRecord
   def meeting_participants=(ids)
     @meeting_participant_ids = ids  
   end  
+  
+  def add_attendee(user)
+    return false if user == owner
+    return false if attendees.include?(user)
+    attendees.create(user_id: user.id)
+  end
     
   private
   

@@ -8,8 +8,7 @@ class Dashboard::RecordingsController < DashboardController
   
   def index 
     @recordings = current_user.all_recordings
-    @only_public = true#current_user.pupil?
-  end  
+  end 
 
   # POST /:meetingID/:record_id
   def update_recording

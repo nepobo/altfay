@@ -12,7 +12,9 @@ ActiveAdmin.register User do
     column :email
     column :tutor?
     column :created_at
-    actions
+    actions do |meeting|
+      item "Конференции", admin_user_meetings_path(meeting), class: "member_link"
+    end
   end
   
   show do

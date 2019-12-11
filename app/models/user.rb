@@ -28,7 +28,8 @@ class User < ApplicationRecord
                          foreign_key: :tutor_id,
                          dependent: :destroy
   has_many :incoming_invitations, class_name: "Invitation", dependent: :destroy
-  has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy                                          
+  has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy
+  has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"                                        
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
@@ -69,15 +70,21 @@ class User < ApplicationRecord
     end
   end
   
+  def subscription_meetings
+    Meeting.left_outer_joins(:participants)
+     .owned_by(tutors.pluck(:id))
+     .where("meeting_participants.user_id = ?", self.id)
+     .or(Meeting.left_outer_joins(:participants)
+                .owned_by(tutors.pluck(:id))
+                .where("public IS TRUE"))
+     .ordered
+  end
+  
+  def attended_meetings
+    meeting_attendees.map(&:meeting).uniq
+  end  
+  
   def accessible_meetings
-    subscription_meetings = 
-            Meeting.left_outer_joins(:participants)
-           .owned_by(tutors.pluck(:id))
-           .where("meeting_participants.user_id = ?", self.id)
-           .or(Meeting.left_outer_joins(:participants)
-                      .owned_by(tutors.pluck(:id))
-                      .where("public IS TRUE"))
-           .ordered
     meetings + subscription_meetings       
   end  
   
@@ -99,34 +106,21 @@ class User < ApplicationRecord
   
   def full_name
     [self.first_name, self.last_name].join(' ')
+  end
+  
+  def authored_recordings
+    return [] unless tutor?
+    rec_list = get_recordings(meetings)
+    rec_list.each { |rec| rec[:isAdmin] = true }
+    rec_list
+  end
+  
+  def recordings
+    get_recordings(attended_meetings, true)
   end  
 
   def all_recordings
-    pag_num = Rails.configuration.pagination_number
-
-    meeting_list  = accessible_meetings
-    return [] if meeting_list.empty?
-    
-    pag_loops = meeting_list.length / pag_num - 1
-
-    res = { recordings: [] }
-    
-    (0..pag_loops).each do |i|
-      pag_meetings = meeting_list[pag_num * i, pag_num]
-
-      # bbb.get_recordings returns an object
-      # take only the array portion of the object that is returned
-      full_res = bbb.get_recordings(meetingID: pag_meetings.pluck(:bbb_id))
-      res[:recordings].push(*full_res[:recordings])
-    end
-
-    last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
-    
-    full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
-    res[:recordings].push(*full_res[:recordings])
-
-    return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if pupil?
-    format_recordings(res)
+    (authored_recordings + recordings).sort_by { |rec| rec[:endTime] }.reverse
   end
 
   # Activates an account and initialize a users main room
@@ -264,4 +258,32 @@ class User < ApplicationRecord
       users_scope = users_scope.where.not(id: self.id) unless new_record?
       errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
     end
+    
+    def get_recordings(meetings, only_public=false)
+      pag_num = Rails.configuration.pagination_number
+
+      meeting_list  = meetings
+      return [] if meeting_list.empty?
+      
+      pag_loops = meeting_list.length / pag_num - 1
+
+      res = { recordings: [] }
+      
+      (0..pag_loops).each do |i|
+        pag_meetings = meeting_list[pag_num * i, pag_num]
+
+        # bbb.get_recordings returns an object
+        # take only the array portion of the object that is returned
+        full_res = bbb.get_recordings(meetingID: pag_meetings.pluck(:bbb_id))
+        res[:recordings].push(*full_res[:recordings])
+      end
+
+      last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
+      
+      full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
+      res[:recordings].push(*full_res[:recordings])
+
+      return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if only_public
+      format_recordings(res)  
+    end  
 end
