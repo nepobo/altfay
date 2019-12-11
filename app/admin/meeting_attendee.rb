@@ -28,7 +28,7 @@ ActiveAdmin.register Meeting::Attendee do
     def new
       @meeting = Meeting.find_by_uid params[:meeting_id]
       @meeting_attendee = @meeting.attendees.new
-      @users = @meeting.owner.pupils
+      @users = @meeting.owner.pupils.ordered
       @meetings = @meeting.owner.meetings
     end
   end
