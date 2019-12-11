@@ -12,20 +12,12 @@
               <thead>
                 <tr>
                   <th data-header="<%= t("recording.table.name") %>" data-order="none"><%= t("recording.table.name") %></th>
-                  <% if recording_thumbnails? %>
-                    <th><%= t("recording.table.thumbnails") %></th>
-                  <% end %>
                   <th class="text-left" data-header="<%= t("recording.table.length") %>" data-order="none">
                     <%= t("recording.table.length") %>
                   </th>
-                  <th class="text-left" data-header="<%= t("recording.table.users") %>" data-order="none">
-                    <%= t("recording.table.users") %>
-                  </th>
-                  <th class="text-left"><%= t("recording.table.visibility") %></th>
-                  <th><%= t("recording.table.formats") %></th>
-                  <% unless only_public %>
-                    <th class="text-center"><i class="icon-settings"></i></th>
-                  <% end %>
+                  <th></th>
+                  <th class="text-center"><i class="icon-settings"></i></th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody id="recording-table">
@@ -37,20 +29,12 @@
                 <% if recordings.empty? %>
                   <tr>
                     <td colspan="7" class="text-center h4 p-6 font-weight-normal">
-                      <% if user_recordings %>
-                        <%= t("recording.no_user_recordings") %>
-                      <% else %>
-                        <%= t("recording.no_recordings") %>
-                      <% end %>
+                      <%= t("recording.no_recordings") %>
                     </td>
                   </tr>
                 <% else %>
                   <% recordings.each do |recording| %>
-                    <% if only_public %>
-                      <%= render "dashboard/shared/components/public_recording_row", recording: recording %>
-                    <% else %>
-                      <%= render "dashboard/shared/components/recording_row", recording: recording %>
-                    <% end %>
+                     <%= render "dashboard/shared/components/recording_row", recording: recording %>
                   <% end %>
                 <% end %>
               </tbody>

@@ -14,8 +14,9 @@ Rails.application.routes.draw do
   
   namespace :admin do 
     resources :users do 
-      resources :rooms do 
+      resources :meetings do 
         resources :recordings, only: :index
+        resources :meeting_attendees
       end  
     end  
   end

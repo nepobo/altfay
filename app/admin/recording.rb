@@ -5,8 +5,8 @@ ActiveAdmin.register_page 'Recordings' do
     layout 'active_admin'
     
     def index
-      @room = Room.find_by_uid params[:room_id]
-      @recordings = @room.recordings
+      @meeting = Meeting.find_by_uid params[:meeting_id]
+      @recordings = @meeting.recordings
     end
   end
 end

@@ -48,7 +48,7 @@ class Dashboard::MeetingsController < DashboardController
     @date = params[:date]
     @mode = params[:mode]
     if @meeting.owned_by?(current_user)
-      @recordings = @meeting.recordings
+      @recordings = @meeting.recordings.each { |rec| rec[:isAdmin] = true }
     else 
       @recordings = @meeting.public_recordings  
       render :join
@@ -93,6 +93,8 @@ class Dashboard::MeetingsController < DashboardController
       opts[:join_via_html5] = true
       
       send_by_email_browser_information
+      
+      @meeting.add_attendee(current_user)
 
       redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
     else

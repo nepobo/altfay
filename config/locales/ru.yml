@@ -311,6 +311,7 @@ ru:
       users: Пользователи
       visibility: Видимость
       formats: Форматы
+      view: Смотреть
     visibility:
       public: Общедоступно
       unlisted: Не показывать в списке
@@ -329,7 +330,7 @@ ru:
     last_session: "Последняя сессия была %{session}"
     owner: Владелец
     no_sessions: В этой комнате пока нет сессий!
-    recordings: Записи
+    recordings: Записи конференций
     sessions: Сессии
     settings: Настройки комнаты
     start: Начать
