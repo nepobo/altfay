@@ -18,8 +18,13 @@ ActiveAdmin.register Meeting::Attendee do
   form do |f|
     f.semantic_errors *f.object.errors.keys
     f.inputs do
-      f.input :user, collection: @users
-      f.input :meeting, collection: @meetings
+      f.input :user, as: :select, collection: Meeting.find_by_uid(params[:meeting_id])
+                                                     .owner
+                                                     .pupils
+                                                     .ordered  
+      f.input :meeting, as: :select, collection: Meeting.find_by_uid(params[:meeting_id])
+                                                        .owner
+                                                        .meetings
     end
     f.actions
   end
@@ -28,15 +33,11 @@ ActiveAdmin.register Meeting::Attendee do
     def new
       @meeting = Meeting.find_by_uid params[:meeting_id]
       @meeting_attendee = @meeting.attendees.new
-      @users = @meeting.owner.pupils.ordered
-      @meetings = @meeting.owner.meetings
     end
     
     def edit
       @meeting = Meeting.find_by_uid params[:meeting_id]
       @meeting_attendee = @meeting.attendees.find params[:id]
-      @users = @meeting.owner.pupils.ordered
-      @meetings = @meeting.owner.meetings
     end
   end
   
