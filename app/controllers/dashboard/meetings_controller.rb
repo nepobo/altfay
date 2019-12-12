@@ -44,7 +44,7 @@ class Dashboard::MeetingsController < DashboardController
   end 
 
   def show
-    unless @meeting.accessible_for(current_user)
+    unless @meeting.accessible_for?(current_user)
       flash[:alert] = I18n.t("meeting.you_dont_have_access")
       redirect_to dashboard_meetings_path
       return
