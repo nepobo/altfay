@@ -192,7 +192,7 @@ class Meeting < ApplicationRecord
   def accessible_for?(user)
     return true if user == owner
     return true if public_meeting?
-    participants.include?(user)
+    participants.where(user_id: user.id).present?
   end  
     
   private
