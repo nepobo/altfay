@@ -549,6 +549,7 @@ ru:
     update_meeting_success: Конференция успешно изменена
     update_meeting_error: При изменении конференции произошла ошибка
     edit_meeting_title: Изменить настройки конференции
+    you_dont_have_access: Конференция не доступна
     participants: Участники
     main_settings: Основные настройки
     records: Записи

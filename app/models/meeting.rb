@@ -188,6 +188,12 @@ class Meeting < ApplicationRecord
     return false if attendees.include?(user)
     attendees.create(user_id: user.id)
   end
+  
+  def accessible_for?(user)
+    return true if user == owner
+    return true if public_meeting?
+    participants.include?(user)
+  end  
     
   private
   

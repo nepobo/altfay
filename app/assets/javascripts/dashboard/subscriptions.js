@@ -7,7 +7,7 @@ $(document).on('turbolinks:load', function(){
       var access_level = this.value;
       var form = this.closest("form");
       $.ajax({
-        url: $("form").attr("action"),
+        url: form.attr("action"),
         type: 'PUT',
         data: {access_level: access_level},
         dataType: 'json',

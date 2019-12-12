@@ -2,10 +2,9 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if ( controller == "dashboard/rooms" && action == "show" || 
-       controller == "dashboard/rooms" && action == "update" || 
-       controller == "dashboard/users" && action == "recordings" || 
-       controller == "dashboard/meetings" && action == "show" ) {
+  if ( controller == "dashboard/users" && action == "recordings" || 
+       controller == "dashboard/meetings" && action == "show"  ||
+       controller == "dashboard/recordings" && action == "index" )  {
 
     // Set a room header rename event
     var configure_room_header = function(room_title){
