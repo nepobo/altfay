@@ -76,9 +76,9 @@ class User < ApplicationRecord
      .where("meeting_participants.user_id = ?", self.id)
      .or(Meeting.left_outer_joins(:participants)
                 .owned_by(tutors.pluck(:id))
-                .where("public IS TRUE"))
-     .uniq            
+                .where("public IS TRUE"))          
      .ordered
+     .uniq
   end
   
   def attended_meetings
