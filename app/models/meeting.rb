@@ -219,9 +219,7 @@ class Meeting < ApplicationRecord
   end
   
   def update_participants
-    return unless @meeting_participant_ids.present?
-    participants_to_destroy = participants.where.not(user_id: @meeting_participant_ids)
-    participants_to_destroy.destroy_all
+    participants.destroy_all
     add_participants
   end   
 end  
