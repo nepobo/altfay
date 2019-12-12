@@ -77,6 +77,7 @@ class User < ApplicationRecord
      .or(Meeting.left_outer_joins(:participants)
                 .owned_by(tutors.pluck(:id))
                 .where("public IS TRUE"))
+     .uniq            
      .ordered
   end
   
