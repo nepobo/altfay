@@ -5,7 +5,7 @@ $(document).on('turbolinks:load', function(){
   if(controller == "dashboard/subscriptions" && action == "index" ){
     $("select#subscription_access_level").on("change", function(){
       var access_level = this.value;
-      var form = this.closest("form");
+      var form = $(this).closest("form");
       $.ajax({
         url: form.attr("action"),
         type: 'PUT',
