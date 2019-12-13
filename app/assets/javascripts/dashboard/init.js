@@ -14,7 +14,7 @@ $(document).on('turbolinks:load', function(){
   });
   
   //$(".alert" ).fadeOut(10000);
-  $(".alert").delay(3000).slideUp(500, function(){
+  $(".alert").not(document.getElementById( "flash-consistent" )).delay(3000).slideUp(500, function(){
      $(".alert").alert('close');
   });
   
