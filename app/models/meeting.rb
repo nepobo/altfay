@@ -90,7 +90,7 @@ class Meeting < ApplicationRecord
       moderatorOnlyMessage: options[:moderator_message],
       muteOnStart: options[:mute_on_start] || false,
       welcome: I18n.t("meeting.wellcome_text", meeting_name: self.name),
-      "meta_#{META_LISTED}": false,
+      "meta_#{META_LISTED}": true,
     }
 
     # Send the create request.
