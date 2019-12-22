@@ -561,6 +561,7 @@ ru:
     started_message: Конференция уже началась
     recurring: Расписание
     one_time_meeting: Разовая конференция
+    time_zone_warning_text_html: Время конференций указано в соответствии с вашим часовым поясом %{zone}. Если он не верен, вы можете изменить его в %{link}.
     wait:
       message: Конференция ещё не началась
       start_time_message: Время начала %{start_date}, %{start_time}

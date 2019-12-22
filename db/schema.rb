@@ -483,7 +483,7 @@ ActiveRecord::Schema.define(version: 20191208170728) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.string "user_id"
+    t.integer "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -604,9 +604,11 @@ ActiveRecord::Schema.define(version: 20191208170728) do
     t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
     t.integer "meeting_id"
+    t.string "slug"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
+    t.index ["slug"], name: "index_users_on_slug", unique: true
   end
 
   create_table "users_roles", id: false, force: :cascade do |t|

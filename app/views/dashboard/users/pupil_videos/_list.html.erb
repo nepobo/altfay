@@ -5,12 +5,14 @@
 <% else %>
   <div class="row">
     <% if @category.present? && @category.descendants.any? %>
-      <% videos.group_by(&:category).each do |category, cat_videos| %>
+      <% categories = category_descendants_list(@category) %>
+      <% categories.each do |category| %>
         <div class="col-sm-12 text-center category-name">
           <%= category.title %>
           <hr>
-        </div> 
-        <% cat_videos.each do |video| %>
+        </div>
+        <% cat_videos = videos.select { |vid| vid.category == category } %>
+        <% cat_videos.sort_by(&:title).each do |video| %>
           <%= render "dashboard/users/pupil_videos/video", video: video %>
         <% end %>
       <% end %>

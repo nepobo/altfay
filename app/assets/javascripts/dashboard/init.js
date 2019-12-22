@@ -89,4 +89,8 @@ $(document).on('turbolinks:load', function(){
     locale: 'ru',
     defaultDate: moment("12-25-1995", "MM-DD-YYYY"),
   });
+  
+  $("#pupilVideoFilters select").on("change", function(){
+    $(this).closest("form").submit();
+  })
 })  

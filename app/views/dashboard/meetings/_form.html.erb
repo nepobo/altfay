@@ -20,14 +20,14 @@
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:start_time).first %></div>
         </div>
       </div>
-      <!--<br/>
+      <br/>
       <div class="row">
         <div class="col-md-12">
-          <%#= f.label :time_zone, class: "form-label" %>
-          <%#= f.time_zone_select :time_zone, nil, { }, class: "form-control #{form_is_invalid?(@meeting, :time_zone)}" %>
-          <div class="invalid-feedback d-block"><%#= @meeting.errors.full_messages_for(:time_zone).first %></div>
+          <%= f.label :time_zone, class: "form-label" %>
+          <%= f.time_zone_select :time_zone, nil, { }, class: "form-control #{form_is_invalid?(@meeting, :time_zone)}" %>
+          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:time_zone).first %></div>
         </div>
-      </div> -->
+      </div>
       <br/>
       <div class="row">
         <div class="col-md-12">
@@ -44,7 +44,7 @@
         <div class="col-md-12">
           <br/>
           <%= f.label t("meeting.participants"), class: "form-label" %>
-          <%= f.select :meeting_participants, options_for_select(current_user.pupils.all.collect {|p| [ p.full_name, p.id ] }, @meeting.participants.pluck(:user_id)), {include_blank: false}, {class: "form-control multiselect",  multiple: "multiple"} %>
+          <%= f.select :meeting_participants, options_for_select(current_user.pupils.all.collect {|p| [ p.full_name, p.id ] }, @meeting.participants.pluck(:user_id)), {include_blank: false}, {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3"} %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:participant_ids).first %></div>
         </div>  
       </div>

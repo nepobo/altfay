@@ -9,6 +9,16 @@ module VideoCategoriesHelper
     result
   end
   
+  def category_descendants_list(category)
+    result = []
+    return [] if category.children.empty?
+    category.children.ordered.map do |cat|
+      result << cat
+      result += category_descendants_list(cat) unless cat.children.blank?
+    end
+    result
+  end
+  
   def video_categories_list(categories, category=nil, level=0)
     ul_class = level.zero? ? '' : 'collapse show'
     content_tag(:ul, class: "list-group #{ul_class} level#{level}", id: "menu#{level}-#{category.try(:id)}") do
