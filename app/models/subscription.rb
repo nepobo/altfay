@@ -1,6 +1,7 @@
 class Subscription < ApplicationRecord  
-  belongs_to :pupil, class_name: 'User', foreign_key: :user_id, required: false
-  belongs_to :tutor, class_name: 'User', foreign_key: :tutor_id
+  belongs_to :pupil, class_name: "User", foreign_key: :user_id, required: false
+  belongs_to :tutor, class_name: "User", foreign_key: :tutor_id
+  has_many :group_subscriptions, class_name: "User::Group::Subscription", dependent: :destroy 
   
   validates :access_level, numericality: { only_integer: true }
   validates_inclusion_of :access_level, in: 0..10
