@@ -30,6 +30,13 @@
         <% end %>
       </li>
     <% end %>
+    <% if policy(User::Group).index? %>
+      <li>
+        <%= active_link_to dashboard_groups_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+          <i class="fe fe-folder"></i> <%= t("group.groups") %>
+        <% end %>
+      </li>
+    <% end %>
     <% if policy(User::ScheduleItem).index? %>
       <li>
         <%= active_link_to dashboard_user_schedule_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>

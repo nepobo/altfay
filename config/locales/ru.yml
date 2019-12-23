@@ -30,6 +30,9 @@ ru:
         description: Описание
         start_time: Время начала
         recurring: Расписание
+      group: 
+        name: Название
+        description: Описание  
     label:
       document:
         title: Название
@@ -60,6 +63,9 @@ ru:
         description: Описание
         start_time: Время начала
         recurring: Расписание
+      group: 
+        name: Название
+        description: Описание  
   activemodel:
     attributes:
       registration:
@@ -111,6 +117,9 @@ ru:
         start_time: Время начала
         time_zone: Часовой пояс
         recurring: Расписание
+      group: 
+        name: Название
+        description: Описание  
   views:
     pagination:
       first: "&laquo; First"
@@ -587,6 +596,20 @@ ru:
     published: Опубликовано
     publish: Опубликовать
     unpublish: Снять с публикации
+  group:
+    groups: Группы
+    no_matched_groups: Группы не найдены 
+    no_user_groups: Группы не найдены
+    no_user_groups_found: Группы по запросу `%{search}` не найдены
+    new_group_title: Создать группу
+    edit_group_title: Изменить группу
+    create_group_success: Группа успешно создана
+    create_group_error: При создании группы произошла ошибка
+    update_group_success: Группа успешно изменена
+    update_group_error: При изменении группы произошла ошибка
+    destroy_group_success: Группа успешно удалена
+    destroy_group_error: При удалении группы произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить группу?
   tutor:
     tutor: Тренер
     tutors: Тренеры

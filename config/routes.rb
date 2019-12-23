@@ -89,7 +89,8 @@ Rails.application.routes.draw do
           post :subscribe
           delete :unsubscribe
         end
-      end  
+      end
+      resources :groups 
     end
     
     resources :subscriptions, only: [:index, :destroy] do 
@@ -128,7 +129,7 @@ Rails.application.routes.draw do
         get 'logout'
       end
     end 
-    
+        
     get '/recordings', to: 'recordings#index', as: :recordings
     
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code

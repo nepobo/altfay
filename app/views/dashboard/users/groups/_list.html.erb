@@ -1,0 +1,18 @@
+<% if groups.empty? %>
+  <div class="text-center h4 p-6 font-weight-normal">
+      <% if params[:search] %>
+        <%= t("group.no_user_groups_found", search: params[:search]) %>
+      <% else %>  
+        <%= t("group.no_user_groups") %>
+      <% end %>  
+  </div>
+<% else %>
+  <% groups.each do |group| %>
+      <%= render "group", group: group %>
+  <% end %>
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <%= paginate groups %>
+    </div>  
+  </div>  
+<% end %>
