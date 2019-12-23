@@ -610,6 +610,10 @@ ru:
     destroy_group_success: Группа успешно удалена
     destroy_group_error: При удалении группы произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить группу?
+    name: Название
+    description: Описание
+    main_settings: Параметры
+    members: Участники
   tutor:
     tutor: Тренер
     tutors: Тренеры

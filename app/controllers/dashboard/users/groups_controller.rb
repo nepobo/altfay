@@ -1,9 +1,11 @@
 class Dashboard::Users::GroupsController < DashboardController
-  before_action :find_group, only: [:edit, :update, :destroy]
+  before_action :find_group, only: [:show, :edit, :update, :destroy]
   breadcrumb I18n.t("group.groups"), :dashboard_groups_path, except: :index
   
   def index
-    @groups = current_user.groups   
+    @groups = current_user.groups.ordered 
+    @groups = @groups.find_by_name(params[:search]) if params.key?(:search)
+    @groups = @groups.page(params[:page]).per(10) 
   end
   
   def new
@@ -14,12 +16,15 @@ class Dashboard::Users::GroupsController < DashboardController
   def edit  
   end
   
+  def show
+  end  
+  
   def create
     @group= current_user.groups.new(group_params)
     authorize @group
     if @group.save
       flash[:success] = I18n.t("group.create_group_success")
-      redirect_to dashboard_groups_path
+      redirect_to dashboard_group_path(@group)
     else
       flash.now[:error] = I18n.t("group.create_group_error")
       render :new
@@ -30,7 +35,7 @@ class Dashboard::Users::GroupsController < DashboardController
     authorize @group
     if @group.update_attributes(group_params)
       flash[:success] = I18n.t("group.update_group_success")
-      redirect_to dashboard_groups_path
+      redirect_to dashboard_group_path(@group)
     else
       flash.now[:error] = I18n.t("group.update_group_error")
       render :edit 
@@ -54,7 +59,7 @@ class Dashboard::Users::GroupsController < DashboardController
     end  
 
     def group_params
-      params.require(:group).permit(:title, :description)
+      params.require(:group).permit(:name, :description)
     end
 
 end

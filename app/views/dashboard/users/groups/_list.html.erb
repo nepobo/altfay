@@ -1,18 +1,24 @@
-<% if groups.empty? %>
-  <div class="text-center h4 p-6 font-weight-normal">
-      <% if params[:search] %>
-        <%= t("group.no_user_groups_found", search: params[:search]) %>
-      <% else %>  
-        <%= t("group.no_user_groups") %>
-      <% end %>  
-  </div>
-<% else %>
-  <% groups.each do |group| %>
-      <%= render "group", group: group %>
-  <% end %>
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <%= paginate groups %>
-    </div>  
-  </div>  
-<% end %>
+<div class="table-responsive">
+  <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+    <thead>
+      <tr>
+        <th><%= t("group.name") %></th>
+        <th class="text-left"><%= t("group.description") %></th>
+        <th class="text-center"><i class="icon-settings"></i></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if groups.empty? %>
+        <tr>
+          <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+              <%= t("group.no_user_groups") %>
+          </td>
+        </tr>
+      <% else %>
+        <% groups.each do |group| %>
+            <%= render "group", group: group %>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>

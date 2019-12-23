@@ -8,9 +8,16 @@
       </div>  
     </div>  
     <div class="row">
-      <div class="col-12" id="groups">
-        <%= render "list", groups: @groups %>        
+      <div class="col-12">
+        <div class="card" id="groups">
+          <%= render "list", groups: @groups %>        
+        </div>  
       </div>
     </div>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate @groups %>
+      </div>  
+    </div> 
   </div>
 </div>
