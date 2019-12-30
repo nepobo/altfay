@@ -6,7 +6,6 @@
       <tr>
         <th>Name</th>
         <th class="date">Recorded Date</th>
-        <th>Thumbnails</th>
         <th>Length</th>
         <th>Participants</th>
         <th>Visibility</th>
@@ -26,16 +25,6 @@
           </td>
           <td class="date">
             <%= recording_date(recording[:startTime]) %>
-          </td>
-          <td>
-            <% if recording_thumbnails? %>
-              <% p = recording[:playbacks].find do |p| p.key?(:preview) end %>
-              <% if p %>
-                <% safe_recording_images(p[:preview][:images][:image]).take(2).each do |img| %>
-                  <%= image_tag(img[:content].strip, class: "thumbnail px-2") %>
-                <% end %>
-              <% end %>
-            <% end %>
           </td>
           <td><%= recording_length(recording[:playbacks]) %></td>
           <td><%= recording[:participants] || "-" %></td>
