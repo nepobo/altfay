@@ -90,7 +90,14 @@ Rails.application.routes.draw do
           delete :unsubscribe
         end
       end
-      resources :groups 
+      resources :groups do 
+        resources :members, only: :index do 
+          collection do 
+            post :bulk_create
+            post :bulk_destroy
+          end  
+        end  
+      end  
     end
     
     resources :subscriptions, only: [:index, :destroy] do 

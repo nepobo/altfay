@@ -1,0 +1,43 @@
+<% breadcrumb  t("group_member.members"), dashboard_group_members_path(@group) %>
+
+<div class="container-fluid pt-6">
+  <div class="row mt-2">
+    <div class="col-12">
+      <p class="subtitle"><%= @group.name %></p>
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
+  
+  <div class="card">
+    <div class="card-header">
+      <ul class="nav nav-pills card-header-pills">
+        <li class="nav-item">
+          <%= active_link_to dashboard_group_path(@group), class: "nav-link", active: :exact do %>
+            <%= t("group.main_settings") %>
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link" do %>
+            <%= t("group_member.members") %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+    <div class="card-body grey-bk">
+      <div class="row">
+        <div class="col-md-12 text-right mb-3">
+          <%= link_to t("group_member.add_members"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addMembersModal"} %>
+          <%= link_to t("group_member.delete_members"), "#", class: "btn btn-primary", id: "deleteGroupMembersBtn" %>
+        </div>  
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card" id="groupMembers">
+            <%= render "list", members: @members, group: @group %> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%= render "add_members_modal" %>
+</div>

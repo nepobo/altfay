@@ -17,8 +17,8 @@
           <% end %>
         </li>
         <li class="nav-item">
-          <%= active_link_to "#", class: "nav-link" do %>
-            <%= t("group.members") %>
+          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link" do %>
+            <%= t("group_member.members") %>
           <% end %>
         </li>
       </ul>

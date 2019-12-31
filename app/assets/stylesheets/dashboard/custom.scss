@@ -171,3 +171,13 @@ a[aria-expanded=false], button[aria-expanded=false] {
 .sidebar-header .header-brand {
   margin-right: 0;
 }
+
+#addMembersModal {
+  .modal-body {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  ul {
+    list-style: none;
+  }
+}

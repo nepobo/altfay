@@ -7,6 +7,6 @@
   </td>
   <td class="text-right">
     <%= link_to t("edit"), edit_dashboard_group_path(group), class: "btn btn-secondary btn-sm" %>
-    <%#= link_to t("destroy"), dashboard_document_path(document), method: :delete, data: { confirm: t("document.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
+    <%= link_to t("group_member.members"), dashboard_group_members_path(group), class: "btn btn-secondary btn-sm" %>
   </td>
 </tr>

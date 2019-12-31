@@ -150,6 +150,7 @@ ru:
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   read_more: Читать
+  add: Добавить
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -613,7 +614,13 @@ ru:
     name: Название
     description: Описание
     main_settings: Параметры
+  group_member:
     members: Участники
+    name: Имя
+    create_success: Участники успешно добавлены
+    add_members: Добавить участников
+    delete_members: Удалить участников
+    no_members: В данной группе ещё нет участников
   tutor:
     tutor: Тренер
     tutors: Тренеры
