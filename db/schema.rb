@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20191208170728) do
+ActiveRecord::Schema.define(version: 20200105171558) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -483,7 +483,7 @@ ActiveRecord::Schema.define(version: 20191208170728) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.integer "user_id"
+    t.string "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -505,6 +505,24 @@ ActiveRecord::Schema.define(version: 20191208170728) do
     t.datetime "updated_at", null: false
     t.text "description"
     t.index ["user_id"], name: "index_user_documents_on_user_id"
+  end
+
+  create_table "user_group_subscriptions", force: :cascade do |t|
+    t.integer "subscription_id"
+    t.integer "user_group_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["subscription_id"], name: "index_user_group_subscriptions_on_subscription_id"
+    t.index ["user_group_id"], name: "index_user_group_subscriptions_on_user_group_id"
+  end
+
+  create_table "user_groups", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_groups_on_user_id"
   end
 
   create_table "user_personal_pages", force: :cascade do |t|
@@ -572,6 +590,7 @@ ActiveRecord::Schema.define(version: 20191208170728) do
     t.string "file_uid"
     t.integer "status", default: 0
     t.integer "video_category_id"
+    t.integer "position", default: 0
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 
@@ -604,11 +623,9 @@ ActiveRecord::Schema.define(version: 20191208170728) do
     t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
     t.integer "meeting_id"
-    t.string "slug"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
-    t.index ["slug"], name: "index_users_on_slug", unique: true
   end
 
   create_table "users_roles", id: false, force: :cascade do |t|

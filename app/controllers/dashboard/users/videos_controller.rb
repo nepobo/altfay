@@ -66,7 +66,15 @@ class Dashboard::Users::VideosController < DashboardController
       flash[:alert] = I18n.t("video.destroy_video_error")
     end
     redirect_to dashboard_videos_path
-  end          
+  end
+  
+  def sort 
+    params[:video].each_with_index do |id, index|
+      User::Video.where(id: id).update_all(position: index + 1)
+    end
+
+    head :ok
+  end        
 
   private
   
@@ -76,7 +84,8 @@ class Dashboard::Users::VideosController < DashboardController
 
     def video_params
       params.require(:video).permit(:title, :file_orig_name, :access_level, 
-                                    :description, :file_url, :file_type, :video_category_id)
+                                    :description, :file_url, :file_type, 
+                                    :position, :video_category_id)
     end
 
 end

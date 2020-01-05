@@ -15,6 +15,7 @@
 //= require tabler
 //= require tabler.plugins
 //= require jquery_ujs
+//= require jquery-ui/widgets/sortable
 //= require cleave.min
 //= require cleave-phone.ru
 //= require moment

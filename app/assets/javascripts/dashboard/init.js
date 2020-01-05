@@ -13,6 +13,17 @@ $(document).on('turbolinks:load', function(){
       $('#sidebar').toggleClass('active');
   });
   
+  $('.sortable').sortable({
+    update: function(e, ui) {
+      console.log($(this).sortable('serialize'));
+      Rails.ajax({
+        url: $(this).data("url"),
+        type: "PATCH",
+        data: $(this).sortable('serialize'),
+      });
+    }
+  });
+  
   //$(".alert" ).fadeOut(10000);
   $(".alert").not(document.getElementById( "flash-consistent" )).delay(3000).slideUp(500, function(){
      $(".alert").alert('close');

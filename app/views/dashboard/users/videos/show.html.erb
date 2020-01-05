@@ -2,6 +2,10 @@
   <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
 <% end %> 
 
+<% if @video.category.present? %>
+  <% breadcrumb @video.category.full_title, dashboard_videos_path(video_category_id: @video.category.id) %>
+<% end %>
+
 <% breadcrumb @video.title, dashboard_video_path(@video) %>
 
 <div class="my-3 my-md-5">
