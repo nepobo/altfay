@@ -12,7 +12,7 @@
           <hr>
         </div>
         <% cat_videos = videos.select { |vid| vid.category == category } %>
-        <% cat_videos.sort_by(&:title).each do |video| %>
+        <% cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
           <%= render "dashboard/users/pupil_videos/video", video: video %>
         <% end %>
       <% end %>
