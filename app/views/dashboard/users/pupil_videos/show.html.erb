@@ -3,7 +3,7 @@
 <% end %> 
 
 <% if @video.category.present? %>
-  <% breadcrumb @video.category.full_title, dashboard_pupil_videos_path(video_category_id: @video.category.id) %>
+  <% breadcrumb @video.category.full_title, dashboard_pupil_videos_path(tutor_id: @video.owner.id, video_category_id: @video.category.id) %>
 <% end %>
 
 <% breadcrumb @video.title, dashboard_pupil_video_path(@video) %>
