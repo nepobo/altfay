@@ -3,7 +3,12 @@
 <% end %> 
 
 <% if @video.category.present? %>
-  <% breadcrumb @video.category.full_title, dashboard_videos_path(video_category_id: @video.category.id) %>
+  <% if @video.category.ancestors.any? %>
+    <% @video.category.ancestors.each do |acat| %>
+      <% breadcrumb acat.title, dashboard_videos_path(video_category_id: acat.id) %>
+    <% end %>
+  <% end %>
+  <% breadcrumb @video.category.title, dashboard_videos_path(video_category_id: @video.category.id) %>
 <% end %>
 
 <% breadcrumb @video.title, dashboard_video_path(@video) %>
