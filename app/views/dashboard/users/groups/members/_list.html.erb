@@ -19,7 +19,7 @@
             </td>
           </tr>
         <% else %>
-          <%= form_tag bulk_destroy_dashboard_group_members_path, id: "deleteGroupMembersForm" do %>
+          <%= form_tag bulk_destroy_dashboard_group_members_path(@group), id: "deleteGroupMembersForm" do %>
             <% members.each do |member| %>
               <%= render "member", member: member, group: group %>
             <% end %>

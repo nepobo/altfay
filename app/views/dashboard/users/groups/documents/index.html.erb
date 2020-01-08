@@ -1,0 +1,48 @@
+<% breadcrumb  t("group_content.documents"), dashboard_group_documents_path(@group) %>
+
+<div class="container-fluid pt-6">
+  <div class="row mt-2">
+    <div class="col-12">
+      <p class="subtitle"><%= @group.name %></p>
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
+  
+  <div class="card">
+    <div class="card-header">
+      <ul class="nav nav-pills card-header-pills">
+        <li class="nav-item">
+          <%= active_link_to dashboard_group_path(@group), class: "nav-link", active: :exact do %>
+            <%= t("group.main_settings") %>
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link", data: {turbolinks: false} do %>
+            <%= t("group_member.members") %>
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= active_link_to dashboard_group_documents_path(@group), class: "nav-link", data: {turbolinks: false} do %>
+            <%= t("group_content.documents") %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+    <div class="card-body grey-bk">
+      <div class="row">
+        <div class="col-md-12 text-right mb-3">
+          <%= link_to t("group_content.add_documents"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addGroupDocumentsModal"} %>
+          <%= link_to t("group_content.delete_documents"), "#", class: "btn btn-primary", id: "deleteGroupDocumentsBtn" %>
+        </div>  
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card" id="groupDocuments">
+            <%= render "list", documents: @documents, group: @group %> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%= render "add_group_documents_modal" %>
+</div>

@@ -91,11 +91,25 @@ Rails.application.routes.draw do
         end
       end
       resources :groups do 
-        resources :members, only: :index do 
-          collection do 
-            post :bulk_create
-            post :bulk_destroy
-          end  
+        scope module: 'groups' do
+          resources :members, only: :index do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+            end  
+          end
+          resources :documents, only: :index do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+            end  
+          end
+          resources :videos, only: :index do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+            end  
+          end
         end  
       end  
     end

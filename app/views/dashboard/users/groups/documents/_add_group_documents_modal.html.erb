@@ -1,0 +1,28 @@
+<div class="modal fade" id="addGroupDocumentsModal" tabindex="-1" role="dialog" aria-labelledby="addMembersModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addMembersModalLabel"><%= t("group_сontent.add_documents") %></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <%= form_tag bulk_create_dashboard_group_documents_path do %>
+        <div class="modal-body">
+          <ul>
+            <% @not_added_documents.each do |document| %>
+              <li>
+                <%= check_box_tag "document_ids[]", document.id %>
+                <%= document.title %>              
+              </li>
+            <% end %>
+          </ul>  
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t("cancel") %></button>
+          <button type="submit" class="btn btn-primary"><%= t("add") %></button>
+        </div>
+      <% end %>  
+    </div>
+  </div>
+</div>

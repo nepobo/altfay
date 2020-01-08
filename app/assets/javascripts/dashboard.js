@@ -32,6 +32,9 @@
 //= require helpers
 //= require_tree ./dashboard
 
+$(document).on('turbolinks:load', function(){
+   $.rails.refreshCSRFTokens();
+});
 
 function setIntervalWithTurbolinks(intervalFunction, milliseconds) {
   var interval = setInterval(intervalFunction, milliseconds);

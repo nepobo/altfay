@@ -3,6 +3,11 @@ class User::Group < ApplicationRecord
   
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   has_many :members, class_name: "User::Group::Member"
+  has_many :contents, class_name: "User::Group::Content"
+  has_many :documents, through: :contents, source: :contentable,
+           :source_type => 'User::Document'
+  has_many :videos, through: :contents, source: :contentable,
+           :source_type => 'User::Video'
 
   validates :name, presence: true
   
@@ -14,11 +19,36 @@ class User::Group < ApplicationRecord
     owner.pupils.where.not(id: members.pluck(:user_id)).ordered
   end
   
+  def not_added_owner_documents
+    return [] unless owner.tutor?
+    owner.documents.where.not(id: documents.pluck(:id)).ordered
+  end
+  
+  def not_added_owner_videos
+    return [] unless owner.tutor?
+    owner.videos.where.not(id: videos.pluck(:id)).ordered
+  end
+  
   def add_members(user_ids)
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |user_id|
       members.create(user_id: user_id) unless existing_user_ids.include?(user_id)
     end  
+  end
+  
+  def add_documents(document_ids)
+    existing_document_ids = documents.pluck(:id)
+    document_ids.each do |document_id|
+      next if existing_document_ids.include?(document_id)
+      contents.create(contentable_id: document_id, 
+                      contentable_type: "User::Document")
+    end  
+  end
+  
+  def delete_documents(document_ids)
+    contents.where("contentable_id IN (?) AND 
+                    contentable_type = 'User::Document'", 
+                    document_ids).destroy_all
   end  
   
   def to_param

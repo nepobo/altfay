@@ -1,4 +1,4 @@
-class Dashboard::Users::MembersController < DashboardController
+class Dashboard::Users::Groups::MembersController < DashboardController
   before_action :find_group
   breadcrumb I18n.t("group.groups"), :dashboard_groups_path
   breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 

@@ -2,6 +2,8 @@ class User::Document < ApplicationRecord
   self.table_name = "user_documents"
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  has_many :group_contents, as: :contentable
+  has_many :groups, through: :group_contents
   
   validates :title, :access_level, presence: true
   validates :access_level, numericality: { only_integer: true }
@@ -15,7 +17,8 @@ class User::Document < ApplicationRecord
             less_than_or_equal_to: 5.megabytes 
          }
   
-  scope :free, -> { where(access_level: 0) }       
+  scope :free, -> { where(access_level: 0) }
+  scope :ordered, -> { order(:title) }   
   
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?

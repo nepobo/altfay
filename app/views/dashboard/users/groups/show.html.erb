@@ -17,8 +17,13 @@
           <% end %>
         </li>
         <li class="nav-item">
-          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link" do %>
+          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link", data: {turbolinks: false} do %>
             <%= t("group_member.members") %>
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= active_link_to dashboard_group_documents_path(@group), class: "nav-link", data: {turbolinks: false} do %>
+            <%= t("group_content.documents") %>
           <% end %>
         </li>
       </ul>
