@@ -19,7 +19,7 @@
             </td>
           </tr>
         <% else %>
-          <%= form_tag bulk_destroy_dashboard_group_documents_path(@group), id: "deleteGroupDocumentsForm" do %>
+          <%= form_tag bulk_destroy_dashboard_group_documents_path(@group), id: "deleteGroupContentForm" do %>
             <% documents.each do |document| %>
               <%= render "document", document: document, group: group %>
             <% end %>

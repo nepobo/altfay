@@ -9,6 +9,15 @@ module VideoCategoriesHelper
     result
   end
   
+  def nested_categories_list(categories, parent=nil)
+    result = []
+    categories.map do |category, sub_categories|
+      result << [('- ' * category.depth) + category.title, category.id, parent.try(:id)]
+      result += nested_categories_list(sub_categories, category) unless sub_categories.blank?
+    end
+    result
+  end
+  
   def category_descendants_list(category)
     result = []
     return [] if category.children.empty?

@@ -8,6 +8,8 @@ class User::Group < ApplicationRecord
            :source_type => 'User::Document'
   has_many :videos, through: :contents, source: :contentable,
            :source_type => 'User::Video'
+  has_many :video_categories, through: :contents, source: :contentable,
+           :source_type => 'User::VideoCategory'         
 
   validates :name, presence: true
   
@@ -49,7 +51,22 @@ class User::Group < ApplicationRecord
     contents.where("contentable_id IN (?) AND 
                     contentable_type = 'User::Document'", 
                     document_ids).destroy_all
-  end  
+  end
+  
+  def add_videos(video_ids)
+    existing_video_ids = videos.pluck(:id)
+    video_ids.each do |video_id|
+      next if existing_video_ids.include?(video_id)
+      contents.create(contentable_id: video_id, 
+                      contentable_type: "User::Video")
+    end  
+  end
+  
+  def delete_videos(video_ids)
+    contents.where("contentable_id IN (?) AND 
+                    contentable_type = 'User::Video'", 
+                    video_ids).destroy_all
+  end
   
   def to_param
     self.id

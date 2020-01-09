@@ -10,29 +10,13 @@
   
   <div class="card">
     <div class="card-header">
-      <ul class="nav nav-pills card-header-pills">
-        <li class="nav-item">
-          <%= active_link_to dashboard_group_path(@group), class: "nav-link", active: :exact do %>
-            <%= t("group.main_settings") %>
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link", data: {turbolinks: false} do %>
-            <%= t("group_member.members") %>
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= active_link_to dashboard_group_documents_path(@group), class: "nav-link", data: {turbolinks: false} do %>
-            <%= t("group_content.documents") %>
-          <% end %>
-        </li>
-      </ul>
+      <%= render "dashboard/users/groups/menu", group: @group %> 
     </div>
     <div class="card-body grey-bk">
       <div class="row">
         <div class="col-md-12 text-right mb-3">
           <%= link_to t("group_content.add_documents"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addGroupDocumentsModal"} %>
-          <%= link_to t("group_content.delete_documents"), "#", class: "btn btn-primary", id: "deleteGroupDocumentsBtn" %>
+          <%= link_to t("group_content.delete_documents"), "#", class: "btn btn-primary", id: "deleteGroupContentBtn" %>
         </div>  
       </div>
       <div class="row">

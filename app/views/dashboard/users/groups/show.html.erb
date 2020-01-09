@@ -10,23 +10,7 @@
   
   <div class="card">
     <div class="card-header">
-      <ul class="nav nav-pills card-header-pills">
-        <li class="nav-item">
-          <%= active_link_to dashboard_group_path(@group), class: "nav-link" do %>
-            <%= t("group.main_settings") %>
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= active_link_to dashboard_group_members_path(@group), class: "nav-link", data: {turbolinks: false} do %>
-            <%= t("group_member.members") %>
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= active_link_to dashboard_group_documents_path(@group), class: "nav-link", data: {turbolinks: false} do %>
-            <%= t("group_content.documents") %>
-          <% end %>
-        </li>
-      </ul>
+      <%= render "menu", group: @group %> 
     </div>
     <div class="card-body">
       <div class="row">

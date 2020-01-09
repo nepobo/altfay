@@ -619,13 +619,19 @@ ru:
     name: Имя
     create_success: Участники успешно добавлены
     add_members: Добавить участников
-    delete_members: Удалить участников
+    delete_members: Удалить
     no_members: В данной группе ещё нет участников
   group_content:
     documents: Документы
     add_documents: Добавить документы
     delete_documents: Удалить
     no_documents: Документы не найдены
+    videos: Видео
+    add_videos: Добавить видео
+    delete_videos: Удалить
+    no_videos: Видео файлы не найдены
+    categories: Категории
+    video_without_categories: Видео без категорий
   tutor:
     tutor: Тренер
     tutors: Тренеры
