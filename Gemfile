@@ -37,6 +37,10 @@ gem 'jquery-ui-rails'
 # Turbolinks makes navigating your web application faster. Read more: https://github.com/turbolinks/turbolinks
 gem 'turbolinks', '~> 5'
 
+# Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
+# to manage application-like JavaScript in Rails.
+gem 'webpacker', '~> 4.x'
+
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.5'
 
