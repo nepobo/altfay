@@ -139,7 +139,6 @@ group :test do
   gem 'action-cable-testing'
   gem 'rails-controller-testing'
   gem 'shoulda-matchers', '~> 3.1'
-  gem 'faker'
   gem "factory_bot_rails"
   gem 'webmock'
   # Ruby linting.
@@ -160,6 +159,10 @@ group :development do
   gem 'capistrano-rbenv', require: false
   gem 'capistrano-bundler', require: false
   gem 'capistrano3-puma',   require: false
+end
+
+group :development, :test do
+  gem 'faker'
 end
 
 gem 'remote_syslog_logger'
