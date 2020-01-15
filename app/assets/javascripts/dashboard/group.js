@@ -15,8 +15,10 @@ $(document).on('turbolinks:load', function(){
       var id = $(this).data("id");
       var isChecked = $(this).is(":checked");
       $(`input[data-parent='${id}']`).each(function(index) {
-        $(this).prop('checked', isChecked);
-        $(this).trigger("change");
+        if ( !$(this).is(":disabled") ) {
+          $(this).prop('checked', isChecked);
+          $(this).trigger("change");
+        }  
       });
     });
     

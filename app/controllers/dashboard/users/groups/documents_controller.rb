@@ -15,7 +15,7 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
   end
   
   def bulk_destroy
-    @group.delete_documents(params[:document_ids])
+    @group.delete_content(params[:document_ids], 'User::Document')
     redirect_to dashboard_group_documents_path(@group)
   end    
     

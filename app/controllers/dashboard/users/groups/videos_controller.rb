@@ -5,18 +5,21 @@ class Dashboard::Users::Groups::VideosController < DashboardController
              -> { dashboard_group_path(@group) }
        
   def index
-    @videos = @group.videos.ordered.page(params[:page]).per(10)
-    @not_added_videos = @group.not_added_owner_videos
+    @videos = @group.videos.ordered
+    @categories = @group.video_categories.ordered
+    @videos_without_categories = @group.owner_videos_without_categories
     @video_categories = current_user.video_categories.ordered.arrange
   end
   
   def bulk_create
-    @group.add_videos(params[:video_ids])
+    @group.add_video_categories(params[:video_category_ids]) if params[:video_category_ids].present?
+    @group.add_videos(params[:video_ids]) if params[:video_ids].present?
     redirect_to dashboard_group_videos_path(@group)
   end
   
   def bulk_destroy
-    @group.delete_videos(params[:video_ids])
+    @group.delete_content(params[:video_category_ids], "User::VideoCategory") if params[:video_category_ids].present?
+    @group.delete_content(params[:video_ids], "User::Video") if params[:video_ids].present?
     redirect_to dashboard_group_videos_path(@group)
   end    
     

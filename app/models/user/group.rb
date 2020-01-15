@@ -26,9 +26,12 @@ class User::Group < ApplicationRecord
     owner.documents.where.not(id: documents.pluck(:id)).ordered
   end
   
-  def not_added_owner_videos
+  def owner_videos_without_categories
     return [] unless owner.tutor?
-    owner.videos.where.not(id: videos.pluck(:id)).ordered
+    owner.videos
+         .left_joins(:category)
+         .where("user_video_categories.id IS NULL")
+         .ordered
   end
   
   def add_members(user_ids)
@@ -46,13 +49,7 @@ class User::Group < ApplicationRecord
                       contentable_type: "User::Document")
     end  
   end
-  
-  def delete_documents(document_ids)
-    contents.where("contentable_id IN (?) AND 
-                    contentable_type = 'User::Document'", 
-                    document_ids).destroy_all
-  end
-  
+    
   def add_videos(video_ids)
     existing_video_ids = videos.pluck(:id)
     video_ids.each do |video_id|
@@ -61,11 +58,20 @@ class User::Group < ApplicationRecord
                       contentable_type: "User::Video")
     end  
   end
+    
+  def add_video_categories(category_ids)
+    existing_category_ids = video_categories.pluck(:id)
+    category_ids.each do |category_id|
+      next if existing_category_ids.include?(category_id)
+      contents.create(contentable_id: category_id, 
+                      contentable_type: "User::VideoCategory")
+    end  
+  end
   
-  def delete_videos(video_ids)
+  def delete_content(content_item_ids, content_type)
     contents.where("contentable_id IN (?) AND 
-                    contentable_type = 'User::Video'", 
-                    video_ids).destroy_all
+                    contentable_type = '#{content_type}'", 
+                    content_item_ids).destroy_all
   end
   
   def to_param

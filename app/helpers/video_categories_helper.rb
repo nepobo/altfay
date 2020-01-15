@@ -1,19 +1,21 @@
 module VideoCategoriesHelper
   
-  def nested_categories_dropdown(categories)
+  def nested_categories_dropdown(categories, use_full_title = false)
     result = []
     categories.map do |category, sub_categories|
-      result << [('- ' * category.depth) + category.title, category.id]
-      result += nested_categories_dropdown(sub_categories) unless sub_categories.blank?
+      category_title = use_full_title ? category.full_title : ('- ' * category.depth) + category.title
+      result << [category_title, category.id]
+      result += nested_categories_dropdown(sub_categories, use_full_title) unless sub_categories.blank?
     end
     result
   end
   
-  def nested_categories_list(categories, parent=nil)
+  def nested_categories_list(categories, use_full_title = false, parent=nil)
     result = []
     categories.map do |category, sub_categories|
-      result << [('- ' * category.depth) + category.title, category.id, parent.try(:id)]
-      result += nested_categories_list(sub_categories, category) unless sub_categories.blank?
+      category_title = use_full_title ? category.full_title : ('- ' * category.depth) + category.title
+      result << [category_title, category.id, parent.try(:id)]
+      result += nested_categories_list(sub_categories, use_full_title, category) unless sub_categories.blank?
     end
     result
   end

@@ -22,15 +22,16 @@
             </label>
           </div>  
           <ul>
+            <% added_categories = @categories.pluck(:id) %>
             <% nested_categories_list(@video_categories).each do |category| %>
               <li>
-                <span><%= check_box_tag "video_category_ids[]", category[1], false, data: {id: category[1], parent: category[2]} %></span>
+                <span><%= check_box_tag "video_category_ids[]", category[1], added_categories.include?(category[1]), disabled: added_categories.include?(category[1]), data: {id: category[1], parent: category[2]} %></span>
                 <%= category[0] %>              
               </li>
             <% end %>
-            <% @not_added_videos.each do |video| %>
-              <li>
-                <span><%= check_box_tag "video_ids[]", video.id %></span>
+            <% @videos_without_categories.each do |video| %>
+              <li style="display: none;">
+                <span><%= check_box_tag "video_ids[]", video.id, @videos.include?(video), disabled: @videos.include?(video) %></span>
                 <%= video.title %>              
               </li>
             <% end %>
