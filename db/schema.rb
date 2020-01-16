@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200116081619) do
+ActiveRecord::Schema.define(version: 20200116082926) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -41,6 +41,16 @@ ActiveRecord::Schema.define(version: 20200116081619) do
   create_table "chat_conversations", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "chat_messages", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_id"
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_conversation_id"], name: "index_chat_messages_on_chat_conversation_id"
+    t.index ["user_id"], name: "index_chat_messages_on_user_id"
   end
 
   create_table "ckeditor_assets", force: :cascade do |t|
@@ -634,4 +644,6 @@ ActiveRecord::Schema.define(version: 20200116081619) do
 
   add_foreign_key "chat_conversation_participants", "chat_conversations"
   add_foreign_key "chat_conversation_participants", "users"
+  add_foreign_key "chat_messages", "chat_conversations"
+  add_foreign_key "chat_messages", "users"
 end
