@@ -33,7 +33,7 @@ class User < ApplicationRecord
   has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
 
   has_many :conversation_participants, class_name: 'Chat::ConversationParticipant', dependent: :nullify
-  has_many :conversations, through: :conversation_participants, class_name: 'Chat::Conversation'
+  has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :nullify
 
   has_and_belongs_to_many :occupations
