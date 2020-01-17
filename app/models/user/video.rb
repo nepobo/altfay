@@ -35,21 +35,18 @@ class User::Video < ApplicationRecord
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
-    return none unless user.tutor_subscriptions.any?
+    return none unless user.tutor_groups.any?
     video_category_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                                     contentable_type: "User::VideoCategory")
                                              .pluck(:contentable_id)      
     video_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                            contentable_type: "User::Video")
                                     .pluck(:contentable_id)                                         
-    left_joins(:category).where("user_video_categories.id IN (?) OR user_videos.id IN (?)", 
+    left_joins(:category).where("user_video_categories.id IN (?) 
+                                OR user_videos.id IN (?) 
+                                OR user_videos.is_free IS TRUE", 
                           video_category_ids, video_ids)
-                         .ready_for_sharing                 
-    
-    #sql = user.tutor_subscriptions.map do |subscription|
-    #  "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
-    #end.join(' OR ')
-    #where(sql).ready_for_sharing
+                         .ready_for_sharing
   end
   
   def self.find_by_time_stamp_title(title)

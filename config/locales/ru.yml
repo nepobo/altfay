@@ -8,11 +8,13 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+        is_free: Доступно всем
       video:
         title: Название
         file: Файл
         access_level: Уровень доступа
         description: Описание
+        is_free: Доступно всем
       video_category:
         title: Название
       time_stamp:
@@ -39,12 +41,14 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+        is_free: Доступно всем
       video:
         title: Название
         file: Файл
         access_level: Уровень доступа
         description: Описание
         video_category_id: Категория
+        is_free: Доступно всем
       video_category:
         title: Название
         parent_id: Родительская категория
@@ -137,8 +141,8 @@ ru:
   dashboard: Панель управления
   download: Скачать
   created: Дата создания
-  yes: Да
-  no: Нет
+  _yes: Да
+  _no: Нет
   search: Поиск...
   quick_search: быстрый поиск...
   view: Смотреть
@@ -476,6 +480,7 @@ ru:
       attachment: Файл
       description: Описание
       tutor: Тренер
+      is_free: Доступно всем
   video:
     videos: Видео
     subscription_videos: Видео по подпискам
@@ -498,6 +503,7 @@ ru:
     category: Категория
     time_stamps_count: Временные метки
     status: Статус
+    is_free: Доступно всем
     created_at: Добавлено
     video_transcoding_failed: Ошибка при обработке видео.
     video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.

@@ -6,24 +6,6 @@
 
 <div class="my-3 my-md-5">
   <div class="container-fluid">
-    <!--<div class="page-header">
-      <h1 class="page-title">
-        <%#= @video_title %>
-      </h1>
-    </div> -->
-    
-    <!--<%# if @video.time_stamps.not_default.any? %>
-      <%#= form_tag dashboard_video_url(@video), method: :get, id: 'videoTimeLineSelect', class: "" do %>
-        <div class="row">
-          <%#= label_tag 'ts', t("video.time_stamps.time_stamps"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
-          <div class="col-sm-4 col-md-3">
-            <%#= select_tag :ts, options_from_collection_for_select(@video.time_stamps.not_default, :id, :title, @time_stamp.try(:id)), include_blank: t("video.from_begining"), class: "form-control custom-select" %>
-          </div>  
-        </div>
-        <br/>
-      <%# end %>
-    <%# end %>-->
-    
     <div class="card">
       <div class="card-header">
         <ul class="nav nav-pills card-header-pills">
@@ -47,8 +29,8 @@
               <dd><%= @video.title %></dd>
               <dt><%= t("video.category") %></dt>
               <dd><%= @video.category.full_title if @video.category.present? %></dd>
-              <dt><%= t("video.access_level") %></dt>
-              <dd><%= @video.access_level %></dd>
+              <dt><%= t("video.is_free") %></dt>
+              <dd><%= humanize_boolean_val(@video.is_free) %></dd>
               <dt><%= t("video.status") %></dt>
               <dd><%= video_human_status(@video) %></dd>
               <dt><%= t("video.created_at") %></dt>

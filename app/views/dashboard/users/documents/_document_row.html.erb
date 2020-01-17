@@ -8,7 +8,7 @@
     <%= link_to document.attachment.file.filename, document.attachment.url, target: "_blank" %>
   </td>
   <td class="text-left">
-    <%= document.access_level %>
+    <%= humanize_boolean_val(document.is_free) %>
   </td>
   <td class="text-right">
     <%= link_to t("edit"), edit_dashboard_document_path(document), class: "btn btn-secondary btn-sm" %>

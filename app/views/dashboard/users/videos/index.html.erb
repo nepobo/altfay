@@ -55,12 +55,6 @@
                         <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(current_user.video_categories.ordered.arrange), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
                       </div>
                     </div>
-                    <div class="col-sm-6">
-                      <div class="form-group">
-                        <%= label_tag t("video.access_level"), nil, class: "form-label" %>
-                        <%= select_tag :access_level, options_for_select((0..10).map { |level| [level, level] }, params[:access_level]), include_blank: t("video.all_access_levels"), class: "form-control custom-select" %>
-                      </div>
-                    </div>
                     <div class="col-md-12">
                       <!--<button type="submit" class="btn btn-primary"><%#= t("apply") %></button>-->
                       <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" %>

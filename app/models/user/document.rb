@@ -26,12 +26,7 @@ class User::Document < ApplicationRecord
     document_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                               contentable_type: "User::Document")
                                        .pluck(:contentable_id)                                         
-    where(id: document_ids).ordered
-    
-    #sql = user.tutor_subscriptions.map do |subscription|
-    #  "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
-    #end.join(' OR ')
-    #where(sql)
+    where(id: document_ids).or(where(is_free: true)).ordered
   end  
   
   def to_param
