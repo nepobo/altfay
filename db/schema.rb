@@ -35,6 +35,7 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["chat_conversation_id"], name: "index_chat_conversation_participants_on_chat_conversation_id"
+    t.index ["user_id", "chat_conversation_id"], name: "index_conversation_participants_on_user_id_and_conversation_id", unique: true
     t.index ["user_id"], name: "index_chat_conversation_participants_on_user_id"
   end
 
