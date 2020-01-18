@@ -3,6 +3,11 @@
 module Chat
   class ConversationParticipant < ApplicationRecord
     belongs_to :conversation, class_name: 'Chat::Conversation', foreign_key: :chat_conversation_id
-    belongs_to :participant, class_name: 'User'
+    belongs_to :participant, class_name: 'User', foreign_key: :user_id
+
+    validates :participant, uniqueness: {
+      scope: :conversation,
+      message: 'duplicated within conversation scope',
+    }
   end
 end

@@ -32,7 +32,11 @@ class User < ApplicationRecord
   has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy
   has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
 
-  has_many :conversation_participants, class_name: 'Chat::ConversationParticipant', dependent: :nullify
+  has_many :conversation_participants,
+    class_name: 'Chat::ConversationParticipant',
+    foreign_key: :user_id,
+    dependent: :nullify
+
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :nullify
 
@@ -237,6 +241,10 @@ class User < ApplicationRecord
   def approve_invitation(invitation)
     subscription = invitation.tutor.add_subscriber(self)
     invitation.update_attributes(approved_at: Time.current, user_id: self.id)
+  end
+
+  def chat
+    @chat ||= Chat::Base.new(owner: self)
   end
 
   private

@@ -2,7 +2,7 @@
 
 module Chat
   class Message < ApplicationRecord
-    belongs_to :chat_conversation
+    belongs_to :conversation, class_name: 'Chat::Conversation', foreign_key: :chat_conversation_id
     belongs_to :user
   end
 end

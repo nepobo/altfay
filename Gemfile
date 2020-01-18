@@ -139,7 +139,6 @@ group :test do
   gem 'action-cable-testing'
   gem 'rails-controller-testing'
   gem 'shoulda-matchers', '~> 3.1'
-  gem "factory_bot_rails"
   gem 'webmock'
   # Ruby linting.
   gem 'rubocop'
@@ -163,6 +162,7 @@ end
 
 group :development, :test do
   gem 'faker'
+  gem 'factory_bot_rails'
 end
 
 gem 'remote_syslog_logger'
