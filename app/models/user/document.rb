@@ -25,8 +25,13 @@ class User::Document < ApplicationRecord
     
     document_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                               contentable_type: "User::Document")
-                                       .pluck(:contentable_id)                                         
-    where(id: document_ids).or(where(is_free: true)).ordered
+                                       .pluck(:contentable_id)
+    
+    free_documents_sql = user.tutor_subscriptions.map do |subscription|
+      "(user_documents.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
+    end.join(' OR ')                                   
+                                                                              
+    where(id: document_ids).or(where(free_documents_sql)).ordered
   end  
   
   def to_param

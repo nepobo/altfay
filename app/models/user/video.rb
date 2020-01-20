@@ -35,17 +35,21 @@ class User::Video < ApplicationRecord
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
-    return none unless user.tutor_groups.any?
     video_category_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                                     contentable_type: "User::VideoCategory")
                                              .pluck(:contentable_id)      
     video_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                            contentable_type: "User::Video")
-                                    .pluck(:contentable_id)                                         
+                                    .pluck(:contentable_id)
+    
+    free_videos_sql = user.tutor_subscriptions.map do |subscription|
+      "(user_videos.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
+    end.join(' OR ')
+                                                                    
     left_joins(:category).where("user_video_categories.id IN (?) 
-                                OR user_videos.id IN (?) 
-                                OR user_videos.is_free IS TRUE", 
+                                OR user_videos.id IN (?)", 
                           video_category_ids, video_ids)
+                          .or(left_joins(:category).where(free_videos_sql))
                          .ready_for_sharing
   end
   
