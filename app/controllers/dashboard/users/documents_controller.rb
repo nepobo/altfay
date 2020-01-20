@@ -57,7 +57,7 @@ class Dashboard::Users::DocumentsController < DashboardController
     end  
 
     def document_params
-      params.require(:document).permit(:title, :attachment, :access_level, :description)
+      params.require(:document).permit(:title, :attachment, :is_free, :description)
     end
 
 end

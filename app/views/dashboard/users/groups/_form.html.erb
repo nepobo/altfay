@@ -1,0 +1,30 @@
+<% url = @group.new_record? ? dashboard_groups_path : dashboard_group_path(@group) %>
+
+<%= form_for @group, as: :group, url: url, method: @group.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+  <div class="card-body">
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :name, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.text_field :name, class: "form-control #{form_is_invalid?(@group, :name)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @group.errors.full_messages_for(:name).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :description, class: "form-label" %>
+          <%= f.text_area :description, class: "form-control #{form_is_invalid?(@group, :description)}",  placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @group.errors.full_messages_for(:description).first %></div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), :back, class: "btn btn-link" %>
+       <%= f.submit @group.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

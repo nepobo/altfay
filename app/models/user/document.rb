@@ -2,6 +2,8 @@ class User::Document < ApplicationRecord
   self.table_name = "user_documents"
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  has_many :group_contents, as: :contentable
+  has_many :groups, through: :group_contents
   
   validates :title, :access_level, presence: true
   validates :access_level, numericality: { only_integer: true }
@@ -15,14 +17,16 @@ class User::Document < ApplicationRecord
             less_than_or_equal_to: 5.megabytes 
          }
   
-  scope :free, -> { where(access_level: 0) }       
+  scope :free, -> { where(access_level: 0) }
+  scope :ordered, -> { order(:title) }   
   
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?
-    sql = user.tutor_subscriptions.map do |subscription|
-      "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
-    end.join(' OR ')
-    where(sql)
+    
+    document_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
+                                              contentable_type: "User::Document")
+                                       .pluck(:contentable_id)                                         
+    where(id: document_ids).or(where(is_free: true)).ordered
   end  
   
   def to_param

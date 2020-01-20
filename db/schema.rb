@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200105171558) do
+
+ActiveRecord::Schema.define(version: 20200117082203) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -504,16 +505,26 @@ ActiveRecord::Schema.define(version: 20200105171558) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "description"
+    t.boolean "is_free", default: false
     t.index ["user_id"], name: "index_user_documents_on_user_id"
   end
 
-  create_table "user_group_subscriptions", force: :cascade do |t|
-    t.integer "subscription_id"
-    t.integer "user_group_id"
+  create_table "user_group_contents", force: :cascade do |t|
+    t.integer "group_id"
+    t.bigint "contentable_id"
+    t.string "contentable_type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["subscription_id"], name: "index_user_group_subscriptions_on_subscription_id"
-    t.index ["user_group_id"], name: "index_user_group_subscriptions_on_user_group_id"
+    t.index ["contentable_type", "contentable_id"], name: "user_group_content_index"
+  end
+
+  create_table "user_group_members", force: :cascade do |t|
+    t.integer "group_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_user_group_members_on_group_id"
+    t.index ["user_id"], name: "index_user_group_members_on_user_id"
   end
 
   create_table "user_groups", force: :cascade do |t|
@@ -591,6 +602,7 @@ ActiveRecord::Schema.define(version: 20200105171558) do
     t.integer "status", default: 0
     t.integer "video_category_id"
     t.integer "position", default: 0
+    t.boolean "is_free", default: false
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 

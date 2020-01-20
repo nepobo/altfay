@@ -5,10 +5,11 @@ class Dashboard::Users::PupilVideosController < DashboardController
   def index
     base_scope = User::Video.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present?
-    category_ids = base_scope.map{|v| [v.category.try(:id)] + (v.category.try(:ancestor_ids) || [])}
-                             .flatten
-                             .compact
-                             .uniq
+    #category_ids = base_scope.map{|v| [v.category.try(:id)] + (v.category.try(:ancestor_ids) || [])}
+    #                         .flatten
+    #                         .compact
+    #                         .uniq
+    category_ids = base_scope.pluck(:video_category_id).compact.uniq
     @categories = User::VideoCategory.where(id: category_ids).ordered.arrange 
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?

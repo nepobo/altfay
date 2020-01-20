@@ -29,7 +29,7 @@
                   <div class="col-sm-6">
                     <div class="form-group">
                       <%= label_tag t("video.category"), nil, class: "form-label" %>
-                      <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+                      <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories, true), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
                     </div>
                   </div>
                 <% end %>  

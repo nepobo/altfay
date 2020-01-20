@@ -1,0 +1,12 @@
+<tr>
+  <td class="text-left">
+    <%= link_to group.name, dashboard_group_path(group) %>
+  </td>
+  <td class="text-left">
+    <%= group.description.truncate(50) %>
+  </td>
+  <!--<td class="text-right">
+    <%#= link_to t("edit"), edit_dashboard_group_path(group), class: "btn btn-secondary btn-sm" %>
+    <%#= link_to t("group_member.members"), dashboard_group_members_path(group), class: "btn btn-secondary btn-sm" %>
+  </td>-->
+</tr>
