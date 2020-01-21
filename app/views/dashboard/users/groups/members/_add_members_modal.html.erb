@@ -9,14 +9,24 @@
       </div>
       <%= form_tag bulk_create_dashboard_group_members_path do %>
         <div class="modal-body">
-          <ul>
-            <% @applicants.each do |applicant| %>
-              <li>
-                <%= check_box_tag "user_ids[]", applicant.id %>
-                <%= applicant.full_name %>              
-              </li>
-            <% end %>
-          </ul>  
+          <div class="row">
+            <div class="col-md-12">
+              <input type="text" name="search_group_member" value="" class="form-control" placeholder="<%= t('group_member.find_member_by_phone_or_name') %>"/>
+            </div>  
+          </div>
+          <br>
+          <div class="row">
+            <div class="col-md-12">
+              <ul>
+                <% @applicants.each do |applicant| %>
+                  <li>
+                    <%= check_box_tag "user_ids[]", applicant.id %>
+                    <text><%= applicant.full_name %> ( <%= applicant.phone_e164 %> )</text>              
+                  </li>
+                <% end %>
+              </ul> 
+            </div>  
+          </div>   
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t("cancel") %></button>

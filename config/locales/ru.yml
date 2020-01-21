@@ -631,6 +631,7 @@ ru:
     add_members: Добавить участников
     delete_members: Удалить
     no_members: В данной группе ещё нет участников
+    find_member_by_phone_or_name: Поиск по имени или номеру телефона
   group_content:
     documents: Документы
     add_documents: Добавить документы

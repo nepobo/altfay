@@ -34,4 +34,31 @@ $(document).on('turbolinks:load', function(){
       }
     });
   }
+  
+  if(controller == "dashboard/users/groups/members" && action == "index"){
+    var search_input = $("input[name='search_group_member']");
+    
+    $('#addMembersModal').on('shown.bs.modal', function () {
+      search_input.val("");
+      search_input.trigger("keyup");
+    })
+
+    search_input.bind("keyup", function(){
+
+      var search_query = search_input.val();
+      var members_found = 0;
+      var members = $('#addMembersModal').find('li');
+
+      members.each(function(){
+        if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){
+          members_found = members_found + 1;
+          $(this).show();
+        }
+        else{
+          $(this).hide();
+        }
+      });
+    });
+  }
+  
 });
