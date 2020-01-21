@@ -660,6 +660,7 @@ ru:
     phone: Номер телефона
     email: Email
     access_level: Уровень доступа
+    groups: Группы
     you_have_already_subscribed: Вы подписаны на данного тренера
     no_subscriptions: У Вас нет подписчиков
     no_subscriptions_found: Подписчики по имени `%{search}` не найдены
