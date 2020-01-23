@@ -3,7 +3,7 @@ class User::Group < ApplicationRecord
   
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   has_many :members, class_name: "User::Group::Member"
-  has_many :contents, class_name: "User::Group::Content"
+  has_many :contents, class_name: "User::Group::Content", dependent: :destroy
   has_many :documents, through: :contents, source: :contentable,
            :source_type => 'User::Document'
   has_many :videos, through: :contents, source: :contentable,

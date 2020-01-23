@@ -75,6 +75,9 @@ Rails.application.routes.draw do
       resources :documents
       resources :videos do 
         resources :time_stamps
+        collection do 
+          patch :sort
+        end  
       end
       resources :video_categories
       resources :pupil_videos, only: [:index, :show]

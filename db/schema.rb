@@ -601,6 +601,7 @@ ActiveRecord::Schema.define(version: 20200117082203) do
     t.integer "status", default: 0
     t.integer "video_category_id"
     t.boolean "is_free", default: false
+    t.integer "position", default: 0
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 

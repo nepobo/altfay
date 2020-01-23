@@ -2,6 +2,15 @@
   <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
 <% end %> 
 
+<% if @video.category.present? %>
+  <% if @video.category.ancestors.any? %>
+    <% @video.category.ancestors.each do |acat| %>
+      <% breadcrumb acat.title, dashboard_videos_path(video_category_id: acat.id) %>
+    <% end %>
+  <% end %>
+  <% breadcrumb @video.category.title, dashboard_videos_path(video_category_id: @video.category.id) %>
+<% end %>
+
 <% breadcrumb @video.title, dashboard_video_path(@video) %>
 
 <div class="my-3 my-md-5">

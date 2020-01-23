@@ -193,6 +193,8 @@ ru:
       help: "К сожалению, это неверный запрос."
     validation:
       incorrect_phone_format: Неверный формат телефона, вы можете использовать 0-9,+,-,() символы, без пробелов
+    messages:
+      extension_whitelist_error: Неразрешённый формат файла  
   expired_reset_token: Ссылка для сброса пароля истекла!
   features:
     title: Возможности
@@ -475,6 +477,7 @@ ru:
     destroy_document_success: Документ успешно удалён
     destroy_document_error: При удалении документа произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить документ?
+    whitelist_files_hint: 
     table:
       title: Название
       access_level: Уровень доступа

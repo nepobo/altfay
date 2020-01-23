@@ -6,6 +6,6 @@ class UserDocumentsAttachmentUploader < CarrierWave::Uploader::Base
   end
 
   def extension_whitelist
-     %w(xls xlsx pdf doc docx)
+     %w(xls xlsx pdf doc docx txt zip rar jpg png jpeg gif tif tiff)
   end
 end  

@@ -3,7 +3,7 @@
     <%= t("video.no_user_videos") %> 
   </div>
 <% else %>
-  <div class="row">
+  <div class="row sortable" data-url="<%= sort_dashboard_videos_path %>">
     <br/>
     <% if @category.present? && @category.descendants.any? %>
       <% categories = category_descendants_list(@category) %>
@@ -12,7 +12,7 @@
           <%= category.title %>
         </div>
         <% cat_videos = videos.select { |vid| vid.category == category } %>
-        <% cat_videos.sort_by(&:title).each do |video| %>
+        <% cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
           <%= render "dashboard/users/videos/video", video: video %>
         <% end %>
       <% end %>
