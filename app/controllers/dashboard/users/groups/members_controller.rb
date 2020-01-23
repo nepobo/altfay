@@ -20,7 +20,11 @@ class Dashboard::Users::Groups::MembersController < DashboardController
     members = @group.members.where(id: params[:member_ids])
     members.destroy_all
     redirect_to dashboard_group_members_path(@group)
-  end    
+  end
+  
+  def import   
+    @result = ImportGroupMembers.new(@group, params[:file]) 
+  end  
     
   private
   

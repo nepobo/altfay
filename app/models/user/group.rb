@@ -73,7 +73,7 @@ class User::Group < ApplicationRecord
                     contentable_type = '#{content_type}'", 
                     content_item_ids).destroy_all
   end
-  
+    
   def to_param
     self.id
   end  
