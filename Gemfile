@@ -163,6 +163,7 @@ end
 group :development, :test do
   gem 'faker'
   gem 'factory_bot_rails'
+  gem 'pry-rails'
 end
 
 gem 'remote_syslog_logger'
