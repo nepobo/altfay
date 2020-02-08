@@ -631,6 +631,8 @@ ru:
     add_members: Добавить участников
     delete_members: Удалить
     no_members: В данной группе ещё нет участников
+    import_members: Импорт из файла
+    successfully_imported: Файл успешно загружен, импорт участников займёт некоторое время
   group_content:
     documents: Документы
     add_documents: Добавить документы
@@ -675,6 +677,7 @@ ru:
     created_at: Дата
     invite_btn_title: Пригласить подписчика
     title: Пригласить
+    group: Группа
     invite_help_text: Введите номер телефона
     create_invitation_success: Приглашение успешно отправлено
     create_invitation_error: Произошла ошибка при отправке приглашения

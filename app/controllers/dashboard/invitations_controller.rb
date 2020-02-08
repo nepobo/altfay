@@ -18,7 +18,7 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def create
-    invitation_service = InviteUser.new(current_user, invitation_params[:phone])
+    invitation_service = InviteUser.new(current_user, invitation_params)
     if invitation_service.perform
       flash[:success] = I18n.t("invitation.create_invitation_success")
     else
@@ -44,7 +44,7 @@ class Dashboard::InvitationsController < DashboardController
   protected
     
     def invitation_params
-      params.require(:invitation).permit(:phone)
+      params.require(:invitation).permit(:phone, :group_id)
 	  end
     
     def find_pupil_invitation

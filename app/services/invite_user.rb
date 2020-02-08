@@ -1,8 +1,9 @@
 class InviteUser
 
-  def initialize(tutor, phone)
+  def initialize(tutor, opts)
     @tutor = tutor
-    @phone = phone
+    @phone = opts[:phone]
+    @group_id = opts[:group_id]
   end
 
   def perform
@@ -23,7 +24,7 @@ class InviteUser
     
     return true if user_is_already_invited?
     
-    invitation = @tutor.invitations.new(phone: @phone)
+    invitation = @tutor.invitations.new(phone: @phone, group_id: @group_id)
     
     if invitation.save && invitation.send_invitation
       true

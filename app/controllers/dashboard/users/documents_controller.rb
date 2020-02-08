@@ -25,9 +25,10 @@ class Dashboard::Users::DocumentsController < DashboardController
       flash[:success] = I18n.t("document.create_document_success")
       redirect_to dashboard_documents_path
     else
-      flash.now[:error] = I18n.t("document.create_document_error")
+      puts @document.errors.full_messages
+      flash.now[:alert] = I18n.t("document.create_document_error")
       render :new
-    end    
+    end
   end
   
   def update
@@ -36,7 +37,7 @@ class Dashboard::Users::DocumentsController < DashboardController
       flash[:success] = I18n.t("document.update_document_success")
       redirect_to dashboard_documents_path
     else
-      flash.now[:error] = I18n.t("document.update_document_error")
+      flash.now[:alert] = I18n.t("document.update_document_error")
       render :edit 
     end
   end  
@@ -57,7 +58,9 @@ class Dashboard::Users::DocumentsController < DashboardController
     end  
 
     def document_params
-      params.require(:document).permit(:title, :attachment, :is_free, :description)
+      params.require(:document).permit(:title, :attachment, 
+                                       :is_free, :description,
+                                       :attachment_cache)
     end
 
 end

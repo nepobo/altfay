@@ -7,9 +7,9 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <%= form_tag import_dashboard_group_members_path do %>
+      <%= form_tag import_dashboard_group_members_path, multipart: true do %>
         <div class="modal-body">
-          
+          <label for="file">File to Upload</label> <%= file_field_tag :file %>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t("cancel") %></button>

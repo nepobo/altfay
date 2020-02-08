@@ -9,11 +9,12 @@ class User::Group < ApplicationRecord
   has_many :videos, through: :contents, source: :contentable,
            :source_type => 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
-           :source_type => 'User::VideoCategory'         
+           :source_type => 'User::VideoCategory'
+  has_many :members_imports, class_name: "User::Group::MembersImport", foreign_key: :group_id        
 
   validates :name, presence: true
   
-  scope :ordered, -> { order(:created_at) }
+  scope :ordered, -> { order(:name) }
   scope :find_by_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   
   def applicants
@@ -36,8 +37,9 @@ class User::Group < ApplicationRecord
   
   def add_members(user_ids)
     existing_user_ids = members.pluck(:user_id)
-    user_ids.each do |user_id|
-      members.create(user_id: user_id) unless existing_user_ids.include?(user_id)
+    user_ids.each do |u_id|
+      next if u_id == self.user_id
+      members.create(user_id: u_id) unless existing_user_ids.include?(u_id)
     end  
   end
   
