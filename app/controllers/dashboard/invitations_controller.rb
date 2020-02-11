@@ -28,7 +28,7 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def approve
-    if @invitation && @invitation.approve
+    if @invitation && current_user.approve_invitation(@invitation)
       flash[:success] = I18n.t("invitation.approve_success")
     else
       flash[:alert] = I18n.t("invitation.approve_error")
@@ -37,7 +37,7 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def refuse
-    @invitation.refuse
+    current_user.refuse_invitation(@invitation)
     redirect_back(fallback_location: dashboard_tutors_path)
   end  
   

@@ -32,7 +32,7 @@ module Fay
       end
     end
     
-    #config.active_job.queue_adapter = :sucker_punch
+    config.active_job.queue_adapter = :sucker_punch
 
     # Check if a loadbalancer is configured.
     config.loadbalanced_configuration = ENV["LOADBALANCER_ENDPOINT"].present? && ENV["LOADBALANCER_SECRET"].present?

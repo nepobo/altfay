@@ -53,7 +53,7 @@ class InviteUser
     end 
     
     def user_is_already_invited?
-      invitation = @tutor.invitations.not_approved.find_by_phone_e164 @cphone.e164
+      invitation = @tutor.invitations.find_by_phone_e164 @cphone.e164
       #just send sms again to user
       invitation.send_invitation if invitation
       invitation.present?

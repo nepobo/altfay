@@ -231,8 +231,14 @@ class User < ApplicationRecord
   end  
   
   def approve_invitation(invitation)
-    subscription = invitation.tutor.add_subscriber(self)
-    invitation.update_attributes(approved_at: Time.current, user_id: self.id)
+    return unless invitation
+    invitation.tutor.add_subscriber(self)
+    invitation.group.add_members([self.id]) if invitation.group.present?  
+    invitation.destroy
+  end
+  
+  def refuse_invitation(invitation)
+    invitation.destroy
   end  
   
   private

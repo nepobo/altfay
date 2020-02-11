@@ -12,7 +12,7 @@
               <%= f.phone_field :phone, class: "form-control phone-input ", placeholder: t("phone"), required: true %>
             </div>
             <div class="form-group">
-              <%= f.select :group_id, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, nil), {include_blank: true, prompt: "select"}, { class: "form-control multiselect" } %>
+              <%= f.select :group_id, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, nil), {include_blank: true, prompt: t("subscription.select_group")}, { class: "form-control multiselect" } %>
             </div>      
           </div>
           <div class="card-footer">

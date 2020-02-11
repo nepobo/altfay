@@ -633,6 +633,14 @@ ru:
     no_members: В данной группе ещё нет участников
     import_members: Импорт из файла
     successfully_imported: Файл успешно загружен, импорт участников займёт некоторое время
+    import_step_1_text: Скачайте файл образец
+    import_step_2_text: Откройте данный файл в редакторе Excel
+    import_step_3_text: Добавьте номера телефонов людей в порядке, указанном в файле
+    import_step_4_text: Сохраните файл в формате csv и укажите его в форме ниже
+    send_invitation: Отправить приглашение незарегистрированным пользователям
+    import: 
+      incorrect_phone_number: Неверный номер телефона
+      in_the_group_already: Пользователь уже состоит в группе
   group_content:
     documents: Документы
     add_documents: Добавить документы
@@ -673,6 +681,7 @@ ru:
     unsubscribe_success: Подписка успешно удалена
     unsubscribe_error: Невозможно удалить подписку
     unsubscribe_confirm_text: Вы действительно хотите удалить подписку?
+    select_group: Укажите группу
   invitation:
     created_at: Дата
     invite_btn_title: Пригласить подписчика

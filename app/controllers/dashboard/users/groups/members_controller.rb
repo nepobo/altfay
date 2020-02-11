@@ -23,7 +23,8 @@ class Dashboard::Users::Groups::MembersController < DashboardController
   end
   
   def import 
-    import = @group.members_imports.new(file: params[:file])
+    import = @group.members_imports.new(file: params[:file], 
+                                        send_invitation: params[:send_invitation])
     if import.save
       @result = import.perform
       flash[:success] = I18n.t("group_member.successfully_imported")

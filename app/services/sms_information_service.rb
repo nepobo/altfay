@@ -9,7 +9,7 @@ class SmsInformationService
   end
   
   def send_sms 
-    return true if Rails.env.development?
+    #return true if Rails.env.development?
      
     url = URI.parse(URI.escape("http://sms.ru/sms/send?api_id=#{ENV['SMS_RU_API_KEY']}&to=#{@phone.gsub(/[\D]/, '')}&msg=#{@text}"))
 
