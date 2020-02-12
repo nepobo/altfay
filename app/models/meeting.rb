@@ -7,7 +7,7 @@ class Meeting < ApplicationRecord
   
   META_LISTED = "gl-listed"
   
-  attr_accessor :meeting_participants
+  attr_accessor :meeting_participants, :orig_start_time
   
   serialize :recurring, Hash
       
@@ -62,7 +62,8 @@ class Meeting < ApplicationRecord
       hour = start_time.hour
       minutes = start_time.min
       stime = date + hour.hours + minutes.minutes
-      Meeting.new(id: id, uid: uid, name: name, start_time: stime, user_id: user_id)
+      Meeting.new(id: id, uid: uid, name: name, start_time: stime, 
+                  orig_start_time: start_time, user_id: user_id)
     end   
   end
     
