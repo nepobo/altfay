@@ -203,7 +203,9 @@ class Meeting < ApplicationRecord
     self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + Time.now.to_i.to_s).to_s
     self.moderator_pw = RandomPassword.generate(length: 12)
     self.attendee_pw = RandomPassword.generate(length: 12)
-    self.time_zone = owner.time_zone if time_zone.blank?
+    self.time_zone = owner.time_zone #if time_zone.blank?
+    #time_with_zone = ActiveSupport::TimeZone[self.time_zone].parse(self.start_time.to_s)
+    self.start_time = Time.zone.local_to_utc(self.start_time)
   end
   
   # Deletes all recordings associated with the meeting.
