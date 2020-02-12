@@ -407,7 +407,9 @@ ru:
   destroy: Удалить
   approve: Принять
   refuse: Отклонить
+  change: Изменить
   unsubscribe: Удалить подписку
+  time_zone: Часовой пояс
   verify:
     accept: Подтвердить
     activated: Профиль подтвержден!

@@ -18,7 +18,7 @@
           <%= f.datetime_select :start_time, { default: Time.current }, { class: "form-control date-time-input" } %>
           <%#= f.text_field :start_time, class: "form-control datetimepicker-input #{form_is_invalid?(@meeting, :start_time)}", id: "datetimepicker", data: {target: "#datetimepicker", toggle: "datetimepicker"},  placeholder: true, autocomplete: "off" %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:start_time).first %></div>
-          <p>Часовой пояс  <%= ActiveSupport::TimeZone[@meeting.time_zone] %> (<%= link_to "Изменить", dashboard_edit_user_path(current_user) %>)</p>
+          <p><%= t("time_zone") %>  <%= ActiveSupport::TimeZone[current_user.time_zone] %> (<%= link_to t("change"), dashboard_edit_user_path(current_user) %>)</p>
         </div>
       </div>
       <br/>
