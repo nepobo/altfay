@@ -16,6 +16,7 @@ class Meeting < ApplicationRecord
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
   before_create :setup
+  before_save :set_start_time
   after_create :add_participants#, unless: :public_meeting?
   after_update :update_participants, unless: :public_meeting?
   before_destroy :delete_all_recordings
@@ -204,10 +205,13 @@ class Meeting < ApplicationRecord
     self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + Time.now.to_i.to_s).to_s
     self.moderator_pw = RandomPassword.generate(length: 12)
     self.attendee_pw = RandomPassword.generate(length: 12)
+  end
+  
+  def set_start_time
     self.time_zone = owner.time_zone #if time_zone.blank?
     #time_with_zone = ActiveSupport::TimeZone[self.time_zone].parse(self.start_time.to_s)
     self.start_time = Time.zone.local_to_utc(self.start_time)
-  end
+  end  
   
   # Deletes all recordings associated with the meeting.
   def delete_all_recordings
