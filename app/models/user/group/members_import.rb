@@ -40,8 +40,9 @@ class User::Group::MembersImport < ApplicationRecord
           group.add_members([user.id])
           added << {item: number, message: ""}
         else
-          invitation = tutor.invitations.create(phone: phone, 
-                                                group_id: group.id)                                
+          invitation = tutor.invitations.create(phone: phone,
+                                                user_id: user.id,  
+                                                group_id: group.id)                            
           invited << {item: number, message: ""}   
         end
         next   
