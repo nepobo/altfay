@@ -50,8 +50,8 @@ class Dashboard::Users::GroupsController < DashboardController
       flash[:success] = I18n.t("document.destroy_group_error")
     end
     redirect_to dashboard_groups_path
-  end          
-
+  end
+         
   private
   
     def find_group
