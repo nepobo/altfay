@@ -25,7 +25,6 @@ class Dashboard::Users::DocumentsController < DashboardController
       flash[:success] = I18n.t("document.create_document_success")
       redirect_to dashboard_documents_path
     else
-      puts @document.errors.full_messages
       flash.now[:alert] = I18n.t("document.create_document_error")
       render :new
     end
