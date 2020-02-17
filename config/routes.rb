@@ -99,7 +99,7 @@ Rails.application.routes.draw do
             collection do 
               post :bulk_create
               post :bulk_destroy
-              post :import
+              match :import, via: [:get, :post]
             end  
           end
           resources :documents, only: :index do 

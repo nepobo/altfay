@@ -24,7 +24,8 @@ class InviteUser
     
     return true if user_is_already_invited?
     
-    invitation = @tutor.invitations.new(phone: @phone, group_id: @group_id)
+    invitation = @tutor.invitations.new(phone: @phone, 
+                                        group_id: @group_id)
     
     if invitation.save && invitation.send_invitation
       true

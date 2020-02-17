@@ -27,7 +27,7 @@
             <div class="col-md-12">
               <div class="form-inline">
                 <label class="custom-switch">
-                  <%= check_box_tag :send_invitation, false, false, class: "custom-switch-input form-control" %>
+                  <%= check_box_tag :send_invitation, true, nil, class: "custom-switch-input form-control" %>
                   <span class="custom-switch-indicator"></span>
                 </label>
                 <%= label_tag :send_invitation, t("group_member.send_invitation"), class: "ml-1" %>

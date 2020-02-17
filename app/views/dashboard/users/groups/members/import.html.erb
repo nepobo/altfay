@@ -1,41 +1,84 @@
-<%# breadcrumb  t("group_member.import"), dashboard_group_members_path(@group) %>
+<% breadcrumb  t("group_member.members"), dashboard_group_members_path(@group) %>
 
 <div class="container-fluid pt-6">
   <div class="row mt-2">
     <div class="col-12">
-      <p class="subtitle"><%= @group.name %></p>
+      <p class="subtitle"><%= t("group_member.import.page_title", group: @group.name) %></p>
     </div>
   </div>
   <hr class="mt-0 mb-3">
   
   <div class="card">
-    <div class="card-header">
-      <%= render "dashboard/users/groups/menu", group: @group %>
-    </div>
     <div class="card-body grey-bk">
       <div class="row">
-        <div class="col-md-12 text-right mb-3">
-          <%#= link_to t("group_member.add_members"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addMembersModal"} %>
-          <%#= link_to t("group_member.import_members"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#importMembersModal"} %>
-          <%#= link_to t("group_member.delete_members"), "#", class: "btn btn-primary", id: "deleteGroupContentBtn" %>
-        </div>  
-      </div>
-      <div class="row">
         <div class="col-12">
-          <div class="card" >
-            Успешно добавлено <%= @result[:added].size %>
-            Не добавлены следующие номера
-            <ul>
-              <% @result[:failed].each do |item| %>
-                <li><%= [item[:item], item[:message]].join(" - ")  %></li>
-              <% end %>
-            </ul>  
-            <%#= render "list", members: @members, group: @group %> 
-          </div>
+            <div class="accordion">
+              <div class="card">
+                <div class="card-header" id="headingOne">
+                  <h2 class="mb-0">
+                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                      <%= t("group_member.import.added") %>: <%= @result[:added].size %>
+                    </button>
+                  </h2>
+                </div>
+
+                <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionExample">
+                  <div class="card-body">
+                    <ul>
+                      <% @result[:added].each do |item| %>
+                        <li>
+                          <%= item[:item] %>
+                        </li>  
+                      <% end %>  
+                    </ul>  
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card">
+                <div class="card-header" id="headingTwo">
+                  <h2 class="mb-0">
+                    <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                      <%= t("group_member.import.invited") %>: <%= @result[:invited].size %>
+                    </button>
+                  </h2>
+                </div>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                  <div class="card-body">
+                    <ul>
+                      <% @result[:invited].each do |item| %>
+                        <li>
+                          <%= item[:item] %>
+                        </li>  
+                      <% end %>  
+                    </ul>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="card">
+                <div class="card-header" id="headingThree">
+                  <h2 class="mb-0">
+                    <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                      <%= t("group_member.import.failed") %>: <%= @result[:failed].size %>
+                    </button>
+                  </h2>
+                </div>
+                <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                  <div class="card-body">
+                    <ul>
+                      <% @result[:failed].each do |item| %>
+                        <li>
+                          <%= item[:item]%>: <%= item[:message] if item[:message].present? %>
+                        </li>  
+                      <% end %>  
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
         </div>
       </div>
     </div>
   </div>
-  <%#= render "add_members_modal" %>
-  <%#= render "import_members_modal" %>
 </div>

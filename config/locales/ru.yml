@@ -632,15 +632,21 @@ ru:
     delete_members: Удалить
     no_members: В данной группе ещё нет участников
     import_members: Импорт из файла
-    successfully_imported: Файл успешно загружен, импорт участников займёт некоторое время
+    successfully_imported: Файл успешно обработан
     import_step_1_text: Скачайте файл образец
     import_step_2_text: Откройте данный файл в редакторе Excel
     import_step_3_text: Добавьте номера телефонов людей в порядке, указанном в файле
     import_step_4_text: Сохраните файл в формате csv и укажите его в форме ниже
     send_invitation: Отправить приглашение незарегистрированным пользователям
-    import: 
+    import:
+      page_title: Импорт участников в группу %{group}
       incorrect_phone_number: Неверный номер телефона
       in_the_group_already: Пользователь уже состоит в группе
+      user_is_not_registered: Пользователь не зарегистрирован, приглашение не отправлено
+      user_has_already_invited: Пользователь уже приглашён
+      added: Успешно добавлено
+      failed: Не добавлено
+      invited: Приглашений отправлено
   group_content:
     documents: Документы
     add_documents: Добавить документы
