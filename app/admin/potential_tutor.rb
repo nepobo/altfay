@@ -13,6 +13,7 @@ ActiveAdmin.register PotentialTutor do
       truncate(record.message, length: 50)
     end  
     column :created_at
+    actions
   end
 
 end
