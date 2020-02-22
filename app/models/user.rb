@@ -244,6 +244,11 @@ class User < ApplicationRecord
   
   def refuse_invitation(invitation)
     invitation.destroy
+  end
+  
+  def show_become_tutor_link?
+    return false if tutor?
+    PotentialTutor.find_by_user_id(self.id).blank?
   end  
   
   private

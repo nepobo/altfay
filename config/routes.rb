@@ -133,7 +133,9 @@ Rails.application.routes.draw do
         post :approve
         post :refuse
       end  
-    end  
+    end
+    
+    resources :potential_tutors, only: :create
 
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do

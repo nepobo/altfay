@@ -156,6 +156,7 @@ ru:
   cancel: Отмена
   read_more: Читать
   add: Добавить
+  send: Отправить
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -289,6 +290,13 @@ ru:
       with: "Зарегистрироваться используя %{provider}"
       forgot_password: "Забыли пароль?"
       dont_have_an_account_yet: Ещё не зарегистрировались?
+    become_tutor:
+      title: Отправить заявку на роль тренера
+      description_text_html: Как тренер вы получите набор функций для работы с вашей аудиторией, 
+                             вы сможете приглашать людей, объединять их в группы, 
+                             проводить конференции, загружать видео и документы.</br>
+                             Расскажите нам вкратце чем вы занимаетесь и мы свяжемся с вами в ближайшее время
+      placeholder: Напишите чем вы занимаетесь                                              
     rename_recording:
     room_settings:
       title: Настройки комнаты
@@ -692,6 +700,10 @@ ru:
     unsubscribe_error: Невозможно удалить подписку
     unsubscribe_confirm_text: Вы действительно хотите удалить подписку?
     select_group: Укажите группу
+  potential_tutor:
+    become_tutor: Стать тренером
+    create_success_message: Заявка успешно отправлена, в ближайшее время мы с вами свяжемся
+    email_subject: Новая заявка на роль тренера
   invitation:
     created_at: Дата
     invite_btn_title: Пригласить подписчика

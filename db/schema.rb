@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200211080847) do
+ActiveRecord::Schema.define(version: 20200222093401) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -121,6 +121,14 @@ ActiveRecord::Schema.define(version: 20200211080847) do
   create_table "occupations_users", id: false, force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "occupation_id", null: false
+  end
+
+  create_table "potential_tutors", force: :cascade do |t|
+    t.integer "user_id"
+    t.text "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_potential_tutors_on_user_id"
   end
 
   create_table "refinery_authentication_devise_roles", id: :serial, force: :cascade do |t|
