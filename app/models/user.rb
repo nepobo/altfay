@@ -31,8 +31,8 @@ class User < ApplicationRecord
   has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy
   has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
   has_many :groups, class_name: "User::Group", dependent: :destroy
-  has_many :group_members, class_name: "User::Group::Member", foreign_key: :user_id
-  has_many :tutor_groups, through: :group_members, source: :group                                 
+  has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
+  has_many :tutor_groups, through: :group_memberships, source: :group                                 
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
@@ -70,7 +70,7 @@ class User < ApplicationRecord
       cphone = Phonelib.parse(phone_number)
       return nil unless cphone.valid?
       User.find_by(phone_e164: cphone.e164)
-    end
+    end  
   end
   
   def subscription_meetings
@@ -82,6 +82,11 @@ class User < ApplicationRecord
                 .where("public IS TRUE"))          
      .ordered
      .uniq
+  end
+  
+  def group_members
+    User.joins(:group_memberships)
+        .where(user_group_members: {group_id: groups.pluck(:id)})
   end
   
   def attended_meetings
@@ -231,8 +236,19 @@ class User < ApplicationRecord
   end  
   
   def approve_invitation(invitation)
-    subscription = invitation.tutor.add_subscriber(self)
-    invitation.update_attributes(approved_at: Time.current, user_id: self.id)
+    return unless invitation
+    invitation.tutor.add_subscriber(self)
+    invitation.group.add_members([self.id]) if invitation.group.present?  
+    invitation.destroy
+  end
+  
+  def refuse_invitation(invitation)
+    invitation.destroy
+  end
+  
+  def show_become_tutor_link?
+    return false if tutor?
+    PotentialTutor.find_by_user_id(self.id).blank?
   end  
   
   private

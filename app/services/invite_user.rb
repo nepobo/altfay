@@ -1,8 +1,9 @@
 class InviteUser
 
-  def initialize(tutor, phone)
+  def initialize(tutor, opts)
     @tutor = tutor
-    @phone = phone
+    @phone = opts[:phone]
+    @group_id = opts[:group_id]
   end
 
   def perform
@@ -23,7 +24,8 @@ class InviteUser
     
     return true if user_is_already_invited?
     
-    invitation = @tutor.invitations.new(phone: @phone)
+    invitation = @tutor.invitations.new(phone: @phone, 
+                                        group_id: @group_id)
     
     if invitation.save && invitation.send_invitation
       true
@@ -52,7 +54,7 @@ class InviteUser
     end 
     
     def user_is_already_invited?
-      invitation = @tutor.invitations.not_approved.find_by_phone_e164 @cphone.e164
+      invitation = @tutor.invitations.find_by_phone_e164 @cphone.e164
       #just send sms again to user
       invitation.send_invitation if invitation
       invitation.present?

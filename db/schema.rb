@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200117082203) do
+ActiveRecord::Schema.define(version: 20200222093401) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -64,6 +64,7 @@ ActiveRecord::Schema.define(version: 20200117082203) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "sent_times", default: 0
+    t.integer "group_id"
     t.index ["key"], name: "index_invitations_on_key"
   end
 
@@ -120,6 +121,14 @@ ActiveRecord::Schema.define(version: 20200117082203) do
   create_table "occupations_users", id: false, force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "occupation_id", null: false
+  end
+
+  create_table "potential_tutors", force: :cascade do |t|
+    t.integer "user_id"
+    t.text "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_potential_tutors_on_user_id"
   end
 
   create_table "refinery_authentication_devise_roles", id: :serial, force: :cascade do |t|
@@ -524,6 +533,14 @@ ActiveRecord::Schema.define(version: 20200117082203) do
     t.datetime "updated_at", null: false
     t.index ["group_id"], name: "index_user_group_members_on_group_id"
     t.index ["user_id"], name: "index_user_group_members_on_user_id"
+  end
+
+  create_table "user_group_members_imports", force: :cascade do |t|
+    t.integer "group_id"
+    t.string "file"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "send_invitation", default: false
   end
 
   create_table "user_groups", force: :cascade do |t|

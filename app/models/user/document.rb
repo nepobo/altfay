@@ -5,9 +5,7 @@ class User::Document < ApplicationRecord
   has_many :group_contents, as: :contentable
   has_many :groups, through: :group_contents
   
-  validates :title, :access_level, presence: true
-  validates :access_level, numericality: { only_integer: true }
-  validates_inclusion_of :access_level, in: 0..10
+  validates :title, presence: true
   validates :description, length: { maximum: 500 }
                                            
   mount_uploader :attachment, UserDocumentsAttachmentUploader

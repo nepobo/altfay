@@ -20,7 +20,24 @@ class Dashboard::Users::Groups::MembersController < DashboardController
     members = @group.members.where(id: params[:member_ids])
     members.destroy_all
     redirect_to dashboard_group_members_path(@group)
-  end    
+  end
+  
+  def import
+    if request.get?
+      redirect_to dashboard_group_members_path(@group)
+      return
+    end  
+    
+    import = @group.members_imports.new(file: params[:file], 
+                                        send_invitation: params[:send_invitation])
+    if import.save
+      @result = import.perform
+      flash.now[:success] = I18n.t("group_member.successfully_imported")
+    else
+      flash[:alert] = import.errors.full_messages.first
+      redirect_to dashboard_group_members_path(@group)
+    end
+  end  
     
   private
   
