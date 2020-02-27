@@ -3,6 +3,8 @@ class Dashboard::Users::PupilVideosController < DashboardController
   breadcrumb I18n.t("video.videos"), :dashboard_pupil_videos_path, except: :index
   
   def index
+    render template: "dashboard/shared/error_notification"
+    return
     base_scope = User::Video.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present?
     #category_ids = base_scope.map{|v| [v.category.try(:id)] + (v.category.try(:ancestor_ids) || [])}

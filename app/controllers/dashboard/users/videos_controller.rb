@@ -3,6 +3,8 @@ class Dashboard::Users::VideosController < DashboardController
   breadcrumb I18n.t("video.videos"), :dashboard_videos_path, except: :index
   
   def index
+    render template: "dashboard/shared/error_notification"
+    return
     authorize User::Video, :index?
     base_scope = current_user.videos
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
