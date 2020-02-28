@@ -7,9 +7,7 @@ class Dashboard::RecordingsController < DashboardController
   META_LISTED = "gl-listed"
   
   def index 
-    render template: "dashboard/shared/error_notification"
-    return 
-    #@recordings = current_user.all_recordings
+    @recordings = current_user.all_recordings
   end 
 
   # POST /:meetingID/:record_id

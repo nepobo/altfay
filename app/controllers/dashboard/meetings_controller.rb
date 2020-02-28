@@ -8,8 +8,6 @@ class Dashboard::MeetingsController < DashboardController
   breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
   
   def index
-    render template: "dashboard/shared/error_notification"
-    return
     @meetings = current_user.accessible_meetings
     start = params.fetch(:start_date, Time.zone.now).to_date
     start_date = start.beginning_of_month
