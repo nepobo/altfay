@@ -99,6 +99,7 @@ Rails.application.routes.draw do
             collection do 
               post :bulk_create
               post :bulk_destroy
+              match :import, via: [:get, :post]
             end  
           end
           resources :documents, only: :index do 
@@ -132,7 +133,9 @@ Rails.application.routes.draw do
         post :approve
         post :refuse
       end  
-    end  
+    end
+    
+    resources :potential_tutors, only: :create
 
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do

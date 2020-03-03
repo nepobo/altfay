@@ -18,7 +18,7 @@ class Dashboard::Users::TutorsController < DashboardController
                             .ordered
                             .page(params[:page])
                             .per(10)
-      @invitations = current_user.incoming_invitations.not_approved             
+      @invitations = current_user.incoming_invitations            
     end 
   end
   

@@ -6,6 +6,13 @@
 			</button>
 			
 			<div class="d-flex ml-auto">
+				<% if current_user.show_become_tutor_link? %>
+					<div class="nav-item d-none d-md-flex">
+						<%= link_to "#", class: "btn btn-sm btn-outline-primary", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+		          <%= t("potential_tutor.become_tutor") %>
+		        <% end %>
+	        </div>
+		    <% end %>
 				<div class="dropdown">
 					<a href="#" class="nav-link pr-0" data-toggle="dropdown">
 						<span id="user-avatar" class="avatar d-none"><%= current_user.name %></span>

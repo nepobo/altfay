@@ -18,7 +18,7 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def create
-    invitation_service = InviteUser.new(current_user, invitation_params[:phone])
+    invitation_service = InviteUser.new(current_user, invitation_params)
     if invitation_service.perform
       flash[:success] = I18n.t("invitation.create_invitation_success")
     else
@@ -28,7 +28,7 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def approve
-    if @invitation && @invitation.approve
+    if @invitation && current_user.approve_invitation(@invitation)
       flash[:success] = I18n.t("invitation.approve_success")
     else
       flash[:alert] = I18n.t("invitation.approve_error")
@@ -37,14 +37,14 @@ class Dashboard::InvitationsController < DashboardController
   end
   
   def refuse
-    @invitation.refuse
+    current_user.refuse_invitation(@invitation)
     redirect_back(fallback_location: dashboard_tutors_path)
   end  
   
   protected
     
     def invitation_params
-      params.require(:invitation).permit(:phone)
+      params.require(:invitation).permit(:phone, :group_id)
 	  end
     
     def find_pupil_invitation
