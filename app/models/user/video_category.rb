@@ -12,6 +12,16 @@ class User::VideoCategory < ApplicationRecord
   
   scope :ordered, -> { order(:title) }
   
+  def self.accessible_for(user, tutor_id)
+    cat_ids = User::Group::Content.
+                          joins(:group).
+                          where(contentable_type: "User::VideoCategory",
+                                user_groups: {user_id: tutor_id}
+                               ).
+                          pluck(:contentable_id)
+    where(id: cat_ids).ordered                      
+  end
+  
   def to_param
     id
   end
