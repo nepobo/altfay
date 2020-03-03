@@ -10,7 +10,7 @@ class User::VideoCategory < ApplicationRecord
   
   validates :title, presence: true
   
-  scope :ordered, -> { order(:created_at) }
+  scope :ordered, -> { order(:title) }
   
   def to_param
     id
