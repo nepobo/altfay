@@ -20,12 +20,12 @@ module VideoCategoriesHelper
     result
   end
   
-  def category_descendants_list(category)
+  def category_descendants_list(category, allowed_categories)
     result = []
     return [] if category.children.empty?
     category.children.ordered.map do |cat|
-      result << cat
-      result += category_descendants_list(cat) unless cat.children.blank?
+      result << cat if allowed_categories.include?(cat)
+      result += category_descendants_list(cat, allowed_categories) unless cat.children.blank?
     end
     result
   end

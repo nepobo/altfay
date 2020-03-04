@@ -5,7 +5,7 @@
 <% else %>
   <div class="row">
     <% if @category.present? && @category.descendants.any? %>
-      <% categories = category_descendants_list(@category) %>
+      <% categories = category_descendants_list(@category, @categories) %>
       <% categories.each do |category| %>
         <div class="col-sm-12 text-center category-name">
           <%= category.title %>

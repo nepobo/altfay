@@ -8,6 +8,7 @@ class Dashboard::Users::VideosController < DashboardController
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
     @category = current_user.video_categories.find_by_id params[:video_category_id]
+    @categories = current_user.video_categories
     @videos = if params[:video_category_id].present? 
       base_scope.ordered
     else 

@@ -10,10 +10,8 @@ class Dashboard::Users::PupilVideosController < DashboardController
     @tutors = current_user.tutors
     @category = User::VideoCategory.find_by_id params[:video_category_id]
     @categories = [] 
-    @categories = User::VideoCategory.accessible_for(current_user, 
-                                                     params[:tutor_id]
-                                                    )
-                                     .arrange(order: :title) if params[:tutor_id].present?
+    @categories = User::VideoCategory.
+                    accessible_for(current_user, params[:tutor_id]) if params[:tutor_id].present?
     @videos = if @category.present? 
       base_scope.ordered
     else 

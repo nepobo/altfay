@@ -6,7 +6,7 @@
   <div class="row sortable" data-url="<%= sort_dashboard_videos_path %>">
     <br/>
     <% if @category.present? && @category.descendants.any? %>
-      <% categories = category_descendants_list(@category) %>
+      <% categories = category_descendants_list(@category, @categories) %>
       <% categories.each do |category| %>
         <div class="col-sm-12 text-center">
           <%= category.title %>
