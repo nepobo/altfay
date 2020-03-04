@@ -6,7 +6,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
     base_scope = User::Video.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present?
     category_ids = base_scope.pluck(:video_category_id).compact.uniq
-    @categories = User::VideoCategory.where(id: category_ids).ordered.arrange 
+    @categories = User::VideoCategory.where(id: category_ids).arrange(order: :title) 
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
     @tutors = current_user.tutors
