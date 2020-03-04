@@ -12,14 +12,19 @@ class User::VideoCategory < ApplicationRecord
   
   scope :ordered, -> { order(:title) }
   
-  def self.accessible_for(user, tutor_id)
+  def self.accessible_for(user, tutor_id=nil)
+    groups_list = if tutor_id.present? 
+      user.tutor_groups.where(user_id: tutor_id)
+    else 
+      user.tutor_groups
+    end  
     cat_ids = User::Group::Content.
                           joins(:group).
                           where(contentable_type: "User::VideoCategory",
-                                user_groups: {user_id: tutor_id}
+                                user_groups: {id: groups_list.pluck(:id)}
                                ).
                           pluck(:contentable_id)
-    where(id: cat_ids).ordered                      
+    where(id: cat_ids)                      
   end
   
   def to_param

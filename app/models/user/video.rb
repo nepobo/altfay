@@ -35,9 +35,7 @@ class User::Video < ApplicationRecord
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
-    video_category_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
-                                                    contentable_type: "User::VideoCategory")
-                                             .pluck(:contentable_id)      
+    video_category_ids = User::VideoCategory.accessible_for(user).pluck(:id)   
     video_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                            contentable_type: "User::Video")
                                     .pluck(:contentable_id)
