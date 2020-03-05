@@ -524,6 +524,7 @@ ru:
     from_begining: C начала
     select_category: Укажите категорию
     all_access_levels: Всё уровни доступа
+    not_more_than_1_8_gb: Размер файла не должен быть более 1.8 GB  
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео
