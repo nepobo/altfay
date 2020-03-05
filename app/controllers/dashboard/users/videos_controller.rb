@@ -23,10 +23,12 @@ class Dashboard::Users::VideosController < DashboardController
   
   def new
     @video = current_user.videos.new
+    @file_size_limit = current_user.profile.video_size_limit
     authorize @video
   end
   
-  def edit  
+  def edit
+    @file_size_limit = current_user.profile.video_size_limit
   end
   
   def create

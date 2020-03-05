@@ -54,6 +54,7 @@ $(document).on('turbolinks:load', function(){
     var alertBox        = document.querySelector("#support-alert");
     var uploadList      = document.querySelector("#upload-list");
     var submitBtn       = document.querySelector("input[type=submit]");
+    var maxFileSize     = $("#videoForm").data("filesize");
     
     function bytesToGbytes(bytes) {
       return Math.fround(bytes / Math.pow(1024, 3), 2);
@@ -101,9 +102,8 @@ $(document).on('turbolinks:load', function(){
         return;
       }
       
-      //more than 1.8 GB
-      if (bytesToGbytes(file.size) > 1.8) {
-        swal("Файл слишком большой, максимальный размер файла 1.8 GB");
+      if (bytesToGbytes(file.size) > maxFileSize) {
+        swal(`Файл слишком большой, максимальный размер файла ${maxFileSize} GB`);
         return;
       } 
       

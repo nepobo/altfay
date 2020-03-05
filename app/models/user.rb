@@ -12,6 +12,7 @@ class User < ApplicationRecord
   attr_accessor :reset_token
   
   has_one :page, class_name: "User::PersonalPage", dependent: :destroy
+  has_one :profile, class_name: "TutorProfile", dependent: :destroy
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
@@ -55,6 +56,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
+                               
+  accepts_nested_attributes_for :profile, allow_destroy: false                             
                                
   scope :ordered, -> { order(:first_name, :last_name) }
   scope :search_by_full_name, 
@@ -249,6 +252,20 @@ class User < ApplicationRecord
   def show_become_tutor_link?
     return false if tutor?
     PotentialTutor.find_by_user_id(self.id).blank?
+  end
+  
+  def create_personal_page
+    return true if page.present?
+    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
+    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
+    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
+    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
+    create_page(subdomain: subdomain)
+  end
+  
+  def create_tutor_profile
+    return true if profile.present?
+    create_profile
   end  
   
   private
