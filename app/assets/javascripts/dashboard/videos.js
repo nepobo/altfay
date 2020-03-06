@@ -104,6 +104,7 @@ $(document).on('turbolinks:load', function(){
       
       if (bytesToGbytes(file.size) > maxFileSize) {
         swal(`Файл слишком большой, максимальный размер файла ${maxFileSize} GB`);
+        input.value = "";
         return;
       } 
       
