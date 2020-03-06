@@ -40,9 +40,13 @@ class User::Video < ApplicationRecord
                                            contentable_type: "User::Video")
                                     .pluck(:contentable_id)
     
-    free_videos_sql = user.tutor_subscriptions.map do |subscription|
-      "(user_videos.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
-    end.join(' OR ')
+    free_videos_sql = if user.tutor_subscriptions.any? 
+      user.tutor_subscriptions.map do |subscription|
+        "(user_videos.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
+      end.join(' OR ')
+    else 
+      "FALSE"
+    end    
                                                                     
     left_joins(:category).where("user_video_categories.id IN (?) 
                                 OR user_videos.id IN (?)", 
