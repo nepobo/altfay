@@ -524,7 +524,9 @@ ru:
     from_begining: C начала
     select_category: Укажите категорию
     all_access_levels: Всё уровни доступа
-    size_is_not_more_than: Размер файла не должен быть более %{size} GB  
+    size_is_not_more_than: Размер файла не должен быть более %{size} GB
+    prev_video: Пред. видео
+    next_video: След. видео
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео

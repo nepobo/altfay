@@ -46,6 +46,28 @@
       <div class="col-md-12 mt-3 text-center">
         <%= render "dashboard/shared/video", video: @video, url: @url %>
       </div>
-    </div>    
+    </div>
+    
+    <% if @prev_video.present? || @next_video.present? %>
+      <br/><br/>
+      <div class="row" id="videos">
+        <div class="col-md-3 offset-md-3 col-sm-4 offset-sm-2 col-12">
+          <% if @prev_video.present? %>
+            <div class="text-center">
+              <%= link_to t("video.prev_video"), dashboard_pupil_video_path(@prev_video) %>
+            </div>  
+            <%= render "video", video: @prev_video  %>
+          <% end %>  
+        </div>
+        <div class="col-md-3 col-sm-4 col-12">
+          <% if @next_video.present? %>
+            <div class="text-center">
+              <%= link_to t("video.next_video"), dashboard_pupil_video_path(@next_video) %>
+            </div>
+            <%= render "video", video: @next_video %>
+          <% end %>  
+        </div>
+      </div>
+    <% end %>  
   </div>  
 </div>
