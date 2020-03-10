@@ -4,7 +4,7 @@ class Dashboard::Users::VideosController < DashboardController
   
   def index
     authorize User::Video, :index?
-    base_scope = current_user.videos
+    base_scope = current_user.videos.left_joins(:category, :owner)
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
     @category = current_user.video_categories.find_by_id params[:video_category_id]

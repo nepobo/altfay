@@ -57,8 +57,10 @@ class User::Video < ApplicationRecord
   end
   
   def self.find_by_time_stamp_title(title)
-     joins(:time_stamps).
-      where("user_video_time_stamps.title ILIKE ?", "%#{title}%").group("user_videos.id").ordered
+     joins(:time_stamps)
+      .where("user_video_time_stamps.title ILIKE ?", "%#{title}%")
+      .order("users.id, user_video_categories.id, 
+              user_videos.position, user_videos.title")
   end
   
   def self.find_by_category(category_id)
