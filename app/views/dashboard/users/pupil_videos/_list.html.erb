@@ -13,7 +13,9 @@
         </div>
         <% cat_videos = videos.select { |vid| vid.category == category } %>
         <% cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
-          <%= render "dashboard/users/pupil_videos/video", video: video %>
+          <div class="col-md-3 col-sm-4 col-12">
+            <%= render "video", video: video %>
+          </div>  
         <% end %>
       <% end %>
     <% else %>
