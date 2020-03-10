@@ -53,7 +53,7 @@ class User::Video < ApplicationRecord
               video_category_ids, video_ids)
       .or(left_joins(:category, :owner).where(free_videos_sql))
       .ready_for_sharing
-      .order("users.id, user_videos.title")
+      .order("users.id, user_video_categories.id, user_videos.position, user_videos.title")
   end
   
   def self.find_by_time_stamp_title(title)
