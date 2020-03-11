@@ -75,7 +75,7 @@ class User::Video < ApplicationRecord
   end
   
   def related_videos
-    return none unless category.present?
+    return User::Video.none unless category.present?
     User::Video.find_by_category(category.id).ordered
   end  
   
