@@ -74,6 +74,11 @@ class User::Video < ApplicationRecord
     id
   end
   
+  def related_videos
+    return none unless category.present?
+    User::Video.find_by_category(category.id).ordered
+  end  
+  
   def url
     [app_config.media_server_url, "videos/", self.file_uid].join
   end

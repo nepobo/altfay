@@ -166,6 +166,11 @@ a[aria-expanded=false], button[aria-expanded=false] {
     }
     .card-body { padding: 0.5rem 1rem; }
   }
+  .current {
+    .video-box {
+      border: 3px solid #467FCF;
+    }
+  }
 }
 
 .sidebar-header .header-brand {

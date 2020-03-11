@@ -27,12 +27,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
       @video_title = @video.title
       @url = @video.url
     end
-    accessible_videos = User::Video.accessible_for(current_user)
-    cur_video_index = accessible_videos.index(@video)
-    if cur_video_index.present? 
-      @next_video = accessible_videos[cur_video_index+1]
-      @prev_video = accessible_videos[cur_video_index-1]
-    end  
+    @related_videos = @video.related_videos
   end  
   
   private
