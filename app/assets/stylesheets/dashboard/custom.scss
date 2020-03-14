@@ -194,3 +194,10 @@ a[aria-expanded=false], button[aria-expanded=false] {
     }
   }
 }
+
+.meetings-table {
+  span.event-time {
+    font-weight: bold;
+    color: #d35400;
+  }
+}
