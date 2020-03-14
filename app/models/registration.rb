@@ -3,7 +3,7 @@ class Registration
   include ActiveModel::Validations::Callbacks
   
   attr_accessor(
-    :first_name, :last_name, :email, :phone, :time_zone,
+    :first_name, :last_name, :email, :phone, :time_zone, :tutor_id,
     :accepted_terms, :password, :password_confirmation
   )
   
@@ -29,6 +29,7 @@ class Registration
       create_default_meeting
       #activate pupil role by default for new users
       @user.add_role :pupil
+      subscribe_user
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
@@ -83,4 +84,11 @@ class Registration
     @user.default_meeting = meeting
     @user.save!
   end
+  
+  def subscribe_user
+    tutor = User.find_by_id tutor_id
+    return unless tutor
+    return unless tutor.tutor?
+    tutor.add_subscriber(@user)
+  end  
 end  

@@ -36,7 +36,10 @@ ActiveAdmin.register User do
       row :phone_verified
       row "Max video file size" do |user|
         user.tutor? ? user.profile.video_size_limit : ""
-      end  
+      end
+      row "Groups" do |user|
+        user.tutor_groups.pluck(:name).join(", ")
+      end    
       row :created_at
       row :updated_at
     end

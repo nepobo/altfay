@@ -782,6 +782,7 @@ ru:
       no_documents: К сожалению, доступных документов не найдено
       no_videos: К сожалению, доступных видео файлов не найдено
       occupations_title: Специалист в области
+      register_and_subscribe: Зарегистрироваться и подписаться
       subscription:
         warning_modal_title: Вы не авторизованы
         warning_modal_text: Войдите или зарегистрируйтесь, чтобы подписаться на тренера

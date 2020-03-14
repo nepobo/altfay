@@ -79,3 +79,18 @@
     line-height: 1.4;
   }
 }
+
+@media screen and (max-width: 991px) { 
+  .slogan-content .col-md-7 {
+    text-align: center;
+    .slogan-title {
+      margin-bottom: 20px;
+    }  
+  }
+  .slogan-content .col-md-5 {
+    text-align: center;
+    .get-started a {
+      float: none !important;
+    }
+  }
+} 
