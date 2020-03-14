@@ -1,5 +1,3 @@
-require 'translit'
-
 class Registration
   include ActiveModel::Model
   include ActiveModel::Validations::Callbacks
@@ -28,7 +26,6 @@ class Registration
     ActiveRecord::Base.transaction do
       create_user
       set_time_zone
-      create_user_personal_page
       create_default_meeting
       #activate pupil role by default for new users
       @user.add_role :pupil
@@ -71,15 +68,7 @@ class Registration
 		@user ||= User.new(hash)
 		@user.save!
   end
-    
-  def create_user_personal_page
-    subdomain = Translit.convert(@user.last_name.downcase.gsub(" ", ""), :english)
-    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
-    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
-    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
-    @user.create_page(subdomain: subdomain)
-  end
-  
+      
   def set_time_zone
     user_time_zone = ActiveSupport::TimeZone::MAPPING.key(time_zone)
     return unless user_time_zone

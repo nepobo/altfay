@@ -93,6 +93,29 @@ Rails.application.routes.draw do
           post :subscribe
           delete :unsubscribe
         end
+      end
+      resources :groups do 
+        scope module: 'groups' do
+          resources :members, only: :index do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+              match :import, via: [:get, :post]
+            end  
+          end
+          resources :documents, only: :index do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+            end  
+          end
+          resources :videos, only: :index do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+            end  
+          end
+        end  
       end  
     end
     
@@ -111,7 +134,9 @@ Rails.application.routes.draw do
         post :approve
         post :refuse
       end  
-    end  
+    end
+    
+    resources :potential_tutors, only: :create
 
     # Room resources.
     resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
@@ -132,7 +157,7 @@ Rails.application.routes.draw do
         get 'logout'
       end
     end 
-    
+        
     get '/recordings', to: 'recordings#index', as: :recordings
     
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code

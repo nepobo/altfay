@@ -1,0 +1,82 @@
+class User::Group < ApplicationRecord
+  self.table_name = "user_groups"
+  
+  belongs_to :owner, class_name: "User", foreign_key: :user_id
+  has_many :members, class_name: "User::Group::Member"
+  has_many :contents, class_name: "User::Group::Content", dependent: :destroy
+  has_many :documents, through: :contents, source: :contentable,
+           :source_type => 'User::Document'
+  has_many :videos, through: :contents, source: :contentable,
+           :source_type => 'User::Video'
+  has_many :video_categories, through: :contents, source: :contentable,
+           :source_type => 'User::VideoCategory'
+  has_many :members_imports, class_name: "User::Group::MembersImport", foreign_key: :group_id        
+
+  validates :name, presence: true
+  
+  scope :ordered, -> { order(:name) }
+  scope :find_by_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
+  
+  def applicants
+    return [] unless owner.tutor?
+    owner.pupils.where.not(id: members.pluck(:user_id)).ordered
+  end
+  
+  def not_added_owner_documents
+    return [] unless owner.tutor?
+    owner.documents.where.not(id: documents.pluck(:id)).ordered
+  end
+  
+  def owner_videos_without_categories
+    return [] unless owner.tutor?
+    owner.videos
+         .left_joins(:category)
+         .where("user_video_categories.id IS NULL")
+         .ordered
+  end
+  
+  def add_members(user_ids)
+    existing_user_ids = members.pluck(:user_id)
+    user_ids.each do |u_id|
+      next if u_id == self.user_id
+      members.create(user_id: u_id) unless existing_user_ids.include?(u_id)
+    end  
+  end
+  
+  def add_documents(document_ids)
+    existing_document_ids = documents.pluck(:id)
+    document_ids.each do |document_id|
+      next if existing_document_ids.include?(document_id)
+      contents.create(contentable_id: document_id, 
+                      contentable_type: "User::Document")
+    end  
+  end
+    
+  def add_videos(video_ids)
+    existing_video_ids = videos.pluck(:id)
+    video_ids.each do |video_id|
+      next if existing_video_ids.include?(video_id)
+      contents.create(contentable_id: video_id, 
+                      contentable_type: "User::Video")
+    end  
+  end
+    
+  def add_video_categories(category_ids)
+    existing_category_ids = video_categories.pluck(:id)
+    category_ids.each do |category_id|
+      next if existing_category_ids.include?(category_id)
+      contents.create(contentable_id: category_id, 
+                      contentable_type: "User::VideoCategory")
+    end  
+  end
+  
+  def delete_content(content_item_ids, content_type)
+    contents.where("contentable_id IN (?) AND 
+                    contentable_type = '#{content_type}'", 
+                    content_item_ids).destroy_all
+  end
+    
+  def to_param
+    self.id
+  end  
+end  

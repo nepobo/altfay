@@ -1,7 +1,10 @@
+$base_font_size: 15px;
+
 body {
     color: #424e5a;
-    font-family: "Open Sans",Helvetica,Arial,sans-serif;
-    font-size: 14px;
+    //font-family: "Open Sans",Helvetica,Arial,sans-serif;
+    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: $base_font_size;
     line-height: 24px;
 }
 
@@ -26,7 +29,8 @@ h6 {
     color: #283043;
     font-weight: 200;
     margin: 0;
-    font-family: "Raleway",Arial,Helvetica;
+    //font-family: "Raleway",Arial,Helvetica;
+    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 h1 {
@@ -62,7 +66,7 @@ h4 {
 
 h5 {
     color: #283043;
-    font-size: 14px;
+    font-size: $base_font_size;
     line-height: 20px;
     font-weight: 700;
     margin: 0 0 14px 0;
@@ -162,7 +166,7 @@ h2 .inverted { min-height: 60px }
 
 blockquote {
     background: #fafafa;
-    font-size: 14px;
+    font-size: $base_font_size;
     padding: 20px;
 }
 
@@ -736,7 +740,7 @@ h2.title {
 .btn-small {
     display: inline-block;
     cursor: pointer;
-    font-size: 14px;
+    font-size: $base_font_size;
     padding: 7px 20px;
 }
 
@@ -904,7 +908,7 @@ h2.title {
     display: inline-block;
     margin-right: 25px;
     margin-bottom: 5px;
-    font-size: 14px;
+    font-size: $base_font_size;
     vertical-align: top;
 }
 
@@ -912,7 +916,7 @@ h2.title {
     display: none;
     margin-right: 15px;
     margin-bottom: 5px;
-    font-size: 14px;
+    font-size: $base_font_size;
     vertical-align: top;
 }
 
@@ -920,14 +924,14 @@ h2.title {
     display: none;
     margin-right: 25px;
     margin-bottom: 5px;
-    font-size: 14px;
+    font-size: $base_font_size;
     vertical-align: top;
 }
 
 .blog-entry-meta-comments {
     display: none;
     margin-bottom: 5px;
-    font-size: 14px;
+    font-size: $base_font_size;
     vertical-align: top;
 }
 
@@ -1265,7 +1269,7 @@ ol.commentlist li:first-child {
 .comment-des strong {
     float: left;
     padding-right: 5px;
-    font-size: 14px;
+    font-size: $base_font_size;
     color: #283043;
 }
 
@@ -1507,7 +1511,7 @@ ul#filters {
     border-bottom: 1px solid #E3E3E3;
     color: #454545;
     float: left;
-    font-size: 14px;
+    font-size: $base_font_size;
     font-weight: bold;
     margin: 0;
     padding: 5px 0;
@@ -1534,7 +1538,7 @@ ul#filters {
     border-radius: 3px;
     border: 1px solid #ddd;
     color: #283043;
-    font-size: 14px;
+    font-size: $base_font_size;
     font-style: normal;
     font-weight: normal;
     margin: 0 0 5px 5px;
@@ -1682,7 +1686,7 @@ a.next.disabled {
 .our-clients .testimonial-author-info a { color: #fff }
 
 span.color {
-    font-size: 14px;
+    font-size: $base_font_size;
     font-weight: 700;
 }
 
@@ -2557,7 +2561,7 @@ a.portfolio-item-link {
 
 .portfolio-item-title a {
     font-weight: 600;
-    font-size: 14px;
+    font-size: $base_font_size;
     font-family: "Open Sans",Arial,Verdana;
     color: #283043;
     -webkit-transition: all 0.25s ease-out;
@@ -3377,7 +3381,7 @@ div.content-box-about div.content-box-about-icon i, div.content-box-about div.co
 .portfolio-four-column .grid figure h2 {
     word-spacing: -0.15em;
     font-weight: 300;
-    font-size: 14px;
+    font-size: $base_font_size;
     padding: 8px 0px;
 }
 
@@ -3496,7 +3500,7 @@ figure.effect-zoe:hover figcaption>span:nth-child(2) {
 }
 
 .portfolio-four-column figure.effect-zoe p {
-    font-size: 14px;
+    font-size: $base_font_size;
     bottom: 5em;
 }
 
@@ -4352,7 +4356,7 @@ figure.effect-zoe:hover figcaption>span:nth-child(2) {
 }
 
 .product-caroufredsel_thumb h2 {
-    font-size: 14px;
+    font-size: $base_font_size;
     padding: 5px;
     margin: 0px;
 }
@@ -4637,7 +4641,7 @@ h2.form-signin-heading {
     border: 1px solid transparent;
     white-space: nowrap;
     padding: 6px 12px;
-    font-size: 14px;
+    font-size: $base_font_size;
     line-height: 1.42857143;
     border-radius: 4px;
     -webkit-user-select: none;

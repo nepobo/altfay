@@ -1,0 +1,46 @@
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+      <thead>
+        <tr>
+          <th width="5%">
+            <%#= check_box_tag "all_members" %>
+          </th>
+          <th class="text-left">
+            <%= t("video.title") %>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if videos.empty? && categories.empty? %>
+          <tr>
+            <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+                <%= t("group_content.no_videos") %>
+            </td>
+          </tr>
+        <% else %>
+          <%= form_tag bulk_destroy_dashboard_group_videos_path(@group), id: "deleteGroupContentForm" do %>
+            <% if categories.any? %>
+              <tr><td class="text-left" colspan="2"><%= t("group_content.categories") %></td></tr>
+              <% nested_categories_list(categories.arrange, true).each do |category| %>
+                <%= render "category", category: category, group: group %>
+              <% end %>
+            <% end %>
+            <% if videos.any? %>
+              <tr><td class="text-left" colspan="2"><%= t("group_content.video_without_categories") %></td></tr>
+              <% videos.each do |video| %>
+                <%= render "video", video: video, group: group %>
+              <% end %>
+            <% end %>  
+          <% end %>  
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 text-center">
+    <%#= paginate videos %>
+  </div>  
+</div>

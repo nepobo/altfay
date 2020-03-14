@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200116082926) do
+ActiveRecord::Schema.define(version: 20200305151833) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -89,6 +89,7 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "sent_times", default: 0
+    t.integer "group_id"
     t.index ["key"], name: "index_invitations_on_key"
   end
 
@@ -147,7 +148,15 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.integer "occupation_id", null: false
   end
 
-  create_table "refinery_authentication_devise_roles", force: :cascade do |t|
+  create_table "potential_tutors", force: :cascade do |t|
+    t.integer "user_id"
+    t.text "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_potential_tutors_on_user_id"
+  end
+
+  create_table "refinery_authentication_devise_roles", id: :serial, force: :cascade do |t|
     t.string "title"
   end
 
@@ -507,8 +516,16 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "tutor_profiles", force: :cascade do |t|
+    t.integer "user_id"
+    t.float "video_size_limit", default: 1.8
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_tutor_profiles_on_user_id"
+  end
+
   create_table "user_articles", force: :cascade do |t|
-    t.string "user_id"
+    t.integer "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -529,7 +546,43 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "description"
+    t.boolean "is_free", default: false
     t.index ["user_id"], name: "index_user_documents_on_user_id"
+  end
+
+  create_table "user_group_contents", force: :cascade do |t|
+    t.integer "group_id"
+    t.bigint "contentable_id"
+    t.string "contentable_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contentable_type", "contentable_id"], name: "user_group_content_index"
+  end
+
+  create_table "user_group_members", force: :cascade do |t|
+    t.integer "group_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_user_group_members_on_group_id"
+    t.index ["user_id"], name: "index_user_group_members_on_user_id"
+  end
+
+  create_table "user_group_members_imports", force: :cascade do |t|
+    t.integer "group_id"
+    t.string "file"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "send_invitation", default: false
+  end
+
+  create_table "user_groups", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_groups_on_user_id"
   end
 
   create_table "user_personal_pages", force: :cascade do |t|
@@ -597,6 +650,7 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.string "file_uid"
     t.integer "status", default: 0
     t.integer "video_category_id"
+    t.boolean "is_free", default: false
     t.integer "position", default: 0
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
@@ -630,9 +684,11 @@ ActiveRecord::Schema.define(version: 20200116082926) do
     t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
     t.integer "meeting_id"
+    t.string "slug"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
+    t.index ["slug"], name: "index_users_on_slug", unique: true
   end
 
   create_table "users_roles", id: false, force: :cascade do |t|

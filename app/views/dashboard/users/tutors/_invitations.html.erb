@@ -8,6 +8,7 @@
             <tr>
               <th><%= t("tutor.name") %></th>
               <th><%= t("tutor.occupations") %></th>
+              <th><%= t("invitation.group") %></th>
               <th><%= t("invitation.created_at") %></th>
               <th></th>
             </tr>
@@ -20,6 +21,9 @@
                 </td>
                 <td class="text-left">
                   <%= occupations(invitation.tutor) %>
+                </td>
+                <td class="text-left">
+                  <%= invitation.group.present? ? invitation.group.name : ""  %>
                 </td>
                 <td class="text-left">
                   <%= l(invitation.created_at, format: :long) %>

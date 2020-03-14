@@ -3,7 +3,7 @@
   <% events = events.sort_by{ |e| e.start_time } %>
   <% events.each do |event| %>
     <div>
-      <%= link_to "#{event.start_time.strftime("%H:%M")} - #{event.name}" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
+      <%= link_to "#{event_time(event)} - #{event.name} (#{event.owner.full_name})" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
     </div>  
   <% end %>
 <% end %> 

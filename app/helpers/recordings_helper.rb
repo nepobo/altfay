@@ -3,7 +3,7 @@
 module RecordingsHelper
   # Helper for converting BigBlueButton dates into the desired format.
   def recording_date(date)
-    date.strftime("%B #{date.day.ordinalize}, %Y.")
+    l(date, format: :long)#.strftime("%B #{date.day.ordinalize}, %Y.")
   end
 
   # Helper for converting BigBlueButton dates into a nice length string.

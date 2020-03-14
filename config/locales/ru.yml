@@ -8,11 +8,13 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+        is_free: Доступно всем
       video:
         title: Название
         file: Файл
         access_level: Уровень доступа
         description: Описание
+        is_free: Доступно всем
       video_category:
         title: Название
       time_stamp:
@@ -30,18 +32,23 @@ ru:
         description: Описание
         start_time: Время начала
         recurring: Расписание
+      group: 
+        name: Название
+        description: Описание  
     label:
       document:
         title: Название
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
+        is_free: Доступно всем
       video:
         title: Название
         file: Файл
         access_level: Уровень доступа
         description: Описание
         video_category_id: Категория
+        is_free: Доступно всем
       video_category:
         title: Название
         parent_id: Родительская категория
@@ -60,6 +67,9 @@ ru:
         description: Описание
         start_time: Время начала
         recurring: Расписание
+      group: 
+        name: Название
+        description: Описание  
   activemodel:
     attributes:
       registration:
@@ -111,6 +121,9 @@ ru:
         start_time: Время начала
         time_zone: Часовой пояс
         recurring: Расписание
+      group: 
+        name: Название
+        description: Описание  
   views:
     pagination:
       first: "&laquo; First"
@@ -128,19 +141,22 @@ ru:
   dashboard: Панель управления
   download: Скачать
   created: Дата создания
-  yes: Да
-  no: Нет
+  _yes: Да
+  _no: Нет
   search: Поиск...
   quick_search: быстрый поиск...
   view: Смотреть
   apply: Применить
   reset_filters: Сбросить фильтры
   filters: Фильтры
+  week: Неделя
   not_authorized: Вы не авторизованы для выполнения этого действия
   already_have_account: Уже есть учётная запись?
   bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
   cancel: Отмена
   read_more: Читать
+  add: Добавить
+  send: Отправить
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -274,6 +290,13 @@ ru:
       with: "Зарегистрироваться используя %{provider}"
       forgot_password: "Забыли пароль?"
       dont_have_an_account_yet: Ещё не зарегистрировались?
+    become_tutor:
+      title: Отправить заявку на роль тренера
+      description_text_html: Как тренер вы получите набор функций для работы с вашей аудиторией, 
+                             вы сможете приглашать людей, объединять их в группы, 
+                             проводить конференции, загружать видео и документы.</br>
+                             Расскажите нам вкратце чем вы занимаетесь и мы свяжемся с вами в ближайшее время
+      placeholder: Напишите чем вы занимаетесь                                              
     rename_recording:
     room_settings:
       title: Настройки комнаты
@@ -392,7 +415,9 @@ ru:
   destroy: Удалить
   approve: Принять
   refuse: Отклонить
+  change: Изменить
   unsubscribe: Удалить подписку
+  time_zone: Часовой пояс
   verify:
     accept: Подтвердить
     activated: Профиль подтвержден!
@@ -469,6 +494,7 @@ ru:
       attachment: Файл
       description: Описание
       tutor: Тренер
+      is_free: Доступно всем
   video:
     videos: Видео
     subscription_videos: Видео по подпискам
@@ -491,12 +517,15 @@ ru:
     category: Категория
     time_stamps_count: Временные метки
     status: Статус
+    is_free: Доступно всем
     created_at: Добавлено
     video_transcoding_failed: Ошибка при обработке видео.
     video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.
     from_begining: C начала
     select_category: Укажите категорию
     all_access_levels: Всё уровни доступа
+    size_is_not_more_than: Размер файла не должен быть более %{size} GB
+    other_videos_from_category: Другие видео из категории %{category}
     errors:
       file_cant_be_blank: не может быть пустым
       unable_to_upload: Возникли проблемы при загрузке видео
@@ -564,7 +593,7 @@ ru:
     started_message: Конференция уже началась
     recurring: Расписание
     one_time_meeting: Разовая конференция
-    time_zone_warning_text_html: Время конференций указано в соответствии с вашим часовым поясом %{zone}. Если он не верен, вы можете изменить его в %{link}.
+    time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
     wait:
       message: Конференция ещё не началась
       start_time_message: Время начала %{start_date}, %{start_time}
@@ -572,7 +601,7 @@ ru:
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи
-    no_user_articles: У Вас сейчас нет статей
+    no_user_articles: Статьи не найдены
     no_user_articles_found: Статьи по запросу `%{search}` не найдены
     new_article_title: Создать статью
     edit_article_title: Изменить статью
@@ -590,6 +619,58 @@ ru:
     published: Опубликовано
     publish: Опубликовать
     unpublish: Снять с публикации
+  group:
+    groups: Группы
+    no_matched_groups: Группы не найдены 
+    no_user_groups: Группы не найдены
+    no_user_groups_found: Группы по запросу `%{search}` не найдены
+    new_group_title: Создать группу
+    edit_group_title: Изменить группу
+    create_group_success: Группа успешно создана
+    create_group_error: При создании группы произошла ошибка
+    update_group_success: Группа успешно изменена
+    update_group_error: При изменении группы произошла ошибка
+    destroy_group_success: Группа успешно удалена
+    destroy_group_error: При удалении группы произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить группу?
+    name: Название
+    description: Описание
+    main_settings: Параметры
+  group_member:
+    members: Участники
+    name: Имя
+    create_success: Участники успешно добавлены
+    add_members: Добавить участников
+    delete_members: Удалить
+    no_members: В данной группе ещё нет участников
+    find_member_by_phone_or_name: Поиск по имени или номеру телефона
+    import_members: Импорт из файла
+    successfully_imported: Файл успешно обработан
+    import_step_1_text: Скачайте файл образец
+    import_step_2_text: Откройте данный файл в редакторе Excel
+    import_step_3_text: Добавьте номера телефонов людей в порядке, указанном в файле
+    import_step_4_text: Сохраните файл в формате csv и укажите его в форме ниже
+    send_invitation: Отправить приглашение незарегистрированным пользователям
+    import:
+      page_title: Импорт участников в группу %{group}
+      incorrect_phone_number: Неверный номер телефона
+      in_the_group_already: Пользователь уже состоит в группе
+      user_is_not_registered: Пользователь не зарегистрирован, приглашение не отправлено
+      user_has_already_invited: Пользователь уже приглашён
+      added: Успешно добавлено
+      failed: Не добавлено
+      invited: Приглашений отправлено
+  group_content:
+    documents: Документы
+    add_documents: Добавить документы
+    delete_documents: Удалить
+    no_documents: Документы не найдены
+    videos: Видео
+    add_videos: Добавить видео
+    delete_videos: Удалить
+    no_videos: Видео файлы не найдены
+    categories: Категории
+    video_without_categories: Видео без категорий
   tutor:
     tutor: Тренер
     tutors: Тренеры
@@ -607,6 +688,7 @@ ru:
     phone: Номер телефона
     email: Email
     access_level: Уровень доступа
+    groups: Группы
     you_have_already_subscribed: Вы подписаны на данного тренера
     no_subscriptions: У Вас нет подписчиков
     no_subscriptions_found: Подписчики по имени `%{search}` не найдены
@@ -619,10 +701,16 @@ ru:
     unsubscribe_success: Подписка успешно удалена
     unsubscribe_error: Невозможно удалить подписку
     unsubscribe_confirm_text: Вы действительно хотите удалить подписку?
+    select_group: Укажите группу
+  potential_tutor:
+    become_tutor: Стать тренером
+    create_success_message: Заявка успешно отправлена, в ближайшее время мы с вами свяжемся
+    email_subject: Новая заявка на роль тренера
   invitation:
     created_at: Дата
     invite_btn_title: Пригласить подписчика
     title: Пригласить
+    group: Группа
     invite_help_text: Введите номер телефона
     create_invitation_success: Приглашение успешно отправлено
     create_invitation_error: Произошла ошибка при отправке приглашения

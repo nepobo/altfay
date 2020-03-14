@@ -54,6 +54,11 @@ $(document).on('turbolinks:load', function(){
     var alertBox        = document.querySelector("#support-alert");
     var uploadList      = document.querySelector("#upload-list");
     var submitBtn       = document.querySelector("input[type=submit]");
+    var maxFileSize     = $("#videoForm").data("filesize");
+    
+    function bytesToGbytes(bytes) {
+      return Math.fround(bytes / Math.pow(1024, 3), 2);
+    } 
 
     if (!tus.isSupported) {
       alertBox.classList.remove("hidden");
@@ -92,9 +97,16 @@ $(document).on('turbolinks:load', function(){
       // Only continue if a file has actually been selected.
       // IE will trigger a change event even if we reset the input element
       // using reset() and we do not want to blow up later.
+      
       if (!file) {
         return;
       }
+      
+      if (bytesToGbytes(file.size) > maxFileSize) {
+        swal(`Файл слишком большой, максимальный размер файла ${maxFileSize} GB`);
+        input.value = "";
+        return;
+      } 
       
       submitBtn.disabled = true;
 

@@ -1,0 +1,32 @@
+<% breadcrumb  t("group_content.documents"), dashboard_group_documents_path(@group) %>
+
+<div class="container-fluid pt-6">
+  <div class="row mt-2">
+    <div class="col-12">
+      <p class="subtitle"><%= @group.name %></p>
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
+  
+  <div class="card">
+    <div class="card-header">
+      <%= render "dashboard/users/groups/menu", group: @group %> 
+    </div>
+    <div class="card-body grey-bk">
+      <div class="row">
+        <div class="col-md-12 text-right mb-3">
+          <%= link_to t("group_content.add_documents"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addGroupDocumentsModal"} %>
+          <%= link_to t("group_content.delete_documents"), "#", class: "btn btn-primary", id: "deleteGroupContentBtn" %>
+        </div>  
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card" id="groupDocuments">
+            <%= render "list", documents: @documents, group: @group %> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%= render "add_group_documents_modal" %>
+</div>

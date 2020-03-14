@@ -1,0 +1,37 @@
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+      <thead>
+        <tr>
+          <th width="5%">
+            <%#= check_box_tag "all_members" %>
+          </th>
+          <th class="text-left">
+            <%= t("document.table.title") %>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if documents.empty? %>
+          <tr>
+            <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+                <%= t("group_content.no_documents") %>
+            </td>
+          </tr>
+        <% else %>
+          <%= form_tag bulk_destroy_dashboard_group_documents_path(@group), id: "deleteGroupContentForm" do %>
+            <% documents.each do |document| %>
+              <%= render "document", document: document, group: group %>
+            <% end %>
+          <% end %>  
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 text-center">
+    <%= paginate documents %>
+  </div>  
+</div>

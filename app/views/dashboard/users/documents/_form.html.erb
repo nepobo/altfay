@@ -21,10 +21,12 @@
       <br/>
       <div class="row">
         <div class="col-md-12">
-          <%= f.label :access_level, class: "form-label" %>
-          <span class="form-required"></span>
-          <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control #{form_is_invalid?(@document, :access_level)}" } %>
-          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:access_level).first %></div>
+          <label class="custom-switch">
+            <%= f.check_box :is_free, class: "custom-switch-input form-control", placeholder: true %>
+            <span class="custom-switch-indicator"></span>
+          </label>
+          <%= f.label :is_free %>
+          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:is_free).first %></div>
         </div>
       </div>
       <br/>

@@ -1,0 +1,34 @@
+<% breadcrumb  t("group_member.members"), dashboard_group_members_path(@group) %>
+
+<div class="container-fluid pt-6">
+  <div class="row mt-2">
+    <div class="col-12">
+      <p class="subtitle"><%= @group.name %></p>
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
+  
+  <div class="card">
+    <div class="card-header">
+      <%= render "dashboard/users/groups/menu", group: @group %>
+    </div>
+    <div class="card-body grey-bk">
+      <div class="row">
+        <div class="col-md-12 text-right mb-3">
+          <%= link_to t("group_member.add_members"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addMembersModal"} %>
+          <%= link_to t("group_member.import_members"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#importMembersModal"} %>
+          <%= link_to t("group_member.delete_members"), "#", class: "btn btn-primary", id: "deleteGroupContentBtn" %>
+        </div>  
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card" id="groupMembers">
+            <%= render "list", members: @members, group: @group %> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%= render "add_members_modal" %>
+  <%= render "import_members_modal" %>
+</div>

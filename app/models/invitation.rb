@@ -1,8 +1,9 @@
 class Invitation < ApplicationRecord
-  SMS_SENDING_LIMIT = 3
+  SMS_SENDING_LIMIT = 2
   
   belongs_to :tutor, class_name: User, foreign_key: :tutor_id
   belongs_to :user, required: false
+  belongs_to :group, class_name: "User::Group", foreign_key: :group_id, required: false
   
   before_create :init_fields
   after_create :set_phone_e164
@@ -11,8 +12,7 @@ class Invitation < ApplicationRecord
   
   validates :phone, presence: true
   validates :phone, phone: { possible: true, types: :mobile }
-  
-  scope :not_approved, -> { where(approved_at: nil) }
+  validates :user, uniqueness: { scope: :group }
   
   def url
     routes = Rails.application.routes.url_helpers
@@ -23,16 +23,10 @@ class Invitation < ApplicationRecord
     return true if user.present?
     return true if self.sent_times > SMS_SENDING_LIMIT
     message = I18n.t("invitation.sms_text", tutor_name: tutor.full_name, url: url)
-    SmsInformationService.new(self.phone_e164, message).send_sms && update_attributes(sent_times: self.sent_times + 1)
+    SmsInformationService.new(self.phone_e164, message)
+                         .send_sms && 
+                         update_attributes(sent_times: self.sent_times + 1)
   end
-  
-  def approve
-    destroy if tutor.add_subscriber(user)
-  end
-  
-  def refuse
-    destroy
-  end  
   
   def to_param
     id
