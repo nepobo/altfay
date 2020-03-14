@@ -646,6 +646,7 @@ ru:
     add_members: Добавить участников
     delete_members: Удалить
     no_members: В данной группе ещё нет участников
+    no_members_found_for_query: Участники по запросу `%{query}` не найдены
     find_member_by_phone_or_name: Поиск по имени или номеру телефона
     import_members: Импорт из файла
     successfully_imported: Файл успешно обработан

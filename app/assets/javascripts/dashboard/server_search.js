@@ -8,7 +8,8 @@ $(document).on('turbolinks:load', function(){
      controller == "dashboard/users/videos" && action == "index" ||
      controller == "dashboard/users/time_stamps" && action == "index" ||
      controller == "dashboard/users/pupil_videos" && action == "index" || 
-     controller == "dashboard/users/groups" && action == "index" ) {
+     controller == "dashboard/users/groups" && action == "index" ||
+     controller == "dashboard/users/groups/members" && action == "index" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){

@@ -15,7 +15,11 @@
         <% if members.empty? %>
           <tr>
             <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+              <% if params[:search].present? %>
+                <%= t("group_member.no_members_found_for_query", query: params[:search]) %>
+              <% else %>
                 <%= t("group_member.no_members") %>
+              <% end %>  
             </td>
           </tr>
         <% else %>

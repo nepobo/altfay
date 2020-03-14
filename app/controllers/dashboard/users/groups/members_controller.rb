@@ -5,8 +5,9 @@ class Dashboard::Users::Groups::MembersController < DashboardController
              -> { dashboard_group_path(@group) }
        
   def index
-    @members = @group.members#.ordered
-    #@time_stamps = @time_stamps.find_by_title(params[:search]) if params.key?(:search)
+    @members = @group.members
+    @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
+    @members = @members.ordered  
     @applicants = @group.applicants
     @members = @members.page(params[:page]).per(10)
   end
