@@ -22,9 +22,7 @@
         <%= pupil.email %>
       </td>
       <td class="text-left">
-        <%= form_for subscription, url: update_access_level_dashboard_subscription_path(subscription), method: :put, remote: true do |f| %>
-          <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control", style: "width: 70px;" } %>
-        <% end %>  
+        <%= pupil.tutor_groups.pluck(:name).join(", ") %> 
       </td>
       <td class="text-right">
         <%= link_to t("destroy"), dashboard_subscription_path(subscription), method: :delete, data: { confirm: t("subscription.destroy_confirm_text", name: subscription.pupil.full_name) }, class: "btn btn-sm btn-danger"  %>

@@ -1,6 +1,7 @@
 ActiveAdmin.register User do
   permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
-                :accepted_terms, :phone_verified, role_ids: [], occupation_ids: []
+                :accepted_terms, :phone_verified, role_ids: [], occupation_ids: [],
+                profile_attributes: [:id, :video_size_limit]
   
   index do
     id_column
@@ -12,8 +13,8 @@ ActiveAdmin.register User do
     column :email
     column :tutor?
     column :created_at
-    actions do |meeting|
-      item "Конференции", admin_user_meetings_path(meeting), class: "member_link"
+    actions do |user|
+      item "Конференции", admin_user_meetings_path(user), class: "member_link"  
     end
   end
   
@@ -33,6 +34,9 @@ ActiveAdmin.register User do
       end  
       row :accepted_terms
       row :phone_verified
+      row "Max video file size" do |user|
+        user.tutor? ? user.profile.video_size_limit : ""
+      end  
       row :created_at
       row :updated_at
     end
@@ -50,17 +54,44 @@ ActiveAdmin.register User do
       f.input :last_name
       f.input :phone
       f.input :email
-      f.input :role_ids, as: :check_boxes, collection: Role.all
-        #:collection => Role.where.not(name: 'admin'),
-      	#:label_method => lambda { |el| t "simple_form.options.user.roles.#{el.name}" }
       f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
       f.input :accepted_terms
       f.input :phone_verified
+      f.has_many :profile, heading: 'Settings', allow_destroy: false, new_record: false do |p|
+        p.input :video_size_limit
+      end
     end
     f.actions
   end
   
   controller do
     defaults finder: :find_by_uid
+  end
+  
+  action_item :make_tutor, only: [:show, :edit] do
+    link_to 'Make Tutor', make_tutor_admin_user_path(resource), method: :put  if resource.pupil?
+  end
+  
+  action_item :make_pupil, only: [:show, :edit] do
+    link_to 'Make Pupil', make_pupil_admin_user_path(resource), method: :put if resource.tutor?
+  end
+  
+  member_action :make_tutor, method: :put do
+    if resource.create_personal_page && 
+          resource.create_tutor_profile &&
+            resource.remove_role(:pupil) &&
+              resource.add_role(:tutor)
+      redirect_to admin_user_path(resource), notice: "Tutor role has been successfully assigned to user"
+    else 
+      redirect_to admin_user_path(resource), alert: "Unable to assign the tutor role"
+    end    
+  end
+  
+  member_action :make_pupil, method: :put do
+    if resource.remove_role(:tutor) && resource.add_role(:pupil)
+      redirect_to admin_user_path(resource), notice: "Pupil role has been successfully assigned to user"
+    else 
+      redirect_to admin_user_path(resource), alert: "Unable to assign the pupil role"
+    end    
   end
 end

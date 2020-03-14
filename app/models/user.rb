@@ -12,7 +12,7 @@ class User < ApplicationRecord
   attr_accessor :reset_token
 
   has_one :page, class_name: "User::PersonalPage", dependent: :destroy
-
+  has_one :profile, class_name: "TutorProfile", dependent: :destroy
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
@@ -40,6 +40,10 @@ class User < ApplicationRecord
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :nullify
 
+  has_many :groups, class_name: "User::Group", dependent: :destroy
+  has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
+  has_many :tutor_groups, through: :group_memberships, source: :group
+
   has_and_belongs_to_many :occupations
 
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
@@ -63,6 +67,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
+
+  accepts_nested_attributes_for :profile, allow_destroy: false
 
   scope :ordered, -> { order(:first_name, :last_name) }
   scope :search_by_full_name,
@@ -90,6 +96,11 @@ class User < ApplicationRecord
                 .where("public IS TRUE"))
      .ordered
      .uniq
+  end
+
+  def group_members
+    User.joins(:group_memberships)
+        .where(user_group_members: {group_id: groups.pluck(:id)})
   end
 
   def attended_meetings
@@ -239,12 +250,37 @@ class User < ApplicationRecord
   end
 
   def approve_invitation(invitation)
-    subscription = invitation.tutor.add_subscriber(self)
-    invitation.update_attributes(approved_at: Time.current, user_id: self.id)
+    return unless invitation
+    invitation.tutor.add_subscriber(self)
+    invitation.group.add_members([self.id]) if invitation.group.present?
+    invitation.destroy
   end
 
   def chat
     @chat ||= Chat::Base.new(owner: self)
+  end
+
+  def refuse_invitation(invitation)
+    invitation.destroy
+  end
+
+  def show_become_tutor_link?
+    return false if tutor?
+    PotentialTutor.find_by_user_id(self.id).blank?
+  end
+
+  def create_personal_page
+    return true if page.present?
+    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
+    subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
+    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
+    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
+    create_page(subdomain: subdomain)
+  end
+
+  def create_tutor_profile
+    return true if profile.present?
+    create_profile
   end
 
   private

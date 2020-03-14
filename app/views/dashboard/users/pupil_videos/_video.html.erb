@@ -1,12 +1,12 @@
-<div class="col-md-3 col-sm-4 col-12">
-  <div class="card video-box">
-    <%= link_to dashboard_pupil_video_path(video) do %>
-      <%= image_tag video.image_url, class: "card-img-top" %>
-    <% end %>
-    <div class="card-body">
-      <h5 class="card-title ellipsis"><%= link_to video.title, dashboard_pupil_video_path(video) %></h5>
+<div class="card video-box">
+  <%= link_to dashboard_pupil_video_path(video) do %>
+    <%= image_tag video.image_url, class: "card-img-top" %>
+  <% end %>
+  <div class="card-body">
+    <h5 class="card-title ellipsis"><%= link_to video.title, dashboard_pupil_video_path(video) %></h5>
+    <% unless hide_category %>
       <p class="video-category ellipsis"><small><%= video.category.full_title if video.category.present? %></small></p>
       <p class="video-tutor ellipsis"><small><%= t("video.tutor") %>: <%= video.owner.full_name %></small></p>
-    </div>
+    <% end %>  
   </div>
 </div>

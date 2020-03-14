@@ -106,6 +106,9 @@ gem 'rollbar'
 
 gem 'browser'
 
+#background jobs
+gem 'sucker_punch'
+
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'

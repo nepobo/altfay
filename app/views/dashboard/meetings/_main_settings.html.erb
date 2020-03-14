@@ -9,7 +9,7 @@
         <dd>
           <%= l(params[:date].try(:to_date) || meeting.start_time.to_date, format: :long) %>
           , <%= meeting.start_time.strftime("%H:%M") %>
-          <%= ActiveSupport::TimeZone[@meeting.time_zone] %>
+          <%= ActiveSupport::TimeZone[current_user.time_zone] %>
         </dd>
       <% end %>
       

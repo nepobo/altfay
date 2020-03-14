@@ -14,7 +14,7 @@
     as: :video, url: 
     url, method: @video.new_record? ? :post : :put, 
     html: {class: "card", data: {user: current_user.id, endpoint: app_config.media_server_upload_endpoint} } do |f|  %>
-  <div class="card-body">
+  <div class="card-body" id="videoForm" data-filesize="<%= @file_size_limit %>">
     <%= f.hidden_field :file_orig_name %>
     <%= f.hidden_field :file_url %>
     <%= f.hidden_field :file_type %>
@@ -47,10 +47,12 @@
       <br/>
       <div class="row">
         <div class="col-md-12">
-          <%= f.label :access_level, class: "form-label" %>
-          <span class="form-required"></span>
-          <%= f.select :access_level, (0..10).collect {|al| [ al, al ] }, {allow_blank: false, required: true, placeholder: true }, { class: "form-control #{form_is_invalid?(@video, :access_level)}" } %>
-          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:access_level).first %></div>
+          <label class="custom-switch">
+            <%= f.check_box :is_free, class: "custom-switch-input form-control", placeholder: true %>
+            <span class="custom-switch-indicator"></span>
+          </label>
+          <%= f.label :is_free %>
+          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:is_free).first %></div>
         </div>
       </div>
       <% if @video.new_record? %>
@@ -60,6 +62,7 @@
           <div class="col-md-12">
             <%= f.file_field :file %>
             <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:file).first %></div>
+            <small><%= t("video.size_is_not_more_than", size: @file_size_limit) %></small>
           </div>
         </div>
       <% end %>  

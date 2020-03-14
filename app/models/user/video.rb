@@ -11,6 +11,8 @@ class User::Video < ApplicationRecord
                         required: false
   has_many :time_stamps, class_name: "User::Video::TimeStamp", 
                          foreign_key: :video_id
+  has_many :group_contents, as: :contentable, class_name: "User::Group::Content"
+  has_many :groups, through: :group_contents                       
   
   before_save :set_file_uid, if: :file_url_change_to_be_saved
   before_destroy :destroy_video_on_media_server
@@ -33,16 +35,32 @@ class User::Video < ApplicationRecord
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
-    return none unless user.tutor_subscriptions.any?
-    sql = user.tutor_subscriptions.map do |subscription|
-      "(user_id = #{subscription.tutor_id} AND access_level <= #{subscription.access_level})"
-    end.join(' OR ')
-    where(sql).ready_for_sharing
+    video_category_ids = User::VideoCategory.accessible_for(user).pluck(:id)   
+    video_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
+                                           contentable_type: "User::Video")
+                                    .pluck(:contentable_id)
+    
+    free_videos_sql = if user.tutor_subscriptions.any? 
+      user.tutor_subscriptions.map do |subscription|
+        "(user_videos.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
+      end.join(' OR ')
+    else 
+      "FALSE"
+    end    
+                                                                    
+    left_joins(:category, :owner)
+      .where("user_video_categories.id IN (?) OR user_videos.id IN (?)", 
+              video_category_ids, video_ids)
+      .or(left_joins(:category, :owner).where(free_videos_sql))
+      .ready_for_sharing
+      .order("users.id, user_video_categories.id, user_videos.position, user_videos.title")
   end
   
   def self.find_by_time_stamp_title(title)
-     joins(:time_stamps).
-      where("user_video_time_stamps.title ILIKE ?", "%#{title}%").group("user_videos.id").ordered
+     joins(:time_stamps)
+      .where("user_video_time_stamps.title ILIKE ?", "%#{title}%")
+      .order("users.id, user_video_categories.id, 
+              user_videos.position, user_videos.title")
   end
   
   def self.find_by_category(category_id)
@@ -55,6 +73,11 @@ class User::Video < ApplicationRecord
   def to_param
     id
   end
+  
+  def related_videos
+    return User::Video.none unless category.present?
+    User::Video.find_by_category(category.id).ordered
+  end  
   
   def url
     [app_config.media_server_url, "videos/", self.file_uid].join

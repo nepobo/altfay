@@ -46,6 +46,19 @@
       <div class="col-md-12 mt-3 text-center">
         <%= render "dashboard/shared/video", video: @video, url: @url %>
       </div>
-    </div>    
+    </div>
+    
+    <% if @related_videos.any? %>
+      <br/>
+      <hr>
+      <!--<p><%#= t("video.other_videos_from_category", category: @video.category.full_title) %></p>-->
+      <div class="row" id="videos">
+        <% @related_videos.each do |video| %>
+          <div class="col-sm-3 col-md-2 col-6 <%= video == @video ? 'current' : '' %>">
+            <%= render "video", video: video, hide_category: true %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>  
   </div>  
 </div>
