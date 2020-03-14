@@ -54,6 +54,7 @@ Rails.application.routes.draw do
       get '/:user_uid/edit', to: 'users#edit', as: :edit_user
       patch '/:user_uid/edit', to: 'users#update', as: :update_user
       delete '/:user_uid', to: 'users#destroy', as: :delete_user
+      patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', as: :update_user_time_zone
             
       get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
       post '/:user_uid/account_activations', to: 'account_activations#request_code', 

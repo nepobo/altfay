@@ -4,7 +4,7 @@ class Dashboard::UsersController < DashboardController
   include RecordingsHelper
   include Verifier
 
-  before_action :find_user, only: [:edit, :update, :destroy]
+  before_action :find_user, only: [:edit, :update, :destroy, :update_time_zone]
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in, only: :terms
 
@@ -52,6 +52,15 @@ class Dashboard::UsersController < DashboardController
       end  
     end
   end
+  
+  def update_time_zone
+    if @user.update_attributes(time_zone: user_params[:time_zone])
+      flash[:success] = I18n.t("info_update_success")
+    else
+      flash[:alert] = I18n.t("info_update_error")
+    end
+    redirect_back(fallback_location: dashboard_root_path)  
+  end  
 
   # DELETE /u/:user_uid
   def destroy

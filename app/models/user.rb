@@ -45,6 +45,7 @@ class User < ApplicationRecord
 
   validates :first_name, length: { maximum: 256 }, presence: true
   validates :last_name, length: { maximum: 256 }, presence: true
+  validates :time_zone, presence: true
   validates :phone, presence: true
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
