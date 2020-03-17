@@ -68,6 +68,8 @@ class User < ApplicationRecord
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
+  
+  alias_method :user_videos, :videos
 
   class << self    
     def find_by_phone_number(phone_number)

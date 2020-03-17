@@ -14,7 +14,8 @@ ActiveAdmin.register User do
     column :tutor?
     column :created_at
     actions do |user|
-      item "Конференции", admin_user_meetings_path(user), class: "member_link"  
+      item "Конференции", admin_user_meetings_path(user), class: "member_link"
+      item "Видео", admin_user_user_videos_path(user), class: "member_link"   
     end
   end
   
