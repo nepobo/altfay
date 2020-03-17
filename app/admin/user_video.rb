@@ -6,7 +6,9 @@ ActiveAdmin.register User::Video do
   index do
     id_column
     column :title
-    column :owner
+    column "Category" do |video|
+      video.category.try(:full_title)
+    end  
     actions
   end
   
