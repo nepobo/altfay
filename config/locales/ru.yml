@@ -755,6 +755,7 @@ ru:
     event_attendee: Участник мероприятия
   frontend:
     trainers: Тренеры
+    categories: Категории
     header:
       login: Войти
       registration: Регистрация

@@ -80,6 +80,84 @@
   }
 }
 
+.faq-menu {
+  ul {
+    width: 100%;
+    li {
+      border: 1px solid #eee;
+      transition: background .2s;
+      display: block;
+      padding: 10px;
+      line-height: 18px;
+      background-color: #fff;
+      &.active {
+        background-color: #F7F7F7;
+      }
+      a {
+        color: #283043;  
+        &#current {
+          border-bottom: none;
+          color: #283043;
+        }
+      }
+      &:hover {
+        background-color: #F7F7F7;
+      }
+    }
+  }
+  #current:after {
+    background: none;
+  }
+}
+
+.faq-mobile-menu {
+  li {
+    a[data-toggle='collapse'] {
+      float: right;
+      color: #424e5a;
+    }
+    a[aria-expanded='false'] {
+      i.fa-chevron-down {
+        display: inline-block;
+      }
+      i.fa-chevron-up {
+        display: none;
+      }
+    }
+    a[aria-expanded='true'] {
+      i.fa-chevron-down {
+        display: none;
+      }
+      i.fa-chevron-up {
+        display: inline-block;
+      }
+    }
+    &.level1 {
+      padding-left: 30px;
+    }
+    &.level2 {
+      padding-left: 60px;
+    }
+  }
+}
+
+.sf-vertical.sf-arrows a.sf-with-ul::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0px;
+  margin-top: -3px;
+  margin-left: 10px;
+  height: 0;
+  width: 0;
+  border: solid #283043;
+  border-width: 0 3px 3px 0;
+  display: inline-block;
+  padding: 3px;
+  transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+}
+
 @media screen and (max-width: 991px) { 
   .slogan-content .col-md-7 {
     text-align: center;

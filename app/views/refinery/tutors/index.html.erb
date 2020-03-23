@@ -14,7 +14,7 @@
           <div class="sidebar col-lg-4 col-md-4 col-sm-4 col-xs-12">                           
               <!-- Category Widget Start -->
               <div class="widget category">
-                  <h3 class="title">Категории</h3>
+                  <h3 class="title"><%= t("frontend.categories") %></h3>
                   <ul class="category-list slide">
                     <% Occupation.all.each do |occupation| %>
                       <li><%= link_to occupation.title, refinery_occupation_path(occupation) %></li>
