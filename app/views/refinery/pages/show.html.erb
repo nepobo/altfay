@@ -1,13 +1,5 @@
-<% content_for :breadcrumbs_page_title, @page.menu_title || @page.title %>
+<% content_for :breadcrumbs_page_title, find_page_title(@page) %>
 
-<% content_for :breadcrumbs do %>
-  <ul>
-    <li><%= link_to t('frontend.main_page_title'), refinery.root_path %></li>
-    <% @page.ancestors.collect do |p| %>
-      <li><%= link_to (p.menu_title || p.title), p.url %></li>
-    <% end %>
-    <li><%= @page.menu_title || @page.title %></li>
-  </ul>
-<% end %>
+<%= render "/refinery/pages/shared/breadcrumbs" %>
 
-<%= render '/refinery/content_page' %>
+<%= render "/refinery/content_page" %>
