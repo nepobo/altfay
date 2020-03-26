@@ -24,5 +24,11 @@ module FrontendHelper
       buffer
     end  
   end
+  
+  def footer_content
+    page = Refinery::Page.where(title: "footer").first
+    return nil unless page
+    page.content_for :body
+  end  
 
 end  
