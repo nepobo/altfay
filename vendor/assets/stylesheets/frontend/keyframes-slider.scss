@@ -60,9 +60,9 @@
     background-position: 50%;
     z-index: 0;
     opacity: 0;
-    -webkit-animation: fade-out 12s infinite both;
-    -moz-animation: fade-out 12s infinite both;
-    animation: fade-out 12s infinite both; }
+    -webkit-animation: fade-out 24s infinite both;
+    -moz-animation: fade-out 24s infinite both;
+    animation: fade-out 24s infinite both; }
     /*background-image: asset-url("frontend/keyframes-slider/picture1"); }
     @media (min-width: 58em) {
       .sect-banner ul.kf-slider li {
@@ -83,6 +83,18 @@
     /*@media (min-width: 58em) {
       .sect-banner ul.kf-slider li:nth-child(3) {
         background-image: asset-url("frontend/keyframes-slider/picture3"); } } */
+  .sect-banner ul.kf-slider li:nth-child(4) {
+    -webkit-animation-delay: 12s;
+    -moz-animation-delay: 12s;
+    animation-delay: 12s; }
+  .sect-banner ul.kf-slider li:nth-child(5) {
+    -webkit-animation-delay: 16s;
+    -moz-animation-delay: 16s;
+    animation-delay: 16s; }
+  .sect-banner ul.kf-slider li:nth-child(6) {
+    -webkit-animation-delay: 20s;
+    -moz-animation-delay: 20s;
+    animation-delay: 20s; }
   .sect-banner .banner-bg {
     height: 100% !important;
     width: 100%;
@@ -136,66 +148,3 @@
     opacity: 1; }
   66% {
     opacity: 0; } }
-/*----------------------------------------------   
---Keyframes Slider - Sm
------------------------------------------------  */
-/*
-@-webkit-keyframes slider-sm {
-  0% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
-  33% {
-    background-image: asset-url("frontend/keyframes-slider/picture2"); }
-  66% {
-    background-image: asset-url("frontend/keyframes-slider/picture3"); }
-  100% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); } }
-@-moz-keyframes slider-sm {
-  0% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
-  33% {
-    background-image: asset-url("frontend/keyframes-slider/picture2"); }
-  66% {
-    background-image: asset-url("frontend/keyframes-slider/picture3"); }
-  100% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); } }
-@keyframes slider-sm {
-  0% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
-  33% {
-    background-image: asset-url("frontend/keyframes-slider/picture2"); }
-  66% {
-    background-image: asset-url("frontend/keyframes-slider/picture3"); }
-  100% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); } }
-/*----------------------------------------------   
---Keyframes Slider - Lg
------------------------------------------------  */
-/*
-@-webkit-keyframes slider-lg {
-  0% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
-  33% {
-    background-image: asset-url("frontend/keyframes-slider/picture2"); }
-  66% {
-    background-image: asset-url("frontend/keyframes-slider/picture3"); }
-  100% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); } }
-@-moz-keyframes slider-lg {
-  0% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
-  33% {
-    background-image: asset-url("frontend/keyframes-slider/picture2"); }
-  66% {
-    background-image: asset-url("frontend/keyframes-slider/picture3"); }
-  100% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); } }
-@keyframes slider-lg {
-  0% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); }
-  33% {
-    background-image: asset-url("frontend/keyframes-slider/picture2"); }
-  66% {
-    background-image: asset-url("frontend/keyframes-slider/picture3"); }
-  100% {
-    background-image: asset-url("frontend/keyframes-slider/picture1"); } }
-*/
