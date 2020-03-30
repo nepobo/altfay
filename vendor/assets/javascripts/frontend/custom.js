@@ -18,7 +18,7 @@ function initSmoothScrolling(container,animation){
 
   // count slides to determine animation speed
   var slidesNumber = $('>div>div', container).length;
-  var speed = slidesNumber*12;
+  var speed = slidesNumber*25;
   
 // append the tail	
   $('>div>div',container).slice(0,slidesVisible).clone().appendTo($('>div',container));	
