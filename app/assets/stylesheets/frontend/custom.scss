@@ -171,4 +171,27 @@
       float: none !important;
     }
   }
-} 
+}
+
+.slider-block {
+  overflow: hidden;
+  width: 100%;
+  height: 350px;
+  background: #fff;
+  
+  .animation {
+    width: auto;
+    font-size: 0px;
+    height: 350px;
+    
+    div {
+      display: inline-block;
+      width: auto;
+      float: none;
+      img {
+        height: 350px;
+        width: auto;
+      }
+    }  
+  }
+}
