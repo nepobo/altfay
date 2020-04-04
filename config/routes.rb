@@ -200,7 +200,7 @@ Rails.application.routes.draw do
       get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
       get "videos", to: "personal_pages#videos", as: "refinery_personal_page_videos"
       get "videos/:id", to: "personal_pages#video", as: "refinery_personal_page_video"
-      get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
+      #get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
     end  
   end 
 end
