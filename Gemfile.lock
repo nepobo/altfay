@@ -697,6 +697,7 @@ DEPENDENCIES
   factory_bot_rails
   faker
   file_validators
+  filters_spam (~> 0.4)
   font-awesome-rails
   friendly_id (~> 5.2.4)
   health_check

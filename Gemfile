@@ -172,6 +172,8 @@ gem 'random_password'
 
 gem 'ancestry'
 
+gem 'filters_spam', '~> 0.4'
+
 # Refinery CMS
 gem 'refinerycms', '~> 4.0'
 # Optionally, specify additional Refinery CMS Extensions here:
