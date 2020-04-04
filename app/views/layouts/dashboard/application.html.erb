@@ -79,7 +79,9 @@
     </div>
     
     <%= render "dashboard/shared/modals/become_tutor_modal" %>
-    <%= render "dashboard/shared/modals/update_time_zone_modal" if current_user && current_user.time_zone == "UTC" %>
+    <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
+      <%= render "dashboard/shared/modals/update_time_zone_modal" %>
+    <% end %>
     <%= yield :footer_javascripts %>
   </body>
 </html>
