@@ -195,3 +195,14 @@
     }  
   }
 }
+
+.product-block {
+  @media screen and (max-width: 767px) { 
+    .flip img {
+      display: inline-block;
+    }
+    .product-meta {
+      text-align: center;
+    }
+  }  
+}

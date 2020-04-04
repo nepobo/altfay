@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200305151833) do
+ActiveRecord::Schema.define(version: 20200404120909) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -39,6 +39,14 @@ ActiveRecord::Schema.define(version: 20200305151833) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["type"], name: "index_ckeditor_assets_on_type"
+  end
+
+  create_table "companies", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.string "content_page_slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -500,7 +508,7 @@ ActiveRecord::Schema.define(version: 20200305151833) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.integer "user_id"
+    t.string "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -625,8 +633,8 @@ ActiveRecord::Schema.define(version: 20200305151833) do
     t.string "file_uid"
     t.integer "status", default: 0
     t.integer "video_category_id"
-    t.boolean "is_free", default: false
     t.integer "position", default: 0
+    t.boolean "is_free", default: false
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 
@@ -659,11 +667,11 @@ ActiveRecord::Schema.define(version: 20200305151833) do
     t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
     t.integer "meeting_id"
-    t.string "slug"
+    t.integer "company_id"
+    t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
-    t.index ["slug"], name: "index_users_on_slug", unique: true
   end
 
   create_table "users_roles", id: false, force: :cascade do |t|

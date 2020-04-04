@@ -33,10 +33,11 @@ class User < ApplicationRecord
   has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
   has_many :groups, class_name: "User::Group", dependent: :destroy
   has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
-  has_many :tutor_groups, through: :group_memberships, source: :group                                 
+  has_many :tutor_groups, through: :group_memberships, source: :group                               
   has_and_belongs_to_many :occupations
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
+  belongs_to :company, required: false
   
   after_create :set_phone_e164
   before_save { email.try(:downcase!) }
