@@ -22,7 +22,7 @@
         <%= pupil.email %>
       </td>
       <td class="text-left">
-        <%= pupil.tutor_groups.pluck(:name).join(", ") %> 
+        <%= groups_list_for(pupil, current_user) %> 
       </td>
       <td class="text-right">
         <%= link_to t("destroy"), dashboard_subscription_path(subscription), method: :delete, data: { confirm: t("subscription.destroy_confirm_text", name: subscription.pupil.full_name) }, class: "btn btn-sm btn-danger"  %>
