@@ -147,7 +147,13 @@ body.login .wrapper {
 }
 
 #content {
+  &.full-width {
+    width: 100% !important;
+  }
   width: 100%;
+  //@media (min-width: 769px) and (max-width: 910px) {
+  //  width: 80%;
+  //}
 }
 
 #sidebar {
@@ -207,7 +213,7 @@ body.login .wrapper {
     margin-left: -250px;
   }
   
-  &.active {
+  &.hidden {
     margin-left: -250px;
     @media (max-width: 768px) {
       margin-left: 0;

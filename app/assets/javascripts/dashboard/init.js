@@ -11,7 +11,10 @@ $(document).on('turbolinks:load', function(){
   $('#sidebar-menu').metisMenu();
   
   $('#sidebarCollapse').on('click', function () {
-      $('#sidebar').toggleClass('active');
+    var sidebar = $('#sidebar');
+    var content = $('#content');
+    sidebar.toggleClass('hidden');
+    content.toggleClass('full-width');
   });
   
   $('.sortable').sortable({
