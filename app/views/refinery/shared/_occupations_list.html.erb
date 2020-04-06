@@ -1,0 +1,14 @@
+<ul class="sf-menu sf-vertical">
+  <% occupations.each do |occupation| %>
+    <li>
+      <%= link_to occupation.title, refinery_occupation_path(occupation) %>
+      <% if occupation.children.any? %>
+        <ul>
+          <% occupation.children.each do |child| %>
+            <li><%= link_to child.title, refinery_occupation_path(child) %></li>
+          <% end %>
+        </ul>  
+      <% end %>
+    </li>
+  <% end %>  
+</ul>

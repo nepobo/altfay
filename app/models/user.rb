@@ -77,6 +77,14 @@ class User < ApplicationRecord
       cphone = Phonelib.parse(phone_number)
       return nil unless cphone.valid?
       User.find_by(phone_e164: cphone.e164)
+    end
+    
+    def with_occupation(occupation)
+      occupation_ids = [occupation.id] + occupation.children.pluck(:id)
+      joins(:page, :occupations)
+        .where("user_personal_pages.published IS TRUE")
+        .where("occupations.id IN (?)", occupation_ids)
+        .uniq
     end  
   end
   

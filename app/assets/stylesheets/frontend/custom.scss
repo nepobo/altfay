@@ -84,17 +84,17 @@ form.reply {
   ul {
     width: 100%;
     li {
-      border: 1px solid #eee;
+      border-bottom: 1px solid #eee;
       transition: background .2s;
       display: block;
-      padding: 10px;
+      padding: 10px 10px 10px 0px;
       line-height: 18px;
       background-color: #fff;
       &.active {
         background-color: #F7F7F7;
       }
       a {
-        color: #283043;  
+        color: #2eaef0;  
         &#current {
           border-bottom: none;
           color: #283043;
@@ -111,10 +111,17 @@ form.reply {
 }
 
 .faq-mobile-menu {
+  ul.ul-no-border{
+    box-shadow: none;
+    li {
+      border: none;
+      padding: 5px 15px;
+    }
+  }
   li {
     a[data-toggle='collapse'] {
       float: right;
-      color: #424e5a;
+      color: #2eaef0;
     }
     a[aria-expanded='false'] {
       i.fa-chevron-down {
@@ -145,13 +152,14 @@ form.reply {
   content: "";
   position: absolute;
   top: 50%;
-  right: 0px;
   margin-top: -3px;
   margin-left: 10px;
+  //right: 0;
   height: 0;
   width: 0;
-  border: solid #283043;
-  border-width: 0 3px 3px 0;
+  color: #2eaef0;
+  border: solid #2eaef0;
+  border-width: 0 2px 2px 0;
   display: inline-block;
   padding: 3px;
   transform: rotate(-45deg);

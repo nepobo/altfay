@@ -35,11 +35,10 @@ Refinery::Pages::MenuPresenter.class_eval do
   
   def render_menu_item_link(menu_item)
     link_title = menu_item.title.html_safe
-    item_css = menu_item.has_children? ? "with-ul" : ""
     if selected_item?(menu_item)
-      link_to(link_title, context.refinery.url_for(menu_item.url), class: item_css, id: "current" )
+      link_to(link_title, context.refinery.url_for(menu_item.url), id: "current" )
     else 
-      link_to(link_title, context.refinery.url_for(menu_item.url), class: item_css )
+      link_to(link_title, context.refinery.url_for(menu_item.url))
     end  
   end
 end  

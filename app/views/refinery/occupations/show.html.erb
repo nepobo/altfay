@@ -12,18 +12,17 @@
   <div class="container">
       <div class="row">
           <!-- Sidebar Start --> 
-          <div class="sidebar col-lg-4 col-md-4 col-sm-4 col-xs-12">                           
-              <!-- Category Widget Start -->
-              <div class="widget category">
-                  <h3 class="title">Категории</h3>
-                  <ul class="category-list slide">
-                    <% Occupation.all.each do |occupation| %>
-                      <li><%= link_to occupation.title, refinery_occupation_path(occupation), class: occupation == @occupation ? "active" : "" %></li>
-                    <% end %>  
-                  </ul>                                    
-              </div>
-              <!-- /Category Widget End -->
-
+          <div class="sidebar col-lg-3 col-md-4 col-sm-4 col-xs-12">                           
+            <!-- Category Widget Start -->
+            <div class="widget faq-menu hidden-sm hidden-xs">
+                <h3 class="title"><%= t("frontend.categories") %></h3>
+                <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
+            </div>
+            <div class="faq-mobile-menu hidden-md hidden-lg">
+                <h3 class="title"><%= t("frontend.categories") %></h3>
+                <%= render "refinery/shared/occupations_mobile_list", occupations: @occupations %> 
+            </div> 
+            <!-- /Category Widget End -->
           </div>
           <!-- /Sidebar End --> 
           <!-- Products Start-->
