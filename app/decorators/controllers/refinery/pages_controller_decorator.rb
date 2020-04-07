@@ -1,12 +1,12 @@
 Refinery::PagesController.class_eval do
 
-  #before_action :check_personal_page, only: :home
+  before_action :detect_company, only: :show
 
   protected
 
-    #def find_personal_pages
-    #  return unless @page.view_template == "trainers"
-    #  @personal_pages = User::PersonalPage.all 
-    #end
-
+    def detect_company
+      return unless @page
+      slugs = [@page.slug, @page.parent&.slug].compact
+      @current_company = Company.where(content_page_slug: slugs).first
+    end
 end

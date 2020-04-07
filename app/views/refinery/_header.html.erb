@@ -22,7 +22,12 @@
     <!-- Logo -->
     <div class="logo pull-left">
         <h1>
-          <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false) %>
+          <% if @current_company &&
+            (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first) %>
+            <%= link_to @current_company.name, company_root_page.url %>
+          <% else %>
+            <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false) %>
+          <% end %>  
         </h1>
     </div>
     <!-- /Logo -->
@@ -53,6 +58,15 @@
           </li>
         </ul>
       </nav>
+    <% elsif @current_company.present? &&
+            (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first)
+    %>
+      <%=
+        pages = Refinery::Menu.new company_root_page.descendants.fast_menu
+        main_menu = Refinery::Pages::MenuPresenter.new(pages, self)
+        main_menu.menu_role = 'navigation'
+        main_menu.to_html
+      %>
     <% else %>
       <nav class="collapse navbar-collapse menu registrations-links">
         <ul class="nav navbar-nav sf-menu">

@@ -29,6 +29,5 @@ module FrontendHelper
     page = Refinery::Page.where(title: "footer").first
     return nil unless page
     page.content_for :body
-  end  
-
-end  
+  end
+end

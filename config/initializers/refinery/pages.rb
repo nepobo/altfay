@@ -48,16 +48,16 @@ Refinery::Pages.configure do |config|
   # Set this to true to fully expand the page hierarchy in the admin
   # config.auto_expand_admin_tree = true
 
-  # config.layout_template_whitelist = ["application"]
+  config.layout_template_whitelist = ["application", "organization"]
 
-  # config.use_layout_templates = false
+  config.use_layout_templates = true
 
   # Use these if you want to use layout or view templates whose filenames do not match the default pattern
   # For more information on the patterns see Dir.glob (http://ruby-doc.org/core-2.2.0/Dir.html#method-c-glob)
   # example: for .erb, .html and .rb view templates use
   #         config.view_templates_pattern = 'app', 'views', '{pages,refinery/pages}', '*.{erb,html,rb}'
 
-  config.layout_templates_pattern = 'app', 'views', '{layouts,refinery/layouts}', '*html*'
+  # config.layout_templates_pattern = 'app', 'views', '{layouts,refinery/layouts}', '*html*'
   # config.view_templates_pattern = 'app', 'views', '{pages,refinery/pages}', '*html*'
 
   # config.page_title = {:chain_page_title=>false, :ancestors=>{:separator=>" | ", :class=>"ancestors", :tag=>"span"}, :page_title=>{:class=>nil, :tag=>nil, :wrap_if_not_chained=>false}}

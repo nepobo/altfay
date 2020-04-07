@@ -2,16 +2,14 @@
 
 <%= render "/refinery/pages/shared/breadcrumbs" %>
 
-<% company = Company.find_by_content_page_slug @page.slug %>
-
 <div class="container">
   <%= render "/refinery/content_page" %>
   
-  <% if company.users.any? %>
+  <% if @current_company&.users.any? %>
     <div class="product-grid">
         <div class="products-block">
             <div class="row product-items">
-                <% company.users.each do |user| %>
+                <% @current_company&.users.each do |user| %>
                   <%= render "refinery/tutors/tutor", tutor: user, grid_classes: "col-lg-3 col-md-4 col-sm-4 col-xs-12" %>
                 <% end %>
             </div>
