@@ -13,6 +13,7 @@ class User < ApplicationRecord
   
   has_one :page, class_name: "User::PersonalPage", dependent: :destroy
   has_one :profile, class_name: "TutorProfile", dependent: :destroy
+  has_one :curated_company, class_name: "Company", dependent: :nullify
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
@@ -124,6 +125,10 @@ class User < ApplicationRecord
   def pupil? 
     has_role? :pupil
   end
+  
+  def company_admin?
+    curated_company.present?
+  end  
   
   def name
     self.first_name
