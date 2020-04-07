@@ -119,6 +119,12 @@ Rails.application.routes.draw do
       end  
     end
     
+    resources :companies do 
+      scope module: 'companies' do
+        resources :subscriptions, only: [:index, :destroy]
+      end  
+    end  
+    
     resources :subscriptions, only: [:index, :destroy] do 
       member do
         put :update_access_level, as: :update_access_level
