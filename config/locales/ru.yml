@@ -138,7 +138,6 @@ ru:
     change_schedule: Изменить расписание      
   bigbluebutton: BigBlueButton
   altfay: Altfay
-  dashboard: Панель управления
   download: Скачать
   created: Дата создания
   _yes: Да
@@ -210,11 +209,22 @@ ru:
     email: Email
     submit: Отправить
   dashboard:
+    dashboard: Панель управления
     change_interface_to: Изменить интерфейс на %{user_interface}
     default: стандартный
-    admin: администратора   
+    admin: администратора
+    companies:
+      employees:
+        index:
+          title: Сотрудники
+        list:  
+          no_employees: Cотрудники не найдены
+          no_employees_found: Сотрудники по имени `%{search}` не найдены
   go_back: Вернуться
   greenlight: Greenlight
+  sidebar:
+    employees: Сотрудники
+    subscribers: Подписчики
   header:
     create_room: Создать комнату
     dropdown:
