@@ -1,12 +1,17 @@
+<li>
+  <%= active_link_to dashboard_meetings_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+    <i class="fe fe-grid"></i> <%= t("header.dropdown.meetings") %>
+  <% end %>
+</li>
 <% if policy(Company::Subscription).index? %>
   <li>
     <%= active_link_to dashboard_company_subscriptions_path(current_user.curated_company), class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
       <i class="fe fe-users"></i> <%= t("sidebar.subscribers") %>
     <% end %>
   </li>
-  <li>
-    <%= active_link_to dashboard_company_employees_path(current_user.curated_company), class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-users"></i> <%= t("sidebar.employees") %>
-    <% end %>
-  </li>
 <% end %> 
+<li>
+  <%= active_link_to dashboard_company_employees_path(current_user.curated_company), class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+    <i class="fe fe-users"></i> <%= t("sidebar.employees") %>
+  <% end %>
+</li>

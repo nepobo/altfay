@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200408071508) do
+ActiveRecord::Schema.define(version: 20200408153151) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -121,6 +121,7 @@ ActiveRecord::Schema.define(version: 20200408071508) do
     t.string "attendee_pw"
     t.boolean "default"
     t.text "recurring"
+    t.integer "creator_id"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
     t.index ["uid"], name: "index_meetings_on_uid"

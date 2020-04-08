@@ -33,7 +33,9 @@
           <% elsif @mode == "month" %>
             <%= render "month_calendar", events: @calendar_events %>
           <% else %>
-            <p><strong><%= t("meeting.time_zone_warning_text_html", zone: ActiveSupport::TimeZone[current_user.time_zone], link: link_to(t("change"), dashboard_edit_user_path(current_user))) %></strong></p>
+            <% unless current_user.company_admin? && current_user.interface_admin? %>
+              <p><strong><%= t("meeting.time_zone_warning_text_html", zone: ActiveSupport::TimeZone[current_user.time_zone], link: link_to(t("change"), dashboard_edit_user_path(current_user))) %></strong></p>
+            <% end %>
             <%= render "today_calendar", events: @calendar_events %>
           <% end %>  
         </div>

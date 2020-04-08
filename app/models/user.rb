@@ -92,6 +92,15 @@ class User < ApplicationRecord
     end  
   end
   
+  def group_members
+    User.joins(:group_memberships)
+        .where(user_group_members: {group_id: groups.pluck(:id)})
+  end
+  
+  def attended_meetings
+    meeting_attendees.map(&:meeting).uniq
+  end  
+  
   def subscription_meetings
     Meeting.left_outer_joins(:participants)
      .owned_by(tutors.pluck(:id))
@@ -103,16 +112,22 @@ class User < ApplicationRecord
      .uniq
   end
   
-  def group_members
-    User.joins(:group_memberships)
-        .where(user_group_members: {group_id: groups.pluck(:id)})
-  end
-  
-  def attended_meetings
-    meeting_attendees.map(&:meeting).uniq
+  def company_meetings
+    return Meeting.none unless curated_company.present?
+    tutor_ids = curated_company.users.pluck(:id)
+    company_pupil_ids = curated_company.pupils.pluck(:id)
+    Meeting.left_outer_joins(:participants)
+     .owned_by(tutor_ids)
+     .where("meeting_participants.user_id IN (?)", company_pupil_ids)
+     .or(Meeting.left_outer_joins(:participants)
+                .owned_by(tutor_ids)
+                .where("public IS TRUE"))          
+     .ordered
+     .uniq
   end  
   
   def accessible_meetings
+    return company_meetings if company_admin? && interface_admin?
     meetings + subscription_meetings       
   end  
   
@@ -130,6 +145,11 @@ class User < ApplicationRecord
   
   def company_admin?
     curated_company.present?
+  end
+  
+  def curated_company_employees
+    return User.none unless curated_company
+    curated_company.users.ordered 
   end  
   
   def name
@@ -143,8 +163,8 @@ class User < ApplicationRecord
   def change_interface
     self.interface = interface_default? ? "admin" : "default"
     save
-  end  
-  
+  end 
+    
   def authored_recordings
     return [] unless tutor?
     rec_list = get_recordings(meetings)

@@ -2,8 +2,11 @@
 
 class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
+  include ApplicationHelper
 
   before_action :find_meeting, except: [:index, :create, :new]
+  before_action :init_participants, only: [:new, :edit, :create]
+  before_action :init_company_employees, only: [:new, :edit, :create]
   #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
   breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
   
@@ -17,13 +20,13 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def new
-    @meeting = current_user.meetings.new(public: true)
+    @meeting = Meeting.new(public: !company_admin_interface?)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
   end  
   
   def create
-    @meeting = current_user.meetings.new(meeting_params)
+    @meeting = Meeting.new(meeting_params)
     authorize @meeting, :create?
     #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
 
@@ -163,9 +166,26 @@ class Dashboard::MeetingsController < DashboardController
 
     def meeting_params
       params.require(:meeting).permit(:name, :description, :start_time, 
-                                      :time_zone, :public, :recurring, 
+                                      :time_zone, :public, :recurring,
+                                      :user_id, :creator_id,
                                       meeting_participants: [])
     end
+    
+    def init_participants
+      @participants = if company_admin_interface?
+        current_user.curated_company.pupils.ordered
+      else 
+        current_user.pupils.ordered
+      end  
+    end
+    
+    def init_company_employees
+      @employees = if company_admin_interface?
+        current_user.curated_company.users.ordered
+      else 
+        User.none
+      end    
+    end  
 
     def find_meeting
       @meeting = Meeting.find_by!(uid: params[:meeting_uid])

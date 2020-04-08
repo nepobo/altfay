@@ -12,6 +12,7 @@ class Meeting < ApplicationRecord
   serialize :recurring, Hash
       
   belongs_to :owner, class_name: "User", foreign_key: :user_id
+  belongs_to :creator, class_name: "User", required: false
   has_many :participants, class_name: "Meeting::Participant", dependent: :destroy
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
@@ -22,6 +23,7 @@ class Meeting < ApplicationRecord
   before_destroy :delete_all_recordings
 
   validates :name, presence: true
+  validate :check_participants, if: -> {!self.public}
   
   scope :upcoming, -> { where("start_time >= ?", Time.current) }
   scope :previous, -> { where("start_time < ?", Time.current) }
@@ -194,8 +196,16 @@ class Meeting < ApplicationRecord
   def accessible_for?(user)
     return true if user == owner
     return true if public_meeting?
+    return true if user.company_admin? && 
+                     user.curated_company_employees.include?(owner)
     participants.where(user_id: user.id).present?
-  end  
+  end
+  
+  #def can_be_edited_by?(user)
+  #  return true if user == owner
+  #  return true if user.company_admin? && 
+  #                   user.curated_company_employees.include?(owner)
+  #end
     
   private
   
@@ -228,5 +238,11 @@ class Meeting < ApplicationRecord
   def update_participants
     participants.destroy_all
     add_participants
+  end  
+  
+  def check_participants
+    if @meeting_participant_ids.blank?
+      errors.add(:participant_ids, :blank)
+    end  
   end   
 end  

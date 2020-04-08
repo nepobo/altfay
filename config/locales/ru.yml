@@ -67,6 +67,7 @@ ru:
         description: Описание
         start_time: Время начала
         recurring: Расписание
+        user_id: Тренер
       group: 
         name: Название
         description: Описание  
@@ -121,6 +122,7 @@ ru:
         start_time: Время начала
         time_zone: Часовой пояс
         recurring: Расписание
+        participant_ids: Участники
       group: 
         name: Название
         description: Описание  
