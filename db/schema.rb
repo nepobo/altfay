@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200407122154) do
+ActiveRecord::Schema.define(version: 20200408071508) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -678,6 +678,7 @@ ActiveRecord::Schema.define(version: 20200407122154) do
     t.string "time_zone", default: "UTC"
     t.integer "meeting_id"
     t.integer "company_id"
+    t.integer "interface", default: 0
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true

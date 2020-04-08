@@ -4,7 +4,8 @@ class Dashboard::UsersController < DashboardController
   include RecordingsHelper
   include Verifier
 
-  before_action :find_user, only: [:edit, :update, :destroy, :update_time_zone]
+  before_action :find_user, only: [:edit, :update, :destroy, 
+                                   :update_time_zone, :change_interface]
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in, only: :terms
 
@@ -82,6 +83,11 @@ class Dashboard::UsersController < DashboardController
     
     render layout: "login"
   end
+  
+  def change_interface
+    current_user.change_interface
+    redirect_back(fallback_location: dashboard_root_path) 
+  end  
 
   private
 

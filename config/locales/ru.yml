@@ -209,6 +209,10 @@ ru:
     subtitle: Забыли пароль
     email: Email
     submit: Отправить
+  dashboard:
+    change_interface_to: Изменить интерфейс на %{user_interface}
+    default: стандартный
+    admin: администратора   
   go_back: Вернуться
   greenlight: Greenlight
   header:

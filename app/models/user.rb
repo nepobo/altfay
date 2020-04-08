@@ -11,6 +11,8 @@ class User < ApplicationRecord
 
   attr_accessor :reset_token
   
+  enum interface: [ :default, :admin ], _prefix: :interface
+  
   has_one :page, class_name: "User::PersonalPage", dependent: :destroy
   has_one :profile, class_name: "TutorProfile", dependent: :destroy
   has_one :curated_company, class_name: "Company", dependent: :nullify
@@ -137,6 +139,11 @@ class User < ApplicationRecord
   def full_name
     [self.first_name, self.last_name].join(' ')
   end
+  
+  def change_interface
+    self.interface = interface_default? ? "admin" : "default"
+    save
+  end  
   
   def authored_recordings
     return [] unless tutor?

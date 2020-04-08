@@ -201,3 +201,12 @@ a[aria-expanded=false], button[aria-expanded=false] {
     color: #d35400;
   }
 }
+
+.interface-btn {
+  text-align: center;
+  padding: 10px 5px 0px 5px;
+  .btn {
+    //color: #fff;
+    //border-color: #fff;
+  }
+}
