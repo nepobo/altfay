@@ -173,7 +173,7 @@ class Dashboard::MeetingsController < DashboardController
     
     def init_possible_participants
       @possible_participants = if company_admin_interface?
-        current_user.curated_company.pupils.ordered
+        current_user.curated_company.users_and_pupils.ordered
       else 
         current_user.pupils.ordered
       end  

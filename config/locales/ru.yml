@@ -293,7 +293,7 @@ ru:
       meeting_time: Дата конференции
       link: Ссылка
       new_meeting_email:
-        subject: Вы добавлены на конференцию `%{name}`  
+        subject: Вы приглашены на конференцию `%{name}`  
       meeting_updated_email:
         subject: Время конференции `%{name}` было изменено 
       meeting_canceled_email:

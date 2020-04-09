@@ -219,7 +219,7 @@ class Meeting < ApplicationRecord
   private
   
   def need_to_send_updated_notification
-    !new_record? && saved_change_to_start_time?
+    @start_time_changed
   end  
   
   def need_participants_validation
@@ -240,8 +240,8 @@ class Meeting < ApplicationRecord
   end
   
   def set_start_time
-    self.time_zone = owner.time_zone #if time_zone.blank?
-    #time_with_zone = ActiveSupport::TimeZone[self.time_zone].parse(self.start_time.to_s)
+    @start_time_changed = !new_record? && start_time_changed?
+    self.time_zone = owner.time_zone
     self.start_time = Time.zone.local_to_utc(self.start_time)
   end  
   
