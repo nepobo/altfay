@@ -5,9 +5,9 @@ $(document).on('turbolinks:load', function(){
   if(controller == "dashboard/meetings") {
     $("input#meeting_public").on("click", function(){
       if($(this).prop("checked") == true) {
-        $("select#meeting_meeting_participants").closest("div.row").hide();
+        $("select#meeting_participant_ids_").closest("div.row").hide();
       } else {
-        $("select#meeting_meeting_participants").closest("div.row").show();
+        $("select#meeting_participant_ids_").closest("div.row").show();
       }
     })
   }

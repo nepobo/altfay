@@ -7,23 +7,23 @@ class Meeting < ApplicationRecord
   
   META_LISTED = "gl-listed"
   
-  attr_accessor :meeting_participants, :orig_start_time
+  attr_accessor :orig_start_time
   
   serialize :recurring, Hash
       
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   belongs_to :creator, class_name: "User", required: false
-  has_many :participants, class_name: "Meeting::Participant", dependent: :destroy
+  has_many :meeting_participants, class_name: "Meeting::Participant", dependent: :destroy
+  has_many :participants, through: :meeting_participants, source: :user
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
   before_create :setup
   before_save :set_start_time
-  after_create :add_participants#, unless: :public_meeting?
-  after_update :update_participants, unless: :public_meeting?
   before_destroy :delete_all_recordings
+  after_create :check_subscriptions, if: -> {!self.public}
 
   validates :name, presence: true
-  validate :check_participants, if: -> {!self.public}
+  validates :participant_ids, presence: true, if: -> {!self.public}
   
   scope :upcoming, -> { where("start_time >= ?", Time.current) }
   scope :previous, -> { where("start_time < ?", Time.current) }
@@ -72,7 +72,12 @@ class Meeting < ApplicationRecord
     
   def owned_by?(user)
     return false if user.nil?
-    owner == user 
+    owner == user
+  end
+  
+  def can_managed_by?(user)
+    return false if user.nil?
+    [owner, creator].include?(user)
   end
   
   def running?
@@ -182,11 +187,7 @@ class Meeting < ApplicationRecord
   def public_meeting?
     self.public?
   end  
-  
-  def meeting_participants=(ids)
-    @meeting_participant_ids = ids  
-  end  
-  
+    
   def add_attendee(user)
     return false if user == owner
     return false if attendees.include?(user)
@@ -198,7 +199,7 @@ class Meeting < ApplicationRecord
     return true if public_meeting?
     return true if user.company_admin? && 
                      user.curated_company_employees.include?(owner)
-    participants.where(user_id: user.id).present?
+    participants.where(id: user.id).present?
   end
   
   #def can_be_edited_by?(user)
@@ -229,20 +230,11 @@ class Meeting < ApplicationRecord
     delete_recording(record_ids) unless record_ids.empty?
   end
   
-  def add_participants
-    (@meeting_participant_ids || []).each do |p_id|
-      participants.create(user_id: p_id)
+  def check_subscriptions
+    return unless participants.any?
+    participants_without_subscription = participants.where.not(id: owner.pupils.pluck(:id))
+    participants_without_subscription.each do |p|
+      owner.pupil_subscriptions.create(user_id: p.id)
     end  
-  end
-  
-  def update_participants
-    participants.destroy_all
-    add_participants
-  end  
-  
-  def check_participants
-    if @meeting_participant_ids.blank?
-      errors.add(:participant_ids, :blank)
-    end  
-  end   
+  end    
 end  

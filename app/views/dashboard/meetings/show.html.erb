@@ -9,7 +9,9 @@
       <% if @is_running %>
         <%= button_to t("join"), join_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
       <% else %>
-        <%= button_to t("start"), start_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
+        <% if @meeting.owned_by?(current_user) %>
+          <%= button_to t("start"), start_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
+        <% end %>  
       <% end %>
     </div>  
   </div>

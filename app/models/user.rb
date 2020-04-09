@@ -102,10 +102,10 @@ class User < ApplicationRecord
   end  
   
   def subscription_meetings
-    Meeting.left_outer_joins(:participants)
+    Meeting.left_outer_joins(:meeting_participants)
      .owned_by(tutors.pluck(:id))
      .where("meeting_participants.user_id = ?", self.id)
-     .or(Meeting.left_outer_joins(:participants)
+     .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutors.pluck(:id))
                 .where("public IS TRUE"))          
      .ordered
@@ -116,10 +116,10 @@ class User < ApplicationRecord
     return Meeting.none unless curated_company.present?
     tutor_ids = curated_company.users.pluck(:id)
     company_pupil_ids = curated_company.pupils.pluck(:id)
-    Meeting.left_outer_joins(:participants)
+    Meeting.left_outer_joins(:meeting_participants)
      .owned_by(tutor_ids)
      .where("meeting_participants.user_id IN (?)", company_pupil_ids)
-     .or(Meeting.left_outer_joins(:participants)
+     .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutor_ids)
                 .where("public IS TRUE"))          
      .ordered

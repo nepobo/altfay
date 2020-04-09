@@ -5,7 +5,7 @@ class Dashboard::MeetingsController < DashboardController
   include ApplicationHelper
 
   before_action :find_meeting, except: [:index, :create, :new]
-  before_action :init_participants, only: [:new, :edit, :create]
+  before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
   #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
   breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
@@ -56,7 +56,7 @@ class Dashboard::MeetingsController < DashboardController
     @is_running = @meeting.running?
     @date = params[:date]
     @mode = params[:mode]
-    if @meeting.owned_by?(current_user)
+    if @meeting.can_managed_by?(current_user)
       @recordings = @meeting.recordings.each { |rec| rec[:isAdmin] = true }
     else 
       @recordings = @meeting.public_recordings  
@@ -168,11 +168,11 @@ class Dashboard::MeetingsController < DashboardController
       params.require(:meeting).permit(:name, :description, :start_time, 
                                       :time_zone, :public, :recurring,
                                       :user_id, :creator_id,
-                                      meeting_participants: [])
+                                      participant_ids: [])
     end
     
-    def init_participants
-      @participants = if company_admin_interface?
+    def init_possible_participants
+      @possible_participants = if company_admin_interface?
         current_user.curated_company.pupils.ordered
       else 
         current_user.pupils.ordered

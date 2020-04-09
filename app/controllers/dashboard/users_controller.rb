@@ -86,7 +86,7 @@ class Dashboard::UsersController < DashboardController
   
   def change_interface
     current_user.change_interface
-    redirect_back(fallback_location: dashboard_root_path) 
+    redirect_to dashboard_root_path 
   end  
 
   private
