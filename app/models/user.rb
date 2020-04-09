@@ -301,11 +301,12 @@ class User < ApplicationRecord
   
   def create_personal_page
     return true if page.present?
-    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
+    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english).gsub("'", "").gsub("#", "")
     subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
     subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
-    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
-    create_page(subdomain: subdomain)
+    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/).present?
+    personal_page = build_page(subdomain: subdomain)
+    personal_page.save
   end
   
   def create_tutor_profile
