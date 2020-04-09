@@ -19,7 +19,7 @@ class Meeting < ApplicationRecord
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
   before_save :set_start_time
-  after_save :send_meeting_updated_notifications, if: :saved_change_to_start_time?
+  after_save :send_meeting_updated_notifications, if: :need_to_send_updated_notification
   before_create :setup
   after_create :check_subscriptions, if: -> {!self.public}
   after_create :send_email_notifications
@@ -217,6 +217,10 @@ class Meeting < ApplicationRecord
   #end
     
   private
+  
+  def need_to_send_updated_notification
+    !new_record? && saved_change_to_start_time?
+  end  
   
   def need_participants_validation
     return false if self.public || self.default
