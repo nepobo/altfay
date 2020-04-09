@@ -27,7 +27,7 @@ class Meeting < ApplicationRecord
   after_destroy :send_meeting_canceled_notifications
 
   validates :name, presence: true
-  validates :participant_ids, presence: true, if: -> {!self.public}
+  validates :participant_ids, presence: true, if: :need_participants_validation
   
   scope :upcoming, -> { where("start_time >= ?", Time.current) }
   scope :previous, -> { where("start_time < ?", Time.current) }
@@ -217,6 +217,11 @@ class Meeting < ApplicationRecord
   #end
     
   private
+  
+  def need_participants_validation
+    return false if self.public || self.default
+    true
+  end  
   
   # Generates a uid for the meeting and BigBlueButton.  
   def setup
