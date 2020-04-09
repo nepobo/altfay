@@ -4,6 +4,7 @@ class Meeting < ApplicationRecord
   include ::APIConcern
   include ::UidConcern
   include ::BbbApi
+  include ActiveModel::Dirty
   
   META_LISTED = "gl-listed"
   
@@ -17,10 +18,13 @@ class Meeting < ApplicationRecord
   has_many :participants, through: :meeting_participants, source: :user
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
-  before_create :setup
   before_save :set_start_time
-  before_destroy :delete_all_recordings
+  after_save :send_meeting_updated_notifications, if: :saved_change_to_start_time?
+  before_create :setup
   after_create :check_subscriptions, if: -> {!self.public}
+  after_create :send_email_notifications
+  before_destroy :delete_all_recordings
+  after_destroy :send_meeting_canceled_notifications
 
   validates :name, presence: true
   validates :participant_ids, presence: true, if: -> {!self.public}
@@ -88,6 +92,10 @@ class Meeting < ApplicationRecord
   def invite_path
     "#{Rails.configuration.relative_url_root}/dashboard/meetings/#{CGI.escape(uid)}?locale=ru"
   end
+  
+  def invite_url
+    [Rails.configuration.base_url, invite_path].join("/")
+  end  
   
   # Creates a meeting on the BigBlueButton server.
   def start_session(options = {})
@@ -236,5 +244,21 @@ class Meeting < ApplicationRecord
     participants_without_subscription.each do |p|
       owner.pupil_subscriptions.create(user_id: p.id)
     end  
-  end    
+  end 
+  
+  def email_recipients
+    public? ? owner.pupils : participants
+  end  
+  
+  def send_email_notifications
+    SendNewMeetingEmailJob.perform_async(email_recipients, self)
+  end
+  
+  def send_meeting_canceled_notifications
+    SendCanceledMeetingEmailJob.perform_async(email_recipients, self)
+  end
+  
+  def send_meeting_updated_notifications
+    SendUpdatedMeetingEmailJob.perform_async(email_recipients, self)
+  end  
 end  

@@ -113,7 +113,7 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def destroy
-    @meeting.destroy if @meeting.owned_by?(current_user)
+    @meeting.destroy if @meeting.can_managed_by?(current_user)
     redirect_to dashboard_meetings_path
   end
 

@@ -102,6 +102,8 @@ gem 'rollbar'
 
 gem 'browser'
 
+gem "letter_opener"
+
 #background jobs
 gem 'sucker_punch'
 
