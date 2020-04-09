@@ -223,6 +223,10 @@ class Meeting < ApplicationRecord
     true
   end  
   
+  def dont_send_notifications
+    self.default?
+  end  
+  
   # Generates a uid for the meeting and BigBlueButton.  
   def setup
     self.uid = random_uid
@@ -256,14 +260,17 @@ class Meeting < ApplicationRecord
   end  
   
   def send_email_notifications
+    return if dont_send_notifications
     SendNewMeetingEmailJob.perform_async(email_recipients, self)
   end
   
   def send_meeting_canceled_notifications
+    return if dont_send_notifications
     SendCanceledMeetingEmailJob.perform_async(email_recipients, self)
   end
   
   def send_meeting_updated_notifications
+    return if dont_send_notifications
     SendUpdatedMeetingEmailJob.perform_async(email_recipients, self)
   end  
 end  
