@@ -37,6 +37,7 @@
         <%= render "dashboard/shared/sessions", recordings: @recordings, only_public: false, user_recordings: false, search: false %>
       <% else %>
         <% if @meeting.access_public? %>
+          <% if false %>
           <label class="form-label"><%= t("room.invite_participants") %></label>
           <form class="form-inline invite-form">
             <div class="input-icon invite-link-input">
@@ -51,6 +52,7 @@
             </div>
           </form>
           <br/>
+          <% end %>
         <% end %>
         <%= render "main_settings", meeting: @meeting %>
       <% end %> 
