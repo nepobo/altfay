@@ -3,7 +3,7 @@
       <%#= image_tag(Rails.configuration.branding_image) %>
 
       <h1 style="margin-bottom:30px">
-        <%= t('mailer.company.new_subsciprion_email.subject') %>
+        <%= t('mailer.company.new_subsciprion_email.subject', company_name: @company.name) %>
       </h1>
 
       <p>
@@ -14,6 +14,12 @@
       </p>
       <p>
         <%= t('subscription.email') %>: <%= @user.email %>
+      </p>
+      
+      <p>
+        <small>
+          <%= t("mailer.footer.title_html", url: link_to("altfay.com", Rails.configuration.base_url)) %>
+        </small>  
       </p>
 
     </div>

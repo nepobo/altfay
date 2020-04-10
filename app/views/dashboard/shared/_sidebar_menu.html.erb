@@ -10,7 +10,7 @@
     <%= form_for current_user, url: dashboard_change_user_interface_path(current_user) do |f| %>
       <div class="interface-btn">
         <button type="submit" class="btn btn-outline-primary btn-sm">
-           <%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}")) %>
+           <%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}", company_name: current_user.curated_company&.name)) %>
         </button>
       </div>
     <% end %>

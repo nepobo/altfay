@@ -215,7 +215,7 @@ ru:
     dashboard: Панель управления
     change_interface_to: Изменить интерфейс на %{user_interface}
     default: стандартный
-    admin: администратора
+    admin: администратора %{company_name}
     companies:
       employees:
         index:
@@ -287,7 +287,7 @@ ru:
         thanks: Благодарим за регистрацию на altfay.com!
     company:
       new_subsciprion_email:
-        subject: Новая подписка на Altfay.com
+        subject: Новая подписка на %{company_name}
         title: Новый пользователь подписался на вашу компанию
     meeting:
       name: Название
