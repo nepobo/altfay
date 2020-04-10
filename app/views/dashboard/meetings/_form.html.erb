@@ -17,7 +17,7 @@
           <div class="col-md-12">
             <br/>
             <%= f.label :user_id, class: "form-label" %>
-            <%= f.select :user_id, options_for_select(@employees.collect {|e| [ e.full_name, e.id ] }, @meeting.user_id), {include_blank: false}, {class: "form-control"} %>
+            <%= f.select :user_id, options_for_select(@employees.collect {|e| [ e.full_name, e.id ] }, @meeting.user_id), {include_blank: false}, {class: "form-control multiselect", "data-live-search": "true"} %>
             <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:user_id).first %></div>
           </div>  
         </div>
