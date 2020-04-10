@@ -163,6 +163,7 @@ Rails.application.routes.draw do
         patch '/', to: 'meetings#rename_recording', as: :rename_recording
         post 'start'
         get 'logout'
+        post 'notify', as: :notify
       end
     end 
         

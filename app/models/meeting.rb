@@ -222,6 +222,14 @@ class Meeting < ApplicationRecord
   #  return true if user.company_admin? && 
   #                   user.curated_company_employees.include?(owner)
   #end
+  
+  def send_new_meeting_notifications
+    return if dont_send_notifications
+    SendNewMeetingEmailJob.perform_async(current_participants, self)
+    unless owner == creator 
+      MeetingMailer.new_meeting_email_for_tutor(self, owner).deliver_now
+    end  
+  end
     
   private
   
@@ -240,7 +248,7 @@ class Meeting < ApplicationRecord
   end  
   
   def dont_send_notifications
-    self.default? || !self.send_email
+    self.default? #|| !self.send_email
   end  
   
   # Generates a uid for the meeting and BigBlueButton.  
@@ -277,14 +285,6 @@ class Meeting < ApplicationRecord
      return owner.pupils if access_public?
      return participants if access_for_pupils?
      User.members_of_groups(groups.pluck(:id))
-  end
-  
-  def send_new_meeting_notifications
-    return if dont_send_notifications
-    SendNewMeetingEmailJob.perform_async(owner.pupils, self) if access_public?
-    unless owner == creator 
-      MeetingMailer.new_meeting_email_for_tutor(self, owner).deliver_now
-    end  
   end
   
   def send_meeting_canceled_notifications

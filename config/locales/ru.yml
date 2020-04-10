@@ -617,6 +617,7 @@ ru:
     wellcome_text: Добро пожаловать на конференцию %{meeting_name}
     send_email: Отправлять уведомления о любых изменениях участникам
     id: Идентификатор конференции
+    notify_users: Отправить уведомления участникам
     no_meetings_found: Конференции не найдены
     new_meeting_title: Запланировать новую конференцию
     destroy_confirm_text: Вы действитльно хотите удалить конференцию?
@@ -626,6 +627,7 @@ ru:
     update_meeting_error: При изменении конференции произошла ошибка
     edit_meeting_title: Изменить настройки конференции
     you_dont_have_access: Конференция не доступна
+    notifications_were_successfully_sent: Уведомления были успешно отправлены
     participants: Участники
     main_settings: Основные настройки
     records: Записи

@@ -210,3 +210,15 @@ a[aria-expanded=false], button[aria-expanded=false] {
     border-color: #fff;
   }
 }
+
+.meeting-edit {
+  .subtitle {
+    margin-bottom: 10px;
+  }
+  .notify-btn {
+    margin-bottom: 10px;
+    @media screen and (max-width: 767px) {
+      margin-top: 10px;
+    }
+  }
+}

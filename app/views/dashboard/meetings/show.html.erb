@@ -1,11 +1,11 @@
 <% breadcrumb @meeting.name, dashboard_meeting_path(@meeting, date: params[:date]) %>
 
-<div class="container-fluid pt-6">
-  <div class="row mt-2">
-    <div class="col-lg-9 col-sm-6 col-6">
+<div class="container-fluid pt-6 meeting-edit">
+  <div class="row mt-2 meeting-edit">
+    <div class="col-lg-8 col-md-6">
       <p class="subtitle"><%= @meeting.name %></p>
     </div>
-    <div class="col-lg-3 col-sm-6 col-6">
+    <div class="col-lg-4 col-md-6">
       <% if @is_running %>
         <%= button_to t("join"), join_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
       <% else %>
@@ -14,6 +14,15 @@
         <% end %>  
       <% end %>
     </div>  
+  </div>
+  <div class="row notify-btn" >
+    <div class="col-lg-8 col-md-6">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <%= form_for @meeting, url: notify_dashboard_meeting_path(@meeting), method: :post do |f| %>
+        <%= f.submit t("meeting.notify_users"), class: "btn btn-secondary btn-sm pull-right btn-block" %>
+      <% end %>
+    </div>
   </div>
   <hr class="mt-0 mb-3">
   

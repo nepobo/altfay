@@ -120,8 +120,6 @@ class Dashboard::MeetingsController < DashboardController
     if current_user && !@meeting.owned_by?(current_user)
       @meeting.owner.add_subscriber(current_user)
     end
-    
-    puts "hhhh"
 
     if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
@@ -134,8 +132,6 @@ class Dashboard::MeetingsController < DashboardController
       #send_by_email_browser_information
       
       @meeting.add_attendee(current_user) if current_user
-      
-      puts "logggggg"
 
       redirect_to @meeting.join_path(@join_name, opts, current_user&.uid)
     else
@@ -178,6 +174,12 @@ class Dashboard::MeetingsController < DashboardController
     end    
     redirect_to url
   end
+  
+  def notify
+    flash[:success] = I18n.t("meeting.notifications_were_successfully_sent")
+    @meeting.send_new_meeting_notifications
+    redirect_back(fallback_location: dashboard_root_path)
+  end  
 
   private
   
