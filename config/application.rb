@@ -16,7 +16,7 @@ module Fay
     config.load_defaults 5.1
 
     # Use custom error routes.
-    config.exceptions_app = routes
+    #config.exceptions_app = routes
 
     # Configure I18n localization.
     config.i18n.available_locales = [:ru, :en]
