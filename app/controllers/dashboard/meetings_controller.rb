@@ -4,11 +4,11 @@ class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
   include ApplicationHelper
 
+  skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
   #before_action :set_time_zome, only: [:edit, :show, :update, :create]
-  #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
   breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
   
   def index
@@ -49,6 +49,16 @@ class Dashboard::MeetingsController < DashboardController
   end 
 
   def show
+    if current_user.blank?
+      if @meeting.access_public?
+        @recordings = @meeting.public_recordings  
+        render :join, layout: "login"
+        return
+      else 
+        redirect_to(dashboard_login_path) && return
+      end    
+    end
+    
     unless @meeting.accessible_for?(current_user)
       flash[:alert] = I18n.t("meeting.you_dont_have_access")
       redirect_to dashboard_meetings_path
@@ -89,13 +99,31 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def join
+    if current_user.blank? && !@meeting.access_public?
+      redirect_to dashboard_login_path && return 
+    end
+    
     opts = default_meeting_options
-    unless @meeting.owned_by?(current_user)
-      @join_name = current_user.full_name
+    
+    @join_name = if current_user
+      current_user.full_name
+    else 
+      params[:meeting][:join_name]  
+    end
+    
+    unless @join_name
+      flash[:alert] = I18n.t("meeting.please_write_your_name")
+      redirect_to dashboard_meeting_path(@meeting) 
+      return
+    end  
+    
+    if current_user && !@meeting.owned_by?(current_user)
       @meeting.owner.add_subscriber(current_user)
     end
+    
+    puts "hhhh"
 
-    if @meeting.running? || @meeting.owned_by?(current_user)
+    if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
       opts[:user_is_moderator] = @meeting.owned_by?(current_user)
 
@@ -103,11 +131,13 @@ class Dashboard::MeetingsController < DashboardController
       settings = JSON.parse(@meeting[:settings])
       opts[:join_via_html5] = true
       
-      send_by_email_browser_information
+      #send_by_email_browser_information
       
-      @meeting.add_attendee(current_user)
+      @meeting.add_attendee(current_user) if current_user
+      
+      puts "logggggg"
 
-      redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
+      redirect_to @meeting.join_path(@join_name, opts, current_user&.uid)
     else
       # They need to wait until the meeting begins.
       render :wait
@@ -141,10 +171,10 @@ class Dashboard::MeetingsController < DashboardController
 
   def logout
     # Redirect the correct page.
-    url = if current_user.tutor?
-      dashboard_meeting_path(@meeting)
-    else
+    url = if current_user && current_user.pupil?
       dashboard_meetings_path
+    else
+      dashboard_meeting_path(@meeting)
     end    
     redirect_to url
   end

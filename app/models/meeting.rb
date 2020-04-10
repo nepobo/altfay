@@ -213,7 +213,7 @@ class Meeting < ApplicationRecord
     return true if access_public?
     return true if user.company_admin? && 
                      user.curated_company_employees.include?(owner)
-    participants.where(id: user.id).present? if access_for_pupils?
+    return participants.where(id: user.id).present? if access_for_pupils?
     User.members_of_groups(groups.pluck(:id)).include?(user)
   end
   

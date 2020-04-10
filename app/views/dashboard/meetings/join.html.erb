@@ -5,8 +5,11 @@
     <div id="not-started-conf-message" class="row">
       <div class="col-9">
         <h3><%= t("meeting.wait.message") %></h3>
+        <% time_zone = current_user ? current_user.time_zone : @meeting.time_zone %>
+        <% Time.zone = time_zone %>
         <h4 class="text-muted">
           <%= t("meeting.wait.start_time_message", start_date: l(params[:date].try(:to_date) || @meeting.start_time.to_date, format: :long), start_time: @meeting.start_time.strftime("%H:%M")) %>
+          <%= ActiveSupport::TimeZone[time_zone] %>
         </h4>
       </div>
       <div class="col-3">
@@ -18,6 +21,16 @@
     <h3><%= t("meeting.started_message") %></h3>
     <%= form_for @meeting, url: join_dashboard_meeting_path(@meeting), method: :post do |f| %>
       <div class="input-group join-input">
+        <% unless current_user %>
+          <%= f.text_field :join_name,
+            required: true,
+            class: "form-control join-form",
+            placeholder: t("enter_your_name"),
+            value: current_user&.full_name,
+            readonly: !current_user.nil?, 
+            autofocus: true
+          %>
+        <% end %>
         <%= f.submit t("room.join"), class: "btn btn-primary btn-sm col-sm-4 form-control join-form" %>
       </div>
     <% end %>

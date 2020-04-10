@@ -87,9 +87,6 @@ class DashboardController < ApplicationController
   
   def ensure_user_logged_in
     return if current_user
-    if params[:controller] == "dashboard/rooms" && params[:action] == "show"
-      session[:return_to] = request.url
-    end
     redirect_to dashboard_login_path 
   end
   

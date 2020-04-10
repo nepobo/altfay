@@ -639,6 +639,7 @@ ru:
     one_time_meeting: Разовая конференция
     time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
     groups: Группы
+    please_write_your_name: Укажите ваше имя пожалуйста
     access_mode:
       title: Уровень доступа
       public: Доступно всем по ссылке
