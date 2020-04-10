@@ -11,8 +11,11 @@ class User < ApplicationRecord
 
   attr_accessor :reset_token
   
+  enum interface: [ :default, :admin ], _prefix: :interface
+  
   has_one :page, class_name: "User::PersonalPage", dependent: :destroy
   has_one :profile, class_name: "TutorProfile", dependent: :destroy
+  has_one :curated_company, class_name: "Company", dependent: :nullify
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
@@ -65,6 +68,7 @@ class User < ApplicationRecord
   scope :ordered, -> { order(:first_name, :last_name) }
   scope :search_by_full_name, 
     -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
+  scope :members_of_groups, -> (group_ids) { joins(:tutor_groups).where("user_groups.id IN (?)", group_ids) }
                                
   mount_uploader :avatar, AvatarUploader                             
 
@@ -89,17 +93,6 @@ class User < ApplicationRecord
     end  
   end
   
-  def subscription_meetings
-    Meeting.left_outer_joins(:participants)
-     .owned_by(tutors.pluck(:id))
-     .where("meeting_participants.user_id = ?", self.id)
-     .or(Meeting.left_outer_joins(:participants)
-                .owned_by(tutors.pluck(:id))
-                .where("public IS TRUE"))          
-     .ordered
-     .uniq
-  end
-  
   def group_members
     User.joins(:group_memberships)
         .where(user_group_members: {group_id: groups.pluck(:id)})
@@ -109,7 +102,41 @@ class User < ApplicationRecord
     meeting_attendees.map(&:meeting).uniq
   end  
   
+  def subscription_meetings
+    Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+     .owned_by(tutors.pluck(:id))
+     .where("meeting_participants.user_id = ? AND access_mode = ?", 
+             self.id, Meeting.access_modes[:for_pupils]
+           )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(tutors.pluck(:id))
+                .where("meeting_groups.user_group_id IN (?) AND access_mode = ?", 
+                       tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
+                      )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(tutors.pluck(:id))
+                .where(access_mode: Meeting.access_modes[:public]))          
+     .ordered
+     .uniq
+  end
+  
+  def company_meetings
+    return Meeting.none unless curated_company.present?
+    tutor_ids = curated_company.users.pluck(:id)
+    company_pupil_ids = curated_company.pupils.pluck(:id)
+    Meeting.left_outer_joins(:meeting_participants)
+     .owned_by(tutor_ids)
+     .where("meeting_participants.user_id IN (?) AND access_mode = ?", 
+            company_pupil_ids, Meeting.access_modes[:for_pupils])
+     .or(Meeting.left_outer_joins(:meeting_participants)
+                .owned_by(tutor_ids)
+                .where(access_mode: Meeting.access_modes[:public]))          
+     .ordered
+     .uniq
+  end  
+  
   def accessible_meetings
+    return company_meetings if company_admin? && interface_admin?
     meetings + subscription_meetings       
   end  
   
@@ -125,6 +152,15 @@ class User < ApplicationRecord
     has_role? :pupil
   end
   
+  def company_admin?
+    curated_company.present?
+  end
+  
+  def curated_company_employees
+    return User.none unless curated_company
+    curated_company.users.ordered 
+  end  
+  
   def name
     self.first_name
   end
@@ -133,6 +169,11 @@ class User < ApplicationRecord
     [self.first_name, self.last_name].join(' ')
   end
   
+  def change_interface
+    self.interface = interface_default? ? "admin" : "default"
+    save
+  end 
+    
   def authored_recordings
     return [] unless tutor?
     rec_list = get_recordings(meetings)

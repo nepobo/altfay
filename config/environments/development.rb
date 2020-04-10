@@ -34,21 +34,22 @@ Rails.application.configure do
   end
   
   # Tell Action Mailer to use smtp server, if configured
-  if config.respond_to?(:action_mailer)
-  if config.respond_to?(:action_mailer)
-      config.action_mailer.delivery_method = ENV['SMTP_SERVER'].present? ? :smtp : :sendmail
-
-      ActionMailer::Base.smtp_settings = {
-        address: ENV['SMTP_SERVER'],
-        port: ENV["SMTP_PORT"],
-        domain: ENV['SMTP_DOMAIN'],
-        user_name: ENV['SMTP_USERNAME'],
-        password: ENV['SMTP_PASSWORD'],
-        authentication: ENV['SMTP_AUTH'],
-        enable_starttls_auto: ENV['SMTP_STARTTLS_AUTO'],
-      }
-  end
-  end
+  #if config.respond_to?(:action_mailer)
+  #    config.action_mailer.delivery_method = ENV['SMTP_SERVER'].present? ? :smtp : :sendmail
+  #
+  #    ActionMailer::Base.smtp_settings = {
+  #      address: ENV['SMTP_SERVER'],
+  #      port: ENV["SMTP_PORT"],
+  #      domain: ENV['SMTP_DOMAIN'],
+  #      user_name: ENV['SMTP_USERNAME'],
+  #      password: ENV['SMTP_PASSWORD'],
+  #      authentication: ENV['SMTP_AUTH'],
+  #      enable_starttls_auto: ENV['SMTP_STARTTLS_AUTO'],
+  #    }
+  #end
+  
+  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.perform_deliveries = true
 
   # Do care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = true
@@ -77,7 +78,7 @@ Rails.application.configure do
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
   
   config.host = "altfay.local"
-  
+  config.base_url = "http://altfay.local"
   config.media_server_url = "http://localhost:4000/"
   config.media_server_upload_endpoint = "http://localhost:4000/files/"
 end

@@ -67,6 +67,8 @@ ru:
         description: Описание
         start_time: Время начала
         recurring: Расписание
+        user_id: Тренер
+        send_email: Отправлять уведомления о любых изменениях участникам 
       group: 
         name: Название
         description: Описание  
@@ -121,6 +123,7 @@ ru:
         start_time: Время начала
         time_zone: Часовой пояс
         recurring: Расписание
+        participant_ids: Участники
       group: 
         name: Название
         description: Описание  
@@ -138,7 +141,6 @@ ru:
     change_schedule: Изменить расписание      
   bigbluebutton: BigBlueButton
   altfay: Altfay
-  dashboard: Панель управления
   download: Скачать
   created: Дата создания
   _yes: Да
@@ -209,8 +211,23 @@ ru:
     subtitle: Забыли пароль
     email: Email
     submit: Отправить
+  dashboard:
+    dashboard: Панель управления
+    change_interface_to: Изменить интерфейс на %{user_interface}
+    default: стандартный
+    admin: администратора %{company_name}
+    companies:
+      employees:
+        index:
+          title: Сотрудники
+        list:  
+          no_employees: Cотрудники не найдены
+          no_employees_found: Сотрудники по имени `%{search}` не найдены
   go_back: Вернуться
   greenlight: Greenlight
+  sidebar:
+    employees: Сотрудники
+    subscribers: Подписчики
   header:
     create_room: Создать комнату
     dropdown:
@@ -268,6 +285,29 @@ ru:
         verify_text: 'Чтобы подтвердить вашу учётную запись, перейдите по ссылке: %{url}'
         verify_link: Подтвердить учётную запись
         thanks: Благодарим за регистрацию на altfay.com!
+    company:
+      new_subsciprion_email:
+        subject: Новая подписка на %{company_name}
+        title: Новый пользователь подписался на вашу компанию
+    meeting:
+      name: Название
+      tutor: Тренер
+      time: Дата конференции
+      link: Ссылка
+      schedule: Расписание
+      new_meeting_email:
+        subject: Тренер из Вашей подписки запланировал новую конференцию
+        tutor_subject: Администратор запланировал для Вас новую конференцию
+      meeting_updated_email:
+        subject: Время конференции `%{name}` было изменено 
+      meeting_canceled_email:
+        subject:  Конференция `%{name}` была отменена
+      meeting_restricted_email: 
+        subject: Доступ к конференции `%{name}` был ограничен
+        title: Тренер ограничил доступ к конференции `%{name}` для Вашего аккаунта
+        sub_title: Если вы считаете что это сделано ошибочно, свяжитесь с организатором конференции
+    footer:
+      title_html: Это письмо сформировано автоматически службой поддержки online площадки %{url}, отвечать на него не нужно. 
   max_concurrent: Достигнуто максимально возможное количество одновременный сессий!
   modal:
     create_room:
@@ -575,7 +615,9 @@ ru:
     start_time: Время начала
     description: Описание
     wellcome_text: Добро пожаловать на конференцию %{meeting_name}
+    send_email: Отправлять уведомления о любых изменениях участникам
     id: Идентификатор конференции
+    notify_users: Отправить уведомления участникам
     no_meetings_found: Конференции не найдены
     new_meeting_title: Запланировать новую конференцию
     destroy_confirm_text: Вы действитльно хотите удалить конференцию?
@@ -585,18 +627,27 @@ ru:
     update_meeting_error: При изменении конференции произошла ошибка
     edit_meeting_title: Изменить настройки конференции
     you_dont_have_access: Конференция не доступна
+    notifications_were_successfully_sent: Уведомления были успешно отправлены
     participants: Участники
     main_settings: Основные настройки
     records: Записи
     time_zone: Часовой пояс
     default_meeting: Быстрая конференция
     public_title: Доступна для всех подписчиков
-    all_pupils: Все подписчики
+    all_pupils: Доступно всем подписчикам
     tutor: Тренер
     started_message: Конференция уже началась
     recurring: Расписание
     one_time_meeting: Разовая конференция
     time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
+    groups: Группы
+    please_write_your_name: Укажите ваше имя пожалуйста
+    access_mode:
+      title: Уровень доступа
+      public: Доступно всем подписчикам
+      by_password: Доступно по ссылке с паролем
+      for_pupils: Для указанных подписчиков 
+      for_groups: Для указанных групп
     wait:
       message: Конференция ещё не началась
       start_time_message: Время начала %{start_date}, %{start_time}

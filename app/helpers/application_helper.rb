@@ -82,5 +82,10 @@ module ApplicationHelper
     ActiveSupport::TimeZone.all.find { |zone| zone.tzinfo == browser_tz } || Time.zone
   rescue TZInfo::UnknownTimezone, TZInfo::InvalidTimezoneIdentifier
     Time.zone
+  end
+  
+  def company_admin_interface?
+    return false unless current_user
+    current_user.company_admin? && current_user.interface_admin?
   end  
 end

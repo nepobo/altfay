@@ -8,7 +8,8 @@
         <div class="card-body background">
           <%= form_for @registration, url: dashboard_create_user_path, method: :post do |f|  %>
             <%= f.hidden_field :time_zone, value: cookies["browser.timezone"] %>
-            <%= f.hidden_field :tutor_id, value: params[:tutor_id] %>
+            <%= f.hidden_field :tutor_id, value: params[:tutor_id] || @registration.tutor_id %>
+            <%= f.hidden_field :company_id, value: params[:company_id] || @registration.company_id %>
             <div id="registration-fields">
               <div class="row">
                 <div class="col-md-6">
@@ -41,7 +42,10 @@
                 <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:phone).first %></div>
               </div>
               <div class="form-group">
-                <%= f.label t("email"), class: "form-label" %>
+                <%= f.label class: "form-label" do %>
+                  <%= t("email") %>
+                  <span class="form-required">*</span>
+                <% end %>
                 <%= f.email_field :email, class: "form-control #{form_is_invalid?(@registration, :email)}", placeholder: t("email") %>
                 <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:email).first %></div>
               </div>

@@ -4,28 +4,40 @@ class Meeting < ApplicationRecord
   include ::APIConcern
   include ::UidConcern
   include ::BbbApi
+  include ActiveModel::Dirty
   
   META_LISTED = "gl-listed"
   
-  attr_accessor :meeting_participants, :orig_start_time
+  attr_accessor :orig_start_time
   
   serialize :recurring, Hash
+  
+  enum access_mode: [ :public, 
+                      :for_pupils,
+                      :for_groups ], _prefix: :access
       
   belongs_to :owner, class_name: "User", foreign_key: :user_id
-  has_many :participants, class_name: "Meeting::Participant", dependent: :destroy
+  belongs_to :creator, class_name: "User", required: false
+  has_many :meeting_participants, class_name: "Meeting::Participant", dependent: :destroy
+  has_many :participants, through: :meeting_participants, source: :user
+  has_many :meeting_groups, class_name: "Meeting::Group", dependent: :destroy
+  has_many :groups, through: :meeting_groups
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
-  before_create :setup
   before_save :set_start_time
-  after_create :add_participants#, unless: :public_meeting?
-  after_update :update_participants, unless: :public_meeting?
+  #after_save :send_meeting_updated_notifications, if: :need_to_send_updated_notification
+  before_create :setup
+  #after_create :send_new_meeting_notifications
+  after_save :check_subscriptions
   before_destroy :delete_all_recordings
+  #after_destroy :send_meeting_canceled_notifications
 
   validates :name, presence: true
+  validates :participant_ids, presence: true, if: :need_participants_validation
+  validates :group_ids, presence: true, if: :need_groups_validation
   
   scope :upcoming, -> { where("start_time >= ?", Time.current) }
   scope :previous, -> { where("start_time < ?", Time.current) }
-  scope :public_for_subscribers, -> { where(public: true) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
   
@@ -70,7 +82,12 @@ class Meeting < ApplicationRecord
     
   def owned_by?(user)
     return false if user.nil?
-    owner == user 
+    owner == user
+  end
+  
+  def can_managed_by?(user)
+    return false if user.nil?
+    [owner, creator].include?(user)
   end
   
   def running?
@@ -81,6 +98,10 @@ class Meeting < ApplicationRecord
   def invite_path
     "#{Rails.configuration.relative_url_root}/dashboard/meetings/#{CGI.escape(uid)}?locale=ru"
   end
+  
+  def invite_url
+    [Rails.configuration.base_url, invite_path].join
+  end  
   
   # Creates a meeting on the BigBlueButton server.
   def start_session(options = {})
@@ -178,13 +199,9 @@ class Meeting < ApplicationRecord
   end
   
   def public_meeting?
-    self.public?
+    access_public?
   end  
-  
-  def meeting_participants=(ids)
-    @meeting_participant_ids = ids  
-  end  
-  
+    
   def add_attendee(user)
     return false if user == owner
     return false if attendees.include?(user)
@@ -193,11 +210,46 @@ class Meeting < ApplicationRecord
   
   def accessible_for?(user)
     return true if user == owner
-    return true if public_meeting?
-    participants.where(user_id: user.id).present?
-  end  
+    return true if access_public?
+    return true if user.company_admin? && 
+                     user.curated_company_employees.include?(owner)
+    return participants.where(id: user.id).present? if access_for_pupils?
+    User.members_of_groups(groups.pluck(:id)).include?(user)
+  end
+  
+  #def can_be_edited_by?(user)
+  #  return true if user == owner
+  #  return true if user.company_admin? && 
+  #                   user.curated_company_employees.include?(owner)
+  #end
+  
+  def send_new_meeting_notifications
+    return if dont_send_notifications
+    SendNewMeetingEmailJob.perform_async(current_participants, self)
+    unless owner == creator 
+      MeetingMailer.new_meeting_email_for_tutor(self, owner).deliver_now
+    end  
+  end
     
   private
+  
+  def need_to_send_updated_notification
+    @start_time_changed
+  end  
+  
+  def need_participants_validation
+    return true if access_for_pupils?
+    false
+  end
+  
+  def need_groups_validation
+    return true if access_for_groups?
+    false
+  end  
+  
+  def dont_send_notifications
+    self.default? #|| !self.send_email
+  end  
   
   # Generates a uid for the meeting and BigBlueButton.  
   def setup
@@ -208,9 +260,11 @@ class Meeting < ApplicationRecord
   end
   
   def set_start_time
-    self.time_zone = owner.time_zone #if time_zone.blank?
-    #time_with_zone = ActiveSupport::TimeZone[self.time_zone].parse(self.start_time.to_s)
+    @start_time_changed = !new_record? && start_time_changed?
+    self.time_zone = owner.time_zone
+    #Time.zone = self.time_zone
     self.start_time = Time.zone.local_to_utc(self.start_time)
+    #Time.zone = owner.time_zone
   end  
   
   # Deletes all recordings associated with the meeting.
@@ -219,14 +273,27 @@ class Meeting < ApplicationRecord
     delete_recording(record_ids) unless record_ids.empty?
   end
   
-  def add_participants
-    (@meeting_participant_ids || []).each do |p_id|
-      participants.create(user_id: p_id)
+  def check_subscriptions
+    return unless participants.any?
+    participants_without_subscription = participants.where.not(id: owner.pupils.pluck(:id))
+    participants_without_subscription.each do |p|
+      owner.pupil_subscriptions.create(user_id: p.id)
     end  
+  end 
+  
+  def current_participants
+     return owner.pupils if access_public?
+     return participants if access_for_pupils?
+     User.members_of_groups(groups.pluck(:id))
   end
   
-  def update_participants
-    participants.destroy_all
-    add_participants
-  end   
+  def send_meeting_canceled_notifications
+    return if dont_send_notifications
+    SendCanceledMeetingEmailJob.perform_async(current_participants, self)
+  end
+  
+  def send_meeting_updated_notifications
+    return if dont_send_notifications
+    SendUpdatedMeetingEmailJob.perform_async(current_participants, self)
+  end
 end  

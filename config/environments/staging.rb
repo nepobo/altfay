@@ -69,7 +69,7 @@ Rails.application.configure do
   # Tell Action Mailer to use smtp server, if configured
   if config.respond_to?(:action_mailer)
       config.action_mailer.delivery_method = ENV['SMTP_SERVER'].present? ? :smtp : :sendmail
-
+  
       ActionMailer::Base.smtp_settings = {
         address: ENV['SMTP_SERVER'],
         port: ENV["SMTP_PORT"],
@@ -80,6 +80,9 @@ Rails.application.configure do
         enable_starttls_auto: ENV['SMTP_STARTTLS_AUTO'],
       }
   end
+  
+  #config.action_mailer.delivery_method = :letter_opener
+  #config.action_mailer.perform_deliveries = true
   
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = true
@@ -126,6 +129,7 @@ Rails.application.configure do
   #end
   
   config.host = "beta-altfay.com"
+  config.base_url = "https://beta-altfay.com"
   config.media_server_url = "https://media.altfay.com/"
   config.media_server_upload_endpoint = "https://media.altfay.com/files/"
 end

@@ -55,6 +55,7 @@ Rails.application.routes.draw do
       patch '/:user_uid/edit', to: 'users#update', as: :update_user
       delete '/:user_uid', to: 'users#destroy', as: :delete_user
       patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', as: :update_user_time_zone
+      patch '/:user_uid/change_interface', to: 'users#change_interface', as: :change_user_interface
             
       get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
       post '/:user_uid/account_activations', to: 'account_activations#request_code', 
@@ -119,6 +120,13 @@ Rails.application.routes.draw do
       end  
     end
     
+    resources :companies do 
+      scope module: 'companies' do
+        resources :subscriptions, only: [:index, :destroy]
+        resources :employees, only: [:index]
+      end  
+    end  
+    
     resources :subscriptions, only: [:index, :destroy] do 
       member do
         put :update_access_level, as: :update_access_level
@@ -155,6 +163,7 @@ Rails.application.routes.draw do
         patch '/', to: 'meetings#rename_recording', as: :rename_recording
         post 'start'
         get 'logout'
+        post 'notify', as: :notify
       end
     end 
         

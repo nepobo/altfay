@@ -13,7 +13,7 @@ class Dashboard::Users::Groups::MembersController < DashboardController
   end
   
   def bulk_create
-    @group.add_members(params[:user_ids])
+    @group.add_members(params[:user_ids]) if params[:user_ids]
     redirect_to dashboard_group_members_path(@group)
   end
   

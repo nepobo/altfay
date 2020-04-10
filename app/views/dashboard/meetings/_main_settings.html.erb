@@ -13,16 +13,27 @@
         </dd>
       <% end %>
       
-      <!--      
-      <dt><%#= t("meeting.time_zone") %></dt>
-      <dd><%#= ActiveSupport::TimeZone[@meeting.time_zone] %></dd>
-      -->
+      <dt><%= t("meeting.access_mode.title") %></dt>
+      <dd><%= t("meeting.access_mode.#{meeting.access_mode}") %></dd>
       
-      <dt><%= t("meeting.participants") %></dt>
-      <dd><%= meeting.public? ? t("meeting.all_pupils") : meeting.participants.map { |p| p.user.full_name }.join(', ') %></dd>
+      <dt><%= meeting.access_for_groups? ? t("meeting.groups") : t("meeting.participants") %></dt>
+      <dd>
+        <% if meeting.access_public? %>
+          <%= t("meeting.all_pupils") %> 
+        <% elsif meeting.access_for_groups? %>
+          <%= meeting.groups.map(&:name).join %>
+        <% else %>
+          <%= meeting.participants.map { |p| p.full_name }.join(', ') %>
+        <% end %>  
+      </dd>
       
       <dt><%= t("meeting.recurring") %></dt>
       <dd><%= meeting.schedule_rule_title %></dd>
+      
+      <% if false %>
+        <dt><%= t("meeting.send_email") %></dt>
+        <dd><%= meeting.send_email? ? t("_yes") : t("_no") %></dd>
+      <% end %>
       
       <% if meeting.description.present? %>
         <dt><%= t("meeting.description") %></dt>

@@ -1,0 +1,29 @@
+<% if subscriptions.empty? %>
+  <tr>
+    <td colspan="7" class="text-center h4 p-6 font-weight-normal">
+      <% if params[:search] %>
+        <%= t("subscription.no_subscriptions_found", search: params[:search]) %>
+      <% else %>  
+        <%= t("subscription.no_subscriptions") %>
+      <% end %>
+    </td>
+  </tr>
+<% else %>
+  <% subscriptions.each do |subscription| %>
+    <tr>
+      <% pupil = subscription.pupil %>
+      <td class="text-left">
+        <%= pupil.full_name %>
+      </td>
+      <td class="text-left">
+        <%= pupil.phone_e164 %>
+      </td>
+      <td class="text-left">
+        <%= pupil.email %>
+      </td>
+      <td class="text-right">
+        <%#= link_to t("destroy"), dashboard_subscription_path(subscription), method: :delete, data: { confirm: t("subscription.destroy_confirm_text", name: subscription.pupil.full_name) }, class: "btn btn-sm btn-danger"  %>
+      </td>  
+    </tr>
+  <% end %>
+<% end %>
