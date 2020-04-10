@@ -11,27 +11,33 @@ class Meeting < ApplicationRecord
   attr_accessor :orig_start_time
   
   serialize :recurring, Hash
+  
+  enum access_mode: [ :public, 
+                      :for_pupils,
+                      :for_groups ], _prefix: :access
       
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   belongs_to :creator, class_name: "User", required: false
   has_many :meeting_participants, class_name: "Meeting::Participant", dependent: :destroy
   has_many :participants, through: :meeting_participants, source: :user
+  has_many :meeting_groups, class_name: "Meeting::Group", dependent: :destroy
+  has_many :groups, through: :meeting_groups
   has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
   
   before_save :set_start_time
-  after_save :send_meeting_updated_notifications, if: :need_to_send_updated_notification
+  #after_save :send_meeting_updated_notifications, if: :need_to_send_updated_notification
   before_create :setup
-  after_create :send_new_meeting_notifications
-  after_create :check_subscriptions, if: -> {!self.public}
+  #after_create :send_new_meeting_notifications
+  after_save :check_subscriptions
   before_destroy :delete_all_recordings
-  after_destroy :send_meeting_canceled_notifications
+  #after_destroy :send_meeting_canceled_notifications
 
   validates :name, presence: true
   validates :participant_ids, presence: true, if: :need_participants_validation
+  validates :group_ids, presence: true, if: :need_groups_validation
   
   scope :upcoming, -> { where("start_time >= ?", Time.current) }
   scope :previous, -> { where("start_time < ?", Time.current) }
-  scope :public_for_subscribers, -> { where(public: true) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
   
@@ -193,7 +199,7 @@ class Meeting < ApplicationRecord
   end
   
   def public_meeting?
-    self.public?
+    access_public?
   end  
     
   def add_attendee(user)
@@ -204,10 +210,11 @@ class Meeting < ApplicationRecord
   
   def accessible_for?(user)
     return true if user == owner
-    return true if public_meeting?
+    return true if access_public?
     return true if user.company_admin? && 
                      user.curated_company_employees.include?(owner)
-    participants.where(id: user.id).present?
+    participants.where(id: user.id).present? if access_for_pupils?
+    User.members_of_groups(groups.pluck(:id)).include?(user)
   end
   
   #def can_be_edited_by?(user)
@@ -223,8 +230,13 @@ class Meeting < ApplicationRecord
   end  
   
   def need_participants_validation
-    return false if self.public || self.default
-    true
+    return true if access_for_pupils?
+    false
+  end
+  
+  def need_groups_validation
+    return true if access_for_groups?
+    false
   end  
   
   def dont_send_notifications
@@ -261,13 +273,15 @@ class Meeting < ApplicationRecord
     end  
   end 
   
-  def email_recipients
-    public? ? owner.pupils : participants
-  end  
+  def current_participants
+     return owner.pupils if access_public?
+     return participants if access_for_pupils?
+     User.members_of_groups(groups.pluck(:id))
+  end
   
   def send_new_meeting_notifications
     return if dont_send_notifications
-    SendNewMeetingEmailJob.perform_async(owner.pupils, self) if public?
+    SendNewMeetingEmailJob.perform_async(owner.pupils, self) if access_public?
     unless owner == creator 
       MeetingMailer.new_meeting_email_for_tutor(self, owner).deliver_now
     end  
@@ -275,11 +289,11 @@ class Meeting < ApplicationRecord
   
   def send_meeting_canceled_notifications
     return if dont_send_notifications
-    SendCanceledMeetingEmailJob.perform_async(email_recipients, self)
+    SendCanceledMeetingEmailJob.perform_async(current_participants, self)
   end
   
   def send_meeting_updated_notifications
     return if dont_send_notifications
-    SendUpdatedMeetingEmailJob.perform_async(email_recipients, self)
+    SendUpdatedMeetingEmailJob.perform_async(current_participants, self)
   end
 end  

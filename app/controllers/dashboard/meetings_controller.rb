@@ -21,7 +21,8 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def new
-    @meeting = Meeting.new(public: !company_admin_interface?, send_email: true)
+    access_mode = company_admin_interface? ? "for_pupils" : "public"
+    @meeting = Meeting.new(access_mode: access_mode, send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
   end  
@@ -39,7 +40,7 @@ class Dashboard::MeetingsController < DashboardController
         redirect_to dashboard_meeting_path(@meeting)
       #end
     else
-      flash[:alert] = I18n.t("meeting.create_meeting_error")
+      flash.now[:alert] = I18n.t("meeting.create_meeting_error")
       render :new
     end
   end
@@ -70,7 +71,7 @@ class Dashboard::MeetingsController < DashboardController
       flash[:success] = I18n.t("meeting.update_meeting_success")
       redirect_to dashboard_meeting_path(@meeting)
     else
-      flash.now[:error] = I18n.t("meeting.update_meeting_error")
+      flash.now[:alert] = I18n.t("meeting.update_meeting_error")
       render :edit 
     end
   end
@@ -167,9 +168,9 @@ class Dashboard::MeetingsController < DashboardController
 
     def meeting_params
       params.require(:meeting).permit(:name, :description, :start_time, 
-                                      :time_zone, :public, :recurring,
+                                      :time_zone, :public, :recurring, :access_mode,
                                       :user_id, :creator_id, :send_email,
-                                      participant_ids: [])
+                                      participant_ids: [], group_ids: [])
     end
     
     #def set_time_zome

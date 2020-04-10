@@ -10,7 +10,7 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
   end
   
   def bulk_create
-    @group.add_documents(params[:document_ids])
+    @group.add_documents(params[:document_ids]) if params[:document_ids]
     redirect_to dashboard_group_documents_path(@group)
   end
   

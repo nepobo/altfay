@@ -68,6 +68,7 @@ class User < ApplicationRecord
   scope :ordered, -> { order(:first_name, :last_name) }
   scope :search_by_full_name, 
     -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
+  scope :members_of_groups, -> (group_ids) { joins(:tutor_groups).where("user_groups.id IN (?)", group_ids) }
                                
   mount_uploader :avatar, AvatarUploader                             
 
@@ -102,12 +103,19 @@ class User < ApplicationRecord
   end  
   
   def subscription_meetings
-    Meeting.left_outer_joins(:meeting_participants)
+    Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
      .owned_by(tutors.pluck(:id))
-     .where("meeting_participants.user_id = ?", self.id)
-     .or(Meeting.left_outer_joins(:meeting_participants)
+     .where("meeting_participants.user_id = ? AND access_mode = ?", 
+             self.id, Meeting.access_modes[:for_pupils]
+           )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(tutors.pluck(:id))
-                .where("public IS TRUE"))          
+                .where("meeting_groups.user_group_id IN (?) AND access_mode = ?", 
+                       tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
+                      )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(tutors.pluck(:id))
+                .where(access_mode: Meeting.access_modes[:public]))          
      .ordered
      .uniq
   end
@@ -118,10 +126,11 @@ class User < ApplicationRecord
     company_pupil_ids = curated_company.pupils.pluck(:id)
     Meeting.left_outer_joins(:meeting_participants)
      .owned_by(tutor_ids)
-     .where("meeting_participants.user_id IN (?)", company_pupil_ids)
+     .where("meeting_participants.user_id IN (?) AND access_mode = ?", 
+            company_pupil_ids, Meeting.access_modes[:for_pupils])
      .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutor_ids)
-                .where("public IS TRUE"))          
+                .where(access_mode: Meeting.access_modes[:public]))          
      .ordered
      .uniq
   end  

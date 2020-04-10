@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200410055422) do
+ActiveRecord::Schema.define(version: 20200410093140) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -94,6 +94,13 @@ ActiveRecord::Schema.define(version: 20200410055422) do
     t.index ["user_id"], name: "index_meeting_attendees_on_user_id"
   end
 
+  create_table "meeting_groups", force: :cascade do |t|
+    t.integer "meeting_id", null: false
+    t.integer "user_group_id", null: false
+    t.index ["meeting_id"], name: "index_meeting_groups_on_meeting_id"
+    t.index ["user_group_id"], name: "index_meeting_groups_on_user_group_id"
+  end
+
   create_table "meeting_participants", force: :cascade do |t|
     t.integer "user_id"
     t.integer "meeting_id"
@@ -123,6 +130,8 @@ ActiveRecord::Schema.define(version: 20200410055422) do
     t.text "recurring"
     t.integer "creator_id"
     t.boolean "send_email", default: false
+    t.integer "access_mode", default: 0
+    t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
     t.index ["uid"], name: "index_meetings_on_uid"
