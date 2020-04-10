@@ -21,27 +21,24 @@
             <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:user_id).first %></div>
           </div>  
         </div>
-        <br/>
       <% else %>
         <%= f.hidden_field :user_id, value: current_user.id %>
       <% end %>
+      <br/>
       <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-6">
           <%= f.label :start_time, class: "form-label" %>
           <%= f.datetime_select :start_time, { default: Time.current }, { class: "form-control date-time-input" } %>
           <%#= f.text_field :start_time, class: "form-control datetimepicker-input #{form_is_invalid?(@meeting, :start_time)}", id: "datetimepicker", data: {target: "#datetimepicker", toggle: "datetimepicker"},  placeholder: true, autocomplete: "off" %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:start_time).first %></div>
           <p><%= t("time_zone") %>  <%= ActiveSupport::TimeZone[current_user.time_zone] %> (<%= link_to t("change"), dashboard_edit_user_path(current_user) %>)</p>
         </div>
-      </div>
-      <!-- <div class="row">
-        <div class="col-md-12">
+        <!-- <div class="col-md-6">
           <%#= f.label :time_zone, class: "form-label" %>
           <%#= f.time_zone_select :time_zone, nil, { }, class: "form-control #{form_is_invalid?(@meeting, :time_zone)}" %>
           <div class="invalid-feedback d-block"><%#= @meeting.errors.full_messages_for(:time_zone).first %></div>
-        </div>
-      </div> 
-      <br/> -->
+        </div> -->
+      </div>
       <% unless company_admin_interface? %>
         <br/>
         <div class="row">
@@ -71,6 +68,18 @@
           <%= f.label :recurring, class: "form-label" %>
           <%= f.select_recurring :recurring, nil, { allow_blank: true }, { class: "form-control #{form_is_invalid?(@meeting, :recurring)}" } %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:recurring).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-inline">
+            <label class="custom-switch">
+              <%= f.check_box :send_email, class: "custom-switch-input form-control" %>
+              <span class="custom-switch-indicator"></span>
+            </label>
+            <%= f.label :send_email, class: "ml-1" %>
+          </div>
         </div>
       </div>
       <br/>

@@ -21,8 +21,8 @@ class Meeting < ApplicationRecord
   before_save :set_start_time
   after_save :send_meeting_updated_notifications, if: :need_to_send_updated_notification
   before_create :setup
+  after_create :send_new_meeting_notifications
   after_create :check_subscriptions, if: -> {!self.public}
-  after_create :send_email_notifications
   before_destroy :delete_all_recordings
   after_destroy :send_meeting_canceled_notifications
 
@@ -94,7 +94,7 @@ class Meeting < ApplicationRecord
   end
   
   def invite_url
-    [Rails.configuration.base_url, invite_path].join("/")
+    [Rails.configuration.base_url, invite_path].join
   end  
   
   # Creates a meeting on the BigBlueButton server.
@@ -228,7 +228,7 @@ class Meeting < ApplicationRecord
   end  
   
   def dont_send_notifications
-    self.default?
+    self.default? || !self.send_email
   end  
   
   # Generates a uid for the meeting and BigBlueButton.  
@@ -242,7 +242,9 @@ class Meeting < ApplicationRecord
   def set_start_time
     @start_time_changed = !new_record? && start_time_changed?
     self.time_zone = owner.time_zone
+    #Time.zone = self.time_zone
     self.start_time = Time.zone.local_to_utc(self.start_time)
+    #Time.zone = owner.time_zone
   end  
   
   # Deletes all recordings associated with the meeting.
@@ -263,9 +265,12 @@ class Meeting < ApplicationRecord
     public? ? owner.pupils : participants
   end  
   
-  def send_email_notifications
+  def send_new_meeting_notifications
     return if dont_send_notifications
-    SendNewMeetingEmailJob.perform_async(email_recipients, self)
+    SendNewMeetingEmailJob.perform_async(owner.pupils, self) if public?
+    unless owner == creator 
+      MeetingMailer.new_meeting_email_for_tutor(self, owner).deliver_now
+    end  
   end
   
   def send_meeting_canceled_notifications
@@ -276,5 +281,5 @@ class Meeting < ApplicationRecord
   def send_meeting_updated_notifications
     return if dont_send_notifications
     SendUpdatedMeetingEmailJob.perform_async(email_recipients, self)
-  end  
+  end
 end  

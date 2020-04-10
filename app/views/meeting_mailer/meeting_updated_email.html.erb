@@ -11,8 +11,19 @@
       <p>
         <%= t('mailer.meeting.time') %>: <%= @meeting.start_time.in_time_zone(@user.time_zone).strftime("%d.%m.%Y %H:%M (GMT %:z)") %>
       </p>
+      <% unless @meeting.recurring.empty? %>
+        <p>
+          <%= t('mailer.meeting.schedule') %>: <%= @meeting.rule.to_s %>
+        </p>
+      <% end %>
       <p>
         <%= t('mailer.meeting.link') %>: <a href="<%= @meeting.invite_url %>"><%= @meeting.invite_url %></a>
+      </p>
+      
+      <p>
+        <small>
+          <%= t("mailer.footer.title_html", url: link_to("altfay.com", Rails.configuration.base_url)) %>
+        </small>  
       </p>
 
     </div>
