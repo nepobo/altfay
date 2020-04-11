@@ -7,7 +7,8 @@ module SessionsHelper
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 
-      redirect_to dashboard_meetings_path
+      redirect_to return_to_url(user)
+      #redirect_to dashboard_meetings_path
     end
   end
 

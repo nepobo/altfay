@@ -87,6 +87,7 @@ class DashboardController < ApplicationController
   
   def ensure_user_logged_in
     return if current_user
+    session[:return_to] = request.url
     redirect_to dashboard_login_path 
   end
   
