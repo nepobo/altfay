@@ -1,6 +1,6 @@
 <tr>
   <td>
-    <% if recording[:isAdmin] %> 
+    <% if recording[:isAdmin] && meeting_uid_from_bbb(recording[:meetingID]).present? %> 
       <div id="recording-title" class="form-inline edit_hover_class" data-recordid="<%= recording[:recordID] %>" data-meeting-uid="<%= meeting_uid_from_bbb(recording[:meetingID]) %>" data-path="<%= rename_recording_dashboard_meeting_path(meeting_uid: meeting_uid_from_bbb(recording[:meetingID])) %>">
         <text id='recording-text'>
           <% if recording[:metadata][:name] %>
