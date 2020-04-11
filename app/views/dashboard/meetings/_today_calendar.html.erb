@@ -3,7 +3,7 @@
   <ul class="list-group">
     <% today_events.each do |event| %>
       <li class="list-group-item">
-        <%= link_to raw("<span class='event-time'>#{event_time(event)}</span> - #{event.name} (#{event.owner.full_name})"), dashboard_meeting_path(event, date: event.start_time.to_date) %>
+        <%= link_to raw(event_link_title(event, current_user)), dashboard_meeting_path(event, date: event.start_time.to_date) %>
       </li>
     <% end %>  
   </ul>

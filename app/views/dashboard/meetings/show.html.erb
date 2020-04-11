@@ -45,24 +45,20 @@
       <% if @mode == "recordings" %>
         <%= render "dashboard/shared/sessions", recordings: @recordings, only_public: false, user_recordings: false, search: false %>
       <% else %>
-        <% if @meeting.access_public? %>
-          <% if false %>
-          <label class="form-label"><%= t("room.invite_participants") %></label>
-          <form class="form-inline invite-form">
-            <div class="input-icon invite-link-input">
-              <span class="input-icon-addon">
-                <i class="fas fa-link"></i>
-              </span>
-              <input id="invite-url" type="text" class="form-control w-100" value="<%= request.base_url + @meeting.invite_path %>" readonly="">
-            </div>
-            <div id="copy" class="btn btn-primary mx-2">
-              <i class="fas fa-copy"></i>
-              <%= t("copy") %>
-            </div>
-          </form>
-          <br/>
-          <% end %>
-        <% end %>
+        <label class="form-label"><%= t("meeting.link") %></label>
+        <form class="form-inline invite-form">
+          <div class="input-icon invite-link-input">
+            <span class="input-icon-addon">
+              <i class="fas fa-link"></i>
+            </span>
+            <input id="invite-url" type="text" class="form-control w-100" value="<%= request.base_url + @meeting.invite_path %>" readonly="">
+          </div>
+          <div id="copy" class="btn btn-primary mx-2">
+            <i class="fas fa-copy"></i>
+            <%= t("copy") %>
+          </div>
+        </form>
+        <br/>
         <%= render "main_settings", meeting: @meeting %>
       <% end %> 
     </div>
