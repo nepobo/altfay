@@ -124,10 +124,11 @@ class User < ApplicationRecord
     return Meeting.none unless curated_company.present?
     tutor_ids = curated_company.users.pluck(:id)
     company_pupil_ids = curated_company.pupils.pluck(:id)
+    pupils_and_tutors = tutor_ids + company_pupil_ids
     Meeting.left_outer_joins(:meeting_participants)
      .owned_by(tutor_ids)
      .where("meeting_participants.user_id IN (?) AND access_mode = ?", 
-            company_pupil_ids, Meeting.access_modes[:for_pupils])
+            pupils_and_tutors, Meeting.access_modes[:for_pupils])
      .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))          
