@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   include SessionsHelper
   
   before_action :check_subdomain
-  around_action :set_time_zone, if: :current_user
+  #around_action :set_time_zone, if: :current_user
   
   protect_from_forgery with: :exception, prepend: true
   
