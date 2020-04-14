@@ -28,6 +28,9 @@ class User < ApplicationRecord
   has_many :pupils, through: :pupil_subscriptions
   has_many :tutor_subscriptions, class_name: "Subscription", dependent: :destroy
   has_many :tutors, through: :tutor_subscriptions
+  has_many :company_subscriptions, class_name: "Company::Subscription",
+                                   dependent: :destroy
+  has_many :companies, through: :company_subscriptions                                  
   has_many :invitations, class_name: "Invitation",
                          foreign_key: :tutor_id,
                          dependent: :destroy
@@ -69,6 +72,7 @@ class User < ApplicationRecord
   scope :search_by_full_name, 
     -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
   scope :members_of_groups, -> (group_ids) { joins(:tutor_groups).where("user_groups.id IN (?)", group_ids) }
+  scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
                                
   mount_uploader :avatar, AvatarUploader                             
 
@@ -103,19 +107,25 @@ class User < ApplicationRecord
   end  
   
   def subscription_meetings
+    company_tutor_ids = User.employees_of_companies(companies.pluck(:id)).pluck(:id)
+    tutor_ids = tutors.pluck(:id)
     Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
-     .owned_by(tutors.pluck(:id))
+     .owned_by(tutor_ids)
      .where("meeting_participants.user_id = ? AND access_mode = ?", 
              self.id, Meeting.access_modes[:for_pupils]
            )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
-                .owned_by(tutors.pluck(:id))
+                .owned_by(tutor_ids)
                 .where("meeting_groups.user_group_id IN (?) AND access_mode = ?", 
                        tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
                       )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
-                .owned_by(tutors.pluck(:id))
-                .where(access_mode: Meeting.access_modes[:public]))          
+                .owned_by(tutor_ids)
+                .where(access_mode: Meeting.access_modes[:public]))
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(company_tutor_ids)
+                .where(access_mode: Meeting.access_modes[:public]))                    
+     .upcoming
      .ordered
      .uniq
   end
@@ -132,13 +142,14 @@ class User < ApplicationRecord
      .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))          
+     .upcoming
      .ordered
      .uniq
   end  
   
   def accessible_meetings
     return company_meetings if company_admin? && interface_admin?
-    meetings + subscription_meetings       
+    meetings.upcoming + subscription_meetings       
   end  
   
   def admin? 

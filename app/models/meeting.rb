@@ -36,7 +36,8 @@ class Meeting < ApplicationRecord
   validates :participant_ids, presence: true, if: :need_participants_validation
   validates :group_ids, presence: true, if: :need_groups_validation
   
-  scope :upcoming, -> { where("start_time >= ?", Time.current) }
+  scope :upcoming, -> { where("start_time >= ? OR recurring IS NOT NULL", 
+                               Date.current.beginning_of_month) }
   scope :previous, -> { where("start_time < ?", Time.current) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }

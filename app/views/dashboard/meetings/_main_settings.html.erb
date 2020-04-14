@@ -3,6 +3,11 @@
     <dl>
       <dt><%= t("meeting.name") %></dt>
       <dd><%= meeting.name %></dd>
+      
+      <% if company_admin_interface? %>
+        <dt><%= t("meeting.tutor") %></dt>
+        <dd><%= meeting.owner.full_name %></dd>
+      <% end %>
             
       <% if meeting.start_time.present? %>
         <dt><%= t("meeting.start_time") %></dt>

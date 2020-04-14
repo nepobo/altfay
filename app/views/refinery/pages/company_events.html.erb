@@ -1,0 +1,54 @@
+<% content_for :breadcrumbs_page_title, find_page_title(@page) %>
+
+<%= render "/refinery/pages/shared/breadcrumbs" %>
+
+<div class="container">
+  <%= render "/refinery/content_page" %>
+  <% mode = params[:mode] %>
+  <% meetings = @current_company.public_meetings %>
+  <% start = params.fetch(:start_date, Time.zone.now).to_date %>
+  <% start_date = start.beginning_of_month %>
+  <% end_date = start.end_of_month %>
+  <% calendar_events = meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } %>
+  
+  <div class="row">
+    <div class="col-md-12">
+      <div class="company-meetings-table">
+        <% if meetings.any? %>
+          <div class="row">
+            <div class="col-md-12">
+              <% time_zone = current_user ? current_user.time_zone : meetings.first.time_zone %>
+              <p><strong><%= t("meeting.company_meetings_time_zone", zone: ActiveSupport::TimeZone[time_zone]) %></strong></p>
+            </div>
+          </div>
+        <% end %>  
+        
+        <div id="tabs">
+            <ul class="tabs">
+                <li id="tab1" class="<%= [nil, 'today'].include?(mode) ? 'current' : '' %>">
+                  <%= link_to t("meeting.today"), [request.path, "?mode=today"].join %>
+                </li>
+                <li id="tab2" class="<%= mode == 'week' ? 'current' : '' %>">
+                  <%= link_to t("meeting.for_week"), [request.path, "?mode=week"].join %>
+                </li>
+                <li id="tab3" class="<%= mode == 'month' ? 'current' : '' %>">
+                  <%= link_to t("meeting.for_month"), [request.path, "?mode=month"].join  %>
+                </li>
+            </ul>
+            <div class="contents">
+                <div class="tabscontent" id="content1" style="display: <%= [nil, 'today'].include?(mode) ? 'block' : 'none' %>">
+                  <%= render "dashboard/meetings/today_calendar", events: calendar_events %>  
+                </div>
+                <div class="tabscontent" id="content2" style="display: <%= mode == 'week' ? 'block' : 'none' %>">
+                  <%= render "dashboard/meetings/week_calendar", events: calendar_events %>  
+                </div>
+                <div class="tabscontent" id="content3" style="display: <%= mode == 'month' ? 'block' : 'none' %>">
+                  <%= render "dashboard/meetings/month_calendar", events: calendar_events %>
+                </div>
+            </div>
+        </div> 
+      </div>
+    </div>
+  </div>
+</div>
+

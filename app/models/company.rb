@@ -8,6 +8,11 @@ class Company < ApplicationRecord
   
   validates :name, presence: true
   
+  def public_meetings
+    Meeting.owned_by(users.pluck(:id))
+           .where(access_mode: Meeting.access_modes[:public])
+  end  
+  
   def add_subscriber(user)
     return unless user.present?
     return if has_subscriber?(user)

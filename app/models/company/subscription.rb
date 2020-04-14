@@ -15,7 +15,7 @@ class Company::Subscription < ApplicationRecord
     id
   end
   
-  #private 
+  private 
   
     def notify_company_admin
       CompanyMailer.new_subscription_email(pupil, company.admin).deliver_now

@@ -643,6 +643,7 @@ ru:
     time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
     groups: Группы
     please_write_your_name: Укажите ваше имя пожалуйста
+    company_meetings_time_zone: Время мероприятий указано для часового пояса %{zone} 
     access_mode:
       title: Уровень доступа
       public: Доступно всем подписчикам

@@ -1085,9 +1085,9 @@ ul.tag-cloud li {
    ==================================================
    ================================================== */
 
-#horizontal-tabs { margin-bottom: 30px }
+#horizontal-tabs, #tabs { margin-bottom: 30px }
 
-#horizontal-tabs ul.tabs li {
+#horizontal-tabs ul.tabs li, #tabs ul.tabs li {
     background: #fafafa;
     border-right: 1px solid #ddd;
     border-top: 2px solid #283043;
@@ -1097,13 +1097,13 @@ ul.tag-cloud li {
     padding: 12px;
 }
 
-#horizontal-tabs ul.tabs li.current {
+#horizontal-tabs ul.tabs li.current, #tabs ul.tabs li.current {
     border-bottom: 1px solid #fff;
     background: none;
     cursor: default;
 }
 
-#horizontal-tabs ul.tabs {
+#horizontal-tabs ul.tabs, #tabs ul.tabs  {
     border-left: 1px solid #ddd;
     overflow: hidden;
     border-radius: 2px;
@@ -1112,18 +1112,18 @@ ul.tag-cloud li {
     padding: 0;
 }
 
-#horizontal-tabs .contents {
+#horizontal-tabs .contents, #tabs .contents {
     border: 1px solid #ddd;
     margin-top: -1px;
     border-radius: 2px;
 }
 
-#horizontal-tabs .tabscontent.no-padding {
+#horizontal-tabs .tabscontent.no-padding, #tabs .tabscontent.no-padding {
     padding-left: 0;
     padding-right: 0;
 }
 
-#horizontal-tabs .tabscontent {
+#horizontal-tabs .tabscontent, #tabs .tabscontent {
     display: none;
     overflow: hidden;
     padding: 20px 20px 0;

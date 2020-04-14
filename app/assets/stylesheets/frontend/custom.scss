@@ -214,3 +214,10 @@ form.reply {
     }
   }  
 }
+
+.company-meetings-table {
+  margin: 30px 0px;
+  .simple-calendar {
+    overflow-x: auto;
+  }
+}

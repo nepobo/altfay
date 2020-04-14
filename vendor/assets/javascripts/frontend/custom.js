@@ -485,7 +485,7 @@ jQuery('#tweets').tweetMachine('', {
 /*	Tabs Control Section
 /*----------------------------------------------------*/
 
-	jQuery("#horizontal-tabs").tytabs({
+  jQuery("#horizontal-tabs").tytabs({
 		tabinit: "1",
 		fadespeed: "fast"
 	});
