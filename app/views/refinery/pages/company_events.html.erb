@@ -4,6 +4,8 @@
 
 <div class="container">
   <%= render "/refinery/content_page" %>
+  <% time_zone = current_user ? current_user.time_zone : @current_company.admin&.time_zone %>
+  <% Time.zone = time_zone %>
   <% mode = params[:mode] %>
   <% meetings = @current_company.public_meetings %>
   <% start = params.fetch(:start_date, Time.zone.now).to_date %>
@@ -17,7 +19,6 @@
         <% if meetings.any? %>
           <div class="row">
             <div class="col-md-12">
-              <% time_zone = current_user ? current_user.time_zone : meetings.first.time_zone %>
               <p><strong><%= t("meeting.company_meetings_time_zone", zone: ActiveSupport::TimeZone[time_zone]) %></strong></p>
             </div>
           </div>
