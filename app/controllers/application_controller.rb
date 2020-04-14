@@ -5,7 +5,6 @@ class ApplicationController < ActionController::Base
   include SessionsHelper
   
   before_action :check_subdomain
-  #around_action :set_time_zone, if: :current_user
   
   protect_from_forgery with: :exception, prepend: true
   
@@ -22,9 +21,5 @@ class ApplicationController < ActionController::Base
         redirect_to subdomain: nil
       end    
     end  
-  end
-  
-  def set_time_zone(&block)
-    Time.use_zone(current_user.time_zone, &block)
-  end  
+  end 
 end
