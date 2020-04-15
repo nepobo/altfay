@@ -1,32 +1,27 @@
-<% breadcrumb  t("group_content.videos"), dashboard_group_videos_path(@group) %>
+<%# breadcrumb  t("group_content.videos"), dashboard_group_videos_path(@group) %>
 
-<div class="container-fluid pt-6">
-  <div class="row mt-2">
-    <div class="col-12">
-      <p class="subtitle"><%= @group.name %></p>
+<% content_for :top_menu do %>
+  <%= render "dashboard/users/groups/menu", group: @group %>
+<% end %>
+
+<div class="pb-5">
+  <div class="container-fluid pt-6">
+    <%= render "dashboard/shared/components/subtitle", subtitle: @group.name, search: false %>
+    
+    <div class="row">
+      <div class="col-sm-12 text-right mb-3">
+        <%= link_to t("group_content.add_videos"), "#", class: "btn btn-sm btn-secondary", data: {toggle: "modal", target: "#addGroupVideosModal"} %>
+        <%= link_to t("group_content.delete_videos"), "#", class: "btn btn-sm btn-danger", id: "deleteGroupContentBtn" %>
+      </div>  
     </div>
-  </div>
-  <hr class="mt-0 mb-3">
-  
-  <div class="card">
-    <div class="card-header">
-      <%= render "dashboard/users/groups/menu", group: @group %> 
-    </div>
-    <div class="card-body grey-bk">
-      <div class="row">
-        <div class="col-md-12 text-right mb-3">
-          <%= link_to t("group_content.add_videos"), "#", class: "btn btn-primary", data: {toggle: "modal", target: "#addGroupVideosModal"} %>
-          <%= link_to t("group_content.delete_videos"), "#", class: "btn btn-primary", id: "deleteGroupContentBtn" %>
-        </div>  
-      </div>
-      <div class="row">
-        <div class="col-12">
-          <div class="card" id="groupVideos">
-            <%= render "list", videos: @videos, categories: @categories, group: @group %> 
-          </div>
+    
+    <div class="row">
+      <div class="col-12">
+        <div id="groupVideos">
+          <%= render "list", videos: @videos, categories: @categories, group: @group %> 
         </div>
       </div>
     </div>
+    <%= render "add_group_videos_modal" %>
   </div>
-  <%= render "add_group_videos_modal" %>
 </div>

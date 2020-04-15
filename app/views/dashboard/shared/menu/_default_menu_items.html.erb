@@ -60,7 +60,7 @@
     <i class="fe fe-film"></i> <%= t("header.dropdown.videos.subscription_videos") %>
   <% end %>
 </li> 
-<% if policy(User::Article).index? %>
+<% if false && policy(User::Article).index? %>
   <li>
     <%= active_link_to dashboard_articles_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
       <i class="fe fe-edit-3"></i> <%= t("article.articles") %>

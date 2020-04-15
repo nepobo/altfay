@@ -56,20 +56,21 @@ a {
   pointer-events: none;
 }
 
-body.dashboard .header {
-  height: $header-height;
-}
-
-.content-wrapper {
-  position: relative;
-  height: auto;
-  min-height: calc(100% - #{$header-height} - #{$footer-height});
-  background-color: #F5F7FB;
-}
+body.dashboard {
+ .header {
+   height: $header-height;
+ }
+ .sub-header {
+   height: $sub-header-height;
+ }
+} 
 
 .footer {
   height: $footer-height;
   width: 100%;
+  //border-top: none;
+  //display: flex;
+  //flex-direction: column;
 }
 
 .background {
@@ -147,13 +148,18 @@ body.login .wrapper {
 }
 
 #content {
-  //&.full-width {
-  //  width: 100% !important;
-  //}
   width: 100%;
-  //@media (min-width: 769px) and (max-width: 910px) {
-  //  width: 80%;
-  //}
+  .content-wrapper {
+    position: relative;
+    height: auto;
+    min-height: calc(100% - #{$header-height} - #{$footer-height});
+    background-color: #F5F7FB;
+  }
+  &.with-subheader {
+    .content-wrapper {
+      min-height: calc(100% - #{$header-height} - #{$footer-height} - #{$sub-header-height});
+    }  
+  }
 }
 
 #sidebar {

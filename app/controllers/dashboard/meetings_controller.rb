@@ -9,7 +9,7 @@ class Dashboard::MeetingsController < DashboardController
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
   #before_action :set_time_zome, only: [:edit, :show, :update, :create]
-  breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
+  breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: [:index, :show]
   
   def index
     @meetings = current_user.accessible_meetings

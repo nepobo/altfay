@@ -21,7 +21,9 @@
         <%= link_to refinery.root_url(subdomain: tutor.page.subdomain), class: "btn btn-secondary btn-sm", target: "_blank" do  %>
           <i class='fas fa-external-link-alt'></i> <%= t("tutor.personal_page") %>
         <% end %>
-        <%= link_to t("unsubscribe"), unsubscribe_dashboard_tutor_path(tutor.id), method: :delete, data: { confirm: t("subscription.unsubscribe_confirm_text") }, class: "btn btn-sm btn-danger"  %>
+        <%= link_to unsubscribe_dashboard_tutor_path(tutor.id), method: :delete, data: { confirm: t("subscription.unsubscribe_confirm_text") }, class: "btn btn-sm btn-danger" do %>
+          <i class='fe fe-trash'></i> <%= t("unsubscribe") %>
+        <% end %>
       </td>
     </tr>
   <% end %>

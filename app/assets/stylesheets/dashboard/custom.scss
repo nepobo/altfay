@@ -111,6 +111,9 @@ a[aria-expanded=false], button[aria-expanded=false] {
   .actions {
     display: inline-block;
     float: right;
+    a:last-child {
+      margin-left: 5px;
+    }
   }
 }
 

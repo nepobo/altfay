@@ -55,8 +55,9 @@
       <%= render 'dashboard/shared/sidebar_menu' if current_user %>
 
       <!-- Page Content -->
-      <div id="content" >
+      <div id="content" class="<%= content_for?(:top_menu) ? 'with-subheader' : '' %>">
         <%= render "dashboard/shared/header" %>
+        <%= render "dashboard/shared/top_menu" if content_for?(:top_menu) %>
                 
         <div class="content-wrapper">
           <%= render 'dashboard/shared/breadcrumbs' %>

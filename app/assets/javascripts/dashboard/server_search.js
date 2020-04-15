@@ -10,6 +10,7 @@ $(document).on('turbolinks:load', function(){
      controller == "dashboard/users/pupil_videos" && action == "index" || 
      controller == "dashboard/users/groups" && action == "index" ||
      controller == "dashboard/users/groups/members" && action == "index" ||
+     controller == "dashboard/users/groups/documents" && action == "index" ||
      controller == "dashboard/companies/subscriptions" && action == "index" || 
      controller == "dashboard/companies/employees" && action == "index" ) {
     var search_input = $('#search_bar');

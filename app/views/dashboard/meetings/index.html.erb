@@ -1,31 +1,31 @@
+<% content_for :top_menu do %>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meetings_path, class: "nav-link", active: { mode: nil } do %>
+      <%= t("meeting.today") %>
+    <% end %>
+  </li>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meetings_path(mode: 'week'), class: "nav-link", active: { mode: 'week' } do %>
+      <%= t("meeting.for_week") %>
+    <% end %>
+  </li>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "nav-link", active: { mode: 'month' } do %>
+      <%= t("meeting.for_month") %>
+    <% end %>
+  </li>
+<% end %>
+
+<div class="pb-5">
   <div class="container-fluid">
     <div class="row">
       <div class="col-md-12 mt-4 mb-4 text-right">
         <% if policy(Meeting).create? %>
-          <%= link_to t("meeting.new_meeting_title"), new_dashboard_meeting_path, class: "btn btn-primary" %>
+          <%= link_to t("meeting.new_meeting_title"), new_dashboard_meeting_path, class: "btn btn-primary btn-sm" %>
         <% end %>  
       </div>  
     </div>
     <div class="card">
-      <div class="card-header">
-        <ul class="nav nav-pills card-header-pills">
-          <li class="nav-item">
-            <%= active_link_to dashboard_meetings_path, class: "nav-link", active: { mode: nil } do %>
-              <%= t("meeting.today") %>
-            <% end %>
-          </li>
-          <li class="nav-item">
-            <%= active_link_to dashboard_meetings_path(mode: 'week'), class: "nav-link", active: { mode: 'week' } do %>
-              <%= t("meeting.for_week") %>
-            <% end %>
-          </li>
-          <li class="nav-item">
-            <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "nav-link", active: { mode: 'month' } do %>
-              <%= t("meeting.for_month") %>
-            <% end %>
-          </li>
-        </ul>
-      </div>
       <div class="card-body">
         <div class="meetings-table">
           <% if @mode == "week" %>
@@ -41,4 +41,6 @@
         </div>
       </div>
     </div> 
-  </div> 
+  </div>
+</div>  
+   

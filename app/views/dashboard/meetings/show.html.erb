@@ -1,4 +1,17 @@
-<% breadcrumb @meeting.name, dashboard_meeting_path(@meeting, date: params[:date]) %>
+<% content_for :top_menu do %>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meeting_path(@meeting), class: "nav-link", active: { mode: nil } do %>
+      <%= t("meeting.main_settings") %>
+    <% end %>
+  </li>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meeting_path(@meeting, mode: 'recordings'), class: "nav-link", active: { mode: 'recordings' } do %>
+      <%= t("meeting.records") %>
+    <% end %>
+  </li>
+<% end %>
+
+<%# breadcrumb @meeting.name, dashboard_meeting_path(@meeting, date: params[:date]) %>
 
 <div class="container-fluid pt-6 meeting-edit">
   <div class="row mt-2 meeting-edit">
@@ -27,20 +40,6 @@
   <hr class="mt-0 mb-3">
   
   <div class="card">
-    <div class="card-header">
-      <ul class="nav nav-pills card-header-pills">
-        <li class="nav-item">
-          <%= active_link_to dashboard_meeting_path(@meeting), class: "nav-link", active: { mode: nil } do %>
-            <%= t("meeting.main_settings") %>
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= active_link_to dashboard_meeting_path(@meeting, mode: 'recordings'), class: "nav-link", active: { mode: 'recordings' } do %>
-            <%= t("meeting.records") %>
-          <% end %>
-        </li>
-      </ul>
-    </div>
     <div class="card-body">
       <% if @mode == "recordings" %>
         <%= render "dashboard/shared/sessions", recordings: @recordings, only_public: false, user_recordings: false, search: false %>
