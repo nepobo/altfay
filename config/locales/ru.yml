@@ -159,6 +159,7 @@ ru:
   read_more: Читать
   add: Добавить
   send: Отправить
+  downloaded_at: Дата выгрузки
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -644,6 +645,8 @@ ru:
     groups: Группы
     please_write_your_name: Укажите ваше имя пожалуйста
     company_meetings_time_zone: Время мероприятий указано для часового пояса %{zone} 
+    export_to_excel: Выгрузить участников в Excel
+    attendees: Участники мероприятия
     access_mode:
       title: Уровень доступа
       public: Доступно всем подписчикам

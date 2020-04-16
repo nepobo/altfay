@@ -104,6 +104,10 @@ gem 'browser'
 
 gem "letter_opener"
 
+#working with excel 
+gem "axlsx"
+gem 'caxlsx_rails'
+
 #background jobs
 gem 'sucker_punch'
 

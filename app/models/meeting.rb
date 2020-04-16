@@ -205,7 +205,6 @@ class Meeting < ApplicationRecord
     
   def add_attendee(user)
     return false if user == owner
-    return false if attendees.include?(user)
     attendees.create(user_id: user.id)
   end
   
@@ -231,6 +230,10 @@ class Meeting < ApplicationRecord
       MeetingMailer.new_meeting_email_for_tutor(self, owner).deliver_now
     end  
   end
+  
+  def grouped_attendees
+    attendees.group_by { |a| a.created_at.to_date.to_s }       
+  end  
     
   private
   

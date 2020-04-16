@@ -228,3 +228,12 @@ a[aria-expanded=false], button[aria-expanded=false] {
     }
   }
 }
+
+.actions-box {
+  display: flex;
+  justify-content: flex-end;
+  margin: 5px 0px;
+  button:first-child, a:first-child, form  {
+    margin-right: 5px;
+  }
+}

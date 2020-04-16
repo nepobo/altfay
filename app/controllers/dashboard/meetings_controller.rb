@@ -179,6 +179,18 @@ class Dashboard::MeetingsController < DashboardController
     flash[:success] = I18n.t("meeting.notifications_were_successfully_sent")
     @meeting.send_new_meeting_notifications
     redirect_back(fallback_location: dashboard_root_path)
+  end
+  
+  def export_attendees
+    @attendees = @meeting.grouped_attendees
+    respond_to do |format|
+      format.xlsx {
+        response.headers[
+          'Content-Disposition'
+        ] = "attachment; filename=#{I18n.t('meeting.attendees')}.xlsx"
+      }
+    format.html { redirect_to dashboard_meeting_path(@meeting) }
+    end
   end  
 
   private
