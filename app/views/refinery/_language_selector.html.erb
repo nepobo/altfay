@@ -1,0 +1,21 @@
+<div class="phone-login pull-left">
+  <div class="btn-group language btn-select">
+    <a href="#" data-toggle="dropdown" role="button" class="dropdown-toggle">
+    <% flag = params[:locale] == 'ru' ? 'russia' : 'usa' %>
+    <%= image_tag("frontend/#{flag}_flag.png") %>
+    <span class="caret"></span>
+    </a>
+    <ul class="dropdown-menu">
+        <li>
+          <%= link_to refinery.root_url(subdomain: false, locale: :en) do %>
+            <%= image_tag("frontend/usa_flag.png") %> English
+          <% end %>
+        </li>
+        <li>
+          <%= link_to refinery.root_url(subdomain: false, locale: :ru) do %>
+            <%= image_tag("frontend/russia_flag.png") %> Русский
+          <% end %>
+        </li>
+    </ul>
+  </div>
+</div> 

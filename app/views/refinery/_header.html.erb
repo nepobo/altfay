@@ -1,12 +1,7 @@
 <div class="top-bar hidden-xs">
   <div>
     <div class="container">
-      <div class="pull-left">
-        <ul class="social pull-left">
-            <li class="facebook">ru</li>
-            <!--<li class="rss"><a href="#"><i class="fa fa-rss"></i></a></li>-->
-        </ul>
-      </div> 
+      <%= render "refinery/language_selector" %>
       <div class="phone-login pull-right">
           <% if ::Refinery::Setting.find_or_set(:show_phone_on_header, false) %>
             <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
@@ -26,11 +21,14 @@
             (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first) %>
             <%= link_to @current_company.name, company_root_page.url %>
           <% else %>
-            <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false) %>
+            <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false, locale: params[:locale]) %>
           <% end %>  
-        </h1>
+        </h1>  
     </div>
     <!-- /Logo -->
+    <div class="language-select-mobile" >
+      <%= render "refinery/language_selector" %>
+    </div>
     <!-- Mobile Menu -->
     <div class="mobile navbar-header">
         <a class="navbar-toggle" data-toggle="collapse" href=".navbar-collapse">
@@ -68,7 +66,7 @@
         main_menu.to_html
       %>
     <% else %>
-      <nav class="collapse navbar-collapse menu registrations-links">
+      <nav class="collapse navbar-collapse menu registrations-links" role="navigation">
         <ul class="nav navbar-nav sf-menu">
           <%= render 'refinery/top_header_mobile_menu' %> 
         </ul>
