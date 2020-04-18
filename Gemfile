@@ -180,6 +180,9 @@ gem 'ancestry'
 
 gem 'filters_spam', '~> 0.4'
 
+#localisation
+gem 'i18n-timezones'
+
 # Refinery CMS
 gem 'refinerycms', '~> 4.0'
 # Optionally, specify additional Refinery CMS Extensions here:

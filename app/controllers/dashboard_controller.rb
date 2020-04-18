@@ -5,7 +5,6 @@ class DashboardController < ApplicationController
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   
   before_action :migration_error?
-  #before_action :set_locale, if: :current_user
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
   around_action :set_time_zone, if: :current_user
@@ -18,20 +17,6 @@ class DashboardController < ApplicationController
   # Show an information page when migration fails and there is a version error.
   def migration_error?
     render :migration_error unless ENV["DB_MIGRATE_FAILED"].blank?
-  end
-
-  # Sets the appropriate locale.
-  def set_locale
-    update_locale(current_user)
-  end
-
-  def update_locale(user)
-    locale = if user && user.language != 'default'
-      user.language
-    else
-      http_accept_language.language_region_compatible_from(I18n.available_locales)
-    end
-    I18n.locale = locale == 'ru_RU' ? 'ru' : 'en'
   end
 
   def meeting_name_limit

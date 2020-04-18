@@ -307,6 +307,9 @@ GEM
     httpclient (2.8.3)
     i18n (0.9.5)
       concurrent-ruby (~> 1.0)
+    i18n-timezones (1.4.8)
+      i18n (>= 0.9.3)
+      rails (>= 5.1.6.2)
     ice_cube (0.16.3)
     inherited_resources (1.10.0)
       actionpack (>= 5.0, < 6.0)
@@ -722,6 +725,7 @@ DEPENDENCIES
   friendly_id (~> 5.2.4)
   health_check
   http_accept_language
+  i18n-timezones
   jbuilder (~> 2.5)
   jquery-rails
   jquery-ui-rails
