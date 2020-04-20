@@ -4,7 +4,7 @@ class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
   include ApplicationHelper
 
-  #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
+  skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
