@@ -1,6 +1,5 @@
 <% if Rails.env.production? %>
   <script>
-    if ($("#myZadarmaCallmeWidget6067").length > 0) {
       var myZadarmaCallmeWidget6067;
       var myZadarmaCallmeWidgetFn6067 = function() {
         myZadarmaCallmeWidget6067 = new ZadarmaCallmeWidget("myZadarmaCallmeWidget6067");
@@ -14,6 +13,5 @@
       } else if (window.attachEvent) {
         window.attachEvent('onload', myZadarmaCallmeWidgetFn6067);
       }
-    }
   </script>
 <% end %>
