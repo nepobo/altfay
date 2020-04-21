@@ -4,7 +4,6 @@
   <head>
     <%= render "/refinery/head" %>
     <%= render "/refinery/javascripts" %>
-
     <%= render "/shared/yandex_metrics" %>
   </head>
   <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
@@ -28,6 +27,8 @@
       <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>
     </div>
     <%= javascript_include_tag "frontend" %>
+    <%= javascript_include_tag "zadarma" %>
+    <%= render "refinery/shared/zadarma.js" %>
     <%= yield :javascripts_end %>
   </body>
 </html>
