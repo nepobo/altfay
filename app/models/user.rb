@@ -58,8 +58,8 @@ class User < ApplicationRecord
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
-                    allow_blank: true
-  validates :phone, phone: { possible: true, types: :mobile }
+                    presence: true
+  validates :phone, phone: { possible: true, types: :mobile, countries: [:us, :ru] }
   validate :phone_uniqueness
 
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
@@ -333,8 +333,8 @@ class User < ApplicationRecord
   def create_tutor_profile
     return true if profile.present?
     create_profile
-  end  
-  
+  end
+   
   private
   
     def sanitize_phone

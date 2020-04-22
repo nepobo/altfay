@@ -20,7 +20,7 @@
       <div class="col-12">
         <%= f.label t("phone"), class: "form-label" %>
         <div class="input-icon">
-          <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone") %>
+          <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164)} %>
         </div>
       </div> 
     </div>
