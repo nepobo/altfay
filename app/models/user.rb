@@ -59,7 +59,7 @@ class User < ApplicationRecord
                     uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
                     presence: true
-  validates :phone, phone: { possible: true, types: :mobile, countries: [:us, :ru] }
+  validates :phone, phone: { possible: true, types: :mobile } #countries: [:us, :ru]
   validate :phone_uniqueness
 
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create

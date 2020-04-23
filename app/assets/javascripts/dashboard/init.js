@@ -14,31 +14,6 @@ $(document).on('turbolinks:load', function(){
   //    phoneRegionCode: country
   //  })
   //};
-
-  var phoneInput = document.querySelector('.phone-input');
-  if (phoneInput) {
-    var curCountry = $(".phone-input").data('country');
-    var country;
-    if (curCountry) {
-      country = curCountry
-    } else {
-      country = "auto"
-    };
-    window.intlTelInput(phoneInput, {
-      preferredCountries: ["ru", "us"],
-      autoPlaceholder: "aggressive",
-      formatOnDisplay: true,
-      separateDialCode: true,
-      initialCountry: country,
-      geoIpLookup: function(success, failure) {
-        $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-          var countryCode = (resp && resp.country) ? resp.country : "";
-          success(countryCode);
-        });
-      },
-      utilsScript: "http://altfay.local:3000/intlTelInputUtils.js"
-    });
-  };
   
   $('#sidebar-menu').metisMenu();
   

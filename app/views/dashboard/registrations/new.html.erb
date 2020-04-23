@@ -1,3 +1,7 @@
+<% content_for :footer_javascripts do %>
+  <%= render "dashboard/shared/phone_input_script", hidden_input_name: "registration[phone]" %>
+<% end %>
+
 <div class="container">
   <div class="row pt-7">
     <div class="col-12 col-md-8 offset-md-2">
@@ -6,15 +10,16 @@
           <h4 class="mt-2"><%= t("signup.subtitle") %></h4>
         </div>
         <div class="card-body background">
-          <%= form_for @registration, url: dashboard_create_user_path, method: :post do |f|  %>
+          <%= form_for @registration, url: dashboard_create_user_path, method: :post do |f|  %> 
             <%= f.hidden_field :time_zone, value: cookies["browser.timezone"] %>
+            <%= f.hidden_field :language, value: I18n.locale || "default" %>
             <%= f.hidden_field :tutor_id, value: params[:tutor_id] || @registration.tutor_id %>
             <%= f.hidden_field :company_id, value: params[:company_id] || @registration.company_id %>
             <div id="registration-fields">
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <%= f.label class: "form-label" do %>
+                    <%= f.label :first_name, class: "form-label" do %>
                       <%= t("settings.account.first_name") %>
                       <span class="form-required">*</span>
                     <% end %>
@@ -24,7 +29,7 @@
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <%= f.label class: "form-label" do %>
+                    <%= f.label :last_name, class: "form-label" do %>
                       <%= t("settings.account.last_name") %>
                       <span class="form-required">*</span>
                     <% end %>
@@ -33,24 +38,30 @@
                   </div>
                 </div>    
               </div>  
-              <div class="form-group">
-                <%= f.label class: "form-label" do %>
-                  <%= t("phone") %>
-                  <span class="form-required">*</span>
-                <% end %>
-                <%= f.phone_field :phone, class: "form-control phone-input #{form_is_invalid?(@registration, :phone)}", placeholder: t("phone"), required: true %>
-                <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:phone).first %></div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <%= f.label :phone, class: "form-label" do %>
+                      <%= t("phone") %>
+                      <span class="form-required">*</span>
+                    <% end %>
+                    <%= phone_field_tag :short_phone, @registration.phone, class: "form-control phone-input #{form_is_invalid?(@registration, :phone)}", placeholder: t("phone"), required: true %>
+                    <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:phone).first %></div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <%= f.label :email, class: "form-label" do %>
+                      <%= t("email") %>
+                      <span class="form-required">*</span>
+                    <% end %>
+                    <%= f.email_field :email, class: "form-control #{form_is_invalid?(@registration, :email)}", placeholder: t("email") %>
+                    <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:email).first %></div>
+                  </div>
+                </div>
               </div>
               <div class="form-group">
-                <%= f.label class: "form-label" do %>
-                  <%= t("email") %>
-                  <span class="form-required">*</span>
-                <% end %>
-                <%= f.email_field :email, class: "form-control #{form_is_invalid?(@registration, :email)}", placeholder: t("email") %>
-                <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:email).first %></div>
-              </div>
-              <div class="form-group">
-                <%= f.label class: "form-label" do %>
+                <%= f.label :password, class: "form-label" do %>
                   <%= t("password") %>
                   <span class="form-required">*</span>
                 <% end %>
@@ -58,7 +69,7 @@
                 <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:password).first %></div>
               </div>
               <div class="form-group">
-                <%= f.label class: "form-label" do %>
+                <%= f.label :password_confirmation, class: "form-label" do %>
                   <%= t("signup.password_confirm") %>
                   <span class="form-required">*</span>
                 <% end %>

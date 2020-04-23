@@ -3,7 +3,7 @@ class Registration
   include ActiveModel::Validations::Callbacks
   
   attr_accessor(
-    :first_name, :last_name, :email, :phone, :time_zone, :tutor_id,
+    :first_name, :last_name, :email, :phone, :time_zone, :tutor_id, :language,
     :company_id, :accepted_terms, :password, :password_confirmation
   )
   
@@ -63,6 +63,7 @@ class Registration
     hash[:email] = email
     hash[:phone] = phone
     hash[:accepted_terms] = accepted_terms
+    hash[:language] = language
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     cphone = Phonelib.parse(phone)
