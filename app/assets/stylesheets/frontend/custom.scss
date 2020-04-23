@@ -225,3 +225,9 @@ form.reply {
     color: #d35400;
   }
 }
+
+.city-img-background {
+  background: asset-url("frontend/city.jpeg") no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
