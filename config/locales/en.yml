@@ -797,7 +797,10 @@ en:
       back_to_site: Back to site
     dashboard_welcome:
       welcome: Wellcome to Fay
-      call_to_action: ""      
+      call_to_action: ""
+    globalize:
+      language:
+        ru: Russian      
   schedule:
     schedule: Schedule
     tip: Specify hours accessible for records

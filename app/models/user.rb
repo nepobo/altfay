@@ -8,7 +8,9 @@ class User < ApplicationRecord
   include ::APIConcern
   include ::BbbApi
   include ActiveModel::Dirty
-
+  
+  #translates :first_name, :last_name
+  
   attr_accessor :reset_token
   
   enum interface: [ :default, :admin ], _prefix: :interface
