@@ -13,5 +13,10 @@ module UsersHelper
   def occupations(user)
     return "" if user.occupations.empty?
     return user.occupations.map { |o| o.title.downcase }.join(", ")
+  end
+  
+  def groups_list_for(user, tutor)
+    return "" unless tutor && user 
+    user.tutor_groups.where(user_id: tutor.id).map(&:name).join(", ")
   end  
 end

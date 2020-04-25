@@ -2,10 +2,14 @@
 
 class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
+  include ApplicationHelper
 
+  #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
   before_action :find_meeting, except: [:index, :create, :new]
-  #before_action :verify_meting_ownership, except: [:create, :show, :join, :logout]
-  breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: :index
+  before_action :init_possible_participants, only: [:new, :edit, :create, :update]
+  before_action :init_company_employees, only: [:new, :edit, :create]
+  #before_action :set_time_zome, only: [:edit, :show, :update, :create]
+  breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: [:index, :show]
   
   def index
     @meetings = current_user.accessible_meetings
@@ -17,13 +21,14 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def new
-    @meeting = current_user.meetings.new(public: true)
+    #access_mode = company_admin_interface? ? "for_pupils" : "public"
+    @meeting = Meeting.new(access_mode: "public", send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
   end  
   
   def create
-    @meeting = current_user.meetings.new(meeting_params)
+    @meeting = Meeting.new(meeting_params)
     authorize @meeting, :create?
     #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
 
@@ -35,7 +40,7 @@ class Dashboard::MeetingsController < DashboardController
         redirect_to dashboard_meeting_path(@meeting)
       #end
     else
-      flash[:alert] = I18n.t("meeting.create_meeting_error")
+      flash.now[:alert] = I18n.t("meeting.create_meeting_error")
       render :new
     end
   end
@@ -44,6 +49,16 @@ class Dashboard::MeetingsController < DashboardController
   end 
 
   def show
+    if current_user.blank?
+      if @meeting.access_public?
+        @recordings = @meeting.public_recordings  
+        render :join, layout: "login"
+        return
+      else 
+        redirect_to(dashboard_login_path) && return
+      end    
+    end
+    
     unless @meeting.accessible_for?(current_user)
       flash[:alert] = I18n.t("meeting.you_dont_have_access")
       redirect_to dashboard_meetings_path
@@ -53,7 +68,7 @@ class Dashboard::MeetingsController < DashboardController
     @is_running = @meeting.running?
     @date = params[:date]
     @mode = params[:mode]
-    if @meeting.owned_by?(current_user)
+    if @meeting.can_managed_by?(current_user)
       @recordings = @meeting.recordings.each { |rec| rec[:isAdmin] = true }
     else 
       @recordings = @meeting.public_recordings  
@@ -66,7 +81,7 @@ class Dashboard::MeetingsController < DashboardController
       flash[:success] = I18n.t("meeting.update_meeting_success")
       redirect_to dashboard_meeting_path(@meeting)
     else
-      flash.now[:error] = I18n.t("meeting.update_meeting_error")
+      flash.now[:alert] = I18n.t("meeting.update_meeting_error")
       render :edit 
     end
   end
@@ -84,13 +99,29 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def join
+    if current_user.blank? && !@meeting.access_public?
+      redirect_to dashboard_login_path && return 
+    end
+    
     opts = default_meeting_options
-    unless @meeting.owned_by?(current_user)
-      @join_name = current_user.full_name
+    
+    @join_name = if current_user
+      current_user.full_name
+    else 
+      params[:meeting][:join_name]  
+    end
+    
+    unless @join_name
+      flash[:alert] = I18n.t("meeting.please_write_your_name")
+      redirect_to dashboard_meeting_path(@meeting) 
+      return
+    end  
+    
+    if current_user && !@meeting.owned_by?(current_user)
       @meeting.owner.add_subscriber(current_user)
     end
 
-    if @meeting.running? || @meeting.owned_by?(current_user)
+    if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
       opts[:user_is_moderator] = @meeting.owned_by?(current_user)
 
@@ -98,11 +129,11 @@ class Dashboard::MeetingsController < DashboardController
       settings = JSON.parse(@meeting[:settings])
       opts[:join_via_html5] = true
       
-      send_by_email_browser_information
+      #send_by_email_browser_information
       
-      @meeting.add_attendee(current_user)
+      @meeting.add_attendee(current_user) if current_user
 
-      redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
+      redirect_to @meeting.join_path(@join_name, opts, current_user&.uid)
     else
       # They need to wait until the meeting begins.
       render :wait
@@ -110,7 +141,7 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def destroy
-    @meeting.destroy if @meeting.owned_by?(current_user)
+    @meeting.destroy if @meeting.can_managed_by?(current_user)
     redirect_to dashboard_meetings_path
   end
 
@@ -136,13 +167,31 @@ class Dashboard::MeetingsController < DashboardController
 
   def logout
     # Redirect the correct page.
-    url = if current_user.tutor?
-      dashboard_meeting_path(@meeting)
-    else
+    url = if current_user && current_user.pupil?
       dashboard_meetings_path
+    else
+      dashboard_meeting_path(@meeting)
     end    
     redirect_to url
   end
+  
+  def notify
+    flash[:success] = I18n.t("meeting.notifications_were_successfully_sent")
+    @meeting.send_new_meeting_notifications
+    redirect_back(fallback_location: dashboard_root_path)
+  end
+  
+  def export_attendees
+    @attendees = @meeting.grouped_attendees
+    respond_to do |format|
+      format.xlsx {
+        response.headers[
+          'Content-Disposition'
+        ] = "attachment; filename=#{I18n.t('meeting.attendees')}.xlsx"
+      }
+    format.html { redirect_to dashboard_meeting_path(@meeting) }
+    end
+  end  
 
   private
   
@@ -163,9 +212,34 @@ class Dashboard::MeetingsController < DashboardController
 
     def meeting_params
       params.require(:meeting).permit(:name, :description, :start_time, 
-                                      :time_zone, :public, :recurring, 
-                                      meeting_participants: [])
+                                      :time_zone, :public, :recurring, :access_mode,
+                                      :user_id, :creator_id, :send_email,
+                                      participant_ids: [], group_ids: [])
     end
+    
+    #def set_time_zome
+    #  Time.zone = if @meeting.can_managed_by?(current_user)
+    #    @meeting.time_zone || current_user.time_zone
+    #  else
+    #    current_user.time_zone
+    #  end     
+    #end  
+    
+    def init_possible_participants
+      @possible_participants = if company_admin_interface?
+        current_user.curated_company.users_and_pupils.ordered
+      else 
+        current_user.pupils.ordered
+      end  
+    end
+    
+    def init_company_employees
+      @employees = if company_admin_interface?
+        current_user.curated_company.users.ordered
+      else 
+        User.none
+      end    
+    end  
 
     def find_meeting
       @meeting = Meeting.find_by!(uid: params[:meeting_uid])

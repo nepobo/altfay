@@ -9,6 +9,7 @@ class Refinery::TutorsController < ApplicationController
     #@products = products.order(price: params[:price_order] || :asc).
     #                     paginate(page: params[:page], per_page: per_page)
     @tutors = User.joins(:page).where("user_personal_pages.published IS TRUE")
+    @occupations = Occupation.root
   end
 
 end

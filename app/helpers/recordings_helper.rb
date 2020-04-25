@@ -28,6 +28,6 @@ module RecordingsHelper
   end
 
   def meeting_uid_from_bbb(bbb_id)
-    Meeting.find_by(bbb_id: bbb_id)[:uid]
+    Meeting.find_by(bbb_id: bbb_id)&.uid#[:uid]
   end
 end

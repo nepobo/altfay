@@ -3,10 +3,7 @@
   <ul class="list-group">
     <% today_events.each do |event| %>
       <li class="list-group-item">
-        <%= link_to "#{event_time(event)} - #{event.name} (#{event.owner.full_name})" , dashboard_meeting_path(event, date: event.start_time.to_date) %>
-        <% if event.owner.present? && event.owner != current_user %>
-          <%= t("meeting.tutor") %> - <%= event.owner.full_name %>
-        <% end %>  
+        <%= link_to raw(event_link_title(event, current_user)), main_app.dashboard_meeting_path(event, date: event.start_time.to_date) %>
       </li>
     <% end %>  
   </ul>

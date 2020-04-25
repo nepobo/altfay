@@ -12,7 +12,7 @@ class Invitation < ApplicationRecord
   
   validates :phone, presence: true
   validates :phone, phone: { possible: true, types: :mobile }
-  validates :user, uniqueness: { scope: :group }
+  #validates :user, uniqueness: { scope: :group }
   
   def url
     routes = Rails.application.routes.url_helpers

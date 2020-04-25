@@ -1,6 +1,6 @@
 class Dashboard::Users::GroupsController < DashboardController
   before_action :find_group, only: [:show, :edit, :update, :destroy]
-  breadcrumb I18n.t("group.groups"), :dashboard_groups_path, except: :index
+  breadcrumb I18n.t("group.groups"), :dashboard_groups_path, except: [:index, :show]
   
   def index
     @groups = current_user.groups.ordered 

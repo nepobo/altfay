@@ -4,7 +4,7 @@
     <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.pupil_title"), search: true %>
     <div class="row">
       <div class="col-md-12 text-right mb-3">
-        <%= link_to t("tutor.find_tutor"), refinery.refinery_tutors_path, class: "btn btn-primary" %>
+        <%= link_to t("tutor.find_tutor"), refinery.refinery_tutors_path, class: "btn btn-primary btn-sm" %>
       </div>  
     </div>
     <% if @invitations.any? %>
@@ -14,12 +14,12 @@
       <div class="col-12">
         <div class="card">
           <div class="table-responsive">
-            <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+            <table class="table table-hover table-outline table-vcenter card-table">
               <thead>
                 <tr>
-                  <th><%= t("tutor.tutor") %></th>
-                  <th><%= t("tutor.occupations") %></th>
-                  <th></th>
+                  <th width="30%"><%= t("tutor.tutor") %></th>
+                  <th width="40%"><%= t("tutor.occupations") %></th>
+                  <th width="30%"></th>
                 </tr>
               </thead>
               <tbody id="tutors-table">

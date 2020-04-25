@@ -1,5 +1,5 @@
 <div class="sessions pb-5">
-  <div class="container-fluid">
+  <div class="container">
     
     <% if search %>
       <%= render "dashboard/shared/components/subtitle", subtitle: t("room.recordings"), search: true %>
@@ -26,16 +26,16 @@
                     <%= t("recording.no_matched_recordings") %>
                   </td>
                 </tr>
-                <% if recordings.empty? %>
+                <% if recordings && recordings.any? %>
+                  <% recordings.each do |recording| %>
+                    <%= render "dashboard/shared/components/recording_row", recording: recording %>
+                  <% end %>
+                <% else %>
                   <tr>
                     <td colspan="7" class="text-center h4 p-6 font-weight-normal">
                       <%= t("recording.no_recordings") %>
                     </td>
                   </tr>
-                <% else %>
-                  <% recordings.each do |recording| %>
-                     <%= render "dashboard/shared/components/recording_row", recording: recording %>
-                  <% end %>
                 <% end %>
               </tbody>
             </table>

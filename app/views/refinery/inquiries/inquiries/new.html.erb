@@ -18,19 +18,17 @@
           <!-- /Contact Form -->
           <div class="col-lg-4 col-md-4 col-xs-12 col-sm-6">
               <div class="address widget">
-                  <h3 class="title"><%= t('frontend.footer.address') %></h3>
+                  <h3 class="title"><%= t('frontend.footer.contacts') %></h3>
                   <ul class="contact-us">
-                      <li>
-                          <i class="fa fa-map-marker"></i>
-                          <p>
-                              <strong><%= t('frontend.footer.address') %>:</strong> 
-                              <%= ::Refinery::Setting.find_or_set(:altfay_address, 'Адрес') %>
-                          </p>
-                      </li>
                       <li>
                           <i class="fa fa-phone"></i>
                           <p>
-                              <strong><%= t('frontend.footer.phone') %>:</strong>
+                              <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %>
+                          </p>
+                      </li>
+                      <li>
+                          <i class="fa fa-whatsapp"></i>
+                          <p>
                               <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %>
                           </p>
                       </li>
@@ -38,7 +36,7 @@
                           <i class="fa fa-envelope"></i>
                           <p>
                               <% email = ::Refinery::Setting.find_or_set(:altfay_email, 'support@altfay.com') %>
-                              <strong><%= t('frontend.footer.email') %>:</strong><a href=<%= email %>><%= email %></a>
+                              <a href=<%= email %>><%= email %></a>
                           </p>
                       </li>
                   </ul>

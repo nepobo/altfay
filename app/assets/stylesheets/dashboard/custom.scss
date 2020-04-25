@@ -111,6 +111,9 @@ a[aria-expanded=false], button[aria-expanded=false] {
   .actions {
     display: inline-block;
     float: right;
+    a:last-child {
+      margin-left: 5px;
+    }
   }
 }
 
@@ -192,5 +195,45 @@ a[aria-expanded=false], button[aria-expanded=false] {
       padding: 3px 0;
       border-bottom: 1px solid #E8E8E8;
     }
+  }
+}
+
+.meetings-table {
+  span.event-time {
+    font-weight: bold;
+    color: #d35400;
+  }
+  i {
+    font-size: 11px;
+  }
+}
+
+.interface-btn {
+  text-align: center;
+  padding: 10px 5px 0px 5px;
+  .btn {
+    color: #fff;
+    border-color: #fff;
+  }
+}
+
+.meeting-edit {
+  .subtitle {
+    margin-bottom: 10px;
+  }
+  .notify-btn {
+    margin-bottom: 10px;
+    @media screen and (max-width: 767px) {
+      margin-top: 10px;
+    }
+  }
+}
+
+.actions-box {
+  display: flex;
+  justify-content: flex-end;
+  margin: 5px 0px;
+  button:first-child, a:first-child, form  {
+    margin-right: 5px;
   }
 }

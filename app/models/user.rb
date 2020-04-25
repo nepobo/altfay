@@ -10,9 +10,12 @@ class User < ApplicationRecord
   include ActiveModel::Dirty
 
   attr_accessor :reset_token
-
+  
+  enum interface: [ :default, :admin ], _prefix: :interface
+  
   has_one :page, class_name: "User::PersonalPage", dependent: :destroy
   has_one :profile, class_name: "TutorProfile", dependent: :destroy
+  has_one :curated_company, class_name: "Company", dependent: :nullify
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
@@ -25,6 +28,9 @@ class User < ApplicationRecord
   has_many :pupils, through: :pupil_subscriptions
   has_many :tutor_subscriptions, class_name: "Subscription", dependent: :destroy
   has_many :tutors, through: :tutor_subscriptions
+  has_many :company_subscriptions, class_name: "Company::Subscription",
+                                   dependent: :destroy
+  has_many :companies, through: :company_subscriptions                                  
   has_many :invitations, class_name: "Invitation",
                          foreign_key: :tutor_id,
                          dependent: :destroy
@@ -44,11 +50,15 @@ class User < ApplicationRecord
   has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
   has_many :tutor_groups, through: :group_memberships, source: :group
 
+  has_many :potential_tutors, dependent: :destroy                            
+
   has_and_belongs_to_many :occupations
 
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
 
+  belongs_to :company, required: false
+  
   after_create :set_phone_e164
   before_save { email.try(:downcase!) }
   before_save :sanitize_phone
@@ -56,6 +66,7 @@ class User < ApplicationRecord
 
   validates :first_name, length: { maximum: 256 }, presence: true
   validates :last_name, length: { maximum: 256 }, presence: true
+  validates :time_zone, presence: true
   validates :phone, presence: true
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
@@ -71,13 +82,18 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :profile, allow_destroy: false
 
   scope :ordered, -> { order(:first_name, :last_name) }
-  scope :search_by_full_name,
-    -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }
 
-  mount_uploader :avatar, AvatarUploader
+  scope :search_by_full_name, 
+    -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
+  scope :members_of_groups, -> (group_ids) { joins(:tutor_groups).where("user_groups.id IN (?)", group_ids) }
+  scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
+                               
+  mount_uploader :avatar, AvatarUploader                             
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
+  
+  alias_method :user_videos, :videos
 
   class << self
     def find_by_phone_number(phone_number)
@@ -85,19 +101,16 @@ class User < ApplicationRecord
       return nil unless cphone.valid?
       User.find_by(phone_e164: cphone.e164)
     end
+    
+    def with_occupation(occupation)
+      occupation_ids = [occupation.id] + occupation.children.pluck(:id)
+      joins(:page, :occupations)
+        .where("user_personal_pages.published IS TRUE")
+        .where("occupations.id IN (?)", occupation_ids)
+        .uniq
+    end  
   end
-
-  def subscription_meetings
-    Meeting.left_outer_joins(:participants)
-     .owned_by(tutors.pluck(:id))
-     .where("meeting_participants.user_id = ?", self.id)
-     .or(Meeting.left_outer_joins(:participants)
-                .owned_by(tutors.pluck(:id))
-                .where("public IS TRUE"))
-     .ordered
-     .uniq
-  end
-
+  
   def group_members
     User.joins(:group_memberships)
         .where(user_group_members: {group_id: groups.pluck(:id)})
@@ -105,13 +118,55 @@ class User < ApplicationRecord
 
   def attended_meetings
     meeting_attendees.map(&:meeting).uniq
+  end  
+  
+  def subscription_meetings
+    company_tutor_ids = User.employees_of_companies(companies.pluck(:id)).pluck(:id)
+    tutor_ids = tutors.pluck(:id)
+    Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+     .owned_by(tutor_ids)
+     .where("meeting_participants.user_id = ? AND access_mode = ?", 
+             self.id, Meeting.access_modes[:for_pupils]
+           )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(tutor_ids)
+                .where("meeting_groups.user_group_id IN (?) AND access_mode = ?", 
+                       tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
+                      )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(tutor_ids)
+                .where(access_mode: Meeting.access_modes[:public]))
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .owned_by(company_tutor_ids)
+                .where(access_mode: Meeting.access_modes[:public]))                    
+     .upcoming
+     .ordered
+     .uniq
   end
-
+  
+  def company_meetings
+    return Meeting.none unless curated_company.present?
+    tutor_ids = curated_company.users.pluck(:id)
+    company_pupil_ids = curated_company.pupils.pluck(:id)
+    pupils_and_tutors = tutor_ids + company_pupil_ids
+    Meeting.left_outer_joins(:meeting_participants)
+     .owned_by(tutor_ids)
+     .where("meeting_participants.user_id IN (?) AND access_mode = ?", 
+            pupils_and_tutors, Meeting.access_modes[:for_pupils])
+     .or(Meeting.left_outer_joins(:meeting_participants)
+                .owned_by(tutor_ids)
+                .where(access_mode: Meeting.access_modes[:public]))          
+     .upcoming
+     .ordered
+     .uniq
+  end  
+  
   def accessible_meetings
-    meetings + subscription_meetings
-  end
-
-  def admin?
+    return company_meetings if company_admin? && interface_admin?
+    meetings.upcoming + subscription_meetings       
+  end  
+  
+  def admin? 
     has_role? :admin
   end
 
@@ -122,7 +177,16 @@ class User < ApplicationRecord
   def pupil?
     has_role? :pupil
   end
-
+  
+  def company_admin?
+    curated_company.present?
+  end
+  
+  def curated_company_employees
+    return User.none unless curated_company
+    curated_company.users.ordered 
+  end  
+  
   def name
     self.first_name
   end
@@ -130,7 +194,12 @@ class User < ApplicationRecord
   def full_name
     [self.first_name, self.last_name].join(' ')
   end
-
+  
+  def change_interface
+    self.interface = interface_default? ? "admin" : "default"
+    save
+  end 
+    
   def authored_recordings
     return [] unless tutor?
     rec_list = get_recordings(meetings)
@@ -271,11 +340,12 @@ class User < ApplicationRecord
 
   def create_personal_page
     return true if page.present?
-    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english)
+    subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english).gsub("'", "").gsub("#", "")
     subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
     subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
-    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/)
-    create_page(subdomain: subdomain)
+    subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/).present?
+    personal_page = build_page(subdomain: subdomain)
+    personal_page.save
   end
 
   def create_tutor_profile

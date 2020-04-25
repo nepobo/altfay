@@ -208,6 +208,56 @@ en:
     wait:
       message: Oops! The meeting hasn't started yet.
       auto: You will automatically join when the meeting starts.
+  meeting:
+    today: Сегодня
+    for_week: Неделя
+    for_month: Месяц
+    no_meetings_today: У вас нет конференций сегодня
+    link: Ссылка на конференцию
+    meetings: Конференции
+    upcoming: Предстоящие конференции
+    previous: Прошедшие конференции
+    name: Название
+    start_time: Время начала
+    description: Описание
+    wellcome_text: Добро пожаловать на конференцию %{meeting_name}
+    send_email: Отправлять уведомления о любых изменениях участникам
+    id: Идентификатор конференции
+    notify_users: Отправить уведомления участникам
+    no_meetings_found: Конференции не найдены
+    new_meeting_title: Запланировать новую конференцию
+    destroy_confirm_text: Вы действитльно хотите удалить конференцию?
+    create_meeting_success: Конференция успешно создана
+    create_meeting_error: Проблемы при создании конференции
+    update_meeting_success: Конференция успешно изменена
+    update_meeting_error: При изменении конференции произошла ошибка
+    edit_meeting_title: Изменить настройки конференции
+    you_dont_have_access: Конференция не доступна
+    notifications_were_successfully_sent: Уведомления были успешно отправлены
+    participants: Участники
+    main_settings: Основные настройки
+    records: Записи
+    time_zone: Часовой пояс
+    default_meeting: Быстрая конференция
+    public_title: Доступна для всех подписчиков
+    all_pupils: Доступно всем подписчикам
+    tutor: Тренер
+    started_message: The meeting has started
+    recurring: Расписание
+    one_time_meeting: Разовая конференция
+    time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
+    groups: Группы
+    please_write_your_name: Укажите ваше имя пожалуйста
+    access_mode:
+      title: Уровень доступа
+      public: Доступно всем подписчикам
+      by_password: Доступно по ссылке с паролем
+      for_pupils: Для указанных подписчиков 
+      for_groups: Для указанных групп
+    wait:
+      message: Oops! The meeting hasn't started yet.
+      start_time_message: The meeting starts on %{start_date}, %{start_time}
+      auto: You will automatically join when the meeting starts.    
   settings:
     account:
       fullname: Fullname

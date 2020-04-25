@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<%= render "/refinery/html_tag" %>
+  <% site_bar = render('/refinery/site_bar', :head => true) -%>
+  <head>
+    <%= render "/refinery/head" %>
+    <%= render "/refinery/javascripts" %>
+
+    <%= render "/shared/yandex_metrics" %>
+  </head>
+  <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
+    <%= site_bar -%>
+    <div class="page-mask">
+      <div class="page-loader">
+        <div class="spinner"></div>
+      </div>
+    </div>
+    <div id="page_container" class="wrap">
+      <header id="header" role="banner">
+        <%= render "/refinery/header" -%>
+      </header>
+      <main id="page" role="main">
+        <div class="slogan">
+          <div class="pattern-overlay">
+              <div class="container">
+                  <div class="row">
+                      <div class="slogan-content">
+                          <div class="col-lg-8 col-md-7">
+                             <h2 class="slogan-title"><%= @current_company&.name %> <%= @page.menu_title %></h2>
+                          </div>
+                          <div class="col-lg-4 col-md-5">
+                              <% if current_user.blank? %>
+                                <div class="get-started">
+                                  <%= link_to t("frontend.personal_page.register"),
+                                              main_app.dashboard_signup_url(subdomain: nil, company_id: @current_company&.id), 
+                                              class: "btn-special btn-grey pull-right"
+                                  %>
+                                </div>  
+                              <% end %>
+                          </div>
+                          <div class="clearfix"></div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        </div>
+        <%= yield %>
+      </main>
+      <footer role="contentinfo" id="footer">
+        <%= render "/refinery/footer" -%>
+      </footer>
+      <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>
+    </div>
+    <%= javascript_include_tag "frontend" %>
+    <%= javascript_include_tag "zadarma/detectWebRTC.min.js" %>
+    <%= javascript_include_tag "zadarma/jssip.min.js" %>
+    <%= javascript_include_tag "zadarma/widget.min.js" %>
+    <%= render "refinery/shared/zadarma.js" %>
+    <%= yield :javascripts_end %>
+  </body>
+</html>

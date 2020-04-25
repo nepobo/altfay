@@ -12,11 +12,13 @@ class User::Document < ApplicationRecord
   validates :attachment, 
          presence: true, 
          file_size: { 
-            less_than_or_equal_to: 5.megabytes 
+            less_than_or_equal_to: 10.megabytes 
          }
   
   scope :free, -> { where(access_level: 0) }
-  scope :ordered, -> { order(:title) }   
+  scope :ordered, -> { order(:title) }
+  scope :search_by_title, 
+    -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }          
   
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?

@@ -34,13 +34,11 @@ Refinery::Pages::MenuPresenter.class_eval do
   end
   
   def render_menu_item_link(menu_item)
-    link_title = menu_item_children(menu_item).any? ? 
-                  [menu_item.title, "<span class='sf-sub-indicator'><i class='fa fa-angle-down'></i></span>"].join(" ").html_safe :
-                  menu_item.title 
+    link_title = menu_item.title.html_safe
     if selected_item?(menu_item)
-      link_to(link_title, context.refinery.url_for(menu_item.url), class: link_tag_css, id: "current" )
+      link_to(link_title, context.refinery.url_for(menu_item.url), id: "current" )
     else 
-      link_to(link_title, context.refinery.url_for(menu_item.url), class: link_tag_css )
+      link_to(link_title, context.refinery.url_for(menu_item.url))
     end  
   end
 end  

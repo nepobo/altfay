@@ -1,0 +1,32 @@
+<div class="documents pb-5">
+  <div class="container-fluid pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t(".title"), search: true %>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table table-hover table-outline table-vcenter card-table">
+              <thead>
+                <tr>
+                  <th><%= t("subscription.name") %></th>
+                  <th><%= t("subscription.phone") %></th>
+                  <th><%= t("subscription.email") %></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="employees-table">
+                <%= render 'list', employees: @employees %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate @employees %>
+      </div>  
+    </div>
+  </div>
+</div>

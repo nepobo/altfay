@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "lessons"#"staging"
+set :branch, "curate_company"
 set :rails_env, "staging"
 
 role :app, %w{176.58.120.128}

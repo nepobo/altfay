@@ -1,7 +1,7 @@
 ActiveAdmin.register User do
   permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
-                :accepted_terms, :phone_verified, role_ids: [], occupation_ids: [],
-                profile_attributes: [:id, :video_size_limit]
+                :accepted_terms, :phone_verified, :company_id, role_ids: [], 
+                occupation_ids: [], profile_attributes: [:id, :video_size_limit]
   
   index do
     id_column
@@ -14,7 +14,8 @@ ActiveAdmin.register User do
     column :tutor?
     column :created_at
     actions do |user|
-      item "Конференции", admin_user_meetings_path(user), class: "member_link"  
+      item "Конференции", admin_user_meetings_path(user), class: "member_link"
+      item "Видео", admin_user_user_videos_path(user), class: "member_link"   
     end
   end
   
@@ -26,6 +27,7 @@ ActiveAdmin.register User do
         user.phone_e164
       end  
       row :email
+      row :company
       row :roles do |user|
       	user.roles.collect {|r| r.name.capitalize }.to_sentence
       end
@@ -36,7 +38,10 @@ ActiveAdmin.register User do
       row :phone_verified
       row "Max video file size" do |user|
         user.tutor? ? user.profile.video_size_limit : ""
-      end  
+      end
+      row "Groups" do |user|
+        user.tutor_groups.pluck(:name).join(", ")
+      end    
       row :created_at
       row :updated_at
     end
@@ -46,6 +51,7 @@ ActiveAdmin.register User do
   filter :email
   filter :first_name
   filter :last_name
+  filter  :company
     
   form do |f|
     f.semantic_errors *f.object.errors.keys
@@ -57,6 +63,7 @@ ActiveAdmin.register User do
       f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
       f.input :accepted_terms
       f.input :phone_verified
+      f.input :company
       f.has_many :profile, heading: 'Settings', allow_destroy: false, new_record: false do |p|
         p.input :video_size_limit
       end

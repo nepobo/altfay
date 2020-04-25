@@ -5,27 +5,35 @@
       <div class="container">
           <div class="row">
               <div class="slogan-content">
-                  <div class="col-lg-9 col-md-9">
-                     <h2 class="slogan-title"><%= tutor.full_name %><%#= t("frontend.personal_page.subscription_slogan") %></h2>
+                  <div class="col-lg-8 col-md-7">
+                     <h2 class="slogan-title"><%= tutor.full_name %></h2>
                   </div>
-                  <div class="col-lg-3 col-md-3">
-                      <% unless  tutor.has_subscriber?(current_user) || 
-                                 tutor == current_user 
-                      %>
+                  <div class="col-lg-4 col-md-5">
+                      <% if current_user.blank? %>
                         <div class="get-started">
-                          <%= link_to t("frontend.personal_page.subscribe_button"),
-                                      main_app.subscribe_dashboard_tutor_path(tutor.id), 
-                                      method: :post, 
-                                      remote: true, 
-                                      data: {turbolinks: false},
-                                      class: "btn-special btn-grey pull-right",
-                                      id: "subscribeBtn"
+                          <%= link_to t("frontend.personal_page.register_and_subscribe"),
+                                      main_app.dashboard_signup_url(subdomain: nil, tutor_id: tutor.id), 
+                                      class: "btn-special btn-grey pull-right"
                           %>
-                        </div>
-                      <% else %>
+                        </div>  
+                      <% elsif tutor.has_subscriber?(current_user) %>
                         <h5 class="subscribed-title">
                           <%= t("subscription.you_have_already_subscribed") %>
-                        </h5>  
+                        </h5> 
+                      <% elsif tutor == current_user %>
+                        <div class="">
+                        </div>
+                      <% else %>
+                         <div class="get-started">
+                           <%= link_to t("frontend.personal_page.subscribe_button"),
+                                       main_app.subscribe_dashboard_tutor_path(tutor.id), 
+                                       method: :post, 
+                                       remote: true, 
+                                       data: {turbolinks: false},
+                                       class: "btn-special btn-grey pull-right",
+                                       id: "subscribeBtn"
+                           %>
+                         </div>
                       <% end %>
                   </div>
                   <div class="clearfix"></div>
@@ -35,7 +43,6 @@
   </div>
 </div>
 
-
 <div class="content-about margin-top60">
     <div class="container">
         <div class="row">
@@ -44,13 +51,6 @@
                     <div class="team-member-holder">
                         <div class="team-member-image">
                             <%= image_tag personal_page.user_avatar.thumb.url, alt: tutor.name %>
-                            <!--<div class="team-member-links">
-                                <div class="team-member-links-list">
-                                    <a target="_blank" class="facebook team-member-links-item" href="#"><i class="fa fa-facebook"></i></a>
-                                    <a target="_blank" class="twitter team-member-links-item" href="#"><i class="fa fa-twitter"></i></a>
-                                    <a target="_blank" class="linkedin team-member-links-item" href="#"><i class="fa fa-linkedin"></i></a>
-                                </div>
-                            </div> -->
                         </div>
                     </div>
                 </div>
@@ -58,7 +58,6 @@
             <!-- Left Section End -->
             <!-- welcome Section Start -->
             <div class="welcome col-lg-8 col-md-8 col-sm-8 col-xs-12">
-                <!--<h2 class="shorter"><%#= tutor.full_name %></h2>-->
                 <h4><%= t("frontend.personal_page.occupations_title") %>: <span class="color"><%= occupations(tutor) %></span></h4>
                 <div class="star-divider star-divider-small">
                     <div class="star-divider-icon">

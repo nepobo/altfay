@@ -1,0 +1,32 @@
+<% content_for :breadcrumbs_page_title, find_page_title(@page) %>
+
+<%= render "/refinery/pages/shared/breadcrumbs" %>
+
+<div class="content margin-top60 margin-bottom60">
+  <div class="container">
+      <div class="row">
+          <div class="sidebar col-lg-3 col-md-4 col-xs-12">
+              <div class="widget faq-menu hidden-sm hidden-xs">
+                <%=
+                  pages = Refinery::Menu.new @page.root.descendants.fast_menu
+                  menu = Refinery::Pages::MenuPresenter.new(pages, self)
+                  menu.menu_tag = :div
+                  menu.list_tag_css = "sf-menu sf-vertical"
+                  menu.link_tag_css = "sf-with-ul"
+                  menu.css = "sidebar-menu"
+                  menu.to_html
+                %>
+              </div>
+              <div class="faq-mobile-menu hidden-md hidden-lg">
+                <%= 
+                  pages = @page.root.children
+                  pages_collapsible_menu(pages)
+                %>  
+              </div>  
+          </div>
+          <div class="posts-block col-lg-9 col-md-8 col-xs-12">
+            <%= render "/refinery/content_page" %>
+          </div>
+      </div>
+  </div>
+</div>

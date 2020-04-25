@@ -3,7 +3,7 @@ class Refinery::PersonalPagesController < ApplicationController
   layout "personal_page"
   
   before_action :check_page_present
-  before_action :check_page_published
+  #before_action :check_page_published
   
   def index
   end  

@@ -56,20 +56,21 @@ a {
   pointer-events: none;
 }
 
-body.dashboard .header {
-  height: $header-height;
-}
-
-.content-wrapper {
-  position: relative;
-  height: auto;
-  min-height: calc(100% - #{$header-height} - #{$footer-height});
-  background-color: #F5F7FB;
-}
+body.dashboard {
+ .header {
+   height: $header-height;
+ }
+ .sub-header {
+   height: $sub-header-height;
+ }
+} 
 
 .footer {
   height: $footer-height;
   width: 100%;
+  //border-top: none;
+  //display: flex;
+  //flex-direction: column;
 }
 
 .background {
@@ -148,6 +149,17 @@ body.login .wrapper {
 
 #content {
   width: 100%;
+  .content-wrapper {
+    position: relative;
+    height: auto;
+    min-height: calc(100% - #{$header-height} - #{$footer-height});
+    background-color: #F5F7FB;
+  }
+  &.with-subheader {
+    .content-wrapper {
+      min-height: calc(100% - #{$header-height} - #{$footer-height} - #{$sub-header-height});
+    }  
+  }
 }
 
 #sidebar {
@@ -168,7 +180,7 @@ body.login .wrapper {
   ul {
     list-style: none;
     &.components {
-      padding: 20px 0;
+      padding: 10px 0;
     }  
   }
   

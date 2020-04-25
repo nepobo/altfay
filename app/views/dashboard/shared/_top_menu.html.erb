@@ -1,74 +1,11 @@
-<div class="header collapse d-lg-flex p-0" id="headerMenuCollapse">
-  <div class="container">
+<div class="header sub-header d-lg-flex p-0 collapse show" id="headerMenuCollapse" style="">
+  <div class="container-fluid">
     <div class="row align-items-center">
-      <div class="col-lg">
-        <ul class="nav nav-tabs border-0 flex-column flex-lg-row">
-          <li class="nav-item">
-            <%= active_link_to dashboard_meetings_path, class: "nav-link" do %>
-              <i class="fe fe-grid"></i> <%= t("header.dropdown.meetings") %>
-            <% end %>
-          </li>
-          <li class="nav-item">
-            <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
-              <i class="fe fe-video"></i> <%= t("room.recordings") %>
-            <% end %>
-          </li>
-          <% if policy(User::Tutor).index? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_tutors_path, class: "nav-link" do %>
-                <i class="fe fe-users"></i> <%= t("tutor.tutors") %>
-              <% end %>
-            </li>
-          <% end %>
-          <% if policy(Subscription).index? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_subscriptions_path, class: "nav-link" do %>
-                <i class="fe fe-users"></i> <%= t("subscription.title") %>
-              <% end %>
-            </li>
-          <% end %>
-          <% if policy(User::ScheduleItem).index? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_user_schedule_path, class: "nav-link" do %>
-                <i class="fe fe-calendar"></i> <%= t("header.dropdown.schedule") %>
-              <% end %>
-            </li>
-          <% end %>  
-          <% if policy(current_user.page).update? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link" do %>
-                <i class="fe fe-book"></i> <%= t("header.dropdown.personal_page") %>
-              <% end %>
-            </li>
-          <% end %>  
-          <li class="nav-item">
-            <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
-              <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
-            <% end %>
-          </li>
-          <% if current_user.tutor? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
-                <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
-              <% end %>
-            </li>
-          <% end %>
-          <% if current_user.pupil? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
-                <i class="fe fe-film"></i> <%= t("header.dropdown.videos") %>
-              <% end %>
-            </li>
-          <% end %>    
-          <% if policy(User::Article).index? %>
-            <li class="nav-item">
-              <%= active_link_to dashboard_articles_path, class: "nav-link" do %>
-                <i class="fe fe-edit-3"></i> <%= t("article.articles") %>
-              <% end %>
-            </li>
-          <% end %>  
+      <div class="col-lg order-lg-first">
+        <ul class="nav nav-tabs border-0 flex-lg-row">
+          <%= yield :top_menu %>
         </ul>
       </div>
     </div>
-  </div>
-</div>          
+  </div>          
+</div>

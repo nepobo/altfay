@@ -4,7 +4,6 @@
   <head>
     <%= render "/refinery/head" %>
     <%= render "/refinery/javascripts" %>
-
     <%= render "/shared/yandex_metrics" %>
   </head>
   <body id="<%= canonical_id @page %>" class="<%= view_template_class @page %> home">
@@ -29,6 +28,10 @@
     </div>
     <%= javascript_pack_tag 'chat' %>
     <%= javascript_include_tag "frontend" %>
+    <%= javascript_include_tag "zadarma/detectWebRTC.min.js" %>
+    <%= javascript_include_tag "zadarma/jssip.min.js" %>
+    <%= javascript_include_tag "zadarma/widget.min.js" %>
+    <%= render "refinery/shared/zadarma.js" %>
     <%= yield :javascripts_end %>
   </body>
 </html>

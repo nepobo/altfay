@@ -3,14 +3,14 @@ class Registration
   include ActiveModel::Validations::Callbacks
   
   attr_accessor(
-    :first_name, :last_name, :email, :phone, :time_zone,
-    :accepted_terms, :password, :password_confirmation
+    :first_name, :last_name, :email, :phone, :time_zone, :tutor_id,
+    :company_id, :accepted_terms, :password, :password_confirmation
   )
   
   attr_reader :user
       
   validates :first_name, :last_name, length: { maximum: 256 }, presence: true
-  validates :phone, presence: true
+  validates :phone, :email, presence: true
   validates :email, length: { maximum: 256 },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
                     allow_blank: true
@@ -29,6 +29,8 @@ class Registration
       create_default_meeting
       #activate pupil role by default for new users
       @user.add_role :pupil
+      subscribe_user
+      subscribe_user_to_company
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
@@ -83,4 +85,17 @@ class Registration
     @user.default_meeting = meeting
     @user.save!
   end
+  
+  def subscribe_user
+    tutor = User.find_by_id tutor_id
+    return unless tutor
+    return unless tutor.tutor?
+    tutor.add_subscriber(@user)
+  end
+  
+  def subscribe_user_to_company
+    company = Company.find_by_id company_id
+    return unless company
+    company.add_subscriber(@user)
+  end  
 end  

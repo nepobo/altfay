@@ -106,6 +106,12 @@ gem 'rollbar'
 
 gem 'browser'
 
+gem "letter_opener"
+
+#working with excel 
+gem "axlsx"
+gem 'caxlsx_rails'
+
 #background jobs
 gem 'sucker_punch'
 
@@ -179,6 +185,8 @@ gem 'coveralls', require: false
 gem 'random_password'
 
 gem 'ancestry'
+
+gem 'filters_spam', '~> 0.4'
 
 # Refinery CMS
 gem 'refinerycms', '~> 4.0'

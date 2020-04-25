@@ -21,5 +21,5 @@ class ApplicationController < ActionController::Base
         redirect_to subdomain: nil
       end    
     end  
-  end  
+  end 
 end

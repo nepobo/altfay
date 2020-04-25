@@ -11,18 +11,17 @@
   <div class="container">
       <div class="row">
           <!-- Sidebar Start --> 
-          <div class="sidebar col-lg-4 col-md-4 col-sm-4 col-xs-12">                           
+          <div class="sidebar col-lg-3 col-md-4 col-sm-4 col-xs-12">
               <!-- Category Widget Start -->
-              <div class="widget category">
-                  <h3 class="title">Категории</h3>
-                  <ul class="category-list slide">
-                    <% Occupation.all.each do |occupation| %>
-                      <li><%= link_to occupation.title, refinery_occupation_path(occupation) %></li>
-                    <% end %>  
-                  </ul>                                    
+              <div class="widget faq-menu hidden-sm hidden-xs">
+                  <h3 class="title"><%= t("frontend.categories") %></h3>
+                  <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
               </div>
+              <div class="faq-mobile-menu hidden-md hidden-lg">
+                  <h3 class="title"><%= t("frontend.categories") %></h3>
+                  <%= render "refinery/shared/occupations_mobile_list", occupations: @occupations %> 
+              </div> 
               <!-- /Category Widget End -->
-
           </div>
           <!-- /Sidebar End --> 
           <!-- Products Start-->
@@ -49,35 +48,7 @@
                       <div class="row product-items">
                           <!-- Product Items -->
                           <% @tutors.each do |tutor| %>
-                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 product-cols first">
-                                <div class="product-block">
-                                    <div class="image ">
-                                        <div class="flip">
-                                          <%= link_to refinery.root_url(subdomain: tutor.page.subdomain) do %>
-                                            <%= image_tag tutor.page.user_avatar.thumb.url, class: "front", alt: tutor.full_name, style: "max-width: 200px;"%>
-                                          <% end %>  
-                                        </div>
-                                        <!-- /Swap image -->
-                                    </div>
-                                    <div class="product-meta tutor-box">
-                                        <div class="left">
-                                            <h3 class="name ellipsis">
-                                              <%= link_to refinery.root_url(subdomain: tutor.page.subdomain) do %>
-                                                <%= tutor.full_name %>
-                                              <% end %>
-                                            </h3>
-                                            <div class="occupations ellipsis">
-                                               <%= tutor.occupations.map(&:title).join(', ') %>
-                                            </div>   
-                                        </div>
-                                        <div class="right">
-                                            <div class="action">
-                                                <%= link_to 'Посмотреть', refinery.root_url(subdomain: tutor.page.subdomain), class: "btn btn-color" %>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <%= render "tutor", tutor: tutor, grid_classes: "col-lg-4 col-md-4 col-sm-6 col-xs-12" %>
                           <% end %>
                           <!-- /Product Items -->
                       </div>

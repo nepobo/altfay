@@ -1,16 +1,18 @@
 class Dashboard::Users::Groups::DocumentsController < DashboardController
   before_action :find_group
-  breadcrumb I18n.t("group.groups"), :dashboard_groups_path
-  breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 
-             -> { dashboard_group_path(@group) }
+  #breadcrumb I18n.t("group.groups"), :dashboard_groups_path
+  #breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 
+  #           -> { dashboard_group_path(@group) }
        
   def index
-    @documents = @group.documents.ordered.page(params[:page]).per(10)
+    base_scope = @group.documents
+    base_scope = base_scope.search_by_title(params[:search]) if params[:search].present?
+    @documents = base_scope.ordered.page(params[:page]).per(10)
     @not_added_documents = @group.not_added_owner_documents
   end
   
   def bulk_create
-    @group.add_documents(params[:document_ids])
+    @group.add_documents(params[:document_ids]) if params[:document_ids]
     redirect_to dashboard_group_documents_path(@group)
   end
   
