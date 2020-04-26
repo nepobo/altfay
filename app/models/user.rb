@@ -336,6 +336,10 @@ class User < ApplicationRecord
     return true if profile.present?
     create_profile
   end
+  
+  def update_language(language)
+    update_attributes(language: language) if I18n.available_locales.map(&:to_s).include?(language)
+  end  
    
   private
   

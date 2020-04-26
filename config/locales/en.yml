@@ -334,7 +334,7 @@ en:
       or: or
       with: Sign in with %{provider}
       forgot_password: Forgot Password?
-      dont_have_an_account_yet: Dont have an account?
+      dont_have_an_account_yet: Sign up for a new account
     update_time_zone:
       title: Set your time zone 
     become_tutor:
@@ -764,7 +764,7 @@ en:
     unsubscribe_success: You have successfully unsubscribed
     unsubscribe_error: Unable to unsubscribe
     unsubscribe_confirm_text: Are you sure you want to unsubscribe?
-    select_group: Select the group
+    select_group: Select the group 
   potential_tutor:
     become_tutor: Become a tutor
     create_success_message: You application has been successfully sent, we'll respond shortly
@@ -813,6 +813,7 @@ en:
       error_message: Unable to update lesson duration   
   frontend:
     trainers: Trainers
+    categories: Categories
     header:
       login: Login
       registration: Sign Up
@@ -827,6 +828,7 @@ en:
       email: Email
       subscribe: Subscribe
       join: Join
+      contacts: Contact Us
     main_page_title: Home
     contact:
       send_email: Send Us an Email
@@ -837,6 +839,18 @@ en:
         documents: Documents
         articles: Articles
         contact: Contact
+      subscription_slogan: Do you want to start working with tutor?
+      subscribe_button: Subscribe
+      no_articles: There are no published articles
+      no_documents: There are no documents
+      no_videos: There no videos
+      occupations_title: Occupation
+      register_and_subscribe: Register and subscribe
+      register: Register
+      subscription:
+        warning_modal_title: You are no authorized
+        warning_modal_text: Login or sign up to subscribe on tutor
+        success_modal_title: You have successfully subscribed on tutor
   date:
     abbr_day_names:
     - Sun

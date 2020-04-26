@@ -82,7 +82,7 @@ gem 'file_validators'
 gem 'friendly_id', '~> 5.2.4'
 gem 'globalize', '~> 5.1.0'
 gem 'friendly_id-globalize'
-gem 'activeadmin-globalize', path: "../activeadmin-globalize"
+gem 'activeadmin-globalize', git: 'https://github.com/macrocoders/activeadmin-globalize', branch: 'develop' 
 gem 'babosa'
 gem 'translit'
 

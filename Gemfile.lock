@@ -17,6 +17,15 @@ GIT
       orm_adapter (~> 0.5.0)
 
 GIT
+  remote: https://github.com/macrocoders/activeadmin-globalize
+  revision: 935f2eb5cc2feb13566924a3bfffab1aa50b5eaa
+  branch: develop
+  specs:
+    activeadmin-globalize (1.0.0.pre)
+      activeadmin (>= 2.1.0)
+      globalize (>= 3.1.0, < 6.0)
+
+GIT
   remote: https://github.com/refinery/refinerycms-blog
   revision: 684036e9efbea667b286a850e5028d3a53b578bf
   branch: master
@@ -55,13 +64,6 @@ GIT
       decorators (~> 2.0)
       globalize (~> 5.1.0)
       refinerycms-pages (~> 4.0, >= 4.0.0)
-
-PATH
-  remote: ../activeadmin-globalize
-  specs:
-    activeadmin-globalize (1.0.0.pre)
-      activeadmin (>= 2.1.0)
-      globalize (>= 3.1.0, < 6.0)
 
 GEM
   remote: https://rubygems.org/

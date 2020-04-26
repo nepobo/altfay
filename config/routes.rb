@@ -57,6 +57,7 @@ Rails.application.routes.draw do
         delete '/:user_uid', to: 'users#destroy', as: :delete_user
         patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', as: :update_user_time_zone
         patch '/:user_uid/change_interface', to: 'users#change_interface', as: :change_user_interface
+        patch '/update_language', to: 'users#update_language', as: :update_user_language
               
         get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
         post '/:user_uid/account_activations', to: 'account_activations#request_code', 
