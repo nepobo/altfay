@@ -87,5 +87,11 @@ module ApplicationHelper
   def company_admin_interface?
     return false unless current_user
     current_user.company_admin? && current_user.interface_admin?
+  end
+  
+  def get_country_by_phone(phone)
+    parsed_phone = Phonelib.parse(phone)
+    return nil unless parsed_phone.present?
+    parsed_phone.country
   end  
 end

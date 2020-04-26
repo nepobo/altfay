@@ -1,30 +1,173 @@
 # Locale.
 
 en:
+  helpers:
+    placeholder:
+      document:
+        title: Title
+        attachment: File
+        access_level: Access level
+        description: Description
+        is_free: Accessible to all
+      video:
+        title: Title
+        file: File
+        access_level: Access level
+        description: Description
+        is_free: Accessible to all
+      video_category:
+        title: Title
+      time_stamp:
+        title: Title
+        time_from: Starts at 
+        time_to: Ends at  
+      article:
+        title: Title
+        content: Content
+        published: Published
+        teaser: Teaser
+        hero_image: Hero image
+      meeting:
+        name: Name
+        description: Description
+        start_time: Starts at
+        recurring: Schedule
+      group: 
+        name: Name
+        description: Description  
+    label:
+      document:
+        title: Title
+        attachment: File
+        access_level: Access level
+        description: Description
+        is_free: Accessible to all
+      video:
+        title: Title
+        file: File
+        access_level: Access level
+        description: Description
+        video_category_id: Category
+        is_free: Accessible to all
+      video_category:
+        title: Title
+        parent_id: Parent category
+      time_stamp:
+        title: Title
+        time_from: Starts at (min., sec.)
+        time_to: Ends at (min., sec.)
+      article:
+        title: Title
+        content: Content
+        published: Published
+        teaser: Teaser
+        hero_image: Hero image
+      meeting:
+        name: Name
+        description: Description
+        start_time: Starts at
+        recurring: Schedule
+        user_id: Tutor
+        send_email: Notify participants
+      group: 
+        name: Name
+        description: Description
   activemodel:
     attributes:
       registration:
+        accepted_terms: "Terms and Conditions"
+        phone: Phone
+        first_name: First name
+        last_name: Last name
+        password: Password
+        password_confirmation: Password confirmation
         occupation_ids: Occupations
   activerecord:
     attributes:
       user:
         accepted_terms: "Terms and Conditions"
+        phone: Phone
+        first_name: First name
+        last_name: Last name
+        password: Password
+        password_confirmation: Password confirmation
+        occupation_ids: Occupations
+        phone_verified: Phone number has been verified
+        time_zone: Time zone
       personal_page:
         subdomain: Subdomain
         user_avatar: Avatar
-        published: Published
+        published: Page is published
         short_description: Short description
-        description: Description   
+        description: Description
+      document:
+        title: Title
+        attachment: File
+      video:
+        title: Title
+        description: Description
+        file: File
+        video_category_id: Category
+      video_category:
+        title: Title
+        parent_id: Parent category 
+      article:
+        title: Title
+        content: Content
+        published: Published
+        teaser: Short description
+        hero_image: Hero image
+      meeting:
+        name: Name
+        description: Description
+        start_time: Starts at
+        time_zone: Time zone
+        recurring: Schedule
+        participant_ids: Participants
+      group: 
+        name: Name
+        description: Description
+  views:
+    pagination:
+      first: "&laquo; First"
+      last: "Last &raquo;"
+      previous: "&lsaquo; Prev"
+      next: "Next &rsaquo;"
+      truncate: "&hellip;"
+  recurring_select:
+    not_recurring: Not recurring
+    set_schedule: Set schedule
+    or: Or
+    change_schedule: Change schedule        
   bigbluebutton: BigBlueButton
   altfay: Altfay
+  download: Download
+  created: Created at
+  _yes: Yes
+  _no: No
+  search: Search...
+  quick_search: Search...
+  view: View
+  apply: Apply
+  reset_filters: Reset
+  filters: Filters
+  week: Week
+  not_authorized: You are not authorized
+  already_have_account: Already have an account?
   bigbluebutton_exception: Oops, there was an error when starting the meeting!
   cancel: Cancel
+  read_more: Read more
+  add: Add
+  send: Send
+  downloaded_at: Downloaded at
   cookies:
     cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
     cookie_button: I Agree
   copy: Copy
   delete: Delete
-  delivery_error: An error occured during email delivery. Please contact an administrator!
+  start: Start
+  join: Join
+  delivery_error: An error occured during sms delivery. Please contact an administrator!
   docs: Documentation
   email: Email
   email_sent: Email Sent! (Please check your Spam folder if you haven't received it)
@@ -66,8 +209,23 @@ en:
     subtitle: Forgot Password
     email: Email
     submit: Submit
+  dashboard:
+    dashboard: Dashboard
+    change_interface_to: Change interface to %{user_interface}
+    default: default
+    admin: admin of %{company_name}
+    companies:
+      employees:
+        index:
+          title: Employees
+        list:  
+          no_employees: Employees aren't found
+          no_employees_found: Employees with name `%{search}` aren't found  
   go_back: Go back
   greenlight: Greenlight
+  sidebar:
+    employees: Employees
+    subscribers: Subscribers
   header:
     create_room: Create Room
     dropdown:
@@ -78,9 +236,21 @@ en:
       admin_dashboard: Superadmin
       schedule: Schedule
       rooms: Rooms
+      meetings: Meetings
       pages: Pages
-      personal_page: Personal Page
+      personal_page: 
+        title: Personal page
+        subdomain: Settings
+        short_description: Short description
+        description: Description
+      documents: Documents
+      videos: 
+        videos: Video
+        subscription_videos: Subscription videos
+        files: Files
+        categories: Video categories
   home_room: Home Room
+  default_meeting: "Meeting %{name}"
   info_update_success: Information successfully updated.
   invalid_user: Login failed due to user not found. Are you sure the phone number is correct?
   invalid_credentials: Login failed due to invalid credentials. Are you sure you entered them correctly?
@@ -119,6 +289,29 @@ en:
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
         thanks: Thanks for joining and have a great day!
+    company:
+      new_subsciprion_email:
+        subject: New subscription for %{company_name}
+        title: New user has subscribed on your company
+    meeting:
+      name: Name
+      tutor: Tutor
+      time: Meeting time
+      link: Link
+      schedule: Schedule
+      new_meeting_email:
+        subject: New meeting has been scheduled
+        tutor_subject: Company admin has scheduled a new meeting
+      meeting_updated_email:
+        subject: Meeting `%{name}` time has been changed 
+      meeting_canceled_email:
+        subject:  Meeting `%{name}` has been canceled
+      meeting_restricted_email: 
+        subject: Access to meeting `%{name}` has been restricted
+        title: Tutor has restricted your access to meeting `%{name}`
+        sub_title: If you think it has been done by mistake please contact with the meeting admin
+    footer:
+      title_html: This email was generated automatically by %{url} support system, please don't reply on it.     
   max_concurrent: The maximum number of concurrent sessions allowed has been reached!
   modal:
     create_room:
@@ -141,6 +334,16 @@ en:
       or: or
       with: Sign in with %{provider}
       forgot_password: Forgot Password?
+      dont_have_an_account_yet: Sign up for a new account
+    update_time_zone:
+      title: Set your time zone 
+    become_tutor:
+      title: Send application for tutor role
+      description_text_html: As a tutor you recieve set of features for collaboration with your auditory,
+                             you will be able to invite people, gather then into groups, 
+                             organize meetings, upload documents and videos.</br>
+                             Please let us know you occupation and we will respond to you shortly.
+      placeholder: ""
     rename_recording:
     room_settings:
       title: Room Settings
@@ -180,6 +383,7 @@ en:
       users: Users
       visibility: Visibility
       formats: Formats
+      view: View
     visibility:
       public: Public
       unlisted: Unlisted
@@ -207,57 +411,7 @@ en:
     update_settings_success: Room settings successfully updated
     wait:
       message: Oops! The meeting hasn't started yet.
-      auto: You will automatically join when the meeting starts.
-  meeting:
-    today: Сегодня
-    for_week: Неделя
-    for_month: Месяц
-    no_meetings_today: У вас нет конференций сегодня
-    link: Ссылка на конференцию
-    meetings: Конференции
-    upcoming: Предстоящие конференции
-    previous: Прошедшие конференции
-    name: Название
-    start_time: Время начала
-    description: Описание
-    wellcome_text: Добро пожаловать на конференцию %{meeting_name}
-    send_email: Отправлять уведомления о любых изменениях участникам
-    id: Идентификатор конференции
-    notify_users: Отправить уведомления участникам
-    no_meetings_found: Конференции не найдены
-    new_meeting_title: Запланировать новую конференцию
-    destroy_confirm_text: Вы действитльно хотите удалить конференцию?
-    create_meeting_success: Конференция успешно создана
-    create_meeting_error: Проблемы при создании конференции
-    update_meeting_success: Конференция успешно изменена
-    update_meeting_error: При изменении конференции произошла ошибка
-    edit_meeting_title: Изменить настройки конференции
-    you_dont_have_access: Конференция не доступна
-    notifications_were_successfully_sent: Уведомления были успешно отправлены
-    participants: Участники
-    main_settings: Основные настройки
-    records: Записи
-    time_zone: Часовой пояс
-    default_meeting: Быстрая конференция
-    public_title: Доступна для всех подписчиков
-    all_pupils: Доступно всем подписчикам
-    tutor: Тренер
-    started_message: The meeting has started
-    recurring: Расписание
-    one_time_meeting: Разовая конференция
-    time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
-    groups: Группы
-    please_write_your_name: Укажите ваше имя пожалуйста
-    access_mode:
-      title: Уровень доступа
-      public: Доступно всем подписчикам
-      by_password: Доступно по ссылке с паролем
-      for_pupils: Для указанных подписчиков 
-      for_groups: Для указанных групп
-    wait:
-      message: Oops! The meeting hasn't started yet.
-      start_time_message: The meeting starts on %{start_date}, %{start_time}
-      auto: You will automatically join when the meeting starts.    
+      auto: You will automatically join when the meeting starts. 
   settings:
     account:
       fullname: Fullname
@@ -303,6 +457,14 @@ en:
     This deployment is using a pre-configured testing server, you should replace this with your own.
     For details, see the %{href}.
   update: Update
+  create: Create
+  edit: Edit
+  destroy: Destroy
+  approve: Approve
+  refuse: Refuse
+  change: Change
+  unsubscribe: Unsubscribe
+  time_zone: Time zone
   verify:
     accept: Verify
     activated: Account verified!
@@ -359,12 +521,286 @@ en:
       has_already_been_taken: has has already been taken
     email:
       has_already_been_taken: has has already been taken
+  document:
+    documents: Documents
+    no_matched_documents: Unable to find documents
+    no_user_documents: Unable to find documents
+    new_document_title: Add new document
+    edit_document_title: Change document
+    create_document_success: Document has been successfully created
+    create_document_error: Unable to create document
+    update_document_success: Document has been successfully updated
+    update_document_error: Unable to update document
+    destroy_document_success: Document has been successfully deleted
+    destroy_document_error: Unable to delete document
+    destroy_confirm_text: Are you sure?
+    whitelist_files_hint: 
+    table:
+      title: Title
+      access_level: Access level
+      attachment: File
+      description: Description
+      tutor: Tutor
+      is_free: Accessible to all
+  video:
+    videos: Video
+    subscription_videos: Subscription videos
+    no_user_videos: Unable to find video
+    new_video_title: Add new video
+    edit_video_title: Change video
+    create_video_success: Video has been successfully added
+    create_video_error: Unable to add video
+    update_video_success: Video has been successfully updated
+    update_video_error: Unable to update video
+    destroy_video_success: Video has been successfully deleted
+    destroy_video_error: Unable to delete video
+    destroy_confirm_text: Are you sure?
+    browser_warning_text: Attention! Your browser doesn't support video on this page.
+    title: Title
+    access_level: Access level
+    attachment: File
+    description: Description
+    tutor: Tutor
+    category: Category
+    time_stamps_count: Time stamps
+    status: Status
+    is_free: Accessible to all
+    created_at: Created at
+    video_transcoding_failed: Unable to transcode video.
+    video_transcoding_in_progress: Please, wait. We are processing the video. It may take about 10 minutes.
+    from_begining: From begining
+    select_category: Select category
+    all_access_levels: All access levels
+    size_is_not_more_than: Max allowed file size is %{size} GB
+    other_videos_from_category: Another videos for category %{category}
+    errors:
+      file_cant_be_blank: can't be blank
+      unable_to_upload: some errors occured durin upload process
+      unable_to_destroy: Unable to delete video
+      unable_to_find_video: Unable to find video
+    time_stamps:
+      time_stamps: Time stamps
+      title: Title
+      time_from: Starts at
+      time_to: Ends at
+      new_time_stamp_title: New time stamp
+      edit_time_stamp_title: Edit time stamp
+      no_time_stamps: Unable to find time stamps
+      create_success: Time stamp has been successfully created
+      create_error: Unable to create time stamp
+      update_success: Time stamp has been successfully updated
+      update_error: Unable to update time stamp
+      destroy_success: Time stamp has been successfully deleted
+      destroy_error: Unable to delete time stamp
+      destroy_confirm_text: Are you sure?      
+  video_category:
+    video_categories: Video categories
+    add_new_category: Add new category
+    edit_category: Edit category
+    new_category: New category
+    select_parent_category: Select parent category
+    create_success: Category has been successfully created
+    create_error: Unable to create category
+    update_success: Category has been successfully updated
+    update_error: Unable to update category
+    destroy_success: Category has been successfully deleted
+    destroy_error: Unable to delete category
+    destroy_confirm_text: Are you sure?
+    all_categories: All categories
+  meeting:
+    today: Today
+    for_week: Week
+    for_month: Month
+    no_meetings_today: You don't have meetings today
+    link: Meeting link
+    meetings: Meetings
+    upcoming: Upcoming meetings
+    previous: Previous meetings
+    name: Name
+    start_time: Starts at
+    description: Description
+    wellcome_text: Welcome on meeting %{meeting_name}
+    send_email: Notify participants about any changes
+    id: Meeting Id
+    notify_users: Notify participants
+    no_meetings_found: We don't have any meetings
+    new_meeting_title: Schedule new meeting
+    destroy_confirm_text: Are you sure?
+    create_meeting_success: Meeting has been successfully created
+    create_meeting_error: Unable to create meeting
+    update_meeting_success: Meeting has been successfully updated
+    update_meeting_error: Unable to update meeting
+    edit_meeting_title: Change meeting settings
+    you_dont_have_access: You don't have access to this meeting
+    notifications_were_successfully_sent: Notifications have been successfully sent
+    participants: Participants
+    main_settings: Main settings
+    records: Recordings
+    time_zone: Time zone
+    default_meeting: Quick meeting
+    public_title: Accessible to all
+    all_pupils: Accessible to all participants
+    tutor: Tutor
+    started_message: Meeting is started 
+    recurring: Schedule
+    one_time_meeting: Not recurring
+    time_zone_warning_text_html: Your time zone is %{zone} (%{link}).
+    groups: Group
+    please_write_your_name: Write your name please
+    company_meetings_time_zone: Meetings time is set for time zone %{zone} 
+    export_to_excel: Export to Excel
+    attendees: Attendees
+    access_mode:
+      title: Access level
+      public: Accessible to all participants
+      by_password: Accessible by link
+      for_pupils: For selected participants 
+      for_groups: For selected groups
+    wait:
+      start_time_message: Starts at %{start_date}, %{start_time}
+      message: Oops! The meeting hasn't started yet.
+      auto: You will automatically join when the meeting starts. 
+  article:
+    articles: Articles
+    no_matched_articles: Unable to find articles
+    no_user_articles: Articles aren't found
+    no_user_articles_found: Articles matching `%{search}` aren't found 
+    new_article_title: Create article
+    edit_article_title: Change article
+    create_article_success: Article has been successfully created
+    create_article_error: Unable to create article
+    update_article_success: Article has been successfully updated
+    update_article_error: Unable to update article
+    destroy_article_success: Article has been successfully deleted
+    destroy_article_error: Unable to delete article
+    destroy_confirm_text: Are you sure?
+    publish_article_success: Article has been successfully published
+    publish_article_error: Unable to publish article
+    unpublish_article_success: Article has been successfully unpublished
+    unpublish_article_error: Error
+    published: Published
+    publish: Publish
+    unpublish: Unpublish
+  group:
+    groups: Groups
+    no_matched_groups: Groups aren't found 
+    no_user_groups: Groups arent't found
+    no_user_groups_found: Groups matching `%{search}` aren't found
+    new_group_title: Create group
+    edit_group_title: Change group
+    create_group_success: Group has been successfully created
+    create_group_error: Unable to create a group
+    update_group_success: Group has been successfully updated
+    update_group_error: Unable to update a group
+    destroy_group_success: Group has been successfully deleted
+    destroy_group_error: Unable to delete a group
+    destroy_confirm_text: Are you sure you want to delete this group?
+    name: Name
+    description: Description
+    main_settings: Settings
+  group_member:
+    members: Members
+    name: Name
+    create_success: Members have been successfully added
+    add_members: Add members
+    delete_members: Delete members
+    no_members: There are no members in the group
+    no_members_found_for_query: Members matching `%{query}` aren't found
+    find_member_by_phone_or_name: Search by name or phone number
+    import_members: Import
+    successfully_imported: Members have been successfully imported
+    import_step_1_text: Download a sample
+    import_step_2_text: Open the file in Excel
+    import_step_3_text: Add members' phone number following the sample file
+    import_step_4_text: Save your file in `.csv` format and add in a form bellow
+    send_invitation: Send invitations to not registered users
+    import:
+      page_title: Import members into group %{group}
+      incorrect_phone_number: Incorrect phone number
+      in_the_group_already: Is already a member of the group
+      user_is_not_registered: User isn't registered, unable to send invitation
+      user_has_already_invited: User has been already invited
+      added: Successfully added
+      failed: Not added
+      invited: Invited
+  group_content:
+    documents: Documents
+    add_documents: Add documents
+    delete_documents: Delete documents
+    no_documents: There are no documents yet
+    videos: Video
+    add_videos: Add video
+    delete_videos: Delete video
+    no_videos: There are no videos yet
+    categories: Categories
+    video_without_categories: Video without category
+  tutor:
+    tutor: Tutor
+    tutors: Tutors
+    all_tutors: All tutors
+    find_tutor: Find tutor
+    personal_page: Tutor's personal page
+    name: Name
+    occupations: Occupations
+    no_tutors: You don't have subscriptions yet
+    no_tutors_found: Tutors with name matching `%{search}` haven't been found
+  subscription:
+    title: Subscribers
+    pupil_title: My subscriptions
+    name: Name
+    phone: Phone number
+    email: Email
+    access_level: Access level
+    groups: Groups
+    you_have_already_subscribed: You have already subscribed on this tutor
+    no_subscriptions: You don't have subscribers
+    no_subscriptions_found: Subscribers with name matching `%{search}` haven't been found
+    update_access_level_error: Unable to change access level
+    destroy_confirm_text: Are you sure you want to delete %{name}?
+    destroy_success: "%{name} has been successfully deleted from your subscribers"
+    destroy_error: Unable to delete %{name}
+    create_success: Invitation has been successfully sent
+    create_error: Unable to send an invitation
+    unsubscribe_success: You have successfully unsubscribed
+    unsubscribe_error: Unable to unsubscribe
+    unsubscribe_confirm_text: Are you sure you want to unsubscribe?
+    select_group: Select the group 
+  potential_tutor:
+    become_tutor: Become a tutor
+    create_success_message: You application has been successfully sent, we'll respond shortly
+    email_subject: New tutor application
+  invitation:
+    created_at: Date
+    invite_btn_title: Invite subscriber
+    title: Invite
+    group: Group
+    invite_help_text: Write a phone number
+    create_invitation_success: Invitation has been successfully sent
+    create_invitation_error: Unable to send an invitation
+    sms_text: "%{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation"
+    was_successfully_approved: You have successfully subscribed on %{tutor_name}
+    unable_to_find_invitation: Unable to find an invitation
+    refuse_confirm_text: Are you sure you want to decline the invitation?
+    approve_success: Invitation has been approved
+    approve_error: Unable to approve an invitation
+    new_invitations: New invitations
+    invalid_phone: Incorrect phone number
+    user_is_already_invited: User has been already invited
+    user_is_already_subscribed: This user is already subscribed on you
+    show:
+      title: There is a new invitation from %{tutor_name}
+      approve_title_html: To accept the invitation please %{login_url} or %{registration_url}
+      login: login
+      signup: register
   active_admin:
     header:
       back_to_site: Back to site
     dashboard_welcome:
       welcome: Wellcome to Fay
       call_to_action: ""
+    globalize:
+      language:
+        ru: Russian      
   schedule:
     schedule: Schedule
     tip: Specify hours accessible for records
@@ -377,6 +813,7 @@ en:
       error_message: Unable to update lesson duration   
   frontend:
     trainers: Trainers
+    categories: Categories
     header:
       login: Login
       registration: Sign Up
@@ -391,6 +828,7 @@ en:
       email: Email
       subscribe: Subscribe
       join: Join
+      contacts: Contact Us
     main_page_title: Home
     contact:
       send_email: Send Us an Email
@@ -401,6 +839,18 @@ en:
         documents: Documents
         articles: Articles
         contact: Contact
+      subscription_slogan: Do you want to start working with tutor?
+      subscribe_button: Subscribe
+      no_articles: There are no published articles
+      no_documents: There are no documents
+      no_videos: There no videos
+      occupations_title: Occupation
+      register_and_subscribe: Register and subscribe
+      register: Register
+      subscription:
+        warning_modal_title: You are no authorized
+        warning_modal_text: Login or sign up to subscribe on tutor
+        success_modal_title: You have successfully subscribed on tutor
   date:
     abbr_day_names:
     - Sun

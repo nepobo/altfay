@@ -18,6 +18,8 @@
 //= require jquery-ui/widgets/sortable
 //= require cleave.min
 //= require cleave-phone.ru
+//= require cleave-phone.us
+//= require intlTelInput
 //= require moment
 //= require moment-timezone-with-data
 //= require tempusdominus-bootstrap-4

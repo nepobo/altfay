@@ -8,7 +8,9 @@ class User < ApplicationRecord
   include ::APIConcern
   include ::BbbApi
   include ActiveModel::Dirty
-
+  
+  #translates :first_name, :last_name
+  
   attr_accessor :reset_token
   
   enum interface: [ :default, :admin ], _prefix: :interface
@@ -58,8 +60,8 @@ class User < ApplicationRecord
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
-                    allow_blank: true
-  validates :phone, phone: { possible: true, types: :mobile }
+                    presence: true
+  validates :phone, phone: { possible: true, types: :mobile } #countries: [:us, :ru]
   validate :phone_uniqueness
 
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
@@ -333,8 +335,12 @@ class User < ApplicationRecord
   def create_tutor_profile
     return true if profile.present?
     create_profile
-  end  
+  end
   
+  def update_language(language)
+    update_attributes(language: language) if I18n.available_locales.map(&:to_s).include?(language)
+  end  
+   
   private
   
     def sanitize_phone

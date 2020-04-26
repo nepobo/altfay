@@ -17,6 +17,15 @@ GIT
       orm_adapter (~> 0.5.0)
 
 GIT
+  remote: https://github.com/macrocoders/activeadmin-globalize
+  revision: 935f2eb5cc2feb13566924a3bfffab1aa50b5eaa
+  branch: develop
+  specs:
+    activeadmin-globalize (1.0.0.pre)
+      activeadmin (>= 2.1.0)
+      globalize (>= 3.1.0, < 6.0)
+
+GIT
   remote: https://github.com/refinery/refinerycms-blog
   revision: 684036e9efbea667b286a850e5028d3a53b578bf
   branch: master
@@ -213,7 +222,7 @@ GEM
       coffee-script-source
       execjs
     coffee-script-source (1.12.2)
-    concurrent-ruby (1.1.5)
+    concurrent-ruby (1.1.6)
     coveralls (0.8.23)
       json (>= 1.8, < 3)
       simplecov (~> 0.16.1)
@@ -289,6 +298,8 @@ GEM
     formtastic_i18n (0.6.0)
     friendly_id (5.2.5)
       activerecord (>= 4.0.0)
+    friendly_id-globalize (1.0.0.alpha3)
+      friendly_id (>= 5.2.0, < 6.0)
     globalid (0.4.2)
       activesupport (>= 4.2.0)
     globalize (5.1.0)
@@ -365,7 +376,7 @@ GEM
     mini_portile2 (2.4.0)
     mini_racer (0.2.6)
       libv8 (>= 6.9.411)
-    minitest (5.11.3)
+    minitest (5.14.0)
     mobility (0.8.7)
       i18n (>= 0.6.10, < 2)
       request_store (~> 1.0)
@@ -429,7 +440,7 @@ GEM
     pundit (2.0.0)
       activesupport (>= 3.0.0)
     pyu-ruby-sasl (0.0.3.3)
-    rack (2.0.7)
+    rack (2.2.2)
     rack-test (1.1.0)
       rack (>= 1.0, < 3)
     rails (5.1.7)
@@ -548,7 +559,7 @@ GEM
       refinerycms-core (>= 4.0.0.dev, < 5.0)
     remote_syslog_logger (1.0.4)
       syslog_protocol
-    request_store (1.4.1)
+    request_store (1.5.0)
       rack (>= 1.4)
     responders (2.4.1)
       actionpack (>= 4.2.0, < 6.0)
@@ -658,7 +669,7 @@ GEM
     turbolinks (5.2.0)
       turbolinks-source (~> 5.2)
     turbolinks-source (5.2.0)
-    tzinfo (1.2.5)
+    tzinfo (1.2.7)
       thread_safe (~> 0.1)
     uglifier (4.1.20)
       execjs (>= 0.3.0, < 3)
@@ -690,6 +701,7 @@ DEPENDENCIES
   action-cable-testing
   active_link_to
   activeadmin
+  activeadmin-globalize!
   ancestry
   axlsx
   babosa
@@ -720,6 +732,8 @@ DEPENDENCIES
   filters_spam (~> 0.4)
   font-awesome-rails
   friendly_id (~> 5.2.4)
+  friendly_id-globalize
+  globalize (~> 5.1.0)
   health_check
   http_accept_language
   jbuilder (~> 2.5)
