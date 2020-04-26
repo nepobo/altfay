@@ -373,6 +373,8 @@ ru:
     no_user_recordings: У Вас сейчас нет записей.
     no_matched_recordings: "Не удалось найти записей соответствующих запросу."
     recorded_on: "Записано %{date}"
+    minutes: мин.
+    hours: час.
     table:
       name: Наименование
       thumbnails: Миниатюры
