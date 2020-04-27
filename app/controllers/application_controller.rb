@@ -36,8 +36,8 @@ class ApplicationController < ActionController::Base
     I18n.locale = extract_locale(parsed_locale) || I18n.default_locale
     Refinery::I18n.current_locale = extract_locale(parsed_locale) || 
                                      Refinery::I18n.config.default_locale
-    Refinery::I18n.default_frontend_locale = extract_locale(parsed_locale) || 
-                                             I18n.default_locale                                 
+    #Refinery::I18n.default_frontend_locale = extract_locale(parsed_locale) || 
+    #                                         I18n.default_locale                                 
   end
   
   def extract_locale(parsed_locale)
