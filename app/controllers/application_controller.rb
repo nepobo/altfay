@@ -34,10 +34,8 @@ class ApplicationController < ActionController::Base
       http_accept_language.language_region_compatible_from(I18n.available_locales)
     end
     I18n.locale = extract_locale(parsed_locale) || I18n.default_locale
-    Refinery::I18n.current_locale = extract_locale(parsed_locale) || 
-                                     Refinery::I18n.config.default_locale
-    #Refinery::I18n.default_frontend_locale = extract_locale(parsed_locale) || 
-    #                                         I18n.default_locale                                 
+    #Refinery::I18n.current_locale = I18n.locale
+    #Refinery::I18n.default_frontend_locale = I18n.locale                                
   end
   
   def extract_locale(parsed_locale)
