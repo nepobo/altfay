@@ -188,7 +188,9 @@ gem 'filters_spam', '~> 0.4'
 gem 'refinerycms', '~> 4.0'
 # Optionally, specify additional Refinery CMS Extensions here:
 gem 'refinerycms-acts-as-indexed', ['~> 3.0', '>= 3.0.0']
-gem 'refinerycms-wymeditor', ['~> 2.0', '>= 2.0.0']
+gem 'refinerycms-wymeditor', ['~> 2.0', '>= 2.0.0'], 
+                             git: 'https://github.com/macrocoders/refinerycms-wymeditor',
+                             branch: 'master' 
 gem 'refinerycms-authentication-devise', '~> 2.0'
 gem 'refinerycms-blog', git: 'https://github.com/refinery/refinerycms-blog', branch: 'master'
 gem 'refinerycms-inquiries', git: 'https://github.com/refinery/refinerycms-inquiries', branch: 'master'

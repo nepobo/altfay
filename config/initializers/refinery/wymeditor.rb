@@ -1,7 +1,7 @@
 # encoding: utf-8
 Refinery::Wymeditor.configure do |config|
   # Add extra tags to the wymeditor whitelist e.g. = {'a' => {'attributes': '1': 'href'}} or just {'a' => {}}
-  config.whitelist_tags = {'i' => {}}
+  # config.whitelist_tags = {'i' => {}}
 
   # Toggle the paste dialog when using browser paste.
   # You will have to clear your asset cache after changing this setting.
