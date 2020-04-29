@@ -1,7 +1,7 @@
 <div class="phone-login pull-left">
   <div class="btn-group language btn-select">
     <a href="#" data-toggle="dropdown" role="button" class="dropdown-toggle">
-    <% flag = I18n.locale == 'ru' ? 'russia' : 'usa' %>
+    <% flag = I18n.locale == :ru ? 'russia' : 'usa' %>
     <%= image_tag("frontend/#{flag}_flag.png") %>
     <span class="caret"></span>
     </a>
