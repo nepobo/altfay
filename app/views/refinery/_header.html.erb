@@ -71,13 +71,13 @@
           <%= render 'refinery/top_header_mobile_menu' %> 
         </ul>
       </nav>  
-      <% cache [I18n.locale, 'main_menu', @page, Refinery::Page.fast_menu.map(&:updated_at).max] do %>
+      <%# cache [I18n.locale, 'main_menu', @page, Refinery::Page.fast_menu.map(&:updated_at).max] do %>
         <%=
           main_menu = Refinery::Pages::MenuPresenter.new(refinery_menu_pages, self)
           main_menu.menu_role = 'navigation'
           main_menu.to_html
         %>
-      <% end %>
+      <%# end %>
     <% end %>  
   </div>
 </div>
