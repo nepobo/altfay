@@ -21,7 +21,7 @@
             (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first) %>
             <%= link_to @current_company.name, company_root_page.url %>
           <% else %>
-            <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false, locale: params[:locale]) %>
+            <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false) %>
           <% end %>  
         </h1>  
     </div>
