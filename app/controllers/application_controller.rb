@@ -28,8 +28,8 @@ class ApplicationController < ActionController::Base
   def set_locale
     parsed_locale = if current_user && current_user.language != 'default'
       current_user.language
-    elsif params[:locale].present?
-      params[:locale]  
+    elsif session[:locale].present?
+      session[:locale]  
     else
       http_accept_language.language_region_compatible_from(I18n.available_locales)
     end

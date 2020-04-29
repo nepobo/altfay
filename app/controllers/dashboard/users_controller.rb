@@ -91,6 +91,7 @@ class Dashboard::UsersController < DashboardController
   
   def update_language
     current_user.update_language(params[:locale]) if current_user
+    session[:locale] = params[:locale]
     redirect_to refinery.root_url(subdomain: false, locale: params[:locale])
   end
 
