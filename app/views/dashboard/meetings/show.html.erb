@@ -31,7 +31,6 @@
   <div class="row" >
     <div class="col-md-12 actions-box">
       <%= form_for @meeting, url: notify_dashboard_meeting_path(@meeting), method: :post do |f| %>
-        <%#= f.submit t("meeting.notify_users"), class: "btn btn-secondary btn-sm" %>
         <button type="submit" class="btn btn-secondary btn-sm">
           <i class="fas fa-envelope"></i> <%= t("meeting.notify_users") %>
         </button>

@@ -662,6 +662,8 @@ en:
       start_time_message: Starts at %{start_date}, %{start_time}
       message: Oops! The meeting hasn't started yet.
       auto: You will automatically join when the meeting starts. 
+    finished:
+      message: Meeting is finished  
   article:
     articles: Articles
     no_matched_articles: No matched articles

@@ -14,6 +14,13 @@ module MeetingsHelper
     edit_icon = ""
     edit_icon = "<i class='fa fa-edit'></i>" if event.can_managed_by?(user)
     [time, event.name, tutor_name, edit_icon].join(" ")
-  end  
+  end
+  
+  def past_event?(event_date, event_time)
+    current_date = Time.current.to_date
+    return true if event_date < current_date
+    return true if event_date == current_date && (event_time.hour + 1) <= Time.current.hour
+    false
+  end    
 
 end
