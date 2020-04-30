@@ -41,8 +41,14 @@ class Meeting < ApplicationRecord
   scope :previous, -> { where("start_time < ?", Time.current) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
+  scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
+  scope :ordered_by_last_session, -> { order(last_session: :desc) }
   
   alias_method :meeting_attendees, :attendees
+  
+  def self.started
+    started_today.ordered_by_last_session.take(3).select { |m| m.running? }
+  end
   
   def recurring=(value)
     if RecurringSelect.is_valid_rule?(value)
@@ -121,7 +127,7 @@ class Meeting < ApplicationRecord
     begin
       meeting = bbb.create_meeting(name, bbb_id, create_options)
       # Update session info.
-      unless meeting[:hasUserJoined] == "true"#meeting[:messageKey] == 'duplicateWarning'
+      unless meeting[:messageKey] == 'duplicateWarning'
         update_attributes(sessions: sessions + 1, last_session: DateTime.now)
       end
     rescue BigBlueButton::BigBlueButtonException => exc
