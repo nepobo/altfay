@@ -525,8 +525,8 @@ en:
       has_already_been_taken: has has already been taken
   document:
     documents: Documents
-    no_matched_documents: Unable to find documents
-    no_user_documents: Unable to find documents
+    no_matched_documents: No matched documents
+    no_user_documents: There are no documents
     new_document_title: Add new document
     edit_document_title: Change document
     create_document_success: Document has been successfully created
@@ -547,7 +547,7 @@ en:
   video:
     videos: Video
     subscription_videos: Subscription videos
-    no_user_videos: Unable to find video
+    no_user_videos: There are no videos
     new_video_title: Add new video
     edit_video_title: Change video
     create_video_success: Video has been successfully added
@@ -664,7 +664,7 @@ en:
       auto: You will automatically join when the meeting starts. 
   article:
     articles: Articles
-    no_matched_articles: Unable to find articles
+    no_matched_articles: No matched articles
     no_user_articles: Articles aren't found
     no_user_articles_found: Articles matching `%{search}` aren't found 
     new_article_title: Create article
