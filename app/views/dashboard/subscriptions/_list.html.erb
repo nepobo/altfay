@@ -24,11 +24,22 @@
       <td class="text-left">
         <%= groups_list_for(pupil, current_user) %> 
       </td>
-      <td class="text-right">
-        <%= link_to dashboard_subscription_path(subscription), method: :delete, data: { confirm: t("subscription.destroy_confirm_text", name: subscription.pupil.full_name) }, class: "btn btn-sm btn-danger" do %>
-          <i class='fe fe-trash'></i> <%= t("destroy") %>
-        <% end %>
-      </td>  
+      <td class="text-center">
+        <div class="item-action dropdown">
+          <a href="javascript:void(0)" data-toggle="dropdown" class="icon">
+            <i class="fas fa-ellipsis-v px-4"></i>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right">
+            <%= link_to dashboard_subscription_path(subscription), 
+                        method: :delete, 
+                        data: { confirm: t("subscription.destroy_confirm_text", name: subscription.pupil.full_name) }, 
+                        class: "dropdown-item" do 
+            %>
+              <i class='dropdown-icon far fa-trash-alt'></i> <%= t("destroy") %>
+            <% end %>
+          </div>
+        </div>
+      </td>
     </tr>
   <% end %>
 <% end %>

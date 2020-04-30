@@ -20,18 +20,6 @@ Rails.application.config.to_prepare do
       end
     end
     
-    #def around_generate(params, &block)
-    #  locale = params.delete(:locale) || ::I18n.locale
-    #
-    #  yield.tap do |result|
-    #    result = result.is_a?(Array) ? result.first : result
-    #    if ::Refinery::I18n.url_filter_enabled? and
-    #       locale != ::Refinery::I18n.default_frontend_locale and
-    #       result !~ %r{^/(#{Refinery::Core.backend_route}|wymiframe)}
-    #      result.sub!(%r(^(http.?://[^/]*)?(.*))) { "#{$1}/#{locale}#{$2}" }
-    #    end
-    #  end
-    #end
   end
 
   ::ApplicationController.module_eval do
@@ -62,7 +50,6 @@ Rails.application.config.to_prepare do
       end
     end
 
-    #prepend_before_action :find_or_set_locale
     protected :default_url_options, :find_or_set_locale
   end
 end

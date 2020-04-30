@@ -67,7 +67,7 @@ en:
         description: Description
         start_time: Starts at
         recurring: Schedule
-        user_id: Tutor
+        user_id: Trainer
         send_email: Notify participants
       group: 
         name: Name
@@ -295,7 +295,7 @@ en:
         title: New user has subscribed on your company
     meeting:
       name: Name
-      tutor: Tutor
+      tutor: Trainer
       time: Meeting time
       link: Link
       schedule: Schedule
@@ -308,7 +308,7 @@ en:
         subject:  Meeting `%{name}` has been canceled
       meeting_restricted_email: 
         subject: Access to meeting `%{name}` has been restricted
-        title: Tutor has restricted your access to meeting `%{name}`
+        title: Trainer has restricted your access to meeting `%{name}`
         sub_title: If you think it has been done by mistake please contact with the meeting admin
     footer:
       title_html: This email was generated automatically by %{url} support system, please don't reply on it.     
@@ -338,8 +338,8 @@ en:
     update_time_zone:
       title: Set your time zone 
     become_tutor:
-      title: Send application for tutor role
-      description_text_html: As a tutor you recieve set of features for collaboration with your auditory,
+      title: Send application for trainer role
+      description_text_html: As a trainer you recieve set of features for collaboration with your auditory,
                              you will be able to invite people, gather then into groups, 
                              organize meetings, upload documents and videos.</br>
                              Please let us know you occupation and we will respond to you shortly.
@@ -542,7 +542,7 @@ en:
       access_level: Access level
       attachment: File
       description: Description
-      tutor: Tutor
+      tutor: Trainer
       is_free: Accessible to all
   video:
     videos: Video
@@ -562,7 +562,7 @@ en:
     access_level: Access level
     attachment: File
     description: Description
-    tutor: Tutor
+    tutor: Trainer
     category: Category
     time_stamps_count: Time stamps
     status: Status
@@ -642,7 +642,7 @@ en:
     default_meeting: Quick meeting
     public_title: Accessible to all
     all_pupils: Accessible to all participants
-    tutor: Tutor
+    tutor: Trainer
     started_message: Meeting is started 
     recurring: Schedule
     one_time_meeting: Not recurring
@@ -737,15 +737,15 @@ en:
     categories: Categories
     video_without_categories: Video without category
   tutor:
-    tutor: Tutor
-    tutors: Tutors
-    all_tutors: All tutors
-    find_tutor: Find tutor
-    personal_page: Tutor's personal page
+    tutor: Trainer
+    tutors: Trainers
+    all_tutors: All trainers
+    find_tutor: Find trainer
+    personal_page: Trainer's personal page
     name: Name
     occupations: Occupations
     no_tutors: You don't have subscriptions yet
-    no_tutors_found: Tutors with name matching `%{search}` haven't been found
+    no_tutors_found: Trainers with name matching `%{search}` haven't been found
   subscription:
     title: Subscribers
     pupil_title: My subscriptions
@@ -754,7 +754,7 @@ en:
     email: Email
     access_level: Access level
     groups: Groups
-    you_have_already_subscribed: You have already subscribed on this tutor
+    you_have_already_subscribed: You have already subscribed to this trainer
     no_subscriptions: You don't have subscribers
     no_subscriptions_found: Subscribers with name matching `%{search}` haven't been found
     update_access_level_error: Unable to change access level
@@ -768,9 +768,9 @@ en:
     unsubscribe_confirm_text: Are you sure you want to unsubscribe?
     select_group: Select the group 
   potential_tutor:
-    become_tutor: Become a tutor
+    become_tutor: Become a trainer
     create_success_message: You application has been successfully sent, we'll respond shortly
-    email_subject: New tutor application
+    email_subject: New trainer application
   invitation:
     created_at: Date
     invite_btn_title: Invite subscriber
@@ -780,7 +780,7 @@ en:
     create_invitation_success: Invitation has been successfully sent
     create_invitation_error: Unable to send an invitation
     sms_text: "%{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation"
-    was_successfully_approved: You have successfully subscribed on %{tutor_name}
+    was_successfully_approved: You have successfully subscribed to %{tutor_name}
     unable_to_find_invitation: Unable to find an invitation
     refuse_confirm_text: Are you sure you want to decline the invitation?
     approve_success: Invitation has been approved
@@ -788,7 +788,7 @@ en:
     new_invitations: New invitations
     invalid_phone: Incorrect phone number
     user_is_already_invited: User has been already invited
-    user_is_already_subscribed: This user is already subscribed on you
+    user_is_already_subscribed: This user is already subscribed to you
     show:
       title: There is a new invitation from %{tutor_name}
       approve_title_html: To accept the invitation please %{login_url} or %{registration_url}
@@ -841,7 +841,7 @@ en:
         documents: Documents
         articles: Articles
         contact: Contact
-      subscription_slogan: Do you want to start working with tutor?
+      subscription_slogan: Do you want to start working with trainer?
       subscribe_button: Subscribe
       no_articles: There are no published articles
       no_documents: There are no documents
@@ -851,8 +851,8 @@ en:
       register: Register
       subscription:
         warning_modal_title: You are no authorized
-        warning_modal_text: Login or sign up to subscribe on tutor
-        success_modal_title: You have successfully subscribed on tutor
+        warning_modal_text: Login or sign up to subscribe to trainer
+        success_modal_title: You have successfully subscribed to trainer
   date:
     abbr_day_names:
     - Sun
