@@ -193,7 +193,7 @@ Rails.application.routes.draw do
     get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
     get "tutors", to: "tutors#index", as: "refinery_tutors"
     
-    get "test_meeting_url", to: "meetings#index"
+    #get "test_meeting_url", to: "meetings#index"
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 
