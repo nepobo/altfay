@@ -8,6 +8,7 @@ class Dashboard::UsersController < DashboardController
                                    :update_time_zone, :change_interface]
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in, only: [:terms, :update_language]
+  skip_before_action :verify_authenticity_token, only: :update_language
 
   # GET /u/:user_uid/edit
   def edit
