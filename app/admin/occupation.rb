@@ -1,6 +1,6 @@
 ActiveAdmin.register Occupation do
-  permit_params :title, :slug, :parent_id
-  permit_params translations_attributes: [:id, :locale, :title, :_destroy]
+  permit_params :title, :slug, :parent_id, 
+                translations_attributes: [:id, :locale, :title, :_destroy]
   
   form do |f|
     f.semantic_errors *f.object.errors.keys
