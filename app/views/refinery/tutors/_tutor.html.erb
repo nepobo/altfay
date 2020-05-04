@@ -1,19 +1,17 @@
 
-
 <div class="<%= grid_classes %> product-cols first">
     <div class="product-block">
         <div class="image ">
             <div class="flip">
-              <%= link_to refinery.root_url(subdomain: tutor.page.subdomain, locale: I18n.locale) do %>
+              <%= link_to [refinery.root_url(subdomain: tutor.page.subdomain), I18n.locale].join do %>
                 <%= image_tag tutor.page.user_avatar.thumb.url, class: "front img-responsive", alt: tutor.full_name %>
               <% end %>  
             </div>
-            <!-- /Swap image -->
         </div>
         <div class="product-meta tutor-box">
             <div class="left">
                 <h3 class="name ellipsis">
-                  <%= link_to refinery.root_url(subdomain: tutor.page.subdomain, locale: I18n.locale) do %>
+                  <%= link_to [refinery.root_url(subdomain: tutor.page.subdomain), I18n.locale].join do %>
                     <%= tutor.full_name %>
                   <% end %>
                 </h3>
