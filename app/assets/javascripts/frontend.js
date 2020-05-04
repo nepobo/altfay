@@ -40,5 +40,7 @@
 //= require metisMenu.min
 
 jQuery(document).ready(function () {
-  $('.sidebar-menu').metisMenu();
+  $('.sidebar-menu').metisMenu({
+    preventDefault: true
+  });
 });
