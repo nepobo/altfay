@@ -589,7 +589,7 @@ h2.title {
     position: relative;
     max-height: 470px !important;
     overflow: hidden;
-    background-image: url(../img/loader.gif);
+    background-image: asset-url("frontend/loader.gif");
     background-repeat: no-repeat;
     background-position: 50%;
     padding: 0;
