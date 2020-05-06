@@ -1,4 +1,4 @@
-$(document).on('turbolinks:load', function(){ 
+$(document).on('turbolinks:load', function(){
 
   var phoneInput = $('.phone-input');
   if (phoneInput.length > 0) {
@@ -7,13 +7,11 @@ $(document).on('turbolinks:load', function(){
       phoneRegionCode: 'RU'
     })
   };
-  
-  $('#sidebar-menu').metisMenu();
-  
+
   $('#sidebarCollapse').on('click', function () {
     $('#sidebar').toggleClass('active');
   });
-  
+
   $('.sortable').sortable({
     update: function(e, ui) {
       $.ajax({
@@ -23,14 +21,14 @@ $(document).on('turbolinks:load', function(){
       });
     }
   });
-  
+
   //$(".alert" ).fadeOut(10000);
   $(".alert").not(document.getElementById( "flash-consistent" )).delay(3000).slideUp(500, function(){
      $(".alert").alert('close');
   });
-  
+
   $('select.multiselect').selectpicker();
-  
+
   $.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {
       icons: {
           time: 'fa fa-clock',
@@ -72,7 +70,7 @@ $(document).on('turbolinks:load', function(){
           selectDate: 'Указать дату'
       }
   });
-  
+
   $.fn.recurring_select.texts = {
     locale_iso_code: "ru",
     repeat: "Повторять",
@@ -95,13 +93,13 @@ $(document).on('turbolinks:load', function(){
     days_first_letter: ["В", "П", "В", "С", "Ч", "П", "С"],
     order: ["1ый", "2ой", "3ий", "4ый", "5ый", "Последний"]
   }
-  
+
   $('#datetimepicker').datetimepicker({
     locale: 'ru',
     defaultDate: moment("12-25-1995", "MM-DD-YYYY"),
   });
-  
+
   $("#pupilVideoFilters select").on("change", function(){
     $(this).closest("form").submit();
   })
-})  
+})

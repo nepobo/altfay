@@ -9,14 +9,8 @@
               <div class="hidden-sm hidden-xs">
                 <%=
                   pages = Refinery::Menu.new @page.root.descendants.fast_menu
-                  menu = Refinery::Pages::MenuPresenter.new(pages, self)
-                  menu.menu_tag = :div
-                  menu.dom_id = "faq-menu"
-                  menu.css = nil
-                  menu.list_tag_css = 'sidebar-menu'
-                  menu.link_tag_css = "has-arrow"
-                  menu.selected_css = "mm-active"
-                  menu.to_html
+
+                  SideMenuPresenter.new(pages, self).to_html
                 %>
               </div>
               <div class="faq-mobile-menu hidden-md hidden-lg">

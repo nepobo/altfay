@@ -37,10 +37,3 @@
 //= require frontend/jquery.fitvids
 //= require frontend/product
 //= require frontend/custom
-//= require metisMenu.min
-
-jQuery(document).ready(function () {
-  $('.sidebar-menu').metisMenu({
-    preventDefault: true
-  });
-});
