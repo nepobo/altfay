@@ -127,7 +127,6 @@ class User < ApplicationRecord
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(company_tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))                    
-     .upcoming
      .ordered
      .uniq
   end
@@ -144,14 +143,13 @@ class User < ApplicationRecord
      .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))          
-     .upcoming
      .ordered
      .uniq
   end  
   
   def accessible_meetings
     return company_meetings if company_admin? && interface_admin?
-    meetings.upcoming + subscription_meetings       
+    meetings + subscription_meetings       
   end  
   
   def admin? 
