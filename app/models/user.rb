@@ -390,8 +390,10 @@ class User < ApplicationRecord
 
       last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
       
-      full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
-      res[:recordings].push(*full_res[:recordings])
+      unless last_pag_meeting.blank?
+        full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
+        res[:recordings].push(*full_res[:recordings])
+      end  
 
       return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if only_public
       format_recordings(res)  
