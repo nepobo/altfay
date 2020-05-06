@@ -845,8 +845,10 @@ en:
       eLearning: eLEARNING
       systematic_approach: Systematic approach 
       to_the_learning_process: to the learning process
-      crm_system: built-in crm system
+      crm_system: Built-in crm system
       cloud_content_storage: Learning content storage
+      awesome_conference_system: Awesome conference system
+      available_on_any_device: Available on any device
     personal_page:
       menu:
         information: Information

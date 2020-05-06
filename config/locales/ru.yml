@@ -843,7 +843,10 @@ ru:
       eLearning: ИНТЕРАКТИВНОЕ ОБУЧЕНИЕ
       systematic_approach: Системный подход 
       to_the_learning_process: к процессу обучения
-      crm_system: built-in crm system
+      crm_system: Встроенная crm система
+      cloud_content_storage: Облачное хранилище для видео и документов
+      awesome_conference_system: Удобная система для онлайн конференций
+      available_on_any_device: Доступно на любом устройстве
     personal_page:
       menu:
         information: Информация
