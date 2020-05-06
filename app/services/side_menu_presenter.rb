@@ -18,18 +18,16 @@ class SideMenuPresenter < Refinery::Pages::MenuPresenter
 
     chevron_html = if menu_item_children(menu_item).any?
                      if descendant_item_selected?(menu_item) || selected_item?(menu_item)
-                       "<i class='fa fa-chevron-down'></i>"
+                       "<span class='pull-right'><i class='fa fa-chevron-down'></i></span>"
                      else
-                       "<i class='fa fa-chevron-right'></i>"
+                       "<span class='pull-right'><i class='fa fa-chevron-right'></i></span>"
                      end
                    end
 
     link_to context.refinery.url_for(menu_item.url), class: klass do
       """
         <span>#{menu_item.title}</span>
-        <span class = 'pull-right'>
-          #{chevron_html}
-        </span>
+        #{chevron_html}
       """.html_safe
     end
   end
