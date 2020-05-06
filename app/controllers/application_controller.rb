@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include SessionsHelper
   
   before_action :check_subdomain
+  before_action :set_locale
   
   protect_from_forgery with: :exception, prepend: true
   
@@ -21,5 +22,26 @@ class ApplicationController < ActionController::Base
         redirect_to subdomain: nil
       end    
     end  
-  end 
+  end
+  
+  # Sets the appropriate locale.
+  def set_locale
+    if current_user && current_user.language != 'default'
+      parsed_locale = current_user.language
+      I18n.locale = extract_locale(parsed_locale) || I18n.default_locale
+      return
+    end
+    find_or_set_locale                             
+  end
+  
+  def extract_locale(parsed_locale)
+    I18n.available_locales.map(&:to_s).include?(parsed_locale) ? parsed_locale : nil
+  end
+  helper_method :extract_locale
+  
+  private 
+    
+    def default_url_options
+      { locale: I18n.locale }
+    end
 end

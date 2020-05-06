@@ -373,6 +373,8 @@ ru:
     no_user_recordings: У Вас сейчас нет записей.
     no_matched_recordings: "Не удалось найти записей соответствующих запросу."
     recorded_on: "Записано %{date}"
+    minutes: мин.
+    hours: час.
     table:
       name: Наименование
       thumbnails: Миниатюры
@@ -455,7 +457,7 @@ ru:
     Эта сборка использует предварительно настроенный тестовый сервер, Вы должны заменить его на свой собственный. Подробности смотрите здесь %{href}.
   update: Обновить
   create: Создать
-  edit: Редактировать
+  edit: Изменить
   destroy: Удалить
   approve: Принять
   refuse: Отклонить
@@ -512,7 +514,7 @@ ru:
       tabs:
         description: Обо мне
         files: Файлы
-        schedule: Расписание
+        schedule: Расписание  
   user:
     phone:
       has_already_been_taken: уже занят
@@ -657,6 +659,8 @@ ru:
       message: Конференция ещё не началась
       start_time_message: Время начала %{start_date}, %{start_time}
       auto: "Когда конференция начнется, Вы присоединитесь автоматически."
+    finished:
+      message: Конференция завершена  
   article:
     articles: Статьи
     no_matched_articles: Не удалось найти статьи
@@ -829,7 +833,20 @@ ru:
       contacts: Контакты
     main_page_title: Главная
     contact:
-      send_email: Отправить сообщение 
+      send_email: Отправить сообщение
+    slider:
+      interactive:  Интерактивная
+      online: Онлайн
+      platform: Платформа
+      online_conferences: Онлайн конференции
+      video_courses: Видео курсы
+      eLearning: ИНТЕРАКТИВНОЕ ОБУЧЕНИЕ
+      systematic_approach: Системный подход 
+      to_the_learning_process: к процессу обучения
+      crm_system: Встроенная crm система
+      cloud_content_storage: Облачное хранилище для видео и документов
+      awesome_conference_system: Удобная система для онлайн конференций
+      available_on_any_device: Доступно на любом устройстве
     personal_page:
       menu:
         information: Информация

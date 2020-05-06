@@ -21,7 +21,7 @@ Refinery::Core.configure do |config|
   # config.google_analytics_page_code = "UA-xxxxxx-x"
 
   # Enable/disable authenticity token on frontend
-  # config.authenticity_token_on_frontend = false
+  config.authenticity_token_on_frontend = true
 
   # Register extra javascript for backend
   # config.register_javascript "prototype-rails"

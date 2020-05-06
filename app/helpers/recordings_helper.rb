@@ -10,15 +10,15 @@ module RecordingsHelper
   def recording_length(playbacks)
     # Stats format currently doesn't support length.
     valid_playbacks = playbacks.reject { |p| p[:type] == "statistics" }
-    return "0 мин." if valid_playbacks.empty?
+    return "0 #{I18n.t("recording.minutes")}" if valid_playbacks.empty?
 
     len = valid_playbacks.first[:length]
     if len > 60
-      "#{(len / 60).to_i} час. #{len % 60} мин."
+      "#{(len / 60).to_i} #{I18n.t("recording.hours")} #{len % 60} #{I18n.t("recording.minutes")}"
     elsif len == 0
-      "< 1 мин."
+      "< 1 #{I18n.t("recording.minutes")}"
     else
-      "#{len} мин."
+      "#{len} #{I18n.t("recording.minutes")}"
     end
   end
 

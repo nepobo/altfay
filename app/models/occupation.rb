@@ -1,5 +1,12 @@
 class Occupation < ApplicationRecord
   extend FriendlyId
+  
+  translates :title
+  
+  active_admin_translates :title do
+    validates_presence_of :title
+  end
+  
   friendly_id :title, use: :slugged
   
   has_and_belongs_to_many :users
@@ -12,7 +19,7 @@ class Occupation < ApplicationRecord
   scope :ordered, -> { order(:title) }
   scope :root, -> { where(parent_id: nil) }
   
-  def should_generate_new_friendly_id?
-    title_changed?
-  end
+  #def should_generate_new_friendly_id?
+  #  title_changed?
+  #end
 end

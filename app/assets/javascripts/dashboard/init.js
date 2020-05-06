@@ -1,13 +1,22 @@
-$(document).on('turbolinks:load', function(){
+$(document).on('turbolinks:load', function(){ 
+  var currentLocale = $("body").data('locale');
+  var country = "RU";
+  if (currentLocale == "en") {
+    country =  "US"
+  } else {
+    country = "RU"
+  }
 
-  var phoneInput = $('.phone-input');
-  if (phoneInput.length > 0) {
-    var cleave = new Cleave('.phone-input', {
-      phone: true,
-      phoneRegionCode: 'RU'
-    })
-  };
-
+  //var phoneInput = $('.phone-input');
+  //if (phoneInput.length > 0) {
+  //  var cleave = new Cleave('.phone-input', {
+  //    phone: true,
+  //    phoneRegionCode: country
+  //  })
+  //};
+  
+  $('#sidebar-menu').metisMenu();
+  
   $('#sidebarCollapse').on('click', function () {
     $('#sidebar').toggleClass('active');
   });
@@ -70,32 +79,34 @@ $(document).on('turbolinks:load', function(){
           selectDate: 'Указать дату'
       }
   });
-
-  $.fn.recurring_select.texts = {
-    locale_iso_code: "ru",
-    repeat: "Повторять",
-    frequency: "Частота",
-    daily: "Ежедневно",
-    weekly: "Каждую неделю",
-    monthly: "Каждый месяц",
-    yearly: "Ежегодно",
-    every: "Каждый(е)",
-    days: "день/дня",
-    weeks_on: "Неделя(и) по",
-    months: "месяц(ы)",
-    years: "год(ы)",
-    first_day_of_week: 1,
-    day_of_month: "День месяца",
-    day_of_week: "День недели",
-    cancel: "Отмена",
-    ok: "OK",
-    summary: "Расписание",
-    days_first_letter: ["В", "П", "В", "С", "Ч", "П", "С"],
-    order: ["1ый", "2ой", "3ий", "4ый", "5ый", "Последний"]
+  
+  if (currentLocale == "ru") {
+    $.fn.recurring_select.texts = {
+      locale_iso_code: "ru",
+      repeat: "Повторять",
+      frequency: "Частота",
+      daily: "Ежедневно",
+      weekly: "Каждую неделю",
+      monthly: "Каждый месяц",
+      yearly: "Ежегодно",
+      every: "Каждый(е)",
+      days: "день/дня",
+      weeks_on: "Неделя(и) по",
+      months: "месяц(ы)",
+      years: "год(ы)",
+      first_day_of_week: 1,
+      day_of_month: "День месяца",
+      day_of_week: "День недели",
+      cancel: "Отмена",
+      ok: "OK",
+      summary: "Расписание",
+      days_first_letter: ["В", "П", "В", "С", "Ч", "П", "С"],
+      order: ["1ый", "2ой", "3ий", "4ый", "5ый", "Последний"]
+    }
   }
 
   $('#datetimepicker').datetimepicker({
-    locale: 'ru',
+    locale: currentLocale,
     defaultDate: moment("12-25-1995", "MM-DD-YYYY"),
   });
 

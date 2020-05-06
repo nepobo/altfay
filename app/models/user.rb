@@ -8,7 +8,9 @@ class User < ApplicationRecord
   include ::APIConcern
   include ::BbbApi
   include ActiveModel::Dirty
-
+  
+  #translates :first_name, :last_name
+  
   attr_accessor :reset_token
   
   enum interface: [ :default, :admin ], _prefix: :interface
@@ -58,8 +60,8 @@ class User < ApplicationRecord
   validates :email, length: { maximum: 256 },
                     uniqueness: { case_sensitive: false },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
-                    allow_blank: true
-  validates :phone, phone: { possible: true, types: :mobile }
+                    presence: true
+  validates :phone, phone: { possible: true, types: :mobile } #countries: [:us, :ru]
   validate :phone_uniqueness
 
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
@@ -125,7 +127,6 @@ class User < ApplicationRecord
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(company_tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))                    
-     .upcoming
      .ordered
      .uniq
   end
@@ -142,14 +143,13 @@ class User < ApplicationRecord
      .or(Meeting.left_outer_joins(:meeting_participants)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))          
-     .upcoming
      .ordered
      .uniq
   end  
   
   def accessible_meetings
     return company_meetings if company_admin? && interface_admin?
-    meetings.upcoming + subscription_meetings       
+    meetings + subscription_meetings       
   end  
   
   def admin? 
@@ -178,7 +178,9 @@ class User < ApplicationRecord
   end
   
   def full_name
-    [self.first_name, self.last_name].join(' ')
+    fname = [self.first_name, self.last_name].join(' ')
+    return fname unless I18n.locale == :en
+    I18n.transliterate(fname)
   end
   
   def change_interface
@@ -333,8 +335,12 @@ class User < ApplicationRecord
   def create_tutor_profile
     return true if profile.present?
     create_profile
-  end  
+  end
   
+  def update_language(language)
+    update_attributes(language: language) if I18n.available_locales.map(&:to_s).include?(language)
+  end  
+   
   private
   
     def sanitize_phone
@@ -384,8 +390,10 @@ class User < ApplicationRecord
 
       last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
       
-      full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
-      res[:recordings].push(*full_res[:recordings])
+      unless last_pag_meeting.blank?
+        full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
+        res[:recordings].push(*full_res[:recordings])
+      end  
 
       return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if only_public
       format_recordings(res)  

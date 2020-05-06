@@ -5,8 +5,23 @@
   <td class="text-left">
     <%= group.description.truncate(50) %>
   </td>
-  <!--<td class="text-right">
-    <%#= link_to t("edit"), edit_dashboard_group_path(group), class: "btn btn-secondary btn-sm" %>
-    <%#= link_to t("group_member.members"), dashboard_group_members_path(group), class: "btn btn-secondary btn-sm" %>
-  </td>-->
+  <td class="text-right">
+    <div class="item-action dropdown">
+      <a href="javascript:void(0)" data-toggle="dropdown" class="icon">
+        <i class="fas fa-ellipsis-v px-4"></i>
+      </a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <%= link_to dashboard_group_path(group), class: "dropdown-item" do %>
+          <i class="dropdown-icon far fa-edit"></i> <%= t("edit") %>
+        <% end %>
+        <%= link_to dashboard_group_path(group), 
+                    method: :delete, 
+                    data: { confirm: t("group.destroy_confirm_text") }, 
+                    class: "dropdown-item" do  
+        %>
+          <i class='dropdown-icon far fa-trash-alt'></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div>
+  </td>
 </tr>

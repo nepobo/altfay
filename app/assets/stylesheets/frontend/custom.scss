@@ -36,6 +36,23 @@ form.reply {
   @media screen and (min-width: 768px) {
     display: none !important;
   }
+
+  width: 100%;
+} 
+
+.language-select.collapse {
+  @media screen and (min-width: 768px) { 
+    display: none !important;
+  }
+}
+
+.language-select-mobile {
+  display: inline-block;
+  height: 32px;
+  margin-left: 15px;
+  @media screen and (min-width: 768px) { 
+    display: none;
+  }
 }
 
 .video-js-responsive-container.vjs-hd {

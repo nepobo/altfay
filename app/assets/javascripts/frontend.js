@@ -15,6 +15,8 @@
 //= require frontend/jquery-migrate-1.0.0
 //= require frontend/jquery-ui
 //= require frontend/bootstrap
+//= require frontend/revolution-slider/js/jquery.themepunch.plugins.min
+//= require frontend/revolution-slider/js/jquery.themepunch.revolution.min
 //= require frontend/jquery.parallax
 //= require frontend/jquery.wait
 //= require jquery_ujs
