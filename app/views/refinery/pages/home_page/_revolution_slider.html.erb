@@ -32,7 +32,7 @@
                   data-elementdelay="0.1"
                   data-endelementdelay="0.1"
                   data-endspeed="300"
-                  style="z-index: 3; max-width: auto; max-height: auto; white-space: nowrap;">Bootstrap
+                  style="z-index: 3; max-width: auto; max-height: auto; white-space: nowrap;"><%= I18n.t("frontend.slider.online") %>
               </div>
               <!-- LAYER NR. 3 -->
               <div class="tp-caption black_heavy_70 skewfromleftshort fadeout tp-resizeme rs-parallaxlevel-10"
@@ -46,7 +46,7 @@
                   data-elementdelay="0.1"
                   data-endelementdelay="0.1"
                   data-endspeed="300"
-                  style="z-index: 4; color: #fff; max-width: auto; max-height: auto; white-space: nowrap;">Multipurpose
+                  style="z-index: 4; color: #fff; max-width: auto; max-height: auto; white-space: nowrap;"><%= I18n.t("frontend.slider.interactive") %>
               </div>
               <!-- LAYER NR. 4 -->
               <div class="tp-caption black_bold_40 skewfromrightshort fadeout tp-resizeme rs-parallaxlevel-10"
@@ -60,7 +60,7 @@
                   data-elementdelay="0.1"
                   data-endelementdelay="0.1"
                   data-endspeed="300"
-                  style="z-index: 5; color: #fff; max-width: auto; max-height: auto; white-space: nowrap;">Theme!
+                  style="z-index: 5; color: #fff; max-width: auto; max-height: auto; white-space: nowrap;"><%= I18n.t("frontend.slider.platform") %>!
               </div>
               <!-- LAYER NR. 5 -->
               <div class="tp-caption black_bold_bg_20 sfr fadeout tp-resizeme rs-parallaxlevel-10"
@@ -74,7 +74,7 @@
                   data-elementdelay="0.1"
                   data-endelementdelay="0.1"
                   data-endspeed="300"
-                  style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">RETINA READY
+                  style="z-index: 6; text-transform: uppercase; max-width: auto; max-height: auto; white-space: nowrap;"><%= I18n.t("frontend.slider.online_conferences") %>
               </div>
               <!-- LAYER NR. 6 -->
               <div class="tp-caption greenbox30 customin fadeout tp-resizeme rs-parallaxlevel-10"
@@ -116,7 +116,7 @@
                   data-elementdelay="0.1"
                   data-endelementdelay="0.1"
                   data-endspeed="300"
-                  style="z-index: 9; max-width: auto; max-height: auto; white-space: nowrap;">SUPER CUSTOMIZABLE
+                  style="z-index: 9; max-width: auto; text-transform: uppercase; max-height: auto; white-space: nowrap;"><%= I18n.t("frontend.slider.video_courses") %>
               </div>
               <!-- LAYER NR. 9 -->
               <div class="tp-caption greenbox30 customin fadeout tp-resizeme rs-parallaxlevel-10"
@@ -158,7 +158,7 @@
                   data-elementdelay="0.1"
                   data-endelementdelay="0.1"
                   data-endspeed="300"
-                  style="z-index: 12; max-width: auto; max-height: auto; white-space: nowrap;">EASY TO USE
+                  style="z-index: 12; max-width: auto; max-height: auto; white-space: nowrap;"><%= I18n.t("frontend.slider.eLearning") %>
               </div>
               <!-- LAYER NR. 12 -->
               <div class="tp-caption greenbox30 customin fadeout tp-resizeme rs-parallaxlevel-10"
@@ -198,19 +198,13 @@
                   data-y="54"
                   data-speed="300"
                   data-start="800"
-                  data-easing="easeOutExpo"  >TOUCH ENABLED</div>
-              <div class="caption medium_text sfl"
-                  data-x="689"
-                  data-y="92"
-                  data-speed="300"
-                  data-start="1100"
-                  data-easing="easeOutExpo"  >AND</div>
+                  data-easing="easeOutExpo"  ><%= I18n.t("frontend.slider.systematic_approach") %></div>
               <div class="caption large_text sfr"
-                  data-x="738"
+                  data-x="710"
                   data-y="88"
                   data-speed="300"
                   data-start="1100"
-                  data-easing="easeOutExpo"  ><span class="dblue">RESPONSIVE</span></div>
+                  data-easing="easeOutExpo"  ><span class="dblue"><%= I18n.t("frontend.slider.to_the_learning_process") %></span></div>
               <!-- LAYER NR. 5 1 -->
               <div class="tp-caption black_bold_bg_20 sfr fadeout tp-resizeme rs-parallaxlevel-10"
                   data-x="691"
@@ -421,13 +415,14 @@
                   data-endspeed="300"
                   style="z-index: 14;"><img src="<%= image_path 'frontend/dummy.png' %>" alt="" data-ww="17" data-hh="17" data-lazyload="<%= image_path 'frontend/check.png' %>">
               </div>
+              <!--
               <div class="caption lfl"
                   data-x="53"
                   data-y="30"
                   data-speed="300"
                   data-start="1400"
                   data-easing="easeOutExpo">
-                  <img src="<%= image_path 'frontend/slider/responsive-imac.png' %>" alt="iMac Responsive">
+                  <img src="<%#= image_path 'frontend/slider/responsive-imac.png' %>" alt="iMac Responsive">
               </div>
               <div class="caption lfl"
                   data-x="323"
@@ -435,7 +430,7 @@
                   data-speed="300"
                   data-start="1500"
                   data-easing="easeOutExpo">
-                  <img src="<%= image_path 'frontend/slider/responsive-ipad.png' %>" alt="iPad Responsive">
+                  <img src="<%#= image_path 'frontend/slider/responsive-ipad.png' %>" alt="iPad Responsive">
               </div>
               <div class="caption lfl"
                   data-x="472"
@@ -443,8 +438,9 @@
                   data-speed="300"
                   data-start="1600"
                   data-easing="easeOutExpo">
-                  <img src="<%= image_path 'frontend/slider/responsive-iphone.png' %>" alt="iPhone Responsive">
+                  <img src="<%#= image_path 'frontend/slider/responsive-iphone.png' %>" alt="iPhone Responsive">
               </div>
+              -->
           </li>
       </ul>
   </div>
