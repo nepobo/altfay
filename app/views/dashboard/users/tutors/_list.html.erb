@@ -12,7 +12,7 @@
   <% @tutors.each do |tutor| %>
     <tr>
       <td class="text-left">
-        <%= link_to tutor.full_name, refinery.root_url(subdomain: tutor.page.subdomain), target: "_blank"  %>
+        <%= link_to tutor.full_name, personal_page_url(tutor.page), target: "_blank"  %>
       </td>
       <td class="text-left">
         <%= occupations(tutor) %>

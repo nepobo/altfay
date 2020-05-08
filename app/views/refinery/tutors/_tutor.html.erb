@@ -4,9 +4,9 @@
     <div class="product-block">
         <div class="image ">
             <div class="flip">
-              <%= link_to refinery.root_url(subdomain: tutor.page.subdomain, locale: I18n.locale) do %>
+              <a href="<%= personal_page_url(tutor.page) %>">
                 <%= image_tag tutor.page.user_avatar.thumb.url, class: "front img-responsive", alt: tutor.full_name %>
-              <% end %>  
+              </a> 
             </div>
             <!-- /Swap image -->
         </div>
