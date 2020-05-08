@@ -92,8 +92,9 @@ class User < ApplicationRecord
     
     def with_occupation(occupation)
       occupation_ids = [occupation.id] + occupation.children.pluck(:id)
+      locale = I18n.locale
       joins(:page, :occupations)
-        .where("user_personal_pages.published IS TRUE")
+        .where("show_#{locale}_version IS TRUE")
         .where("occupations.id IN (?)", occupation_ids)
         .uniq
     end  

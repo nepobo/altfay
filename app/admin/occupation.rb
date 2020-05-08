@@ -1,5 +1,5 @@
 ActiveAdmin.register Occupation do
-  permit_params :title, :slug, :parent_id, 
+  permit_params :title, :slug, :parent_id, :position,
                 translations_attributes: [:id, :locale, :title, :_destroy]
   
   form do |f|
@@ -7,6 +7,7 @@ ActiveAdmin.register Occupation do
     f.inputs do
       f.input :parent
       f.input :slug
+      f.input :position
     end
     f.inputs "Translated fields" do
       f.translated_inputs 'ignored title', switch_locale: false, default_locale: :ru do |t|

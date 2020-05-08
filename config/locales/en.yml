@@ -498,7 +498,11 @@ en:
       user_avatar: Avatar
       description: Description
       short_description: Short description
+      show_en_version: English site version
+      show_ru_version: Russian site version
     title: Personal page settings
+    show_page_for: Show page for
+    translation_warning: Fill page description for every language you publish the page for. 
     subdomain:
       title: Main settings
       subtitle: Change main settings
@@ -748,6 +752,10 @@ en:
     occupations: Occupations
     no_tutors: You don't have subscriptions yet
     no_tutors_found: Trainers with name matching `%{search}` haven't been found
+    no_tutors:
+      title: Oops..There are no available trainers for now. 
+      subtitle: Please, come back soon.
+    no_tutors_for_occupation: Oops..There are no available trainers in this occupation   
   subscription:
     title: Subscribers
     pupil_title: My subscriptions

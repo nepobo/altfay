@@ -10,9 +10,7 @@
 <div class="content margin-top60 margin-bottom60">
   <div class="container">
       <div class="row">
-          <!-- Sidebar Start --> 
           <div class="sidebar col-lg-3 col-md-4 col-sm-4 col-xs-12">
-              <!-- Category Widget Start -->
               <div class="widget faq-menu hidden-sm hidden-xs">
                   <h3 class="title"><%= t("frontend.categories") %></h3>
                   <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
@@ -21,10 +19,7 @@
                   <h3 class="title"><%= t("frontend.categories") %></h3>
                   <%= render "refinery/shared/occupations_mobile_list", occupations: @occupations %> 
               </div> 
-              <!-- /Category Widget End -->
           </div>
-          <!-- /Sidebar End --> 
-          <!-- Products Start-->
           <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
               <!-- <div class="row">
                   <div class="col-lg-7 col-md-6 col-sm-6 col-xs-12">
@@ -46,16 +41,20 @@
               <div class="product-grid">
                   <div class="products-block">
                       <div class="row product-items">
-                          <!-- Product Items -->
-                          <% @tutors.each do |tutor| %>
-                            <%= render "tutor", tutor: tutor, grid_classes: "col-lg-4 col-md-4 col-sm-6 col-xs-12" %>
-                          <% end %>
-                          <!-- /Product Items -->
+                          <% if @tutors.any? %>
+                            <% @tutors.each do |tutor| %>
+                              <%= render "tutor", tutor: tutor, grid_classes: "col-lg-4 col-md-4 col-sm-6 col-xs-12" %>
+                            <% end %>
+                          <% else %>
+                            <div class="col-md-12 text-center">
+                              <h3><%= I18n.t("tutor.no_tutors.title")  %></h3>
+                              <h5><%= I18n.t("tutor.no_tutors.subtitle") %></h5>
+                            </div>
+                          <% end %>  
                       </div>
                   </div>
               </div>
           </div>
-          <!-- /Products End -->
       </div>
   </div>                  
 </div>

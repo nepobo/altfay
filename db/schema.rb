@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200424081624) do
+ActiveRecord::Schema.define(version: 20200508093653) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -153,6 +153,7 @@ ActiveRecord::Schema.define(version: 20200424081624) do
     t.datetime "updated_at", null: false
     t.string "slug"
     t.integer "parent_id"
+    t.integer "position", default: 0
     t.index ["slug"], name: "index_occupations_on_slug", unique: true
   end
 
@@ -598,13 +599,24 @@ ActiveRecord::Schema.define(version: 20200424081624) do
     t.index ["user_id"], name: "index_user_groups_on_user_id"
   end
 
+  create_table "user_personal_page_translations", force: :cascade do |t|
+    t.integer "user_personal_page_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "description"
+    t.text "short_description"
+    t.index ["locale"], name: "index_user_personal_page_translations_on_locale"
+    t.index ["user_personal_page_id"], name: "index_user_personal_page_translations_on_user_personal_page_id"
+  end
+
   create_table "user_personal_pages", force: :cascade do |t|
     t.integer "user_id"
     t.string "subdomain"
     t.string "user_avatar"
     t.boolean "published"
-    t.text "short_description"
-    t.text "description"
+    t.boolean "show_ru_version", default: false
+    t.boolean "show_en_version", default: false
     t.index ["user_id"], name: "index_user_personal_pages_on_user_id"
   end
 
