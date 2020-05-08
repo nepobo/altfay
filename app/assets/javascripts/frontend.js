@@ -21,7 +21,7 @@
 //= require frontend/jquery.wait
 //= require jquery_ujs
 //= require sweetalert
-//= require frontend/fappear 
+//= require frontend/fappear
 //= require frontend/modernizr-2.6.2.min
 //= require frontend/jquery.bxslider.min
 //= require frontend/jquery.prettyPhoto
