@@ -3,6 +3,7 @@
     <%= check_box_tag "member_ids[]", member.id, false %>
   </td>
   <td class="text-left">
+    <%= image_tag(member.user.avatar.thumb.url, id: "user-image", class: "avatar") %>
     <%= member.user.full_name %>
   </td>
 </tr>
