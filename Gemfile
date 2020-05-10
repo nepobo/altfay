@@ -70,6 +70,7 @@ gem 'ckeditor', github: 'galetahub/ckeditor'
 gem 'bootstrap4-datetime-picker-rails'
 gem 'recurring_select'
 gem 'loaf'
+gem 'filesize', '~> 0.2.0'
 
 gem 'browser-timezone-rails'
 

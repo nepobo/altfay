@@ -213,7 +213,12 @@ Rails.application.routes.draw do
          member do 
            post :update_transcoding_status
          end 
-       end 
+       end
+       resources :documents do
+         member do 
+           post :update_status
+         end 
+       end
      end
   end
       

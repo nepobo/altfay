@@ -1,3 +1,5 @@
+require "file_type_icon"
+
 class Dashboard::Users::DocumentsController < DashboardController
   before_action :find_document, only: [:edit, :update, :destroy]
   breadcrumb I18n.t("document.documents"), :dashboard_documents_path, except: :index
@@ -12,14 +14,17 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   def new
     @document = current_user.documents.new
+    @file_size_limit = current_user.profile.document_size_limit
     authorize @document
   end
   
-  def edit  
+  def edit
+    @file_size_limit = current_user.profile.document_size_limit
   end
   
   def create
     @document = current_user.documents.new(document_params)
+    @file_size_limit = current_user.profile.document_size_limit
     authorize @document
     if @document.save
       flash[:success] = I18n.t("document.create_document_success")
@@ -32,6 +37,7 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   def update
     authorize @document
+    @file_size_limit = current_user.profile.document_size_limit
     if @document.update_attributes(document_params)
       flash[:success] = I18n.t("document.update_document_success")
       redirect_to dashboard_documents_path
@@ -57,9 +63,9 @@ class Dashboard::Users::DocumentsController < DashboardController
     end  
 
     def document_params
-      params.require(:document).permit(:title, :attachment, 
-                                       :is_free, :description,
-                                       :attachment_cache)
+      params.require(:document).permit(:title, :attachment, :is_free, :description,
+                                       :attachment_cache, :file_orig_name, :file_url, 
+                                       :file_type, :file_size)
     end
 
 end

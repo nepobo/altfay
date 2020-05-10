@@ -1,19 +1,24 @@
 class User::Document < ApplicationRecord
   self.table_name = "user_documents"
   
+  attr_accessor :file
+  
+  enum status: [ :uploaded, :ready, :failed ]
+  
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   has_many :group_contents, as: :contentable
   has_many :groups, through: :group_contents
   
+  before_save :set_file_uid, if: :file_url_change_to_be_saved
+  before_destroy :destroy_document_on_media_server
+  after_create -> { uploaded! }
+  after_create :create_document_on_media_server
+  
   validates :title, presence: true
   validates :description, length: { maximum: 500 }
+  validate :file_presence
                                            
   mount_uploader :attachment, UserDocumentsAttachmentUploader
-  validates :attachment, 
-         presence: true, 
-         file_size: { 
-            less_than_or_equal_to: 10.megabytes 
-         }
   
   scope :free, -> { where(access_level: 0) }
   scope :ordered, -> { order(:title) }
@@ -36,5 +41,48 @@ class User::Document < ApplicationRecord
   
   def to_param
     id
-  end                                                 
+  end
+  
+  def url
+    return attachment.url if attachment.present?
+    [app_config.media_server_url, "documents/", self.file_uid].join
+  end
+    
+  def ready?
+    status == "ready"
+  end
+  
+  def failed?
+    status == "failed"
+  end
+  
+  def original_file_name
+    return attachment.file.filename if attachment.present?
+    self.file_orig_name
+  end  
+  
+  private 
+  
+   def file_presence
+     unless file_url.present? && file_orig_name.present?
+       errors.add :file, I18n.t("video.errors.file_cant_be_blank")
+     end   
+   end  
+  
+   def set_file_uid                                            
+     self.file_uid = self.file_url.gsub(app_config.media_server_upload_endpoint, "")
+   rescue => e  
+     logger.error(e.inspect)  
+   end
+    
+   def destroy_document_on_media_server
+     unless Media::DestroyDocument.new(self).perform
+       errors.add :base, I18n.t("document.errors.unable_to_destroy")
+       throw(:abort) 
+     end   
+   end
+   
+   def create_document_on_media_server
+     Media::CreateDocument.new(self).perform
+   end                                                
 end

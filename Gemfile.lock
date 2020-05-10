@@ -279,6 +279,7 @@ GEM
     file_validators (2.3.0)
       activemodel (>= 3.2)
       mime-types (>= 1.0)
+    filesize (0.2.0)
     filters_spam (0.5)
     fog-aws (3.5.1)
       fog-core (~> 2.1)
@@ -735,6 +736,7 @@ DEPENDENCIES
   factory_bot_rails
   faker
   file_validators
+  filesize (~> 0.2.0)
   filters_spam (~> 0.4)
   font-awesome-rails
   friendly_id (~> 5.2.4)
