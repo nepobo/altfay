@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200510155132) do
+ActiveRecord::Schema.define(version: 20200512064453) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -554,6 +554,16 @@ ActiveRecord::Schema.define(version: 20200510155132) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "user_document_categories", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "title"
+    t.string "ancestry"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ancestry"], name: "index_user_document_categories_on_ancestry"
+    t.index ["user_id"], name: "index_user_document_categories_on_user_id"
+  end
+
   create_table "user_documents", force: :cascade do |t|
     t.integer "user_id"
     t.integer "access_level"
@@ -569,6 +579,8 @@ ActiveRecord::Schema.define(version: 20200510155132) do
     t.string "file_type", limit: 255
     t.string "file_uid"
     t.integer "status"
+    t.integer "document_category_id"
+    t.index ["document_category_id"], name: "index_user_documents_on_document_category_id"
     t.index ["user_id"], name: "index_user_documents_on_user_id"
   end
 

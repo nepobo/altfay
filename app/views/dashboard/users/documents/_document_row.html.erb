@@ -5,7 +5,7 @@
     </text>
   </td>
   <td class="text-left">
-    <%= document.description %>
+    <%= document.category&.full_title %>
   </td>
   <td class="text-left">
     <%= humanize_boolean_val(document.is_free) %>

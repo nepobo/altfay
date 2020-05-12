@@ -1,0 +1,35 @@
+<% url = @category.new_record? ? dashboard_document_categories_path : dashboard_document_category_path(@category) %>
+<% method = @category.new_record? ? :post : :put %>
+
+<%= form_for @category, as: :document_category, url: url, method: method, html: {class: "card"} do |f|  %>
+  <div class="card-body">
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :title, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.text_field :title, class: "form-control #{form_is_invalid?(@category, :title)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @category.errors.full_messages_for(:title).first %></div>
+        </div>
+      </div>
+      <br/>
+    </div>
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :parent_id, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.select(:parent_id, nested_categories_dropdown(current_user.document_categories.ordered.arrange), {prompt: t("document_category.select_parent_category"), include_blank: true, selected: @category.parent.try(:id)}, {class: "form-control #{form_is_invalid?(@category, :parent_id)}"}) %>
+          <div class="invalid-feedback d-block"><%= @category.errors.full_messages_for(:parent_id).first %></div>
+        </div>
+      </div>
+      <br/>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), :back, class: "btn btn-link" %>
+       <%= f.submit @category.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

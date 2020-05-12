@@ -8,15 +8,17 @@ en:
         attachment: File
         access_level: Access level
         description: Description
-        is_free: Accessible to all
+        is_free: Accessible to all subscribers by default
       video:
         title: Title
         file: File
         access_level: Access level
         description: Description
-        is_free: Accessible to all
+        is_free: Accessible to all subscribers by default
       video_category:
         title: Title
+      document_category:
+        title: Title  
       time_stamp:
         title: Title
         time_from: Starts at 
@@ -41,17 +43,21 @@ en:
         attachment: File
         access_level: Access level
         description: Description
-        is_free: Accessible to all
+        is_free: Accessible to all subscribers by default
+        document_category_id: Category
       video:
         title: Title
         file: File
         access_level: Access level
         description: Description
         video_category_id: Category
-        is_free: Accessible to all
+        is_free: Accessible to all subscribers by default
       video_category:
         title: Title
         parent_id: Parent category
+      document_category:
+        title: Title
+        parent_id: Parent category  
       time_stamp:
         title: Title
         time_from: Starts at (min., sec.)
@@ -103,6 +109,7 @@ en:
       document:
         title: Title
         attachment: File
+        document_category_id: Category
       video:
         title: Title
         description: Description
@@ -110,7 +117,10 @@ en:
         video_category_id: Category
       video_category:
         title: Title
-        parent_id: Parent category 
+        parent_id: Parent category
+      document_category:
+        title: Title
+        parent_id: Parent category  
       article:
         title: Title
         content: Content
@@ -244,6 +254,8 @@ en:
         short_description: Short description
         description: Description
       documents: Documents
+      categories: Categories
+      subscription_documents: Subscription documents
       videos: 
         videos: Video
         subscription_videos: Subscription videos
@@ -534,6 +546,8 @@ en:
       has_already_been_taken: has has already been taken
   document:
     documents: Documents
+    category: Category
+    subscription_documents: Subscription documents
     no_matched_documents: No matched documents
     no_user_documents: There are no documents
     new_document_title: Add new document
@@ -545,6 +559,7 @@ en:
     destroy_document_success: Document has been successfully deleted
     destroy_document_error: Unable to delete document
     destroy_confirm_text: Are you sure?
+    select_category: Select category
     whitelist_files_hint: 
     table:
       title: Title
@@ -554,6 +569,7 @@ en:
       tutor: Trainer
       is_free: Accessible to all
       file_size: File size
+      category: Category
   video:
     videos: Video
     subscription_videos: Subscription videos
@@ -619,6 +635,21 @@ en:
     destroy_error: Unable to delete category
     destroy_confirm_text: Are you sure?
     all_categories: All categories
+  document_category:
+    document_categories: Document categories
+    add_new_category: Add new category
+    edit_category: Edit category
+    new_category: New category
+    select_parent_category: Select parent category
+    create_success: Category has been successfully created
+    create_error: Unable to create category
+    update_success: Category has been successfully updated
+    update_error: Unable to update category
+    destroy_success: Category has been successfully deleted
+    destroy_error: Unable to delete category
+    destroy_confirm_text: Are you sure?
+    all_categories: All categories
+    there_are_no_categories: There no categories
   meeting:
     today: Today
     for_week: Week
@@ -650,7 +681,7 @@ en:
     records: Recordings
     time_zone: Time zone
     default_meeting: Quick meeting
-    public_title: Accessible to all
+    public_title: Accessible to all subscribers by default
     all_pupils: Accessible to all participants
     tutor: Trainer
     started_message: Meeting is started 

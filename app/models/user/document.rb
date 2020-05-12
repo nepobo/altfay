@@ -6,6 +6,9 @@ class User::Document < ApplicationRecord
   enum status: [ :uploaded, :ready, :failed ]
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  belongs_to :category, class_name: "User::DocumentCategory",
+                        foreign_key: :document_category_id,
+                        required: false
   has_many :group_contents, as: :contentable
   has_many :groups, through: :group_contents
   
@@ -23,7 +26,9 @@ class User::Document < ApplicationRecord
   scope :free, -> { where(access_level: 0) }
   scope :ordered, -> { order(:title) }
   scope :search_by_title, 
-    -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }          
+    -> (query) { where("lower(user_documents.title) LIKE ?", "%#{query.try(:downcase)}%") }
+  scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
+  scope :find_by_category, -> (category_id) { where(document_category_id: category_id) }        
   
   def self.accessible_for(user)
     return none unless user.tutor_subscriptions.any?
