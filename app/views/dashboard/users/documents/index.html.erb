@@ -37,12 +37,10 @@
             <%= form_tag dashboard_documents_path, method: :get, id: 'pupilVideoFilters' do %>
               <div class="row">
                 <div class="col-sm-6">
-                  <% if @categories.any? %>
-                    <div class="form-group">
-                      <%= label_tag t("document.category"), nil, class: "form-label" %>
-                      <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
-                    </div>
-                  <% end %>  
+                  <div class="form-group">
+                    <%= label_tag t("document.category"), nil, class: "form-label" %>
+                    <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
+                  </div>
                 </div>
                 <div class="col-md-12">
                   <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn-default btn" %>
@@ -56,14 +54,8 @@
 
     <br/>
     <div class="row">
-      <div class="col-12">
-        <div class="card">
-          <% if current_user.tutor? %>
-            <%= render "tutor_list", documents: @documents %>
-          <% else %>
-            <%= render "pupil_list", documents: @documents %>
-          <% end %>  
-        </div>
+      <div class="col-12" id="documents">
+        <%= render "list", documents: @documents %>
       </div>
     </div>
   </div>

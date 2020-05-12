@@ -26,7 +26,7 @@ class User::Document < ApplicationRecord
   scope :free, -> { where(access_level: 0) }
   scope :ordered, -> { order(:title) }
   scope :search_by_title, 
-    -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }
+    -> (query) { where("lower(user_documents.title) LIKE ?", "%#{query.try(:downcase)}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
   scope :find_by_category, -> (category_id) { where(document_category_id: category_id) }        
   

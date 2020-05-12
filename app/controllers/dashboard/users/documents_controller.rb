@@ -8,6 +8,7 @@ class Dashboard::Users::DocumentsController < DashboardController
     authorize User::Document, :index?
     base_scope = current_user.documents.left_joins(:category, :owner)
     base_scope = base_scope.find_by_category(params[:document_category_id]) if params[:document_category_id].present?
+    base_scope = base_scope.search_by_title(params[:search]) if params[:search].present?
     @category = current_user.document_categories.find_by_id params[:document_category_id]
     @categories = current_user.document_categories
     @documents = base_scope.ordered.page(params[:page]).per(12)  
