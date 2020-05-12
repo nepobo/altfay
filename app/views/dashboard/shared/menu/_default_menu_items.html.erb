@@ -42,12 +42,19 @@
       <i class="fe fe-book"></i> <%= t("header.dropdown.personal_page.title") %>
     <% end %>
   </li>
-<% end %>  
+<% end %>
+<% if current_user.tutor? %>  
+  <li>
+    <%= active_link_to dashboard_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+      <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
+    <% end %>
+  </li>
+<% end %>
 <li>
-  <%= active_link_to dashboard_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-    <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
+  <%= active_link_to dashboard_pupil_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+    <i class="fe fe-file"></i> <%= t("header.dropdown.subscription_documents") %>
   <% end %>
-</li>
+</li>   
 <% if current_user.tutor? %>
   <li>
     <%= active_link_to dashboard_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>

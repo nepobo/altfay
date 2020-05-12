@@ -1,0 +1,16 @@
+<% breadcrumb @category.title, edit_dashboard_document_category_path(@category) %>
+
+<div class="my-3 my-md-5">
+  <div class="container-fluid">
+    <div class="page-header">
+      <h1 class="page-title">
+        <%= t("document_category.edit_category") %>
+      </h1>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mt-3">
+        <%= render 'form', category: @category %>
+      </div>
+    </div>    
+  </div>  
+</div>
