@@ -13,6 +13,7 @@
     <tr>
       <% pupil = subscription.pupil %>
       <td class="text-left">
+        <%= image_tag(pupil.avatar.thumb.url, id: "user-image", class: "avatar") %>
         <%= pupil.full_name %>
       </td>
       <td class="text-left">

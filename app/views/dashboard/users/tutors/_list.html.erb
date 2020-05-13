@@ -12,7 +12,9 @@
   <% @tutors.each do |tutor| %>
     <tr>
       <td class="text-left">
-        <%= link_to tutor.full_name, personal_page_url(tutor.page), target: "_blank"  %>
+        <%= link_to personal_page_url(tutor.page), target: "_blank" do %>
+          <%= [image_tag(tutor.avatar.thumb.url, id: "user-image", class: "avatar"), tutor.full_name].join(" ").html_safe %>
+        <% end %>
       </td>
       <td class="text-left">
         <%= occupations(tutor) %>

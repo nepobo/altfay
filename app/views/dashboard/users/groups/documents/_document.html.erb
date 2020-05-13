@@ -3,6 +3,6 @@
     <%= check_box_tag "document_ids[]", document.id, false %>
   </td>
   <td class="text-left">
-    <%= document.title %>
+    <%= [image_tag(FileTypeIcon.for_filename(document.original_file_name), width: "25px"), document.title].join(" ").html_safe %>
   </td>
 </tr>

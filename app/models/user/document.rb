@@ -81,6 +81,7 @@ class User::Document < ApplicationRecord
    end
     
    def destroy_document_on_media_server
+     return if attachment.present? #don't send request on media server if document was uploaded with old method
      unless Media::DestroyDocument.new(self).perform
        errors.add :base, I18n.t("document.errors.unable_to_destroy")
        throw(:abort) 

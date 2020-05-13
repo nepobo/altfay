@@ -1,3 +1,5 @@
+require "file_type_icon"
+
 class Dashboard::Users::Groups::DocumentsController < DashboardController
   before_action :find_group
   #breadcrumb I18n.t("group.groups"), :dashboard_groups_path
