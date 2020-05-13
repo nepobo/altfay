@@ -84,7 +84,9 @@ Rails.application.routes.draw do
           end  
         end
         resources :video_categories
+        resources :document_categories
         resources :pupil_videos, only: [:index, :show]
+        resources :pupil_documents, only: :index
         resources :articles do 
           member do 
             put :publish, as: :publish

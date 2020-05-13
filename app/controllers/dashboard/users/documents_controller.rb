@@ -5,11 +5,13 @@ class Dashboard::Users::DocumentsController < DashboardController
   breadcrumb I18n.t("document.documents"), :dashboard_documents_path, except: :index
   
   def index
-    if current_user.tutor? 
-      @documents = current_user.documents.all
-    else 
-      @documents = User::Document.accessible_for(current_user)
-    end    
+    authorize User::Document, :index?
+    base_scope = current_user.documents.left_joins(:category, :owner)
+    base_scope = base_scope.find_by_category(params[:document_category_id]) if params[:document_category_id].present?
+    base_scope = base_scope.search_by_title(params[:search]) if params[:search].present?
+    @category = current_user.document_categories.find_by_id params[:document_category_id]
+    @categories = current_user.document_categories
+    @documents = base_scope.ordered.page(params[:page]).per(12)  
   end
   
   def new
@@ -63,7 +65,8 @@ class Dashboard::Users::DocumentsController < DashboardController
     end  
 
     def document_params
-      params.require(:document).permit(:title, :attachment, :is_free, :description,
+      params.require(:document).permit(:title, :attachment, :is_free, 
+                                       :document_category_id, :description,
                                        :attachment_cache, :file_orig_name, :file_url, 
                                        :file_type, :file_size)
     end

@@ -8,15 +8,17 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
-        is_free: Доступно всем
+        is_free: Доступно всем подписчикам по умолчанию
       video:
         title: Название
         file: Файл
         access_level: Уровень доступа
         description: Описание
-        is_free: Доступно всем
+        is_free: Доступно всем подписчикам по умолчанию
       video_category:
         title: Название
+      document_category:
+        title: Название  
       time_stamp:
         title: Название
         time_from: Время начала 
@@ -41,17 +43,21 @@ ru:
         attachment: Файл
         access_level: Уровень доступа
         description: Описание
-        is_free: Доступно всем
+        is_free: Доступно всем подписчикам по умолчанию
+        document_category_id: Категория
       video:
         title: Название
         file: Файл
         access_level: Уровень доступа
         description: Описание
         video_category_id: Категория
-        is_free: Доступно всем
+        is_free: Доступно всем подписчикам по умолчанию
       video_category:
         title: Название
         parent_id: Родительская категория
+      document_category:
+        title: Название
+        parent_id: Родительская категория  
       time_stamp:
         title: Название
         time_from: Время начала (минуты, секунды)
@@ -103,12 +109,16 @@ ru:
       document:
         title: Название
         attachment: Файл
+        document_category_id: Категория
       video:
         title: Название
         description: Описание
         file: Файл
         video_category_id: Категория
       video_category:
+        title: Название
+        parent_id: Родительская категория
+      document_category:
         title: Название
         parent_id: Родительская категория  
       article:
@@ -247,6 +257,8 @@ ru:
         short_description: Краткое описание
         description: Описание
       documents: Документы
+      categories: Категории
+      subscription_documents: Документы по подпискам
       videos: 
         videos: Видео
         subscription_videos: Видео по подпискам
@@ -538,6 +550,8 @@ ru:
       has_already_been_taken: уже занят
   document:
     documents: Документы
+    category: Категория
+    subscription_documents: Документы по подпискам
     no_matched_documents: Не удалось найти документы
     no_user_documents: Документы не найдены
     new_document_title: Создать документ
@@ -549,6 +563,7 @@ ru:
     destroy_document_success: Документ успешно удалён
     destroy_document_error: При удалении документа произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить документ?
+    select_category: Укажите категорию
     whitelist_files_hint: 
     table:
       title: Название
@@ -558,6 +573,7 @@ ru:
       tutor: Тренер
       is_free: Доступно всем
       file_size: Размер файла
+      category: Категория
   video:
     videos: Видео
     subscription_videos: Видео по подпискам
@@ -623,6 +639,21 @@ ru:
     destroy_error: Возникли ошибки при удалении категории
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
+  document_category:
+    document_categories: Категории документов
+    add_new_category: Добавить категорию
+    edit_category: Редактировать категорию
+    new_category: Новая категория
+    select_parent_category: Укажите родительскую категорию
+    create_success: Категория успешно добавлена
+    create_error: Возникли ошибки при добавлении категории
+    update_success: Категория успешно изменена
+    update_error: Категория не может быть изменена
+    destroy_success: Категория успешно удалена
+    destroy_error: Возникли ошибки при удалении категории
+    destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
+    all_categories: Все категории
+    there_are_no_categories: Категории не найдены. Добавьте первую
   meeting:
     today: Сегодня
     for_week: Неделя

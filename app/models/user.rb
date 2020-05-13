@@ -38,6 +38,7 @@ class User < ApplicationRecord
                          dependent: :destroy
   has_many :incoming_invitations, class_name: "Invitation", dependent: :destroy
   has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy
+  has_many :document_categories, class_name: "User::DocumentCategory", dependent: :destroy
   has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
   has_many :groups, class_name: "User::Group", dependent: :destroy
   has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id

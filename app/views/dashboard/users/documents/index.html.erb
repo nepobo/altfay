@@ -1,23 +1,61 @@
+<% content_for :top_menu do %>
+    <li class="nav-item">
+      <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
+        <%= t("header.dropdown.documents") %>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= active_link_to dashboard_document_categories_path, class: "nav-link" do %>
+        <%= t("header.dropdown.categories") %>
+      <% end %>
+    </li>
+<% end %>
+
 <div class="documents pb-5">
   <div class="container-fluid pt-6">
-
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("document.documents"), search: true %>
-    <% if policy(User::Document.new).create? %>
-      <div class="row">
-        <div class="col-md-12 text-right mb-3">
-          <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary btn-sm" %>
-        </div>  
-      </div>
-    <% end %>    
-    <div class="row">
-      <div class="col-12">
-        <div class="card">
-          <% if current_user.tutor? %>
-            <%= render "tutor_list", documents: @documents %>
-          <% else %>
-            <%= render "pupil_list", documents: @documents %>
-          <% end %>  
+    
+    <% filters_expanded = params[:document_category_id].present? %>
+    <div class="row filters-row">
+      <div class="col-sm-9">
+        <div class="input-group mb-3" id="search_bar">
+          <div class="input-group-prepend">
+            <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
+              <i class="fa fa-chevron-up"></i>
+              <i class="fa fa-chevron-down"></i>
+              <%= t("filters") %>
+            </button>
+          </div>
+          <input type="text"  class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
         </div>
+      </div>
+      <div class="col-sm-3 text-right">
+        <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
+      </div>
+      <div class="col-sm-12">
+        <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
+          <div class="card card-body">
+            <%= form_tag dashboard_documents_path, method: :get, id: 'pupilVideoFilters' do %>
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <%= label_tag t("document.category"), nil, class: "form-label" %>
+                    <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn-default btn" %>
+                </div>  
+              </div>      
+            <% end %>
+          </div>
+        </div>
+      </div>  
+    </div>
+
+    <br/>
+    <div class="row">
+      <div class="col-12" id="documents">
+        <%= render "list", documents: @documents %>
       </div>
     </div>
   </div>
