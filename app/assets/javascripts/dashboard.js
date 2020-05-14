@@ -14,6 +14,7 @@
 //= require jquery
 //= require tabler
 //= require tabler.plugins
+// require rails-ujs
 //= require jquery_ujs
 //= require jquery-ui/widgets/sortable
 //= require cleave.min

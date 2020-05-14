@@ -11,30 +11,18 @@
         <div class="modal-body">
           <div>
             <label class="custom-switch">
-              <input type="radio" name="add_videos_modal_mode" checked="checked" value="categories" class="custom-switch-input">
+              <input type="radio" data-url="<%= show_categories_list_dashboard_group_videos_path(@group) %>" name="add_videos_modal_mode" checked="checked" value="categories" class="custom-switch-input">
               <span class="custom-switch-indicator"></span>
               <span class="custom-switch-description"><%= t("group_content.categories") %></span>
             </label>
             <label class="custom-switch">
-              <input type="radio" name="add_videos_modal_mode" value="videos" class="custom-switch-input">
+              <input type="radio" data-url="<%= show_videos_list_dashboard_group_videos_path(@group) %>" name="add_videos_modal_mode" value="videos" class="custom-switch-input">
               <span class="custom-switch-indicator"></span>
               <span class="custom-switch-description"><%= t("group_content.video_without_categories") %></span>
             </label>
           </div>  
-          <ul>
-            <% added_categories = @categories.pluck(:id) %>
-            <% nested_categories_list(@video_categories).each do |category| %>
-              <li>
-                <span><%= check_box_tag "video_category_ids[]", category[1], added_categories.include?(category[1]), disabled: added_categories.include?(category[1]), data: {id: category[1], parent: category[2]} %></span>
-                <%= category[0] %>              
-              </li>
-            <% end %>
-            <% @videos_without_categories.each do |video| %>
-              <li style="display: none;">
-                <span><%= check_box_tag "video_ids[]", video.id, @videos.include?(video), disabled: @videos.include?(video) %></span>
-                <%= video.title %>              
-              </li>
-            <% end %>
+          <ul id="groupContent">
+            <%= render "categories_modal_list", categories: @categories, group_categories: @group_categories %>
           </ul>  
         </div>
         <div class="modal-footer">

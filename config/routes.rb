@@ -115,7 +115,9 @@ Rails.application.routes.draw do
               end  
             end
             resources :videos, only: :index do 
-              collection do 
+              collection do
+                get  :show_videos_list
+                get  :show_categories_list
                 post :bulk_create
                 post :bulk_destroy
               end  

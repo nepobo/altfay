@@ -241,3 +241,26 @@ a[aria-expanded=false], button[aria-expanded=false] {
 .iti.iti--allow-dropdown.iti--separate-dial-code {
   width: 100%;
 }
+
+#addGroupVideosModal {
+  #groupContent {
+     li {
+       .custom-control.custom-checkbox {
+         max-height: 35px;
+       }
+       .custom-control-label p {
+         margin-bottom: 0;
+         font-size: 12px;
+         line-height: 1;
+       }
+     }
+  } 
+}   
+
+#groupVideos {
+  img {
+    height: 20px;
+    width: auto;
+  }
+}      
+      

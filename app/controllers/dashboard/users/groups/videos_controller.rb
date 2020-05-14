@@ -1,15 +1,29 @@
 class Dashboard::Users::Groups::VideosController < DashboardController
   before_action :find_group
-  #breadcrumb I18n.t("group.groups"), :dashboard_groups_path
-  #breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 
-  #           -> { dashboard_group_path(@group) }
        
   def index
-    @videos = @group.videos.ordered
-    @categories = @group.video_categories.ordered
-    @videos_without_categories = @group.owner_videos_without_categories
-    @video_categories = current_user.video_categories.ordered.arrange
+    @group_videos = @group.videos.ordered
+    @group_categories = @group.video_categories.ordered
+    @categories = current_user.video_categories.ordered.arrange
   end
+  
+  def show_categories_list
+    @group_categories = @group.video_categories.ordered
+    @categories = current_user.video_categories.ordered.arrange
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_group_videos_path(@group) }
+    end
+  end
+  
+  def show_videos_list
+    @group_videos = @group.videos.ordered
+    @videos = @group.videos.ordered
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_group_videos_path(@group) }
+    end
+  end    
   
   def bulk_create
     @group.add_video_categories(params[:video_category_ids]) if params[:video_category_ids].present?

@@ -1,3 +1,13 @@
+toggleDeleteGroupContentBtn = function() {
+  console.log("sdsd");
+  if ( $("#groupVideos input[name='video_category_ids[]']:checked").length == 0 && 
+       $("#groupVideos input[name='video_ids[]']:checked").length == 0 ) {
+    $("#deleteGroupContentBtn").attr("disabled", true);     
+  } else {
+    $("#deleteGroupContentBtn").attr("disabled", false);  
+  }      
+};
+
 $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
@@ -5,15 +15,23 @@ $(document).on('turbolinks:load', function(){
   if (controller == "dashboard/users/groups/members" || 
       controller == "dashboard/users/groups/documents" || 
       controller == "dashboard/users/groups/videos") {
-    $("#deleteGroupContentBtn").on("click", function(){
+    $("#deleteGroupContentBtn").on("click", function(e){
+      e.preventDefault();
+      if ( $("#groupVideos input[name='video_category_ids[]']:checked").length == 0 && 
+           $("#groupVideos input[name='video_ids[]']:checked").length == 0 ) {
+        swal(window.t("group_content.error.select_category_or_video_you_want_to_delete"));
+        return false;
+      };  
       $("form#deleteGroupContentForm").submit();
     });
   }
   
   if (controller == "dashboard/users/groups/videos") {
+    
     $("input[name='video_category_ids[]']").on("change", function(){
       var id = $(this).data("id");
       var isChecked = $(this).is(":checked");
+      //toggleDeleteGroupContentBtn();
       $(`input[data-parent='${id}']`).each(function(index) {
         if ( !$(this).is(":disabled") ) {
           $(this).prop('checked', isChecked);
@@ -22,17 +40,21 @@ $(document).on('turbolinks:load', function(){
       });
     });
     
+    $("input[name='video_ids[]']").on("change", function(){
+      //toggleDeleteGroupContentBtn();
+    });
+    
     $("input[name='add_videos_modal_mode']").on("change", function(){
-      var value = $(this).val();
-      if (value === "categories") {
-        $("input[name='video_category_ids[]']").closest('li').show();
-        $("input[name='video_ids[]']").prop('checked', false);
-        $("input[name='video_ids[]']").closest('li').hide();
-      } else {
-        $("input[name='video_category_ids[]']").prop('checked', false);
-        $("input[name='video_category_ids[]']").closest('li').hide();
-        $("input[name='video_ids[]']").closest('li').show();
-      }
+      var url = $(this).data("url");
+      $("#groupContent").html("<br/><div class='text-center'><div class='spinner-border text-primary' role='status'><span class='sr-only'>Loading...</span></div></div>");
+      $.ajax({
+        url: url,
+        type: 'GET',
+        dataType: 'script',
+        headers: {
+          'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+        }
+      })
     });
   }      
 });
