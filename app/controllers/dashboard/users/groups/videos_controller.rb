@@ -17,7 +17,7 @@ class Dashboard::Users::Groups::VideosController < DashboardController
   end
   
   def show_videos_list
-    @group_videos = @group.videos.ordered
+    @group_videos = @group.added_videos #@group.videos.ordered
     @videos = current_user.videos.ordered
     respond_to do |format|
       format.js
