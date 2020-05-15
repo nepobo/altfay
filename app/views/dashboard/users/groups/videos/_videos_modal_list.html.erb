@@ -10,7 +10,7 @@
       <%= check_box_tag "video_ids[]", video.id, group_videos.include?(video), disabled: group_videos.include?(video), class: "custom-control-input" %>
       <span class="custom-control-label">
         <text><%= video.title %></text>
-        <p><%= video.category&.full_title %>category title</p>
+        <p><%= video.category&.full_title %></p>
       </span>
     </label>               
   </li>
