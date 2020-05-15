@@ -64,6 +64,8 @@ $(document).on('turbolinks:load', function(){
   if(controller == "dashboard/users/groups/videos" && action == "index"){
     var search_input = $("input[name='search_video']");
     
+    console.log("aaa");
+    
     $('#addGroupVideosModal').on('shown.bs.modal', function () {
       search_input.val("");
       search_input.trigger("keyup");

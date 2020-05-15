@@ -1,2 +1,21 @@
 $("#groupContent").html("<%= j render(partial: 'videos_modal_list', 
                          locals: {videos: @videos, group_videos: @group_videos}) %>");
+                         
+var search_input = $("input[name='search_video']");
+
+search_input.bind("keyup", function(){
+  var search_query = search_input.val();
+  var videos_found = 0;
+  var videos= $('#addGroupVideosModal').find('li');
+
+  videos.each(function(){
+    if( $(this).find('text').text().toLowerCase().includes(search_query.toLowerCase()) ||
+        $(this).find('p').text().toLowerCase().includes(search_query.toLowerCase()) ){
+      videos_found = videos_found + 1;
+      $(this).show();
+    }
+    else{
+      $(this).hide();
+    }
+  });
+});

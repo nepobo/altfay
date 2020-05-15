@@ -779,9 +779,10 @@ en:
     videos: Video
     add_videos: Add video
     delete_videos: Delete video
-    no_videos: There are no videos yet
+    no_videos: There are no videos
     categories: Categories
-    video_without_categories: Video without category
+    video_files: Video files
+    find_by_video_title_or_category: Find by video title or category name
   tutor:
     tutor: Trainer
     tutors: Trainers

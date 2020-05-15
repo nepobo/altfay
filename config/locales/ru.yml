@@ -785,7 +785,8 @@ ru:
     delete_videos: Удалить
     no_videos: Видео файлы не найдены
     categories: Категории
-    video_without_categories: Видео без категорий
+    video_files: Видео файлы
+    find_by_video_title_or_category: Найти по названию видео или категории
   tutor:
     tutor: Тренер
     tutors: Тренеры
