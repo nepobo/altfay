@@ -10,12 +10,12 @@ module CategoriesHelper
     result
   end
   
-  def nested_categories_list(categories, use_full_title = false, parent=nil)
+  def nested_categories_list(categories:, use_full_title: false, parent: nil)
     result = []
     categories.map do |category, sub_categories|
       category_title = use_full_title ? category.full_title : ('- ' * category.depth) + category.title
       result << [category_title, category.id, parent.try(:id)]
-      result += nested_categories_list(sub_categories, use_full_title, category) unless sub_categories.blank?
+      result += nested_categories_list(categories: sub_categories, use_full_title: use_full_title, parent: category) unless sub_categories.blank?
     end
     result
   end
