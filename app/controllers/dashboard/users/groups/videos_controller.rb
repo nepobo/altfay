@@ -18,7 +18,11 @@ class Dashboard::Users::Groups::VideosController < DashboardController
   
   def show_videos_list
     @group_videos = @group.added_videos #@group.videos.ordered
-    @videos = current_user.videos.ordered
+    @videos = current_user.videos
+                          .joins(:category)
+                          .order("user_video_categories.id, 
+                                  user_videos.position, 
+                                  user_videos.title")
     respond_to do |format|
       format.js
       format.html { redirect_to dashboard_group_videos_path(@group) }
