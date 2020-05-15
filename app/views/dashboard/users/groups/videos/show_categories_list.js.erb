@@ -18,3 +18,14 @@ search_input.bind("keyup", function(){
     }
   });
 });
+
+$("input[name='video_category_ids[]']").on("change", function(){
+  var id = $(this).data("id");
+  var isChecked = $(this).is(":checked");
+  $(`input[data-parent='${id}']`).each(function(index) {
+    if ( !$(this).is(":disabled") ) {
+      $(this).prop('checked', isChecked);
+      $(this).trigger("change");
+    }  
+  });
+});
