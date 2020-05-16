@@ -6,6 +6,8 @@ class User::Group < ApplicationRecord
   has_many :contents, class_name: "User::Group::Content", dependent: :destroy
   has_many :documents, through: :contents, source: :contentable,
            :source_type => 'User::Document'
+  has_many :document_categories, through: :contents, source: :contentable,
+           :source_type => 'User::DocumentCategory'         
   has_many :videos, through: :contents, source: :contentable,
            :source_type => 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
@@ -67,6 +69,15 @@ class User::Group < ApplicationRecord
       next if existing_category_ids.include?(category_id)
       contents.create(contentable_id: category_id, 
                       contentable_type: "User::VideoCategory")
+    end  
+  end
+  
+  def add_document_categories(category_ids)
+    existing_category_ids = document_categories.pluck(:id)
+    category_ids.each do |category_id|
+      next if existing_category_ids.include?(category_id)
+      contents.create(contentable_id: category_id, 
+                      contentable_type: "User::DocumentCategory")
     end  
   end
   

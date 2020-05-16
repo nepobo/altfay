@@ -1,12 +1,10 @@
-<%# breadcrumb  t("group_content.documents"), dashboard_group_documents_path(@group) %>
-
 <% content_for :top_menu do %>
   <%= render "dashboard/users/groups/menu", group: @group %>
 <% end %>
 
 <div class="pb-5">
   <div class="container-fluid pt-6">
-    <%= render "dashboard/shared/components/subtitle", subtitle: @group.name, search: true %>
+    <%= render "dashboard/shared/components/subtitle", subtitle: @group.name, search: false %>
     
     <div class="row">
       <div class="col-md-12 text-right mb-3">
@@ -18,7 +16,7 @@
     <div class="row">
       <div class="col-12">
         <div id="groupDocuments">
-          <%= render "list", documents: @documents, group: @group %> 
+          <%= render "list", documents: @group_documents, group: @group, categories: @group_categories  %> 
         </div>
       </div>
     </div>

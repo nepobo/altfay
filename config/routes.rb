@@ -109,7 +109,9 @@ Rails.application.routes.draw do
               end  
             end
             resources :documents, only: :index do 
-              collection do 
+              collection do
+                get  :show_documents_list
+                get  :show_categories_list
                 post :bulk_create
                 post :bulk_destroy
               end  

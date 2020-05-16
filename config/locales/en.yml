@@ -282,7 +282,7 @@ en:
         do_you_want_to_continue: Do you want to continue?
     group_content:
       error:
-        select_category_or_video_you_want_to_delete: Select a category or video you want to delete        
+        select_category_or_video_you_want_to_delete: Select a category or file you want to delete        
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
