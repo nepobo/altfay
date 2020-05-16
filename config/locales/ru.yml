@@ -787,6 +787,7 @@ ru:
     categories: Категории
     video_files: Видео файлы
     find_by_video_title_or_category: Найти по названию видео или категории
+    find_by_category_name: Поиск по названию категории
   tutor:
     tutor: Тренер
     tutors: Тренеры

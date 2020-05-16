@@ -783,6 +783,7 @@ en:
     categories: Categories
     video_files: Video files
     find_by_video_title_or_category: Find by video title or category name
+    find_by_category_name: Find by category name
   tutor:
     tutor: Trainer
     tutors: Trainers

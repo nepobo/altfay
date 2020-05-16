@@ -62,9 +62,7 @@ $(document).on('turbolinks:load', function(){
   }
   
   if(controller == "dashboard/users/groups/videos" && action == "index"){
-    var search_input = $("input[name='search_video']");
-    
-    console.log("aaa");
+    var search_input = $("input[name='search_category']");
     
     $('#addGroupVideosModal').on('shown.bs.modal', function () {
       search_input.val("");
@@ -72,16 +70,14 @@ $(document).on('turbolinks:load', function(){
     })
 
     search_input.bind("keyup", function(){
-      
-      console.log("sss");
 
       var search_query = search_input.val();
-      var videos_found = 0;
-      var videos= $('#addGroupVideosModal').find('li');
+      var categories_found = 0;
+      var categories = $('#addGroupVideosModal').find('li');
 
-      videos.each(function(){
+      categories.each(function(){
         if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){
-          videos_found = videos_found + 1;
+          categories_found = categories_found + 1;
           $(this).show();
         }
         else{
@@ -90,5 +86,6 @@ $(document).on('turbolinks:load', function(){
       });
     });
   }
+  
   
 });
