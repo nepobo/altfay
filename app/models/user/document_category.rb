@@ -20,7 +20,7 @@ class User::DocumentCategory < ApplicationRecord
     end  
     cat_ids = User::Group::Content.
                           joins(:group).
-                          where(contentable_type: "User::Document::Category",
+                          where(contentable_type: "User::DocumentCategory",
                                 user_groups: {id: groups_list.pluck(:id)}
                                ).
                           pluck(:contentable_id)

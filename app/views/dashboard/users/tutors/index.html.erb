@@ -1,3 +1,19 @@
+<% if current_user.tutor? %>
+  <% content_for :top_menu do %>
+      <li class="nav-item">
+        <%= active_link_to dashboard_subscriptions_path, class: "nav-link" do %>
+          <%= t("subscription.title") %>
+        <% end %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to dashboard_tutors_path, class: "nav-link" do %>
+          <%= t("subscription.pupil_title") %>
+        <% end %>
+      </li>
+  <% end %>
+<% end %>
+
+
 <div class="documents pb-5">
   <div class="container-fluid pt-6">
 

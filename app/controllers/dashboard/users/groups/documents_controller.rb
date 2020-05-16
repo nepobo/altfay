@@ -19,8 +19,8 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
   end
   
   def show_documents_list
-    @group_documents = @group.documents.ordered
-    @documents = @group.documents.ordered
+    @group_documents = @group.added_documents
+    @documents = current_user.documents.ordered
     respond_to do |format|
       format.js
       format.html { redirect_to dashboard_group_documents_path(@group) }

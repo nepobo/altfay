@@ -1,7 +1,7 @@
 <tr>
   <td class="text-left">
     <text id='document-text'>
-      <%= link_to [image_tag(FileTypeIcon.for_filename(document.original_file_name), width: "25px"), document.title].join(" ").html_safe, document.url, target: "_blank" %>
+      <%= link_to [image_tag(FileTypeIcon.for_file_type(document.file_type), width: "25px"), document.title].join(" ").html_safe, document.url, target: "_blank" %>
     </text>
   </td>
   <td class="text-left">

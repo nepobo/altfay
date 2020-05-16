@@ -254,7 +254,9 @@ en:
         short_description: Short description
         description: Description
       documents: Documents
+      my_documents: My documents
       categories: Categories
+      document_categories: Document categories
       subscription_documents: Subscription documents
       videos: 
         videos: Video
@@ -282,7 +284,7 @@ en:
         do_you_want_to_continue: Do you want to continue?
     group_content:
       error:
-        select_category_or_video_you_want_to_delete: Select a category or file you want to delete        
+        select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete       
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -783,6 +785,7 @@ en:
     categories: Categories
     video_files: Video files
     find_by_video_title_or_category: Find by video title or category name
+    find_by_document_title_or_category: Find by document title or category name
     find_by_category_name: Find by category name
   tutor:
     tutor: Trainer
@@ -800,6 +803,7 @@ en:
     no_tutors_for_occupation: Oops..There are no available trainers in this occupation   
   subscription:
     title: Subscribers
+    menu_title: Subscriptions
     pupil_title: My subscriptions
     name: Name
     phone: Phone number

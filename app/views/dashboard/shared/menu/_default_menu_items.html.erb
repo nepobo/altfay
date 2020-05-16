@@ -8,7 +8,7 @@
     <i class="fe fe-video"></i> <%= t("room.recordings") %>
   <% end %>
 </li>
-<% if policy(User::Tutor).index? %>
+<% unless current_user.tutor? %>
   <li>
     <%= active_link_to dashboard_tutors_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
       <i class="fe fe-users"></i> <%= t("subscription.pupil_title") %>
@@ -18,7 +18,7 @@
 <% if policy(Subscription).index? %>
   <li>
     <%= active_link_to dashboard_subscriptions_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-users"></i> <%= t("subscription.title") %>
+      <i class="fe fe-users"></i> <%= t("subscription.menu_title") %>
     <% end %>
   </li>
 <% end %>
@@ -50,11 +50,13 @@
     <% end %>
   </li>
 <% end %>
-<li>
-  <%= active_link_to dashboard_pupil_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-    <i class="fe fe-file"></i> <%= t("header.dropdown.subscription_documents") %>
-  <% end %>
-</li>   
+<% unless current_user.tutor? %>
+  <li>
+    <%= active_link_to dashboard_pupil_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+      <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
+    <% end %>
+  </li>
+<% end %>     
 <% if current_user.tutor? %>
   <li>
     <%= active_link_to dashboard_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
@@ -62,11 +64,13 @@
     <% end %>
   </li>
 <% end %>
-<li>
-  <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-    <i class="fe fe-film"></i> <%= t("header.dropdown.videos.subscription_videos") %>
-  <% end %>
-</li> 
+<% unless current_user.tutor? %>
+  <li>
+    <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+      <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
+    <% end %>
+  </li>
+<% end %>   
 <% if false && policy(User::Article).index? %>
   <li>
     <%= active_link_to dashboard_articles_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>

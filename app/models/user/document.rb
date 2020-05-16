@@ -28,21 +28,29 @@ class User::Document < ApplicationRecord
   scope :search_by_title, 
     -> (query) { where("lower(user_documents.title) LIKE ?", "%#{query.try(:downcase)}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
-  scope :find_by_category, -> (category_id) { where(document_category_id: category_id) }        
+  scope :find_by_category, -> (category_id) { where(document_category_id: category_id) }
+  scope :ready_for_sharing, -> { where(status: "ready") }        
   
   def self.accessible_for(user)
-    return none unless user.tutor_subscriptions.any?
-    
+    document_category_ids = User::DocumentCategory.accessible_for(user).pluck(:id)   
     document_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
                                               contentable_type: "User::Document")
                                        .pluck(:contentable_id)
     
-    free_documents_sql = user.tutor_subscriptions.map do |subscription|
-      "(user_documents.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
-    end.join(' OR ')                                   
-                                                                              
-    where(id: document_ids).or(where(free_documents_sql)).ordered
-  end  
+    free_documents_sql = if user.tutor_subscriptions.any? 
+      user.tutor_subscriptions.map do |subscription|
+        "(user_documents.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
+      end.join(' OR ')
+    else 
+      "FALSE"
+    end    
+                                                                    
+    left_joins(:category, :owner)
+      .where("user_document_categories.id IN (?) OR user_documents.id IN (?)", 
+              document_category_ids, document_ids)
+      .or(left_joins(:category, :owner).where(free_documents_sql))
+      .order("users.id, user_document_categories.id, user_documents.title")
+  end 
   
   def to_param
     id

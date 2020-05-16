@@ -257,10 +257,16 @@ a[aria-expanded=false], button[aria-expanded=false] {
   } 
 }   
 
-#groupVideos {
+#groupVideos, #groupDocuments {
   img {
     height: 20px;
     width: auto;
   }
-}      
+}
+
+@media screen and (max-width: 767px) {
+  body.dashboard .sub-header, body.dashboard .header {
+    height: auto !important;
+  }  
+}
       

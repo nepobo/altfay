@@ -17,8 +17,13 @@ module FileTypeIcon
   def self.for_filename filename
     for_ext File.extname(filename)
   end
+  
+  def self.for_file_type file_type
+    for_ext file_type&.match(/\/[a-zA-Z]{1,20}/)&.to_s&.gsub("/", "") 
+  end  
 
   def self.for_ext file_extension
+    return 'dashboard/fileicons/file_extension_unknown.png' unless file_extension
     ext = file_extension.start_with?('.') ? file_extension[1..-1] : file_extension
     ext = ext[0..-2] if MSOFFICE_X_EXTENSIONS.include?(ext)
     KNOWN_EXTENSIONS[ext.downcase] || 'dashboard/fileicons/file_extension_unknown.png'

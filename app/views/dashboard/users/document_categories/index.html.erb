@@ -1,12 +1,17 @@
 <% content_for :top_menu do %>
     <li class="nav-item">
       <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
-        <%= t("header.dropdown.documents") %>
+        <%= t("header.dropdown.my_documents") %>
       <% end %>
     </li>
     <li class="nav-item">
       <%= active_link_to dashboard_document_categories_path, class: "nav-link" do %>
-        <%= t("header.dropdown.categories") %>
+        <%= t("header.dropdown.document_categories") %>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= active_link_to dashboard_pupil_documents_path, class: "nav-link" do %>
+        <%= t("header.dropdown.subscription_documents") %>
       <% end %>
     </li>
 <% end %>

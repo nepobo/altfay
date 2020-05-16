@@ -42,7 +42,14 @@ class User::Group < ApplicationRecord
       .where("user_video_categories.id IN (?) OR user_videos.id IN (?) AND user_videos.user_id = ?", 
               video_categories.pluck(:id), videos.pluck(:id), owner.id)
       .uniq
-  end  
+  end
+  
+  def added_documents
+    User::Document.left_joins(:category, :owner)
+      .where("user_document_categories.id IN (?) OR user_documents.id IN (?) AND user_documents.user_id = ?", 
+              document_categories.pluck(:id), documents.pluck(:id), owner.id)
+      .uniq
+  end
   
   def add_members(user_ids)
     existing_user_ids = members.pluck(:user_id)

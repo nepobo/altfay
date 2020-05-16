@@ -11,12 +11,12 @@
         <div class="modal-body">
           <div>
             <label class="custom-switch">
-              <input type="radio" data-url="<%= show_categories_list_dashboard_group_documents_path(@group) %>" name="add_documents_modal_mode" checked="checked" value="categories" class="custom-switch-input">
+              <input type="radio" data-url="<%= show_categories_list_dashboard_group_documents_path(@group) %>" name="add_group_content_modal_mode" checked="checked" value="categories" class="custom-switch-input">
               <span class="custom-switch-indicator"></span>
               <span class="custom-switch-description"><%= t("group_content.categories") %></span>
             </label>
             <label class="custom-switch">
-              <input type="radio" data-url="<%= show_documents_list_dashboard_group_documents_path(@group) %>" name="add_documents_modal_mode" value="documents" class="custom-switch-input">
+              <input type="radio" data-url="<%= show_documents_list_dashboard_group_documents_path(@group) %>" name="add_group_content_modal_mode" value="documents" class="custom-switch-input">
               <span class="custom-switch-indicator"></span>
               <span class="custom-switch-description"><%= t("group_content.documents") %></span>
             </label>

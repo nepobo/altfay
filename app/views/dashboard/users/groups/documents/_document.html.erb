@@ -6,6 +6,6 @@
     </label>
   </td>
   <td class="text-left">
-    <%= [image_tag(FileTypeIcon.for_filename(document.original_file_name), width: "25px"), document.title].join(" ").html_safe %>
+    <%= [image_tag(FileTypeIcon.for_file_type(document.file_type), width: "25px"), document.title].join(" ").html_safe %>
   </td>
 </tr>

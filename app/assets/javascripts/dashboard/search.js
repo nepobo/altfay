@@ -61,19 +61,26 @@ $(document).on('turbolinks:load', function(){
     });
   }
   
-  if(controller == "dashboard/users/groups/videos" && action == "index"){
+  if (controller == "dashboard/users/groups/videos" && action == "index" || 
+      controller == "dashboard/users/groups/documents" && action == "index" ) {
     var search_input = $("input[name='search_category']");
+    var modal;
+    if (controller == "dashboard/users/groups/videos") {
+      modal = $('#addGroupVideosModal');
+    } else {
+      modal = $('#addGroupDocumentsModal');
+    };
     
-    $('#addGroupVideosModal').on('shown.bs.modal', function () {
+    $(modal).on('shown.bs.modal', function () {
       search_input.val("");
       search_input.trigger("keyup");
-    })
+    });
 
     search_input.bind("keyup", function(){
 
       var search_query = search_input.val();
       var categories_found = 0;
-      var categories = $('#addGroupVideosModal').find('li');
+      var categories = $(modal).find('li');
 
       categories.each(function(){
         if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){
