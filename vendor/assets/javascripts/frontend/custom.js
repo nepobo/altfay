@@ -57,6 +57,11 @@ jQuery(document).ready(function () {
       //draggable: '>1'
     //});
     
+  $(".occupations-menu li a").on("click", function(e) {
+    $("#tutors").html("<div class='text-center'><div class='spinner-border text-primary' role='status'><span class='sr-only'>Loading...</span></div></div>");
+    history.pushState({}, '', $(this).attr('href'));
+  });  
+    
   initSmoothScrolling('.slider-block','smoothscroll');
     
   $("#video").on('contextmenu', function(e) {

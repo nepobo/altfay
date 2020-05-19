@@ -252,3 +252,12 @@ form.reply {
 .list-level-1 li a span {
   padding-left: 2em;
 }
+
+.occupations-menu {
+  li.second-level { 
+    display: none; 
+    padding-left: 20px;
+    
+  }
+  li.second-level.show { display: block; }
+}

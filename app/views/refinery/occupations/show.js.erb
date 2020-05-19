@@ -1,0 +1,7 @@
+$("#tutors").html("<%= j render(partial: 'tutors', locals: {tutors: @tutors}) %>");
+$("#occupations").html("<%= j render(partial: 'refinery/shared/occupations_list', 
+                          locals: {occupations: @occupations }) %>");
+                          
+$("h2.title").html("<%= @occupation.title %>");
+
+$(".breadcrumbs").html("<%= j render(partial: 'breadcrumbs', locals: {occupation: @occupation}) %>");                     

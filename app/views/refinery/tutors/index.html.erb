@@ -11,14 +11,12 @@
   <div class="container">
       <div class="row">
           <div class="sidebar col-lg-3 col-md-4 col-sm-4 col-xs-12">
-              <div class="widget faq-menu hidden-sm hidden-xs">
+              <div class="widget faq-menu">
                   <h3 class="title"><%= t("frontend.categories") %></h3>
-                  <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
+                  <div id="occupations">
+                    <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
+                  </div>  
               </div>
-              <div class="faq-mobile-menu hidden-md hidden-lg">
-                  <h3 class="title"><%= t("frontend.categories") %></h3>
-                  <%= render "refinery/shared/occupations_mobile_list", occupations: @occupations %> 
-              </div> 
           </div>
           <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
               <!-- <div class="row">
@@ -40,7 +38,7 @@
               </div> -->
               <div class="product-grid">
                   <div class="products-block">
-                      <div class="row product-items">
+                      <div class="row product-items" id="tutors">
                           <% if @tutors.any? %>
                             <% @tutors.each do |tutor| %>
                               <%= render "tutor", tutor: tutor, grid_classes: "col-lg-4 col-md-4 col-sm-6 col-xs-12" %>

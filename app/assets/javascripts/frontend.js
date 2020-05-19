@@ -20,6 +20,7 @@
 //= require frontend/jquery.parallax
 //= require frontend/jquery.wait
 //= require jquery_ujs
+//= require frontend/rails.history
 //= require sweetalert
 //= require frontend/fappear
 //= require frontend/modernizr-2.6.2.min
