@@ -1,5 +1,5 @@
 <div class="sessions pb-5">
-  <div class="container">
+  <div class="container-fluid">
     
     <% if search %>
       <%= render "dashboard/shared/components/subtitle", subtitle: t("room.recordings"), search: true %>
@@ -15,6 +15,7 @@
                   <th class="text-left" data-header="<%= t("recording.table.length") %>" data-order="none">
                     <%= t("recording.table.length") %>
                   </th>
+                  <th><%= t("tutor.tutor") %></th>
                   <th></th>
                   <th class="text-center"><i class="icon-settings"></i></th>
                   <th></th>

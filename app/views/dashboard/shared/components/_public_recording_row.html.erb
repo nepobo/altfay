@@ -30,6 +30,11 @@
     <%= recording_length(recording[:playbacks]) %>
   </td>
   <td>
+    <% if recording.has_key?(:tutor_name) %>
+      <%= recording[:tutor_name] %>
+    <% end %>
+  </td>
+  <td>
     <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
     <% p = recording[:playbacks].find do |p| p.key?(:length) end %>
     <% sorted_formats.each do |p| %>

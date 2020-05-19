@@ -29,6 +29,11 @@
   <td id="recording-length" class="text-left" data-full-length="<%=recording[:playbacks].first[:length]%>">
     <%= recording_length(recording[:playbacks]) %>
   </td>
+  <td>
+    <% if recording.has_key?(:tutor_name) %>
+      <%= recording[:tutor_name] %>
+    <% end %>
+  </td>
   <td class="text-left">
     <% if recording[:isAdmin] %> 
       <div class="dropdown">
