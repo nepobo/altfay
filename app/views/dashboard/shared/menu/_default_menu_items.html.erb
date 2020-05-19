@@ -17,7 +17,7 @@
 <% end %>
 <% if policy(Subscription).index? %>
   <li>
-    <%= active_link_to dashboard_subscriptions_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+    <%= active_link_to dashboard_subscriptions_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li, active: [['dashboard/subscriptions', 'dashboard/users/tutors']] do %>
       <i class="fe fe-users"></i> <%= t("subscription.menu_title") %>
     <% end %>
   </li>
@@ -45,7 +45,7 @@
 <% end %>
 <% if current_user.tutor? %>  
   <li>
-    <%= active_link_to dashboard_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+    <%= active_link_to dashboard_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li, active: [["dashboard/users/documents", "dashboard/users/document_categories", "dashboard/users/pupil_documents"]] do %>
       <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
     <% end %>
   </li>
@@ -59,7 +59,7 @@
 <% end %>     
 <% if current_user.tutor? %>
   <li>
-    <%= active_link_to dashboard_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+    <%= active_link_to dashboard_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li, active: [["dashboard/users/videos", "dashboard/users/video_categories", "dashboard/users/pupil_videos"]] do %>
       <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
     <% end %>
   </li>
