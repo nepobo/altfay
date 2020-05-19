@@ -19,6 +19,11 @@ class Occupation < ApplicationRecord
   scope :ordered, -> { order(position: :desc) }
   scope :root, -> { where(parent_id: nil) }
   
+  def self.with_published_pages_for_locale(locale)
+    joins(users: :page)
+     .where("user_personal_pages.show_#{locale.to_s}_version IS TRUE")
+  end  
+  
   #def should_generate_new_friendly_id?
   #  title_changed?
   #end
