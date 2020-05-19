@@ -10,6 +10,7 @@
             <span class='pull-right'><i class='fa fa-chevron-right'></i></span>
           <% end %>
           <% occupation.children.each do |child| %>
+            <% next unless child.users.any? %>
             <% li_klasses = ['second-level'] %>
             <% li_klasses << 'show' if descendants_selected?(occupation) %>
             <% li_klasses << 'active' if is_active_occupation?(child) %>

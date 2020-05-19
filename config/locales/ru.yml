@@ -802,9 +802,9 @@ ru:
     no_tutors: Подписки не найдены
     no_tutors_found: Тренеры с именем `%{search}` не найдены
     no_tutors:
-      title: Упс...К сожалению, тренера не найдены 
+      title: К сожалению, тренеры не найдены 
       subtitle: ""
-    no_tutors_for_occupation: Упс..К сожалению, доступные тренера в этой категории не найдены 
+    no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены 
   subscription:
     title: Подписчики
     menu_title: Подписки
