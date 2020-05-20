@@ -13,7 +13,7 @@ class Occupation < ApplicationRecord
   belongs_to :parent, class_name: "Occupation", required: false
   has_many :children, class_name: "Occupation", foreign_key: :parent_id
   
-  validates :title, presence: true
+  validates :title, :slug, presence: true
   validates :slug, :title, uniqueness: true
   
   scope :ordered, -> { order(position: :desc) }
@@ -27,4 +27,8 @@ class Occupation < ApplicationRecord
   #def should_generate_new_friendly_id?
   #  title_changed?
   #end
+  
+  def to_param
+    slug
+  end
 end
