@@ -795,7 +795,7 @@ en:
     personal_page: Trainer's personal page
     name: Name
     occupations: Occupations
-    no_tutors: You don't have subscriptions yet
+    you_dont_have_tutors: You don't have subscriptions yet
     no_tutors_found: Trainers with name matching `%{search}` haven't been found
     no_tutors:
       title: Oops..There are no available trainers for now. 
