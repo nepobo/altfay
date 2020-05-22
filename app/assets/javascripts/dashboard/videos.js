@@ -43,7 +43,8 @@ $(document).on('turbolinks:load', function(){
     })  
   };
   
-  if(controller == "dashboard/users/videos" && (action == "new" || action == "create" || action == "edit")) {
+  if (controller == "dashboard/users/videos" && (action == "new" || action == "create" || action == "edit") || 
+      controller == "dashboard/users/documents" && (action == "new" || action == "create" || action == "edit")) {
     var upload          = null;
     var uploadIsRunning = false;
     var toggleBtn       = document.querySelector("#toggle-btn");
@@ -54,7 +55,7 @@ $(document).on('turbolinks:load', function(){
     var alertBox        = document.querySelector("#support-alert");
     var uploadList      = document.querySelector("#upload-list");
     var submitBtn       = document.querySelector("input[type=submit]");
-    var maxFileSize     = $("#videoForm").data("filesize");
+    var maxFileSize     = $("#uploadForm").data("filesize");
     
     function bytesToGbytes(bytes) {
       return Math.fround(bytes / Math.pow(1024, 3), 2);
@@ -103,15 +104,15 @@ $(document).on('turbolinks:load', function(){
       }
       
       if (bytesToGbytes(file.size) > maxFileSize) {
-        swal(`Файл слишком большой, максимальный размер файла ${maxFileSize} GB`);
+        swal(window.t("document.error.file_size_is_too_large") + ` ${maxFileSize} GB`);
         input.value = "";
         return;
       } 
       
       submitBtn.disabled = true;
 
-      var endpoint = $('#new_video').data('endpoint');
-      var userId = $('#new_video').data('user');
+      var endpoint = $('#uploadForm').data('endpoint');
+      var userId = $('#uploadForm').data('user');
       var chunkSize = 5*1024*1024;
       if (isNaN(chunkSize)) {
         chunkSize = Infinity;
@@ -135,13 +136,13 @@ $(document).on('turbolinks:load', function(){
         },
         onError : function (error) {
           if (error.originalRequest) {
-            if (window.confirm("Ошибка при загрузке файла: " + error + "\nВы хотите продолжить?")) {
+            if (window.confirm(window.t("document.error.upload_error") + ": " + error + "\n" + window.t("document.error.do_you_want_to_continue"))) {
               upload.start();
               uploadIsRunning = true;
               return;
             }
           } else {
-            window.alert("Ошибка при загрузке файла: " + error);
+            window.alert(window.t("document.error.upload_error") + ": " + error);
           }
           
           reset();
@@ -158,9 +159,17 @@ $(document).on('turbolinks:load', function(){
           anchor.className = "";
           uploadList.appendChild(anchor);
           //submitBtn.removeAttribute("disabled");
-          $("input[name='video[file_orig_name]']").val(upload.file.name);
-          $("input[name='video[file_url]']").val(upload.url);
-          $("input[name='video[file_type]']").val(upload.file.type);
+          if (controller == "dashboard/users/videos") {
+            $("input[name='video[file_orig_name]']").val(upload.file.name);
+            $("input[name='video[file_url]']").val(upload.url);
+            $("input[name='video[file_type]']").val(upload.file.type);
+          };
+          if (controller == "dashboard/users/documents") {
+            $("input[name='document[file_orig_name]']").val(upload.file.name);
+            $("input[name='document[file_url]']").val(upload.url);
+            $("input[name='document[file_type]']").val(upload.file.type);
+            $("input[name='document[file_size]']").val(upload.file.size);
+          };
           //console.log(upload);
           reset();
         }

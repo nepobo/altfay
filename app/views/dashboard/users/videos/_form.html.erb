@@ -13,11 +13,12 @@
 <%= form_for @video, 
     as: :video, url: 
     url, method: @video.new_record? ? :post : :put, 
-    html: {class: "card", data: {user: current_user.id, endpoint: app_config.media_server_upload_endpoint} } do |f|  %>
-  <div class="card-body" id="videoForm" data-filesize="<%= @file_size_limit %>">
+    html: { class: "card" } do |f|  %>
+  <div class="card-body" id="uploadForm" data-filesize="<%= @file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>" >
     <%= f.hidden_field :file_orig_name %>
     <%= f.hidden_field :file_url %>
     <%= f.hidden_field :file_type %>
+    <%= f.hidden_field :file_size %>
     <div class="form-group">
       <div class="row">
         <div class="col-md-12">

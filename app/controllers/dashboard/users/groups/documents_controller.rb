@@ -1,22 +1,40 @@
+require "file_type_icon"
+
 class Dashboard::Users::Groups::DocumentsController < DashboardController
   before_action :find_group
-  #breadcrumb I18n.t("group.groups"), :dashboard_groups_path
-  #breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 
-  #           -> { dashboard_group_path(@group) }
        
   def index
-    base_scope = @group.documents
-    base_scope = base_scope.search_by_title(params[:search]) if params[:search].present?
-    @documents = base_scope.ordered.page(params[:page]).per(10)
-    @not_added_documents = @group.not_added_owner_documents
+    @group_documents = @group.documents.ordered
+    @group_categories = @group.document_categories.ordered
+    @categories = current_user.document_categories.ordered.arrange
+  end
+  
+  def show_categories_list
+    @group_categories = @group.document_categories.ordered
+    @categories = current_user.document_categories.ordered.arrange
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_group_documents_path(@group) }
+    end
+  end
+  
+  def show_documents_list
+    @group_documents = @group.added_documents
+    @documents = current_user.documents.ordered
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_group_documents_path(@group) }
+    end
   end
   
   def bulk_create
+    @group.add_document_categories(params[:document_category_ids]) if params[:document_category_ids].present?
     @group.add_documents(params[:document_ids]) if params[:document_ids]
     redirect_to dashboard_group_documents_path(@group)
   end
   
   def bulk_destroy
+    @group.delete_content(params[:document_category_ids], "User::DocumentCategory") if params[:document_category_ids].present?
     @group.delete_content(params[:document_ids], 'User::Document')
     redirect_to dashboard_group_documents_path(@group)
   end    

@@ -1,74 +1,29 @@
 <% content_for :breadcrumbs_page_title, @occupation.title %>
 
 <% content_for :breadcrumbs do %>
-  <ul>
-    <li><%= link_to t('frontend.main_page_title'), refinery.root_path %></li>
-    <li><%= link_to t('frontend.trainers'), refinery_tutors_path %></li>
-    <li><%= @occupation.title %></li>
-  </ul>
+  <%= render "breadcrumbs", occupation: @occupation %>
 <% end %>
 
 <div class="content margin-top60 margin-bottom60">
   <div class="container">
       <div class="row">
-          <!-- Sidebar Start --> 
           <div class="sidebar col-lg-3 col-md-4 col-sm-4 col-xs-12">                           
-            <!-- Category Widget Start -->
-            <div class="widget faq-menu hidden-sm hidden-xs">
+            <div class="widget faq-menu">
                 <h3 class="title"><%= t("frontend.categories") %></h3>
-                <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
+                <div id="occupations">
+                  <%= render "refinery/shared/occupations_list", occupations: @occupations %>                                  
+                </div>                                   
             </div>
-            <div class="faq-mobile-menu hidden-md hidden-lg">
-                <h3 class="title"><%= t("frontend.categories") %></h3>
-                <%= render "refinery/shared/occupations_mobile_list", occupations: @occupations %> 
-            </div> 
-            <!-- /Category Widget End -->
           </div>
-          <!-- /Sidebar End --> 
-          <!-- Products Start-->
           <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
-              <!--<div class="row">
-                  <div class="col-lg-7 col-md-6 col-sm-6 col-xs-12">
-                      <div class="display">
-                          <a class="active btn-small btn-color btn-pad"><i class="fa fa-th"></i></a>
-                          <a class="list btn-small btn-pad" onclick="display(&#39;list&#39;);"><i class="fa fa-th-list"></i></a>
-                      </div>                                       
-                  </div>
-                  <div class="col-lg-5 col-md-6 col-sm-6 col-xs-12 pull-right">
-                      <div class="input-group">
-                          <input type="text" value="Поиск" onfocus="if(this.value=='Поиск')this.value='';" onblur="if(this.value=='')this.value='Поиск';" class="search-input form-control product-search-height">
-                          <span class="input-group-btn">
-                          <button type="submit" class="subscribe-btn btn product-search-height"><i class="fa fa-search"></i></button>
-                          </span>
-                      </div>  
-                      <!-- /Product Search  -->
-                  <!--</div>
-              </div> -->
               <div class="product-grid">
                   <div class="products-block">
-                      <div class="row product-items">
-                        <% @tutors.each do |tutor| %>
-                          <%= render "refinery/tutors/tutor", tutor: tutor, grid_classes: "col-lg-4 col-md-4 col-sm-6 col-xs-12" %>
-                        <% end %>
+                      <div class="row product-items" id="tutors">
+                        <%= render "tutors", tutors: @tutors %>   
                       </div>
                   </div>
               </div>
-              <!-- .product-grid End-->
-              <!--<div class="row">
-                  <div class="pagination-centered padding-bottom30">
-                      <ul class="pagination">
-                          <li class="disabled"><a href="#">«</a></li>
-                          <li class="active"><a href="#">1</a></li>
-                          <li><a href="#">2</a></li>
-                          <li><a href="#">3</a></li>
-                          <li><a href="#">4</a></li>
-                          <li><a href="#">5</a></li>
-                          <li><a href="#">»</a></li>
-                      </ul>
-                  </div>
-              </div> -->
           </div>
-          <!-- /Products End -->
       </div>
   </div>                  
 </div>

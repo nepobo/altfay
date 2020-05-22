@@ -1,7 +1,8 @@
 ActiveAdmin.register User do
   permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
                 :accepted_terms, :phone_verified, :company_id, role_ids: [], 
-                occupation_ids: [], profile_attributes: [:id, :video_size_limit]
+                occupation_ids: [], 
+                profile_attributes: [:id, :video_size_limit, :document_size_limit]
   
   index do
     id_column
@@ -66,6 +67,7 @@ ActiveAdmin.register User do
       f.input :company
       f.has_many :profile, heading: 'Settings', allow_destroy: false, new_record: false do |p|
         p.input :video_size_limit
+        p.input :document_size_limit
       end
     end
     f.actions

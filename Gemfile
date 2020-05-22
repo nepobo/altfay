@@ -74,6 +74,7 @@ gem 'ckeditor', github: 'galetahub/ckeditor'
 gem 'bootstrap4-datetime-picker-rails'
 gem 'recurring_select'
 gem 'loaf'
+gem 'filesize', '~> 0.2.0'
 
 gem 'browser-timezone-rails'
 
@@ -84,8 +85,9 @@ gem 'file_validators'
 
 #globalization
 gem 'friendly_id', '~> 5.2.4'
-#gem 'globalize', '~> 5.1.0'
-#gem 'friendly_id-globalize'
+gem 'globalize', '~> 5.1.0'
+gem 'friendly_id-globalize'
+gem 'activeadmin-globalize', git: 'https://github.com/macrocoders/activeadmin-globalize', branch: 'develop' 
 gem 'babosa'
 gem 'translit'
 
@@ -161,6 +163,7 @@ group :development do
   gem "binding_of_caller"
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
+  gem 'foreman'
   gem 'spring-watcher-listen', '~> 2.0.0'
   gem 'capistrano', "~> 3.11", require: false
   gem 'capistrano-rails', require: false
@@ -188,11 +191,16 @@ gem 'ancestry'
 
 gem 'filters_spam', '~> 0.4'
 
+#localisation
+#gem 'i18n-timezones'
+
 # Refinery CMS
 gem 'refinerycms', '~> 4.0'
 # Optionally, specify additional Refinery CMS Extensions here:
 gem 'refinerycms-acts-as-indexed', ['~> 3.0', '>= 3.0.0']
-gem 'refinerycms-wymeditor', ['~> 2.0', '>= 2.0.0']
+gem 'refinerycms-wymeditor', ['~> 2.0', '>= 2.0.0'], 
+                             git: 'https://github.com/macrocoders/refinerycms-wymeditor',
+                             branch: 'master' 
 gem 'refinerycms-authentication-devise', '~> 2.0'
 gem 'refinerycms-blog', git: 'https://github.com/refinery/refinerycms-blog', branch: 'master'
 gem 'refinerycms-inquiries', git: 'https://github.com/refinery/refinerycms-inquiries', branch: 'master'

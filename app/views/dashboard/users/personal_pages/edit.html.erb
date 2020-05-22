@@ -1,44 +1,40 @@
+<% content_for :top_menu do %>
+  <li class="nav-item">
+    <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link", active: { form: nil } do %>
+      <span class="icon"><i class="fas fa-wrench"></i></span><%= t("personal_page.subdomain.title") %>
+    <% end %>
+  </li>
+  <li class="nav-item">
+    <%= active_link_to dashboard_edit_personal_page_path(form: "short_description"), class: "nav-link", active: { form: "short_description" } do %>
+      <span class="icon"><i class="fas fa-file-alt"></i></span><%= t("personal_page.short_description.title") %>
+    <% end %>
+  </li>
+  <li class="nav-item">
+    <%= active_link_to dashboard_edit_personal_page_path(form: "description"), class: "nav-link", active: { form: "description" } do %>
+      <span class="icon"><i class="fas fa-file-alt"></i></span><%= t("personal_page.description.title") %>
+    <% end %>
+  </li>
+<% end %>
+
+
 <div class="container-fluid pt-6">
-  <%= render "dashboard/shared/components/subtitle", subtitle: t("personal_page.title"), search: false %>
-  
-  <div class="row">
-    <div class="col-lg-3 mb-4">
-      <div class="list-group list-group-transparent mb-0">
-        <button id="subdomain" class="list-group-item list-group-item-action setting-btn <%= "active" if !params[:form] || params[:form] == "subdomain"%>">
-          <span class="icon mr-3"><i class="fas fa-wrench"></i></span><%= t("personal_page.subdomain.title") %>
-        </button>
-        
-        <button id="short_description" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:form] == "short_description"%>">
-          <span class="icon mr-3"><i class="fas fa-file-alt"></i></i></span><%= t("personal_page.short_description.title") %>
-        </button>
-
-        <button id="description" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:form] == "description"%>">
-          <span class="icon mr-3"><i class="fas fa-file-alt"></i></span><%= t("personal_page.description.title") %>
-        </button>
-        
-        <br/>
-        <%= link_to t("personal_page.preview"), refinery.root_url(subdomain: @page.subdomain), class: "btn btn-primary btn-block" %> 
-      </div>
-      
-      <!--
-      <%# if @page.errors.any? %>
-        <h5 class="mt-8"><%#= t("errors.title") %>:</h5>
-        <ul>
-        <%# @page.errors.full_messages.each do |err| %>
-          <li class="text-danger"><%#= err %>.</li>
-        <%# end %>
-        </ul>
-      <%# end %>
-      -->
-
+  <div class="row mt-2">
+    <div class="col-lg-9 col-sm-8 col-12">
+      <p class="subtitle"><%= t("personal_page.title") %></p>
     </div>
+    <div class="col-lg-3 col-sm-4 col-12 text-right">
+        <%= link_to t("personal_page.preview"), personal_page_url(@page), class: "btn btn-primary btn-block", target: "_blank" %> 
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
 
-    <div class="col-lg-9">
-      <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "subdomain", form_title: t("personal_page.subdomain.subtitle") %>
+  <div class="row">
+    <div class="col-sm-12">
+      <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "subdomain", form_title: t("personal_page.subdomain.subtitle") if [nil, "subdomain"].include?(params[:form]) %>
 
-      <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "short_description", form_title: t("personal_page.short_description.subtitle") %>
+      <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "short_description", form_title: t("personal_page.short_description.subtitle") if params[:form] == "short_description" %>
       
-      <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "description", form_title: t("personal_page.description.subtitle") %>
+      <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "description", form_title: t("personal_page.description.subtitle") if params[:form] == "description" %>
     </div>
   </div>
 

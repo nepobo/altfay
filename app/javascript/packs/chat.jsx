@@ -9,6 +9,6 @@ const Chat = props => (
 document.addEventListener('DOMContentLoaded', () => {
   ReactDOM.render(
     <Chat />,
-    document.body.appendChild(document.createElement('div')),
+    document.getElementById('chat'),
   )
 })

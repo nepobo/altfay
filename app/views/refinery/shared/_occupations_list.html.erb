@@ -1,14 +1,25 @@
-<ul class="sf-menu sf-vertical">
-  <% occupations.each do |occupation| %>
-    <li>
-      <%= link_to occupation.title, refinery_occupation_path(occupation) %>
-      <% if occupation.children.any? %>
-        <ul>
-          <% occupation.children.each do |child| %>
-            <li><%= link_to child.title, refinery_occupation_path(child) %></li>
+<div id="side-menu">
+  <ul class="occupations-menu">
+    <% occupations.each do |occupation| %>
+      <li class="<%= is_active_occupation?(occupation) ? 'active' : '' %>">
+        <%= link_to occupation.title, refinery_occupation_path(occupation), remote: true %>
+        <% if occupation.children.any? %>
+          <% if descendants_selected?(occupation) %>
+            <span class='pull-right'><i class='fa fa-chevron-down'></i></span>
+          <% else %>
+            <span class='pull-right'><i class='fa fa-chevron-right'></i></span>
           <% end %>
-        </ul>  
-      <% end %>
-    </li>
-  <% end %>  
-</ul>
+          <% occupation.children.each do |child| %>
+            <% next unless child.users.any? %>
+            <% li_klasses = ['second-level'] %>
+            <% li_klasses << 'show' if descendants_selected?(occupation) %>
+            <% li_klasses << 'active' if is_active_occupation?(child) %>
+            <li class="<%= li_klasses.join(" ") %>">
+              <%= link_to child.title, refinery_occupation_path(child), remote: true %>
+            </li>
+          <% end %>
+        <% end %>
+      </li>
+    <% end %>  
+  </ul>
+</div>

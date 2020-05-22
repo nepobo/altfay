@@ -27,7 +27,7 @@ class Dashboard::RegistrationsController < DashboardController
     params.require(:registration).permit(:first_name, :last_name, :email, 
                                          :phone, :password, :password_confirmation,
                                          :accepted_terms, :time_zone, :tutor_id,
-                                         :company_id)
+                                         :language, :company_id)
   end
 end
   

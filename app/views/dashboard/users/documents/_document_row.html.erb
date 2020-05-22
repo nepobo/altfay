@@ -1,17 +1,35 @@
 <tr>
   <td class="text-left">
     <text id='document-text'>
-      <%= document.title %>
+      <%= link_to [image_tag(FileTypeIcon.for_file_type(document.file_type), width: "25px"), document.title].join(" ").html_safe, document.url, target: "_blank" %>
     </text>
   </td>
   <td class="text-left">
-    <%= link_to document.attachment.file.filename, document.attachment.url, target: "_blank" %>
+    <%= document.category&.full_title %>
   </td>
   <td class="text-left">
     <%= humanize_boolean_val(document.is_free) %>
   </td>
+  <td class="text-left">
+    <%= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>
+  </td>
   <td class="text-right">
-    <%= link_to t("edit"), edit_dashboard_document_path(document), class: "btn btn-secondary btn-sm" %>
-    <%= link_to t("destroy"), dashboard_document_path(document), method: :delete, data: { confirm: t("document.destroy_confirm_text") }, class: "btn btn-sm btn-danger"  %>
+    <div class="item-action dropdown">
+      <a href="javascript:void(0)" data-toggle="dropdown" class="icon">
+        <i class="fas fa-ellipsis-v px-4"></i>
+      </a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <%= link_to edit_dashboard_document_path(document), class: "dropdown-item" do %>
+          <i class="dropdown-icon far fa-edit"></i> <%= t("edit") %>
+        <% end %>
+        <%= link_to dashboard_document_path(document), 
+                    method: :delete, 
+                    data: { confirm: t("document.destroy_confirm_text") }, 
+                    class: "dropdown-item" do  
+        %>
+          <i class='dropdown-icon far fa-trash-alt'></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div>
   </td>
 </tr>

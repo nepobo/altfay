@@ -15,11 +15,14 @@
 //= require frontend/jquery-migrate-1.0.0
 //= require frontend/jquery-ui
 //= require frontend/bootstrap
+//= require frontend/revolution-slider/js/jquery.themepunch.plugins.min
+//= require frontend/revolution-slider/js/jquery.themepunch.revolution.min
 //= require frontend/jquery.parallax
 //= require frontend/jquery.wait
 //= require jquery_ujs
+//= require frontend/rails.history
 //= require sweetalert
-//= require frontend/fappear 
+//= require frontend/fappear
 //= require frontend/modernizr-2.6.2.min
 //= require frontend/jquery.bxslider.min
 //= require frontend/jquery.prettyPhoto

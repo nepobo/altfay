@@ -1,6 +1,6 @@
 <div class="card">
   <div class="table-responsive">
-    <table class="table table-hover table-outline table-vcenter card-table">
+    <table class="table table-hover table-outline table-vcenter card-table" id="groupContentList">
       <thead>
         <tr>
           <th width="5%">
@@ -12,7 +12,7 @@
         </tr>
       </thead>
       <tbody>
-        <% if documents.empty? %>
+        <% if documents.empty? && categories.empty? %>
           <tr>
             <td colspan="7" class="text-center h4 p-6 font-weight-normal">
                 <%= t("group_content.no_documents") %>
@@ -20,6 +20,11 @@
           </tr>
         <% else %>
           <%= form_tag bulk_destroy_dashboard_group_documents_path(@group), id: "deleteGroupContentForm" do %>
+            <% if categories.any? %>
+              <% nested_categories_list(categories: categories.arrange, use_full_title: true).each do |category| %>
+                <%= render "category", category: category, group: group %>
+              <% end %>
+            <% end %>
             <% documents.each do |document| %>
               <%= render "document", document: document, group: group %>
             <% end %>
@@ -32,6 +37,6 @@
 
 <div class="row">
   <div class="col-md-12 text-center">
-    <%= paginate documents %>
+    <%#= paginate documents %>
   </div>  
 </div>

@@ -1,0 +1,16 @@
+<div class="row">
+  <div class="col-md-12 mb-2 mt-2">
+    <input type="text" name="search_video" value="" class="form-control" placeholder="<%= t('group_content.find_by_video_title_or_category') %>"/>
+  </div>  
+</div>
+
+<% videos.each do |video| %>
+  <li>
+    <label class="custom-control custom-checkbox">
+      <%= check_box_tag "video_ids[]", video.id, group_videos.include?(video), disabled: group_videos.include?(video), class: "custom-control-input" %>
+      <span class="custom-control-label">
+        <text><%= video.title %> <small><%= video.category&.full_title %></small></text>
+      </span>
+    </label>               
+  </li>
+<% end %>

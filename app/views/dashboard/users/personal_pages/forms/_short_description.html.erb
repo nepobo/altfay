@@ -1,12 +1,28 @@
 <%= form_for @page, url: dashboard_update_personal_page_path, method: :put do |f|  %>
   <%= hidden_field_tag :form, "short_description" %>
-  <div class="row">  
-    <div class="col-md-12">
-      <div class="form-group mb-0">
-        <%= f.cktext_area :short_description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.short_description") %>
+  <ul class="nav nav-tabs" id="localeTabs" role="tablist">
+    <% I18n.available_locales.each do |locale| %>
+      <li class="nav-item">
+        <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-<%= locale %>" data-toggle="tab" href="#<%= locale %>" role="tab" aria-controls="<%= locale %>" ><%= locale.to_s.upcase %></a>
+      </li>
+    <% end %>
+  </ul>
+  <div class="tab-content" id="localeTabsContent">
+    <% I18n.available_locales.each do |locale| %>
+      <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="<%= locale %>" role="tabpanel" aria-labelledby="link-<%= locale %>">
+        <br/>
+        <%= f.globalize_fields_for locale do |ff| %>
+          <div class="row">  
+            <div class="col-md-12">
+              <div class="form-group mb-0">
+                <%= ff.cktext_area :short_description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.short_description"), ckeditor: { language: I18n.locale} %>
+              </div>
+            </div>
+          </div> 
+        <% end %>  
       </div>
-    </div>
-  </div>  
+    <% end %>  
+  </div>
   <div class="card-footer text-right">
     <%= f.submit t("update"), class: "btn btn-primary" %>
   </div>

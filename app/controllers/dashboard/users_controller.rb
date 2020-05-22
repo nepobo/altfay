@@ -7,7 +7,8 @@ class Dashboard::UsersController < DashboardController
   before_action :find_user, only: [:edit, :update, :destroy, 
                                    :update_time_zone, :change_interface]
   before_action :ensure_unauthenticated, only: [:new, :create]
-  skip_before_action :ensure_user_logged_in, only: :terms
+  skip_before_action :ensure_user_logged_in, only: [:terms, :update_language]
+  skip_before_action :verify_authenticity_token, only: :update_language
 
   # GET /u/:user_uid/edit
   def edit
@@ -87,7 +88,12 @@ class Dashboard::UsersController < DashboardController
   def change_interface
     current_user.change_interface
     redirect_to dashboard_root_path 
-  end  
+  end
+  
+  def update_language
+    current_user.update_language(params[:locale]) if current_user
+    redirect_to refinery.root_url(subdomain: false, locale: params[:locale])
+  end
 
   private
 

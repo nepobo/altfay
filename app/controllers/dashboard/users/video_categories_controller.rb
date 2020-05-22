@@ -30,7 +30,7 @@ class Dashboard::Users::VideoCategoriesController < DashboardController
   def update
     if @category.update_attributes(category_params)
       flash[:success] = I18n.t("video_category.update_success")
-      redirect_to dashboard_video_categories_path(@category)
+      redirect_to dashboard_video_categories_path
     else
       flash.now[:error] = I18n.t("video_category.update_error")
       render :edit
@@ -43,7 +43,7 @@ class Dashboard::Users::VideoCategoriesController < DashboardController
     else
       flash[:success] = I18n.t("video_category.destroy_error")
     end
-    redirect_to dashboard_video_categories_path(@category)
+    redirect_to dashboard_video_categories_path
   end          
 
   private

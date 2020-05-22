@@ -6,6 +6,8 @@ class User::Group < ApplicationRecord
   has_many :contents, class_name: "User::Group::Content", dependent: :destroy
   has_many :documents, through: :contents, source: :contentable,
            :source_type => 'User::Document'
+  has_many :document_categories, through: :contents, source: :contentable,
+           :source_type => 'User::DocumentCategory'         
   has_many :videos, through: :contents, source: :contentable,
            :source_type => 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
@@ -33,6 +35,20 @@ class User::Group < ApplicationRecord
          .left_joins(:category)
          .where("user_video_categories.id IS NULL")
          .ordered
+  end
+  
+  def added_videos
+    User::Video.left_joins(:category, :owner)
+      .where("user_video_categories.id IN (?) OR user_videos.id IN (?) AND user_videos.user_id = ?", 
+              video_categories.pluck(:id), videos.pluck(:id), owner.id)
+      .uniq
+  end
+  
+  def added_documents
+    User::Document.left_joins(:category, :owner)
+      .where("user_document_categories.id IN (?) OR user_documents.id IN (?) AND user_documents.user_id = ?", 
+              document_categories.pluck(:id), documents.pluck(:id), owner.id)
+      .uniq
   end
   
   def add_members(user_ids)
@@ -67,6 +83,15 @@ class User::Group < ApplicationRecord
       next if existing_category_ids.include?(category_id)
       contents.create(contentable_id: category_id, 
                       contentable_type: "User::VideoCategory")
+    end  
+  end
+  
+  def add_document_categories(category_ids)
+    existing_category_ids = document_categories.pluck(:id)
+    category_ids.each do |category_id|
+      next if existing_category_ids.include?(category_id)
+      contents.create(contentable_id: category_id, 
+                      contentable_type: "User::DocumentCategory")
     end  
   end
   

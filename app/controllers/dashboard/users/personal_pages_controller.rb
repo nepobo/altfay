@@ -22,7 +22,10 @@ class Dashboard::Users::PersonalPagesController < DashboardController
   private 
   
   def page_params
-    params.require(:user_personal_page).permit(:subdomain, :user_avatar, 
-                                          :short_description, :description, :published)
+    params.require(:user_personal_page)
+          .permit(:subdomain, :user_avatar, 
+                  :short_description, :description,
+                  :show_ru_version, :show_en_version, 
+                  :published, translations_attributes: {})
   end
 end

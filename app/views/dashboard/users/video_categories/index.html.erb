@@ -9,6 +9,11 @@
         <%= t("header.dropdown.videos.categories") %>
       <% end %>
     </li>
+    <li class="nav-item">
+      <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
+        <%= t("header.dropdown.videos.subscription_videos") %>
+      <% end %>
+    </li>
 <% end %>
 
 <div class="documents pb-5">
@@ -22,7 +27,7 @@
     <div class="row">
       <div class="col-12">
         <div id="videoCategories">
-          <%= video_categories_list(@categories) %> 
+          <%= categories_list(@categories) %> 
         </div>
       </div>
     </div>

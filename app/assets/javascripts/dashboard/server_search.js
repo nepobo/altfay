@@ -6,13 +6,15 @@ $(document).on('turbolinks:load', function(){
      controller == "dashboard/subscriptions" && action == "index" || 
      controller == "dashboard/users/tutors" && action == "index" ||
      controller == "dashboard/users/videos" && action == "index" ||
+     controller == "dashboard/users/documents" && action == "index" ||
      controller == "dashboard/users/time_stamps" && action == "index" ||
      controller == "dashboard/users/pupil_videos" && action == "index" || 
      controller == "dashboard/users/groups" && action == "index" ||
      controller == "dashboard/users/groups/members" && action == "index" ||
      controller == "dashboard/users/groups/documents" && action == "index" ||
      controller == "dashboard/companies/subscriptions" && action == "index" || 
-     controller == "dashboard/companies/employees" && action == "index" ) {
+     controller == "dashboard/companies/employees" && action == "index" ||
+     controller == "dashboard/users/pupil_documents" && action == "index") {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){

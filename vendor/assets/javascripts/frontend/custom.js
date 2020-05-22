@@ -57,6 +57,11 @@ jQuery(document).ready(function () {
       //draggable: '>1'
     //});
     
+  $(".occupations-menu li a").on("click", function(e) {
+    $("#tutors").html("<div class='text-center'><div class='spinner-border text-primary' role='status'><span class='sr-only'>Loading...</span></div></div>");
+    history.pushState({}, '', $(this).attr('href'));
+  });  
+    
   initSmoothScrolling('.slider-block','smoothscroll');
     
   $("#video").on('contextmenu', function(e) {
@@ -237,6 +242,29 @@ jQuery(document).ready(function () {
         }, 'easeIn');
     }
     );
+    
+/*----------------------------------------------------*/
+/*	Revolution Slider Nav Arrow Show Hide
+/*----------------------------------------------------*/
+
+    jQuery('.fullwidthbanner-container').hover(function () {
+        jQuery('.tp-leftarrow').stop().animate({
+            "opacity": 1
+        }, 'easeIn');
+        jQuery('.tp-rightarrow').stop().animate({
+            "opacity": 1
+        }, 'easeIn');
+    }, function () {
+        jQuery('.tp-leftarrow').stop().animate({
+            "opacity": 0
+        }, 'easeIn');
+        jQuery('.tp-rightarrow').stop().animate({
+            "opacity": 0
+        }, 'easeIn');
+    }
+
+    );
+	    
 	
 /*----------------------------------------------------*/
 /*	Accordion Section
@@ -260,6 +288,89 @@ jQuery(document).ready(function () {
      jQuery('.testimonials-carousel').carousel({interval: 5000, pause: "hover"});
 
 }); //End document ready
+
+/*----------------------------------------------------*/
+/*	Revolution Slider Triggering
+/*----------------------------------------------------*/
+
+jQuery(document).ready(function() {
+  jQuery('.fullwidthbanner').show().revolution(
+  {
+      dottedOverlay:"none",
+      delay: 9000,
+      startwidth: 1170,
+      startheight: 470,
+      hideThumbs:200,
+      
+      thumbWidth:100,
+      thumbHeight:50,
+      thumbAmount:5,
+      
+      navigationType:"bullet",
+      navigationArrows:"solo",
+      navigationStyle:"preview2",
+      
+      touchenabled:"on",
+      onHoverStop:"on",
+      
+      swipe_velocity: 0.7,
+      swipe_min_touches: 1,
+      swipe_max_touches: 1,
+      drag_block_vertical: false,
+                              
+      parallax:"mouse",
+      parallaxBgFreeze:"on",
+      parallaxLevels:[7,4,3,2,5,4,3,2,1,0],
+                              
+      keyboardNavigation:"off",
+      
+      navigationHAlign:"center",
+      navigationVAlign:"bottom",
+      navigationHOffset:0,
+      navigationVOffset:20,
+
+      soloArrowLeftHalign:"left",
+      soloArrowLeftValign:"center",
+      soloArrowLeftHOffset:20,
+      soloArrowLeftVOffset:0,
+
+      soloArrowRightHalign:"right",
+      soloArrowRightValign:"center",
+      soloArrowRightHOffset:20,
+      soloArrowRightVOffset:0,
+              
+      shadow:0,
+      fullWidth:"on",
+      fullScreen:"off",
+
+      spinner:"spinner4",
+      
+      stopLoop:"off",
+      stopAfterLoops:-1,
+      stopAtSlide:-1,
+
+      shuffle:"off",
+      
+      autoHeight:"off",                       
+      forceFullWidth:"off",                       
+                              
+                              
+                              
+      hideThumbsOnMobile:"off",
+      hideNavDelayOnMobile:1500,                      
+      hideBulletsOnMobile:"off",
+      hideArrowsOnMobile:"off",
+      hideThumbsUnderResolution:0,
+      
+      hideSliderAtLimit:0,
+      hideCaptionAtLimit:0,
+      hideAllCaptionAtLilmit:0,
+      startWithSlide:0,
+      videoJsPath:"js/revolution-slider/videojs/",
+      fullScreenOffsetContainer: ""   
+  });               
+}); //ready
+
 
 jQuery(document).ready(function (){
 		$("a[rel^='prettyPhoto']").prettyPhoto({

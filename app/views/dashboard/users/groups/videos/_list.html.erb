@@ -1,6 +1,6 @@
 <div class="card">
   <div class="table-responsive">
-    <table class="table table-hover table-outline table-vcenter card-table">
+    <table class="table table-hover table-outline table-vcenter card-table" id="groupContentList">
       <thead>
         <tr>
           <th width="5%">
@@ -21,13 +21,13 @@
         <% else %>
           <%= form_tag bulk_destroy_dashboard_group_videos_path(@group), id: "deleteGroupContentForm" do %>
             <% if categories.any? %>
-              <tr><td class="text-left" colspan="2"><%= t("group_content.categories") %></td></tr>
-              <% nested_categories_list(categories.arrange, true).each do |category| %>
+              <!-- <tr><td class="text-left" colspan="2"><%#= t("group_content.categories") %></td></tr> -->
+              <% nested_categories_list(categories: categories.arrange, use_full_title: true).each do |category| %>
                 <%= render "category", category: category, group: group %>
               <% end %>
             <% end %>
             <% if videos.any? %>
-              <tr><td class="text-left" colspan="2"><%= t("group_content.video_without_categories") %></td></tr>
+              <!-- <tr><td class="text-left" colspan="2"><%#= t("group_content.video_without_categories") %></td></tr> -->
               <% videos.each do |video| %>
                 <%= render "video", video: video, group: group %>
               <% end %>

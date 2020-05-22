@@ -1,5 +1,4 @@
 <%= form_for @page, url: dashboard_update_personal_page_path, method: :put do |f|  %>
-  <%= hidden_field_tag :form, "subdomain" %>
   <div class="form-group">
     <div class="row">
       <div class="col-md-12">
@@ -14,15 +13,25 @@
         <div class="invalid-feedback d-block"><%= @page.errors.full_messages_for(:subdomain).first %></div>
       </div>
     </div>
-    <div class="row">  
-      <div class="col-md-6">
-        <label class="form-label">&nbsp;</label>
-        <label class="custom-control custom-checkbox">
-          <%= f.check_box :published, class: "custom-control-input #{form_is_invalid?(@page, :published)}" %>
-          <span class="custom-control-label"><%= t("personal_page.attributes.published") %></span>
-        </label>
+    <br/>
+    <div class="row"> 
+      <div class="col-md-12">
+        <%= f.label :show_ru_version, t("personal_page.show_page_for"), class: "form-label" %>
+        <div class="custom-switches-stacked">
+          <label class="custom-switch">
+            <%= f.check_box :show_ru_version, class: "custom-switch-input form-control" %>
+            <span class="custom-switch-indicator"></span>
+            <span class="custom-switch-description"><%= t("personal_page.attributes.show_ru_version") %></span>
+          </label> 
+          <label class="custom-switch">
+            <%= f.check_box :show_en_version, class: "custom-switch-input form-control" %>
+            <span class="custom-switch-indicator"></span>
+            <span class="custom-switch-description"><%= t("personal_page.attributes.show_en_version") %></span>
+          </label>   
+        </div>
       </div>
-    </div>
+      <div class="col-md-12"><small><%#= I18n.t("personal_page.translation_warning") %></small></div>
+    </div> 
     <br/>
     <%= f.label t("personal_page.attributes.user_avatar"), class: "form-label" %>
     <div class="row">
