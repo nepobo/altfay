@@ -28,3 +28,17 @@
 form .iti {
   width: 100%;
 }
+
+.grey-bg {
+  background-color: #f5f6fa;
+}
+
+#sidebar-menu {
+  i {display: block;}
+}
+
+@media (min-width: 1200px) {
+  .navigation {
+    width: 110px;
+  }
+}  

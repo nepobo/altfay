@@ -1,42 +1,29 @@
-<div class="header py-4">
-	<div class="container-fluid">
-		<div class="d-flex">
-			<button type="button" id="sidebarCollapse" class="btn btn-default">
-				<i class="fas fa-align-left"></i>
-			</button>
-			
-			<div class="d-flex ml-auto">
-				<% if current_user.show_become_tutor_link? %>
-					<div class="nav-item d-none d-md-flex">
-						<%= link_to "#", class: "btn btn-sm btn-outline-primary", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
-		          <%= t("potential_tutor.become_tutor") %>
-		        <% end %>
-	        </div>
-		    <% end %>
-				<div class="dropdown">
-					<a href="#" class="nav-link pr-0" data-toggle="dropdown">
-						<span id="user-avatar" class="avatar d-none"><%= current_user.name %></span>
-						<%= image_tag(current_user.avatar.thumb.url, id: "user-image", class: "avatar") %>
-						<span class="ml-2 d-none d-lg-block">
-							<span class="text-default username"><%= current_user.name %></span>
-						</span>
-					</a>
-					<div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow" x-placement="bottom-end">
-						<%= link_to dashboard_edit_user_path(current_user), class: "dropdown-item" do %>
-							<i class="dropdown-icon fas fa-cog"></i> <%= t("header.dropdown.settings") %>
-						<% end %>
-						<% if current_user.has_role? :admin %>
-							<%= link_to "/admin", class: "dropdown-item" do %>
-								<i class="dropdown-icon fas fa-users-cog"></i> <%= t("header.dropdown.admin_dashboard") %>
-							<% end %>
-						<% end %>
-						<div class="dropdown-divider"></div>
-						<%= link_to dashboard_logout_path, class: "dropdown-item" do %>
-							<i class="dropdown-icon fas fa-sign-out-alt"></i> <%= t("header.dropdown.signout") %>
-						<% end %>
+<div class="chat-header border-bottom py-4 py-lg-6 px-lg-8">
+	<div class="container-xxl">
+
+			<div class="row align-items-center">
+
+					<!-- Close chat(mobile) -->
+					<div class="col-3 d-xl-none">
+							<ul class="list-inline mb-0">
+									<li class="list-inline-item">
+											<a class="text-muted px-0" href="#" data-chat="open">
+													<i class="icon-md fe-chevron-left"></i>
+											</a>
+									</li>
+							</ul>
 					</div>
-				</div>
-      </div>
-    </div>
-  </div>
+
+					<!-- Chat photo -->
+					<div class="col-6 col-xl-6">
+							<div class="media text-center text-xl-left">
+									<div class="media-body align-self-center text-truncate">
+											<%= yield :page_header %>
+									</div>
+							</div>
+					</div>
+
+			</div><!-- .row -->
+
+	</div>
 </div>
