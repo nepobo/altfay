@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "home_page"
+set :branch, "chat"
 set :rails_env, "staging"
 
 role :app, %w{176.58.120.128}

@@ -11,6 +11,8 @@ require "capistrano/rbenv"
 require "capistrano/rails"
 require "capistrano/bundler"
 require "capistrano/puma"
+require "capistrano/nvm"
+require "capistrano/yarn"
 install_plugin Capistrano::Puma
 
 # Load custom tasks from `lib/capistrano/tasks` if you have any defined
