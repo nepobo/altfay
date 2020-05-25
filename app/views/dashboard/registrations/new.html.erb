@@ -1,16 +1,15 @@
-<% content_for :footer_javascripts do %>
-  <%= render "dashboard/shared/phone_input_script", hidden_input_name: "registration[phone]" %>
-<% end %>
+<div class="container d-flex flex-column">
+  <div class="row align-items-center justify-content-center no-gutters min-vh-100">
 
-<div class="container">
-  <div class="row pt-7">
-    <div class="col-12 col-md-8 offset-md-2">
-      <div class="card">
-        <div class="card-header background">
-          <h4 class="mt-2"><%= t("signup.subtitle") %></h4>
-        </div>
-        <div class="card-body background">
-          <%= form_for @registration, url: dashboard_create_user_path, method: :post do |f|  %> 
+      <div class="col-12 col-md-8 col-lg-6 py-8 py-md-11">
+
+          <!-- Heading -->
+          <h1 class="font-bold text-center"><%= t("signup.subtitle") %></h1>
+
+          <!-- Text -->
+          <p class="text-center mb-6"><%= t("landing.welcome") %></p>
+
+          <%= form_for @registration, url: dashboard_create_user_path, method: :post, html: {class: "mb-6"} do |f|  %> 
             <%= f.hidden_field :time_zone, value: cookies["browser.timezone"] %>
             <%= f.hidden_field :language, value: I18n.locale || "default" %>
             <%= f.hidden_field :tutor_id, value: params[:tutor_id] || @registration.tutor_id %>
@@ -45,7 +44,7 @@
                       <%= t("phone") %>
                       <span class="form-required">*</span>
                     <% end %>
-                    <%= phone_field_tag :short_phone, @registration.phone, class: "form-control phone-input #{form_is_invalid?(@registration, :phone)}", placeholder: t("phone"), required: true %>
+                    <%= phone_field_tag :short_phone, @registration.phone, class: "form-control phone-input #{form_is_invalid?(@registration, :phone)}", placeholder: t("phone"), required: true, data: {input: "registration[phone]", script: asset_url('libphonenumber/utils.js')} %>
                     <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:phone).first %></div>
                   </div>
                 </div>
@@ -77,25 +76,25 @@
                 <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:password_confirmation).first %></div>
               </div>
               <% if Rails.configuration.terms %>
-                <br/>
-                <div class="form-inline">
-                  <label class="custom-switch">
-                    <%= f.check_box :accepted_terms, class: "custom-switch-input form-control", placeholder: t("signup.password_confirm") %>
-                    <span class="custom-switch-indicator"></span>
-                  </label>
-                  <% terms_url = "/#{I18n.locale}/agreement" %>
-                  <%= f.label :accepted_terms, t("terms.accept", href: link_to(t("terms.title"), terms_url, target: "_blank", class: "ml-1 text-blue")).html_safe, class: "ml-1" %>
-                  <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:accepted_terms).first %></div>
+                <div class="form-group">
+                  <div class="custom-control custom-checkbox">
+                      <% terms_url = "/#{I18n.locale}/agreement" %>
+                      <%= f.check_box :accepted_terms, class: "custom-control-input", placeholder: t("signup.password_confirm") %>
+                      <%= f.label :accepted_terms, t("terms.accept", href: link_to(t("terms.title"), terms_url, target: "_blank")).html_safe, class: "custom-control-label" %>
+                      <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:accepted_terms).first %></div>
+                  </div>
                 </div>
               <% end %>
-              <div class="card-footer">
-                <%= f.submit t("signup.title"), class: "btn btn-primary float-right ml-2" %>
-                <%= link_to t("cancel"), dashboard_root_path, class: "btn btn-secondary float-right ml-2" %>
-              </div>
+              <%= f.submit t("signup.title"), class: "btn btn-lg btn-block btn-primary" %>
+              <%= link_to t("cancel"), dashboard_root_path, class: "btn btn-lg btn-block btn-light" %>
             </div>  
           <% end %>
-        </div>
+
+          <!-- Text -->
+          <p class="text-center">
+              <%= t("already_have_account") %> <%= link_to t("login") , dashboard_login_path %>.
+          </p>
+
       </div>
-    </div>
-  </div>
+  </div> <!-- / .row -->
 </div>

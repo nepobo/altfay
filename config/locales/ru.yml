@@ -36,7 +36,9 @@ ru:
         recurring: Расписание
       group: 
         name: Название
-        description: Описание  
+        description: Описание
+      password_reset:
+        phone: Номер телефона   
     label:
       document:
         title: Название
@@ -219,7 +221,8 @@ ru:
   footer:
     powered_by: "Работает на %{href}."
   forgot_password:
-    subtitle: Забыли пароль
+    title: Забыли пароль
+    subtitle: Введите ваш номер телефона
     email: Email
     submit: Отправить
   dashboard:
@@ -360,7 +363,9 @@ ru:
       or: или
       with: "Зарегистрироваться используя %{provider}"
       forgot_password: "Забыли пароль?"
-      dont_have_an_account_yet: Ещё не зарегистрировались?
+      dont_have_an_account_yet: Ещё нет аккаунта?
+      sign_up: Регистрация
+      remember_me: Запомнить меня
     update_time_zone:
       title: Укажите ваш часовой пояс 
     become_tutor:
@@ -512,6 +517,7 @@ ru:
     request_new_code: Запросить новый код
     request_new_code_title: Вы можете запросить новый код по истечении 
     seconds: секунд
+    code_has_been_sent:  Код был успешно отправлен
     password_reset:
       title: Подтвердите смену пароля
   simple_calendar:

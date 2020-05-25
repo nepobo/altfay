@@ -15,7 +15,37 @@ $(document).on('turbolinks:load', function(){
   //  })
   //};
   
-  $('#sidebar-menu').metisMenu();
+  //$('#sidebar-menu').metisMenu();
+  
+  $('.toast').toast('show');
+  
+  var phoneInput = document.querySelector('.phone-input');
+  if (phoneInput) {
+    var curCountry = $(".phone-input").data('country');
+    var inputName = $(".phone-input").data('input');
+    var scriptUrl = $(".phone-input").data('script');
+    var country;
+    if (curCountry) {
+      country = curCountry
+    } else {
+      country = "auto"
+    };
+    window.intlTelInput(phoneInput, {
+      preferredCountries: ["ru", "us"],
+      autoPlaceholder: "aggressive",
+      formatOnDisplay: true,
+      separateDialCode: true,
+      initialCountry: country,
+      hiddenInput: inputName,
+      geoIpLookup: function(success, failure) {
+        $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+          var countryCode = (resp && resp.country) ? resp.country : "";
+          success(countryCode);
+        });
+      },
+      utilsScript: scriptUrl,
+    });
+  };
   
   $('#sidebarCollapse').on('click', function () {
     $('#sidebar').toggleClass('active');
@@ -32,9 +62,9 @@ $(document).on('turbolinks:load', function(){
   });
 
   //$(".alert" ).fadeOut(10000);
-  $(".alert").not(document.getElementById( "flash-consistent" )).delay(3000).slideUp(500, function(){
-     $(".alert").alert('close');
-  });
+  //$(".alert").not(document.getElementById( "flash-consistent" )).delay(3000).slideUp(500, function(){
+  //   $(".alert").alert('close');
+  //});
 
   $('select.multiselect').selectpicker();
 

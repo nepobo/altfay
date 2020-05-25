@@ -36,7 +36,9 @@ en:
         recurring: Schedule
       group: 
         name: Name
-        description: Description  
+        description: Description
+      password_reset:
+        phone: Phone number  
     label:
       document:
         title: Title
@@ -216,7 +218,8 @@ en:
   footer:
     powered_by: Powered by %{href}.
   forgot_password:
-    subtitle: Forgot Password
+    title: Forgot Password
+    subtitle: Enter your phone number to reset password.
     email: Email
     submit: Submit
   dashboard:
@@ -356,7 +359,9 @@ en:
       or: or
       with: Sign in with %{provider}
       forgot_password: Forgot Password?
-      dont_have_an_account_yet: Sign up for a new account
+      dont_have_an_account_yet: Don't have an account yet
+      sign_up: Sign up
+      remember_me: Remember me
     update_time_zone:
       title: Set your time zone 
     become_tutor:
@@ -508,6 +513,7 @@ en:
     request_new_code: Request new code
     request_new_code_title: You can request new code across
     seconds: seconds
+    code_has_been_sent: Code has been successfully sent
     password_reset:
       title: Please confirm the password changing
   simple_calendar:

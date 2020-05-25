@@ -12,10 +12,14 @@
 //
 //= require turbolinks
 //= require jquery
-//= require tabler
-//= require tabler.plugins
-// require rails-ujs
 //= require jquery_ujs
+//= require messenger/bootstrap.bundle.min
+//= require messenger/autosize.min
+//= require messenger/emoji-button
+//= require messenger/svg-injector.min
+//= require messenger/zoom-vanilla
+//= require messenger/toastr.min
+//= require messenger/template
 //= require jquery-ui/widgets/sortable
 //= require cleave.min
 //= require cleave-phone.ru
@@ -31,7 +35,6 @@
 //= require js.cookie
 //= require browser_timezone_rails/set_time_zone
 //= require recurring_select
-//= require metisMenu.min
 //= require tus
 //= require helpers
 //= require_tree ./dashboard

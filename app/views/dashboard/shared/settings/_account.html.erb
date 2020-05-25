@@ -1,7 +1,3 @@
-<% content_for :footer_javascripts do %>
-  <%= render "dashboard/shared/phone_input_script", hidden_input_name: "user[phone]" %>
-<% end %>
-
 <%= form_for @user, url: dashboard_update_user_path, method: :patch do |f|  %>
   <%= hidden_field_tag :setting, "account" %>
   <div class="form-group">
@@ -24,7 +20,7 @@
       <div class="col-12">
         <%= f.label t("phone"), class: "form-label" %>
         <div class="input-icon">
-          <%= phone_field_tag :short_phone, @user.phone_e164, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164)} %>
+          <%= phone_field_tag :short_phone, @user.phone_e164, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164), input: "registration[phone]", script: asset_url('libphonenumber/utils.js')} %>
         </div>
       </div> 
     </div>

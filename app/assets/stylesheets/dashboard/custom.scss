@@ -1,272 +1,30 @@
-.bootstrap-select .btn-light {
-  background-color: #fff;
-  border: 1px solid rgba(0, 40, 100, 0.12);
-}
-
-@media screen and (max-width: 767px) { 
-  .dashboard-article-buttons {
-    display: block !important;
-    div.text-muted {
-      margin-top: 5px;
-      .btn {
-        margin-bottom: 5px;
-      }
+.toast.toast-alert {
+  padding: 0;
+  border-radius: 0.375rem;
+  min-width: 200px;
+  .toast-header {
+    border-bottom: none;
+    background: transparent;
+    padding: 5px 5px 0 0;
+    .close { 
+      color: #fff; 
+      opacity: 0.8;
     }
   }
-}
-
-form.new_registration .custom-switch {
-  padding-left: 0px;
-}
-
-.submenu-list-group {
-  border-bottom: 1px solid rgba(0, 40, 100, 0.12);
-  .list-group-item {
-    border: none;
-    padding: 0.75rem 1.25rem 0.75rem 0;
-    a { color: rgb(73, 80, 87); }
-    &.active {
-      background-color: #fff;
-      border-bottom: 2px solid #467fcf;
-      a { color: #467fcf; }
-    }
+  .toast-body {
+    padding: 0 0.5rem 0.5rem 0.5rem;
+  }
+  color: #fff;
+  &.alert {
+    background-color: #dc3545;
+    border-color: #dc3545;
+  }
+  &.success {
+    background-color: #42ba96;
+    border-color: #42ba96;
   }
 }
 
-.form-control {
-  &.date-time-input {
-    display: inline-block;
-    width: auto;
-  }
-}
-.custom-switch {padding-left: 0px;}
-
-#inviteModal {
-  .card-title {
-    margin-bottom: 0px;
-  }
-}
-
-.meetings-table {
-  overflow-x: auto;
-  background-color: #fff;
-}
-
-.hidden { display: none }
-
-ol.breadcrumb {
-  background: none;
-  padding: 1.5rem 0 0 0;
-}
-
-a[aria-expanded=true], button[aria-expanded=true] {
-  .fa-chevron-down, .fe.fe-plus {
-    display: none;
-  }  
-}
-a[aria-expanded=false], button[aria-expanded=false] {
-  .fa-chevron-up, .fe.fe-minus {
-    display: none;
-  }  
-}
-
-#schedule {
-  background-color: #fff;
-  padding: 10px 0;
-}
-
-.video-js-responsive-container.vjs-hd {
-  padding-top: 56.25%;
-}
-.video-js-responsive-container.vjs-sd {
-  padding-top: 75%;
-}
-.video-js-responsive-container {
-  width: 100%;
-  position: relative;
-}
-.video-js-responsive-container .video-js {
-  height: 100% !important; 
-  width: 100% !important;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-#videoCategories {
-  .list-group-item {
-    padding: 0.75rem 0.75rem !important;
-  }
-  li.list-group-item {
-    &.level1 {padding-left: 40px !important};
-    &.level2 {padding-left: 60px !important};
-    &.level3 {padding-left: 80px !important};
-    &.level4 {padding-left: 100px !important};
-    a i {
-      font-size: 16px;
-      font-weight: bolder;
-      margin-right: 7px;
-    }
-  }
-  .actions {
-    display: inline-block;
-    float: right;
-    a:last-child {
-      margin-left: 5px;
-    }
-  }
-}
-
-.index-page-action-btns {
-  a { float: right; }
-  @media screen and (max-width: 767px) { 
-    a { float: left; }
-    margin-top: 5px;
-  }
-}
-
-.card-body.grey-bk {
-  background-color: #F5F7FB;
-}
-
-@media screen and (max-width: 576px) { 
-  .card-header.with-search {
-    padding: 1.5rem 1.5rem;
-    ul.card-header-pills {
-      margin: 0rem 0rem 1rem 0rem;
-    }
-  }  
-  form#videoCategoryFilter {
-    label { display: none; }
-    margin-bottom: 5px;
-  }  
-}
-
-.ellipsis {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-#videos {
-  hr {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-  }
-  .category-name {
-    font-weight: 400;
-    font-size: 16px;
-  }
-  .video-box {
-    .card-title {
-      margin-bottom: 10px;
-    }
-    .video-category {
-      height: 20px;
-    }
-    p {
-      margin-bottom: 0px;
-    }
-    .card-body { padding: 0.5rem 1rem; }
-  }
-  .current {
-    .video-box {
-      border: 3px solid #467FCF;
-    }
-  }
-}
-
-.sidebar-header .header-brand {
-  margin-right: 0;
-}
-
-.add-group-content-modal {
-  .modal-body {
-    max-height: 400px;
-    overflow-y: auto;
-  }
-  ul {
-    list-style: none;
-    padding: 0;
-    li {
-      span {
-        margin-right: 5px;
-      }
-      padding: 3px 0;
-      border-bottom: 1px solid #E8E8E8;
-    }
-  }
-}
-
-.meetings-table {
-  span.event-time {
-    font-weight: bold;
-    color: #d35400;
-  }
-  i {
-    font-size: 11px;
-  }
-}
-
-.interface-btn {
-  text-align: center;
-  padding: 10px 5px 0px 5px;
-  .btn {
-    color: #fff;
-    border-color: #fff;
-  }
-}
-
-.meeting-edit {
-  .subtitle {
-    margin-bottom: 10px;
-  }
-  .notify-btn {
-    margin-bottom: 10px;
-    @media screen and (max-width: 767px) {
-      margin-top: 10px;
-    }
-  }
-}
-
-.actions-box {
-  display: flex;
-  justify-content: flex-end;
-  margin: 5px 0px;
-  button:first-child, a:first-child, form  {
-    margin-right: 5px;
-  }
-}
-
-.iti.iti--allow-dropdown.iti--separate-dial-code {
+form .iti {
   width: 100%;
 }
-
-#addGroupVideosModal {
-  #groupContent {
-     li {
-       .custom-control.custom-checkbox {
-         max-height: 35px;
-       }
-       .custom-control-label p {
-         margin-bottom: 0;
-         font-size: 12px;
-         line-height: 1;
-       }
-     }
-  } 
-}   
-
-#groupVideos, #groupDocuments {
-  img {
-    height: 20px;
-    width: auto;
-  }
-}
-
-@media screen and (max-width: 767px) {
-  body.dashboard .sub-header, body.dashboard .header {
-    height: auto !important;
-  }  
-}
-      

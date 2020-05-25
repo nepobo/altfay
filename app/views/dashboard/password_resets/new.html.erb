@@ -1,20 +1,31 @@
-<div class="container">
-  <div class="row pt-7">
-    <div class="col col-md-4 offset-md-4">
-      <div class="card">
-        <div class="card-header background">
-          <h4 class="mt-2"><%= t("forgot_password.subtitle") %></h4>
-        </div>
-        <div class="card-body background">
-          <%= form_for(:password_reset, url: dashboard_password_resets_path) do |f| %>
-            <%= f.label t("phone"), class: "form-label" %>
-            <%= f.text_field :phone, class: "form-control" %>
-            <br>
+<div class="container d-flex flex-column">
+  <div class="row align-items-center justify-content-center no-gutters min-vh-100">
+
+      <div class="col-12 col-md-5 col-lg-4 py-8 py-md-11">
+
+          <!-- Heading -->
+          <h1 class="font-bold text-center"><%= t("forgot_password.title") %></h1>
+
+          <!-- Text -->
+          <p class="text-center mb-6"><%= t("forgot_password.subtitle") %></p>
+
+          <%= form_for(:password_reset, url: dashboard_password_resets_path, html: {class: "mb-6"}) do |f| %>
+            
+            <div class="form-group">
+              <%= f.label t("phone"), class: "sr-only" %>
+              <%#= f.text_field :phone, class: "form-control form-control-lg", placeholder: true %>
+              <%= phone_field_tag :phone, nil, class: "form-control form-control-lg phone-input", placeholder: true, required: true, data: {input: "password_reset[phone]", script: asset_url('libphonenumber/utils.js')} %>
+            </div>
+            
       
-            <%= f.submit t("forgot_password.submit"), class: "btn btn-primary" %>
+            <%= f.submit t("forgot_password.submit"), class: "btn btn-lg btn-block btn-primary" %>
           <% end %>
-        </div>
+
+          <!-- Text -->
+          <p class="text-center">
+              <%= t("already_have_account") %> <%= link_to t("login") , dashboard_login_path %>.
+          </p>
+
       </div>
-    </div>
-  </div>
+  </div> <!-- / .row -->
 </div>

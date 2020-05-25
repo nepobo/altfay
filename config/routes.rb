@@ -40,7 +40,7 @@ Rails.application.routes.draw do
       match '/terms', to: 'users#terms', via: [:get, :post]
 
       # Password reset resources.
-      resources :password_resets, only: [:new, :create, :edit, :update] do 
+      resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
         post :verify, as: :verify, on: :member
       end  
 

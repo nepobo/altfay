@@ -1,46 +1,42 @@
-<div class="container">
-  <div class="row pt-7">
-    <div class="col-lg-6 offset-lg-3 col-md-6 offset-md-3 col-sm-12">
-      <div class="card">
-        <div class="card-header background">
-          <h4 class="mt-2"><%= t("login") %></h4>
-        </div>
-        <div class="card-body background">
-          <%= form_for(:session, url: dashboard_create_session_path) do |f| %>
-            <div class="form-group">
-              <div class="input-icon">
-                <span class="input-icon-addon">
-                  <i class="fas fa-phone"></i>
-                </span>
-                <%= f.text_field :phone, class: "form-control", placeholder: t("phone"), value: "" %>
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="input-icon">
-                <span class="input-icon-addon">
-                  <i class="fas fa-key"></i>
-                </span>
-                <%= f.password_field :password, class: "form-control", placeholder: t("password"), value: "" %>
-              </div>
-            </div>
-            <% if Rails.configuration.enable_email_verification %>
-              <div class="form-group text-center">
-                <div class="input-icon">
-                  <%= link_to t("modal.login.forgot_password"), new_dashboard_password_reset_path %>
-                </div>
-              </div>
-            <% end %>
-            <div class="form-group text-center">
-              <div class="input-icon">
-                <%= link_to t("modal.login.dont_have_an_account_yet"), dashboard_signup_path(role: "pupil") %>
-              </div>
-            </div>
-            <div class="form-footer">
-              <%= f.submit t("login"), class: "btn btn-outline-primary btn-block btn-pill" %>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="container d-flex flex-column">
+   <div class="row align-items-center justify-content-center no-gutters min-vh-100">
+
+       <div class="col-12 col-md-5 col-lg-4 py-8 py-md-11">
+
+           <!-- Heading -->
+           <h1 class="font-bold text-center"><%= t("login") %></h1>
+
+           <!-- Text -->
+           <p class="text-center mb-6"><%= t("landing.welcome") %></p>
+
+           <!-- Form -->
+           <%= form_for(:session, url: dashboard_create_session_path, html: {class: "mb-6"}) do |f| %>
+             <div class="form-group">
+                 <%= f.label :phone, class: "sr-only" %>
+                 <%= f.text_field :phone, class: "form-control form-control-lg", placeholder: t("phone"), value: "" %>
+             </div>
+             <div class="form-group">
+                 <%= f.label :password, class: "sr-only" %>
+                 <%= f.password_field :password, class: "form-control form-control-lg", placeholder: t("password"), value: "" %>
+             </div>
+             <div class="form-group d-flex justify-content-between">
+                 <div class="custom-control custom-checkbox">
+                     <input type="checkbox" class="custom-control-input" checked="" id="checkbox-remember">
+                     <label class="custom-control-label" for="checkbox-remember"><%= t("modal.login.remember_me") %></label>
+                 </div>
+                 <% if Rails.configuration.enable_email_verification %>
+                   <%= link_to t("modal.login.forgot_password"), new_dashboard_password_reset_path %>
+                 <% end %>
+             </div>
+             <%= f.submit t("login"), class: "btn btn-lg btn-block btn-primary" %>
+           <% end %>
+           
+           <!-- Text -->
+           <p class="text-center">
+              <%= t("modal.login.dont_have_an_account_yet") %>
+              <%= link_to t("modal.login.sign_up"), dashboard_signup_path(role: "pupil") %>
+           </p>
+
+       </div>
+   </div> <!-- / .row -->
 </div>
