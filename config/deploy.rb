@@ -35,7 +35,7 @@ set :nvm_type, :user # or :system, depends on your nvm setup
 set :nvm_node, 'v12.14.1'
 set :nvm_map_bins, %w{node npm yarn}
 
-set :yarn_target_path, -> { release_path.join('client') } #
+set :yarn_target_path, -> { release_path } #
 set :yarn_flags, '--production --silent --no-progress'    # default
 set :yarn_roles, :all                                     # default
 set :yarn_env_variables, {}
