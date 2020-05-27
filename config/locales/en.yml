@@ -903,6 +903,11 @@ en:
       cloud_content_storage: Learning content storage
       awesome_conference_system: Awesome conference system
       available_on_any_device: Available on any device
+    company:
+      make_an_appointment: Make an appointment
+      unable_to_make_an_appointment: Unable to make an appointment
+      you_successfully_made_an_appointment: You successfully made an appointment
+      administrator_will_call_you_soon: We will call you soon
     personal_page:
       menu:
         information: Information
