@@ -52,7 +52,8 @@
         data-locale="<%= I18n.locale %>" 
         data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
   >
-
+    <%= render "dashboard/shared/top_navigation" %>
+  
     <div class="layout">
       <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
       
