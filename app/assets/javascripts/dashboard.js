@@ -13,14 +13,9 @@
 //= require turbolinks
 //= require jquery
 //= require jquery_ujs
-//= require messenger/bootstrap.bundle.min
-//= require messenger/autosize.min
-//= require messenger/emoji-button
-//= require messenger/svg-injector.min
-//= require messenger/zoom-vanilla
-//= require messenger/toastr.min
-//= require messenger/template
-//= require jquery-ui/widgets/sortable
+//= require lib/bootstrap.bundle.min
+//= require lib/feather.min
+//= require lib/perfect-scrollbar.min
 //= require cleave.min
 //= require cleave-phone.ru
 //= require cleave-phone.us
@@ -36,6 +31,8 @@
 //= require browser_timezone_rails/set_time_zone
 //= require recurring_select
 //= require tus
+//= require dashforge/dashforge
+//= require dashforge/dashboard_one
 //= require helpers
 //= require_tree ./dashboard
 
