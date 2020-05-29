@@ -881,6 +881,10 @@ ru:
     event_creator: Организатор мероприятия
     event_attendee: Участник мероприятия
   frontend:
+    top_menu:
+      contacts: Контакты
+      files: Файлы
+      meetings: Конференции
     trainers: Тренеры
     categories: Категории
     header:

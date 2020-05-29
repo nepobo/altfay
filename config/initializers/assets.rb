@@ -22,11 +22,11 @@ Rails.application.config.assets.precompile += %w( zadarma/jssip.min.js )
 Rails.application.config.assets.precompile += %w( zadarma/widget.min.js )
 Rails.application.config.assets.precompile += %w( libphonenumber/utils.js )
 Rails.application.config.assets.precompile << /\.(?:svg|eot|woff|ttf)\z/
-Rails.application.config.assets.precompile += %w( dashforge_utils/calendar-events.js 
-                                                  dashforge_utils/dashforge.calendar.js 
-                                                  dashforge_utils/dashforge.chat.js 
-                                                  dashforge_utils/dashforge.contacts.js
-                                                  dashforge_utils/dashforge.filemgr.js )
+Rails.application.config.assets.precompile += %w( dashforge/calendar-events.js 
+                                                  dashforge/dashforge.calendar.js 
+                                                  dashforge/dashforge.chat.js 
+                                                  dashforge/dashforge.contacts.js
+                                                  dashforge/dashforge.filemgr.js )
 Rails.application.config.assets.precompile += %w( dashforge_utils/dashforge.calendar.css 
                                                   dashforge_utils/dashforge.chat.css 
                                                   dashforge_utils/dashforge.contacts.css

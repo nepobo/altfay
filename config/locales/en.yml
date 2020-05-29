@@ -876,6 +876,10 @@ en:
     update_lesson_duration:
       error_message: Unable to update lesson duration   
   frontend:
+    top_menu:
+      contacts: Contacts
+      files: Files
+      meetings: Meetings
     trainers: Trainers
     categories: Categories
     header:

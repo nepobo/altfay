@@ -32,7 +32,6 @@
 //= require recurring_select
 //= require tus
 //= require dashforge/dashforge
-//= require dashforge/dashboard_one
 //= require helpers
 //= require_tree ./dashboard
 
