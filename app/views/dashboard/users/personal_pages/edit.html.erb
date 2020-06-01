@@ -5,26 +5,24 @@
   <% end %>  
 <% end %>
 
-<% content_for :top_menu do %>
-  <li class="nav-item">
-    <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link", active: { form: nil } do %>
-      <span class="icon"><i class="fas fa-wrench"></i></span><%= t("personal_page.subdomain.title") %>
-    <% end %>
-  </li>
-  <li class="nav-item">
-    <%= active_link_to dashboard_edit_personal_page_path(form: "short_description"), class: "nav-link", active: { form: "short_description" } do %>
-      <span class="icon"><i class="fas fa-file-alt"></i></span><%= t("personal_page.short_description.title") %>
-    <% end %>
-  </li>
-  <li class="nav-item">
-    <%= active_link_to dashboard_edit_personal_page_path(form: "description"), class: "nav-link", active: { form: "description" } do %>
-      <span class="icon"><i class="fas fa-file-alt"></i></span><%= t("personal_page.description.title") %>
-    <% end %>
-  </li>
-<% end %>
-
 <div class="row">
-  <div class="col-sm-12">
+  <div class="col-md-3 mb-4">
+    <div class="list-group list-group-transparent mb-0">
+      <%= active_link_to dashboard_edit_personal_page_path, class: "list-group-item list-group-item-action setting-btn", active: { form: nil } do %>
+        <i class="fas fa-wrench"></i> <%= t("personal_page.subdomain.title") %>
+      <% end %>
+       
+      <%= active_link_to dashboard_edit_personal_page_path(form: "short_description"), class: "list-group-item list-group-item-action setting-btn", active: { form: "short_description" } do %>
+        <i class="fas fa-file-alt"></i> <%= t("personal_page.short_description.title") %>
+      <% end %> 
+
+      <%= active_link_to dashboard_edit_personal_page_path(form: "description"), class: "list-group-item list-group-item-action setting-btn", active: { form: "description" } do %>
+        <i class="fas fa-file-alt"></i> <%= t("personal_page.description.title") %>
+      <% end %>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
     <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "subdomain", form_title: t("personal_page.subdomain.subtitle") if [nil, "subdomain"].include?(params[:form]) %>
 
     <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "short_description", form_title: t("personal_page.short_description.subtitle") if params[:form] == "short_description" %>

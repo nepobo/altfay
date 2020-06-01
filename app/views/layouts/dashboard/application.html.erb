@@ -53,6 +53,8 @@
 
     <%= render "dashboard/shared/header" %>
     
+    <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
+    
     <div class="content content-fixed bd-b">
       <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
         <div class="d-sm-flex align-items-center justify-content-between">
