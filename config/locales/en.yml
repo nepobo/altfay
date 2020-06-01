@@ -736,7 +736,7 @@ en:
     unpublish_article_error: Error
     published: Published
     publish: Publish
-    unpublish: Unpublish
+    unpublish: Unpublish  
   group:
     groups: Groups
     no_matched_groups: Groups aren't found 
@@ -806,7 +806,14 @@ en:
     no_tutors:
       title: Oops..There are no available trainers for now. 
       subtitle: Please, come back soon.
-    no_tutors_for_occupation: Oops..There are no available trainers in this occupation   
+    no_tutors_for_occupation: Oops..There are no available trainers in this occupation
+  contact: 
+    firstname: Firstname
+    middlename: Middlename
+    lastname: Lastname 
+    mobile_phone: Mobile phone
+    email: Email
+    contact_information: Contact Information 
   subscription:
     title: Subscribers
     menu_title: Subscriptions

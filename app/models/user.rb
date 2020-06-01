@@ -166,6 +166,11 @@ class User < ApplicationRecord
   def accessible_meetings
     return company_meetings if company_admin? && interface_admin?
     meetings + subscription_meetings       
+  end
+  
+  def contacts
+    contact_ids = [tutors.pluck(:id) + pupils.pluck(:id)].flatten.uniq
+    User.where(id: contact_ids).ordered
   end  
   
   def admin? 

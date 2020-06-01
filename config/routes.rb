@@ -100,8 +100,9 @@ Rails.application.routes.draw do
             delete :unsubscribe
           end
         end
-        resources :contacts, only: :index
+        resources :contacts
         resources :files, only: :index 
+        resources :conversations, only: :index 
         resources :groups do 
           scope module: 'groups' do
             resources :members, only: :index do 

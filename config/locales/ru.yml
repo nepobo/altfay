@@ -810,7 +810,14 @@ ru:
     no_tutors:
       title: К сожалению, тренеры не найдены 
       subtitle: ""
-    no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены 
+    no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены
+  contact: 
+    firstname: Имя
+    middlename: Отчество
+    lastname: Фамилия
+    mobile_phone: Номер телефона
+    email: Email
+    contact_information: Информация о контакте
   subscription:
     title: Подписчики
     menu_title: Подписки

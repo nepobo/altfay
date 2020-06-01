@@ -1,0 +1,12 @@
+<div class="clearfix mg-b-25">
+  <div id="contactAvatar" class="pos-relative float-left">
+    <div class="avatar avatar-xl">
+      <%= image_tag(contact.avatar.thumb.url, class: "rounded-circle") %>
+    </div>
+  </div>
+</div>
+<h5 id="contactName" class="tx-18 tx-xl-20 mg-b-5"><%= contact.full_name %></h5>
+<p class="tx-13 tx-lg-12 tx-xl-13 tx-color-03 mg-b-20"></p>
+<nav class="contact-call-nav mg-b-20">
+  <a href="#" class="nav-msg" data-toggle="tooltip" title="Send Message"><i data-feather="message-square"></i></a>
+</nav><!-- contact-call-nav -->
