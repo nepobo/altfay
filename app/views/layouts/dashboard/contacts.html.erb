@@ -53,6 +53,8 @@
   >
 
     <%= render "dashboard/shared/header" %>
+    
+    <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
 
     <div class="contact-wrapper">
 
@@ -70,17 +72,17 @@
       <div class="contact-sidebar">
         <div class="contact-sidebar-header">
           <i data-feather="search"></i>
-          <div class="search-form">
+          <div class="search-form" id="search_bar">
             <input type="search" class="form-control" placeholder="Search contacts">
           </div>
-          <a href="#modalNewContact" class="btn btn-xs btn-icon btn-primary" data-toggle="modal">
-            <span data-toggle="tooltip" title="Add New Contact"><i data-feather="user-plus"></i></span>
-          </a><!-- contact-add -->
+          <%= link_to  "#", class: "btn btn-xs btn-icon btn-primary", data: {toggle: "modal", target: "#inviteModal"} do %>
+            <span data-toggle="tooltip" title="<%= t("invitation.invite_btn_title") %>"><i data-feather="user-plus"></i></span>
+          <% end %>
         </div><!-- contact-sidebar-header -->
         <div class="contact-sidebar-body">
           <div class="tab-content">
             <div id="tabContact" class="tab-pane fade active show">
-              <div class="pd-y-20 pd-x-10 contact-list">
+              <div class="pd-y-20 pd-x-10 contact-list" id="contactsList">
                 <%= yield :contacts_list %>
               </div><!-- contact-list -->
             </div><!-- tab-pane -->
@@ -92,6 +94,8 @@
         <div class="contact-content-header">
           <nav class="nav">
             <a href="#contactInformation" class="nav-link active" data-toggle="tab"><%= t("contact.contact_information") %></a>
+            <!--<a href="#chat" class="nav-link" data-toggle="tab">Chat</a>-->
+            <a href="#sharedFiles" class="nav-link" data-toggle="tab">Shared Files</a>
           </nav>
           <a href="" id="contactOptions" class="text-secondary mg-l-auto d-xl-none"><i data-feather="more-horizontal"></i></a>
         </div><!-- contact-content-header -->
@@ -100,6 +104,17 @@
           <div class="tab-content">
             <div id="contactInformation" class="tab-pane show active pd-20 pd-xl-25">
               <%= yield :contact_content_body %>
+            </div>
+            <div id="chat" class="tab-pane pd-20 pd-xl-25">
+              <div class="d-flex align-items-center justify-content-between mg-b-30">
+                <h6 class="tx-15 mg-b-0">Chat</h6>
+              </div>
+            </div>
+            <div id="sharedFiles" class="tab-pane pd-20 pd-xl-25">
+              <div class="d-flex align-items-center justify-content-between mg-b-30">
+                <h6 class="tx-15 mg-b-0">Files</h6>
+                <a href="#" class="btn btn-sm btn-white d-flex align-items-center">Share File</a>
+              </div>
             </div>
           </div><!-- tab-content -->
         </div><!-- contact-content-body -->
@@ -110,6 +125,7 @@
       </div><!-- contact-content -->
     </div>
     
+    <%= render "dashboard/users/contacts/invite_modal" %>
     <%= render "dashboard/shared/modals/become_tutor_modal" %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "dashboard/shared/modals/update_time_zone_modal" %>

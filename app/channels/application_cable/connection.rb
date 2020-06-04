@@ -7,7 +7,7 @@ module ApplicationCable
     def connect
       user = User.find_by(id: cookies.encrypted['_altfay_session']['user_id'])
 
-      reject_unauthorized_connection unless user
+      #reject_unauthorized_connection unless user
 
       self.current_user = user
     end

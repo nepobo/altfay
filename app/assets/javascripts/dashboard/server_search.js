@@ -14,11 +14,11 @@ $(document).on('turbolinks:load', function(){
      controller == "dashboard/users/groups/documents" && action == "index" ||
      controller == "dashboard/companies/subscriptions" && action == "index" || 
      controller == "dashboard/companies/employees" && action == "index" ||
-     controller == "dashboard/users/pupil_documents" && action == "index") {
+     controller == "dashboard/users/pupil_documents" && action == "index" ||
+     controller == "dashboard/users/contacts" && action == "index" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){
-
       // Retrieve the current search query
       var search_query = search_input.find(".form-control").val();
 

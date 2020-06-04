@@ -24,7 +24,7 @@ class Dashboard::InvitationsController < DashboardController
     else
       flash[:alert] = invitation_service.error_message 
     end   
-    redirect_back(fallback_location: dashboard_subscriptions_path)
+    redirect_back(fallback_location: dashboard_contacts_path)
   end
   
   def approve
@@ -33,12 +33,12 @@ class Dashboard::InvitationsController < DashboardController
     else
       flash[:alert] = I18n.t("invitation.approve_error")
     end
-    redirect_back(fallback_location: dashboard_tutors_path)
+    redirect_back(fallback_location: dashboard_contacts_path)
   end
   
   def refuse
     current_user.refuse_invitation(@invitation)
-    redirect_back(fallback_location: dashboard_tutors_path)
+    redirect_back(fallback_location: dashboard_contacts_path)
   end  
   
   protected

@@ -1,5 +1,5 @@
 class Dashboard::Users::ConversationsController < DashboardController
-  layout "dashboard/contacts"
+  layout "dashboard/chat"
     
   def index
   end

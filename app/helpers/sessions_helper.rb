@@ -24,7 +24,7 @@ module SessionsHelper
     url = if session[:return_to] && session[:return_to] != dashboard_root_url
       session[:return_to]
     else
-      dashboard_meetings_url
+      dashboard_contacts_url
     end
 
     session.delete :return_to if session[:return_to]
