@@ -1,6 +1,6 @@
 <% url = @meeting.new_record? ? dashboard_meetings_path : dashboard_meeting_path(@meeting) %>
 
-<%= form_for @meeting, as: :meeting, url: url, method: @meeting.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+<%= form_for @meeting, as: :meeting, url: url, remote: request.xhr?, method: @meeting.new_record? ? :post : :put, html: {class: "card", data: { modal: true }} do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <%= f.hidden_field :creator_id, value: current_user.id %>
@@ -8,7 +8,7 @@
         <div class="col-md-12">
           <%= f.label :name, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.text_field :name, class: "form-control #{form_is_invalid?(@meeting, :name)}", required: true, placeholder: true %>
+          <%= f.text_field :name, class: "form-control #{form_is_invalid?(@meeting, :name)}", required: false, placeholder: true %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:name).first %></div>
         </div>
       </div>

@@ -20,7 +20,7 @@
         <%= link_to main_app.details_dashboard_meeting_path(event), remote: true do %>
           <%= event.name %>
           <span class="fc-desc">
-            <%= truncate(event.description, 100) %>
+            <%= truncate(event.description, length: 100) %>
           </span>
         <% end %>
       </td>

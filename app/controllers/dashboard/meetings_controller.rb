@@ -4,6 +4,8 @@ class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
   include ApplicationHelper
   
+  respond_to :html, :json, :xlsx
+  
   #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
@@ -28,24 +30,26 @@ class Dashboard::MeetingsController < DashboardController
     @meeting = Meeting.new(access_mode: "public", send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
+    respond_modal_with @meeting
   end  
   
   def create
     @meeting = Meeting.new(meeting_params)
-    authorize @meeting, :create?
+    #authorize @meeting, :create?
     #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
 
-    if @meeting.save
+    #if @meeting.save
       #if room_params[:auto_join] == "1"
       #  start
       #else
-        flash[:success] = I18n.t("meeting.create_meeting_success")
-        redirect_to dashboard_meeting_path(@meeting)
+    #    flash[:success] = I18n.t("meeting.create_meeting_success")
+      #  redirect_to dashboard_meeting_path(@meeting)
       #end
-    else
-      flash.now[:alert] = I18n.t("meeting.create_meeting_error")
-      render :new
-    end
+    #else
+    #  flash.now[:alert] = I18n.t("meeting.create_meeting_error")
+      #render :new
+    #end
+    respond_modal_with @meeting, location: dashboard_meetings_path
   end
   
   def edit

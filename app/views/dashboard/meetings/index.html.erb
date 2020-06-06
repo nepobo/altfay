@@ -10,6 +10,7 @@
     <%= link_to "#", class: "btn btn-primary btn-sm", data: {toggle: "modal", target: "#modalMeetingForm"} do %>
       <i data-feather="plus"></i> <%= t("meeting.new_meeting_title") %>
     <% end %>
+    <%= link_to t("meeting.new_meeting_title"), new_dashboard_meeting_path, class: 'btn btn-primary btn-sm', data: { modal: true } %>
   <% end %>  
 <% end %>  
 
@@ -36,6 +37,6 @@
 </div><!-- modal -->
 
 <div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true">
-  <%= render partial: "meeting_form_modal", locals: { meeting: @meeting } %>
+  <%#= render partial: "meeting_form_modal", locals: { meeting: @meeting } %>
 </div><!-- modal -->
    
