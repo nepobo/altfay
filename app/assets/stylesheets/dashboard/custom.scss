@@ -45,6 +45,47 @@ form .iti {
   justify-content: center;
 }
 
+.simple-calendar {
+  .fc-day-grid-event {
+    background-color: #d9e8ff;
+    border-color:#0168fa;
+    color: #001737;
+    &:hover {
+      color: lighten(#001737, 30%);
+    }
+  }
+}
+
+.calendar-content-body {
+  .fc-list-item {
+    border-left-color: #0168fa !important;
+    .fc-list-item-time {
+      color: #0168fa !important; 
+      border-color: #0168fa !important;
+    }
+    .fc-list-item-title {
+      border-color: #0168fa !important;
+    }
+  }
+}
+
+#modalCalendarEvent {
+  .modal-header {
+    background-color: #0168fa;
+  }
+}
+
+form {
+  label.form-label {
+    font-weight: 500;
+  }
+}
+
+.form-control.date-time-input {
+  display: inline-block;
+  width: auto;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

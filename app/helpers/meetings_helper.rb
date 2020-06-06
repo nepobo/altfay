@@ -6,6 +6,7 @@ module MeetingsHelper
     stime = event.orig_start_time.present? ? event.orig_start_time : event.start_time
     return "" unless stime
     stime.strftime("%H:%M")
+    #I18n.l(stime, format: :short)
   end
   
   def event_link_title(event, user)

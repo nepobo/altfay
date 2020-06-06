@@ -3,7 +3,7 @@
 class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
   include ApplicationHelper
-
+  
   #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
@@ -18,6 +18,9 @@ class Dashboard::MeetingsController < DashboardController
     end_date = start.end_of_month
     @mode = params[:mode]
     @calendar_events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
+    
+    @meeting = Meeting.new(access_mode: "public", send_email: true)
+    @meeting.time_zone = current_user.time_zone
   end
   
   def new
@@ -75,6 +78,9 @@ class Dashboard::MeetingsController < DashboardController
       render :join
     end  
   end
+  
+  def details
+  end  
 
   def update
     if @meeting.update_attributes(meeting_params)

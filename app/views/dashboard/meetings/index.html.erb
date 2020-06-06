@@ -1,46 +1,41 @@
-<% content_for :top_menu do %>
-  <li class="nav-item">
-    <%= active_link_to dashboard_meetings_path, class: "nav-link", active: { mode: nil } do %>
-      <%= t("meeting.today") %>
-    <% end %>
-  </li>
-  <li class="nav-item">
-    <%= active_link_to dashboard_meetings_path(mode: 'week'), class: "nav-link", active: { mode: 'week' } do %>
-      <%= t("meeting.for_week") %>
-    <% end %>
-  </li>
-  <li class="nav-item">
-    <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "nav-link", active: { mode: 'month' } do %>
-      <%= t("meeting.for_month") %>
-    <% end %>
-  </li>
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min.css', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'dashforge_utils/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
 <% end %>
 
+<% content_for :page_title, t("meeting.meetings") %>
+
+<% if policy(Meeting).create? %>
+  <% content_for :page_actions do %>
+    <%= link_to "#", class: "btn btn-primary btn-sm", data: {toggle: "modal", target: "#modalMeetingForm"} do %>
+      <i data-feather="plus"></i> <%= t("meeting.new_meeting_title") %>
+    <% end %>
+  <% end %>  
+<% end %>  
+
 <div class="pb-5">
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-md-12 mt-4 mb-4 text-right">
-        <% if policy(Meeting).create? %>
-          <%= link_to t("meeting.new_meeting_title"), new_dashboard_meeting_path, class: "btn btn-primary btn-sm" %>
+  <div class="card">
+    <div class="card-body">
+      <div class="calendar-content-body fc fc-unthemed fc-ltr" id="calendar">
+        <% if @mode == "month" %>
+          <%= render "month_calendar", events: @calendar_events %>
+        <% else %>
+          <!--
+          <%# unless current_user.company_admin? && current_user.interface_admin? %>
+            <p><strong><%#= t("meeting.time_zone_warning_text_html", zone: ActiveSupport::TimeZone[current_user.time_zone], link: link_to(t("change"), dashboard_edit_user_path(current_user))) %></strong></p>
+          <%# end %>
+          -->
+          <%= render "today_calendar", events: @calendar_events %>
         <% end %>  
-      </div>  
-    </div>
-    <div class="card">
-      <div class="card-body">
-        <div class="meetings-table">
-          <% if @mode == "week" %>
-            <%= render "week_calendar", events: @calendar_events %>
-          <% elsif @mode == "month" %>
-            <%= render "month_calendar", events: @calendar_events %>
-          <% else %>
-            <% unless current_user.company_admin? && current_user.interface_admin? %>
-              <p><strong><%= t("meeting.time_zone_warning_text_html", zone: ActiveSupport::TimeZone[current_user.time_zone], link: link_to(t("change"), dashboard_edit_user_path(current_user))) %></strong></p>
-            <% end %>
-            <%= render "today_calendar", events: @calendar_events %>
-          <% end %>  
-        </div>
       </div>
-    </div> 
-  </div>
-</div>  
+    </div>
+  </div> 
+</div>
+
+<div class="modal calendar-modal-event fade effect-scale" id="modalCalendarEvent" role="dialog" aria-hidden="true">
+</div><!-- modal -->
+
+<div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true">
+  <%= render partial: "meeting_form_modal", locals: { meeting: @meeting } %>
+</div><!-- modal -->
    

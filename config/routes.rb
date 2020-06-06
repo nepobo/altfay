@@ -177,6 +177,7 @@ Rails.application.routes.draw do
           get 'logout'
           post 'notify', as: :notify
           get 'export_attendees', as: :export_attendees
+          get 'details', as: :details
         end
       end 
           

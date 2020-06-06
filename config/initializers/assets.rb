@@ -11,10 +11,10 @@ Rails.application.config.assets.version = '1.0'
 # Precompile additional assets.
 # application.js, application.css, and all non-JS/CSS in app/assets folder are already added.
 #Rails.application.config.assets.precompile += %w()
-Rails.application.config.assets.precompile += %w( dashboard.scss )
-Rails.application.config.assets.precompile += %w( dashboard.js )
-Rails.application.config.assets.precompile += %w( frontend.scss )
-Rails.application.config.assets.precompile += %w( frontend.js )
+Rails.application.config.assets.precompile += %w( dashboard.scss 
+                                                  frontend.scss )                                      
+Rails.application.config.assets.precompile += %w( dashboard.js 
+                                                  frontend.js )
 Rails.application.config.assets.precompile += %w( ckeditor/config.js )
 Rails.application.config.assets.precompile += %w( zadarma/style.css )
 Rails.application.config.assets.precompile += %w( zadarma/detectWebRTC.min.js )
@@ -26,9 +26,11 @@ Rails.application.config.assets.precompile += %w( dashforge/calendar-events.js
                                                   dashforge/dashforge.calendar.js 
                                                   dashforge/dashforge.chat.js 
                                                   dashforge/dashforge.contacts.js
+                                                  dashforge/calendar-events.js
                                                   dashforge/dashforge.filemgr.js )
 Rails.application.config.assets.precompile += %w( dashforge_utils/dashforge.calendar.css 
                                                   dashforge_utils/dashforge.chat.css 
                                                   dashforge_utils/dashforge.contacts.css
-                                                  dashforge_utils/dashforge.filemgr.css )                                            
+                                                  dashforge_utils/dashforge.filemgr.css
+                                                  libs/fullcalendar.min.css )                                            
                                                 

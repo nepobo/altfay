@@ -1,0 +1,61 @@
+<div class="modal-dialog modal-dialog-centered" role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h6 class="event-title"><%= meeting.name %></h6>
+      <nav class="nav nav-modal-event">
+        <a href="#" class="nav-link" data-dismiss="modal"><i data-feather="x"></i></a>
+      </nav>
+    </div><!-- modal-header -->
+    <div class="modal-body">
+      <div class="row row-sm">
+        <div class="col-sm-6">
+          <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.start_time") %></label>
+          <p>
+            <% if meeting.start_time.present? %>
+              <%= l(params[:date].try(:to_date) || meeting.start_time.to_date, format: :long) %>
+              , <%= meeting.start_time.strftime("%H:%M") %>
+              <%= ActiveSupport::TimeZone[current_user.time_zone] %>
+            <% end %>
+          </p>
+        </div>
+        <div class="col-sm-6">
+          <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.tutor") %></label>
+          <p>
+            <%= meeting.owner.full_name %>
+          </p>
+        </div><!-- col-6 -->
+      </div><!-- row -->
+      
+      <div class="row row-sm">
+        <div class="col-sm-6">
+          <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.access_mode.title") %></label>
+          <p>
+            <%= t("meeting.access_mode.#{meeting.access_mode}") %>
+          </p>
+        </div>
+        <div class="col-sm-6">
+          <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.recurring") %></label>
+          <p>
+            <%= meeting.schedule_rule_title %>
+          </p>
+        </div><!-- col-6 -->
+      </div><!-- row -->
+      
+      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= meeting.access_for_groups? ? t("meeting.groups") : t("meeting.participants") %></label>
+      <p class="event-desc tx-gray-900 mg-b-40">
+        <% if meeting.access_public? %>
+          <%= t("meeting.all_pupils") %> 
+        <% elsif meeting.access_for_groups? %>
+          <%= meeting.groups.map(&:name).join %>
+        <% else %>
+          <%= meeting.participants.map { |p| p.full_name }.join(', ') %>
+        <% end %> 
+      </p>
+      
+      <div class="modal-footer">
+        <%= link_to t("destroy"), dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-sm btn-danger" unless meeting.default?  %>
+        <%= link_to t("edit"), edit_dashboard_meeting_path(meeting), class: "btn btn-sm btn-primary" %>
+      </div>
+    </div><!-- modal-body -->
+  </div><!-- modal-content -->
+</div><!-- modal-dialog -->

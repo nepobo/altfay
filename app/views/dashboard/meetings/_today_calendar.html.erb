@@ -1,12 +1,29 @@
-<% today_events = events.select {|e| e.start_time.try(:to_date) == Date.current }.sort_by {|e| e.start_time } %>
-<% if today_events.any? %>
-  <ul class="list-group">
-    <% today_events.each do |event| %>
-      <li class="list-group-item">
-        <%= link_to raw(event_link_title(event, current_user)), main_app.dashboard_meeting_path(event, date: event.start_time.to_date) %>
-      </li>
-    <% end %>  
-  </ul>
-<% else %>
-  <%= t("meeting.no_meetings_today") %>  
+<%= SimpleCalendar::MeetingsListCalendar.new(self, {events: @calendar_events}).render do |day, events| %>
+  <% events.each do |event| %>
+    <tr class="fc-list-heading">
+      <td class="fc-widget-header" colspan="3">
+        <a class="fc-list-heading-main">
+          <%= t('date.abbr_day_names')[day.wday] %>
+          <span><%= day.day %></span>
+        </a>
+      </td>
+    </tr>
+    <tr class="fc-list-item">
+      <td class="fc-list-item-time fc-widget-content">
+        <%= event_time(event) %>
+      </td>
+      <td class="fc-list-item-marker fc-widget-content">
+        <span class="fc-event-dot" style="background-color:#dedafe"></span>
+      </td>
+      <td class="fc-list-item-title fc-widget-content">
+        <%#= link_to main_app.dashboard_meeting_path(event, date: event.start_time.to_date) %>
+        <%= link_to main_app.details_dashboard_meeting_path(event), remote: true do %>
+          <%= event.name %>
+          <span class="fc-desc">
+            <%= truncate(event.description, 100) %>
+          </span>
+        <% end %>
+      </td>
+    </tr>
+  <% end %> 
 <% end %>

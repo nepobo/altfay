@@ -256,15 +256,18 @@
   border-bottom: 1px solid rgba(72, 94, 144, 0.16);
   padding: 0 15px; }
 
-.calendar-content-body .fc-toolbar .fc-button-group button:first-child {
+.calendar-content-body .fc-toolbar .fc-a-group a:first-child,
+.calendar-content-body .fc-toolbar .fc-a-group a:first-child  {
   border-top-left-radius: 0.25rem;
   border-bottom-left-radius: 0.25rem; }
 
-.calendar-content-body .fc-toolbar .fc-button-group button:last-child {
+.calendar-content-body .fc-toolbar .fc-a-group a:last-child,
+.calendar-content-body .fc-toolbar .fc-a-group a:last-child {
   border-top-right-radius: 0.25rem;
   border-bottom-right-radius: 0.25rem; }
 
-.calendar-content-body .fc-toolbar button {
+.calendar-content-body .fc-toolbar a,
+.calendar-content-body .fc-toolbar a {
   height: 32px;
   background-color: #fff;
   background-image: none;
@@ -281,60 +284,60 @@
   border-radius: 0;
   transition: all 0.2s ease-in-out; }
   @media (prefers-reduced-motion: reduce) {
-    .calendar-content-body .fc-toolbar button {
+    .calendar-content-body .fc-toolbar a {
       transition: none; } }
-  .calendar-content-body .fc-toolbar button:hover, .calendar-content-body .fc-toolbar button:focus {
+  .calendar-content-body .fc-toolbar a:hover, .calendar-content-body .fc-toolbar a:focus {
     border-color: #8392a5;
     color: #1b2e4b;
     position: relative;
     z-index: 5; }
-  .calendar-content-body .fc-toolbar button:active {
+  .calendar-content-body .fc-toolbar a:active {
     background-color: #f5f6fa; }
-  .calendar-content-body .fc-toolbar button.fc-prev-button, .calendar-content-body .fc-toolbar button.fc-next-button {
+  .calendar-content-body .fc-toolbar a.fc-prev-a, .calendar-content-body .fc-toolbar a.fc-next-a {
     padding: 0;
     width: 34px;
     justify-content: center; }
-    .calendar-content-body .fc-toolbar button.fc-prev-button span, .calendar-content-body .fc-toolbar button.fc-next-button span {
+    .calendar-content-body .fc-toolbar a.fc-prev-a span, .calendar-content-body .fc-toolbar a.fc-next-a span {
       margin: 0; }
-  .calendar-content-body .fc-toolbar button.fc-state-active {
+  .calendar-content-body .fc-toolbar a.fc-state-active {
     background-color: #f5f6fa;
     border-color: #c0ccda;
     color: #1b2e4b; }
-  .calendar-content-body .fc-toolbar button.fc-today-button {
+  .calendar-content-body .fc-toolbar a.fc-today-a {
     border-radius: 0.25rem;
     color: rgba(27, 46, 75, 0.7);
     background-color: #fff;
     display: none; }
     @media (min-width: 768px) {
-      .calendar-content-body .fc-toolbar button.fc-today-button {
+      .calendar-content-body .fc-toolbar a.fc-today-a {
         display: block; } }
-    .calendar-content-body .fc-toolbar button.fc-today-button:hover, .calendar-content-body .fc-toolbar button.fc-today-button:focus {
+    .calendar-content-body .fc-toolbar a.fc-today-a:hover, .calendar-content-body .fc-toolbar a.fc-today-a:focus {
       border-color: #8392a5;
       color: #1b2e4b; }
-    .calendar-content-body .fc-toolbar button.fc-today-button:active {
+    .calendar-content-body .fc-toolbar a.fc-today-a:active {
       background-color: #f5f6fa; }
-    .calendar-content-body .fc-toolbar button.fc-today-button.fc-state-disabled {
+    .calendar-content-body .fc-toolbar a.fc-today-a.fc-state-disabled {
       border-color: rgba(72, 94, 144, 0.16);
       background-color: #f5f6fa;
       color: #8392a5;
       font-weight: 400;
       cursor: default; }
   @media (max-width: 575px) {
-    .calendar-content-body .fc-toolbar button.fc-prev-button, .calendar-content-body .fc-toolbar button.fc-next-button {
+    .calendar-content-body .fc-toolbar a.fc-prev-a, .calendar-content-body .fc-toolbar a.fc-next-a {
       width: 32px;
       height: 32px; }
-    .calendar-content-body .fc-toolbar button.fc-today-button {
+    .calendar-content-body .fc-toolbar a.fc-today-a {
       height: 32px;
       padding-left: 10px;
       padding-right: 10px;
       font-size: 11px; }
-    .calendar-content-body .fc-toolbar button.fc-month-button, .calendar-content-body .fc-toolbar button.fc-agendaWeek-button, .calendar-content-body .fc-toolbar button.fc-agendaDay-button, .calendar-content-body .fc-toolbar button.fc-listWeek-button, .calendar-content-body .fc-toolbar button.fc-listMonth-button {
+    .calendar-content-body .fc-toolbar a.fc-month-a, .calendar-content-body .fc-toolbar a.fc-agendaWeek-a, .calendar-content-body .fc-toolbar a.fc-agendaDay-a, .calendar-content-body .fc-toolbar a.fc-listWeek-a, .calendar-content-body .fc-toolbar a.fc-listMonth-a {
       text-indent: -9999px;
       width: 32px;
       height: 32px;
       position: relative;
       color: transparent; }
-      .calendar-content-body .fc-toolbar button.fc-month-button::before, .calendar-content-body .fc-toolbar button.fc-agendaWeek-button::before, .calendar-content-body .fc-toolbar button.fc-agendaDay-button::before, .calendar-content-body .fc-toolbar button.fc-listWeek-button::before, .calendar-content-body .fc-toolbar button.fc-listMonth-button::before {
+      .calendar-content-body .fc-toolbar a.fc-month-a::before, .calendar-content-body .fc-toolbar a.fc-agendaWeek-a::before, .calendar-content-body .fc-toolbar a.fc-agendaDay-a::before, .calendar-content-body .fc-toolbar a.fc-listWeek-a::before, .calendar-content-body .fc-toolbar a.fc-listMonth-a::before {
         position: absolute;
         top: 6px;
         left: 10px;
@@ -344,13 +347,13 @@
         font-size: 12px;
         font-weight: 700;
         color: #1b2e4b; }
-    .calendar-content-body .fc-toolbar button.fc-month-button::before {
+    .calendar-content-body .fc-toolbar a.fc-month-a::before {
       content: 'M'; }
-    .calendar-content-body .fc-toolbar button.fc-agendaWeek-button::before {
+    .calendar-content-body .fc-toolbar a.fc-agendaWeek-a::before {
       content: 'W'; }
-    .calendar-content-body .fc-toolbar button.fc-agendaDay-button::before {
+    .calendar-content-body .fc-toolbar a.fc-agendaDay-a::before {
       content: 'D'; }
-    .calendar-content-body .fc-toolbar button.fc-listWeek-button::before, .calendar-content-body .fc-toolbar button.fc-listMonth-button::before {
+    .calendar-content-body .fc-toolbar a.fc-listWeek-a::before, .calendar-content-body .fc-toolbar a.fc-listMonth-a::before {
       content: 'L';
       left: 11px; } }
 

@@ -6,17 +6,17 @@ $(function(){
   $('[data-toggle="tooltip"]').tooltip()
 
   // Sidebar calendar
-  $('#calendarInline').datepicker({
-    showOtherMonths: true,
-    selectOtherMonths: true,
-    beforeShowDay: function(date) {
+  //$('#calendarInline').datepicker({
+  //  showOtherMonths: true,
+  //  selectOtherMonths: true,
+  //  beforeShowDay: function(date) {
 
       // add leading zero to single digit date
-      var day = date.getDate();
-      console.log(day);
-      return [true, (day < 10 ? 'zero' : '')];
-    }
-  });
+  //    var day = date.getDate();
+  //    console.log(day);
+  //    return [true, (day < 10 ? 'zero' : '')];
+  //  }
+  //});
 
   // Initialize fullCalendar
   $('#calendar').fullCalendar({
