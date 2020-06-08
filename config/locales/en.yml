@@ -665,6 +665,8 @@ en:
     today: Today
     for_week: Week
     for_month: Month
+    list: List
+    calendar: Calendar
     no_meetings_today: You don't have meetings today
     link: Meeting link
     meetings: Meetings
@@ -684,6 +686,7 @@ en:
     create_meeting_error: Unable to create meeting
     update_meeting_success: Meeting has been successfully updated
     update_meeting_error: Unable to update meeting
+    destroy_meeting_error: Unable to delete meeting
     edit_meeting_title: Change meeting settings
     you_dont_have_access: You don't have access to this meeting
     notifications_were_successfully_sent: Notifications have been successfully sent

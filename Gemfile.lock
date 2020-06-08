@@ -797,6 +797,7 @@ DEPENDENCIES
   refinerycms-page-images (~> 4.0.0)!
   refinerycms-wymeditor (~> 2.0, >= 2.0.0)!
   remote_syslog_logger
+  responders
   rolify
   rollbar
   rspec-rails (~> 3.7)

@@ -669,6 +669,8 @@ ru:
     today: Сегодня
     for_week: Неделя
     for_month: Месяц
+    list: Список
+    calendar: Календарь
     no_meetings_today: У вас нет конференций сегодня
     link: Ссылка на конференцию
     meetings: Конференции
@@ -688,6 +690,7 @@ ru:
     create_meeting_error: Проблемы при создании конференции
     update_meeting_success: Конференция успешно изменена
     update_meeting_error: При изменении конференции произошла ошибка
+    destroy_meeting_error: При удалении конференции произошла ошибка
     edit_meeting_title: Изменить настройки конференции
     you_dont_have_access: Конференция не доступна
     notifications_were_successfully_sent: Уведомления были успешно отправлены

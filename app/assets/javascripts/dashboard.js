@@ -11,8 +11,9 @@
 // about supported directives.
 //
 //= require turbolinks
+//= require rails-ujs
 //= require jquery
-//= require jquery_ujs
+// require jquery_ujs
 //= require lib/bootstrap.bundle.min
 //= require lib/feather.min
 //= require lib/perfect-scrollbar.min
@@ -35,9 +36,9 @@
 //= require helpers
 //= require_tree ./dashboard
 
-$(document).on('turbolinks:load', function(){
-   $.rails.refreshCSRFTokens();
-});
+//$(document).on('turbolinks:load', function(){
+//   $.rails.refreshCSRFTokens();
+//});
 
 function setIntervalWithTurbolinks(intervalFunction, milliseconds) {
   var interval = setInterval(intervalFunction, milliseconds);

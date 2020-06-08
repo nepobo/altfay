@@ -12,10 +12,10 @@
   <div class="fc-right">
     <div class="fc-button-group">
       <%= active_link_to dashboard_meetings_path, class: "fc-month-button fc-button fc-state-default fc-corner-left", active: { mode: nil }, class_active: "fc-state-active" do %>
-        <%= t("meeting.today") %>
+        <%= t("meeting.list") %>
       <% end %>
       <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "fc-listWeek-button fc-button fc-state-default fc-corner-right", active: { mode: 'month' }, class_active: "fc-state-active" do %>
-        <%= t("meeting.for_month") %>
+        <%= t("meeting.calendar") %>
       <% end %>
     </div>
   </div>

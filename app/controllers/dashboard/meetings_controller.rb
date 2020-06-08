@@ -35,24 +35,18 @@ class Dashboard::MeetingsController < DashboardController
   
   def create
     @meeting = Meeting.new(meeting_params)
-    #authorize @meeting, :create?
-    #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
+    authorize @meeting, :create?
 
-    #if @meeting.save
-      #if room_params[:auto_join] == "1"
-      #  start
-      #else
-    #    flash[:success] = I18n.t("meeting.create_meeting_success")
-      #  redirect_to dashboard_meeting_path(@meeting)
-      #end
-    #else
-    #  flash.now[:alert] = I18n.t("meeting.create_meeting_error")
-      #render :new
-    #end
+    if @meeting.save
+      flash[:success] = I18n.t("meeting.create_meeting_success")
+    else
+      flash.now[:alert] = I18n.t("meeting.create_meeting_error")
+    end
     respond_modal_with @meeting, location: dashboard_meetings_path
   end
   
   def edit
+    respond_modal_with @meeting
   end 
 
   def show
@@ -89,11 +83,10 @@ class Dashboard::MeetingsController < DashboardController
   def update
     if @meeting.update_attributes(meeting_params)
       flash[:success] = I18n.t("meeting.update_meeting_success")
-      redirect_to dashboard_meeting_path(@meeting)
     else
       flash.now[:alert] = I18n.t("meeting.update_meeting_error")
-      render :edit 
     end
+    respond_modal_with @meeting, location: dashboard_meetings_path
   end
   
   def rename_recording
@@ -152,6 +145,9 @@ class Dashboard::MeetingsController < DashboardController
 
   def destroy
     @meeting.destroy if @meeting.can_managed_by?(current_user)
+  rescue => exception
+    flash[:alert] = I18n.t("meeting.destroy_meeting_error")
+  ensure 
     redirect_to dashboard_meetings_path
   end
 

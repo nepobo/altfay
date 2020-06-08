@@ -52,10 +52,20 @@
         <% end %> 
       </p>
       
-      <div class="modal-footer">
-        <%= link_to t("destroy"), dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-sm btn-danger" unless meeting.default?  %>
-        <%= link_to t("edit"), edit_dashboard_meeting_path(meeting), class: "btn btn-sm btn-primary" %>
-      </div>
+      <% if meeting.description %>
+        <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.description") %></label>
+        <p class="event-desc tx-gray-900 mg-b-40">
+          <%= truncate(meeting.description, length: 200) %>
+        </p>
+      <% end %>  
+      
+      <% if meeting.owned_by?(current_user) %>
+        <div class="modal-footer">
+          <%= link_to t("destroy"), dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-sm btn-danger" unless meeting.default?  %>
+          <%= link_to t("edit"), edit_dashboard_meeting_path(meeting), class: "btn btn-sm btn-primary", data: { modal: true } %>
+        </div>
+      <% else %>
+      <% end %>  
     </div><!-- modal-body -->
   </div><!-- modal-content -->
 </div><!-- modal-dialog -->

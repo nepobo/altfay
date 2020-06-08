@@ -75,6 +75,7 @@ gem 'bootstrap4-datetime-picker-rails'
 gem 'recurring_select'
 gem 'loaf'
 gem 'filesize', '~> 0.2.0'
+gem 'responders'
 
 gem 'browser-timezone-rails'
 
