@@ -83,7 +83,8 @@ class Meeting < ApplicationRecord
       minutes = start_time.min
       stime = date + hour.hours + minutes.minutes
       Meeting.new(id: id, uid: uid, name: name, start_time: stime, 
-                  orig_start_time: start_time, user_id: user_id)
+                  orig_start_time: start_time, user_id: user_id, 
+                  description: description)
     end   
   end
     

@@ -1,11 +1,13 @@
 <%= render 'dashboard/shared/meeting_event' do %>
   <div class="row">
-    <div class="col-9">
-      <h3><%= t("meeting.wait.message") %></h3>
-      <h4 class="text-muted"><%= t("meeting.wait.auto") %></h4>
+    <div class="col-12 text-center">
+      <div><%= t("meeting.wait.message") %></div>
+      <div class="text-muted"><%= t("meeting.wait.auto") %></div>
     </div>
-    <div class="col-3">
-      <div class="loader align-bottom mt-3"></div>
+    <div class="col-12 text-center">
+      <div class="spinner-border text-primary mg-t-40" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
     </div>
   </div>
 <% end %>

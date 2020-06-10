@@ -67,6 +67,18 @@ form .iti {
       border-color: #0168fa !important;
     }
   }
+  .fc-list-item-title {
+     a.dropdown-item, button.dropdown-item {
+       font-size: 14px;
+       width: auto;
+       font-weight: 400 !important;
+       padding: 6px 15px;
+       height: auto;
+       &:hover {
+         text-decoration: none;
+       }   
+     }
+  }
 }
 
 #modalCalendarEvent {
@@ -86,8 +98,21 @@ form {
   width: auto;
 }
 
+.d-block {
+  display: block;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
   }
-}  
+}
+
+@media (min-width: 576px) {
+  .fc-list-item-title {
+    a.dropdown-item {
+      font-size: 14px !important;
+      font-weight: 400;
+    }
+  }
+}

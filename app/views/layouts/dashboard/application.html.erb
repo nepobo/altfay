@@ -55,25 +55,27 @@
     
     <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
     
-    <div class="content content-fixed bd-b">
-      <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
-        <div class="d-sm-flex align-items-center justify-content-between">
-          <div>
-            <%= render "dashboard/shared/breadcrumbs" %>
-            <h4 class="mg-b-0"><%= yield :page_title %></h4>
+    <% if content_for(:page_title) || content_for(:page_actions) %> 
+      <div class="content content-fixed bd-b">
+        <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
+          <div class="d-sm-flex align-items-center justify-content-between">
+            <div>
+              <%= render "dashboard/shared/breadcrumbs" %>
+              <h4 class="mg-b-0"><%= yield :page_title %></h4>
+            </div>
+            <div class="search-form mg-t-20 mg-sm-t-0">
+              <%= yield :page_actions %>
+            </div>
+            <!-- 
+            <div class="search-form mg-t-20 mg-sm-t-0">
+              <input type="search" class="form-control" placeholder="Search posts">
+              <button class="btn" type="button"><i data-feather="search"></i></button>
+            </div>
+            -->
           </div>
-          <div class="search-form mg-t-20 mg-sm-t-0">
-            <%= yield :page_actions %>
-          </div>
-          <!-- 
-          <div class="search-form mg-t-20 mg-sm-t-0">
-            <input type="search" class="form-control" placeholder="Search posts">
-            <button class="btn" type="button"><i data-feather="search"></i></button>
-          </div>
-          -->
-        </div>
-      </div><!-- container -->
-    </div><!-- content -->
+        </div><!-- container -->
+      </div><!-- content -->
+    <% end %>  
 
     <div class="content">
       <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">

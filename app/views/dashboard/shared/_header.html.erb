@@ -29,6 +29,13 @@
           <i data-feather="book-open"></i> <%= t("header.dropdown.personal_page.title") %>
         <% end %>
       <% end %>
+      <% if current_user.show_become_tutor_link? %>
+        <li class="nav-item">
+          <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+ 		        <%= t("potential_tutor.become_tutor") %>
+ 		     <% end %> 
+        </li>    
+      <% end %>
     </ul>
   </div><!-- navbar-menu-wrapper -->
   <div class="navbar-right">

@@ -26,45 +26,49 @@
         </div><!-- col-6 -->
       </div><!-- row -->
       
-      <div class="row row-sm">
-        <div class="col-sm-6">
-          <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.access_mode.title") %></label>
-          <p>
-            <%= t("meeting.access_mode.#{meeting.access_mode}") %>
-          </p>
-        </div>
-        <div class="col-sm-6">
-          <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.recurring") %></label>
-          <p>
-            <%= meeting.schedule_rule_title %>
-          </p>
-        </div><!-- col-6 -->
-      </div><!-- row -->
-      
-      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= meeting.access_for_groups? ? t("meeting.groups") : t("meeting.participants") %></label>
-      <p class="event-desc tx-gray-900 mg-b-40">
-        <% if meeting.access_public? %>
-          <%= t("meeting.all_pupils") %> 
-        <% elsif meeting.access_for_groups? %>
-          <%= meeting.groups.map(&:name).join %>
-        <% else %>
-          <%= meeting.participants.map { |p| p.full_name }.join(', ') %>
-        <% end %> 
-      </p>
+      <% if meeting.owned_by?(current_user) %>
+        <div class="row row-sm">
+          <div class="col-sm-6">
+            <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.access_mode.title") %></label>
+            <p>
+              <%= t("meeting.access_mode.#{meeting.access_mode}") %>
+            </p>
+          </div>
+          <div class="col-sm-6">
+            <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.recurring") %></label>
+            <p>
+              <%= meeting.schedule_rule_title %>
+            </p>
+          </div><!-- col-6 -->
+        </div><!-- row -->
+        
+        <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= meeting.access_for_groups? ? t("meeting.groups") : t("meeting.participants") %></label>
+        <p class="event-desc tx-gray-900 mg-b-40">
+          <% if meeting.access_public? %>
+            <%= t("meeting.all_pupils") %> 
+          <% elsif meeting.access_for_groups? %>
+            <%= meeting.groups.map(&:name).join %>
+          <% else %>
+            <%= meeting.participants.map { |p| p.full_name }.join(', ') %>
+          <% end %> 
+        </p>
+      <% end %>  
       
       <% if meeting.description %>
         <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.description") %></label>
         <p class="event-desc tx-gray-900 mg-b-40">
-          <%= truncate(meeting.description, length: 200) %>
+          <%= truncate(strip_tags(meeting.description), length: 200) %>
         </p>
-      <% end %>  
-      
+      <% end %>
+            
       <% if meeting.owned_by?(current_user) %>
-        <div class="modal-footer">
-          <%= link_to t("destroy"), dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-sm btn-danger" unless meeting.default?  %>
-          <%= link_to t("edit"), edit_dashboard_meeting_path(meeting), class: "btn btn-sm btn-primary", data: { modal: true } %>
-        </div>
+        <%= button_to start_dashboard_meeting_path(meeting), class: "btn btn-primary btn-block" do %>
+          <i class="fas fa-play"></i> <%= t("start") %>
+        <% end %>
       <% else %>
+        <%= button_to join_dashboard_meeting_path(meeting), class: "btn btn-primary btn-block" do %>
+          <i class="fas fa-sign-in-alt"></i> <%= t("join") %>
+        <% end %>  
       <% end %>  
     </div><!-- modal-body -->
   </div><!-- modal-content -->
