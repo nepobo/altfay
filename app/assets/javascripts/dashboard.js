@@ -67,8 +67,8 @@ $(function() {
     const url = xhr.getResponseHeader('Location');
     if (url) {
       // Redirect to url
-      //window.location = url;
-      Turbolinks.visit(url);
+      window.location = url;
+      //Turbolinks.visit(url);
     } else {
       // Remove old modal backdrop
       $('.modal-backdrop').remove();
