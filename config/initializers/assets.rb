@@ -13,7 +13,8 @@ Rails.application.config.assets.version = '1.0'
 #Rails.application.config.assets.precompile += %w()
 Rails.application.config.assets.precompile += %w( dashboard.scss 
                                                   frontend.scss )                                      
-Rails.application.config.assets.precompile += %w( dashboard.js 
+Rails.application.config.assets.precompile += %w( dashboard.js
+                                                  dashboard_modal.js  
                                                   frontend.js )
 Rails.application.config.assets.precompile += %w( ckeditor/config.js )
 Rails.application.config.assets.precompile += %w( zadarma/style.css )

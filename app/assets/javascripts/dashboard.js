@@ -57,7 +57,7 @@ $(function() {
     // Load modal dialog from server
     $.get(
       location,
-      data => { $(modal_holder_selector).html(data).find(modal_selector).modal() }
+      data => { $(modal_holder_selector).html(data).find(modal_selector).modal(); }
     );
     return false;
   });
@@ -67,7 +67,8 @@ $(function() {
     const url = xhr.getResponseHeader('Location');
     if (url) {
       // Redirect to url
-      window.location = url;
+      //window.location = url;
+      Turbolinks.visit(url);
     } else {
       // Remove old modal backdrop
       $('.modal-backdrop').remove();
