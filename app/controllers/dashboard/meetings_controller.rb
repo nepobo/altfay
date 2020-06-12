@@ -40,7 +40,7 @@ class Dashboard::MeetingsController < DashboardController
     if @meeting.save
       flash[:success] = I18n.t("meeting.create_meeting_success")
     else
-      flash.now[:alert] = I18n.t("meeting.create_meeting_error")
+      flash[:alert] = I18n.t("meeting.create_meeting_error")
     end
     respond_modal_with @meeting, location: dashboard_meetings_path
   end

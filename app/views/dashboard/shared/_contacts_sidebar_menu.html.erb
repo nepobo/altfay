@@ -1,0 +1,9 @@
+<%= active_link_to dashboard_contacts_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
+  <i data-feather="user"></i>
+<% end %>
+<%= active_link_to dashboard_groups_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
+  <i data-feather="users"></i>
+<% end %>
+<%= active_link_to dashboard_conversations_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("chat.chat")} do %>
+  <i data-feather="message-square"></i>
+<% end %>

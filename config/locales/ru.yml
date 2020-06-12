@@ -758,9 +758,13 @@ ru:
     destroy_group_success: Группа успешно удалена
     destroy_group_error: При удалении группы произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить группу?
+    search_groups: Поиск
+    details: Детали
     name: Название
     description: Описание
     main_settings: Параметры
+  chat:
+    chat: Чат  
   group_member:
     members: Участники
     name: Имя
@@ -815,12 +819,14 @@ ru:
       subtitle: ""
     no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены
   contact: 
+    contacts: Контакты
     firstname: Имя
     middlename: Отчество
     lastname: Фамилия
     mobile_phone: Номер телефона
     email: Email
     contact_information: Информация о контакте
+    search_contacts: Поиск
   subscription:
     title: Подписчики
     menu_title: Подписки

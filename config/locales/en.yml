@@ -754,9 +754,13 @@ en:
     destroy_group_success: Group has been successfully deleted
     destroy_group_error: Unable to delete a group
     destroy_confirm_text: Are you sure you want to delete this group?
+    search_groups: Search groups
+    details: Details
     name: Name
     description: Description
     main_settings: Settings
+  chat:
+    chat: Chat  
   group_member:
     members: Members
     name: Name
@@ -811,12 +815,14 @@ en:
       subtitle: Please, come back soon.
     no_tutors_for_occupation: Oops..There are no available trainers in this occupation
   contact: 
+    contacts: Contacts
     firstname: Firstname
     middlename: Middlename
     lastname: Lastname 
     mobile_phone: Mobile phone
     email: Email
     contact_information: Contact Information 
+    search_contacts: Search contacts
   subscription:
     title: Subscribers
     menu_title: Subscriptions

@@ -1,16 +1,3 @@
-<% breadcrumb @group.name, edit_dashboard_group_path(@group) %>
+<%= content_for :title, t("group.edit_group_title") %>
 
-<div class="my-3 my-md-5">
-  <div class="container-fluid">
-    <div class="page-header">
-      <h1 class="page-title">
-        <%= t("group.edit_group_title") %>
-      </h1>
-    </div>
-    <div class="row">
-      <div class="col-md-12 mt-3">
-        <%= render 'form', group: @group %>
-      </div>
-    </div>    
-  </div>  
-</div>
+<%= render 'form', group: @group %>

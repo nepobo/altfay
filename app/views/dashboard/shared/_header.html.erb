@@ -15,7 +15,7 @@
     </div><!-- navbar-menu-header -->
     <ul class="nav navbar-menu">
       <li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none">Main Navigation</li>
-      <%= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <%= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
         <i data-feather="users"></i> <%= t("frontend.top_menu.contacts") %>
       <% end %>
       <%= active_link_to dashboard_files_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item' do %>

@@ -1,15 +1,11 @@
 class Dashboard::Users::Groups::MembersController < DashboardController
   before_action :find_group
-  #breadcrumb I18n.t("group.groups"), :dashboard_groups_path
-  #breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 
-  #           -> { dashboard_group_path(@group) }
        
   def index
     @members = @group.members
     @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
     @members = @members.ordered  
     @applicants = @group.applicants
-    @members = @members.page(params[:page]).per(10)
   end
   
   def bulk_create

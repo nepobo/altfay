@@ -1,23 +1,11 @@
-<div class="documents pb-5">
-  <div class="container-fluid pt-6">
+<% content_for :groups_list do %>
+  <%= render "list", groups: @groups %>
+<% end %>
 
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("group.groups"), search: true %>
-    <div class="row">
-      <div class="col-md-12 text-right mb-3">
-        <%= link_to t("group.new_group_title"), new_dashboard_group_path, class: "btn btn-primary btn-sm" %>
-      </div>  
-    </div>  
-    <div class="row">
-      <div class="col-12">
-        <div class="card" id="groups">
-          <%= render "list", groups: @groups %>        
-        </div>  
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 text-center">
-        <%= paginate @groups %>
-      </div>  
-    </div> 
-  </div>
-</div>
+<% content_for :group_content do %>
+  <%= render "group_details", group: @group %>
+<% end %>
+
+<% content_for :group_details_sidebar do %>
+  <%= render "group_details_sidebar", group: @group %>
+<% end %>
