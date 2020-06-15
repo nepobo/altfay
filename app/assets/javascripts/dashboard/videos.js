@@ -53,6 +53,20 @@ $(document).on('turbolinks:load', function(){
       .done(function(data) {
       })
     }); 
+    
+    $("form#videoFiltersForm input#search").on("keyup", function(e) {
+      $.ajax({
+        url: $(this).closest("form").attr("action"),
+        type: 'GET',
+        data: $(this).closest("form").serialize(),
+        dataType: 'script',
+        headers: {
+          'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+        }
+      })
+      .done(function(data) {
+      })
+    });
   }
     
     
