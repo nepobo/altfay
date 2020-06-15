@@ -1,0 +1,6 @@
+$("nav#groupMenu .nav-link").removeClass("active");
+$("#groupVideosLink").addClass("active");
+
+$("#groupContent").html("<%= j render(partial: 'list', locals: {videos: @group_videos, categories: @group_categories, group: @group}) %>");
+
+feather.replace();

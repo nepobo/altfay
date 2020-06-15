@@ -1,1 +1,6 @@
+$("nav#groupMenu .nav-link").removeClass("active");
+$("#groupMembersLink").addClass("active");
+
 $("#groupContent").html("<%= j render(partial: 'list', locals: {members: @members, group: @group}) %>");
+
+feather.replace();

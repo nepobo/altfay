@@ -87,19 +87,8 @@
 
       <div class="contact-content">
         <div class="contact-content-header">
-          <nav class="nav">
-            <%= active_link_to dashboard_group_path(@group), class: "nav-link", active: :exact, remote: true do %>
-              <%= t("group.main_settings") %>
-            <% end %>
-            <%= active_link_to dashboard_group_members_path(@group), class: "nav-link", data: {turbolinks: false}, remote: true do %>
-              <%= t("group_member.members") %>
-            <% end %>
-            <%= active_link_to dashboard_group_documents_path(@group), class: "nav-link", data: {turbolinks: false}, remote: true do %>
-              <%= t("group_content.documents") %>
-            <% end %>
-            <%= active_link_to dashboard_group_videos_path(@group), class: "nav-link", data: {turbolinks: false}, remote: true do %>
-              <%= t("group_content.videos") %>
-            <% end %>
+          <nav class="nav" id="groupMenu">
+            <%= render "dashboard/users/groups/menu", group: @group %>
           </nav>
           <a href="" id="contactOptions" class="text-secondary mg-l-auto d-xl-none"><i data-feather="more-horizontal"></i></a>
         </div><!-- contact-content-header -->

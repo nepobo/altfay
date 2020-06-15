@@ -1,6 +1,7 @@
-<% if @group %>
+<% if @group %>  
   $("#groupContent").html("<%= j render(partial: 'group_details', locals: {group: @group}) %>");
   $("#groupDetailsSidebar").html("<%= j render(partial: 'group_details_sidebar', locals: {group: @group}) %>");
+  $("#groupMenu").html("<%= j render(partial: 'dashboard/users/groups/menu', locals: {group: @group}) %>")
   
   $('.contact-list .media').removeClass('active');
   $("*[data-groupid='<%= @group.id %>']").addClass('active');
