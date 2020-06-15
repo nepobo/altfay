@@ -9,10 +9,12 @@ class Dashboard::Users::VideosController < DashboardController
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
     @category = current_user.video_categories.find_by_id params[:video_category_id]
     @categories = current_user.video_categories
+    per_page = params[:per_page].present? ? params[:per_page].to_i : 12
+    @search = params[:search]
     @videos = if params[:video_category_id].present? 
       base_scope.ordered
     else 
-      base_scope.ordered.page(params[:page]).per(12) 
+      base_scope.ordered.page(params[:page]).per(per_page) 
     end  
   end
   

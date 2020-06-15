@@ -4,26 +4,57 @@ $(document).on('turbolinks:load', function(){
   var action = $("body").data('action');
   
   if ( controller == "dashboard/users/videos" && action == "index" ) {
-    $("#videoCategoryFilter select#video_category_id").on("change", function(e) {
-      var form = this.closest("form");
-      var category = this.value;
+    //$("#videoCategoryFilter select#video_category_id").on("change", function(e) {
+    //  this.closest("form").submit();
+      //var form = this.closest("form");
+      //$.ajax({
+      //  url: $("form").attr("action"),
+      //  type: 'GET',
+      //  data: form.serialize(),
+      //  dataType: 'script',
+      //  headers: {
+      //    'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+      //  }
+      //})
+      //.done(function(data) { 
+      //  searchForm = $("#search_bar input[type='text']");
+      //  if (searchForm) {
+      //    searchForm.val("");
+      //  }
+      //})
+    //});
+    
+    //$("select#per_page").on("change", function(e) {
+    //  this.closest("form").submit();
+      //var form = this.closest("form");
+      //$.ajax({
+      //  url: $(form).attr("action"),
+      //  type: 'GET',
+      //  data: $(form).serialize(),
+      //  dataType: 'script',
+      //  headers: {
+      //    'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+      //  }
+      //})
+      //.done(function(data) {
+      //})
+    //});
+    
+    $("form#videoFiltersForm").on("change", function(e) {
       $.ajax({
-        url: $("form").attr("action"),
+        url: $(this).attr("action"),
         type: 'GET',
-        data: {category: category},
+        data: $(this).serialize(),
         dataType: 'script',
         headers: {
           'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
         }
       })
-      .done(function(data) { 
-        searchForm = $("#search_bar input[type='text']");
-        if (searchForm) {
-          searchForm.val("");
-        }
+      .done(function(data) {
       })
-    })  
-  }  
+    }); 
+  }
+    
     
   if ( ( controller == "dashboard/users/videos" || 
          controller == "dashboard/users/time_stamps" || 
@@ -38,7 +69,6 @@ $(document).on('turbolinks:load', function(){
   
   if ((controller == "dashboard/users/pupil_videos" || controller == "dashboard/users/videos") && action == "show") {
     $("#videoTimeLineSelect").on("change", function(e) {
-      console.log("sdsd")
       this.closest("form").submit();
     })  
   };
