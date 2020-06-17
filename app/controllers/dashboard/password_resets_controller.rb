@@ -8,7 +8,6 @@ class Dashboard::PasswordResetsController < DashboardController
   layout "login"
 
   def index
-    flash[:alert] = "testing toastr flash messages"
     redirect_to new_dashboard_password_reset_path
   end
 

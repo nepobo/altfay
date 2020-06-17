@@ -1,0 +1,6 @@
+<%= link_to edit_dashboard_group_path(group), class: "nav-link", data: { modal: true } do %>
+  <i data-feather="edit"></i> <%= t("edit") %>
+<% end %> 
+<%= link_to dashboard_group_path(group), method: :delete, data: { confirm: t("group.destroy_confirm_text") }, class: "nav-link" do %>
+  <i data-feather="trash"></i> <%= t("destroy") %>
+<% end %>

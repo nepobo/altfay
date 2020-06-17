@@ -1,13 +1,9 @@
 <div class="card col-md-3 col-sm-4 col-6 group-member-card">
-  <div class="card-header">
-    <div class="d-flex justify-content-between">
-      <%= check_box_tag "member_ids[]", member.id, false, class: ""  %>
-      <%= link_to "#", class: "close" do %>
-        <span aria-hidden="true">&times;</span>
-      <% end %>
-    </div>
-  </div>
   <div class="card-body text-center">
+    <%#= check_box_tag "member_ids[]", member.id, false, class: ""  %>
+    <%= link_to dashboard_group_member_path(group, member), method: :delete, class: "close" do %>
+      <span aria-hidden="true">&times;</span>
+    <% end %>
     <div class="">
       <%= image_tag(member.user.avatar.thumb.url, id: "user-image", class: "rounded-circle") %>
     </div>

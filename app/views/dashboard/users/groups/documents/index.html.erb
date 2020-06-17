@@ -1,3 +1,7 @@
+<% content_for :group_content do %>
+  <%= render "list", documents: @group_documents, group: @group, categories: @group_categories  %> 
+<% end %>
+
 <% content_for :top_menu do %>
   <%= render "dashboard/users/groups/menu", group: @group %>
 <% end %>

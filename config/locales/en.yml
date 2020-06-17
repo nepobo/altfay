@@ -765,6 +765,8 @@ en:
     members: Members
     name: Name
     create_success: Members have been successfully added
+    destroy_success: Member was successfully deleted
+    destroy_error: Unable to delete 
     add_members: Add members
     delete_members: Delete members
     no_members: There are no members in the group

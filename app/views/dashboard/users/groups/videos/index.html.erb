@@ -1,3 +1,7 @@
+<% content_for :group_content do %>
+  <%= render "list", videos: @group_videos, categories: @group_categories, group: @group %> 
+<% end %>
+
 <%# breadcrumb  t("group_content.videos"), dashboard_group_videos_path(@group) %>
 
 <% content_for :top_menu do %>

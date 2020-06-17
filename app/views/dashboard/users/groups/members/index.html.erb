@@ -1,29 +1,12 @@
-<%# breadcrumb  t("group_member.members"), dashboard_group_members_path(@group) %>
-
-<% content_for :top_menu do %>
-  <%= render "dashboard/users/groups/menu", group: @group %>
+<% content_for :group_content do %>
+  <%= render "list", members: @members, group: @group %>
 <% end %>
 
-<div class="pb-5">
-  <div class="container-fluid pt-6">
-    <%= render "dashboard/shared/components/subtitle", subtitle: @group.name, search: true %>
-    
-    <div class="row">
-      <div class="col-sm-12 text-right mb-3">
-        <%= link_to t("group_member.add_members"), "#", class: "btn btn-sm btn-secondary", data: {toggle: "modal", target: "#addMembersModal"} %>
-        <%= link_to t("group_member.import_members"), "#", class: "btn btn-sm btn-secondary", data: {toggle: "modal", target: "#importMembersModal"} %>
-        <%= link_to t("group_member.delete_members"), "#", class: "btn btn-sm btn-danger", id: "deleteGroupContentBtn" %>
-      </div>  
-    </div>
-    
-    <div class="row">
-      <div class="col-12">
-        <div id="groupMembers">
-          <%= render "list", members: @members, group: @group %> 
-        </div>
-      </div>
-    </div>
-    <%= render "add_members_modal" %>
-    <%= render "import_members_modal" %>
-  </div>
-</div>
+<% content_for :group_actions do %>
+  <%= render "actions", group: @group %>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "add_members_modal" %>
+  <%= render "import_members_modal" %>
+<% end %>  

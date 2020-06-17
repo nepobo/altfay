@@ -24,6 +24,7 @@
 //= require moment
 //= require moment-timezone-with-data
 //= require tempusdominus-bootstrap-4
+//= require toastr.min.js
 //= require moment/ru.js
 //= require sweetalert
 //= require bootstrap-select

@@ -102,6 +102,15 @@ form {
   display: block;
 }
 
+.group-member-card {
+  margin-right: 10px;
+  .close {
+    position: absolute;
+    top: 0px;
+    right: 5px;
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

@@ -769,6 +769,8 @@ ru:
     members: Участники
     name: Имя
     create_success: Участники успешно добавлены
+    destroy_success: Участник успешно удалён
+    destroy_error: Невозможно удалить
     add_members: Добавить участников
     delete_members: Удалить
     no_members: В данной группе ещё нет участников

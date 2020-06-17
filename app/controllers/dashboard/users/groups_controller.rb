@@ -1,13 +1,12 @@
 class Dashboard::Users::GroupsController < DashboardController
+  before_action :find_groups
   before_action :find_group, only: [:show, :edit, :update, :destroy]
-  breadcrumb I18n.t("group.groups"), :dashboard_groups_path, except: [:index, :show]
   
   layout "dashboard/groups"
   
   respond_to :html, :json, :xlsx
   
   def index
-    @groups = current_user.groups.ordered 
     @groups = @groups.find_by_name(params[:search]) if params.key?(:search)
     @group = @groups.first
   end
@@ -23,10 +22,10 @@ class Dashboard::Users::GroupsController < DashboardController
   end
   
   def show
-    respond_to do |format|
-      format.html { redirect_to dashboard_groups_path }
-      format.js
-    end 
+    #respond_to do |format|
+    #  format.html { redirect_to dashboard_groups_path }
+    #  format.js
+    #end 
   end  
   
   def create
@@ -38,7 +37,7 @@ class Dashboard::Users::GroupsController < DashboardController
     else
       flash.now[:alert] = I18n.t("group.create_group_error")
     end
-    respond_modal_with @group, location: dashboard_groups_path    
+    respond_modal_with @group, location: dashboard_group_path(@group)    
   end
   
   def update
@@ -48,7 +47,7 @@ class Dashboard::Users::GroupsController < DashboardController
     else
       flash.now[:alert] = I18n.t("group.update_group_error")
     end
-    respond_modal_with @group, location: dashboard_groups_path
+    respond_modal_with @group, location: dashboard_group_path(@group)
   end  
   
   def destroy
@@ -62,6 +61,10 @@ class Dashboard::Users::GroupsController < DashboardController
   end
          
   private
+    
+    def find_groups
+      @groups = current_user.groups.ordered 
+    end  
   
     def find_group
       @group = current_user.groups.find params[:id]

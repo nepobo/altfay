@@ -78,7 +78,7 @@
           <div class="tab-content">
             <div id="tabContact" class="tab-pane fade active show">
               <div class="pd-y-20 pd-x-10 contact-list" id="groupsList">
-                <%= yield :groups_list %>
+                <%= render "dashboard/users/groups/list", groups: @groups %>
               </div><!-- contact-list -->
             </div><!-- tab-pane -->
           </div><!-- tab-content -->
@@ -102,6 +102,17 @@
         </div><!-- contact-content-body -->
 
         <div class="contact-content-sidebar" id="groupDetailsSidebar">
+           <h5 id="contactName" class="tx-18 tx-xl-20 mg-b-5"><%= @group.name %></h5>
+           <p class="tx-13 tx-lg-12 tx-xl-13 tx-color-03 mg-b-20">
+             <%= truncate(@group.description, lenght: 100) %>
+           </p>
+
+           <hr class="mg-y-20">
+
+           <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
+           <nav class="nav flex-column contact-content-nav mg-b-25" id="groupSidebarActions">
+             <%= yield :group_actions %>
+           </nav> 
            <%= yield :group_details_sidebar %>
         </div><!-- contact-content-sidebar -->
         
@@ -114,6 +125,7 @@
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "dashboard/shared/modals/update_time_zone_modal" %>
     <% end %>
+    <%= yield :modals %>
     <%= yield :footer_javascripts %>
   </body>
 </html>

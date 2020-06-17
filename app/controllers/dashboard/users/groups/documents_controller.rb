@@ -1,7 +1,10 @@
 require "file_type_icon"
 
 class Dashboard::Users::Groups::DocumentsController < DashboardController
+  before_action :find_groups
   before_action :find_group
+  
+  layout "dashboard/groups"
        
   def index
     @group_documents = @group.documents.ordered
@@ -40,6 +43,10 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
   end    
     
   private
+  
+    def find_groups
+      @groups = current_user.groups.ordered 
+    end 
   
     def find_group
       @group = current_user.groups.find params[:group_id]
