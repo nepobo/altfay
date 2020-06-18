@@ -6,6 +6,8 @@ class Dashboard::RecordingsController < DashboardController
 
   META_LISTED = "gl-listed"
   
+  layout "dashboard/files"
+  
   def index 
     @recordings = current_user.all_recordings
   end 

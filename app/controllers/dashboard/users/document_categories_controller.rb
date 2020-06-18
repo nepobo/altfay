@@ -1,7 +1,7 @@
 class Dashboard::Users::DocumentCategoriesController < DashboardController
   before_action :find_category, only: [:edit, :show, :update, :destroy]
-  breadcrumb I18n.t("document_category.document_categories"), 
-             :dashboard_document_categories_path, except: :index        
+  
+  layout "dashboard/files"      
   
   def index
     @categories = current_user.document_categories.ordered.arrange

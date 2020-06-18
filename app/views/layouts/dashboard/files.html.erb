@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= t("altfay") %></title>
+    <%= csrf_meta_tags %>
+    <%= action_cable_meta_tag %>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+
+    <!-- Global javascript variables and helpers. -->
+    <script type="text/javascript">
+      window.Fay = {};
+      window.Fay.WEBSOCKET_HOST = "<%= ENV['WEBSOCKET_HOST'] %>"
+      window.Fay.RELATIVE_ROOT = "<%= relative_root %>"
+    </script>
+
+    <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_link_tag 'dashforge_utils/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+    
+    <%= javascript_include_tag Ckeditor.cdn_url %>
+    <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload', 'defer': true %>
+    <%= javascript_include_tag 'dashforge/dashforge.filemgr', 'data-turbolinks-track': 'reload', 'defer': true %>
+    
+    <script type="text/javascript">
+      // Rail-ish function to translate a string, according to the Rails locales
+      window.t = function t(key) {
+        if (!key) {
+          return "";
+        }
+
+        var keys = key.split('.');
+        var value = <%= current_translations.to_json.html_safe %>; // Add I18n variables
+        console.log(value);
+
+        keys.forEach(key => {
+          if (value) {
+            value = value[key];
+          }
+        });
+
+        return value ? value : "";
+      }
+    </script>
+
+    <%= render "/shared/yandex_metrics" %>
+  </head>
+
+  <body class="app-filemgr" 
+        data-controller="<%= params[:controller] %>" 
+        data-action="<%= params[:action] %>"
+        data-locale="<%= I18n.locale %>" 
+        data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
+  >
+
+    <%= render "dashboard/shared/header", current_layout: "files" %>
+
+    <div class="filemgr-wrapper">
+      <div class="filemgr-sidebar">
+        <div class="filemgr-sidebar-header">
+          <div class="dropdown dropdown-icon flex-fill">
+            <button class="btn btn-xs btn-block btn-white" data-toggle="dropdown">New <i data-feather="chevron-down"></i></button>
+            <div class="dropdown-menu tx-13">
+              <a href="" class="dropdown-item"><i data-feather="folder"></i><span>Folder</span></a>
+              <a href="" class="dropdown-item"><i data-feather="file"></i><span>Notes</span></a>
+              <div class="dropdown-divider"></div>
+              <a href="" class="dropdown-item"><i data-feather="file-text"></i><span>Word Document</span></a>
+              <a href="" class="dropdown-item"><i data-feather="file-text"></i><span>Powepoint</span></a>
+              <a href="" class="dropdown-item"><i data-feather="file-text"></i><span>Excel Spreadsheet</span></a>
+            </div><!-- dropdown-menu -->
+          </div><!-- dropdown -->
+          <div class="dropdown dropdown-icon flex-fill mg-l-10">
+            <button class="btn btn-xs btn-block btn-primary" data-toggle="dropdown">Upload <i data-feather="chevron-down"></i></button>
+            <div class="dropdown-menu tx-13">
+              <a href="" class="dropdown-item"><i data-feather="file"></i><span>File</span></a>
+              <a href="" class="dropdown-item"><i data-feather="folder"></i><span>Folder</span></a>
+            </div><!-- dropdown-menu -->
+          </div><!-- dropdown -->
+        </div><!-- filemgr-sidebar-header -->
+        <div class="filemgr-sidebar-body">
+          <div class="pd-t-20 pd-b-10 pd-x-10">
+            <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("my_files") %></label>
+            <nav class="nav nav-sidebar tx-13">
+              <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
+                <i data-feather="video"></i> <span><%= t("video.videos") %></span>
+              <% end %>
+              <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
+                <i data-feather="folder"></i> <span><%= t("video_category.video_categories") %></span>
+              <% end %>
+              <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
+                <i data-feather="file"></i> <span><%= t("document.documents") %></span>
+              <% end %>
+              <%= active_link_to dashboard_document_categories_path, class: "nav-link" do %>
+                <i data-feather="folder"></i> <span><%= t("document_category.document_categories") %></span>
+              <% end %>
+              <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
+                <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
+              <% end %>
+            </nav>
+          </div>
+          <!--
+          <div class="pd-10">
+            <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">File Library</label>
+            <nav class="nav nav-sidebar tx-13">
+              <a href="" class="nav-link"><i data-feather="file"></i> <span>Documents</span></a>
+              <a href="" class="nav-link"><i data-feather="image"></i> <span>Images</span></a>
+              <a href="" class="nav-link"><i data-feather="video"></i> <span>Videos</span></a>
+              <a href="" class="nav-link"><i data-feather="music"></i> <span>Audio</span></a>
+              <a href="" class="nav-link"><i data-feather="package"></i> <span>Zip Files</span></a>
+            </nav>
+          </div>
+          -->
+        </div><!-- filemgr-sidebar-body -->
+      </div><!-- filemgr-sidebar -->
+
+      <div class="filemgr-content">
+        <div class="filemgr-content-header">
+          <i data-feather="search"></i>
+          <div class="search-form">
+            <input type="search" class="form-control" placeholder="Search for files and folders">
+          </div><!-- search-form -->
+        </div><!-- filemgr-content-header -->
+        <div class="filemgr-content-body">
+          <div class="pd-20 pd-lg-25 pd-xl-30">
+            <%= yield %>
+          </div>
+        </div><!-- filemgr-content-body -->
+      </div><!-- filemgr-content -->
+
+    </div><!-- filemgr-wrapper -->
+
+    <div class="modal fade effect-scale" id="modalViewDetails" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-body pd-20 pd-sm-30">
+            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+
+            <h5 class="tx-18 tx-sm-20 mg-b-30">View Details</h5>
+
+            <div class="row mg-b-10">
+              <div class="col-4">Filename:</div>
+              <div class="col-8">Medical Certificate.pdf</div>
+            </div><!-- row -->
+            <div class="row mg-b-10">
+              <div class="col-4">File ype:</div>
+              <div class="col-8">PDF File</div>
+            </div><!-- row -->
+            <div class="row mg-b-10">
+              <div class="col-4">File Size:</div>
+              <div class="col-8">10.45 KB</div>
+            </div><!-- row -->
+            <div class="row mg-b-10">
+              <div class="col-4">Created:</div>
+              <div class="col-8">Monday, July 02, 2018 9:34am</div>
+            </div><!-- row -->
+            <div class="row mg-b-10">
+              <div class="col-4">Modified:</div>
+              <div class="col-8">Monday, July 02, 2018 9:34am</div>
+            </div><!-- row -->
+            <div class="row mg-b-10">
+              <div class="col-4">Accessed:</div>
+              <div class="col-8">Monday, July 02, 2018 9:34am</div>
+            </div><!-- row -->
+            <div class="row mg-b-10">
+              <div class="col-4">Description:</div>
+              <div class="col-8">
+                <textarea class="form-control mg-t-5" rows="2" placeholder="Add description"></textarea>
+              </div>
+            </div><!-- row -->
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary mg-sm-l-5" data-dismiss="modal">Close</button>
+          </div><!-- modal-footer -->
+        </div><!-- modal-content -->
+      </div><!-- modal-dialog -->
+    </div><!-- modal -->
+
+    <div class="modal fade effect-scale" id="modalShare" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-body pd-20 pd-sm-30">
+            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+
+            <h5 class="tx-18 tx-sm-20 mg-b-30">Share With Others</h5>
+
+            <div class="mg-t-20">
+              <label class="d-block">Other users:</label>
+              <input class="form-control" placeholder="Enter names or email addresses">
+              <div class="dropdown mg-t-10">
+                Rights: <a href="" class="dropdown-link" data-toggle="dropdown">Allow editing <i class="icon ion-chevron-down tx-12"></i></a>
+              </div><!-- dropdown -->
+              <hr>
+              <label class="d-block">More:</label>
+              <nav class="nav nav-social">
+                <a href="" class="nav-link"><i data-feather="facebook"></i></a>
+                <a href="" class="nav-link"><i data-feather="twitter"></i></a>
+              </nav>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary">Share</button>
+          </div><!-- modal-footer -->
+        </div><!-- modal-content -->
+      </div><!-- modal-dialog -->
+    </div><!-- modal -->
+
+    <div class="modal fade effect-scale" id="modalCopy" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-body pd-20 pd-sm-30">
+            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+
+            <h5 class="tx-18 tx-sm-20 mg-b-0">Copy Item to</h5>
+            <p class="mg-b-25 tx-color-03">Please select a folder</p>
+
+            <div class="bd bg-ui-01 pd-10">
+              <ul class="nav nav-sidebar flex-column tx-13">
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Downloads</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Personal Stuff</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> 3d Objects</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Recordings</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Support</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary mg-sm-r-5" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Copy</button>
+          </div><!-- modal-footer -->
+        </div><!-- modal-content -->
+      </div><!-- modal-dialog -->
+    </div><!-- modal -->
+
+    <div class="modal fade effect-scale" id="modalMove" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-body pd-20 pd-sm-30">
+            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+
+            <h5 class="tx-18 tx-sm-20 mg-b-0">Move Item to</h5>
+            <p class="mg-b-25 tx-color-03">Please select a folder</p>
+
+            <div class="bd bg-ui-01 pd-10">
+              <ul class="nav nav-sidebar flex-column tx-13">
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Downloads</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Personal Stuff</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> 3d Objects</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Recordings</a></li>
+                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Support</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary mg-sm-r-5" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Move</button>
+          </div><!-- modal-footer -->
+        </div><!-- modal-content -->
+      </div><!-- modal-dialog -->
+    </div><!-- modal -->
+
+    
+    <%= render "dashboard/shared/modals/become_tutor_modal" %>
+    <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
+      <%= render "dashboard/shared/modals/update_time_zone_modal" %>
+    <% end %>
+    <%= yield :footer_javascripts %>
+  </body>
+</html>

@@ -51,7 +51,7 @@
         data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
   >
 
-    <%= render "dashboard/shared/header" %>
+    <%= render "dashboard/shared/header", current_layout: "default" %>
     
     <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
     

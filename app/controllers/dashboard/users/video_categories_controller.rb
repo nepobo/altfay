@@ -1,6 +1,7 @@
 class Dashboard::Users::VideoCategoriesController < DashboardController
   before_action :find_category, only: [:edit, :show, :update, :destroy]
-  breadcrumb I18n.t("video_category.video_categories"), :dashboard_video_categories_path, except: :index        
+
+  layout "dashboard/files"    
   
   def index
     @categories = current_user.video_categories.ordered.arrange

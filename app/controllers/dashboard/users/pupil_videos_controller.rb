@@ -1,6 +1,7 @@
 class Dashboard::Users::PupilVideosController < DashboardController
   before_action :find_video, only: :show
-  breadcrumb I18n.t("video.videos"), :dashboard_pupil_videos_path, except: :index
+  
+  layout "dashboard/files"
   
   def index
     base_scope = User::Video.accessible_for(current_user)

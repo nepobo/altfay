@@ -1,6 +1,12 @@
 <header class="navbar navbar-header navbar-header-fixed">
-  <a href="" id="mainMenuOpen" class="burger-menu"><i data-feather="menu"></i></a>
-  <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% if current_layout == "contacts" %>
+    <a href="" id="mainMenuOpen" class="burger-menu"><i data-feather="menu"></i></a>
+    <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% end %>
+  <% if current_layout == "files" %>
+    <a href="" id="mainMenuOpen" class="burger-menu d-none"><i data-feather="menu"></i></a>
+    <a href="" id="filemgrMenu" class="burger-menu d-lg-none"><i data-feather="arrow-left"></i></a>
+  <% end %>
   <div class="navbar-brand">
     <%= link_to dashboard_root_path, class: "df-logo" do %>
       Alt<span>fay</span>
@@ -18,7 +24,7 @@
       <%= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
         <i data-feather="users"></i> <%= t("frontend.top_menu.contacts") %>
       <% end %>
-      <%= active_link_to dashboard_files_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <%= active_link_to dashboard_videos_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/videos", "dashboard/users/documents", "dashboard/recordings"], []] do %>
         <i data-feather="file"></i> <%= t("frontend.top_menu.files") %>
       <% end %>
       <%= active_link_to dashboard_meetings_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>

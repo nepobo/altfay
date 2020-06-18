@@ -186,6 +186,7 @@ en:
   phone: Phone
   enter_your_name: Enter your name!
   code: Code
+  my_files: My files
   occupations: Occupations
   errors:
     internal:

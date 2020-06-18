@@ -2,7 +2,8 @@ require "file_type_icon"
 
 class Dashboard::Users::DocumentsController < DashboardController
   before_action :find_document, only: [:edit, :update, :destroy]
-  breadcrumb I18n.t("document.documents"), :dashboard_documents_path, except: :index
+  
+  layout "dashboard/files"
   
   def index
     authorize User::Document, :index?
