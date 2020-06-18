@@ -140,9 +140,9 @@
   left: 0;
   right: 0;
   bottom: 0; }
-  @media (min-width: 1200px) {
+  /*@media (min-width: 1200px) {
     .filemgr-content-body > div:first-child {
-      max-width: 1140px; } }
+    max-width: 1140px; } } */
 
 .dropdown-file {
   position: absolute;

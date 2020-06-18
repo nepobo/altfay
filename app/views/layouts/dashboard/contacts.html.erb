@@ -30,7 +30,6 @@
 
         var keys = key.split('.');
         var value = <%= current_translations.to_json.html_safe %>; // Add I18n variables
-        console.log(value);
 
         keys.forEach(key => {
           if (value) {

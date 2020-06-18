@@ -122,6 +122,8 @@ ActiveRecord::Schema.define(version: 20200512064453) do
   create_table "meeting_groups", force: :cascade do |t|
     t.integer "meeting_id", null: false
     t.integer "user_group_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["meeting_id"], name: "index_meeting_groups_on_meeting_id"
     t.index ["user_group_id"], name: "index_meeting_groups_on_user_group_id"
   end
@@ -144,7 +146,6 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "time_zone", default: "UTC"
-    t.boolean "public"
     t.string "bbb_id"
     t.integer "sessions", default: 0
     t.datetime "last_session"
@@ -153,10 +154,10 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.string "attendee_pw"
     t.boolean "default"
     t.text "recurring"
+    t.integer "access_mode", default: 0
+    t.string "password"
     t.integer "creator_id"
     t.boolean "send_email", default: false
-    t.integer "access_mode", default: 0
-    t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
     t.index ["uid"], name: "index_meetings_on_uid"
@@ -565,7 +566,7 @@ ActiveRecord::Schema.define(version: 20200512064453) do
   end
 
   create_table "user_articles", force: :cascade do |t|
-    t.string "user_id"
+    t.integer "user_id"
     t.string "title"
     t.string "sub_title"
     t.text "content"
@@ -719,8 +720,8 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.string "file_uid"
     t.integer "status", default: 0
     t.integer "video_category_id"
-    t.integer "position", default: 0
     t.boolean "is_free", default: false
+    t.integer "position", default: 0
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 
@@ -753,12 +754,14 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
     t.integer "meeting_id"
+    t.string "slug"
     t.integer "company_id"
     t.integer "interface", default: 0
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
     t.index ["room_id"], name: "index_users_on_room_id"
+    t.index ["slug"], name: "index_users_on_slug", unique: true
   end
 
   create_table "users_roles", id: false, force: :cascade do |t|

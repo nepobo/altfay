@@ -30,7 +30,6 @@
 
         var keys = key.split('.');
         var value = <%= current_translations.to_json.html_safe %>; // Add I18n variables
-        console.log(value);
 
         keys.forEach(key => {
           if (value) {
@@ -57,24 +56,7 @@
     <div class="filemgr-wrapper">
       <div class="filemgr-sidebar">
         <div class="filemgr-sidebar-header">
-          <div class="dropdown dropdown-icon flex-fill">
-            <button class="btn btn-xs btn-block btn-white" data-toggle="dropdown">New <i data-feather="chevron-down"></i></button>
-            <div class="dropdown-menu tx-13">
-              <a href="" class="dropdown-item"><i data-feather="folder"></i><span>Folder</span></a>
-              <a href="" class="dropdown-item"><i data-feather="file"></i><span>Notes</span></a>
-              <div class="dropdown-divider"></div>
-              <a href="" class="dropdown-item"><i data-feather="file-text"></i><span>Word Document</span></a>
-              <a href="" class="dropdown-item"><i data-feather="file-text"></i><span>Powepoint</span></a>
-              <a href="" class="dropdown-item"><i data-feather="file-text"></i><span>Excel Spreadsheet</span></a>
-            </div><!-- dropdown-menu -->
-          </div><!-- dropdown -->
-          <div class="dropdown dropdown-icon flex-fill mg-l-10">
-            <button class="btn btn-xs btn-block btn-primary" data-toggle="dropdown">Upload <i data-feather="chevron-down"></i></button>
-            <div class="dropdown-menu tx-13">
-              <a href="" class="dropdown-item"><i data-feather="file"></i><span>File</span></a>
-              <a href="" class="dropdown-item"><i data-feather="folder"></i><span>Folder</span></a>
-            </div><!-- dropdown-menu -->
-          </div><!-- dropdown -->
+          <%= yield :files_actions %>
         </div><!-- filemgr-sidebar-header -->
         <div class="filemgr-sidebar-body">
           <div class="pd-t-20 pd-b-10 pd-x-10">
@@ -114,11 +96,12 @@
 
       <div class="filemgr-content">
         <div class="filemgr-content-header">
-          <i data-feather="search"></i>
+          <%= yield :files_filters %>
+          <!--<i data-feather="search"></i>
           <div class="search-form">
             <input type="search" class="form-control" placeholder="Search for files and folders">
-          </div><!-- search-form -->
-        </div><!-- filemgr-content-header -->
+          </div> -->
+        </div>
         <div class="filemgr-content-body">
           <div class="pd-20 pd-lg-25 pd-xl-30">
             <%= yield %>

@@ -1,0 +1,68 @@
+<% content_for :top_menu do %>
+    <li class="nav-item">
+      <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
+        <%= t("header.dropdown.videos.videos") %>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
+        <%= t("header.dropdown.videos.categories") %>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
+        <%= t("header.dropdown.videos.subscription_videos") %>
+      <% end %>
+    </li>
+<% end %>
+
+<div class="documents pb-5">
+  <div class="container-fluid pt-6">
+
+    <% filters_expanded = params[:video_category_id].present? || params[:access_level].present? %>
+    <div class="row filters-row">
+      <div class="col-sm-9">
+        <div class="input-group mb-3" id="search_bar">
+          <div class="input-group-prepend">
+            <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
+              <i class="fa fa-chevron-up"></i>
+              <i class="fa fa-chevron-down"></i>
+              <%= t("filters") %>
+            </button>
+          </div>
+          <input type="text"  class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
+        </div>
+      </div>
+      <div class="col-sm-3 text-right">
+        <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
+      </div>
+      <div class="col-sm-12">
+        <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
+          <div class="card card-body">
+            <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters' do %>
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <%= label_tag t("video.category"), nil, class: "form-label" %>
+                    <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" %>
+                </div>  
+              </div>      
+            <% end %>
+          </div>
+        </div>
+      </div>  
+    </div>
+    
+    <br/>   
+    <div class="row">
+      <div class="col-12" id="videos">
+        <%= render "list", videos: @videos %>
+      </div>
+    </div>
+    
+  </div>
+</div>
