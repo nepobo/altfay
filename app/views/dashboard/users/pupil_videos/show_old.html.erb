@@ -1,0 +1,64 @@
+<% content_for :footer_javascripts do %>
+  <script src='https://vjs.zencdn.net/7.6.5/video.js'></script>
+<% end %> 
+
+<% if @video.category.present? %>
+  <% if @video.category.ancestors.any? %>
+    <% @video.category.ancestors.each do |acat| %>
+      <% breadcrumb acat.title, dashboard_pupil_videos_path(tutor_id: @video.owner.id, video_category_id: acat.id) %>
+    <% end %>
+  <% end %>
+  <% breadcrumb @video.category.title, dashboard_pupil_videos_path(tutor_id: @video.owner.id, video_category_id: @video.category.id) %>
+<% end %>
+
+<% breadcrumb @video.title, dashboard_pupil_video_path(@video) %>
+
+<div class="my-3 my-md-5">
+  <div class="container-fluid">
+    <div class="page-header">
+      <h1 class="page-title">
+        <%= @video_title %>
+      </h1>
+    </div>
+    
+    <% if @video.description.present? %>
+      <div class="row">
+        <div class="col-sm-12">
+          <%= @video.description %>  
+        </div>
+        </br>  
+      </div>  
+    <% end %>
+
+    <% if @video.time_stamps.not_default.any? %>
+      <%= form_tag dashboard_pupil_video_url(@video), method: :get, id: 'videoTimeLineSelect', class: "" do %>
+        <div class="row">
+          <%= label_tag 'ts', t("video.time_stamps.time_stamps"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
+          <div class="col-sm-4 col-md-3">
+            <%= select_tag :ts, options_from_collection_for_select(@video.time_stamps.not_default, :id, :title, @time_stamp.try(:id)), include_blank: t("video.from_begining"), class: "form-control custom-select" %>
+          </div>  
+        </div>
+        <br/>
+      <% end %>
+    <% end %>
+    
+    <div class="row">
+      <div class="col-md-12 mt-3 text-center">
+        <%= render "dashboard/shared/video", video: @video, url: @url %>
+      </div>
+    </div>
+    
+    <% if @related_videos.any? %>
+      <br/>
+      <hr>
+      <!--<p><%#= t("video.other_videos_from_category", category: @video.category.full_title) %></p>-->
+      <div class="row" id="videos">
+        <% @related_videos.each do |video| %>
+          <div class="col-sm-3 col-md-2 col-6 <%= video == @video ? 'current' : '' %>">
+            <%= render "video", video: video, hide_category: true %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>  
+  </div>  
+</div>

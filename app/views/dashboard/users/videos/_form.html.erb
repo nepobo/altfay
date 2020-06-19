@@ -1,20 +1,22 @@
-<% url = @video.new_record? ? dashboard_videos_path : dashboard_video_path(@video) %>
+<% url = video.new_record? ? dashboard_videos_path : dashboard_video_path(video) %>
 
 <div class="alert alert-warning hidden text-center" id="support-alert">
   <%= t("video.browser_warning_text")  %>
 </div>
 
-<% if @video.errors.full_messages_for(:base).any? %>
+<% if video.errors.full_messages_for(:base).any? %>
   <div class="alert alert-danger">
-    <%= @video.errors.full_messages_for(:base).first %>
+    <%= video.errors.full_messages_for(:base).first %>
   </div>
 <% end %>
 
-<%= form_for @video, 
-    as: :video, url: 
-    url, method: @video.new_record? ? :post : :put, 
-    html: { class: "card" } do |f|  %>
-  <div class="card-body" id="uploadForm" data-filesize="<%= @file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>" >
+<%= form_for video, 
+    as: :video, 
+    url: url, 
+    remote: request.xhr?,
+    method: video.new_record? ? :post : :put, 
+    html: { class: "card", data: { modal: true } } do |f|  %>
+  <div class="card-body" id="uploadForm" data-filesize="<%= file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>" >
     <%= f.hidden_field :file_orig_name %>
     <%= f.hidden_field :file_url %>
     <%= f.hidden_field :file_type %>
@@ -24,16 +26,16 @@
         <div class="col-md-12">
           <%= f.label :title, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.text_field :title, class: "form-control #{form_is_invalid?(@video, :title)}", required: true, placeholder: true %>
-          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:title).first %></div>
+          <%= f.text_field :title, class: "form-control #{form_is_invalid?(video, :title)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= video.errors.full_messages_for(:title).first %></div>
         </div>
       </div>
       <br />
       <div class="row">
         <div class="col-md-12">
           <%= f.label :description, class: "form-label" %>
-          <%= f.text_area :description, class: "form-control #{form_is_invalid?(@video, :description)}",  placeholder: true %>
-          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:description).first %></div>
+          <%= f.text_area :description, class: "form-control #{form_is_invalid?(video, :description)}",  placeholder: true %>
+          <div class="invalid-feedback d-block"><%= video.errors.full_messages_for(:description).first %></div>
         </div>
       </div>
       <br/>
@@ -41,8 +43,8 @@
         <div class="col-md-12">
           <%= f.label :video_category_id, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.select(:video_category_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), {prompt: t("video.select_category"), include_blank: true, selected: @video.category.try(:id)}, {class: "form-control #{form_is_invalid?(@video, :video_category_id)}"}) %>
-          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:video_category_id).first %></div>
+          <%= f.select(:video_category_id, nested_categories_dropdown(current_user.video_categories.ordered.arrange), {prompt: t("video.select_category"), include_blank: true, selected: video.category.try(:id)}, {class: "form-control #{form_is_invalid?(video, :video_category_id)}"}) %>
+          <div class="invalid-feedback d-block"><%= video.errors.full_messages_for(:video_category_id).first %></div>
         </div>
       </div>
       <br/>
@@ -53,17 +55,17 @@
             <span class="custom-switch-indicator"></span>
           </label>
           <%= f.label :is_free %>
-          <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:is_free).first %></div>
+          <div class="invalid-feedback d-block"><%= video.errors.full_messages_for(:is_free).first %></div>
         </div>
       </div>
-      <% if @video.new_record? %>
+      <% if video.new_record? %>
         <br/>
         <%= f.label :file, class: "form-label" %>
         <div class="row">
           <div class="col-md-12">
             <%= f.file_field :file %>
-            <div class="invalid-feedback d-block"><%= @video.errors.full_messages_for(:file).first %></div>
-            <small><%= t("video.size_is_not_more_than", size: @file_size_limit) %></small>
+            <div class="invalid-feedback d-block"><%= video.errors.full_messages_for(:file).first %></div>
+            <small><%= t("video.size_is_not_more_than", size: file_size_limit) %></small>
           </div>
         </div>
       <% end %>  
@@ -82,7 +84,7 @@
       <div class="row" >
         <div class="col-md-12">
           <p id="upload-list">
-            <%#= link_to(@video.file_orig_name, @video.file_url, target: "_blank") unless @video.new_record?  %>
+            <%#= link_to(video.file_orig_name, video.file_url, target: "_blank") unless video.new_record?  %>
           </p>
         </div>
       </div> 
@@ -91,7 +93,7 @@
   <div class="card-footer text-right">
     <div class="d-flex">
        <%= link_to t("cancel"), :back, class: "btn btn-link" %>
-       <%= f.submit @video.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+       <%= f.submit video.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
     </div>
   </div>
 <% end %>

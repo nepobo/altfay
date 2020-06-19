@@ -3,6 +3,8 @@ class Dashboard::Users::VideosController < DashboardController
 
   layout "dashboard/files"
   
+  respond_to :html, :json
+  
   def index
     authorize User::Video, :index?
     base_scope = current_user.videos.left_joins(:category, :owner)
@@ -20,39 +22,40 @@ class Dashboard::Users::VideosController < DashboardController
   def show
     @video_title = @video.title
     @url = @video.url
+    respond_modal_with @video
   end  
   
   def new
     @video = current_user.videos.new
     @file_size_limit = current_user.profile.video_size_limit
     authorize @video
+    respond_modal_with @video
   end
   
   def edit
-    @file_size_limit = current_user.profile.video_size_limit
+    respond_modal_with @video
   end
   
   def create
     @video = current_user.videos.new(video_params)
+    @file_size_limit = current_user.profile.video_size_limit
     authorize @video
     if @video.save
       flash[:success] = I18n.t("video.create_video_success")
-      redirect_to dashboard_videos_path
     else
-      flash.now[:alert] = I18n.t("video.create_video_error")
-      render :new
-    end    
+      flash[:alert] = I18n.t("video.create_video_error")
+    end
+    respond_modal_with @video, location: dashboard_videos_path
   end
   
   def update
     authorize @video
     if @video.update_attributes(video_params)
       flash[:success] = I18n.t("video.update_video_success")
-      redirect_to dashboard_video_path(@video)
     else
-      flash.now[:alert] = I18n.t("video.update_video_error")
-      render :edit 
+      flash[:alert] = I18n.t("video.update_video_error")
     end
+    respond_modal_with @video, location: dashboard_videos_path
   end  
   
   def destroy
@@ -77,6 +80,7 @@ class Dashboard::Users::VideosController < DashboardController
   
     def find_video
       @video = current_user.videos.find params[:id]
+      @file_size_limit = current_user.profile.video_size_limit
     end  
 
     def video_params

@@ -1,5 +1,5 @@
 <div class="modal" id="mainModal" tabindex="-1" role="dialog" aria-labelledby="mainModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog <%= yield :modal_size if content_for? :modal_size %>">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="mainModalLabel">
@@ -13,4 +13,5 @@
   </div>
 </div>
 
+<script src="https://vjs.zencdn.net/7.6.5/video.js"></script>
 <%= javascript_include_tag 'dashboard_modal' %>

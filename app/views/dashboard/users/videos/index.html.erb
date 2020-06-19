@@ -1,13 +1,41 @@
 <% content_for :files_actions do %>
-  <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-xs btn-block btn-primary" %>
+  <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-xs btn-block btn-primary", data: { modal: true } %>
 <% end %>
 
 <% content_for :files_filters do %>
-  <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters', class: "form-inline" do %>
-    <input type="search" class="form-control mr-2" placeholder="<%= t('quick_search') %>">
-    <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
-    <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" %>       
-  <% end %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
+  </div>
+  <div class="d-none d-sm-block">
+    <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters', class: "form-inline" do %>
+      <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+      <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" if params[:video_category_id].present? %>   
+    <% end %>
+  </div>  
+  <nav class="nav d-sm-none d-flex mg-l-auto">
+    <a class="nav-link" data-toggle="collapse" href="#filtersForm" role="button" aria-controls="filtersForm"><i data-feather="filter"></i></a>
+  </nav>
+<% end %>
+
+<% filters_expanded = params[:video_category_id].present? %>
+<% content_for :files_content_top do %>
+  <div class="<%= filters_expanded  ? 'd-sm-none d-block row collapse show' : 'd-sm-none d-block row collapse' %>" id="filtersForm">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-body">
+          <div>
+            <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters' do %>
+              <div class="form-group">
+                <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+              </div>
+              <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn btn-light" %>   
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 <% end %>
 
 <div class="row">

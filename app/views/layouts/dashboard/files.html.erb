@@ -52,6 +52,8 @@
   >
 
     <%= render "dashboard/shared/header", current_layout: "files" %>
+    
+    <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
 
     <div class="filemgr-wrapper">
       <div class="filemgr-sidebar">
@@ -103,7 +105,8 @@
           </div> -->
         </div>
         <div class="filemgr-content-body">
-          <div class="pd-20 pd-lg-25 pd-xl-30">
+          <%= yield :files_content_top %>
+          <div class="pd-l-30 pd-r-30 pd-t-10 pd-b-10 ">
             <%= yield %>
           </div>
         </div><!-- filemgr-content-body -->
@@ -249,6 +252,7 @@
       </div><!-- modal-dialog -->
     </div><!-- modal -->
 
+    <div id="modal-holder"></div>
     
     <%= render "dashboard/shared/modals/become_tutor_modal" %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
