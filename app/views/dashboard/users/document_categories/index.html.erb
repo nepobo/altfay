@@ -1,29 +1,10 @@
-<% content_for :top_menu do %>
-    <li class="nav-item">
-      <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
-        <%= t("header.dropdown.my_documents") %>
-      <% end %>
-    </li>
-    <li class="nav-item">
-      <%= active_link_to dashboard_document_categories_path, class: "nav-link" do %>
-        <%= t("header.dropdown.document_categories") %>
-      <% end %>
-    </li>
-    <li class="nav-item">
-      <%= active_link_to dashboard_pupil_documents_path, class: "nav-link" do %>
-        <%= t("header.dropdown.subscription_documents") %>
-      <% end %>
-    </li>
+<% content_for :files_actions do %>
+  <%= link_to t("document_category.add_new_category"), new_dashboard_document_category_path, class: "btn btn-xs btn-block btn-primary",  data: { modal: true } %>
 <% end %>
 
 <div class="documents pb-5">
   <div class="container-fluid pt-6">
     
-    <div class="row">
-      <div class="col-md-12 text-right mb-3">
-        <%= link_to t("document_category.add_new_category"), new_dashboard_document_category_path, class: "btn btn-primary btn-sm" %>
-      </div>  
-    </div>
     <div class="row">
       <div class="col-12">
         <% if @categories.any? %>

@@ -40,14 +40,14 @@ module CategoriesHelper
         li_tag = content_tag(:li, class: "list-group-item level#{level}") do
           cat_name = if sub_categories.any? 
             content_tag(:a, data: {toggle: "collapse"}, aria: {expanded: "true", controls: "#menu#{level+1}-#{category.try(:id)}"}, href: "#menu#{level+1}-#{category.try(:id)}") do 
-              [content_tag(:i, "", class: "fe fe-plus"), content_tag(:i, "", class: "fe fe-minus")].join.html_safe
+              content_tag(:i, "", data: {feather: "chevron-down"})
             end + category.title 
           else 
             category.title
           end
           buttons = content_tag(:div, class: "actions") do 
-            [content_tag(:a, I18n.t("edit"), href: edit_link, class: "btn btn-secondary btn-sm"),
-             content_tag(:a, I18n.t("destroy"), href: destroy_link, data: { confirm: I18n.t("video_category.destroy_confirm_text"), method: :delete }, class: "btn btn-sm btn-danger")].join.html_safe
+            [content_tag(:a, "<i data-feather='edit'></i>".html_safe, href: edit_link, class: "btn btn-sm btn-white", data: { modal: true }),
+             content_tag(:a, "<i data-feather='trash'></i>".html_safe, href: destroy_link, data: { confirm: I18n.t("video_category.destroy_confirm_text"), method: :delete }, class: "btn btn-sm btn-white")].join.html_safe
           end
           [cat_name, buttons].join.html_safe 
         end
