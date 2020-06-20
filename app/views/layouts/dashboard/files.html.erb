@@ -114,55 +114,6 @@
 
     </div><!-- filemgr-wrapper -->
 
-    <div class="modal fade effect-scale" id="modalViewDetails" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-          <div class="modal-body pd-20 pd-sm-30">
-            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
-
-            <h5 class="tx-18 tx-sm-20 mg-b-30">View Details</h5>
-
-            <div class="row mg-b-10">
-              <div class="col-4">Filename:</div>
-              <div class="col-8">Medical Certificate.pdf</div>
-            </div><!-- row -->
-            <div class="row mg-b-10">
-              <div class="col-4">File ype:</div>
-              <div class="col-8">PDF File</div>
-            </div><!-- row -->
-            <div class="row mg-b-10">
-              <div class="col-4">File Size:</div>
-              <div class="col-8">10.45 KB</div>
-            </div><!-- row -->
-            <div class="row mg-b-10">
-              <div class="col-4">Created:</div>
-              <div class="col-8">Monday, July 02, 2018 9:34am</div>
-            </div><!-- row -->
-            <div class="row mg-b-10">
-              <div class="col-4">Modified:</div>
-              <div class="col-8">Monday, July 02, 2018 9:34am</div>
-            </div><!-- row -->
-            <div class="row mg-b-10">
-              <div class="col-4">Accessed:</div>
-              <div class="col-8">Monday, July 02, 2018 9:34am</div>
-            </div><!-- row -->
-            <div class="row mg-b-10">
-              <div class="col-4">Description:</div>
-              <div class="col-8">
-                <textarea class="form-control mg-t-5" rows="2" placeholder="Add description"></textarea>
-              </div>
-            </div><!-- row -->
-
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary mg-sm-l-5" data-dismiss="modal">Close</button>
-          </div><!-- modal-footer -->
-        </div><!-- modal-content -->
-      </div><!-- modal-dialog -->
-    </div><!-- modal -->
-
     <div class="modal fade effect-scale" id="modalShare" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -194,65 +145,9 @@
       </div><!-- modal-dialog -->
     </div><!-- modal -->
 
-    <div class="modal fade effect-scale" id="modalCopy" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-          <div class="modal-body pd-20 pd-sm-30">
-            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
-
-            <h5 class="tx-18 tx-sm-20 mg-b-0">Copy Item to</h5>
-            <p class="mg-b-25 tx-color-03">Please select a folder</p>
-
-            <div class="bd bg-ui-01 pd-10">
-              <ul class="nav nav-sidebar flex-column tx-13">
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Downloads</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Personal Stuff</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> 3d Objects</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Recordings</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Support</a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary mg-sm-r-5" data-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary">Copy</button>
-          </div><!-- modal-footer -->
-        </div><!-- modal-content -->
-      </div><!-- modal-dialog -->
-    </div><!-- modal -->
-
-    <div class="modal fade effect-scale" id="modalMove" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-          <div class="modal-body pd-20 pd-sm-30">
-            <button type="button" class="close pos-absolute t-15 r-20" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
-
-            <h5 class="tx-18 tx-sm-20 mg-b-0">Move Item to</h5>
-            <p class="mg-b-25 tx-color-03">Please select a folder</p>
-
-            <div class="bd bg-ui-01 pd-10">
-              <ul class="nav nav-sidebar flex-column tx-13">
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Downloads</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Personal Stuff</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> 3d Objects</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Recordings</a></li>
-                <li class="nav-item"><a href="" class="nav-link"><i data-feather="folder"></i> Support</a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary mg-sm-r-5" data-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary">Move</button>
-          </div><!-- modal-footer -->
-        </div><!-- modal-content -->
-      </div><!-- modal-dialog -->
-    </div><!-- modal -->
-
-    <div id="modal-holder"></div>
+    <div id="modal-holder"></div> 
+    
+    <%= yield :body_end %>
     
     <%= render "dashboard/shared/modals/become_tutor_modal" %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>

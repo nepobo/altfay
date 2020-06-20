@@ -1,71 +1,47 @@
-<tr>
-  <td>
-    <% if recording[:isAdmin] && meeting_uid_from_bbb(recording[:meetingID]).present? %> 
-      <div id="recording-title" class="form-inline edit_hover_class" data-recordid="<%= recording[:recordID] %>" data-meeting-uid="<%= meeting_uid_from_bbb(recording[:meetingID]) %>" data-path="<%= rename_recording_dashboard_meeting_path(meeting_uid: meeting_uid_from_bbb(recording[:meetingID])) %>">
-        <text id='recording-text'>
-          <% if recording[:metadata][:name] %>
-            <%= recording[:metadata][:name] %>
-          <% else %>
-            <%= recording[:name] %>
-          <% end %>
-        </text>
-        <a><i id="edit-record" class="fa fa-edit align-top ml-2" data-edit-recordid="<%= recording[:recordID] %>"></i></a>
-      </div>
-    <% else %>
-      <div class="form-inline">
-        <text id='recording-text'>
-          <% if recording[:metadata][:name] %>
-            <%= recording[:metadata][:name] %>
-          <% else %>
-            <%= recording[:name] %>
-          <% end %>
-        </text>
-      </div>
-    <% end %>  
-    <div class="small text-muted">
-      <%= t("recording.recorded_on", date: recording_date(recording[:startTime])) %>
-    </div>
-  </td>
-  <td id="recording-length" class="text-left" data-full-length="<%=recording[:playbacks].first[:length]%>">
-    <%= recording_length(recording[:playbacks]) %>
-  </td>
-  <td class="text-left">
-    <% if recording[:isAdmin] %> 
-      <div class="dropdown">
-        <% if recording[:metadata][:"gl-listed"] == "true" %>
-          <button class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown"><i class="dropdown-icon fas fa-globe px-2"></i> <%= t("recording.visibility.public") %></button>
-        <% else %>
-          <button class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown"><i class="dropdown-icon fas fa-link px-2"></i> <%= t("recording.visibility.unlisted") %></button>
-        <% end %>
-        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-          <%= button_to dashboard_update_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID], state: "public"), class: "dropdown-item" do %>
-            <i class="dropdown-icon fas fa-globe"></i> <%= t("recording.visibility.public") %>
-          <% end %>
-          <%= button_to dashboard_update_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID], state: "unlisted"), class: "dropdown-item" do %>
-            <i class="dropdown-icon fas fa-link"></i> <%= t("recording.visibility.unlisted") %>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
-  </td>  
-  <td>
-    <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
-    <% sorted_formats.each do |p| %>
-      <%= link_to t("recording.table.view"), p[:url], class: "btn btn-sm btn-primary", target: "_blank" %>
-    <% end %>
-  </td>
-  <td class="text-center">
-    <% if recording[:isAdmin] %>
-      <div class="item-action dropdown">
-        <a href="javascript:void(0)" data-toggle="dropdown" class="icon">
-          <i class="fas fa-ellipsis-v px-4"></i>
-        </a>
+<% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
+<% playback = sorted_formats.first %>
+<% recording_name = if recording[:metadata][:name] %>
+  <% recording[:metadata][:name] %>
+<% else %>
+  <% recording[:name] %>
+<% end %>
+
+<div class="col-6 col-sm-4 col-md-3 col-lg-3 file-recording">
+  <div class="card card-file">
+    <div class="dropdown-file">
+      <% if recording[:isAdmin] && meeting_uid_from_bbb(recording[:meetingID]).present? %>
+        <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
         <div class="dropdown-menu dropdown-menu-right">
-          <%= button_to dashboard_delete_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID]), method: :delete, class: "dropdown-item" do %>
-            <i class="dropdown-icon far fa-trash-alt"></i> <%= t("delete") %>
+          <%= link_to "#", class: "dropdown-item rename", data: { toggle: "modal", target: "#recordingModal#{ recording[:recordID] }" } do %> 
+            <i data-feather="edit"></i> <%= t("edit") %>
+          <% end %>
+          <%= link_to dashboard_delete_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID]), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+            <i data-feather="trash"></i> <%= t("destroy") %>
           <% end %>
         </div>
-      </div>
-    <% end %>
-  </td>  
-</tr>
+      <% end %>  
+    </div><!-- dropdown -->
+    <div class="card-file-thumb tx-pink" >
+      <%= link_to playback[:url], target: "_blank" do %>
+        <i class="far fa-file-video"></i>
+      <% end %>  
+    </div>
+    <div class="card-body">
+      <h6><text><%= link_to recording_name, playback[:url], class: "link-02", target: "_blank" %></text></h6>
+      <p class="ellipsis recording-date">
+        <%= t("recording.recorded_on", date: recording_date(recording[:startTime])) %>
+      </p>
+      <p class="ellipsis recording-visibility">
+        <%= t("recording.visibility.title") %>: 
+        <% if recording[:metadata][:"gl-listed"] == "true" %> 
+          <%= t("recording.visibility.public") %>
+        <% else %>
+          <%= t("recording.visibility.unlisted") %>
+        <% end %> 
+      </p>
+    </div>
+    <div class="card-footer">
+      <%= recording_length(recording[:playbacks]) %>
+    </div>
+  </div>
+</div><!-- col -->

@@ -406,6 +406,8 @@ en:
     recorded_on: Recorded on %{date}
     minutes: min
     hours: h
+    successfully_updated: Recording is successfully updated
+    unable_to_update: Unable to update recording 
     table:
       name: Name
       thumbnails: Thumbnails
@@ -415,6 +417,7 @@ en:
       formats: Formats
       view: View
     visibility:
+      title: Visibility
       public: Public
       unlisted: Unlisted
   rename: Rename

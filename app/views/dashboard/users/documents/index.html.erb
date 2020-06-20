@@ -1,67 +1,45 @@
-<% content_for :top_menu do %>
-    <li class="nav-item">
-      <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
-        <%= t("header.dropdown.my_documents") %>
-      <% end %>
-    </li>
-    <li class="nav-item">
-      <%= active_link_to dashboard_document_categories_path, class: "nav-link" do %>
-        <%= t("header.dropdown.document_categories") %>
-      <% end %>
-    </li>
-    <li class="nav-item">
-      <%= active_link_to dashboard_pupil_documents_path, class: "nav-link" do %>
-        <%= t("header.dropdown.subscription_documents") %>
-      <% end %>
-    </li>
+<% content_for :files_actions do %>
+  <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-xs btn-block btn-primary", data: { modal: true } %>
 <% end %>
 
-<div class="documents pb-5">
-  <div class="container-fluid pt-6">
-    
-    <% filters_expanded = params[:document_category_id].present? %>
-    <div class="row filters-row">
-      <div class="col-sm-9">
-        <div class="input-group mb-3" id="search_bar">
-          <div class="input-group-prepend">
-            <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
-              <i class="fa fa-chevron-up"></i>
-              <i class="fa fa-chevron-down"></i>
-              <%= t("filters") %>
-            </button>
-          </div>
-          <input type="text"  class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
-        </div>
-      </div>
-      <div class="col-sm-3 text-right">
-        <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary" %>
-      </div>
-      <div class="col-sm-12">
-        <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
-          <div class="card card-body">
+<% content_for :files_filters do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
+  </div>
+  <div class="d-none d-sm-block">
+    <%= form_tag dashboard_documents_path, method: :get, id: 'pupilVideoFilters', class: "form-inline" do %>
+      <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
+      <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn-default btn" if params[:document_category_id].present? %>   
+    <% end %>
+  </div>  
+  <nav class="nav d-sm-none d-flex mg-l-auto">
+    <a class="nav-link" data-toggle="collapse" href="#filtersForm" role="button" aria-controls="filtersForm"><i data-feather="filter"></i></a>
+  </nav>
+<% end %>
+
+<% filters_expanded = params[:document_category_id].present? %>
+<% content_for :files_content_top do %>
+  <div class="<%= filters_expanded  ? 'd-sm-none d-block row collapse show' : 'd-sm-none d-block row collapse' %>" id="filtersForm">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-body">
+          <div>
             <%= form_tag dashboard_documents_path, method: :get, id: 'pupilVideoFilters' do %>
-              <div class="row">
-                <div class="col-sm-6">
-                  <div class="form-group">
-                    <%= label_tag t("document.category"), nil, class: "form-label" %>
-                    <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
-                  </div>
-                </div>
-                <div class="col-md-12">
-                  <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn-default btn" %>
-                </div>  
-              </div>      
+              <div class="form-group">
+                <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
+              </div>
+              <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn btn-light" %>   
             <% end %>
           </div>
         </div>
-      </div>  
-    </div>
-
-    <br/>
-    <div class="row">
-      <div class="col-12" id="documents">
-        <%= render "list", documents: @documents %>
       </div>
     </div>
+  </div>
+<% end %>
+
+<div class="row">
+  <div class="col-12" id="documents">
+    <%= render "list", documents: @documents %>
   </div>
 </div>

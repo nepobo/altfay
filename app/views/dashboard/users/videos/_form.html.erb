@@ -50,11 +50,10 @@
       <br/>
       <div class="row">
         <div class="col-md-12">
-          <label class="custom-switch">
-            <%= f.check_box :is_free, class: "custom-switch-input form-control", placeholder: true %>
-            <span class="custom-switch-indicator"></span>
-          </label>
-          <%= f.label :is_free %>
+          <div class="custom-control custom-switch">
+            <%= f.check_box :is_free, class: "custom-control-input" %>
+            <%= f.label :is_free, nil, class: "custom-control-label" %>
+          </div>
           <div class="invalid-feedback d-block"><%= video.errors.full_messages_for(:is_free).first %></div>
         </div>
       </div>

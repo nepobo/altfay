@@ -89,18 +89,6 @@ class Dashboard::MeetingsController < DashboardController
     respond_modal_with @meeting, location: dashboard_meetings_path
   end
   
-  def rename_recording
-    if params[:setting] == "rename_recording"
-      @meeting.update_recording(params[:record_id], "meta_name" => params[:record_name])
-    end
-
-    if request.referrer
-      redirect_to request.referrer
-    else
-      redirect_to dashboard_meeting_path(@meeting)
-    end
-  end
-
   def join
     if current_user.blank? && !@meeting.access_public?
       redirect_to dashboard_login_path && return 

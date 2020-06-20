@@ -182,13 +182,14 @@ Rails.application.routes.draw do
       end 
           
       get '/recordings', to: 'recordings#index', as: :recordings
-      
+        
       post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
           
       # Recording operations routes
       scope '/:meetingID' do
         # Manage recordings
         scope '/:record_id' do
+          get '/', to: 'recordings#edit', as: :edit_recording
           post '/', to: 'recordings#update_recording', as: :update_recording
           delete '/', to: 'recordings#delete_recording', as: :delete_recording
         end

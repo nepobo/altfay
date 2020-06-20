@@ -5,6 +5,8 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   layout "dashboard/files"
   
+  respond_to :html, :json
+  
   def index
     authorize User::Document, :index?
     base_scope = current_user.documents.left_joins(:category, :owner)
@@ -19,10 +21,12 @@ class Dashboard::Users::DocumentsController < DashboardController
     @document = current_user.documents.new
     @file_size_limit = current_user.profile.document_size_limit
     authorize @document
+    respond_modal_with @document
   end
   
   def edit
     @file_size_limit = current_user.profile.document_size_limit
+    respond_modal_with @document
   end
   
   def create
@@ -31,11 +35,10 @@ class Dashboard::Users::DocumentsController < DashboardController
     authorize @document
     if @document.save
       flash[:success] = I18n.t("document.create_document_success")
-      redirect_to dashboard_documents_path
     else
-      flash.now[:alert] = I18n.t("document.create_document_error")
-      render :new
+      flash[:alert] = I18n.t("document.create_document_error")
     end
+    respond_modal_with @document, location: dashboard_documents_path
   end
   
   def update
@@ -43,20 +46,15 @@ class Dashboard::Users::DocumentsController < DashboardController
     @file_size_limit = current_user.profile.document_size_limit
     if @document.update_attributes(document_params)
       flash[:success] = I18n.t("document.update_document_success")
-      redirect_to dashboard_documents_path
     else
-      flash.now[:alert] = I18n.t("document.update_document_error")
-      render :edit 
+      flash[:alert] = I18n.t("document.update_document_error")
     end
+    respond_modal_with @document, location: dashboard_documents_path
   end  
   
   def destroy
     authorize @document
-    if @document.destroy
-      flash[:success] = I18n.t("document.destroy_document_success")
-    else
-      flash[:success] = I18n.t("document.destroy_document_error")
-    end
+    @document.destroy
     redirect_to dashboard_documents_path
   end          
 

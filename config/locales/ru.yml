@@ -410,6 +410,8 @@ ru:
     recorded_on: "Записано %{date}"
     minutes: мин.
     hours: час.
+    successfully_updated: Запись успешно изменена
+    unable_to_update: Невозможно изменить запись
     table:
       name: Наименование
       thumbnails: Миниатюры
@@ -419,6 +421,7 @@ ru:
       formats: Форматы
       view: Смотреть
     visibility:
+      title: Видимость
       public: Общедоступно
       unlisted: Не показывать в списке
   rename: Переименовать
