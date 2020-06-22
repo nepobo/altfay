@@ -130,6 +130,6 @@ Rails.application.configure do
   
   config.host = "beta-altfay.com"
   config.base_url = "https://beta-altfay.com"
-  config.media_server_url = "https://media.altfay.com/"
-  config.media_server_upload_endpoint = "https://media.altfay.com/files/"
+  config.media_server_url = "https://mediabeta.altfay.com/"
+  config.media_server_upload_endpoint = "https://mediabeta.altfay.com/files/"
 end
