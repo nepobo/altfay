@@ -309,7 +309,7 @@
       right: 290px; } }
   @media (min-width: 1200px) {
     .contact-content-body .tab-pane > .row {
-      max-width: 800px; } }
+      max-width: 800px; } } 
 
 .contact-content-sidebar {
   background-color: #fff;

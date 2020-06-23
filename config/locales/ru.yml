@@ -833,6 +833,7 @@ ru:
     email: Email
     contact_information: Информация о контакте
     search_contacts: Поиск
+    destroy_confirm_text: Вы действительно хотите удалить %{name}?
   subscription:
     title: Подписчики
     menu_title: Подписки

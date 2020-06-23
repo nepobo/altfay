@@ -829,6 +829,7 @@ en:
     email: Email
     contact_information: Contact Information 
     search_contacts: Search contacts
+    destroy_confirm_text: Are you sure you want to delete %{name}?
   subscription:
     title: Subscribers
     menu_title: Subscriptions

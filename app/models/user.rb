@@ -171,8 +171,8 @@ class User < ApplicationRecord
   def contacts
     contact_ids = [tutors.pluck(:id) + pupils.pluck(:id)].flatten.uniq
     User.where(id: contact_ids).ordered
-  end  
-  
+  end
+    
   def admin? 
     has_role? :admin
   end

@@ -1,5 +1,5 @@
 class Dashboard::Users::ContactsController < DashboardController
-  before_action :find_contact, only: :show
+  before_action :find_contact, only: [:show, :destroy]
   
   layout "dashboard/contacts"
     
@@ -15,7 +15,12 @@ class Dashboard::Users::ContactsController < DashboardController
       format.html { redirect_to dashboard_contacts_path }
       format.js
     end  
-  end 
+  end
+  
+  def destroy
+    User::DeleteContact.new(current_user, @contact).perform
+    redirect_to dashboard_contacts_path
+  end  
   
   private 
   
