@@ -286,6 +286,10 @@ en:
         file_size_is_too_large: File size is too big. Max allowed size is 
         upload_error: Unable to upload the file 
         do_you_want_to_continue: Do you want to continue?
+    notification:
+      notifications: Notifications
+      view_all_notifications: View all notifications
+      no_notification: There are no notifications   
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete       
@@ -764,7 +768,11 @@ en:
     description: Description
     main_settings: Settings
   chat:
-    chat: Chat  
+    chat: Chat
+  notification:
+    notifications: Notifications
+    view_all_notifications: View all notifications
+    no_notification: There are no notifications    
   group_member:
     members: Members
     name: Name
@@ -874,6 +882,8 @@ en:
     invalid_phone: Incorrect phone number
     user_is_already_invited: User has been already invited
     user_is_already_subscribed: This user is already subscribed to you
+    notification_text: "%{tutor_name} invited you to start collaboration."
+    notification_text_with_group: "%{tutor_name} invited you to join %{group_name} group."
     show:
       title: There is a new invitation from %{tutor_name}
       approve_title_html: To accept the invitation please %{login_url} or %{registration_url}

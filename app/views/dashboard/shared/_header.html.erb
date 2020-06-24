@@ -45,6 +45,7 @@
     </ul>
   </div><!-- navbar-menu-wrapper -->
   <div class="navbar-right">
+    <!--
     <div class="dropdown dropdown-message">
       <a href="" class="dropdown-link new-indicator" data-toggle="dropdown">
         <i data-feather="message-square"></i>
@@ -60,18 +61,20 @@
               <p>nam libero tempore cum so...</p>
               <span>Mar 15 12:32pm</span>
             </div><!-- media-body -->
-          </div><!-- media -->
-        </a>
+    <!--      </div><!-- media -->
+    <!--    </a>
         <div class="dropdown-footer"><a href="">View all Messages</a></div>
       </div><!-- dropdown-menu -->
-    </div><!-- dropdown -->
-    <div class="dropdown dropdown-notification">
+    <!--</div><!-- dropdown -->
+    <div class="dropdown dropdown-notification" id="notificationsCenter">
       <a href="" class="dropdown-link new-indicator" data-toggle="dropdown">
         <i data-feather="bell"></i>
         <span>2</span>
       </a>
       <div class="dropdown-menu dropdown-menu-right">
-        <div class="dropdown-header">Notifications</div>
+        <div class="dropdown-header">
+          <%= t("notification.notifications") %>
+        </div>
         <a href="" class="dropdown-item">
           <div class="media">
             <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/350" class="rounded-circle" alt=""></div>
@@ -81,7 +84,9 @@
             </div><!-- media-body -->
           </div><!-- media -->
         </a>
-        <div class="dropdown-footer"><a href="">View all Notifications</a></div>
+        <div class="dropdown-footer">
+          <a href=""><%= t("notification.view_all_notifications") %></a>
+        </div>
       </div><!-- dropdown-menu -->
     </div><!-- dropdown -->
     <div class="dropdown dropdown-profile">

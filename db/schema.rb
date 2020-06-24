@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200512064453) do
+ActiveRecord::Schema.define(version: 20200623121622) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -162,6 +162,17 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.index ["name"], name: "index_meetings_on_name"
     t.index ["uid"], name: "index_meetings_on_uid"
     t.index ["user_id"], name: "index_meetings_on_user_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "notificatable_type"
+    t.bigint "notificatable_id"
+    t.boolean "is_read", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["notificatable_type", "notificatable_id"], name: "index_notifications_on_notificatable_type_and_notificatable_id"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "occupation_translations", force: :cascade do |t|

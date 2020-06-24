@@ -290,6 +290,10 @@ ru:
         file_size_is_too_large: Недопустимый размер файла. Максимальный размер 
         upload_error: Ошибка при загрузке файла
         do_you_want_to_continue: Вы хотите продолжить?
+    notification:
+      notifications: Уведомления
+      view_all_notifications: Смотреть все уведомления
+      no_notification: Нет новых уведомлений    
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить  
@@ -768,7 +772,11 @@ ru:
     description: Описание
     main_settings: Параметры
   chat:
-    chat: Чат  
+    chat: Чат
+  notification:
+    notifications: Уведомления
+    view_all_notifications: Смотреть все уведомления
+    no_notification: Нет новых уведомлений
   group_member:
     members: Участники
     name: Имя
@@ -878,6 +886,8 @@ ru:
     invalid_phone: Некорректный номер телефона
     user_is_already_invited: Вы уже отправляли приглашение на данный номер
     user_is_already_subscribed: Данный пользователь уже является вашим подписчиком
+    notification_text: "%{tutor_name} хочет добавить вас в контакты."
+    notification_text_with_group: "%{tutor_name} пригласил вас в группу %{group_name}."
     show:
       title: Вы получили приглашение от %{tutor_name}
       approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}

@@ -53,7 +53,8 @@ class User < ApplicationRecord
   has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
   has_many :tutor_groups, through: :group_memberships, source: :group
 
-  has_many :potential_tutors, dependent: :destroy                            
+  has_many :potential_tutors, dependent: :destroy
+  has_many :notifications, dependent: :destroy                        
 
   has_and_belongs_to_many :occupations
 

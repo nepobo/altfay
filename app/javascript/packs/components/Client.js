@@ -1,0 +1,44 @@
+import fetch from 'isomorphic-fetch'
+
+class Client {
+  
+  getNotifications() {
+    return this.callApi('/api/v1/notifications.json')
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
+  callApi(url, headers = {}, method = 'get', body = null) {
+    return fetch(url, {
+      method: method,
+      headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json' }, headers),
+      body: (body ? JSON.stringify(body): null)
+    }).then(this.checkStatus)
+    .then(this.parseJson)
+  }
+  
+  checkStatus(response) {
+    if ((response.status >= 200 && response.status < 300) || response.status === 422) { 
+      return response;
+    } else {
+      const error = new Error(`HTTP Error ${response.statusText}`);
+      error.status = response.statusText;
+      error.response = response;
+      console.log(error.response);
+      throw error;
+    }
+  }
+  
+  parseJson(response) {
+    return response.json();
+  }
+  
+  handleApiError(error) {
+    console.log('handle error:' + error.message);
+  }
+  
+}
+
+export const client = new Client()  

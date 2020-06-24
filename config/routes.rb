@@ -199,6 +199,22 @@ Rails.application.routes.draw do
     end
   end
   
+  namespace :api, :defaults => {:format => :json} do
+     namespace :v1 do
+       resources :videos do
+         member do 
+           post :update_transcoding_status
+         end 
+       end
+       resources :documents do
+         member do 
+           post :update_status
+         end 
+       end
+       resources :notifications
+     end
+  end
+  
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
   Refinery::Core::Engine.routes.draw do
@@ -218,20 +234,5 @@ Rails.application.routes.draw do
       #get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
     end  
   end 
-  
-  namespace :api, :defaults => {:format => :json} do
-     namespace :v1 do
-       resources :videos do
-         member do 
-           post :update_transcoding_status
-         end 
-       end
-       resources :documents do
-         member do 
-           post :update_status
-         end 
-       end
-     end
-  end
-      
+        
 end
