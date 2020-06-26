@@ -1,7 +1,0 @@
-$("nav#groupMenu .nav-link").removeClass("active");
-$("#groupMembersLink").addClass("active");
-
-$("#groupContent").html("<%= j render(partial: 'list', locals: {members: @members, group: @group}) %>");
-$("#groupSidebarActions").html("<%= j render(partial: 'actions', locals: {group: @group}) %>");
-
-feather.replace();

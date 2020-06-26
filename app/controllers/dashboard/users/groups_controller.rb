@@ -1,9 +1,7 @@
 class Dashboard::Users::GroupsController < DashboardController
   before_action :find_groups
   before_action :find_group, only: [:show, :edit, :update, :destroy]
-  
-  layout "dashboard/groups"
-  
+    
   respond_to :html, :json, :xlsx
   
   def index

@@ -1,16 +1,3 @@
-<div class="d-flex align-items-center justify-content-between mg-b-25">
-    <h6 class="mg-b-0"></h6>
-    <div class="d-flex">
-      <%= link_to dashboard_contact_path(contact), 
-          method: :delete, 
-          data: { confirm: t("contact.destroy_confirm_text", name: contact.full_name) }, 
-          class: "btn btn-sm btn-white d-flex align-items-center" do 
-      %>
-        <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"> <%= t("destroy") %></span>
-      <% end %>
-    </div>
-</div>
-
 <div class="row">
   <div class="col-6 col-sm-6">
     <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.firstname") %></label>

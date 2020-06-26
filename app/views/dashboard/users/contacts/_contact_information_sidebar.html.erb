@@ -10,9 +10,13 @@
 
 <hr class="mg-y-20">
 
-<label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15">Options</label>
+<label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
 <nav class="nav flex-column contact-content-nav mg-b-25">
-  <a href="" class="nav-link"><i data-feather="message-square"></i> Write a message</a>
-  <a href="" class="nav-link"><i data-feather="share"></i> Share a file</a>
-  <a href="" class="nav-link"><i data-feather="delete"></i> Delete this Contact</a>
+  <%= link_to dashboard_contact_path(contact), 
+      method: :delete, 
+      data: { confirm: t("contact.destroy_confirm_text", name: contact.full_name) }, 
+      class: "nav-link" do 
+  %>
+    <i data-feather="trash"></i> <%= t("destroy") %>
+  <% end %>
 </nav>

@@ -65,7 +65,7 @@ $(function(){
     $(this).addClass('d-none');
   });
 
-  $('#contactOptions').on('click', function(e){
+  $("a[data-toggle='contactOptions']").on('click', function(e){
     e.preventDefault();
     $('body').toggleClass('contact-options-show');
   })

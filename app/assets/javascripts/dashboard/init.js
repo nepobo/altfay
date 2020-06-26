@@ -1,10 +1,22 @@
 $(document).on('turbolinks:load', function(){ 
+  var controller = $("body").data('controller');
+  var action = $("body").data('action');
+  
   var currentLocale = $("body").data('locale');
   var country = "RU";
   if (currentLocale == "en") {
     country =  "US"
   } else {
     country = "RU"
+  }
+  
+  if (controller == "dashboard/users/groups" && action == "show" || 
+      controller == "dashboard/users/groups/members" && action == "index") {
+    if(window.matchMedia('(max-width: 991px)').matches) {
+      $('body').addClass('contact-content-show');
+      $('body').removeClass('contact-content-visible');
+      $('#contactContentHide').removeClass('d-none');
+    }
   }
 
   //var phoneInput = $('.phone-input');

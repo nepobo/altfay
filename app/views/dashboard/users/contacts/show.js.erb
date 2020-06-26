@@ -1,6 +1,6 @@
 <% if @contact %>
-  $("#contactInformation").html("<%= j render(partial: 'contact_information', locals: {contact: @contact}) %>");
-  $("#contactContentSidebar").html("<%= j render(partial: 'contact_information_sidebar', locals: {contact: @contact}) %>");
+  $("#contentBody").html("<%= j render(partial: 'contact_information', locals: {contact: @contact}) %>");
+  $("#rightSidebar").html("<%= j render(partial: 'contact_information_sidebar', locals: {contact: @contact}) %>");
   
   $('.contact-list .media').removeClass('active');
   $("*[data-contactid='<%= @contact.id %>']").addClass('active');
@@ -10,8 +10,6 @@
   if(window.matchMedia('(max-width: 991px)').matches) {
     $('body').addClass('contact-content-show');
     $('body').removeClass('contact-content-visible');
-
-    $('#mainMenuOpen').addClass('d-none');
     $('#contactContentHide').removeClass('d-none');
   };
   

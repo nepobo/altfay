@@ -1,12 +1,12 @@
 <header class="navbar navbar-header navbar-header-fixed">
-  <% if current_layout == "contacts" %>
-    <a href="" id="mainMenuOpen" class="burger-menu"><i data-feather="menu"></i></a>
-    <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
-  <% end %>
-  <% if current_layout == "files" %>
-    <a href="" id="mainMenuOpen" class="burger-menu d-none"><i data-feather="menu"></i></a>
-    <a href="" id="filemgrMenu" class="burger-menu d-lg-none"><i data-feather="arrow-left"></i></a>
-  <% end %>
+  <%# if current_layout == "contacts" %>
+  <!-- <a href="" id="mainMenuOpen" class="burger-menu"><i data-feather="menu"></i></a> -->
+  <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <%# end %>
+  <%# if current_layout == "files" %>
+    <!--a href="" id="mainMenuOpen" class="burger-menu d-none"><i data-feather="menu"></i></a>
+    <a href="" id="filemgrMenu" class="burger-menu d-lg-none"><i data-feather="arrow-left"></i></a>-->
+  <%# end %>
   <div class="navbar-brand">
     <%= link_to dashboard_root_path, class: "df-logo" do %>
       Alt<span>fay</span>
@@ -20,28 +20,28 @@
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div><!-- navbar-menu-header -->
     <ul class="nav navbar-menu">
-      <li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none">Main Navigation</li>
-      <%= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
-        <i data-feather="users"></i> <%= t("frontend.top_menu.contacts") %>
-      <% end %>
-      <%= active_link_to dashboard_videos_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/videos", "dashboard/users/documents", "dashboard/recordings",  "dashboard/users/video_categories",  "dashboard/users/document_categories"], []] do %>
-        <i data-feather="file"></i> <%= t("frontend.top_menu.files") %>
-      <% end %>
-      <%= active_link_to dashboard_meetings_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="video"></i> <%= t("frontend.top_menu.meetings") %>
-      <% end %>
-      <% if current_user.try(:page) && policy(current_user.page).update? %>
-        <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="book-open"></i> <%= t("header.dropdown.personal_page.title") %>
-        <% end %>
-      <% end %>
-      <% if current_user.show_become_tutor_link? %>
+      <!--<li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none">Main Navigation</li>
+      <%#= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
+        <i data-feather="users"></i> <%#= t("frontend.top_menu.contacts") %>
+      <%# end %>
+      <%#= active_link_to dashboard_videos_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/videos", "dashboard/users/documents", "dashboard/recordings",  "dashboard/users/video_categories",  "dashboard/users/document_categories"], []] do %>
+        <i data-feather="file"></i> <%#= t("frontend.top_menu.files") %>
+      <%# end %>
+      <%#= active_link_to dashboard_meetings_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="video"></i> <%#= t("frontend.top_menu.meetings") %>
+      <%# end %>
+      <%# if current_user.try(:page) && policy(current_user.page).update? %>
+        <%#= active_link_to dashboard_edit_personal_page_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="book-open"></i> <%#= t("header.dropdown.personal_page.title") %>
+        <%# end %>
+      <%# end %>
+      <%# if current_user.show_become_tutor_link? %>
         <li class="nav-item">
-          <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
- 		        <%= t("potential_tutor.become_tutor") %>
- 		     <% end %> 
+          <%#= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+ 		        <%#= t("potential_tutor.become_tutor") %>
+ 		     <%# end %> 
         </li>    
-      <% end %>
+      <%# end %>-->
     </ul>
   </div><!-- navbar-menu-wrapper -->
   <div class="navbar-right">
@@ -67,27 +67,6 @@
       </div><!-- dropdown-menu -->
     <!--</div><!-- dropdown -->
     <div class="dropdown dropdown-notification" id="notificationsCenter">
-      <a href="" class="dropdown-link new-indicator" data-toggle="dropdown">
-        <i data-feather="bell"></i>
-        <span>2</span>
-      </a>
-      <div class="dropdown-menu dropdown-menu-right">
-        <div class="dropdown-header">
-          <%= t("notification.notifications") %>
-        </div>
-        <a href="" class="dropdown-item">
-          <div class="media">
-            <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/350" class="rounded-circle" alt=""></div>
-            <div class="media-body mg-l-15">
-              <p>Congratulate <strong>Socrates Itumay</strong> for work anniversaries</p>
-              <span>Mar 15 12:32pm</span>
-            </div><!-- media-body -->
-          </div><!-- media -->
-        </a>
-        <div class="dropdown-footer">
-          <a href=""><%= t("notification.view_all_notifications") %></a>
-        </div>
-      </div><!-- dropdown-menu -->
     </div><!-- dropdown -->
     <div class="dropdown dropdown-profile">
       <a href="" class="dropdown-link" data-toggle="dropdown" data-display="static">

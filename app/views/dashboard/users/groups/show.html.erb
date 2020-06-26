@@ -1,7 +1,1 @@
-<% content_for :group_content do %>
-  <%= render "group_details", group: @group %>
-<% end %>
-
-<% content_for :group_actions do %>
-  <%= render "actions", group: @group %>
-<% end %>
+<%= render "group_content", group: @group, groups: @groups %>

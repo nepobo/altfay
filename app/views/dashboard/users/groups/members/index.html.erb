@@ -1,8 +1,26 @@
-<% content_for :group_content do %>
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar" data-url="<%= dashboard_groups_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+  <%= link_to  new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("invitation.invite_btn_title") %>"><i data-feather="plus"></i></span>
+  <% end %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/users/groups/list", groups: @groups %>
+<% end %>  
+
+<% content_for :content_header do %>
+  <%= render "dashboard/users/groups/menu", group: @group %>
+<% end %>
+
+<% content_for :content_body do %>
   <%= render "list", members: @members, group: @group %>
 <% end %>
 
-<% content_for :group_actions do %>
+<% content_for :right_sidebar do %>
   <%= render "actions", group: @group %>
 <% end %>
 

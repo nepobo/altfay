@@ -1,11 +1,28 @@
-<% content_for :contacts_list do %>
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control" placeholder="<%= t("contact.search_contacts") %>">
+  </div>
+  <%= link_to  "#", class: "btn btn-xs btn-icon btn-primary", data: {toggle: "modal", target: "#inviteModal"} do %>
+    <span data-toggle="tooltip" title="<%= t("invitation.invite_btn_title") %>"><i data-feather="user-plus"></i></span>
+  <% end %>
+<% end %>
+
+<% content_for :left_sidebar do %>
   <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
 <% end %>
 
-<% content_for :contact_content_body do %>
+<%= content_for :content_header do %>
+  <nav class="nav">
+    <a href="#contactInformation" class="nav-link active" data-toggle="tab"><%= t("contact.contact_information") %></a>
+  </nav>
+  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-xl-none"><i data-feather="more-horizontal"></i></a>
+<% end %>
+
+<% content_for :content_body do %>
   <%= render "contact_information", contact: @contact %>
 <% end %>
 
-<% content_for :contact_content_sidebar do %>
+<% content_for :right_sidebar do %>
   <%= render "contact_information_sidebar", contact: @contact %>
 <% end %>

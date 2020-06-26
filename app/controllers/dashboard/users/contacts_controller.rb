@@ -1,7 +1,5 @@
 class Dashboard::Users::ContactsController < DashboardController
   before_action :find_contact, only: [:show, :destroy]
-  
-  layout "dashboard/contacts"
     
   def index
     base_scope = current_user.contacts

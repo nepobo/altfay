@@ -3,8 +3,6 @@ class Dashboard::Users::Groups::MembersController < DashboardController
   before_action :find_group
   before_action :find_member, only: :destroy
   
-  layout "dashboard/groups"
-  
   #respond_to :html, :json
        
   def index
