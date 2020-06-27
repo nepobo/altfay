@@ -7,6 +7,7 @@ class Dashboard::MeetingsController < DashboardController
   respond_to :html, :json, :xlsx
   
   #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
+  before_action :find_meetings, only: [:index, :show]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
@@ -14,15 +15,6 @@ class Dashboard::MeetingsController < DashboardController
   breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: [:index, :show]
   
   def index
-    @meetings = current_user.accessible_meetings
-    start = params.fetch(:start_date, Time.zone.now).to_date
-    start_date = start.beginning_of_month
-    end_date = start.end_of_month
-    @mode = params[:mode]
-    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
-    
-    @meeting = Meeting.new(access_mode: "public", send_email: true)
-    @meeting.time_zone = current_user.time_zone
   end
   
   def new
@@ -52,7 +44,6 @@ class Dashboard::MeetingsController < DashboardController
   def show
     if current_user.blank?
       if @meeting.access_public?
-        @recordings = @meeting.public_recordings  
         render :join, layout: "login"
         return
       else 
@@ -69,17 +60,9 @@ class Dashboard::MeetingsController < DashboardController
     @is_running = @meeting.running?
     @date = params[:date]
     @mode = params[:mode]
-    if @meeting.can_managed_by?(current_user)
-      @recordings = @meeting.recordings.each { |rec| rec[:isAdmin] = true }
-    else 
-      @recordings = @meeting.public_recordings  
-      render :join
-    end  
+    render :join  
   end
   
-  def details
-  end  
-
   def update
     if @meeting.update_attributes(meeting_params)
       flash[:success] = I18n.t("meeting.update_meeting_success")
@@ -88,6 +71,9 @@ class Dashboard::MeetingsController < DashboardController
     end
     respond_modal_with @meeting, location: dashboard_meetings_path
   end
+  
+  def details
+  end  
   
   def join
     if current_user.blank? && !@meeting.access_public?
@@ -233,6 +219,17 @@ class Dashboard::MeetingsController < DashboardController
       else 
         User.none
       end    
+    end
+    
+    def find_meetings
+      @meetings = current_user.accessible_meetings
+      start = params.fetch(:start_date, Time.zone.now).to_date
+      start_date = start.beginning_of_month
+      end_date = start.end_of_month
+      #@mode = params[:mode]
+      events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
+      @events = events.select { |ev| ev.start_time && ev.start_time >= Time.zone.now }
+                      .sort_by { |ev| ev.start_time }
     end  
 
     def find_meeting

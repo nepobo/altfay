@@ -1,13 +1,13 @@
-<%= active_link_to dashboard_group_path(group), class: "nav-link", active: :exact do %>
+<%= active_link_to dashboard_group_path(group), class: "nav-link", active: [['dashboard/users/groups'], ['show', 'index']] do %>
   <%= t("group.main_settings") %>
 <% end %>
 <%= active_link_to dashboard_group_members_path(group), class: "nav-link",  data: {turbolinks: false} do %>
   <%= t("group_member.members") %>
 <% end %>
-<%= link_to dashboard_group_documents_path(group), class: "nav-link", data: {turbolinks: false} do %>
+<%= active_link_to dashboard_group_documents_path(group), class: "nav-link", data: {turbolinks: false} do %>
   <%= t("group_content.documents") %>
 <% end %>
-<%= link_to dashboard_group_videos_path(group), class: "nav-link", data: {turbolinks: false} do %>
+<%= active_link_to dashboard_group_videos_path(group), class: "nav-link", data: {turbolinks: false} do %>
   <%= t("group_content.videos") %>
 <% end %>
 <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-none d-sm-block d-md-block d-xl-none"><i data-feather="more-horizontal"></i></a>

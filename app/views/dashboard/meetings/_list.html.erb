@@ -1,0 +1,14 @@
+<% events.each do |event| %>
+  <% container_class = (current_event.present? && current_event == event) ? "media active" : "media" %>
+  <div class="<%= container_class %>" data-groupid="<%= event.id %>">
+    <div class="media-body mg-l-10">
+      <h6 class="tx-13 mg-b-3">
+        <%= link_to event.name, dashboard_meeting_path(event, date: event.start_time.to_date) %>
+      </h6>
+      <span class="tx-12">
+        <%= l(event.start_time, format: :long) if event.start_time %> 
+        <%= [". ", event.owner.full_name].join unless event.owner == current_user %>
+      </span>
+    </div>
+  </div>
+<% end %>

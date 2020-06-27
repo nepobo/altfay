@@ -5,9 +5,7 @@ class Dashboard::RecordingsController < DashboardController
   before_action :verify_meeting_ownership, only: [:update_recording, :delete_recording]
 
   META_LISTED = "gl-listed"
-  
-  layout "dashboard/files"
-  
+    
   respond_to :html, :json
   
   def index 

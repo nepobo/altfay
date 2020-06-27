@@ -3,9 +3,7 @@ require "file_type_icon"
 class Dashboard::Users::Groups::DocumentsController < DashboardController
   before_action :find_groups
   before_action :find_group
-  
-  layout "dashboard/groups"
-       
+         
   def index
     @group_documents = @group.documents.ordered
     @group_categories = @group.document_categories.ordered

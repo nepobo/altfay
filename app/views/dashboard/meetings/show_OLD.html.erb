@@ -1,0 +1,68 @@
+<% content_for :top_menu do %>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meeting_path(@meeting), class: "nav-link", active: { mode: nil } do %>
+      <%= t("meeting.main_settings") %>
+    <% end %>
+  </li>
+  <li class="nav-item">
+    <%= active_link_to dashboard_meeting_path(@meeting, mode: 'recordings'), class: "nav-link", active: { mode: 'recordings' } do %>
+      <%= t("meeting.records") %>
+    <% end %>
+  </li>
+<% end %>
+
+<%# breadcrumb @meeting.name, dashboard_meeting_path(@meeting, date: params[:date]) %>
+
+<div class="container-fluid pt-6 meeting-edit">
+  <div class="row mt-2 meeting-edit">
+    <div class="col-lg-8 col-md-6">
+      <p class="subtitle"><%= @meeting.name %></p>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <% if @is_running %>
+        <%= button_to t("join"), join_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
+      <% else %>
+        <% if @meeting.owned_by?(current_user) %>
+          <%= button_to t("start"), start_dashboard_meeting_path(@meeting), class: "btn btn-primary btn-block" %>
+        <% end %>  
+      <% end %>
+    </div>  
+  </div>
+  <div class="row" >
+    <div class="col-md-12 actions-box">
+      <%= form_for @meeting, url: notify_dashboard_meeting_path(@meeting), method: :post do |f| %>
+        <button type="submit" class="btn btn-secondary btn-sm">
+          <i class="fas fa-envelope"></i> <%= t("meeting.notify_users") %>
+        </button>
+      <% end %>
+      <%= link_to export_attendees_dashboard_meeting_path(@meeting, format: :xlsx), class: "btn btn-secondary btn-sm" do %>
+        <i class="fas fa-download"></i> <%= t("meeting.export_to_excel") %>
+      <% end %>
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
+  
+  <div class="card">
+    <div class="card-body">
+      <% if @mode == "recordings" %>
+        <%= render "dashboard/shared/sessions", recordings: @recordings, only_public: false, user_recordings: false, search: false %>
+      <% else %>
+        <label class="form-label"><%= t("meeting.link") %></label>
+        <form class="form-inline invite-form">
+          <div class="input-icon invite-link-input">
+            <span class="input-icon-addon">
+              <i class="fas fa-link"></i>
+            </span>
+            <input id="invite-url" type="text" class="form-control w-100" value="<%= request.base_url + @meeting.invite_path %>" readonly="">
+          </div>
+          <div id="copy" class="btn btn-primary mx-2">
+            <i class="fas fa-copy"></i>
+            <%= t("copy") %>
+          </div>
+        </form>
+        <br/>
+        <%= render "main_settings", meeting: @meeting %>
+      <% end %> 
+    </div>
+  </div>
+</div>

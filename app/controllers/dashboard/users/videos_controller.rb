@@ -1,7 +1,5 @@
 class Dashboard::Users::VideosController < DashboardController
   before_action :find_video, only: [:edit, :show, :update, :destroy]
-
-  layout "dashboard/files"
   
   respond_to :html, :json
   

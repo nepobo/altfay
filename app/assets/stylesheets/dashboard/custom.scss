@@ -159,6 +159,17 @@ form {
   }
 }
 
+#rightSidebar {
+  button.nav-link {
+    background: transparent;
+    border: none;
+    text-align: left;
+  }
+  .nav-link {
+    margin-top: 10px;
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

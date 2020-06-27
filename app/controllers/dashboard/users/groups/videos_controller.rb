@@ -1,8 +1,6 @@
 class Dashboard::Users::Groups::VideosController < DashboardController
   before_action :find_groups
   before_action :find_group
-  
-  layout "dashboard/groups"
        
   def index
     @group_videos = @group.videos.ordered

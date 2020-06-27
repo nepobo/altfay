@@ -1,47 +1,37 @@
-<% meeting_running = @meeting.running? %>
-<% meeting_date = params[:date].try(:to_date) || @meeting.start_time.to_date %>
-<% time_zone = current_user ? current_user.time_zone : @meeting.time_zone %>
-<% Time.zone = time_zone %>
-
-<%= render 'dashboard/shared/meeting_event' do %>
-  <% unless meeting_running %>
-    <div id="not-started-conf-message" class="row">
-      <% unless past_event?(meeting_date, @meeting.start_time) %>
-        <div class="col-12 text-center">
-            <div><%= t("meeting.wait.message") %></div>
-            <div class="text-muted">
-              <%= t("meeting.wait.start_time_message", start_date: l(meeting_date, format: :long), start_time: @meeting.start_time.strftime("%H:%M")) %>
-              <%= ActiveSupport::TimeZone[time_zone] %>
-            </div>
-        </div>
-        <div class="col-12 text-center">
-          <div class="spinner-border text-primary mg-t-40" role="status">
-            <span class="sr-only">Loading...</span>
-          </div>
-        </div>
-      <% else %>
-        <div class="col-12 text-center">
-          <div><%= t("meeting.finished.message") %></div>
-        </div>  
-      <% end %>    
-    </div>  
-  <% end %>
-  <div style="display: <%= meeting_running ? 'block' : 'none' %>" id="started-conf-message">
-    <div class="text-center"><%= t("meeting.started_message") %></div>
-    <%= form_for @meeting, url: join_dashboard_meeting_path(@meeting), method: :post do |f| %>
-      <div class="input-group join-input">
-        <% unless current_user %>
-          <%= f.text_field :join_name,
-            required: true,
-            class: "form-control join-form",
-            placeholder: t("enter_your_name"),
-            value: current_user&.full_name,
-            readonly: !current_user.nil?, 
-            autofocus: true
-          %>
-        <% end %>
-        <%= f.submit t("room.join"), class: "btn btn-primary btn-sm col-sm-4 form-control join-form" %>
-      </div>
-    <% end %>
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar" data-url="<%= dashboard_meetings_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
   </div>  
+  <% if policy(Meeting).create? %>
+    <%= link_to  new_dashboard_meeting_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+      <span data-toggle="tooltip" title="<%= t("meeting.new_meeting_title") %>"><i data-feather="plus"></i></span>
+    <% end %>
+  <% end %>  
 <% end %>
+
+<% content_for :left_sidebar do %>
+  <%= render "list", events: @events, current_event: @meeting %>
+<% end %>  
+
+<% content_for :content_body do %>
+  <%= render "meeting_details", meeting: @meeting %>   
+<% end %>
+
+<% content_for :right_sidebar do %>
+  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= @meeting.name %></h5>
+  <p class="tx-13 tx-lg-12 tx-xl-13 tx-color-03 mg-b-20">
+    <%#= truncate(@group.description, lenght: 100) %>
+  </p>
+  <hr class="mg-y-20">
+
+  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
+  <nav class="nav flex-column contact-content-nav mg-b-25">
+    <%= render "actions", event: @meeting %>
+  </nav>
+<% end %>
+
+<% content_for :modals do %>
+  <div class="modal calendar-modal-event fade effect-scale" id="modalCalendarEvent" role="dialog" aria-hidden="true"></div>
+  <div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true"></div>
+<% end %> 
