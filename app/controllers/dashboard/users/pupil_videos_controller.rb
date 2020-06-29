@@ -1,8 +1,6 @@
 class Dashboard::Users::PupilVideosController < DashboardController
   before_action :find_video, only: :show
-  
-  layout "dashboard/files"
-  
+    
   def index
     base_scope = User::Video.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present? 

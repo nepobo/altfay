@@ -95,7 +95,7 @@
     .filemgr-content {
       left: 240px; } }
 
-.filemgr-content-header {
+.app-filemgr #contentHeader {
   position: absolute;
   top: 0;
   left: 0;
@@ -104,34 +104,49 @@
   border-bottom: 1px solid rgba(72, 94, 144, 0.16);
   display: flex;
   align-items: center;
-  padding: 0 20px; }
-  .filemgr-content-header .feather-search {
+  padding: 0 20px; 
+}
+.app-filemgr #contentHeader .feather-search {
     color: #8392a5;
     align-self: center;
     width: 18px;
     stroke-width: 2.8px;
     margin-right: 10px;
-    margin-top: -2px; }
-  .filemgr-content-header .search-form {
+    margin-top: -2px; 
+}
+.app-filemgr #contentHeader .search-form {
     display: flex;
-    align-items: center; }
-    .filemgr-content-header .search-form .form-control {
-      border-width: 0;
-      background-color: transparent;
-      font-size: inherit;
-      padding: 0;
-      color: #1b2e4b; }
-  .filemgr-content-header .nav-link {
-    padding: 0; }
-    .filemgr-content-header .nav-link + .nav-link {
-      margin-left: 10px; }
-    .filemgr-content-header .nav-link svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 2.2px; }
-      .filemgr-content-header .nav-link svg.feather-settings {
-        width: 18px;
-        height: 18px; }
+    align-items: center; 
+}
+.app-filemgr #contentHeader .search-form .form-control {
+    border-width: 0;
+    background-color: transparent;
+    font-size: inherit;
+    padding: 0;
+    color: #1b2e4b; 
+}
+.app-filemgr #contentHeader .nav-link {
+  padding: 0; 
+}
+.app-filemgr #contentHeader .nav-link + .nav-link {
+  margin-left: 10px; 
+}
+.app-filemgr #contentHeader .nav-link svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2px; 
+}
+.app-filemgr #contentHeader .nav-link svg.feather-settings {
+  width: 18px;
+  height: 18px; 
+}
+.app-filemgr #leftSidebar nav {
+  display: block;
+  text-align: left;
+}
+.app-filemgr nav a + a {
+  margin-left: 0;
+}
 
 .filemgr-content-body {
   background-color: #f8f9fc;
@@ -139,10 +154,8 @@
   top: 55px;
   left: 0;
   right: 0;
-  bottom: 0; }
-  /*@media (min-width: 1200px) {
-    .filemgr-content-body > div:first-child {
-    max-width: 1140px; } } */
+  bottom: 0; 
+}
 
 .dropdown-file {
   position: absolute;

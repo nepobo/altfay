@@ -1,0 +1,18 @@
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("my_files") %></label>
+<nav class="nav nav-sidebar tx-13">
+  <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
+    <i data-feather="video"></i> <span><%= t("video.videos") %></span>
+  <% end %>
+  <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
+    <i data-feather="folder"></i> <span><%= t("video_category.video_categories") %></span>
+  <% end %>
+  <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
+    <i data-feather="file"></i> <span><%= t("document.documents") %></span>
+  <% end %>
+  <%= active_link_to dashboard_document_categories_path, class: "nav-link" do %>
+    <i data-feather="folder"></i> <span><%= t("document_category.document_categories") %></span>
+  <% end %>
+  <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
+    <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
+  <% end %>
+</nav>

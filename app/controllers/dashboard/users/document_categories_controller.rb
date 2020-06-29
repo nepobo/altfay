@@ -1,8 +1,6 @@
 class Dashboard::Users::DocumentCategoriesController < DashboardController
   before_action :find_category, only: [:edit, :show, :update, :destroy]
-  
-  layout "dashboard/files"
-  
+    
   respond_to :html, :json      
   
   def index

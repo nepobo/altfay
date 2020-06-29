@@ -1,8 +1,18 @@
-<% content_for :files_actions do %>
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge_utils/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
+
+<% content_for :body_class, "app-filemgr" %>  
+
+<% content_for :left_sidebar_header do %>
   <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-xs btn-block btn-primary", data: { modal: true } %>
 <% end %>
 
-<% content_for :files_filters do %>
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/shared/files_menu" %>
+<% end %>
+
+<%= content_for :content_header do %>
   <i data-feather="search"></i>
   <div class="search-form" id="search_bar">
     <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
@@ -18,8 +28,8 @@
   </nav>
 <% end %>
 
-<% filters_expanded = params[:document_category_id].present? %>
-<% content_for :files_content_top do %>
+<% content_for :content_body do %>
+  <% filters_expanded = params[:document_category_id].present? %>
   <div class="<%= filters_expanded  ? 'd-sm-none d-block row collapse show' : 'd-sm-none d-block row collapse' %>" id="filtersForm">
     <div class="col-sm-12">
       <div class="card">
@@ -35,11 +45,15 @@
         </div>
       </div>
     </div>
+  </div>  
+  
+  <div class="row">
+    <div class="col-12" id="documents">
+      <%= render "list", documents: @documents %>
+    </div>
   </div>
 <% end %>
 
-<div class="row">
-  <div class="col-12" id="documents">
-    <%= render "list", documents: @documents %>
-  </div>
-</div>
+<% content_for :right_sidebar do %>
+  <%#= render "contact_information_sidebar", contact: @contact %>
+<% end %>

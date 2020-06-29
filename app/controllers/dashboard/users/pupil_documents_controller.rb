@@ -1,7 +1,5 @@
 class Dashboard::Users::PupilDocumentsController < DashboardController
   
-  layout "dashboard/files"
-  
   def index
     base_scope = User::Document.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present? 
