@@ -1,11 +1,20 @@
-<tr>
-  <td class="text-left">
-    <label class="custom-control custom-checkbox">
-      <%= check_box_tag "video_category_ids[]", category[1], false, data: {id: category[1], parent: category[2]}, class: "custom-control-input" %>
-      <span class="custom-control-label"></span>
-    </label>
-  </td>
-  <td class="text-left">
-    <%= image_tag "dashboard/folder-icon.png" %> <%= link_to category[0], dashboard_videos_path(video_category_id: category[1]) %>
-  </td>
-</tr>
+<div class="col-sm-6 col-lg-4 col-xl-3">
+  <div class="media media-folder group-media-folder">
+    <div class="folder-checkbox">
+      <%= check_box_tag "video_category_ids[]", category[1], false, data: {id: category[1], parent: category[2]} %>
+    </div>
+    <i data-feather="folder"></i>
+    <div class="media-body">
+      <h6><a href="#" class="link-02"><%= category[0] %></a></h6>
+      <!-- <span>2 files</span> -->
+    </div><!-- media-body -->
+    <div class="dropdown-file">
+      <a href="" class="dropdown-link" data-toggle="dropdown" aria-expanded="false"><i data-feather="more-vertical"></i></a>
+      <div class="dropdown-menu dropdown-menu-right" style="">
+        <%= link_to  destroy_video_category_dashboard_group_video_path(group, category[1]), method: :delete, class: "dropdown-item delete", data: { confirm: t("document_category.destroy_confirm_text") } do %>
+          <i data-feather="trash"></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div><!-- dropdown -->
+  </div><!-- media -->
+</div>

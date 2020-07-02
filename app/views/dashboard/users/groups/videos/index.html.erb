@@ -1,3 +1,7 @@
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge_utils/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
+
 <% content_for :left_sidebar_header do %>
   <i data-feather="search"></i>
   <div class="search-form" id="search_bar" data-url="<%= dashboard_groups_path %>">

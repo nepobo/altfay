@@ -118,6 +118,10 @@ Rails.application.routes.draw do
                 get  :show_categories_list
                 post :bulk_create
                 post :bulk_destroy
+              end
+              member do 
+                delete :destroy_document
+                delete :destroy_document_category
               end  
             end
             resources :videos, only: :index do 
@@ -126,7 +130,11 @@ Rails.application.routes.draw do
                 get  :show_categories_list
                 post :bulk_create
                 post :bulk_destroy
-              end  
+              end
+              member do 
+                delete :destroy_video
+                delete :destroy_video_category
+              end
             end
           end  
         end  

@@ -38,7 +38,17 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
     @group.delete_content(params[:document_category_ids], "User::DocumentCategory") if params[:document_category_ids].present?
     @group.delete_content(params[:document_ids], 'User::Document')
     redirect_to dashboard_group_documents_path(@group)
-  end    
+  end
+  
+  def destroy_document
+    @group.delete_content([params[:id]], 'User::Document')
+    redirect_to dashboard_group_documents_path(@group)
+  end   
+  
+  def destroy_document_category
+    @group.delete_content([params[:id]], 'User::DocumentCategory')
+    redirect_to dashboard_group_documents_path(@group)
+  end
     
   private
   

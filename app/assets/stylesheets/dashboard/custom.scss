@@ -170,6 +170,26 @@ form {
   }
 }
 
+.group-file-document {
+  .dropdown-file-checkbox {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+}
+
+.group-media-folder {
+  margin-bottom: 10px;
+  .folder-checkbox {
+    position: absolute;
+    top: 5px;
+    left: 3px;
+  }
+  svg {
+    margin-left: 10px;
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

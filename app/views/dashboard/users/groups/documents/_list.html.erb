@@ -1,42 +1,37 @@
-<div class="card">
-  <div class="table-responsive">
-    <table class="table table-hover table-outline table-vcenter card-table" id="groupContentList">
-      <thead>
-        <tr>
-          <th width="5%">
-            <%#= check_box_tag "all_members" %>
-          </th>
-          <th class="text-left">
-            <%= t("document.table.title") %>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <% if documents.empty? && categories.empty? %>
-          <tr>
-            <td colspan="7" class="text-center h4 p-6 font-weight-normal">
-                <%= t("group_content.no_documents") %>
-            </td>
-          </tr>
-        <% else %>
-          <%= form_tag bulk_destroy_dashboard_group_documents_path(@group), id: "deleteGroupContentForm" do %>
-            <% if categories.any? %>
-              <% nested_categories_list(categories: categories.arrange, use_full_title: true).each do |category| %>
-                <%= render "category", category: category, group: group %>
-              <% end %>
-            <% end %>
-            <% documents.each do |document| %>
-              <%= render "document", document: document, group: group %>
-            <% end %>
-          <% end %>  
-        <% end %>
-      </tbody>
-    </table>
+<div class="d-flex align-items-center justify-content-between mg-b-25">
+  <h6 class="mg-b-0"><%= group.name %></h6>
+  <div class="d-flex">
+    <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-sm-none"><i data-feather="more-horizontal"></i></a>
   </div>
 </div>
 
-<div class="row">
-  <div class="col-md-12 text-center">
-    <%#= paginate documents %>
-  </div>  
+<div id="groupContentList">
+  <% if documents.empty? && categories.empty? %>
+    <div class="row">
+      <div class="col-md-12 text-center h4 p-6 font-weight-normal">
+        <%= t("group_content.no_documents") %>
+      </div>
+    </div>
+  <% else %>
+    <%= form_tag bulk_destroy_dashboard_group_documents_path(group), id: "deleteGroupContentForm" do %>
+      <% if categories.any? %>
+        <hr class="mg-y-40 bd-0">
+        <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("document_category.document_categories") %></label>
+        <div class="row">
+          <% nested_categories_list(categories: categories.arrange, use_full_title: true).each do |category| %>
+            <%= render "category", category: category, group: group %>
+          <% end %>
+        </div>  
+      <% end %>
+      <% if documents.any? %> 
+          <hr class="mg-y-40 bd-0">
+          <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("document.documents") %></label>
+          <div class="row">
+            <% documents.each do |document| %>
+              <%= render "document", document: document, group: group %>
+            <% end %>
+          </div>  
+      <% end %>    
+    <% end %>  
+  <% end %>
 </div>

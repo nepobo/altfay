@@ -40,6 +40,16 @@ class Dashboard::Users::Groups::VideosController < DashboardController
     @group.delete_content(params[:video_category_ids], "User::VideoCategory") if params[:video_category_ids].present?
     @group.delete_content(params[:video_ids], "User::Video") if params[:video_ids].present?
     redirect_to dashboard_group_videos_path(@group)
+  end
+  
+  def destroy_video
+    @group.delete_content([params[:id]], 'User::Video')
+    redirect_to dashboard_group_videos_path(@group)
+  end   
+  
+  def destroy_video_category
+    @group.delete_content([params[:id]], 'User::VideoCategory')
+    redirect_to dashboard_group_videos_path(@group)
   end    
     
   private

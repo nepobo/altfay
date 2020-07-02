@@ -12,6 +12,8 @@ $(document).on('turbolinks:load', function(){
   
   if (controller == "dashboard/users/groups" && action == "show" || 
       controller == "dashboard/users/groups/members" && action == "index" || 
+      controller == "dashboard/users/groups/documents" && action == "index" ||
+      controller == "dashboard/users/groups/videos" && action == "index" ||
       controller == "dashboard/meetings" && action == "show" ) {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('contact-content-show');
