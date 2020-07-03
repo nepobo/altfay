@@ -78,9 +78,8 @@
         <div class="avatar avatar-lg mg-b-15"><%= image_tag(current_user.avatar.thumb.url, class: "rounded-circle") %></div>
         <h6 class="tx-semibold mg-b-5"><%= current_user.full_name %></h6>
         <p class="mg-b-25 tx-12 tx-color-03"></p>
-
-        <%= link_to dashboard_edit_user_path(current_user), class: "dropdown-item" do %>
-          <i data-feather="edit-3"></i> <%= t("header.dropdown.settings") %>
+        <%= link_to dashboard_edit_user_path(current_user, setting: "account"), class: "dropdown-item" do %>
+          <i data-feather="settings"></i> <%= t("header.dropdown.settings") %>
         <% end %>
         <% if current_user.has_role? :admin %>
           <%= link_to "/admin", class: "dropdown-item" do %>

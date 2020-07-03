@@ -187,6 +187,7 @@ en:
   enter_your_name: Enter your name!
   code: Code
   my_files: My files
+  shared_files: Shared files
   occupations: Occupations
   errors:
     internal:
@@ -831,6 +832,7 @@ en:
       subtitle: Please, come back soon.
     no_tutors_for_occupation: Oops..There are no available trainers in this occupation
   contact: 
+    you_dont_have_any_contacts_yet: You don't have any contacts yet
     contacts: Contacts
     firstname: Firstname
     middlename: Middlename

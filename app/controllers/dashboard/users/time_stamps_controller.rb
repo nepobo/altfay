@@ -13,8 +13,9 @@ class Dashboard::Users::TimeStampsController < DashboardController
   
   def index
     @time_stamps = @video.time_stamps.not_default.ordered
-    @time_stamps = @time_stamps.find_by_title(params[:search]) if params.key?(:search)
-    @time_stamps = @time_stamps.page(params[:page]).per(10)
+    #@time_stamps = @time_stamps.find_by_title(params[:search]) if params.key?(:search)
+    #@time_stamps = @time_stamps.page(params[:page]).per(10)
+    respond_modal_with @time_stamps
   end
   
   def new
@@ -39,26 +40,28 @@ class Dashboard::Users::TimeStampsController < DashboardController
   def create
     @time_stamp = @video.time_stamps.new(time_stamp_params)
     if @time_stamp.save
-      flash[:success] = I18n.t("video.time_stamps.create_success")
+      flash.now[:success] = I18n.t("video.time_stamps.create_success")
     else
-      flash[:alert] = I18n.t("video.time_stamps.create_error")
+      flash.now[:alert] = I18n.t("video.time_stamps.create_error")
     end
-    respond_modal_with @time_stamp, location: dashboard_video_time_stamps_path(@video)
+    @time_stamps = @video.time_stamps.not_default.ordered
+    respond_modal_with @time_stamps  #, location: dashboard_video_time_stamps_path(@video)
   end
   
   def update
     if @time_stamp.update_attributes(time_stamp_params)
-      flash[:success] = I18n.t("video.time_stamps.update_success")
+      flash.now[:success] = I18n.t("video.time_stamps.update_success")
     else
-      flash[:alert] = I18n.t("video.time_stamps.update_error")
+      flash.now[:alert] = I18n.t("video.time_stamps.update_error")
     end
-    respond_modal_with @time_stamp, location: dashboard_video_time_stamps_path(@video)
+    @time_stamps = @video.time_stamps.not_default.ordered
+    respond_modal_with @time_stamps #, location: dashboard_video_time_stamps_path(@video)
   end  
   
   def destroy
     @time_stamp.destroy
-    flash[:success] = I18n.t("video.time_stamps.destroy_success")
-    redirect_to dashboard_video_time_stamps_path(@video)
+    @time_stamps = @video.time_stamps.not_default.ordered
+    respond_modal_with @time_stamps
   end          
 
   private

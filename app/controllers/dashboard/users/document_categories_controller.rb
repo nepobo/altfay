@@ -4,7 +4,8 @@ class Dashboard::Users::DocumentCategoriesController < DashboardController
   respond_to :html, :json      
   
   def index
-    @categories = current_user.document_categories.ordered.arrange
+    @categories = current_user.document_categories.ordered
+    respond_modal_with @categories
   end
   
   def new
@@ -22,25 +23,28 @@ class Dashboard::Users::DocumentCategoriesController < DashboardController
   def create
     @category = current_user.document_categories.new(category_params)
     if @category.save
-      flash[:success] = I18n.t("document_category.create_success")
+      flash.now[:success] = I18n.t("document_category.create_success")
     else
-      flash[:alert] = I18n.t("document_category.create_error")
+      flash.now[:alert] = I18n.t("document_category.create_error")
     end
-    respond_modal_with @category, location: dashboard_document_categories_path    
+    @categories = current_user.document_categories.ordered
+    respond_modal_with @categories    
   end
   
   def update
     if @category.update_attributes(category_params)
-      flash[:success] = I18n.t("document_category.update_success")
+      flash.now[:success] = I18n.t("document_category.update_success")
     else
-      flash[:alert] = I18n.t("document_category.update_error")
+      flash.now[:alert] = I18n.t("document_category.update_error")
     end
-    respond_modal_with @category, location: dashboard_document_categories_path 
+    @categories = current_user.document_categories.ordered
+    respond_modal_with @categories
   end  
   
   def destroy
     @category.destroy
-    redirect_to dashboard_document_categories_path
+    @categories = current_user.document_categories.ordered
+    respond_modal_with @categories
   end          
 
   private

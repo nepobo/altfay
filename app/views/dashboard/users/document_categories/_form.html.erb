@@ -1,7 +1,7 @@
 <% url = @category.new_record? ? dashboard_document_categories_path : dashboard_document_category_path(@category) %>
 <% method = @category.new_record? ? :post : :put %>
 
-<%= form_for @category, as: :document_category, url: url, method: method, html: {class: "card"} do |f|  %>
+<%= form_for @category, as: :document_category, url: url, method: method, html: { class: "card", data: { modal: true, remote: true } } do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <div class="row">

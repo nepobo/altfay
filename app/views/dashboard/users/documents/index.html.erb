@@ -4,10 +4,6 @@
 
 <% content_for :body_class, "app-filemgr" %>  
 
-<% content_for :left_sidebar_header do %>
-  <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-xs btn-block btn-primary", data: { modal: true } %>
-<% end %>
-
 <% content_for :left_sidebar do %>
   <%= render "dashboard/shared/files_menu" %>
 <% end %>
@@ -30,8 +26,8 @@
 
 <% content_for :content_body do %>
   <% filters_expanded = params[:document_category_id].present? %>
-  <div class="<%= filters_expanded  ? 'd-sm-none d-block row collapse show' : 'd-sm-none d-block row collapse' %>" id="filtersForm">
-    <div class="col-sm-12">
+  <div class="<%= filters_expanded  ? 'row collapse show' : 'row collapse' %>" id="filtersForm">
+    <div class="col-sm-12 mb-3">
       <div class="card">
         <div class="card-body">
           <div>
@@ -55,5 +51,17 @@
 <% end %>
 
 <% content_for :right_sidebar do %>
-  <%#= render "contact_information_sidebar", contact: @contact %>
+  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("document.documents") %></h5>
+
+  <hr class="mg-y-20">
+
+  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
+  <nav class="nav flex-column contact-content-nav mg-b-25">
+    <%= link_to new_dashboard_document_path, class: "nav-link", data: { modal: true } do %>
+      <i data-feather="plus"></i> <%= t("document.new_document_title") %>
+    <% end %>
+    <%= link_to dashboard_document_categories_path, class: "nav-link", data: { modal: true } do %>
+      <i data-feather="list"></i> <%= t("document_category.document_categories") %>
+    <% end %>
+  </nav>
 <% end %>

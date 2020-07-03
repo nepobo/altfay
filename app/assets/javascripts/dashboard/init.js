@@ -14,7 +14,14 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/users/groups/members" && action == "index" || 
       controller == "dashboard/users/groups/documents" && action == "index" ||
       controller == "dashboard/users/groups/videos" && action == "index" ||
-      controller == "dashboard/meetings" && action == "show" ) {
+      controller == "dashboard/meetings" && action == "show" ||
+      controller == "dashboard/users/videos" && action == "index" ||
+      controller == "dashboard/users/documents" && action == "index" ||
+      controller == "dashboard/recordings" && action == "index" ||
+      controller == "dashboard/users/pupil_videos" && action == "index" ||
+      controller == "dashboard/users/pupil_documents" && action == "index",
+      controller == "dashboard/users/personal_pages" && action == "edit" ||
+      controller == "dashboard/users" && action == "edit") {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('contact-content-show');
       $('body').removeClass('contact-content-visible');

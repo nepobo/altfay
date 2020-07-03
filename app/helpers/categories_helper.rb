@@ -45,9 +45,12 @@ module CategoriesHelper
           else 
             category.title
           end
+          delete_button = button_to(destroy_link, method: :delete, remote: true, class: "btn btn-xs btn-white", form: { "data-confirm" => I18n.t("video_category.destroy_confirm_text"), "data-modal" => true }) do 
+            "<i data-feather='trash'></i>".html_safe
+          end  
           buttons = content_tag(:div, class: "actions") do 
-            [content_tag(:a, "<i data-feather='edit'></i>".html_safe, href: edit_link, class: "btn btn-sm btn-white", data: { modal: true }),
-             content_tag(:a, "<i data-feather='trash'></i>".html_safe, href: destroy_link, data: { confirm: I18n.t("video_category.destroy_confirm_text"), method: :delete }, class: "btn btn-sm btn-white")].join.html_safe
+            [content_tag(:a, "<i data-feather='edit'></i>".html_safe, href: edit_link, class: "btn btn-xs btn-white", data: { modal: true }),
+             delete_button].join.html_safe
           end
           [cat_name, buttons].join.html_safe 
         end

@@ -1,32 +1,30 @@
-<% content_for :page_title, t("personal_page.title") %>
-<% content_for :page_actions do %>
-  <%= link_to personal_page_url(@page), class: "btn btn-sm pd-x-15 btn-white", target: "_blank" do %> 
-    <i data-feather="eye" class="wd-10 mg-r-5"></i> <%= t("personal_page.preview") %>
-  <% end %>  
+<% content_for :body_class, "app-settings" %>  
+
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/shared/settings_menu" %>
 <% end %>
 
-<div class="row">
-  <div class="col-md-3 mb-4">
-    <div class="list-group list-group-transparent mb-0">
-      <%= active_link_to dashboard_edit_personal_page_path, class: "list-group-item list-group-item-action setting-btn", active: { form: nil } do %>
-        <i class="fas fa-wrench"></i> <%= t("personal_page.subdomain.title") %>
-      <% end %>
-       
-      <%= active_link_to dashboard_edit_personal_page_path(form: "short_description"), class: "list-group-item list-group-item-action setting-btn", active: { form: "short_description" } do %>
-        <i class="fas fa-file-alt"></i> <%= t("personal_page.short_description.title") %>
-      <% end %> 
+<%= content_for :content_header do %>
+  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-none d-sm-block d-md-block d-xl-none"><i data-feather="more-horizontal"></i></a>
+<% end %>
 
-      <%= active_link_to dashboard_edit_personal_page_path(form: "description"), class: "list-group-item list-group-item-action setting-btn", active: { form: "description" } do %>
-        <i class="fas fa-file-alt"></i> <%= t("personal_page.description.title") %>
-      <% end %>
+<% content_for :content_body do %>
+  <div class="card">
+    <div class="card-body">
+      <%= render "form" %>
     </div>
   </div>
-  
-  <div class="col-md-9">
-    <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "subdomain", form_title: t("personal_page.subdomain.subtitle") if [nil, "subdomain"].include?(params[:form]) %>
+<% end %>
 
-    <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "short_description", form_title: t("personal_page.short_description.subtitle") if params[:form] == "short_description" %>
-    
-    <%= render "dashboard/users/personal_pages/forms/form_view", form_id: "description", form_title: t("personal_page.description.subtitle") if params[:form] == "description" %>
-  </div>
-</div>
+<% content_for :right_sidebar do %>
+  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("personal_page.title") %></h5>
+
+  <hr class="mg-y-20">
+
+  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
+  <nav class="nav flex-column contact-content-nav mg-b-25">
+    <%= link_to personal_page_url(@page), class: "nav-link", target: "_blank" do %>
+      <i data-feather="eye"></i> <%= t("personal_page.preview") %>
+    <% end %>
+  </nav> 
+<% end %>

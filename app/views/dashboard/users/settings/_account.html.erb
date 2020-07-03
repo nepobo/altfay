@@ -1,3 +1,8 @@
+<div class="card-title text-primary">
+  <h4><%= t("settings.account.subtitle") %></h4>
+</div>
+<hr>
+
 <%= form_for @user, url: dashboard_update_user_path, method: :patch do |f|  %>
   <%= hidden_field_tag :setting, "account" %>
   <div class="form-group">
@@ -7,12 +12,14 @@
         <div class="input-icon">
           <%= f.text_field :first_name, class: "form-control #{form_is_invalid?(@user, :first_name)}", placeholder: t("settings.account.first_name") %>
         </div>
+        <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:first_name).first %></div>
       </div>
       <div class="col-6">
         <%= f.label t("settings.account.last_name"), class: "form-label" %>
         <div class="input-icon">
           <%= f.text_field :last_name, class: "form-control #{form_is_invalid?(@user, :last_name)}", placeholder: t("settings.account.last_name") %>
         </div>
+        <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:last_name).first %></div>
       </div>
     </div>
     <br>
@@ -22,6 +29,7 @@
         <div class="input-icon">
           <%= phone_field_tag :short_phone, @user.phone_e164, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164), input: "registration[phone]", script: asset_url('libphonenumber/utils.js')} %>
         </div>
+        <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:phone).first %></div>
       </div> 
     </div>
     <br>
@@ -31,6 +39,7 @@
         <div class="input-icon">
           <%= f.text_field :email, class: "form-control #{form_is_invalid?(@user, :email)}", placeholder: t("email") %>
         </div>
+        <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:email).first %></div>
       </div> 
     </div>
     <br>
@@ -40,6 +49,7 @@
         <div class="input-icon">
           <%= f.time_zone_select :time_zone, nil, {}, class: "form-control #{form_is_invalid?(@user, :time_zone)}" %>
         </div>
+        <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:time_zone).first %></div>
       </div> 
     </div>
     <!--

@@ -55,6 +55,7 @@ $(function() {
 
   $(document).on('click', 'a[data-modal]', function() {
     const location = $(this).attr('href');
+    $('.modal-backdrop').remove();
     // Load modal dialog from server
     $.get(
       location,

@@ -7,7 +7,7 @@
         </h5>
         <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
       </div>
-
+            
       <%= yield %>
     </div>
   </div>
@@ -15,3 +15,12 @@
 
 <script src="https://vjs.zencdn.net/7.6.5/video.js"></script>
 <%= javascript_include_tag 'dashboard_modal' %>
+
+<script type="text/javascript">
+  <% if flash.now[:success] %>
+    toastr.success("<%= flash.now[:success] %>");
+  <% end %>
+  <% if flash.now[:alert] %>
+    toastr.error("<%= flash.now[:alert] %>");
+  <% end %>
+</script>

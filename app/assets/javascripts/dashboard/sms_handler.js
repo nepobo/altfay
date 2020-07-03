@@ -2,7 +2,8 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if (controller == "dashboard/password_resets" && action == "create"){
+  if (controller == "dashboard/password_resets" && action == "create" || 
+      controller == "dashboard/account_activations" ){
     
     if ($("#resend-code").length) {
       function smsTimer() {

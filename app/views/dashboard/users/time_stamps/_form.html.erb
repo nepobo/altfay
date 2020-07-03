@@ -1,6 +1,6 @@
 <% url = time_stamp.new_record? ? dashboard_video_time_stamps_path(video) : dashboard_video_time_stamp_path(video) %>
 
-<%= form_for time_stamp, as: :time_stamp, url: url, method: time_stamp.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+<%= form_for time_stamp, as: :time_stamp, url: url, method: time_stamp.new_record? ? :post : :put, html: { class: "card", data: { modal: true, remote: true } } do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <div class="row">

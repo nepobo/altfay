@@ -189,6 +189,7 @@ ru:
   enter_your_name: Введите Ваше имя!
   code: Код
   my_files: Мои файлы
+  shared_files: Со мной поделились
   occupations: Направления
   errors:
     internal:
@@ -835,6 +836,7 @@ ru:
       subtitle: ""
     no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены
   contact: 
+    you_dont_have_any_contacts_yet: У вас ещё нет контактов
     contacts: Контакты
     firstname: Имя
     middlename: Отчество

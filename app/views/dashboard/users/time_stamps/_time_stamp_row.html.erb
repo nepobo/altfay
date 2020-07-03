@@ -1,6 +1,7 @@
 <tr>
   <td class="text-left">
-    <%= link_to time_stamp.title, dashboard_video_time_stamp_path(video, time_stamp), data: { modal: true } %>
+    <%#= link_to time_stamp.title, dashboard_video_time_stamp_path(video, time_stamp), data: { modal: true } %>
+    <%= time_stamp.title %>
   </td>
   <td class="text-left">
     <%= time_stamp.time_from_s %>
@@ -9,7 +10,11 @@
     <%= time_stamp.time_to_s %>
   </td>
   <td class="text-right">
-    <%= link_to t("edit"), edit_dashboard_video_time_stamp_path(video, time_stamp), class: "btn btn-secondary btn-xs", data: { modal: true } %>
-    <%= link_to t("destroy"), dashboard_video_time_stamp_path(video, time_stamp), method: :delete, data: { confirm: t("video.time_stamps.destroy_confirm_text") }, class: "btn btn-xs btn-danger"  %>
+    <%= link_to edit_dashboard_video_time_stamp_path(video, time_stamp), class: "btn btn-white btn-xs", data: { modal: true } do %>
+      <i data-feather='edit'></i>
+    <% end %>
+    <%= button_to dashboard_video_time_stamp_path(video, time_stamp), method: :delete, remote: true, form: { "data-confirm" => t("video.time_stamps.destroy_confirm_text"), "data-modal" => true }, class: "btn btn-xs btn-white" do %>
+      <i data-feather='trash'></i>
+    <% end %>
   </td>
 </tr>

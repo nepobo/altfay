@@ -1,17 +1,1 @@
-<% content_for :files_actions do %>
-  <%= link_to t("video_category.add_new_category"), new_dashboard_video_category_path, class: "btn btn-xs btn-block btn-primary", data: { modal: true } %>
-<% end %>
-
-<div class="documents pb-5">
-  <div class="container-fluid pt-6">
-    
-    <div class="row">
-      <div class="col-12">
-        <div id="videoCategories">
-          <%= categories_list(@categories) %> 
-        </div>
-      </div>
-    </div>
-    
-  </div>
-</div>
+<%= render "list", categories: @categories %>

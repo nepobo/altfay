@@ -3,9 +3,11 @@
   <div class="search-form" id="search_bar">
     <input type="search" class="form-control" placeholder="<%= t("contact.search_contacts") %>">
   </div>
-  <%= link_to  "#", class: "btn btn-xs btn-icon btn-primary", data: {toggle: "modal", target: "#inviteModal"} do %>
-    <span data-toggle="tooltip" title="<%= t("invitation.invite_btn_title") %>"><i data-feather="user-plus"></i></span>
-  <% end %>
+  <% if current_user.tutor? %>
+    <%= link_to  "#", class: "btn btn-xs btn-icon btn-primary", data: {toggle: "modal", target: "#inviteModal"} do %>
+      <span data-toggle="tooltip" title="<%= t("invitation.invite_btn_title") %>"><i data-feather="user-plus"></i></span>
+    <% end %>
+  <% end %>  
 <% end %>
 
 <% content_for :left_sidebar do %>
@@ -20,9 +22,17 @@
 <% end %>
 
 <% content_for :content_body do %>
-  <%= render "contact_information", contact: @contact %>
+  <% if @contact %>
+    <%= render "contact_information", contact: @contact %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("contact.you_dont_have_any_contacts_yet") %></h2>
+      </div>
+    </div>
+  <% end %>  
 <% end %>
 
 <% content_for :right_sidebar do %>
-  <%= render "contact_information_sidebar", contact: @contact %>
+  <%= render "contact_information_sidebar", contact: @contact if @contact %>
 <% end %>

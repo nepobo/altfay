@@ -1,18 +1,1 @@
-<% content_for :files_actions do %>
-  <%= link_to t("video.time_stamps.new_time_stamp_title"), new_dashboard_video_time_stamp_path(@video), class: "btn btn-xs btn-block btn-primary", data: { modal: true } %>
-<% end %>
-
-<% content_for :files_filters do %>
-  <i data-feather="search"></i>
-  <div class="search-form" id="search_bar">
-    <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
-  </div>
-<% end %>  
-
-<%= render "dashboard/shared/breadcrumbs" %>
-
-<div class="row">
-  <div class="col-12" id="timeStamps">
-    <%= render "list", time_stamps: @time_stamps, video: @video %>
-  </div>
-</div>
+<%= render "list", video: @video, time_stamps: @time_stamps %>

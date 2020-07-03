@@ -1,42 +1,18 @@
-<%= content_for :page_title, t("settings.title") %>
+<% content_for :body_class, "app-settings" %>  
 
-<div class="row">
-  <div class="col-lg-3 mb-4">
-    <div class="list-group list-group-transparent mb-0">
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/shared/settings_menu" %>
+<% end %>
 
-      <button id="account" class="list-group-item list-group-item-action setting-btn <%= "active" if !params[:setting] || params[:setting] == "account"%>">
-        <span class="icon mr-3"><i class="fas fa-user"></i></span><%= t("settings.account.title") %>
-      </button>
-      
-      <% if @user.social_uid.nil? %>
-        <button id="password" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:setting] == "password"%>">
-          <span class="icon mr-3"><i class="fas fa-lock"></i></span><%= t("settings.password.title") %>
-        </button>
-      <% end %>
+<%= content_for :content_header do %>
+  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-none d-sm-block d-md-block d-xl-none"><i data-feather="more-horizontal"></i></a>
+<% end %>
 
-      <button id="delete" class="list-group-item list-group-item-action setting-btn <%= "active" if params[:setting] == "delete"%>">
-        <span class="icon mr-3"><i class="fas fa-trash-alt"></i></span><%= t("settings.delete.title") %>
-      </button>
-    </div>
+<% content_for :content_body do %>
+  <%= render "dashboard/users/settings/setting_view", setting_id: (params[:setting] || "account") %>
+<% end %>
 
-    <% if @user.errors.any? %>
-      <h5 class="mt-8"><%= t("errors.title") %>:</h5>
-      <ul>
-      <% @user.errors.full_messages.each do |err| %>
-        <li class="text-danger"><%= err %>.</li>
-      <% end %>
-      </ul>
-    <% end %>
-
-  </div>
-
-  <div class="col-lg-9">
-    <%= render "dashboard/shared/settings/setting_view", setting_id: "account", setting_title: t("settings.account.subtitle") %>
-    
-    <% if @user.social_uid.nil? %>
-      <%= render "dashboard/shared/settings/setting_view", setting_id: "password", setting_title: t("settings.password.subtitle") %>
-    <% end %>
-
-    <%= render "dashboard/shared/settings/setting_view", setting_id: "delete", setting_title: t("settings.delete.subtitle") %>
-  </div>
-</div>
+<% content_for :right_sidebar do %>
+  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("settings.title") %></h5>
+  <hr class="mg-y-20">
+<% end %>

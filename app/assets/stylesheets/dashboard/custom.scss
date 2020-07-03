@@ -190,6 +190,40 @@ form {
   }
 }
 
+#videoCategories {
+  form {
+    display: inline;
+    margin-left: 5px;
+  }  
+}
+
+#timeStamps {
+  td form {
+    display: inline;
+    margin-left: 5px;
+  }  
+}
+
+.app-settings {
+  #leftSidebar {
+    .nav {
+      display: block;
+      a + a {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+.nosidebar-wrapper {
+  .contact-content {
+    left: 60px;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
