@@ -26,7 +26,7 @@
 
 <% content_for :content_body do %>
   <% filters_expanded = params[:document_category_id].present? %>
-  <div class="<%= filters_expanded  ? 'row collapse show' : 'row collapse' %>" id="filtersForm">
+  <div class="<%= filters_expanded  ? 'd-visible d-sm-none row collapse show' : 'd-visible d-sm-none row collapse' %>" id="filtersForm">
     <div class="col-sm-12 mb-3">
       <div class="card">
         <div class="card-body">

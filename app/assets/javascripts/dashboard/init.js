@@ -19,7 +19,7 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/users/documents" && action == "index" ||
       controller == "dashboard/recordings" && action == "index" ||
       controller == "dashboard/users/pupil_videos" && action == "index" ||
-      controller == "dashboard/users/pupil_documents" && action == "index",
+      controller == "dashboard/users/pupil_documents" && action == "index" ||
       controller == "dashboard/users/personal_pages" && action == "edit" ||
       controller == "dashboard/users" && action == "edit") {
     if(window.matchMedia('(max-width: 991px)').matches) {
