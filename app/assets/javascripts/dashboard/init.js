@@ -1,6 +1,7 @@
 $(document).on('turbolinks:load', function(){ 
   var controller = $("body").data('controller');
   var action = $("body").data('action');
+  var showSidebar = $("body").data('sidebar');
   
   var currentLocale = $("body").data('locale');
   var country = "RU";
@@ -10,25 +11,29 @@ $(document).on('turbolinks:load', function(){
     country = "RU"
   }
   
-  if (controller == "dashboard/users/groups" && action == "show" || 
-      controller == "dashboard/users/groups/members" && action == "index" || 
-      controller == "dashboard/users/groups/documents" && action == "index" ||
-      controller == "dashboard/users/groups/videos" && action == "index" ||
-      controller == "dashboard/meetings" && action == "show" ||
-      controller == "dashboard/users/videos" && action == "index" ||
-      controller == "dashboard/users/documents" && action == "index" ||
-      controller == "dashboard/recordings" && action == "index" ||
-      controller == "dashboard/users/pupil_videos" && action == "index" ||
-      controller == "dashboard/users/pupil_documents" && action == "index" ||
-      controller == "dashboard/users/personal_pages" && action == "edit" ||
-      controller == "dashboard/users" && action == "edit") {
+  var hideSidebar = function() {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('contact-content-show');
       $('body').removeClass('contact-content-visible');
       $('#contactContentHide').removeClass('d-none');
     }
-  }
-
+  };
+  
+  if (controller == "dashboard/users/groups" && action == "show" || 
+      controller == "dashboard/users/groups/members" && action == "index" || 
+      controller == "dashboard/users/groups/documents" && action == "index" ||
+      controller == "dashboard/users/groups/videos" && action == "index" ||
+      controller == "dashboard/meetings" && action == "show" ||
+      controller == "dashboard/users/documents" && action == "index" ||
+      controller == "dashboard/recordings" && action == "index" ||
+      controller == "dashboard/users/pupil_documents" && action == "index" ||
+      controller == "dashboard/users" && action == "edit" || 
+      controller == "dashboard/users/videos" && action == "index" && !showSidebar || 
+      controller == "dashboard/users/pupil_videos" && action == "index" && !showSidebar ||
+      controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ) {
+    hideSidebar();
+  };
+  
   //var phoneInput = $('.phone-input');
   //if (phoneInput.length > 0) {
   //  var cleave = new Cleave('.phone-input', {
@@ -36,9 +41,7 @@ $(document).on('turbolinks:load', function(){
   //    phoneRegionCode: country
   //  })
   //};
-  
-  //$('#sidebar-menu').metisMenu();
-  
+    
   $('.toast').toast('show');
   
   var phoneInput = document.querySelector('.phone-input');

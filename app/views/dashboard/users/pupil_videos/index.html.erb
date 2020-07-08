@@ -4,6 +4,10 @@
 
 <% content_for :body_class, "app-filemgr" %>  
 
+<% content_for :left_sidebar_header do %>
+  <h6><%= t("files") %></h6>
+<% end %>
+
 <% content_for :left_sidebar do %>
   <%= render "dashboard/shared/files_menu" %>
 <% end %>
@@ -16,9 +20,8 @@
   <div class="d-none d-sm-block">
     <%= form_tag dashboard_pupil_videos_path, method: :get, id: 'pupilVideoFilters', class: "form-inline" do %>
       <%= select_tag :tutor_id, options_for_select(@tutors.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("tutor.all_tutors"), class: "form-control custom-select" %>
-      <%#= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
       <% if params[:tutor_id].present? && @categories.any? %>
-         <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+         <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select ml-2" %>
       <% end %>
       <%= link_to t("reset_filters"), dashboard_pupil_videos_path, class: "btn-default btn" if params[:video_category_id].present? %>   
     <% end %>
@@ -30,7 +33,7 @@
 
 <% content_for :content_body do %>
   <% filters_expanded = params[:tutor_id].present? || params[:video_category_id].present? %>
-  <div class="<%= filters_expanded  ? 'row collapse show' : 'row collapse' %>" id="filtersForm">
+  <div class="<%= filters_expanded  ? 'd-visible d-sm-none row collapse show' : 'd-visible d-sm-none row collapse' %>" id="filtersForm">
     <div class="col-sm-12 mb-3">
       <div class="card">
         <div class="card-body">
@@ -44,7 +47,7 @@
                   <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
                 </div>
               <% end %>
-              <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn btn-light" %>   
+              <%= link_to t("reset_filters"), dashboard_pupil_videos_path, class: "btn btn-light" %>   
             <% end %>
           </div>
         </div>
@@ -58,57 +61,3 @@
     </div>
   </div>
 <% end %>
-
-<div class="documents pb-5">
-  <div class="container-fluid pt-6">
-
-    <%= render "dashboard/shared/components/subtitle", subtitle: t("video.subscription_videos"), search: false %>
-    <% filters_expanded = params[:tutor_id].present? || params[:video_category_id].present? %>
-    <div class="row filters-row">
-      <div class="col-sm-12">
-        <div class="input-group mb-3" id="search_bar">
-          <div class="input-group-prepend">
-            <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
-              <i class="fa fa-chevron-up"></i>
-              <i class="fa fa-chevron-down"></i>
-              <%= t("filters") %>
-            </button>
-          </div>
-          <input type="text"  class="form-control" placeholder="<%= t('quick_search') %>" aria-label="">
-        </div>
-        <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
-          <div class="card card-body">
-            <%= form_tag dashboard_pupil_videos_path, method: :get, id: 'pupilVideoFilters' do %>
-              <div class="row">
-                <div class="col-sm-6">
-                  <div class="form-group">
-                    <%= label_tag t("video.tutor"), nil, class: "form-label" %>
-                    <%= select_tag :tutor_id, options_for_select(@tutors.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("tutor.all_tutors"), class: "form-control custom-select" %>
-                  </div>
-                </div>
-                <% if params[:tutor_id].present? && @categories.any? %>
-                  <div class="col-sm-6">
-                    <div class="form-group">
-                      <%= label_tag t("video.category"), nil, class: "form-label" %>
-                      <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
-                    </div>
-                  </div>
-                <% end %>  
-                <div class="col-md-12">
-                  <!--<button type="submit" class="btn btn-primary"><%#= t("apply") %></button>-->
-                  <%= link_to t("reset_filters"), dashboard_pupil_videos_path, class: "btn-default btn" %>
-                </div>  
-              </div>      
-            <% end %>
-          </div>
-        </div>  
-      </div>  
-    </div>
-    <br/> 
-    <div class="row">
-      <div class="col-12" id="videos">
-        <%= render "list", videos: @videos %>
-      </div>
-    </div>
-  </div>
-</div>

@@ -24,11 +24,5 @@ $(document).on('turbolinks:load', function(){
       })
     })  
   }  
-      
-  if ((controller == "dashboard/users/pupil_videos" || controller == "dashboard/users/videos") && action == "show") {
-    $("#videoTimeLineSelect").on("change", function(e) {
-      this.closest("form").submit();
-    })  
-  };
-  
+        
 });

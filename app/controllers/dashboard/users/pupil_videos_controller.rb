@@ -1,5 +1,7 @@
 class Dashboard::Users::PupilVideosController < DashboardController
   before_action :find_video, only: :show
+  
+  respond_to :html, :json
     
   def index
     base_scope = User::Video.accessible_for(current_user)
@@ -26,7 +28,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
       @video_title = @video.title
       @url = @video.url
     end
-    @related_videos = @video.related_videos
+    respond_modal_with @video
   end  
   
   private

@@ -1,5 +1,9 @@
 <% content_for :body_class, "app-settings" %>  
 
+<% content_for :left_sidebar_header do %>
+  <h6><%= t("header.dropdown.settings") %></h6>
+<% end %>
+
 <% content_for :left_sidebar do %>
   <%= render "dashboard/shared/settings_menu" %>
 <% end %>

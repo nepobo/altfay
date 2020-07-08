@@ -9,6 +9,9 @@ if ( ( controller == "dashboard/users/videos" ||
   $("#video").on('contextmenu', function(e) {
     e.preventDefault();
   });
+  $("#videoTimeLineSelect").on("change", function(e) {
+    $("input[type='submit']").click();
+  });
 };
 
 if ( $("#uploadForm").length && $("input[type=file]").length ) {

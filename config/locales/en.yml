@@ -815,8 +815,7 @@ en:
     find_by_video_title_or_category: Find by video title or category name
     find_by_document_title_or_category: Find by document title or category name
     find_by_category_name: Find by category name
-  file:
-    files: Files  
+  files: Files  
   tutor:
     tutor: Trainer
     tutors: Trainers

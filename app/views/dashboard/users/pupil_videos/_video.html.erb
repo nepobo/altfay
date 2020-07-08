@@ -1,12 +1,12 @@
 <div class="col-6 col-sm-4 col-md-3 col-lg-3 file-video" id="video_<%= video.id %>">
   <div class="card card-file">
     <div class="card-file-thumb tx-danger" >
-      <%= link_to dashboard_video_path(video), data: { modal: true } do %>
+      <%= link_to dashboard_pupil_video_path(video), data: { modal: true } do %>
         <%= image_tag video.image_url %>
       <% end %>
     </div>
     <div class="card-body">
-      <h6><%= link_to video.title, dashboard_video_path(video), class: "link-02", data: { modal: true } %></h6>
+      <h6><%= link_to video.title, dashboard_pupil_video_path(video), class: "link-02", data: { modal: true } %></h6>
       <p class="ellipsis video-category">
         <%= video.category.full_title if video.category.present? %>
       </p>

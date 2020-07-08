@@ -15,6 +15,7 @@
   <body class="app-contact <%= yield :body_class %>" 
         data-controller="<%= params[:controller] %>" 
         data-action="<%= params[:action] %>"
+        data-sidebar="<%= params[:sidebar] %>"
         data-locale="<%= I18n.locale %>" 
         data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
   >

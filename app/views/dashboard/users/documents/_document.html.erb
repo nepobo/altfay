@@ -18,7 +18,7 @@
       <% end %>
     </div>
     <div class="card-body">
-      <h6><%= link_to document.title, document.url, class: "link-02" %></h6>
+      <h6><%= link_to document.title, document.url, class: "link-02", target: "_blank" %></h6>
       <p class="ellipsis document-category">
         <%= document.category&.full_title %>
       </p>
