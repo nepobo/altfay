@@ -1,4 +1,4 @@
-<%= SimpleCalendar::MeetingsListCalendar.new(self, {events: @calendar_events}).render do |day, events| %>
+<%= SimpleCalendar::MeetingsListCalendar.new(self, {events: events}).render do |day, events| %>
   <% events.each do |event| %>
     <tr class="fc-list-heading">
       <td class="fc-widget-header" colspan="3">

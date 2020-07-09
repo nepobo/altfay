@@ -1,4 +1,11 @@
-<% current_event = @events.first %>
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'dashforge_utils/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
+
+<% content_for :body_class, "app-calendar" %>
+
+<% content_for :content_body_class, "calendar-content-body" %>
 
 <% content_for :left_sidebar_header do %>
   <i data-feather="search"></i>
@@ -13,15 +20,20 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <%= render "list", events: @events, current_event: current_event %>
+  <%= render "list", events: @events %>
 <% end %>  
 
 <% content_for :content_body do %>
-  <%= render "meeting_details", meeting: current_event if current_event.present? %>   
+  <%#= render "meeting_details", meeting: current_event if current_event.present? %> 
+  <% if ["month", "week"].include? params[:mode] %>
+    <%= render "#{params[:mode]}_calendar", events: @events %>
+  <% else %>
+    <%= render "today_calendar", events: @events %>
+  <% end %>  
 <% end %>
 
 <% content_for :right_sidebar do %>
-  <% if current_event %>
+  <% if false %>
     <h5 class="tx-18 tx-xl-20 mg-b-5"><%= current_event.name %></h5>
     <p class="tx-13 tx-lg-12 tx-xl-13 tx-color-03 mg-b-20">
       <%#= truncate(@group.description, lenght: 100) %>

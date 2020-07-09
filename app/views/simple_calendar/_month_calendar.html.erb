@@ -10,12 +10,15 @@
     </div>
   </div>
   <div class="fc-right">
-    <div class="fc-button-group">
-      <%= active_link_to dashboard_meetings_path, class: "fc-month-button fc-button fc-state-default fc-corner-left", active: { mode: nil }, class_active: "fc-state-active" do %>
-        <%= t("meeting.list") %>
+    <div class="fc-button-group">      
+      <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "fc-button fc-state-default fc-corner-left", active: { mode: 'month' }, class_active: "fc-state-active" do %>
+        <%= t("meeting.for_month") %>
       <% end %>
-      <%= active_link_to dashboard_meetings_path(mode: 'month'), class: "fc-listWeek-button fc-button fc-state-default fc-corner-right", active: { mode: 'month' }, class_active: "fc-state-active" do %>
-        <%= t("meeting.calendar") %>
+      <%= active_link_to dashboard_meetings_path(mode: 'week'), class: "fc-button fc-state-default", active: { mode: 'week' }, class_active: "fc-state-active" do %>
+        <%= t("meeting.for_week") %>
+      <% end %>
+      <%= active_link_to dashboard_meetings_path, class: "fc-button fc-state-default fc-corner-right", active: { mode: nil }, class_active: "fc-state-active" do %>
+        <%= t("meeting.list") %>
       <% end %>
     </div>
   </div>

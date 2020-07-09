@@ -224,6 +224,23 @@ form {
   }
 }
 
+.calendar-content-body {
+  .fc-button-group {
+    display: flex;
+  }
+  
+  .simple-calendar {
+    .prev-month, .next-month {
+      background-color: #F1F1F1;
+    }
+    table {
+      td {
+        height: 110px;
+      }
+    }
+  }  
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
