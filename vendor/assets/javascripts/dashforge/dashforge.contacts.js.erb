@@ -69,7 +69,12 @@ $(document).on('turbolinks:load', function(){
     e.preventDefault();
     $('body').toggleClass('contact-options-show');
   })
-
+  
+  $("a[data-toggle='showContent']").on('click', function(e){
+    e.preventDefault();
+    $('body').toggleClass('contact-content-show');
+  })
+  
   $(window).resize(function(){
     $('body').removeClass('contact-options-show');
   })

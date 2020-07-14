@@ -1,3 +1,9 @@
+body.no-right-sidebar {
+  .contact-content-header, .contact-content-body {
+    right: 0 !important; 
+  }
+}
+
 .toast.toast-alert {
   padding: 0;
   border-radius: 0.375rem;

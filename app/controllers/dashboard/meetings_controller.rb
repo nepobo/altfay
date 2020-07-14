@@ -228,8 +228,10 @@ class Dashboard::MeetingsController < DashboardController
       end_date = start.end_of_month
       #@mode = params[:mode]
       events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
-      @events = events.select { |ev| ev.start_time && ev.start_time >= Time.zone.now }
+      @events = events
+      @upcoming_events = events.select { |ev| ev.start_time && ev.start_time >= Time.zone.now }
                       .sort_by { |ev| ev.start_time }
+      @upcoming_events = @upcoming_events.select { |ev| ev.name.downcase.include?(params[:search].downcase) } if params[:search]                
     end  
 
     def find_meeting

@@ -3,7 +3,7 @@
   <%= stylesheet_link_tag 'dashforge_utils/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
 <% end %>
 
-<% content_for :body_class, "app-calendar" %>
+<% content_for :body_class, "app-calendar no-right-sidebar" %>
 
 <% content_for :content_body_class, "calendar-content-body" %>
 
@@ -11,40 +11,21 @@
   <i data-feather="search"></i>
   <div class="search-form" id="search_bar" data-url="<%= dashboard_meetings_path %>">
     <input type="search" class="form-control" placeholder="<%= t("search") %>">
-  </div>  
+  </div>
   <% if policy(Meeting).create? %>
     <%= link_to  new_dashboard_meeting_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
       <span data-toggle="tooltip" title="<%= t("meeting.new_meeting_title") %>"><i data-feather="plus"></i></span>
     <% end %>
-  <% end %>  
+  <% end %>   
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <%= render "list", events: @events %>
+  <%= link_to "Calendar", "#", class: "btn btn-xs btn-primary btn-block d-block d-lg-none", data: { toggle: "mainContent" } %>
+  <%= render "list", events: @upcoming_events %>
 <% end %>  
 
 <% content_for :content_body do %>
-  <%#= render "meeting_details", meeting: current_event if current_event.present? %> 
-  <% if ["month", "week"].include? params[:mode] %>
-    <%= render "#{params[:mode]}_calendar", events: @events %>
-  <% else %>
-    <%= render "today_calendar", events: @events %>
-  <% end %>  
-<% end %>
-
-<% content_for :right_sidebar do %>
-  <% if false %>
-    <h5 class="tx-18 tx-xl-20 mg-b-5"><%= current_event.name %></h5>
-    <p class="tx-13 tx-lg-12 tx-xl-13 tx-color-03 mg-b-20">
-      <%#= truncate(@group.description, lenght: 100) %>
-    </p>
-    <hr class="mg-y-20">
-
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
-    <nav class="nav flex-column contact-content-nav mg-b-25">
-      <%= render "actions", event: current_event %>
-    </nav>
-  <% end %>   
+  <%= render "month_calendar", events: @events %>
 <% end %>
 
 <% content_for :modals do %>

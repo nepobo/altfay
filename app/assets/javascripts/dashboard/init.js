@@ -1,4 +1,6 @@
 $(document).on('turbolinks:load', function(){ 
+  'use strict' 
+  
   var controller = $("body").data('controller');
   var action = $("body").data('action');
   var showSidebar = $("body").data('sidebar');
@@ -92,6 +94,58 @@ $(document).on('turbolinks:load', function(){
   //});
 
   $('select.multiselect').selectpicker();
+  
+  $('[data-toggle="tooltip"]').tooltip();
+
+  // set active contact from list to show in desktop view by default
+  //if(window.matchMedia('(min-width: 992px)').matches) {
+  //  $('.contact-list .media:first-of-type').addClass('active');
+  //}
+
+  if ( $(".contact-sidebar-body").length > 0 ) {
+    const contactSidebar = new PerfectScrollbar('.contact-sidebar-body', {
+      suppressScrollX: true
+    });
+    $('.contact-navleft .nav-link').on('shown.bs.tab', function(e) {
+      contactSidebar.update()
+    });
+  };
+  
+  new PerfectScrollbar('.contact-content-body', {
+    suppressScrollX: true
+  });
+  
+  if ( $(".contact-content-sidebar").length > 0 ) {
+    new PerfectScrollbar('.contact-content-sidebar', {
+      suppressScrollX: true
+    });
+  };  
+
+  // going back to contact list
+  // for mobile interaction only
+  $('#contactContentHide').on('click touch', function(e){
+    e.preventDefault();
+
+    $('body').removeClass('contact-content-show contact-options-show');
+    //$('body').addClass('contact-content-visible');
+
+    $('#mainMenuOpen').removeClass('d-none');
+    $(this).addClass('d-none');
+  });
+
+  $("a[data-toggle='contactOptions']").on('click', function(e){
+    e.preventDefault();
+    $('body').toggleClass('contact-options-show');
+  })
+  
+  $("a[data-toggle='mainContent']").on('click', function(e){
+    e.preventDefault();
+    hideSidebar();
+  })
+  
+  $(window).resize(function(){
+    $('body').removeClass('contact-options-show');
+  })
 
   $.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {
       icons: {
