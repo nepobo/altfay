@@ -32,7 +32,9 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/users" && action == "edit" || 
       controller == "dashboard/users/videos" && action == "index" && !showSidebar || 
       controller == "dashboard/users/pupil_videos" && action == "index" && !showSidebar ||
-      controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ) {
+      controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ||
+      controller == "dashboard/meetings" && action == "join" || 
+      controller == "dashboard/meetings" && action == "index" && !showSidebar ) {
     hideSidebar();
   };
   

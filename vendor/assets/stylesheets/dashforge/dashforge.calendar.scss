@@ -402,14 +402,10 @@
         font-size: 20px; } }
 
 .calendar-content-body .fc-toolbar .fc-right {
-  float: none;
   order: 3;
-  display: none; }
-  @media (min-width: 480px) {
-    .calendar-content-body .fc-toolbar .fc-right {
-      display: flex;
-      align-items: center; } }
-
+  display: flex;
+  align-items: center; 
+}
 .calendar-content-body .fc-view-container {
   height: calc(100% - 50px); }
 
@@ -465,18 +461,22 @@
 
 .calendar-content-body .fc-event {
   border-width: 0;
-  border-top-width: 5px;
-  border-radius: 0; }
+  /*border-top-width: 5px;*/
+  border-radius: 0; 
+  @media (max-width: 576px) {
+    margin-top: 8px !important;
+  }
+}
   @media (min-width: 576px) {
     .calendar-content-body .fc-event {
       border-top-width: 0;
       border-left-width: 2px;
       padding: 3px 4px; } }
-  .calendar-content-body .fc-event.fc-day-grid-event > div {
+  .calendar-content-body .fc-event.fc-day-grid-event span.fc-title {
     display: none; }
     @media (min-width: 576px) {
-      .calendar-content-body .fc-event.fc-day-grid-event > div {
-        display: block; } }
+      .calendar-content-body .fc-event.fc-day-grid-event span.fc-title {
+        display: inline-block; } }
     .calendar-content-body .fc-event.fc-day-grid-event > div .fc-time {
       font-weight: 500; }
     .calendar-content-body .fc-event.fc-day-grid-event > div .fc-desc {

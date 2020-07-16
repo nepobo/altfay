@@ -1,5 +1,5 @@
 <% meeting_running = meeting.running? %>
-<% meeting_date = params[:date].try(:to_date) || meeting.start_time.to_date %>
+<% meeting_date = @date.try(:to_date) || meeting.start_time.to_date %>
 <% time_zone = current_user ? current_user.time_zone : meeting.time_zone %>
 <% Time.zone = time_zone %>
 
@@ -40,7 +40,7 @@
             autofocus: true
           %>
         <% end %>
-        <%= f.submit t("room.join"), class: "btn btn-primary btn-sm col-sm-4 form-control join-form" %>
+        <%= f.submit t("room.join"), class: "btn btn-primary btn-sm btn-block join-form mt-3" %>
       </div>
     <% end %>
   </div>  

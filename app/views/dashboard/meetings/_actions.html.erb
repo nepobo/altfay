@@ -1,25 +1,26 @@
-<% if event.owned_by?(current_user) %>
-  <%= button_to start_dashboard_meeting_path(event), class: "nav-link" do %>
+<% if meeting.owned_by?(current_user) %>
+  <%= button_to start_dashboard_meeting_path(meeting), class: "btn btn-primary btn-xs btn-block" do %>
     <i data-feather="play"></i> <%= t("start") %>
   <% end %>
-  <%= link_to edit_dashboard_meeting_path(event), class: "nav-link", data: { modal: true } do %>
+  <%= link_to edit_dashboard_meeting_path(meeting), class: "btn btn-white btn-xs btn-block mt-2", data: { modal: true } do %>
     <i data-feather="edit"></i> <%= t("edit") %>
   <% end %>
-  <%= form_for event, url: notify_dashboard_meeting_path(event), method: :post do |f| %>
-    <button type="submit" class="nav-link">
+  <%= form_for meeting, url: notify_dashboard_meeting_path(meeting), method: :post do |f| %>
+    <button type="submit" class="btn btn-white btn-xs btn-block mt-2">
       <i data-feather="mail"></i> <%= t("meeting.notify_users") %>
     </button>
   <% end %>
-  <%= link_to export_attendees_dashboard_meeting_path(event, format: :xlsx), class: "nav-link" do %>
+  <%= link_to export_attendees_dashboard_meeting_path(meeting, format: :xlsx), class: "btn btn-white btn-xs btn-block mt-2" do %>
     <i data-feather="download"></i> <%= t("meeting.export_to_excel") %>
   <% end %>
-  <% unless event.default? %>
-    <%= link_to dashboard_meeting_path(event), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "nav-link" do %>
+  <% unless meeting.default? %>
+    <%= link_to dashboard_meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-white btn-xs btn-block" do %>
       <i data-feather="trash"></i> <%= t("destroy") %>
     <% end %>
   <% end %>  
 <% else %>
-  <%= button_to join_dashboard_meeting_path(event), class: "nav-link" do %>
+  <% meeting_date = date || meeting.start_time.to_date %>
+  <%= button_to join_dashboard_meeting_path(meeting, date: date), class: "btn btn-primary btn-xs btn-block" do %>
     <i data-feather="log-in"></i> <%= t("join") %>
   <% end %>    
 <% end %>

@@ -1,6 +1,6 @@
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all', 'data-turbolinks-track': 'reload' %>
-  <%= stylesheet_link_tag 'dashforge_utils/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
 <% end %>
 
 <% content_for :body_class, "app-calendar no-right-sidebar" %>
@@ -20,8 +20,12 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <%= link_to "Calendar", "#", class: "btn btn-xs btn-primary btn-block d-block d-lg-none", data: { toggle: "mainContent" } %>
-  <%= render "list", events: @upcoming_events %>
+  <%= link_to "#", class: "btn btn-xs btn-primary btn-block d-block d-lg-none", data: { toggle: "mainContent" } do %>
+    <%= t("meeting.calendar") %> <i data-feather="arrow-right"></i>
+  <% end %>
+  <div id="upcomingEvents">
+    <%= render "list", events: @upcoming_events %>
+  </div>
 <% end %>  
 
 <% content_for :content_body do %>

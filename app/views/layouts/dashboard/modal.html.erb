@@ -23,4 +23,6 @@
   <% if flash.now[:alert] %>
     toastr.error("<%= flash.now[:alert] %>");
   <% end %>
+  
+  feather.replace();
 </script>

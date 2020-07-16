@@ -7,7 +7,7 @@ class Dashboard::MeetingsController < DashboardController
   respond_to :html, :json, :xlsx
   
   #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
-  before_action :find_meetings, only: [:index, :show]
+  before_action :find_meetings, only: [:index, :show, :join]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
@@ -73,13 +73,15 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def details
+    @date = params[:date]
+    respond_modal_with @meeting
   end  
   
   def join
     if current_user.blank? && !@meeting.access_public?
       redirect_to dashboard_login_path && return 
     end
-    
+        
     opts = default_meeting_options
     
     @join_name = if current_user
@@ -97,6 +99,8 @@ class Dashboard::MeetingsController < DashboardController
     if current_user && !@meeting.owned_by?(current_user)
       @meeting.owner.add_subscriber(current_user)
     end
+    
+    @date = params[:date]
 
     if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
@@ -146,13 +150,7 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def logout
-    # Redirect the correct page.
-    url = if current_user && current_user.pupil?
-      dashboard_meetings_path
-    else
-      dashboard_meeting_path(@meeting)
-    end    
-    redirect_to url
+    redirect_to dashboard_meetings_path
   end
   
   def notify
@@ -222,16 +220,16 @@ class Dashboard::MeetingsController < DashboardController
     end
     
     def find_meetings
-      @meetings = current_user.accessible_meetings
+      meetings = current_user.accessible_meetings
       start = params.fetch(:start_date, Time.zone.now).to_date
-      start_date = start.beginning_of_month
-      end_date = start.end_of_month
-      #@mode = params[:mode]
-      events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
-      @events = events
-      @upcoming_events = events.select { |ev| ev.start_time && ev.start_time >= Time.zone.now }
-                      .sort_by { |ev| ev.start_time }
-      @upcoming_events = @upcoming_events.select { |ev| ev.name.downcase.include?(params[:search].downcase) } if params[:search]                
+      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month, start.end_of_month) }
+      @upcoming_events = if params[:search].present?
+        meetings.with_name(params[:search]).flat_map{ |m| m.calendar_events(Time.zone.now, Time.zone.now + 3.months) }
+      else  
+        meetings.flat_map{ |m| m.calendar_events(Time.zone.now, Time.zone.now + 2.weeks) }
+      end  
+      @upcoming_events = @upcoming_events.select { |e| e.start_time && e.start_time >= Time.zone.now }
+                                         .sort_by { |e| e.start_time }               
     end  
 
     def find_meeting

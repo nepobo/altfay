@@ -1,4 +1,4 @@
-<% content_for :body_class, "app-settings" %>  
+<% content_for :body_class, "app-settings no-right-sidebar" %>  
 
 <% content_for :left_sidebar_header do %>
   <h6><%= t("header.dropdown.settings") %></h6>
@@ -8,15 +8,10 @@
   <%= render "dashboard/shared/settings_menu" %>
 <% end %>
 
-<%= content_for :content_header do %>
-  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-none d-sm-block d-md-block d-xl-none"><i data-feather="more-horizontal"></i></a>
-<% end %>
-
 <% content_for :content_body do %>
-  <%= render "dashboard/users/settings/setting_view", setting_id: (params[:setting] || "account") %>
-<% end %>
-
-<% content_for :right_sidebar do %>
-  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("settings.title") %></h5>
-  <hr class="mg-y-20">
+  <div class="row">
+    <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 col-md-12">
+      <%= render "dashboard/users/settings/setting_view", setting_id: (params[:setting] || "account") %>
+    </div>
+  </div>
 <% end %>
