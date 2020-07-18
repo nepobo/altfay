@@ -80,6 +80,8 @@ en:
       group: 
         name: Name
         description: Description
+      conversation:
+        name: Name  
   activemodel:
     attributes:
       registration:
@@ -139,6 +141,8 @@ en:
       group: 
         name: Name
         description: Description
+      conversation:
+        name: Name  
   views:
     pagination:
       first: "&laquo; First"
@@ -770,6 +774,10 @@ en:
     main_settings: Settings
   chat:
     chat: Chat
+    direct_messages: Direct messages
+    conversation:
+      all_conversations: All conversations
+      create_conversation: Create conversation
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications

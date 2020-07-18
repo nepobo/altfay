@@ -18,5 +18,13 @@ module UsersHelper
   def groups_list_for(user, tutor)
     return "" unless tutor && user 
     user.tutor_groups.where(user_id: tutor.id).map(&:name).join(", ")
+  end
+  
+  def user_avatar(user)
+    content_tag(:div, class: "avatar avatar-sm mg-r-8") do
+      content_tag(:span, current_user.first_name.first&.capitalize, 
+                  class: "avatar-initial rounded-circle"
+                 )
+    end
   end  
 end

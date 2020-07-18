@@ -1,14 +1,11 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
-
-const Chat = props => (
-  <h1>Hello, world!</h1>
-);
+import ChatMessages from './components/ChatMessages'
 
 document.addEventListener('DOMContentLoaded', () => {
   ReactDOM.render(
-    <Chat />,
-    document.getElementById('chat'),
+    <ChatMessages />,
+    document.getElementById('chatMessages'),
   )
 })

@@ -23,32 +23,34 @@ $(function(){
   ///// UI INTERACTION /////
 
   // channel click
-  $('#allChannels a').on('click', function(e){
-    e.preventDefault()
-    $(this).addClass('active');
-    $(this).siblings().removeClass('active');
-
-    $('#chatDirectMsg .active').removeClass('active');
-
+  //$('#allChannels a').on('click', function(e){
+  //  return false;
+  //  
+  //  e.preventDefault()
+  //  $(this).addClass('active');
+  //  $(this).siblings().removeClass('active');
+  //
+  //  $('#chatDirectMsg .active').removeClass('active');
+  //
     // replace channel title
-    var href = $(this).attr('href');
-    $('#channelTitle').text(href);
-
+  //  var href = $(this).attr('href');
+  //  $('#channelTitle').text(href);
+  //
     // view channel title
-    $('#channelTitle').removeClass('d-none');
-    $('#directTitle').addClass('d-none');
-
+  //  $('#channelTitle').removeClass('d-none');
+  //  $('#directTitle').addClass('d-none');
+  //
     // view channel nav icon
-    $('#channelNav').removeClass('d-none');
-    $('#directNav').addClass('d-none');
-
-    if(window.matchMedia('(max-width: 991px)').matches) {
-      showChatContent();
-    }
-  })
+  //  $('#channelNav').removeClass('d-none');
+  //  $('#directNav').addClass('d-none');
+  //
+  //  if(window.matchMedia('(max-width: 991px)').matches) {
+  //    showChatContent();
+  //  }
+  //})
 
   // direct message click
-  $('#chatDirectMsg .media').on('click', function(e){
+  /*$('#chatDirectMsg .media').on('click', function(e){
     e.preventDefault();
 
     $(this).addClass('active');
@@ -77,7 +79,7 @@ $(function(){
     $('body').removeClass('show-sidebar-right');
     $('#showMemberList').removeClass('active');
 
-  })
+  })*/
 
   function showChatContent() {
     $('#mainMenuOpen').addClass('d-none');

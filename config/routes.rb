@@ -102,7 +102,7 @@ Rails.application.routes.draw do
         end
         resources :contacts
         resources :files, only: :index 
-        resources :conversations, only: :index 
+        resources :conversations
         resources :groups do 
           scope module: 'groups' do
             resources :members, only: [:index, :destroy] do 

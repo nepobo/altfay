@@ -38,7 +38,9 @@ ru:
         name: Название
         description: Описание
       password_reset:
-        phone: Номер телефона   
+        phone: Номер телефона
+      conversation:
+        name: Название     
     label:
       document:
         title: Название
@@ -79,7 +81,9 @@ ru:
         send_email: Отправлять уведомления о любых изменениях участникам 
       group: 
         name: Название
-        description: Описание  
+        description: Описание 
+      conversation:
+        name: Название   
   activemodel:
     attributes:
       registration:
@@ -138,7 +142,9 @@ ru:
         participant_ids: Участники
       group: 
         name: Название
-        description: Описание  
+        description: Описание
+      conversation:
+        name: Name    
   views:
     pagination:
       first: "&laquo; First"
@@ -774,6 +780,10 @@ ru:
     main_settings: Параметры
   chat:
     chat: Чат
+    direct_messages: Прямые сообщения
+    conversation:
+      all_conversations: Все беседы
+      create_conversation: Создать беседу
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления

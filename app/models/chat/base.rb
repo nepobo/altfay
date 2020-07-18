@@ -8,13 +8,11 @@ module Chat
       @owner = owner
     end
 
-    def create_conversation(participant_id:)
+    def create_conversation(convo_attrs)
       ActiveRecord::Base.transaction do
-        conversation = conversations.create!
-
-        conversation.participants << User.find(participant_id)
-
-        conversation.save!
+        conversation = Chat::Conversation.create!(convo_attrs)
+        conversation.conversation_participants.create!(user_id: owner.id, is_owner: true)
+        #conversation.save!
       end
     end
 
