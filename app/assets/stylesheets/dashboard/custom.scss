@@ -115,6 +115,9 @@ form {
     top: 0px;
     right: 5px;
   }
+  .member-name {
+    min-height: 35px;
+  }
 }
 
 .file-video {
@@ -245,6 +248,18 @@ form {
       }
     }
   }  
+}
+
+.chat-member-list {
+  .media-body {
+    a {
+      color: #8392a5;
+      svg {
+        width: 15px;
+        margin-left: 5px;
+      }
+    }
+  }
 }
 
 @media (min-width: 1200px) {

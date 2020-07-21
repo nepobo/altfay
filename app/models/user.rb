@@ -86,11 +86,11 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :profile, allow_destroy: false
 
   scope :ordered, -> { order(:first_name, :last_name) }
-
   scope :search_by_full_name, 
     -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
   scope :members_of_groups, -> (group_ids) { joins(:tutor_groups).where("user_groups.id IN (?)", group_ids) }
   scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
+  scope :exclude_user, -> (user) { where.not(id: user&.id) }  
                                
   mount_uploader :avatar, AvatarUploader                             
 

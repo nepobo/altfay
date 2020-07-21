@@ -778,6 +778,13 @@ en:
     conversation:
       all_conversations: All conversations
       create_conversation: Create conversation
+      create_conversation_success: Conversation was successfully created
+      create_conversation_error: Unable to create a conversation
+      update_conversation_success: Conversation was successfully updated 
+      update_conversation_error: Unable to update conversation
+      participants_list: Participants list
+      add_participants: Add participant
+      destroy_confirm_text: Are you sure you want to delete the conversation?
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications

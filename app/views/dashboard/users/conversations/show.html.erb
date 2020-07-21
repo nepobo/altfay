@@ -3,11 +3,25 @@
 <% content_for :conversation_options do %>
   <% if @conversation.mode_group? %>
     <nav id="channelNav">
-      <a href="#modalInvitePeople" data-toggle="modal"><span data-toggle="tooltip" title="Invite People"><i data-feather="user-plus"></i></span></a>
-      <a id="showMemberList" href="" data-toggle="tooltip" title="Member list" class="d-flex align-items-center">
+      <%= link_to candidates_dashboard_conversation_participants_path(@conversation), data: { modal: true } do %>
+        <span data-toggle="tooltip" title="<%= t('chat.conversation.add_participants') %>">
+          <i data-feather="user-plus"></i>
+        </span>
+      <% end %>
+      <a id="showMemberList" href="" data-toggle="tooltip" title="<%= t('chat.conversation.participants_list') %>" class="d-flex align-items-center">
         <i data-feather="users"></i>
-        <span class="tx-medium mg-l-5">25</span>
+        <span class="tx-medium mg-l-5"><%= @conversation.participants_size %></span>
       </a>
+      <%= link_to edit_dashboard_conversation_path(@conversation), data: { modal: true } do %>
+        <span data-toggle="tooltip" title="<%= t("edit") %>">
+          <i data-feather="edit"></i>
+        </span>
+      <% end %>
+      <%= link_to dashboard_conversation_path(@conversation), method: :delete, data: { confirm: t("chat.conversation.destroy_confirm_text") } do %>
+        <span data-toggle="tooltip" title="<%= t("delete") %>">
+          <i data-feather="trash"></i>
+        </span>
+      <% end %>
     </nav>
   <% else %>
     <nav id="directNav" class="d-none">
@@ -18,37 +32,25 @@
     </nav>
   <% end %>
   <div class="search-form mg-l-15 d-none d-sm-flex">
-    <input type="search" class="form-control" placeholder="Search">
+    <input type="search" class="form-control" placeholder="<%= t('search') %>">
     <button class="btn" type="button"><i data-feather="search"></i></button>
   </div>
 <% end %>
 
-<!--<div id="directTitle" class="d-none">
-  <div class="d-flex align-items-center">
-    <div class="avatar avatar-sm avatar-online"><span class="avatar-initial rounded-circle">b</span></div>
-    <h6 class="mg-l-10 mg-b-0">@dfbot</h6>
-  </div>
-</div>-->
-
-<!--
-<nav id="channelNav">
-  <a href="#modalInvitePeople" data-toggle="modal"><span data-toggle="tooltip" title="Invite People"><i data-feather="user-plus"></i></span></a>
-  <a id="showMemberList" href="" data-toggle="tooltip" title="Member list" class="d-flex align-items-center">
-    <i data-feather="users"></i>
-    <span class="tx-medium mg-l-5">25</span>
-  </a>
-</nav>
-<nav id="directNav" class="d-none">
-  <a href="" data-toggle="tooltip" title="Call User"><i data-feather="phone"></i></a>
-  <a href="" data-toggle="tooltip" title="User Details"><i data-feather="info"></i></a>
-  <a href="" data-toggle="tooltip" title="Add to Favorites"><i data-feather="star"></i></a>
-  <a href="" data-toggle="tooltip" title="Flag User"><i data-feather="flag"></i></a>
-</nav>
-<div class="search-form mg-l-15 d-none d-sm-flex">
-  <input type="search" class="form-control" placeholder="Search">
-  <button class="btn" type="button"><i data-feather="search"></i></button>
-</div>
-<nav class="mg-sm-l-10">
-  <a href="" data-toggle="tooltip" title="Channel Settings" data-placement="left"><i data-feather="more-vertical"></i></a>
-</nav>
--->
+<% content_for :participants do %>
+  <% @participants.each do |participant| %>
+    <div class="media">
+      <%= user_avatar(user: participant, size: "sm") %>
+      <div class="media-body mg-l-10">
+        <h6 class="mg-b-0">
+          <%= participant.full_name %>
+          <%= link_to dashboard_conversation_participant_path(@conversation, participant.id), method: :delete do %>
+            <span data-toggle="tooltip" title="<%= t("delete") %>">
+              <i data-feather="delete"></i>
+            </span>
+          <% end %>
+        </h6>
+      </div>
+    </div>
+  <% end %>
+<% end %>

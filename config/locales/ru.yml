@@ -784,6 +784,13 @@ ru:
     conversation:
       all_conversations: Все беседы
       create_conversation: Создать беседу
+      create_conversation_success: Беседа успешно создана
+      create_conversation_error: При создании беседы произошла ошибка
+      update_conversation_success: Беседа была успешно изменена
+      update_conversation_error: При изменении беседы произошла ошибка
+      participants_list: Список участников
+      add_participants: Добавить участников
+      destroy_confirm_text: Вы действительно хотите удалить беседу?
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления

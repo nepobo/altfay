@@ -70,12 +70,12 @@
     </div><!-- dropdown -->
     <div class="dropdown dropdown-profile">
       <a href="" class="dropdown-link" data-toggle="dropdown" data-display="static">
-        <div class="avatar avatar-sm">
-          <%= image_tag(current_user.avatar.thumb.url, id: "user-image", class: "rounded-circle") %>
-        </div>
+        <%= user_avatar(user: current_user, size: "sm") %>
       </a><!-- dropdown-link -->
       <div class="dropdown-menu dropdown-menu-right tx-13">
-        <div class="avatar avatar-lg mg-b-15"><%= image_tag(current_user.avatar.thumb.url, class: "rounded-circle") %></div>
+        <div class="mg-b-15">
+          <%= user_avatar(user: current_user, size: "lg") %>
+        </div>
         <h6 class="tx-semibold mg-b-5"><%= current_user.full_name %></h6>
         <p class="mg-b-25 tx-12 tx-color-03"></p>
         <%= link_to dashboard_edit_user_path(current_user, setting: "account"), class: "dropdown-item" do %>

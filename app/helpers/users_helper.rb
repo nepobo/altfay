@@ -20,11 +20,17 @@ module UsersHelper
     user.tutor_groups.where(user_id: tutor.id).map(&:name).join(", ")
   end
   
-  def user_avatar(user)
-    content_tag(:div, class: "avatar avatar-sm mg-r-8") do
-      content_tag(:span, current_user.first_name.first&.capitalize, 
-                  class: "avatar-initial rounded-circle"
-                 )
+  def user_avatar(user:, size:)
+    content_tag(:div, class: "avatar avatar-#{size}") do
+      if user.avatar.present? 
+        content_tag(:img, nil, src: user.avatar.url, 
+                    class: "rounded-circle"
+                    )  
+      else 
+        content_tag(:span, user.first_name.first&.capitalize, 
+                    class: "avatar-initial rounded-circle"
+                    )  
+      end           
     end
   end  
 end

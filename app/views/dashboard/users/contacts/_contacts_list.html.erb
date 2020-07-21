@@ -4,7 +4,7 @@
     <div class="media" data-contactid="<%= contact.id %>">
       <div class="avatar avatar-sm">
         <%= link_to dashboard_contact_path(contact), remote: true do %>
-          <%= image_tag(contact.avatar.thumb.url, class: "rounded-circle") %>
+          <%= user_avatar(user: contact, size: "sm") %>
         <% end %>  
       </div>
       <div class="media-body mg-l-10">

@@ -36,20 +36,17 @@
         <div class="chat-sidebar-header">
           <a href="#" data-toggle="dropdown" class="dropdown-link">
             <div class="d-flex align-items-center">
-              <%= user_avatar(current_user) %>
+              <div class="mr-2">
+                <%= user_avatar(user: current_user, size: "sm") %>
+              </div>
               <span class="tx-color-01 tx-semibold"><%= current_user.name %></span>
             </div>
             <span><i data-feather="chevron-down"></i></span>
           </a>
           <div class="dropdown-menu dropdown-menu-right">
-            <!--<a href="" class="dropdown-item"><i data-feather="user-plus"></i> Invite People</a>-->
-            <a href="" class="dropdown-item"><i data-feather="plus-square"></i> Create Channel</a>
-            <!--<a href="" class="dropdown-item"><i data-feather="server"></i> Server Settings</a>
-            <a href="" class="dropdown-item"><i data-feather="bell"></i> Notification Settings</a>
-            <a href="" class="dropdown-item"><i data-feather="zap"></i> Privacy Settings</a>
-            <div class="dropdown-divider"></div>
-            <a href="" class="dropdown-item"><i data-feather="edit-3"></i> Edit Team Details</a>
-            <a href="" class="dropdown-item"><i data-feather="shield-off"></i> Hide Muted Channels</a>-->
+            <%= link_to new_dashboard_conversation_path, class: "dropdown-item", data: { modal: true } do %>
+              <i data-feather="plus-square"></i> <%= t("chat.conversation.create_conversation") %>
+            <% end %>
           </div><!-- dropdown-menu -->
         </div><!-- chat-sidebar-header -->
 
@@ -78,68 +75,9 @@
 
         <div class="chat-sidebar-right">
           <div class="pd-y-20 pd-x-10">
-            <div class="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10">Members List</div>
+            <div class="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10"><%= t('chat.conversation.participants_list') %></div>
             <div class="chat-member-list">
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><span class="avatar-initial rounded-circle">b</span></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">dfbot</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/350" class="rounded-circle" alt=""></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">situmay</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-offline"><img src="https://via.placeholder.com/600" class="rounded-circle" alt=""></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">acantones</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-offline"><img src="https://via.placeholder.com/500" class="rounded-circle" alt=""></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">rlabares</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/500" class="rounded-circle" alt=""></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">h.owen</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-xs avatar-online"><span class="avatar-initial rounded-circle">k</span></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">k.billie</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/500" class="rounded-circle" alt=""></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">m.audrey</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><span class="avatar-initial rounded-circle">m</span></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">macasindil</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/350" class="rounded-circle" alt=""></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">e.ocaba</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
-              <a href="#" class="media">
-                <div class="avatar avatar-sm avatar-online"><span class="avatar-initial rounded-circle">k</span></div>
-                <div class="media-body mg-l-10">
-                  <h6 class="mg-b-0">avendula</h6>
-                </div><!-- media-body -->
-              </a><!-- media -->
+              <%= yield :participants %>
             </div><!-- chat-msg-list -->
           </div>
         </div><!-- chat-sidebar-right -->

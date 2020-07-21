@@ -102,7 +102,22 @@ Rails.application.routes.draw do
         end
         resources :contacts
         resources :files, only: :index 
-        resources :conversations
+        resources :conversations do 
+          scope module: 'conversations' do 
+            resources :participants, only: :destroy do 
+              collection do 
+                get  :candidates
+                post :bulk_create
+              end  
+            end
+            resources :groups, only: :destroy do 
+              collection do 
+                get  :candidates
+                post :bulk_create
+              end  
+            end
+          end  
+        end  
         resources :groups do 
           scope module: 'groups' do
             resources :members, only: [:index, :destroy] do 

@@ -24,6 +24,18 @@ module Chat
       find_conversation(id: id).destroy!
     end
 
+    def add_participants(id:, participant_ids:)
+      conversation = find_conversation(id: id)
+
+      return unless conversation
+      
+      participant_ids.each do |participant_id|
+        conversation.participants << User.find(participant_id)
+      end  
+
+      conversation.save!
+    end  
+
     def add_to_conversation(id:, participant_id:)
       conversation = find_conversation(id: id)
 

@@ -47,19 +47,19 @@ class Dashboard::Users::Groups::MembersController < DashboardController
     
   private
   
-    def find_groups
-      @groups = current_user.groups.ordered 
-    end   
+  def find_groups
+    @groups = current_user.groups.ordered 
+  end   
   
-    def find_group
-      @group = current_user.groups.find params[:group_id]
-    end
+  def find_group
+    @group = current_user.groups.find params[:group_id]
+  end
     
-    def find_member
-      @member = @group.members.find params[:id]
-    end  
+  def find_member
+    @member = @group.members.find params[:id]
+  end  
 
-    def member_params
-      params.require(:member).permit(:user_group_id, :user_id)
-    end
+  def member_params
+    params.require(:member).permit(:user_group_id, :user_id)
+  end
 end

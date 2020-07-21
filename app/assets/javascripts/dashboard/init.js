@@ -112,10 +112,12 @@ $(document).on('turbolinks:load', function(){
       contactSidebar.update()
     });
   };
-  
-  new PerfectScrollbar('.contact-content-body', {
-    suppressScrollX: true
-  });
+    
+  if ( $(".contact-content-body").length > 0 ) {
+    new PerfectScrollbar('.contact-content-body', {
+      suppressScrollX: true
+    });
+  };  
   
   if ( $(".contact-content-sidebar").length > 0 ) {
     new PerfectScrollbar('.contact-content-sidebar', {
