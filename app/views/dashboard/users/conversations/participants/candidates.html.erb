@@ -3,6 +3,16 @@
 <%= form_tag bulk_create_dashboard_conversation_participants_path do %>
   <div class="card-body add-group-content-modal">
     <div class="row">
+      <div class="col-md-12 mb-3">
+        <%= link_to candidates_dashboard_conversation_participants_path(@conversation), class: "btn btn-white btn-xs disabled", data: { modal: true }, disabled: true do %>
+          <%= t('contact.contacts') %>
+        <% end %>
+        <%= link_to candidates_dashboard_conversation_groups_path(@conversation), class: "btn btn-white btn-xs", data: { modal: true } do %>
+          <%= t('group.groups') %>
+        <% end %>
+      </div>
+    </div>
+    <div class="row">
       <div class="col-md-12">
         <input type="text" name="search" value="" class="form-control" placeholder="<%= t('group_member.find_member_by_phone_or_name') %>"/>
       </div>  

@@ -2,22 +2,31 @@
 
 module Chat
   class Base
-    delegate :conversations, to: :owner
+    delegate :conversations, to: :user
 
-    def initialize(owner:)
-      @owner = owner
+    def initialize(user:)
+      @user = user
     end
 
     def create_conversation(convo_attrs)
       ActiveRecord::Base.transaction do
         conversation = Chat::Conversation.create!(convo_attrs)
-        conversation.conversation_participants.create!(user_id: owner.id, is_owner: true)
-        #conversation.save!
+        conversation.conversation_participants.create!(user_id: user.id, is_owner: true)
       end
     end
+    
+    def create_direct_conversation(user_id:)
+      ActiveRecord::Base.transaction do
+        participant = User.find user_id
+        conversation = Chat::Conversation.create!(name: participant.full_name,
+                                                  convo_mode: 'direct')
+        conversation.conversation_participants.create!(user_id: user.id, is_owner: true)
+        conversation.conversation_participants.create!(user_id: participant.id)
+      end
+    end  
 
     def find_conversation(id:)
-      conversations.find(id)
+      Chat::Conversation.available_for(user).find id
     end
 
     def remove_conversation(id:)
@@ -55,13 +64,45 @@ module Chat
 
       conversation.save!
     end
+    
+    def add_group_to_conversation(id:, group_id:)
+      conversation = find_conversation(id: id)
+
+      return unless conversation
+
+      conversation.groups << User::Group.find(group_id)
+
+      conversation.save!
+    end
+    
+    def add_groups(id:, group_ids:)
+      conversation = find_conversation(id: id)
+
+      return unless conversation
+      
+      group_ids.each do |group_id|
+        conversation.groups << User::Group.find(group_id)
+      end  
+
+      conversation.save!
+    end
+    
+    def remove_group_from_conversation(id:, group_id:)
+      conversation = find_conversation(id: id)
+
+      return unless conversation
+
+      conversation.groups.delete User::Group.find(group_id)
+
+      conversation.save!
+    end
 
     def write_message(id:, text:)
       conversation = find_conversation(id: id)
 
       return unless conversation
 
-      conversation.messages.create! body: text, user: owner
+      conversation.messages.create! body: text, user: user
     end
 
     def remove_message(id:)
@@ -70,6 +111,6 @@ module Chat
 
     private
 
-    attr_reader :owner
+    attr_reader :user
   end
 end

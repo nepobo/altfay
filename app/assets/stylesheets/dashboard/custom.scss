@@ -35,6 +35,27 @@ body.no-right-sidebar {
   }
 }
 
+.add-group-content-modal {
+  .modal-body {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    li {
+      span {
+        margin-right: 5px;
+      }
+      padding: 3px 0;
+      border-bottom: 1px solid #E8E8E8;
+    }
+  }
+  &.select-contact-modal ul li span {
+    margin-right: 0;
+  }
+}
+
 form .iti {
   width: 100%;
 }

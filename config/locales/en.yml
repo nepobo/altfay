@@ -776,15 +776,19 @@ en:
     chat: Chat
     direct_messages: Direct messages
     conversation:
-      all_conversations: All conversations
+      all_conversations: Conversations
       create_conversation: Create conversation
       create_conversation_success: Conversation was successfully created
       create_conversation_error: Unable to create a conversation
       update_conversation_success: Conversation was successfully updated 
       update_conversation_error: Unable to update conversation
       participants_list: Participants list
+      groups_list: Groups list
       add_participants: Add participant
+      add_groups: Add groups
       destroy_confirm_text: Are you sure you want to delete the conversation?
+      write_message: Write message
+      select_contact: Select contact
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications

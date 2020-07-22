@@ -43,11 +43,13 @@
             </div>
             <span><i data-feather="chevron-down"></i></span>
           </a>
-          <div class="dropdown-menu dropdown-menu-right">
-            <%= link_to new_dashboard_conversation_path, class: "dropdown-item", data: { modal: true } do %>
-              <i data-feather="plus-square"></i> <%= t("chat.conversation.create_conversation") %>
-            <% end %>
-          </div><!-- dropdown-menu -->
+          <% if policy(Chat::Conversation).create? %>
+            <div class="dropdown-menu dropdown-menu-right">
+              <%= link_to new_dashboard_conversation_path, class: "dropdown-item", data: { modal: true } do %>
+                <i data-feather="plus-square"></i> <%= t("chat.conversation.create_conversation") %>
+              <% end %>
+            </div><!-- dropdown-menu -->
+          <% end %>  
         </div><!-- chat-sidebar-header -->
 
         <!-- start sidebar body -->
@@ -75,7 +77,6 @@
 
         <div class="chat-sidebar-right">
           <div class="pd-y-20 pd-x-10">
-            <div class="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10"><%= t('chat.conversation.participants_list') %></div>
             <div class="chat-member-list">
               <%= yield :participants %>
             </div><!-- chat-msg-list -->

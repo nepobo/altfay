@@ -336,7 +336,7 @@ class User < ApplicationRecord
   end
 
   def chat
-    @chat ||= Chat::Base.new(owner: self)
+    @chat ||= Chat::Base.new(user: self)
   end
 
   def refuse_invitation(invitation)

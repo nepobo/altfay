@@ -26,17 +26,32 @@ module Chat
     
     scope :ordered, -> { order(:name) }
     
+    def self.available_for(user)
+      return user.conversations if user.tutor?
+      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id).pluck(:chat_conversation_id) + 
+                         Chat::ConversationGroup.where(user_group_id: user.group_memberships.pluck(:group_id))
+                                                .pluck(:chat_conversation_id)
+      Chat::Conversation.where(id: conversation_ids) 
+    end  
+    
     def candidates
       return User.none unless admin.present?
-      admin.contacts.where.not(id: participants.pluck(:user_id)).ordered
+      admin.contacts.where.not(id: conversation_participants.pluck(:user_id)).ordered
+    end
+    
+    def candidate_groups
+      return User::Group.none unless admin.present?
+      admin.groups.where.not(id: conversation_groups.pluck(:user_group_id)).ordered
     end
     
     def admin
       conversation_participants.where(is_owner: true).first&.participant
     end
     
-    def participants_size
-      conversation_participants.where(is_owner: false).size
+    def all_participants
+      user_ids = conversation_participants.where(is_owner: false).pluck(:user_id) + 
+                 User::Group::Member.where(group_id: groups.pluck(:id)).pluck(:user_id)
+      User.where(id: user_ids)          
     end  
     
     def to_param

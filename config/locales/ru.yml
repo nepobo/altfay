@@ -782,15 +782,19 @@ ru:
     chat: Чат
     direct_messages: Прямые сообщения
     conversation:
-      all_conversations: Все беседы
+      all_conversations: Беседы
       create_conversation: Создать беседу
       create_conversation_success: Беседа успешно создана
       create_conversation_error: При создании беседы произошла ошибка
       update_conversation_success: Беседа была успешно изменена
       update_conversation_error: При изменении беседы произошла ошибка
       participants_list: Список участников
+      groups_list: Список групп
       add_participants: Добавить участников
+      add_groups: Добавить группы
       destroy_confirm_text: Вы действительно хотите удалить беседу?
+      write_message: Написать сообщение
+      select_contact: Выберите контакт
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления
