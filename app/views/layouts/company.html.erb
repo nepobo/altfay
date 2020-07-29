@@ -34,7 +34,20 @@
                                               main_app.dashboard_signup_url(subdomain: nil, company_id: @current_company&.id), 
                                               class: "btn-special btn-grey pull-right"
                                   %>
-                                </div>  
+                                </div>
+                              <% else %>
+                                <% unless @current_company.has_subscriber?(current_user) %>
+                                  <div class="get-started">
+                                    <%= link_to t("frontend.company.make_an_appointment"),
+                                                main_app.dashboard_company_subscriptions_path(@current_company.id), 
+                                                method: :post, 
+                                                remote: true, 
+                                                data: {turbolinks: false},
+                                                class: "btn-special btn-grey pull-right",
+                                                id: "subscribeBtn"
+                                    %>
+                                  </div>
+                                <% end %>     
                               <% end %>
                           </div>
                           <div class="clearfix"></div>

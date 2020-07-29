@@ -29,4 +29,4 @@ Rails.application.config.assets.precompile += %w( dashforge/dashforge.calendar.c
                                                   dashforge/dashforge.contacts.css
                                                   dashforge/dashforge.filemgr.css
                                                   libs/fullcalendar.min.css )                                            
-                                                
+Rails.application.config.assets.precompile += %w( wymeditor/lang/ru.js )

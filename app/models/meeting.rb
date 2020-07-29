@@ -190,7 +190,7 @@ class Meeting < ApplicationRecord
   def recordings
     res = bbb.get_recordings(meetingID: bbb_id)
 
-    format_recordings(res)
+    format_recordings(res, [self])
   end
 
   # Fetches a meeting public recordings.

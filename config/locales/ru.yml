@@ -849,7 +849,7 @@ ru:
     personal_page: Страница тренера
     name: Имя
     occupations: Направления
-    no_tutors: Подписки не найдены
+    you_dont_have_tutors: Подписки не найдены
     no_tutors_found: Тренеры с именем `%{search}` не найдены
     no_tutors:
       title: К сожалению, тренеры не найдены 
@@ -975,6 +975,11 @@ ru:
       cloud_content_storage: Облачное хранилище для видео и документов
       awesome_conference_system: Удобная система для онлайн конференций
       available_on_any_device: Доступно на любом устройстве
+    company:
+      make_an_appointment: Записаться на первичный прием
+      unable_to_make_an_appointment: Невозможно записаться попробуйте позже
+      you_successfully_made_an_appointment: Вы успешно записались на прием
+      administrator_will_call_you_soon: Администратор свяжется с вами в ближайшее время.
     personal_page:
       menu:
         information: Информация

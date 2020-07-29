@@ -421,7 +421,7 @@ class User < ApplicationRecord
         res[:recordings].push(*full_res[:recordings])
       end  
 
-      return format_recordings(res).select { |r| r[:metadata][:"gl-listed"] == "true" } if only_public
-      format_recordings(res)
-    end
+      return format_recordings(res, meetings).select { |r| r[:metadata][:"gl-listed"] == "true" } if only_public
+      format_recordings(res, meetings)  
+    end  
 end

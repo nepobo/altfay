@@ -21,6 +21,7 @@ class Company < ApplicationRecord
   
   def has_subscriber?(user)
     return false unless user.present?
+    return true if admin == user
     subscriptions.find_by_user_id(user.id).present?
   end 
   

@@ -2,8 +2,11 @@ set :stage, :production
 set :branch, "master"
 set :rails_env, "production"
 
-role :app, %w{176.58.122.182}
-role :web, %w{176.58.122.182}
-role :db,  %w{176.58.122.182}
+role :app, %w{185.26.29.22}
+role :web, %w{185.26.29.22}
+role :db,  %w{185.26.29.22}
 
-server '176.58.122.182', user: 'root', roles: %w{web app db}
+set :deploy_to, "/opt/rails/fay"
+set :puma_bind, "unix://#{shared_path}/tmp/sockets/fay-puma.sock"
+
+server '185.26.29.22', user: 'ivan', roles: %w{web app db}

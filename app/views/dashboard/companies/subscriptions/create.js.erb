@@ -1,0 +1,17 @@
+<% unless current_user.present? && @subscription.present? %>
+  swal({
+    title: "<%= t("frontend.company.unable_to_make_an_appointment") %>",
+    type: "warning",
+    confirmButtonClass: "btn btn-color"
+  })
+<% end %>
+
+<% if @subscription.present? %>
+  swal({
+    title: "<%= t("frontend.company.you_successfully_made_an_appointment") %>",
+    text: "<%= t("frontend.company.administrator_will_call_you_soon") %>",
+    type: "success",
+    confirmButtonClass: "btn btn-color"
+  });
+  $("#subscribeBtn").remove();
+<% end %>  
