@@ -8,7 +8,11 @@
     <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload', 'defer': true %>
     <%= javascript_include_tag 'dashforge/dashforge.chat', 'data-turbolinks-track': 'reload', 'defer': true %>
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
-    <%= javascript_packs_with_chunks_tag 'chat_container' %>
+    <%= javascript_packs_with_chunks_tag 'conversation_container' %>
+    <%= javascript_tag do %>
+      window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
+      window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+    <% end %>
     <%= yield :javascripts %>    
   </head>
 
@@ -59,38 +63,7 @@
 
       </div><!-- chat-sidebar -->
 
-      <div class="chat-content">
-        <div class="chat-content-header">
-          <h6 id="channelTitle" class="mg-b-0">
-            <%= yield :conversation_name %>
-          </h6>
-          <div class="d-flex">
-            <%= yield :conversation_options %>
-          </div>
-        </div><!-- chat-content-header -->
-
-        <div class="chat-content-body">
-          <div class="chat-group" id="chatMessages">
-
-          </div>
-        </div><!-- chat-content-body -->
-
-        <div class="chat-sidebar-right">
-          <div class="pd-y-20 pd-x-10">
-            <div class="chat-member-list">
-              <%= yield :participants %>
-            </div><!-- chat-msg-list -->
-          </div>
-        </div><!-- chat-sidebar-right -->
-
-        <div class="chat-content-footer">
-          <a href="" data-toggle="tooltip" title="Add File" class="chat-plus"><i data-feather="plus"></i></a>
-          <input type="text" class="form-control align-self-center bd-0" placeholder="Message">
-          <nav>
-            <a href="" data-toggle="tooltip" title="send"><i data-feather="send"></i></a>
-            <!--<a href="" data-toggle="tooltip" title="Add Smiley"><i data-feather="smile"></i></a>-->
-          </nav>
-        </div><!-- chat-content-footer -->
+      <div class="chat-content" id="conversationContainer">
       </div><!-- chat-content -->
 
     </div><!-- chat-wrapper -->

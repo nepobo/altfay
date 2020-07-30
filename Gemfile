@@ -40,6 +40,7 @@ gem 'turbolinks', '~> 5'
 # Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
 # to manage application-like JavaScript in Rails.
 gem 'webpacker', '~> 4.x'
+gem 'js-routes'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.5'
@@ -51,6 +52,8 @@ gem 'redis', '~> 4.0'
 gem 'bcrypt', '~> 3.1.7'
 
 gem 'active_link_to'
+
+gem 'active_model_serializers'
 
 # Authentication.
 gem 'omniauth'

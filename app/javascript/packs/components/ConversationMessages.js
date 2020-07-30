@@ -2,13 +2,15 @@ import React, { Component } from 'react'
 import ActionCable  from 'actioncable'
 import { client } from './Client'
 
-class ChatMessages extends Component {  
+class ConversationMessages extends Component {  
   
   state = {
     messages: []
   }
   
   componentDidMount() {
+    console.log(this.props)
+    
     this.getMessages()
   }
 
@@ -24,7 +26,7 @@ class ChatMessages extends Component {
     const { messages } = this.state
     
     return (
-      <>
+      <div className="chat-group">
         <div className="media">
           <div className="avatar avatar-sm avatar-online"><span className="avatar-initial rounded-circle">k</span></div>
           <div className="media-body">
@@ -34,10 +36,10 @@ class ChatMessages extends Component {
             <p>anybody here?</p>
           </div>
         </div>  
-      </>
+      </div>
     )
   }
   
 }
 
-export default ChatMessages
+export default ConversationMessages

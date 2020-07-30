@@ -1,6 +1,6 @@
-<% content_for :conversation_name, @conversation.name %>
+<%# content_for :conversation_name, @conversation.name %>
 
-<% content_for :conversation_options do %>
+<% content_for :conversation_ha_options do %>
   <% if @conversation.mode_group? && Chat::ConversationPolicy.new(current_user, @conversation).update? %>
     <nav id="channelNav">
       <%= link_to candidates_dashboard_conversation_participants_path(@conversation), data: { modal: true } do %>
@@ -39,7 +39,7 @@
   </div>
 <% end %>
 
-<% content_for :participants do %>
+<% content_for :participantshaha do %>
   <% if @groups.any? %>
     <div class="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10"><%= t('chat.conversation.groups_list') %></div>
     <% @groups.each do |group| %>

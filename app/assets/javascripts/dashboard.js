@@ -33,6 +33,7 @@
 //= require browser_timezone_rails/set_time_zone
 //= require recurring_select
 //= require tus
+//= require js-routes
 //= require dashforge/dashforge
 //= require helpers
 //= require_tree ./dashboard

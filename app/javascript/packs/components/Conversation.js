@@ -1,0 +1,132 @@
+import React, { Component } from 'react'
+import ActionCable  from 'actioncable'
+import { client } from './Client'
+import ConversationMessages from './ConversationMessages'
+import ConversationMessageForm from './ConversationMessageForm'
+
+class Conversation extends Component {  
+  
+  state = { }
+  
+  channelName = "ConversationChannel"
+  
+  componentDidMount() {    
+    let _this = this;
+    
+    let listener = {
+      received(data) {
+        switch(data.action) {
+        case 'create_message':
+          //_this.addNewMessage(data);
+          //console.log(data)
+          break
+        }
+        console.log("received, channel:" + _this.channelName, data)
+      }
+    };
+
+    ActionCable.debugging = true
+    window.cable = ActionCable.createConsumer("/cable")
+    this.subscription = window.cable.subscriptions.create({ channel: this.channelName, conversation_id: this.props.conversation.id }, listener)
+  }
+  
+  componentWillUnmount() {
+    if (this.subscription) {
+      setTimeout(() => {console.log('unsubscribed'); this.subscription.unsubscribe()}, 100);
+    }
+  }
+  
+  render() {
+    
+    const { conversation, can_update_conversation } = this.props
+    
+    console.log(this.props)
+    
+    return (
+      <>
+        <div className="chat-content-header">
+          <h6 id="channelTitle" className="mg-b-0">
+            { conversation.name }
+          </h6>
+          <div className="d-flex">
+            { conversation.convo_mode == "group" && can_update_conversation &&
+              <nav id="channelNav">
+                <a  href={ Routes.candidates_dashboard_conversation_participants_path(conversation.id) } data-modal="true" >
+                  <span data-toggle="tooltip" title={ window.t('chat.conversation.add_participants') }>
+                    <i data-feather="user-plus"></i>
+                  </span>
+                </a>
+                <a id="showMemberList" href="" data-toggle="tooltip" title={ window.t('chat.conversation.participants_list') } className="d-flex align-items-center">
+                  <i data-feather="users"></i>
+                  <span className="tx-medium mg-l-5">
+                    { conversation.participants.length }
+                  </span>
+                </a>
+                <a  href={ Routes.edit_dashboard_conversation_path(conversation.id) } data-modal="true" >
+                  <span data-toggle="tooltip" title={ window.t("edit") }>
+                    <i data-feather="edit"></i>
+                  </span>
+                </a>
+                <a  href={ Routes.dashboard_conversation_path(conversation.id) } method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
+                  <span data-toggle="tooltip" title={ window.t("delete") }>
+                    <i data-feather="delete"></i>
+                  </span>
+                </a>
+              </nav>
+             }
+             { conversation.convo_mode == "direct" && can_update_conversation &&
+                <nav id="directNav">
+                  <a href={ Routes.dashboard_conversation_path(conversation.id) } method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
+                    <span data-toggle="tooltip" title={ window.t("delete") } >
+                      <i data-feather="delete"></i>
+                    </span>
+                  </a>
+                </nav>
+             }
+             <div className="search-form mg-l-15 d-none d-sm-flex">
+               <input type="search" className="form-control" placeholder={ window.t('search') } />
+               <button className="btn" type="button"><i data-feather="search"></i></button>
+             </div> 
+          </div>
+        </div>
+
+        <div className="chat-content-body">
+          <ConversationMessages subscription={this.subscription} />
+        </div>
+
+        <div className="chat-sidebar-right">
+          <div className="pd-y-20 pd-x-10">
+            <div className="chat-member-list">
+              { conversation.participants.length > 0 &&
+                <div>
+                  <div className="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10">{ window.t('chat.conversation.participants_list') }</div>
+                  { conversation.participants.map(participant => (
+                    <div className="media" key={"participant" + participant.id}>
+                      <div className="media-body mg-l-10">
+                        <h6 className="mg-b-0">
+                          { participant.full_name }
+                          <a href={ Routes.dashboard_conversation_participant_path(conversation.id, participant.id) } method="delete" >
+                            <span data-toggle="tooltip" title={ window.t("delete") } >
+                              <i data-feather="delete"></i>
+                            </span>
+                          </a>
+                        </h6>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              }    
+            </div>
+          </div>
+        </div>
+
+        <div className="chat-content-footer">
+          <ConversationMessageForm subscription={this.subscription} />
+        </div>
+      </>
+    )
+  }
+  
+}
+
+export default Conversation

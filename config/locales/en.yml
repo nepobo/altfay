@@ -280,6 +280,9 @@ en:
   invalid_login_method: Login failed due to account mismatch. You need to log in with omniauth.
   invite_message: "To invite someone to the meeting, send them this link:"
   javascript:
+    edit: Edit
+    delete: Delete
+    search: Search
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -297,7 +300,13 @@ en:
       no_notification: There are no notifications   
     group_content:
       error:
-        select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete       
+        select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete
+    chat:
+      conversation:
+        participants_list: Participants list
+        add_participants: Add participants
+        destroy_confirm_text: Are you sure you want to delete the conversation?
+        write_message: Write message         
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
