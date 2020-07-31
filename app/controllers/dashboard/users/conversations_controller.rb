@@ -33,12 +33,12 @@ class Dashboard::Users::ConversationsController < DashboardController
     else
       flash[:alert] = I18n.t("chat.conversation.create_conversation_error")
     end
-    respond_modal_with @conversation, location: dashboard_conversations_path
+    respond_modal_with @conversation, location: dashboard_conversation_path(@conversation)
   end
   
   def create_direct_conversation
-    @conversation = current_user.chat.create_direct_conversation(user_id: params[:user_id])
-    respond_modal_with @conversation, location: dashboard_conversations_path
+    @conversation = current_user.chat.find_or_create_direct_conversation(user_id: params[:user_id])
+    respond_modal_with @conversation, location: dashboard_conversation_path(@conversation)
   end  
   
   def update

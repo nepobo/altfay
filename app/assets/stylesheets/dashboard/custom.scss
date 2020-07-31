@@ -51,8 +51,17 @@ body.no-right-sidebar {
       border-bottom: 1px solid #E8E8E8;
     }
   }
-  &.select-contact-modal ul li span {
-    margin-right: 0;
+  &.select-contact-modal {
+    button {
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      padding: 5px 0;
+    }
+    ul li span {
+      margin-right: 0;
+    }
   }
 }
 

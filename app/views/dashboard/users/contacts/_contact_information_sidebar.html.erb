@@ -12,6 +12,9 @@
 
 <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
 <nav class="nav flex-column contact-content-nav mg-b-25">
+  <%= button_to create_direct_conversation_dashboard_conversations_path(user_id: contact.id), class: "nav-link" do %>
+    <i data-feather="message-square"></i> <%= t("chat.conversation.write_message") %>            
+  <% end %> 
   <%= link_to dashboard_contact_path(contact), 
       method: :delete, 
       data: { confirm: t("contact.destroy_confirm_text", name: contact.full_name) }, 

@@ -21,12 +21,13 @@
   </div>
   <div id="chatDirectMsg" class="chat-msg-list">
     <% @direct_conversations.each do |conversation| %>
-      <%= link_to dashboard_conversation_path(conversation), class: "media" do %>
-        <%= user_avatar(user: conversation.participants.last, size: "sm") %>
+      <% dlink_class = @conversation && @conversation == conversation ? "media active" : "media" %>
+      <%= link_to dashboard_conversation_path(conversation), class: dlink_class do %>
+        <%= user_avatar(user: conversation.interlocutor_for(current_user), size: "sm") %>
         <div class="media-body mg-l-10">
-          <%= conversation.name %>
+          <%= conversation.name_for current_user %>
         </div>
       <% end %>
     <% end %>
-  </div><!-- media-list -->
+  </div>
 </div>

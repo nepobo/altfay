@@ -54,6 +54,16 @@ module Chat
       User.where(id: user_ids)          
     end  
     
+    def name_for(user)
+      return self.name if mode_group?
+      interlocutor = participants.where.not(id: user.id).first
+      interlocutor.present? ? interlocutor.full_name : self.name
+    end
+    
+    def interlocutor_for(user)
+      participants.where.not(id: user.id).first
+    end  
+    
     def to_param
       self.id
     end  

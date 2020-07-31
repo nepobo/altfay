@@ -306,7 +306,8 @@ en:
         participants_list: Participants list
         add_participants: Add participants
         destroy_confirm_text: Are you sure you want to delete the conversation?
-        write_message: Write message         
+        write_message: Write message 
+        groups_list: Groups list        
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.

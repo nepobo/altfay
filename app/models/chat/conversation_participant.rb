@@ -9,5 +9,9 @@ module Chat
       scope: :conversation,
       message: 'duplicated within conversation scope',
     }
+    
+    def to_param
+      id
+    end  
   end
 end

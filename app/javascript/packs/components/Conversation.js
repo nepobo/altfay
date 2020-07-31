@@ -40,8 +40,8 @@ class Conversation extends Component {
     
     const { conversation, can_update_conversation } = this.props
     
-    console.log(this.props)
-    
+    console.log(conversation)
+        
     return (
       <>
         <div className="chat-content-header">
@@ -59,7 +59,7 @@ class Conversation extends Component {
                 <a id="showMemberList" href="" data-toggle="tooltip" title={ window.t('chat.conversation.participants_list') } className="d-flex align-items-center">
                   <i data-feather="users"></i>
                   <span className="tx-medium mg-l-5">
-                    { conversation.participants.length }
+                    { conversation.participants_size }
                   </span>
                 </a>
                 <a  href={ Routes.edit_dashboard_conversation_path(conversation.id) } data-modal="true" >
@@ -67,7 +67,7 @@ class Conversation extends Component {
                     <i data-feather="edit"></i>
                   </span>
                 </a>
-                <a  href={ Routes.dashboard_conversation_path(conversation.id) } method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
+                <a  href={ Routes.dashboard_conversation_path(conversation.id) } data-method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
                   <span data-toggle="tooltip" title={ window.t("delete") }>
                     <i data-feather="delete"></i>
                   </span>
@@ -76,7 +76,7 @@ class Conversation extends Component {
              }
              { conversation.convo_mode == "direct" && can_update_conversation &&
                 <nav id="directNav">
-                  <a href={ Routes.dashboard_conversation_path(conversation.id) } method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
+                  <a href={ Routes.dashboard_conversation_path(conversation.id) } data-method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
                     <span data-toggle="tooltip" title={ window.t("delete") } >
                       <i data-feather="delete"></i>
                     </span>
@@ -97,11 +97,41 @@ class Conversation extends Component {
         <div className="chat-sidebar-right">
           <div className="pd-y-20 pd-x-10">
             <div className="chat-member-list">
+              { conversation.groups.length > 0 && 
+                <div>
+                  <div className="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10">{ window.t('chat.conversation.groups_list') }</div>
+                  { conversation.groups.map(group => (
+                    <div className="media" key={"group" + group.id}>
+                      <div className="media-body">
+                        <h6 className="mg-b-0">
+                          { group.name }
+                          <a href={ Routes.dashboard_conversation_group_path(conversation.id, group.id) } method="delete" >
+                            <span data-toggle="tooltip" title={ window.t("delete") } >
+                              <i data-feather="delete"></i>
+                            </span>
+                          </a>  
+                        </h6>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="mb-2"></div>
+                </div>
+              }
               { conversation.participants.length > 0 &&
                 <div>
                   <div className="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10">{ window.t('chat.conversation.participants_list') }</div>
                   { conversation.participants.map(participant => (
                     <div className="media" key={"participant" + participant.id}>
+                      { !participant.avatar_present && 
+                        <div className="avatar avatar-xs">
+                          <span className="avatar-initial rounded-circle">{ participant.first_name.charAt(0).toUpperCase() }</span>
+                        </div>
+                      }
+                      { participant.avatar_present &&
+                        <div className="avatar avatar-xs">
+                          <img src={ participant.avatar_url } className="rounded-circle" />
+                        </div>
+                      }
                       <div className="media-body mg-l-10">
                         <h6 className="mg-b-0">
                           { participant.full_name }

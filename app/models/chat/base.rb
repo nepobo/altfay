@@ -15,13 +15,19 @@ module Chat
       end
     end
     
-    def create_direct_conversation(user_id:)
+    def find_or_create_direct_conversation(user_id:)
+      conversation = user.conversations
+                         .includes(:conversation_participants)
+                         .find { |c| c.conversation_participants.pluck(:user_id).sort == [user.id, user_id.to_i].sort}        
+      return conversation if conversation                                           
+      
       ActiveRecord::Base.transaction do
         participant = User.find user_id
         conversation = Chat::Conversation.create!(name: participant.full_name,
                                                   convo_mode: 'direct')
         conversation.conversation_participants.create!(user_id: user.id, is_owner: true)
         conversation.conversation_participants.create!(user_id: participant.id)
+        conversation
       end
     end  
 
