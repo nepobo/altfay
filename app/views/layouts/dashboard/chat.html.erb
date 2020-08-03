@@ -12,6 +12,7 @@
     <%= javascript_tag do %>
       window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
       window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+      window.current_user_id = <%= current_user.id %>
     <% end %>
     <%= yield :javascripts %>    
   </head>

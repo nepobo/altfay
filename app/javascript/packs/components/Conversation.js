@@ -3,11 +3,15 @@ import ActionCable  from 'actioncable'
 import { client } from './Client'
 import ConversationMessages from './ConversationMessages'
 import ConversationMessageForm from './ConversationMessageForm'
+import { toastrNotification } from './../helpers/Toastr';
 
 class Conversation extends Component {  
   
-  state = { }
+  state = {
+    subscriptionActive: false
+  }
   
+  subscription = {}
   channelName = "ConversationChannel"
   
   componentDidMount() {    
@@ -17,17 +21,17 @@ class Conversation extends Component {
       received(data) {
         switch(data.action) {
         case 'create_message':
-          //_this.addNewMessage(data);
-          //console.log(data)
+          _this.addNewMessage(data)
           break
         }
         console.log("received, channel:" + _this.channelName, data)
       }
-    };
+    }
 
     ActionCable.debugging = true
     window.cable = ActionCable.createConsumer("/cable")
     this.subscription = window.cable.subscriptions.create({ channel: this.channelName, conversation_id: this.props.conversation.id }, listener)
+    if ( this.subscription ) { this.setState({ subscriptionActive: true }) }
   }
   
   componentWillUnmount() {
@@ -36,12 +40,22 @@ class Conversation extends Component {
     }
   }
   
+  addNewMessage(data) {
+    if (data.success == true) {
+      const messageData = JSON.parse(data.message)
+      this.refs.messagesList.addMessage(messageData)
+      if (this.refs.messageForm !== undefined) { this.refs.messageForm.reset() }
+    } else {
+      if ( data.author_id === this.props.current_user_id ) {
+        toastrNotification({ success: false, message: data.errors })
+      }
+    }
+  }
+  
   render() {
     
     const { conversation, can_update_conversation } = this.props
-    
-    console.log(conversation)
-        
+                
     return (
       <>
         <div className="chat-content-header">
@@ -91,7 +105,11 @@ class Conversation extends Component {
         </div>
 
         <div className="chat-content-body">
-          <ConversationMessages subscription={this.subscription} />
+          <ConversationMessages 
+            subscription={ this.subscription }  
+            conversation={this.props.conversation}
+            ref="messagesList" 
+          />
         </div>
 
         <div className="chat-sidebar-right">
@@ -151,7 +169,9 @@ class Conversation extends Component {
         </div>
 
         <div className="chat-content-footer">
-          <ConversationMessageForm subscription={this.subscription} />
+          { this.state.subscriptionActive && 
+            <ConversationMessageForm subscription={this.subscription}  ref="messageForm" />
+          }  
         </div>
       </>
     )

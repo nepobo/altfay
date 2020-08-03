@@ -239,6 +239,7 @@ Rails.application.routes.draw do
          end 
        end
        resources :notifications
+       resources :conversation_messages, only: :index
      end
   end
   

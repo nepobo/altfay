@@ -10,6 +10,14 @@ class Client {
       });            
   }
   
+  getConversationMessages(conversationId) {
+    return this.callApi('/api/v1/conversation_messages.json?conversation_id=' + conversationId)
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(url, {
       method: method,

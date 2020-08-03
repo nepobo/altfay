@@ -6,8 +6,13 @@ import Conversation from './components/Conversation'
 document.addEventListener('DOMContentLoaded', () => {
   const conversation = window.conversation
   const can_update_conversation = window.can_update_conversation
+  const current_user_id = window.current_user_id
   ReactDOM.render(
-    <Conversation conversation={conversation} can_update_conversation={can_update_conversation} />,
+    <Conversation 
+      conversation={conversation} 
+      can_update_conversation={can_update_conversation} 
+      current_user_id={current_user_id}
+    />,
     document.getElementById('conversationContainer'),
   )
 })
