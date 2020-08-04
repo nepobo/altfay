@@ -337,6 +337,8 @@
   justify-content: flex-end; }
   .chat-group .media + .media {
     margin-top: 20px; }
+  .chat-group .element + .element {
+    margin-top: 20px; }
   .chat-group .media-body {
     margin-left: 20px; }
     .chat-group .media-body h6 {

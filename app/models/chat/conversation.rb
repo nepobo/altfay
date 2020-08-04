@@ -62,8 +62,8 @@ module Chat
     
     def interlocutor_for(user)
       participants.where.not(id: user.id).first
-    end  
-    
+    end
+        
     def to_param
       self.id
     end  

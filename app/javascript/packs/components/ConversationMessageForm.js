@@ -81,7 +81,7 @@ class ConversationMessageForm extends Component {
     
     return (
       <>
-        <a href="" onClick={() => alert('hello!')} data-toggle="tooltip" title={ window.t("chat.conversation.add_file") } className="chat-plus"><i data-feather="plus"></i></a>
+        <a href={ Routes.documents_dashboard_conversation_message_attachments_path(this.props.conversation.id) } data-toggle="tooltip" data-modal="true" title={ window.t("chat.conversation.add_file") } className="chat-plus"><i data-feather="plus"></i></a>
         <div
           id="conversation-text-editor"
           className="conversation-text-editor form-control align-self-center bd-0"

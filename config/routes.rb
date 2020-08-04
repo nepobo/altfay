@@ -120,6 +120,14 @@ Rails.application.routes.draw do
                 post :bulk_create
               end  
             end
+            resources :message_attachments do 
+              collection do 
+                get :videos
+                get :documents
+                post :add_documents
+                post :add_videos
+              end  
+            end  
           end  
         end  
         resources :groups do 

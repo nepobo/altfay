@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200721114904) do
+ActiveRecord::Schema.define(version: 20200804062326) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -56,6 +56,16 @@ ActiveRecord::Schema.define(version: 20200721114904) do
     t.string "name"
     t.integer "convo_mode", default: 0
     t.index ["convo_mode"], name: "index_chat_conversations_on_convo_mode"
+  end
+
+  create_table "chat_message_attachments", force: :cascade do |t|
+    t.bigint "chat_message_id", null: false
+    t.bigint "attachment_id"
+    t.string "attachment_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachment_type", "attachment_id"], name: "chat_message_attachments_index_on_attachment_type_and_id"
+    t.index ["chat_message_id"], name: "index_chat_message_attachments_on_chat_message_id"
   end
 
   create_table "chat_messages", force: :cascade do |t|

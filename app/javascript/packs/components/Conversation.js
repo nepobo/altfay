@@ -104,10 +104,11 @@ class Conversation extends Component {
           </div>
         </div>
 
-        <div className="chat-content-body">
+        <div className="chat-content-body" id="chat">
           <ConversationMessages 
             subscription={ this.subscription }  
-            conversation={this.props.conversation}
+            conversation={ this.props.conversation }
+            current_user_id={ this.props.current_user_id }
             ref="messagesList" 
           />
         </div>
@@ -170,7 +171,7 @@ class Conversation extends Component {
 
         <div className="chat-content-footer">
           { this.state.subscriptionActive && 
-            <ConversationMessageForm subscription={this.subscription}  ref="messageForm" />
+            <ConversationMessageForm subscription={this.subscription} conversation={this.props.conversation}  ref="messageForm" />
           }  
         </div>
       </>

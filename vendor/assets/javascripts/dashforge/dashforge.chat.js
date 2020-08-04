@@ -10,9 +10,9 @@ $(function(){
   });
 
   // chat content body scrollbar
-  new PerfectScrollbar('.chat-content-body', {
-    suppressScrollX: true
-  });
+  //new PerfectScrollbar('.chat-content-body', {
+  //  suppressScrollX: true
+  //});
 
   // chat sidebar right scrollbar
   new PerfectScrollbar('.chat-sidebar-right', {

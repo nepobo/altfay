@@ -60,6 +60,10 @@ class User::Document < ApplicationRecord
     return attachment.url if attachment.present?
     [app_config.media_server_url, "documents/", self.file_uid].join
   end
+  
+  def image_url
+    ActionController::Base.helpers.asset_url FileTypeIcon.for_file_type(self.file_type) 
+  end  
     
   def ready?
     status == "ready"

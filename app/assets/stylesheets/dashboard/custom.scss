@@ -292,6 +292,12 @@ form {
   }
 }
 
+#conversationContainer {
+  .chat-content-body {
+    overflow-y: auto; 
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
