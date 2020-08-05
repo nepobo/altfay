@@ -296,6 +296,16 @@ form {
   .chat-content-body {
     overflow-y: auto; 
   }
+  .video-attachment {
+    width: 250px;
+  }
+  .document-attachment {
+    text-align: center;
+    .card-body {
+      text-align: left;
+    }
+    width: 250px;
+  }
 }
 
 @media (min-width: 1200px) {

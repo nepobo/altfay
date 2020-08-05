@@ -3,8 +3,8 @@
 <%= form_for document, 
     as: :document, 
     url: url, method: document.new_record? ? :post : :put, 
-    html: { class: "card" } do |f|  %>
-  <div class="card-body" id="uploadForm" data-filesize="<%= file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>">
+    html: { class: "card", data: { modal: true, remote: true } } do |f|  %>
+  <div class="card-body" id="uploadForm" data-resource="document" data-filesize="<%= file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>">
     <%= f.hidden_field :file_orig_name %>
     <%= f.hidden_field :file_url %>
     <%= f.hidden_field :file_type %>

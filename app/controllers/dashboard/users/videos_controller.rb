@@ -51,7 +51,10 @@ class Dashboard::Users::VideosController < DashboardController
     else
       flash[:alert] = I18n.t("video.create_video_error")
     end
-    respond_modal_with @video, location: dashboard_videos_path
+    if request.referer && request.referer.include?("dashboard/videos")
+      respond_modal_with @video, location: dashboard_videos_path
+      return
+    end 
   end
   
   def update

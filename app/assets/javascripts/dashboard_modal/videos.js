@@ -26,6 +26,7 @@ if ( $("#uploadForm").length && $("input[type=file]").length ) {
   var uploadList      = document.querySelector("#upload-list");
   var submitBtn       = document.querySelector("input[type=submit]");
   var maxFileSize     = $("#uploadForm").data("filesize");
+  var resource        = $("#uploadForm").data("resource");
   
   function bytesToGbytes(bytes) {
     return Math.fround(bytes / Math.pow(1024, 3), 2);
@@ -129,18 +130,17 @@ if ( $("#uploadForm").length && $("input[type=file]").length ) {
         anchor.className = "";
         uploadList.appendChild(anchor);
         //submitBtn.removeAttribute("disabled");
-        if (controller == "dashboard/users/videos") {
+        if ( resource == "video" ) {
           $("input[name='video[file_orig_name]']").val(upload.file.name);
           $("input[name='video[file_url]']").val(upload.url);
           $("input[name='video[file_type]']").val(upload.file.type);
         };
-        if (controller == "dashboard/users/documents") {
+        if ( resource == "document") {
           $("input[name='document[file_orig_name]']").val(upload.file.name);
           $("input[name='document[file_url]']").val(upload.url);
           $("input[name='document[file_type]']").val(upload.file.type);
           $("input[name='document[file_size]']").val(upload.file.size);
         };
-        //console.log(upload);
         reset();
       }
     };

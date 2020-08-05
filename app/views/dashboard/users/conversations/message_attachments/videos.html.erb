@@ -3,13 +3,18 @@
 <%= form_tag add_videos_dashboard_conversation_message_attachments_path(@conversation) do %>
   <div class="card-body add-group-content-modal">
     <div class="row">
-      <div class="col-md-12 mb-3">
-        <%= link_to documents_dashboard_conversation_message_attachments_path(@conversation), class: "btn btn-white btn-xs", data: { modal: true } do %>
-          <%= t('document.documents') %>
-        <% end %>
-        <%= link_to videos_dashboard_conversation_message_attachments_path(@conversation), class: "btn btn-white btn-xs disabled", data: { modal: true }, disabled: true do %>
-          <%= t('video.videos') %>
-        <% end %>
+      <div class="col-md-12 mb-3 d-flex justify-content-between">
+        <div>
+          <%= link_to documents_dashboard_conversation_message_attachments_path(@conversation), class: "btn btn-white btn-xs", data: { modal: true } do %>
+            <%= t('document.documents') %>
+          <% end %>
+          <%= link_to videos_dashboard_conversation_message_attachments_path(@conversation), class: "btn btn-white btn-xs disabled", data: { modal: true }, disabled: true do %>
+            <%= t('video.videos') %>
+          <% end %>
+        </div>
+        <div>
+          <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary btn-xs", data: { modal: true } %>
+        </div>    
       </div>
     </div>
     <div class="row">

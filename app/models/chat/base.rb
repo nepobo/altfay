@@ -116,7 +116,7 @@ module Chat
       
       return unless conversation
       
-      message = conversation.messages.new(body: "attachment", user: user)
+      message = conversation.messages.new(user: user)
       
       if message.save 
         document_ids.each do |document_id|
@@ -131,7 +131,7 @@ module Chat
       
       return unless conversation
       
-      message = conversation.messages.new(body: "attachment", user: user)
+      message = conversation.messages.new(user: user)
       
       if message.save 
         video_ids.each do |video_id|

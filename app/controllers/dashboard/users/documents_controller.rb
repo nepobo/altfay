@@ -36,7 +36,10 @@ class Dashboard::Users::DocumentsController < DashboardController
     else
       flash[:alert] = I18n.t("document.create_document_error")
     end
-    respond_modal_with @document, location: dashboard_documents_path
+    if request.referer && request.referer.include?("dashboard/documents")
+      respond_modal_with @document, location: dashboard_documents_path
+      return
+    end  
   end
   
   def update

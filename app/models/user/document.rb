@@ -1,3 +1,5 @@
+require "file_type_icon"
+
 class User::Document < ApplicationRecord
   self.table_name = "user_documents"
   

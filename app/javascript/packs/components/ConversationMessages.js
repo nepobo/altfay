@@ -37,14 +37,12 @@ class ConversationMessages extends Component {
   loadMoreMessages() {
     if (this.state.isLoading) return
     this.setState({ isLoading: true })
-    const topMessage = this.state.messages[0]
     client.getConversationMessages(this.state.page, this.props.conversation.id)
     .then((messages) => {
        const messagesEnded = messages.length > 0 ? false : true
-       this.setState({  messages: messages.concat(this.state.messages), page: this.state.page += 1, isLoading: false, messagesEnded: messagesEnded })
-       if ( topMessage && this.state.page !== 1 ) {
-         scroller.scrollTo('message'+topMessage.id, {})
-       }
+       let page = this.state.page
+       this.setState({  messages: messages.concat(this.state.messages), page: page += 1, isLoading: false, messagesEnded: messagesEnded })
+       this.scrollToBottom()
     })
   }
 
@@ -98,13 +96,35 @@ class ConversationMessages extends Component {
                 <h6>{ message.user.first_name } <small>{ message.created_date }</small></h6>
                 <div dangerouslySetInnerHTML={{__html: message.body}} />
                 { message.attachments.map(attachment => (
-                  <div className="media" key={"attachment" + attachment.id}>
-                    <img className="mr-3" src={ attachment.image_url } alt={ attachment.name } />
-                    <div className="media-body">
-                      <a href={ attachment.url } className="mt-0">
-                        { attachment.name }
-                      </a>
-                    </div>
+                  <div className={"mb-3 " + (attachment.is_video ? "video-attachment" : "document-attachment") } key={ "attachment" + attachment.id } >
+                    { attachment.is_video && 
+                      <div className="card">
+                        <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } data-modal="true" >
+                          <img src={ attachment.image_url } className="card-img-top" alt={ attachment.name } />
+                        </a>
+                        <div className="card-body">
+                          <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } className="card-link" data-modal="true" >
+                            { attachment.name }
+                          </a>
+                        </div>
+                      </div>
+                    }
+                    { !attachment.is_video && 
+                      <div className="row no-gutters">
+                        <div className="col-md-3">
+                          <a href={ attachment.url } target="_blank">
+                            <img src={ attachment.image_url } className="card-img" alt={ attachment.name } />
+                          </a>
+                        </div>
+                        <div className="col-md-9">
+                          <div className="card-body">
+                            <a href={ attachment.url } className="card-link" target="_blank">
+                              { attachment.name }
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    }
                   </div>
                 ))}
               </div>

@@ -1,5 +1,5 @@
 class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
-  attributes :id, :attachment_type
+  attributes :id, :attachment_type, :attachment_id
   
   attributes :url
   def url
@@ -14,5 +14,10 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
   attributes :image_url
   def image_url
     object.attachment.image_url
-  end      
+  end
+  
+  attributes :is_video
+  def is_video
+    object.attachment_type == "User::Video"
+  end    
 end

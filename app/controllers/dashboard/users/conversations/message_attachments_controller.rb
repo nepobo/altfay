@@ -4,14 +4,14 @@ class Dashboard::Users::Conversations::MessageAttachmentsController < DashboardC
   respond_to :html, :json, :xlsx
   
   def videos
-    @videos = current_user.videos.ordered.ready_for_sharing
+    @videos = current_user.videos.ordered#.ready_for_sharing
     respond_modal_with @videos
   end
   
   def documents
     @documents = current_user.documents.ordered.ready_for_sharing
     respond_modal_with @documents
-  end    
+  end
     
   def add_documents
     chat = Chat::Base.new(user: current_user)
