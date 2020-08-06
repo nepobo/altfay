@@ -700,6 +700,7 @@ ru:
     list: Список
     calendar: Календарь
     no_meetings_today: У вас нет конференций сегодня
+    no_upcoming_meetings: У вас нет предстоящих конференций
     link: Ссылка на конференцию
     meetings: Конференции
     upcoming: Предстоящие конференции
@@ -871,6 +872,9 @@ ru:
     no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены
   contact: 
     you_dont_have_any_contacts_yet: У вас ещё нет контактов
+    there_are_no_contacts: Контакты не найдены
+    find_contacts_pupil_text: Для добавления тренера в контакты перейдите на страницу нужного вам тренера и нажмите на кнопку 'Подписаться'
+    find_contacts_tutor_text: Чтобы добавить новый контакт нажмите на кнопку 'Пригласить пользователя' и введите его номер телефона   
     contacts: Контакты
     firstname: Имя
     middlename: Отчество
@@ -908,7 +912,7 @@ ru:
     email_subject: Новая заявка на роль тренера
   invitation:
     created_at: Дата
-    invite_btn_title: Пригласить подписчика
+    invite_btn_title: Пригласить пользователя
     title: Пригласить
     group: Группа
     invite_help_text: Введите номер телефона

@@ -10,8 +10,10 @@
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
     <%= javascript_packs_with_chunks_tag 'conversation_container' %>
     <%= javascript_tag do %>
-      window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
-      window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+      <% if @conversation.present? %>
+        window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
+        window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+      <% end %>
       window.current_user_id = <%= current_user.id %>
     <% end %>
     <%= yield :javascripts %>    

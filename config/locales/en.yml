@@ -694,6 +694,7 @@ en:
     list: List
     calendar: Calendar
     no_meetings_today: You don't have meetings today
+    no_upcoming_meetings: There no upcoming meetings
     link: Meeting link
     meetings: Meetings
     upcoming: Upcoming meetings
@@ -865,6 +866,9 @@ en:
     no_tutors_for_occupation: Oops..There are no available trainers in this occupation
   contact: 
     you_dont_have_any_contacts_yet: You don't have any contacts yet
+    there_are_no_contacts: There are no contacts
+    find_contacts_pupil_text: To add a tutor in the contacts list please go on the tutor page and click on the 'Subscribe' button
+    find_contacts_tutor_text: To add new contact click in the 'Invite user' button and put his phone number there 
     contacts: Contacts
     firstname: Firstname
     middlename: Middlename
@@ -902,7 +906,7 @@ en:
     email_subject: New trainer application
   invitation:
     created_at: Date
-    invite_btn_title: Invite subscriber
+    invite_btn_title: Invite user
     title: Invite
     group: Group
     invite_help_text: Write a phone number
