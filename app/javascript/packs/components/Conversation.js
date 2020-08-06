@@ -8,7 +8,8 @@ import { toastrNotification } from './../helpers/Toastr';
 class Conversation extends Component {  
   
   state = {
-    subscriptionActive: false
+    subscriptionActive: false,
+    search: ""
   }
   
   subscription = {}
@@ -51,6 +52,10 @@ class Conversation extends Component {
       }
     }
   }
+  
+  onSearchChange = (evt) => {
+    this.setState({ search: evt.target.value })
+  } 
   
   render() {
     
@@ -98,7 +103,7 @@ class Conversation extends Component {
                 </nav>
              }
              <div className="search-form mg-l-15 d-none d-sm-flex">
-               <input type="search" className="form-control" placeholder={ window.t('search') } />
+               <input type="search" onChange={this.onSearchChange} className="form-control" placeholder={ window.t('search') } />
                <button className="btn" type="button"><i data-feather="search"></i></button>
              </div> 
           </div>
@@ -109,6 +114,7 @@ class Conversation extends Component {
             subscription={ this.subscription }  
             conversation={ this.props.conversation }
             current_user_id={ this.props.current_user_id }
+            search={ this.state.search }
             ref="messagesList" 
           />
         </div>

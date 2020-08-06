@@ -9,7 +9,7 @@ class Dashboard::Users::Conversations::MessageAttachmentsController < DashboardC
   end
   
   def documents
-    @documents = current_user.documents.ordered.ready_for_sharing
+    @documents = current_user.documents.ordered#.ready_for_sharing
     respond_modal_with @documents
   end
     

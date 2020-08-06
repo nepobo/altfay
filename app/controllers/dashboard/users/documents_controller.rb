@@ -17,8 +17,8 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   def new
     @document = current_user.documents.new
-    @file_size_limit = current_user.profile.document_size_limit
-    authorize @document
+    @file_size_limit = current_user.document_file_size_limit
+    #authorize @document
     respond_modal_with @document
   end
   
@@ -29,8 +29,8 @@ class Dashboard::Users::DocumentsController < DashboardController
   
   def create
     @document = current_user.documents.new(document_params)
-    @file_size_limit = current_user.profile.document_size_limit
-    authorize @document
+    @file_size_limit = current_user.document_file_size_limit
+    #authorize @document
     if @document.save
       flash[:success] = I18n.t("document.create_document_success")
     else

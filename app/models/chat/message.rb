@@ -7,5 +7,7 @@ module Chat
     has_many :attachments, class_name: "Chat::MessageAttachment", foreign_key: :chat_message_id
     
     scope :ordered, -> { order("created_at DESC") }
+    scope :search_by_body_or_attachment_name, 
+      -> (query) { where("lower(body) LIKE ?", "%#{query.try(:downcase)}%") } 
   end
 end

@@ -10,8 +10,8 @@ class Client {
       });            
   }
   
-  getConversationMessages(page, conversationId) {
-    return this.callApi("/api/v1/conversation_messages.json?conversation_id=" + conversationId + "&page=" + page)
+  getConversationMessages(page, conversationId, search) {
+    return this.callApi("/api/v1/conversation_messages.json?conversation_id=" + conversationId + "&page=" + page + "&search=" + search)
       .catch((error) => {
         this.handleApiError(error);
         return [];

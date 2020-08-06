@@ -18,25 +18,27 @@
           <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:title).first %></div>
         </div>
       </div>
-      <br/>
-      <div class="row">
-        <div class="col-md-12">
-          <%= f.label :document_category_id, class: "form-label" %>
-          <span class="form-required"></span>
-          <%= f.select(:document_category_id, nested_categories_dropdown(current_user.document_categories.ordered.arrange), {prompt: t("document.select_category"), include_blank: true, selected: document.category.try(:id)}, {class: "form-control #{form_is_invalid?(document, :document_category_id)}"}) %>
-          <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:document_category_id).first %></div>
-        </div>
-      </div>
-      <br/>
-      <div class="row">
-        <div class="col-md-12">
-          <div class="custom-control custom-switch">
-            <%= f.check_box :is_free, class: "custom-control-input" %>
-            <%= f.label :is_free, nil, class: "custom-control-label" %>
+      <% if current_user.tutor? %>
+        <br/>
+        <div class="row">
+          <div class="col-md-12">
+            <%= f.label :document_category_id, class: "form-label" %>
+            <span class="form-required"></span>
+            <%= f.select(:document_category_id, nested_categories_dropdown(current_user.document_categories.ordered.arrange), {prompt: t("document.select_category"), include_blank: true, selected: document.category.try(:id)}, {class: "form-control #{form_is_invalid?(document, :document_category_id)}"}) %>
+            <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:document_category_id).first %></div>
           </div>
-          <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:is_free).first %></div>
         </div>
-      </div>
+        <br/>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="custom-control custom-switch">
+              <%= f.check_box :is_free, class: "custom-control-input" %>
+              <%= f.label :is_free, nil, class: "custom-control-label" %>
+            </div>
+            <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:is_free).first %></div>
+          </div>
+        </div>
+      <% end %>
       <% if document.new_record? %>
         <br/>
         <%= f.label :file, class: "form-label" %>

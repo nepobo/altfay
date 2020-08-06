@@ -593,7 +593,7 @@ ru:
     subscription_documents: Документы по подпискам
     no_matched_documents: Не удалось найти документы
     no_user_documents: Документы не найдены
-    new_document_title: Создать документ
+    new_document_title: Добавить документ
     edit_document_title: Изменить документ
     create_document_success: Документ успешно создан
     create_document_error: При создании документа произошла ошибка

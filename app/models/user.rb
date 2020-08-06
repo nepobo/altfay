@@ -365,6 +365,10 @@ class User < ApplicationRecord
   
   def update_language(language)
     update_attributes(language: language) if I18n.available_locales.map(&:to_s).include?(language)
+  end
+  
+  def document_file_size_limit
+    tutor? ? profile.document_size_limit : 0.1 # 100 MB for pupils
   end  
    
   private

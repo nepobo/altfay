@@ -3,6 +3,7 @@ import ActionCable  from 'actioncable'
 import { client } from './Client'
 import { Waypoint } from 'react-waypoint'
 import { Element, animateScroll as scroll, scroller } from 'react-scroll'
+import debounce from 'lodash/debounce'
 
 class ConversationMessages extends Component {  
   
@@ -13,9 +14,28 @@ class ConversationMessages extends Component {
     messagesEnded: false
   }
   
+  constructor(props) {
+    super(props)
+    this.loadMoreMessages = debounce(this.loadMoreMessages, 200)
+  }
+  
   componentDidMount() {
     this.loadMoreMessages()
-    this.scrollToBottom()
+  }
+  
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.messages !== this.state.messages && prevState.page === 1) {
+      this.scrollToBottom()
+    }
+    if (prevProps.search !== this.props.search) {
+      this.setState({ 
+        page: 1, 
+        messages: [], 
+        messagesEnded: false 
+      }, () => {
+        this.loadMoreMessages()
+      })
+    }
   }
   
   scrollToBottom = () => {
@@ -37,12 +57,15 @@ class ConversationMessages extends Component {
   loadMoreMessages() {
     if (this.state.isLoading) return
     this.setState({ isLoading: true })
-    client.getConversationMessages(this.state.page, this.props.conversation.id)
+    const topMessage = this.state.messages[0]
+    client.getConversationMessages(this.state.page, this.props.conversation.id, this.props.search)
     .then((messages) => {
        const messagesEnded = messages.length > 0 ? false : true
        let page = this.state.page
        this.setState({  messages: messages.concat(this.state.messages), page: page += 1, isLoading: false, messagesEnded: messagesEnded })
-       this.scrollToBottom()
+       if ( topMessage && page !== 1 ) {
+         scroller.scrollTo('message'+topMessage.id, {})
+       }
     })
   }
 
@@ -51,7 +74,7 @@ class ConversationMessages extends Component {
       return (
         <Waypoint
           onEnter={this.loadMoreMessages.bind(this)}
-          bottomOffset="50px"
+          bottomOffset="100px"
         />
       )
     }
