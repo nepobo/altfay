@@ -9,6 +9,6 @@ test:
   adapter: test
   
 staging:
-  adapter: *redis  
+  adapter: async  
 
 production: *redis
