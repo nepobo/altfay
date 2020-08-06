@@ -7,5 +7,8 @@ development:
 
 test:
   adapter: test
+  
+staging:
+  adapter: *redis  
 
 production: *redis
