@@ -1,12 +1,5 @@
 <header class="navbar navbar-header navbar-header-fixed">
-  <%# if current_layout == "contacts" %>
-  <!-- <a href="" id="mainMenuOpen" class="burger-menu"><i data-feather="menu"></i></a> -->
   <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
-  <%# end %>
-  <%# if current_layout == "files" %>
-    <!--a href="" id="mainMenuOpen" class="burger-menu d-none"><i data-feather="menu"></i></a>
-    <a href="" id="filemgrMenu" class="burger-menu d-lg-none"><i data-feather="arrow-left"></i></a>-->
-  <%# end %>
   <div class="navbar-brand">
     <%= link_to dashboard_root_path, class: "df-logo" do %>
       Alt<span>fay</span>
@@ -66,6 +59,13 @@
         <div class="dropdown-footer"><a href="">View all Messages</a></div>
       </div><!-- dropdown-menu -->
     <!--</div><!-- dropdown -->
+    <% if current_user.show_become_tutor_link? %>
+      <div>
+        <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+          <%= t("potential_tutor.become_tutor") %>
+        <% end %>
+      </div>   
+    <% end %>
     <div class="dropdown dropdown-notification" id="notificationsCenter">
     </div><!-- dropdown -->
     <div class="dropdown dropdown-profile">
