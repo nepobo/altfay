@@ -38,27 +38,6 @@
     </ul>
   </div><!-- navbar-menu-wrapper -->
   <div class="navbar-right">
-    <!--
-    <div class="dropdown dropdown-message">
-      <a href="" class="dropdown-link new-indicator" data-toggle="dropdown">
-        <i data-feather="message-square"></i>
-        <span>5</span>
-      </a>
-      <div class="dropdown-menu dropdown-menu-right">
-        <div class="dropdown-header">New Messages</div>
-        <a href="" class="dropdown-item">
-          <div class="media">
-            <div class="avatar avatar-sm avatar-online"><img src="https://via.placeholder.com/350" class="rounded-circle" alt=""></div>
-            <div class="media-body mg-l-15">
-              <strong>Socrates Itumay</strong>
-              <p>nam libero tempore cum so...</p>
-              <span>Mar 15 12:32pm</span>
-            </div><!-- media-body -->
-    <!--      </div><!-- media -->
-    <!--    </a>
-        <div class="dropdown-footer"><a href="">View all Messages</a></div>
-      </div><!-- dropdown-menu -->
-    <!--</div><!-- dropdown -->
     <% if current_user.show_become_tutor_link? %>
       <div>
         <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
@@ -70,11 +49,11 @@
     </div><!-- dropdown -->
     <div class="dropdown dropdown-profile">
       <a href="" class="dropdown-link" data-toggle="dropdown" data-display="static">
-        <%= user_avatar(user: current_user, size: "sm") %>
+        <%= user_avatar(user: current_user, size: "sm", show_online_status: false) %>
       </a><!-- dropdown-link -->
       <div class="dropdown-menu dropdown-menu-right tx-13">
         <div class="mg-b-15">
-          <%= user_avatar(user: current_user, size: "lg") %>
+          <%= user_avatar(user: current_user, size: "lg", show_online_status: false) %>
         </div>
         <h6 class="tx-semibold mg-b-5"><%= current_user.full_name %></h6>
         <p class="mg-b-25 tx-12 tx-color-03"></p>

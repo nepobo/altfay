@@ -63,7 +63,22 @@ module Chat
     def interlocutor_for(user)
       participants.where.not(id: user.id).first
     end
-        
+    
+    def update_online_status_for_user(user:, online:)
+      participant = conversation_participants.where(user_id: user.id).first
+      participant.update_attributes(online: online)
+    end
+    
+    def reset_unread_messages_size(user:)
+      participant = conversation_participants.where(user_id: user.id).first
+      participant.update_attributes(unread_messages_size: 0)
+    end 
+    
+    def unread_messages_size(user:)
+      participant = conversation_participants.where(user_id: user.id).first
+      participant.unread_messages_size
+    end  
+      
     def to_param
       self.id
     end  

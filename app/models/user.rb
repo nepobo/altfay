@@ -371,6 +371,14 @@ class User < ApplicationRecord
   
   def document_file_size_limit
     tutor? ? profile.document_size_limit : 0.1 # 100 MB for pupils
+  end
+  
+  def online!
+    update_attributes(online: true)
+  end
+  
+  def offline!
+    update_attributes(online: false)
   end  
    
   private

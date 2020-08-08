@@ -23,6 +23,7 @@ class Dashboard::Users::ConversationsController < DashboardController
     @participants = @conversation.participants
                                  .exclude_user(current_user)
                                  .ordered
+    @conversation.reset_unread_messages_size(user: current_user)                             
     @groups = @conversation.groups.ordered                             
   end                               
   

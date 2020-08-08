@@ -9,12 +9,12 @@ class ConversationChannel < ApplicationCable::Channel
     @conversation ||= @chat.find_conversation(id: params['conversation_id'])
     reject if @conversation.blank?
     @channel ||= "conversation_#{@conversation.id}_channel"
-    #@conversation.update_online_status(current_user, true)
+    @conversation.update_online_status_for_user(user: current_user, online: true)
     stream_from @channel
   end
 
   def unsubscribed
-    #@conversation.update_online_status(current_user, false)
+    @conversation.update_online_status_for_user(user: current_user, online: false)
   end
 
   def create_conversation_message(data)

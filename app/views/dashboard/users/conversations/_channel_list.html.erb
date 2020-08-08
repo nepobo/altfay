@@ -10,7 +10,12 @@
   <nav id="allChannels" class="nav flex-column nav-chat mg-b-20">
     <% @group_conversations.each do |conv| %>
       <% glink_class = @conversation && @conversation == conv ? "nav-link active" : "nav-link" %>
-      <%= link_to conv.name, dashboard_conversation_path(conv), class: glink_class %>
+      <%= link_to dashboard_conversation_path(conv), class: glink_class do %>
+        <%= conv.name %>
+        <% if conv.unread_messages_size(user: current_user) > 0 %>
+          <span class="badge badge-danger"><%= conv.unread_messages_size(user: current_user) %></span>
+        <% end %>  
+      <% end %>
     <% end %>
   </nav>
   <div class="d-flex align-items-center justify-content-between pd-x-10 mg-b-10">
@@ -27,6 +32,9 @@
         <div class="media-body mg-l-10">
           <%= conversation.name_for current_user %>
         </div>
+        <% if conversation.unread_messages_size(user: current_user) > 0 %>
+          <span class="badge badge-danger"><%= conversation.unread_messages_size(user: current_user) %></span>
+        <% end %>  
       <% end %>
     <% end %>
   </div>

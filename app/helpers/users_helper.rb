@@ -20,8 +20,8 @@ module UsersHelper
     user.tutor_groups.where(user_id: tutor.id).map(&:name).join(", ")
   end
   
-  def user_avatar(user:, size:)
-    content_tag(:div, class: "avatar avatar-#{size}") do
+  def user_avatar(user:, size:, show_online_status: true)
+    content_tag(:div, class: "avatar avatar-#{size} #{user.online? && show_online_status ? 'avatar-online' : ''}") do
       if user.avatar.present? 
         content_tag(:img, nil, src: user.avatar.url, 
                     class: "rounded-circle"
