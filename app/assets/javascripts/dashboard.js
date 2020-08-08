@@ -31,7 +31,7 @@
 //= require bs-defaults-ru_RU
 //= require js.cookie
 //= require browser_timezone_rails/set_time_zone
-//= require recurring_select
+//=  require recurring_select
 //= require tus
 //= require js-routes
 //= require dashforge/dashforge
@@ -61,7 +61,9 @@ $(function() {
     $.get(
       location,
       data => { $(modal_holder_selector).html(data).find(modal_selector).modal(); }
-    );
+    ).done(function() {
+      $(document).off('focusin.modal');
+    });
     return false;
   });
 
@@ -82,4 +84,5 @@ $(function() {
 
     return false;
   });
+
 });

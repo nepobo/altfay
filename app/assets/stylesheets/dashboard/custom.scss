@@ -308,6 +308,10 @@ form {
   }
 }
 
+.rs_dialog_holder {
+  z-index: 1060 !important; 
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
