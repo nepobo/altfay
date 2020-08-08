@@ -38,6 +38,23 @@ $(document).on('turbolinks:load', function(){
     hideSidebar();
   };
   
+  if (controller == "dashboard/users/conversations" && action == "show" && !showSidebar) {
+    if(window.matchMedia('(max-width: 991px)').matches) {
+      $('body').addClass('chat-content-show');
+      $('body').removeClass('chat-content-visible');
+      $('#chatContentClose').removeClass('d-none');
+    }
+    
+    $('#chatContentClose').on('click touch', function(e){
+      e.preventDefault();
+
+      $('body').removeClass('chat-content-show');
+
+      $('#mainMenuOpen').removeClass('d-none');
+      $(this).addClass('d-none');
+    });
+  }
+  
   //var phoneInput = $('.phone-input');
   //if (phoneInput.length > 0) {
   //  var cleave = new Cleave('.phone-input', {

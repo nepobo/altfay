@@ -1,5 +1,9 @@
 <header class="navbar navbar-header navbar-header-fixed">
-  <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% if layout == "chat" %>
+    <a href="" id="chatContentClose" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% else %>  
+    <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% end %>
   <div class="navbar-brand">
     <%= link_to dashboard_root_path, class: "df-logo" do %>
       Alt<span>fay</span>

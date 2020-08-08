@@ -80,7 +80,7 @@ $(function(){
     $('#showMemberList').removeClass('active');
 
   })*/
-
+  
   function showChatContent() {
     $('#mainMenuOpen').addClass('d-none');
     $('#chatContentClose').removeClass('d-none');

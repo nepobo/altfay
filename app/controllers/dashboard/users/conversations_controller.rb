@@ -7,7 +7,7 @@ class Dashboard::Users::ConversationsController < DashboardController
   respond_to :html, :json, :xlsx
     
   def index
-    redirect_to dashboard_conversation_path(default_conversation) if default_conversation.present? 
+    redirect_to dashboard_conversation_path(default_conversation, sidebar: params[:sidebar]) if default_conversation.present? 
   end
   
   def new
