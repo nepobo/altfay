@@ -332,6 +332,7 @@ class User < ApplicationRecord
     return unless invitation
     invitation.tutor.add_subscriber(self)
     invitation.group.add_members([self.id]) if invitation.group.present?
+    invitation.notification&.destroy
     invitation.destroy
   end
 
@@ -340,6 +341,7 @@ class User < ApplicationRecord
   end
 
   def refuse_invitation(invitation)
+    invitation.notification&.destroy
     invitation.destroy
   end
 

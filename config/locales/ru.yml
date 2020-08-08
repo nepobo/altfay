@@ -911,6 +911,7 @@ ru:
     create_success_message: Заявка успешно отправлена, в ближайшее время мы с вами свяжемся
     email_subject: Новая заявка на роль тренера
   invitation:
+    invitation: Приглашение
     created_at: Дата
     invite_btn_title: Пригласить пользователя
     title: Пригласить

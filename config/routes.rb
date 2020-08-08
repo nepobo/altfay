@@ -164,7 +164,8 @@ Rails.application.routes.draw do
               end
             end
           end  
-        end  
+        end
+        resources :notifications, only: :show  
       end
       
       resources :companies do 

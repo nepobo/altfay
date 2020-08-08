@@ -4,8 +4,8 @@ class Api::V1::NotificationsController < Api::V1::ApiBaseController
   respond_to :json
   
   def index
-    @notifications = current_user.notifications.take(4)
-    @unread_notifications_size = current_user.notifications.unread.size
+    notifications = current_user.notifications.take(10)
+    render json: notifications, each_serializer: NotificationSerializer
   end  
 
 end

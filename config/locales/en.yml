@@ -905,6 +905,7 @@ en:
     create_success_message: You application has been successfully sent, we'll respond shortly
     email_subject: New trainer application
   invitation:
+    invitation: Invitation
     created_at: Date
     invite_btn_title: Invite user
     title: Invite

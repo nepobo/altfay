@@ -30,6 +30,10 @@ class Notification < ApplicationRecord
     end    
   end  
   
+  def read
+    update_attributes(is_read: true)
+  end  
+  
   def to_param
     id
   end  

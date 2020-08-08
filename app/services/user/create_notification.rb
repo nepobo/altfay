@@ -1,3 +1,5 @@
+require "notifications_channel_broadcast"
+
 class User::CreateNotification 
   
   attr_reader :user, :notificatable
@@ -10,7 +12,9 @@ class User::CreateNotification
   def perform
     return false unless user && notificatable
     notification = user.notifications.new(notificatable: notificatable)
-    notification.save
+    if notification.save
+      NotificationsChannelBroadcast.new(user: user).send_new_notification(notification)
+    end  
   end  
   
 end 
