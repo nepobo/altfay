@@ -8,6 +8,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present? 
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
+    per_page = params[:per_page].present? ? params[:per_page].to_i : 12
     @tutors = current_user.tutors
     @category = User::VideoCategory.find_by_id params[:video_category_id]
     @categories = [] 
@@ -16,7 +17,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
     @videos = if @category.present? 
       base_scope.ordered
     else 
-      base_scope.ordered.page(params[:page]).per(12) 
+      base_scope.ordered.page(params[:page]).per(per_page) 
     end 
   end
   

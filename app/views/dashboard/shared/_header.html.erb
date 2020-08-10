@@ -31,13 +31,6 @@
         <%#= active_link_to dashboard_edit_personal_page_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
           <i data-feather="book-open"></i> <%#= t("header.dropdown.personal_page.title") %>
         <%# end %>
-      <%# end %>
-      <%# if current_user.show_become_tutor_link? %>
-        <li class="nav-item">
-          <%#= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
- 		        <%#= t("potential_tutor.become_tutor") %>
- 		     <%# end %> 
-        </li>    
       <%# end %>-->
     </ul>
   </div><!-- navbar-menu-wrapper -->
@@ -45,7 +38,8 @@
     <% if current_user.show_become_tutor_link? %>
       <div>
         <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
-          <%= t("potential_tutor.become_tutor") %>
+          <span class="d-none d-sm-block"><%= t("potential_tutor.become_tutor") %></span>
+          <span class="d-visible d-sm-none"><i data-feather="edit-3"></i></span>
         <% end %>
       </div>   
     <% end %>

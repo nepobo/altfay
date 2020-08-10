@@ -5,7 +5,9 @@
     </div>
     <i data-feather="folder"></i>
     <div class="media-body">
-      <h6><a href="#" class="link-02"><%= category[0] %></a></h6>
+      <h6>
+        <%= link_to category[0], dashboard_videos_path(video_category_id: category[1]), class: "link-02" %>
+      </h6>
       <!-- <span>2 files</span> -->
     </div><!-- media-body -->
     <div class="dropdown-file">

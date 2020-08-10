@@ -20,7 +20,7 @@ class Dashboard::Users::Groups::VideosController < DashboardController
   def show_videos_list
     @group_videos = @group.added_videos #@group.videos.ordered
     @videos = current_user.videos
-                          .joins(:category)
+                          .includes(:category)
                           .order("user_video_categories.id, 
                                   user_videos.position, 
                                   user_videos.title")
