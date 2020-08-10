@@ -34,6 +34,8 @@ class Dashboard::Users::Groups::MembersController < DashboardController
       return
     end  
     
+    @applicants = @group.applicants
+    
     import = @group.members_imports.new(file: params[:file], 
                                         send_invitation: params[:send_invitation])
     if import.save

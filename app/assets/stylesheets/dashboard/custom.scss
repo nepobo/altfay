@@ -306,10 +306,29 @@ form {
     }
     width: 250px;
   }
+  p {
+    margin-bottom: 5px;
+  }
 }
 
 .rs_dialog_holder {
   z-index: 1060 !important; 
+}
+
+.modal-vertical-content {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.chat-content-footer {
+  min-height: 60px !important;
+  height: auto !important;
+  
+  #conversation-text-editor {
+    height: auto;
+    max-height: 200px;
+    overflow-y: auto;
+  }
 }
 
 @media (min-width: 1200px) {
