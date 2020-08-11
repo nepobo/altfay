@@ -23,3 +23,4 @@ Rails.application.config.assets.precompile += %w( zadarma/widget.min.js )
 Rails.application.config.assets.precompile += %w( libphonenumber/utils.js )
 Rails.application.config.assets.precompile << /\.(?:svg|eot|woff|ttf)\z/
 Rails.application.config.assets.precompile += %w( wymeditor/lang/ru.js )
+Rails.application.config.assets.precompile += %w( wymeditor/lang/en.js )
