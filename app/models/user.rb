@@ -161,7 +161,7 @@ class User < ApplicationRecord
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))          
      .ordered
-     .uniq
+     .distinct
   end  
   
   def accessible_meetings

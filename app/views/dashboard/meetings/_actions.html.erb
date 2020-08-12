@@ -1,6 +1,8 @@
-<% if meeting.owned_by?(current_user) %>
-  <%= button_to start_dashboard_meeting_path(meeting), class: "btn btn-primary btn-xs btn-block" do %>
-    <i data-feather="play"></i> <%= t("start") %>
+<% if meeting.can_managed_by?(current_user) %>
+  <% if meeting.owned_by?(current_user) %>
+    <%= button_to start_dashboard_meeting_path(meeting), class: "btn btn-primary btn-xs btn-block" do %>
+      <i data-feather="play"></i> <%= t("start") %>
+    <% end %>
   <% end %>
   <%= link_to edit_dashboard_meeting_path(meeting), class: "btn btn-white btn-xs btn-block mt-2", data: { modal: true } do %>
     <i data-feather="edit"></i> <%= t("edit") %>

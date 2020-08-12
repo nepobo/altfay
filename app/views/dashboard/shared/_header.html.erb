@@ -16,7 +16,7 @@
       <% end %>
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div><!-- navbar-menu-header -->
-    <ul class="nav navbar-menu">
+    <ul class="nav navbar-menu"> 
       <!--<li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none">Main Navigation</li>
       <%#= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
         <i data-feather="users"></i> <%#= t("frontend.top_menu.contacts") %>
@@ -43,6 +43,15 @@
         <% end %>
       </div>   
     <% end %>
+    <% if current_user.company_admin? %>
+      <% interface_for_change = current_user.interface_default? ? "admin" : "default" %>
+      <%= form_for current_user, url: dashboard_change_user_interface_path(current_user) do |f| %>
+        <button type="submit" class="btn btn-sm">
+          <span class="d-none d-sm-block"><%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}", company_name: current_user.curated_company&.name)) %></span>
+          <span class="d-visible d-sm-none"><i data-feather="toggle-right"></i></span>
+        </button>
+      <% end %>
+    <% end %> 
     <div class="dropdown dropdown-notification" id="notificationsCenter">
     </div><!-- dropdown -->
     <div class="dropdown dropdown-profile">

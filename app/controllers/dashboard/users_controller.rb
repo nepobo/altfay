@@ -87,7 +87,7 @@ class Dashboard::UsersController < DashboardController
   
   def change_interface
     current_user.change_interface
-    redirect_to dashboard_root_path 
+    redirect_to dashboard_meetings_path 
   end
   
   def update_language

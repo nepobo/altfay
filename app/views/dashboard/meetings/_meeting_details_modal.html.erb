@@ -18,7 +18,7 @@
     </div><!-- col-6 -->
   </div><!-- row -->
 
-  <% if meeting.owned_by?(current_user) %>
+  <% if meeting.can_managed_by?(current_user) %>
     <div class="row row-sm">
       <div class="col-sm-6">
         <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.access_mode.title") %></label>

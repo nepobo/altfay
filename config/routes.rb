@@ -170,8 +170,8 @@ Rails.application.routes.draw do
       
       resources :companies do 
         scope module: 'companies' do
-          resources :subscriptions, only: [:index, :destroy, :create]
-          resources :employees, only: [:index]
+          resources :subscriptions, only: [:index, :destroy, :create, :show]
+          resources :employees, only: [:index, :show]
         end  
       end  
       
