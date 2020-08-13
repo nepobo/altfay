@@ -12,4 +12,5 @@ staging:
   adapter: async
 
 production: 
-  adapter: async
+  adapter: redis
+  url: redis://localhost:6379
