@@ -5,29 +5,35 @@ class Dashboard::RecordingsController < DashboardController
   before_action :verify_meeting_ownership, only: [:update_recording, :delete_recording]
 
   META_LISTED = "gl-listed"
+    
+  respond_to :html, :json
   
   def index 
     @recordings = current_user.all_recordings
-  end 
-
+  end
+    
   # POST /:meetingID/:record_id
-  def update_recording
+  def update_recording  
     meta = {
       "meta_#{META_LISTED}" => (params[:state] == "public"),
+      "meta_name" => params[:name]
     }
 
     res = @meeting.update_recording(params[:record_id], meta)
 
-    # Redirects to the page that made the initial request
-    redirect_to request.referrer if res[:updated]
+    if res[:updated] 
+      flash[:success] = I18n.t("recording.successfully_updated")
+    else 
+      flash[:alert] = I18n.t("recording.unable_to_update")
+    end         
+      
+    redirect_to dashboard_recordings_path
   end
 
   # DELETE /:meetingID/:record_id
   def delete_recording
     @meeting.delete_recording(params[:record_id])
-
-    # Redirects to the page that made the initial request
-    redirect_to request.referrer
+    redirect_to dashboard_recordings_path
   end
 
   private

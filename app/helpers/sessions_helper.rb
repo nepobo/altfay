@@ -3,7 +3,7 @@
 module SessionsHelper
   def login(user)
     session[:user_id] = user.id
-    
+
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 
@@ -19,23 +19,23 @@ module SessionsHelper
       redirect_to dashboard_account_activation_url(user)
     end
   end
-  
+
   def return_to_url(user)
     url = if session[:return_to] && session[:return_to] != dashboard_root_url
       session[:return_to]
     else
-      dashboard_meetings_url
+      dashboard_contacts_url
     end
 
     session.delete :return_to if session[:return_to]
-    
+
     url
-  end  
+  end
 
   def logout
     session.delete(:user_id) if current_user
   end
-  
+
   # Retrieves the current user.
   def current_user
     @current_user ||= User.find_by(id: session[:user_id])
@@ -77,5 +77,5 @@ module SessionsHelper
       else
         hd_opts
       end
-  end 
+  end
 end

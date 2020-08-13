@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= render "dashboard/shared/head" %>
+    <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_link_tag 'dashforge/dashforge.chat', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= yield :stylesheets %>
+    <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload', 'defer': true %>
+    <%= javascript_include_tag 'dashforge/dashforge.chat', 'data-turbolinks-track': 'reload', 'defer': true %>
+    <%= javascript_packs_with_chunks_tag 'notifications_container' %>
+    <%= javascript_packs_with_chunks_tag 'conversation_container' %>
+    <%= javascript_tag do %>
+      <% if @conversation.present? %>
+        window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
+        window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+      <% end %>
+      window.current_user_id = <%= current_user.id %>
+    <% end %>
+    <%= yield :javascripts %>    
+  </head>
+
+  <body class="app-chat" 
+        data-controller="<%= params[:controller] %>" 
+        data-action="<%= params[:action] %>"
+        data-locale="<%= I18n.locale %>" 
+        data-sidebar="<%= params[:sidebar] %>"
+        data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
+  >
+
+    <%= render "dashboard/shared/header", layout: "chat" %>
+    
+    <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
+
+    <div class="chat-wrapper">
+
+      <div class="chat-navleft">
+        <nav class="nav flex-column">
+          <%= render "dashboard/shared/sidebar_menu" %>
+        </nav>
+      </div><!-- chat-navleft -->
+
+      <div class="chat-sidebar">
+
+        <div class="chat-sidebar-header">
+          <a href="#" data-toggle="dropdown" class="dropdown-link">
+            <div class="d-flex align-items-center">
+              <div class="mr-2">
+                <%= user_avatar(user: current_user, size: "sm") %>
+              </div>
+              <span class="tx-color-01 tx-semibold"><%= current_user.name %></span>
+            </div>
+            <span><i data-feather="chevron-down"></i></span>
+          </a>
+          <% if policy(Chat::Conversation).create? %>
+            <div class="dropdown-menu dropdown-menu-right">
+              <%= link_to new_dashboard_conversation_path, class: "dropdown-item", data: { modal: true } do %>
+                <i data-feather="plus-square"></i> <%= t("chat.conversation.create_conversation") %>
+              <% end %>
+            </div><!-- dropdown-menu -->
+          <% end %>  
+        </div><!-- chat-sidebar-header -->
+
+        <!-- start sidebar body -->
+        <div class="chat-sidebar-body">
+          <%= render "channel_list" %>
+        </div><!-- chat-sidebar-body -->
+
+      </div><!-- chat-sidebar -->
+
+      <div class="chat-content" id="conversationContainer">
+      </div><!-- chat-content -->
+
+    </div><!-- chat-wrapper -->
+    
+    <div id="modal-holder"></div>
+    
+    <%= render "dashboard/shared/modals/become_tutor_modal" %>
+    <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
+      <%= render "dashboard/shared/modals/update_time_zone_modal" %>
+    <% end %>
+    <%= yield :modals %>
+    <%= yield :footer_javascripts %>
+  </body>
+</html>

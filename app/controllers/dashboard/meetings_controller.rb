@@ -3,8 +3,11 @@
 class Dashboard::MeetingsController < DashboardController
   include RecordingsHelper
   include ApplicationHelper
-
+  
+  respond_to :html, :json, :xlsx
+  
   #skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
+  before_action :find_meetings, only: [:index, :show, :join]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
@@ -12,12 +15,6 @@ class Dashboard::MeetingsController < DashboardController
   breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: [:index, :show]
   
   def index
-    @meetings = current_user.accessible_meetings
-    start = params.fetch(:start_date, Time.zone.now).to_date
-    start_date = start.beginning_of_month
-    end_date = start.end_of_month
-    @mode = params[:mode]
-    @calendar_events = @meetings.flat_map{ |e| e.calendar_events(start_date, end_date) } 
   end
   
   def new
@@ -25,33 +22,28 @@ class Dashboard::MeetingsController < DashboardController
     @meeting = Meeting.new(access_mode: "public", send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
+    respond_modal_with @meeting
   end  
   
   def create
     @meeting = Meeting.new(meeting_params)
     authorize @meeting, :create?
-    #@meeting.room_settings = create_room_settings_string(room_params[:mute_on_join])
 
     if @meeting.save
-      #if room_params[:auto_join] == "1"
-      #  start
-      #else
-        flash[:success] = I18n.t("meeting.create_meeting_success")
-        redirect_to dashboard_meeting_path(@meeting)
-      #end
+      flash[:success] = I18n.t("meeting.create_meeting_success")
     else
-      flash.now[:alert] = I18n.t("meeting.create_meeting_error")
-      render :new
+      flash[:alert] = I18n.t("meeting.create_meeting_error")
     end
+    respond_modal_with @meeting, location: dashboard_meetings_path
   end
   
   def edit
+    respond_modal_with @meeting
   end 
 
   def show
     if current_user.blank?
       if @meeting.access_public?
-        @recordings = @meeting.public_recordings  
         render :join, layout: "login"
         return
       else 
@@ -68,41 +60,28 @@ class Dashboard::MeetingsController < DashboardController
     @is_running = @meeting.running?
     @date = params[:date]
     @mode = params[:mode]
-    if @meeting.can_managed_by?(current_user)
-      @recordings = @meeting.recordings.each { |rec| rec[:isAdmin] = true }
-    else 
-      @recordings = @meeting.public_recordings  
-      render :join
-    end  
+    render :join  
   end
-
+  
   def update
     if @meeting.update_attributes(meeting_params)
       flash[:success] = I18n.t("meeting.update_meeting_success")
-      redirect_to dashboard_meeting_path(@meeting)
     else
       flash.now[:alert] = I18n.t("meeting.update_meeting_error")
-      render :edit 
     end
+    respond_modal_with @meeting, location: dashboard_meetings_path
   end
   
-  def rename_recording
-    if params[:setting] == "rename_recording"
-      @meeting.update_recording(params[:record_id], "meta_name" => params[:record_name])
-    end
-
-    if request.referrer
-      redirect_to request.referrer
-    else
-      redirect_to dashboard_meeting_path(@meeting)
-    end
-  end
-
+  def details
+    @date = params[:date]
+    respond_modal_with @meeting
+  end  
+  
   def join
     if current_user.blank? && !@meeting.access_public?
       redirect_to dashboard_login_path && return 
     end
-    
+        
     opts = default_meeting_options
     
     @join_name = if current_user
@@ -120,6 +99,8 @@ class Dashboard::MeetingsController < DashboardController
     if current_user && !@meeting.owned_by?(current_user)
       @meeting.owner.add_subscriber(current_user)
     end
+    
+    @date = params[:date]
 
     if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
@@ -142,6 +123,9 @@ class Dashboard::MeetingsController < DashboardController
 
   def destroy
     @meeting.destroy if @meeting.can_managed_by?(current_user)
+  rescue => exception
+    flash[:alert] = I18n.t("meeting.destroy_meeting_error")
+  ensure 
     redirect_to dashboard_meetings_path
   end
 
@@ -166,13 +150,7 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def logout
-    # Redirect the correct page.
-    url = if current_user && current_user.pupil?
-      dashboard_meetings_path
-    else
-      dashboard_meeting_path(@meeting)
-    end    
-    redirect_to url
+    redirect_to dashboard_meetings_path
   end
   
   def notify
@@ -239,6 +217,19 @@ class Dashboard::MeetingsController < DashboardController
       else 
         User.none
       end    
+    end
+    
+    def find_meetings
+      meetings = current_user.accessible_meetings
+      start = params.fetch(:start_date, Time.zone.now).to_date
+      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month, start.end_of_month) }
+      @upcoming_events = if params[:search].present?
+        meetings.with_name(params[:search]).flat_map{ |m| m.calendar_events(Time.zone.now, Time.zone.now + 3.months) }
+      else  
+        meetings.flat_map{ |m| m.calendar_events(Time.zone.now, Time.zone.now + 2.weeks) }
+      end  
+      @upcoming_events = @upcoming_events.select { |e| e.start_time && e.start_time >= Time.zone.now }
+                                         .sort_by { |e| e.start_time }               
     end  
 
     def find_meeting

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200512064453) do
+ActiveRecord::Schema.define(version: 20200808083406) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -27,6 +27,57 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.index ["author_type", "author_id"], name: "index_active_admin_comments_on_author_type_and_author_id"
     t.index ["namespace"], name: "index_active_admin_comments_on_namespace"
     t.index ["resource_type", "resource_id"], name: "index_active_admin_comments_on_resource_type_and_resource_id"
+  end
+
+  create_table "chat_conversation_groups", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_group_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_conversation_id"], name: "index_chat_conversation_groups_on_chat_conversation_id"
+    t.index ["user_group_id", "chat_conversation_id"], name: "index_conversation_participants_on_group_id_and_conversation_id", unique: true
+    t.index ["user_group_id"], name: "index_chat_conversation_groups_on_user_group_id"
+  end
+
+  create_table "chat_conversation_participants", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "is_owner", default: false
+    t.boolean "online", default: false
+    t.integer "unread_messages_size", default: 0
+    t.index ["chat_conversation_id"], name: "index_chat_conversation_participants_on_chat_conversation_id"
+    t.index ["user_id", "chat_conversation_id"], name: "index_conversation_participants_on_user_id_and_conversation_id", unique: true
+    t.index ["user_id"], name: "index_chat_conversation_participants_on_user_id"
+  end
+
+  create_table "chat_conversations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "name"
+    t.integer "convo_mode", default: 0
+    t.index ["convo_mode"], name: "index_chat_conversations_on_convo_mode"
+  end
+
+  create_table "chat_message_attachments", force: :cascade do |t|
+    t.bigint "chat_message_id", null: false
+    t.bigint "attachment_id"
+    t.string "attachment_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachment_type", "attachment_id"], name: "chat_message_attachments_index_on_attachment_type_and_id"
+    t.index ["chat_message_id"], name: "index_chat_message_attachments_on_chat_message_id"
+  end
+
+  create_table "chat_messages", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_id"
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_conversation_id"], name: "index_chat_messages_on_chat_conversation_id"
+    t.index ["user_id"], name: "index_chat_messages_on_user_id"
   end
 
   create_table "ckeditor_assets", force: :cascade do |t|
@@ -137,6 +188,17 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.index ["name"], name: "index_meetings_on_name"
     t.index ["uid"], name: "index_meetings_on_uid"
     t.index ["user_id"], name: "index_meetings_on_user_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "notificatable_type"
+    t.bigint "notificatable_id"
+    t.boolean "is_read", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["notificatable_type", "notificatable_id"], name: "index_notifications_on_notificatable_type_and_notificatable_id"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "occupation_translations", force: :cascade do |t|
@@ -732,6 +794,7 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.string "slug"
     t.integer "company_id"
     t.integer "interface", default: 0
+    t.boolean "online", default: false
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
@@ -747,4 +810,10 @@ ActiveRecord::Schema.define(version: 20200512064453) do
     t.index ["user_id"], name: "index_users_roles_on_user_id"
   end
 
+  add_foreign_key "chat_conversation_groups", "chat_conversations"
+  add_foreign_key "chat_conversation_groups", "user_groups"
+  add_foreign_key "chat_conversation_participants", "chat_conversations"
+  add_foreign_key "chat_conversation_participants", "users"
+  add_foreign_key "chat_messages", "chat_conversations"
+  add_foreign_key "chat_messages", "users"
 end

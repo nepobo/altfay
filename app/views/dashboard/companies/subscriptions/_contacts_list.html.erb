@@ -1,0 +1,18 @@
+<% grouped_contacts.each do |letter, contacts| %>
+  <label id="contact<%= letter %>" class="contact-list-divider"><%= letter %></label>
+  <% contacts.each do |contact| %>
+    <div class="media" data-contactid="<%= contact.id %>">
+      <div class="avatar avatar-sm">
+        <%= link_to dashboard_company_subscription_path(@company, contact), remote: true do %>
+          <%= user_avatar(user: contact, size: "sm") %>
+        <% end %>  
+      </div>
+      <div class="media-body mg-l-10">
+        <h6 class="tx-13 mg-b-3">
+          <%= link_to contact.full_name, dashboard_company_subscription_path(@company, contact), remote: true %>
+        </h6>
+        <span class="tx-12"><%= contact.phone_e164 %></span>
+      </div>
+    </div>
+  <% end %>
+<% end %>

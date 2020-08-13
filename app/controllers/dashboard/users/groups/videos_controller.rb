@@ -1,4 +1,5 @@
 class Dashboard::Users::Groups::VideosController < DashboardController
+  before_action :find_groups
   before_action :find_group
        
   def index
@@ -19,7 +20,7 @@ class Dashboard::Users::Groups::VideosController < DashboardController
   def show_videos_list
     @group_videos = @group.added_videos #@group.videos.ordered
     @videos = current_user.videos
-                          .joins(:category)
+                          .includes(:category)
                           .order("user_video_categories.id, 
                                   user_videos.position, 
                                   user_videos.title")
@@ -39,9 +40,23 @@ class Dashboard::Users::Groups::VideosController < DashboardController
     @group.delete_content(params[:video_category_ids], "User::VideoCategory") if params[:video_category_ids].present?
     @group.delete_content(params[:video_ids], "User::Video") if params[:video_ids].present?
     redirect_to dashboard_group_videos_path(@group)
+  end
+  
+  def destroy_video
+    @group.delete_content([params[:id]], 'User::Video')
+    redirect_to dashboard_group_videos_path(@group)
+  end   
+  
+  def destroy_video_category
+    @group.delete_content([params[:id]], 'User::VideoCategory')
+    redirect_to dashboard_group_videos_path(@group)
   end    
     
   private
+  
+    def find_groups
+      @groups = current_user.groups.ordered 
+    end 
   
     def find_group
       @group = current_user.groups.find params[:group_id]

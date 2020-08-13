@@ -1,80 +1,80 @@
-<li>
-  <%= active_link_to dashboard_meetings_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-    <i class="fe fe-grid"></i> <%= t("header.dropdown.meetings") %>
+<li class="nav-item mt-xl-9">
+  <%= active_link_to dashboard_meetings_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+    <i class="icon-lg fe fe-grid"></i> <%= t("header.dropdown.meetings") %>
   <% end %>
 </li>
-<li>
-  <%= active_link_to dashboard_recordings_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-    <i class="fe fe-video"></i> <%= t("room.recordings") %>
+<li class="nav-item mt-xl-9">
+  <%= active_link_to dashboard_recordings_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+    <i class="icon-lg fe fe-video"></i> <%= t("room.recordings") %>
   <% end %>
 </li>
 <% unless current_user.tutor? %>
-  <li>
-    <%= active_link_to dashboard_tutors_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-users"></i> <%= t("subscription.pupil_title") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_tutors_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+      <i class="icon-lg fe fe-users"></i> <%= t("subscription.pupil_title") %>
     <% end %>
   </li>
 <% end %>
 <% if policy(Subscription).index? %>
-  <li>
-    <%= active_link_to dashboard_subscriptions_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li, active: [['dashboard/subscriptions', 'dashboard/users/tutors']] do %>
-      <i class="fe fe-users"></i> <%= t("subscription.menu_title") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_subscriptions_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li, active: [['dashboard/subscriptions', 'dashboard/users/tutors']] do %>
+      <i class="icon-lg fe fe-users"></i> <%= t("subscription.menu_title") %>
     <% end %>
   </li>
 <% end %>
 <% if policy(User::Group).index? %>
-  <li>
-    <%= active_link_to dashboard_groups_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_groups_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
       <i class="fe fe-folder"></i> <%= t("group.groups") %>
     <% end %>
   </li>
 <% end %>
 <% if policy(User::ScheduleItem).index? %>
-  <li>
-    <%= active_link_to dashboard_user_schedule_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-calendar"></i> <%= t("header.dropdown.schedule") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_user_schedule_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+      <i class="icon-lg fe fe-calendar"></i> <%= t("header.dropdown.schedule") %>
     <% end %>
   </li>
 <% end %>  
 <% if current_user.try(:page) && policy(current_user.page).update? %>
-  <li>
-    <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-book"></i> <%= t("header.dropdown.personal_page.title") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+      <i class="icon-lg fe fe-book"></i> <%= t("header.dropdown.personal_page.title") %>
     <% end %>
   </li>
 <% end %>
 <% if current_user.tutor? %>  
-  <li>
-    <%= active_link_to dashboard_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li, active: [["dashboard/users/documents", "dashboard/users/document_categories", "dashboard/users/pupil_documents"]] do %>
-      <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_documents_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li, active: [["dashboard/users/documents", "dashboard/users/document_categories", "dashboard/users/pupil_documents"]] do %>
+      <i class="icon-lg fe fe-file"></i> <%= t("header.dropdown.documents") %>
     <% end %>
   </li>
 <% end %>
 <% unless current_user.tutor? %>
-  <li>
-    <%= active_link_to dashboard_pupil_documents_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-file"></i> <%= t("header.dropdown.documents") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_pupil_documents_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+      <i class="icon-lg fe fe-file"></i> <%= t("header.dropdown.documents") %>
     <% end %>
   </li>
 <% end %>     
 <% if current_user.tutor? %>
-  <li>
-    <%= active_link_to dashboard_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li, active: [["dashboard/users/videos", "dashboard/users/video_categories", "dashboard/users/pupil_videos"]] do %>
-      <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_videos_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li, active: [["dashboard/users/videos", "dashboard/users/video_categories", "dashboard/users/pupil_videos"]] do %>
+      <i class="icon-lg fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
     <% end %>
   </li>
 <% end %>
 <% unless current_user.tutor? %>
-  <li>
-    <%= active_link_to dashboard_pupil_videos_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_pupil_videos_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+      <i class="icon-lg fe fe-film"></i> <%= t("header.dropdown.videos.videos") %>
     <% end %>
   </li>
 <% end %>   
 <% if false && policy(User::Article).index? %>
-  <li>
-    <%= active_link_to dashboard_articles_path, class: "nav-link first-level", class_active: 'mm-active',  wrap_tag: :li do %>
-      <i class="fe fe-edit-3"></i> <%= t("article.articles") %>
+  <li class="nav-item mt-xl-9">
+    <%= active_link_to dashboard_articles_path, class: "nav-link position-relative p-0 py-xl-3", class_active: 'active',  wrap_tag: :li do %>
+      <i class="icon-lg fe fe-edit-3"></i> <%= t("article.articles") %>
     <% end %>
   </li>
 <% end %>

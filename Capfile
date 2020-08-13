@@ -8,9 +8,12 @@ require "capistrano/scm/git"
 install_plugin Capistrano::SCM::Git
 
 require "capistrano/rbenv"
-require "capistrano/rails"
+#require "capistrano/rails"
+require "capistrano/rails/migrations"
 require "capistrano/bundler"
 require "capistrano/puma"
+require "capistrano/nvm"
+require "capistrano/yarn"
 install_plugin Capistrano::Puma
 
 # Load custom tasks from `lib/capistrano/tasks` if you have any defined

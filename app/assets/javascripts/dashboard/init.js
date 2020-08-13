@@ -1,4 +1,10 @@
 $(document).on('turbolinks:load', function(){ 
+  'use strict' 
+  
+  var controller = $("body").data('controller');
+  var action = $("body").data('action');
+  var showSidebar = $("body").data('sidebar');
+  
   var currentLocale = $("body").data('locale');
   var country = "RU";
   if (currentLocale == "en") {
@@ -6,7 +12,49 @@ $(document).on('turbolinks:load', function(){
   } else {
     country = "RU"
   }
+  
+  var hideSidebar = function() {
+    if(window.matchMedia('(max-width: 991px)').matches) {
+      $('body').addClass('contact-content-show');
+      $('body').removeClass('contact-content-visible');
+      $('#contactContentHide').removeClass('d-none');
+    }
+  };
+  
+  if (controller == "dashboard/users/groups" && action == "show" || 
+      controller == "dashboard/users/groups/members" && action == "index" || 
+      controller == "dashboard/users/groups/documents" && action == "index" ||
+      controller == "dashboard/users/groups/videos" && action == "index" ||
+      controller == "dashboard/meetings" && action == "show" ||
+      controller == "dashboard/users/documents" && action == "index" ||
+      controller == "dashboard/recordings" && action == "index" ||
+      controller == "dashboard/users/pupil_documents" && action == "index" ||
+      controller == "dashboard/users" && action == "edit" || 
+      controller == "dashboard/users/videos" && action == "index" && !showSidebar || 
+      controller == "dashboard/users/pupil_videos" && action == "index" && !showSidebar ||
+      controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ||
+      controller == "dashboard/meetings" && action == "join" || 
+      controller == "dashboard/meetings" && action == "index" && !showSidebar ) {
+    hideSidebar();
+  };
+  
+  if (controller == "dashboard/users/conversations" && action == "show" && !showSidebar) {
+    if(window.matchMedia('(max-width: 991px)').matches) {
+      $('body').addClass('chat-content-show');
+      $('body').removeClass('chat-content-visible');
+      $('#chatContentClose').removeClass('d-none');
+    }
+    
+    $('#chatContentClose').on('click touch', function(e){
+      e.preventDefault();
 
+      $('body').removeClass('chat-content-show');
+
+      $('#mainMenuOpen').removeClass('d-none');
+      $(this).addClass('d-none');
+    });
+  }
+  
   //var phoneInput = $('.phone-input');
   //if (phoneInput.length > 0) {
   //  var cleave = new Cleave('.phone-input', {
@@ -14,29 +62,96 @@ $(document).on('turbolinks:load', function(){
   //    phoneRegionCode: country
   //  })
   //};
+    
+  $('.toast').toast('show');
   
-  $('#sidebar-menu').metisMenu();
+  var phoneInput = document.querySelector('.phone-input');
+  if (phoneInput) {
+    var curCountry = $(".phone-input").data('country');
+    var inputName = $(".phone-input").data('input');
+    var scriptUrl = $(".phone-input").data('script');
+    var country;
+    if (curCountry) {
+      country = curCountry
+    } else {
+      country = "auto"
+    };
+    window.intlTelInput(phoneInput, {
+      preferredCountries: ["ru", "us"],
+      autoPlaceholder: "aggressive",
+      formatOnDisplay: true,
+      separateDialCode: true,
+      initialCountry: country,
+      hiddenInput: inputName,
+      geoIpLookup: function(success, failure) {
+        $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+          var countryCode = (resp && resp.country) ? resp.country : "";
+          success(countryCode);
+        });
+      },
+      utilsScript: scriptUrl,
+    });
+  };
   
   $('#sidebarCollapse').on('click', function () {
     $('#sidebar').toggleClass('active');
   });
 
-  $('.sortable').sortable({
-    update: function(e, ui) {
-      $.ajax({
-        url: $(this).data("url"),
-        type: "PATCH",
-        data: $(this).sortable('serialize'),
-      });
-    }
-  });
-
-  //$(".alert" ).fadeOut(10000);
-  $(".alert").not(document.getElementById( "flash-consistent" )).delay(3000).slideUp(500, function(){
-     $(".alert").alert('close');
-  });
-
   $('select.multiselect').selectpicker();
+  
+  $('[data-toggle="tooltip"]').tooltip();
+
+  // set active contact from list to show in desktop view by default
+  //if(window.matchMedia('(min-width: 992px)').matches) {
+  //  $('.contact-list .media:first-of-type').addClass('active');
+  //}
+
+  if ( $(".contact-sidebar-body").length > 0 ) {
+    const contactSidebar = new PerfectScrollbar('.contact-sidebar-body', {
+      suppressScrollX: true
+    });
+    $('.contact-navleft .nav-link').on('shown.bs.tab', function(e) {
+      contactSidebar.update()
+    });
+  };
+    
+  if ( $(".contact-content-body").length > 0 ) {
+    new PerfectScrollbar('.contact-content-body', {
+      suppressScrollX: true
+    });
+  };  
+  
+  if ( $(".contact-content-sidebar").length > 0 ) {
+    new PerfectScrollbar('.contact-content-sidebar', {
+      suppressScrollX: true
+    });
+  };  
+
+  // going back to contact list
+  // for mobile interaction only
+  $('#contactContentHide').on('click touch', function(e){
+    e.preventDefault();
+
+    $('body').removeClass('contact-content-show contact-options-show');
+    //$('body').addClass('contact-content-visible');
+
+    $('#mainMenuOpen').removeClass('d-none');
+    $(this).addClass('d-none');
+  });
+
+  $("a[data-toggle='contactOptions']").on('click', function(e){
+    e.preventDefault();
+    $('body').toggleClass('contact-options-show');
+  })
+  
+  $("a[data-toggle='mainContent']").on('click', function(e){
+    e.preventDefault();
+    hideSidebar();
+  })
+  
+  $(window).resize(function(){
+    $('body').removeClass('contact-options-show');
+  })
 
   $.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {
       icons: {

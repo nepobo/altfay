@@ -1,17 +1,11 @@
 <% if breadcrumb_trail.any? %>
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-lg">
-        <nav aria-label="breadcrumb">
-          <ol class='breadcrumb'>
-            <% breadcrumb_trail do |crumb| %>
-              <li class="breadcrumb-item <%= crumb.current? ? 'active' : '' %>">
-                <%= link_to_unless crumb.current?, crumb.name, crumb.url, (crumb.current? ? {'aria-current' => 'page'} : {}) %>
-              </li>
-            <% end %>
-          </ol>
-        </nav>
-      </div>  
-    </div>  
-  </div>  
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 mg-b-10">
+      <% breadcrumb_trail do |crumb| %>
+        <li class="breadcrumb-item <%= crumb.current? ? 'active' : '' %>">
+          <%= link_to_unless crumb.current?, crumb.name, crumb.url, (crumb.current? ? {'aria-current' => 'page'} : {}) %>
+        </li>
+      <% end %>
+    </ol>
+  </nav>
 <% end %>

@@ -13,7 +13,7 @@ $(document).on('turbolinks:load', function(){
       //Search for recordings and display them based on name match
       var recordings_found = 0;
 
-      var recordings = $('#recording-table').find('tr');
+      var recordings = $('#recordings').find('.file-recording');
 
       recordings.each(function(){
         if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){

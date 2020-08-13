@@ -1,0 +1,71 @@
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control" placeholder="<%= t("contact.search_contacts") %>">
+  </div>
+  <% if current_user.tutor? %>
+    <%= link_to  "#", class: "btn btn-xs btn-icon btn-primary", data: {toggle: "modal", target: "#inviteModal"} do %>
+      <span data-toggle="tooltip" title="<%= t("invitation.invite_btn_title") %>"><i data-feather="user-plus"></i></span>
+    <% end %>
+  <% else %>
+    <%= link_to refinery.refinery_tutors_path, class: "btn btn-xs btn-icon btn-primary"  do %>
+      <span data-toggle="tooltip" title="<%= t("tutor.find_tutor") %>"><i data-feather="user-plus"></i></span>
+    <% end %>
+  <% end %>  
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% if @grouped_contacts.any? %>
+    <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("contact.there_are_no_contacts") %></label>
+      <% if current_user.tutor? %>
+        <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
+          <%= t("contact.find_contacts_tutor_text") %>
+        </div>
+      <% else %>
+        <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
+          <%= t("contact.find_contacts_pupil_text") %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>  
+<% end %>
+
+<%= content_for :content_header do %>
+  <nav class="nav">
+    <a href="#contactInformation" class="nav-link active" data-toggle="tab"><%= t("contact.contact_information") %></a>
+  </nav>
+  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-xl-none"><i data-feather="more-horizontal"></i></a>
+<% end %>
+
+<% content_for :content_body do %>
+  <% if @contact %>
+    <%= render "contact_information", contact: @contact %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("contact.you_dont_have_any_contacts_yet") %></h2>
+        <div class="mt-3">
+          <%= current_user.pupil? ? t("contact.find_contacts_pupil_text") : t("contact.find_contacts_tutor_text") %>
+        </div>
+        <div class="mt-3">
+          <% if current_user.pupil? %>
+            <%= link_to refinery.refinery_tutors_path, class: "btn btn-xs btn-primary"  do %>
+              <i data-feather="user-plus"></i> <%= t("tutor.find_tutor") %>
+            <% end %>
+          <% else %>
+            <%= link_to  "#", class: "btn btn-xs btn-icon btn-primary", data: {toggle: "modal", target: "#inviteModal"} do %>
+              <i data-feather="user-plus"></i> <%= t("invitation.invite_btn_title") %>
+            <% end %>
+          <% end %>  
+        </div>
+      </div>
+    </div>
+  <% end %>  
+<% end %>
+
+<% content_for :right_sidebar do %>
+  <%= render "contact_information_sidebar", contact: @contact if @contact %>
+<% end %>

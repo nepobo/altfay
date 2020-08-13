@@ -1,15 +1,13 @@
 <% flash.each do |key,value| %>
-  <% if key.eql? "success" %>
-    <div class="alert alert-icon alert-success text-center mb-0">
-      <%= content_tag :div, value, class: "flash #{key} d-inline" %>
+  <div class="toast toast-alert <%= key %>" role="alert" aria-live="assertive" aria-atomic="true" data-delay="10000">
+    <div class="toast-header">
+      <button type="button" class="ml-auto close" data-dismiss="toast" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
     </div>
-  <% elsif key.eql? "alert" %>
-    <div class="alert alert-icon alert-danger text-center mb-0">
-      <%= content_tag :div, value, class: "flash #{key} d-inline" %>
+    <div class="toast-body">
+        <%= content_tag :div, value %>
     </div>
-  <% elsif key.eql? "info" %>
-    <div class="alert alert-icon alert-info text-center mb-0">
-      <%= content_tag :div, value, class: "flash #{key} d-inline" %>
-    </div>
-  <% end %>
+  </div>
 <% end %>
+

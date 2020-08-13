@@ -1,16 +1,3 @@
-<% breadcrumb t("meeting.new_meeting_title"), new_dashboard_meeting_path %>
+<%= content_for :title, t("meeting.new_meeting_title") %>
 
-<div class="my-3 my-md-5">
-  <div class="container-fluid">
-    <div class="page-header">
-      <h1 class="page-title">
-        <%= t("meeting.new_meeting_title") %>
-      </h1>
-    </div>
-    <div class="row">
-      <div class="col-md-12 mt-3">
-        <%= render 'form', meeting: @meeting %>
-      </div>
-    </div>    
-  </div>  
-</div>
+<%= render 'form', meeting: @meeting %>

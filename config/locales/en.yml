@@ -36,7 +36,9 @@ en:
         recurring: Schedule
       group: 
         name: Name
-        description: Description  
+        description: Description
+      password_reset:
+        phone: Phone number  
     label:
       document:
         title: Title
@@ -78,6 +80,8 @@ en:
       group: 
         name: Name
         description: Description
+      conversation:
+        name: Name  
   activemodel:
     attributes:
       registration:
@@ -137,6 +141,8 @@ en:
       group: 
         name: Name
         description: Description
+      conversation:
+        name: Name  
   views:
     pagination:
       first: "&laquo; First"
@@ -184,6 +190,8 @@ en:
   phone: Phone
   enter_your_name: Enter your name!
   code: Code
+  my_files: My files
+  shared_files: Shared files
   occupations: Occupations
   errors:
     internal:
@@ -216,7 +224,8 @@ en:
   footer:
     powered_by: Powered by %{href}.
   forgot_password:
-    subtitle: Forgot Password
+    title: Forgot Password
+    subtitle: Enter your phone number to reset password.
     email: Email
     submit: Submit
   dashboard:
@@ -271,6 +280,9 @@ en:
   invalid_login_method: Login failed due to account mismatch. You need to log in with omniauth.
   invite_message: "To invite someone to the meeting, send them this link:"
   javascript:
+    edit: Edit
+    delete: Delete
+    search: Search
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -282,9 +294,23 @@ en:
         file_size_is_too_large: File size is too big. Max allowed size is 
         upload_error: Unable to upload the file 
         do_you_want_to_continue: Do you want to continue?
+    notification:
+      notifications: Notifications
+      view_all_notifications: View all notifications
+      no_notification: There are no notifications   
     group_content:
       error:
-        select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete       
+        select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete
+    chat:
+      conversation:
+        participants_list: Participants list
+        add_participants: Add participants
+        destroy_confirm_text: Are you sure you want to delete the conversation?
+        write_message: Write message 
+        groups_list: Groups list
+        add_file: Add File
+        send: Send
+        write_message: Write message  
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -356,7 +382,9 @@ en:
       or: or
       with: Sign in with %{provider}
       forgot_password: Forgot Password?
-      dont_have_an_account_yet: Sign up for a new account
+      dont_have_an_account_yet: Don't have an account yet
+      sign_up: Sign up
+      remember_me: Remember me
     update_time_zone:
       title: Set your time zone 
     become_tutor:
@@ -400,6 +428,8 @@ en:
     recorded_on: Recorded on %{date}
     minutes: min
     hours: h
+    successfully_updated: Recording is successfully updated
+    unable_to_update: Unable to update recording 
     table:
       name: Name
       thumbnails: Thumbnails
@@ -409,6 +439,7 @@ en:
       formats: Formats
       view: View
     visibility:
+      title: Visibility
       public: Public
       unlisted: Unlisted
   rename: Rename
@@ -487,6 +518,7 @@ en:
   approve: Approve
   refuse: Refuse
   change: Change
+  show_by: Show by
   unsubscribe: Unsubscribe
   time_zone: Time zone
   verify:
@@ -508,6 +540,7 @@ en:
     request_new_code: Request new code
     request_new_code_title: You can request new code across
     seconds: seconds
+    code_has_been_sent: Code has been successfully sent
     password_reset:
       title: Please confirm the password changing
   simple_calendar:
@@ -659,7 +692,10 @@ en:
     today: Today
     for_week: Week
     for_month: Month
+    list: List
+    calendar: Calendar
     no_meetings_today: You don't have meetings today
+    no_upcoming_meetings: There no upcoming meetings
     link: Meeting link
     meetings: Meetings
     upcoming: Upcoming meetings
@@ -678,6 +714,7 @@ en:
     create_meeting_error: Unable to create meeting
     update_meeting_success: Meeting has been successfully updated
     update_meeting_error: Unable to update meeting
+    destroy_meeting_error: Unable to delete meeting
     edit_meeting_title: Change meeting settings
     you_dont_have_access: You don't have access to this meeting
     notifications_were_successfully_sent: Notifications have been successfully sent
@@ -730,7 +767,7 @@ en:
     unpublish_article_error: Error
     published: Published
     publish: Publish
-    unpublish: Unpublish
+    unpublish: Unpublish  
   group:
     groups: Groups
     no_matched_groups: Groups aren't found 
@@ -745,13 +782,39 @@ en:
     destroy_group_success: Group has been successfully deleted
     destroy_group_error: Unable to delete a group
     destroy_confirm_text: Are you sure you want to delete this group?
+    search_groups: Search groups
+    details: Details
     name: Name
     description: Description
     main_settings: Settings
+  chat:
+    chat: Chat
+    direct_messages: Direct messages
+    conversation:
+      all_conversations: Conversations
+      create_conversation: Create conversation
+      create_conversation_success: Conversation was successfully created
+      create_conversation_error: Unable to create a conversation
+      update_conversation_success: Conversation was successfully updated 
+      update_conversation_error: Unable to update conversation
+      participants_list: Participants list
+      groups_list: Groups list
+      add_participants: Add participant
+      add_groups: Add groups
+      destroy_confirm_text: Are you sure you want to delete the conversation?
+      write_message: Write message
+      select_contact: Select contact
+      unable_to_create_message: Unable to create message 
+  notification:
+    notifications: Notifications
+    view_all_notifications: View all notifications
+    no_notification: There are no notifications    
   group_member:
     members: Members
     name: Name
     create_success: Members have been successfully added
+    destroy_success: Member was successfully deleted
+    destroy_error: Unable to delete 
     add_members: Add members
     delete_members: Delete members
     no_members: There are no members in the group
@@ -787,6 +850,11 @@ en:
     find_by_video_title_or_category: Find by video title or category name
     find_by_document_title_or_category: Find by document title or category name
     find_by_category_name: Find by category name
+  files: Files
+  employee:
+    employee: Employee
+    employee_information: Employee information
+    there_are_no_employees: There are no employees in company
   tutor:
     tutor: Trainer
     tutors: Trainers
@@ -800,7 +868,21 @@ en:
     no_tutors:
       title: Oops..There are no available trainers for now. 
       subtitle: Please, come back soon.
-    no_tutors_for_occupation: Oops..There are no available trainers in this occupation   
+    no_tutors_for_occupation: Oops..There are no available trainers in this occupation
+  contact: 
+    you_dont_have_any_contacts_yet: You don't have any contacts yet
+    there_are_no_contacts: There are no contacts
+    find_contacts_pupil_text: To add a tutor in the contacts list please go on the tutor page and click on the 'Subscribe' button
+    find_contacts_tutor_text: To add new contact click in the 'Invite user' button and put his phone number there 
+    contacts: Contacts
+    firstname: Firstname
+    middlename: Middlename
+    lastname: Lastname 
+    mobile_phone: Mobile phone
+    email: Email
+    contact_information: Contact Information 
+    search_contacts: Search contacts
+    destroy_confirm_text: Are you sure you want to delete %{name}?
   subscription:
     title: Subscribers
     menu_title: Subscriptions
@@ -828,8 +910,9 @@ en:
     create_success_message: You application has been successfully sent, we'll respond shortly
     email_subject: New trainer application
   invitation:
+    invitation: Invitation
     created_at: Date
-    invite_btn_title: Invite subscriber
+    invite_btn_title: Invite user
     title: Invite
     group: Group
     invite_help_text: Write a phone number
@@ -845,6 +928,8 @@ en:
     invalid_phone: Incorrect phone number
     user_is_already_invited: User has been already invited
     user_is_already_subscribed: This user is already subscribed to you
+    notification_text: "%{tutor_name} invited you to start collaboration."
+    notification_text_with_group: "%{tutor_name} invited you to join %{group_name} group."
     show:
       title: There is a new invitation from %{tutor_name}
       approve_title_html: To accept the invitation please %{login_url} or %{registration_url}
@@ -870,6 +955,10 @@ en:
     update_lesson_duration:
       error_message: Unable to update lesson duration   
   frontend:
+    top_menu:
+      contacts: Contacts
+      files: Files
+      meetings: Meetings
     trainers: Trainers
     categories: Categories
     header:

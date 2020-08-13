@@ -128,8 +128,8 @@ Rails.application.configure do
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
   
-  config.host = "beta-altfay.com"
-  config.base_url = "https://beta-altfay.com"
-  config.media_server_url = "https://media.altfay.com/"
-  config.media_server_upload_endpoint = "https://media.altfay.com/files/"
+  config.host = "altfay.online"
+  config.base_url = "https://altfay.online"
+  config.media_server_url = "https://mediabeta.altfay.com/"
+  config.media_server_upload_endpoint = "https://mediabeta.altfay.com/files/"
 end

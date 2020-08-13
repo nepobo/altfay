@@ -1,24 +1,10 @@
-<div class="table-responsive">
-  <table class="table table-hover table-outline table-vcenter card-table">
-    <thead>
-      <tr>
-        <th><%= t("group.name") %></th>
-        <th class="text-left"><%= t("group.description") %></th>
-        <th class="text-right"><i class="icon-settings"></i></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% if groups.empty? %>
-        <tr>
-          <td colspan="7" class="text-center h4 p-6 font-weight-normal">
-              <%= t("group.no_user_groups") %>
-          </td>
-        </tr>
-      <% else %>
-        <% groups.each do |group| %>
-            <%= render "group", group: group %>
-        <% end %>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+<% groups.each do |group| %>
+  <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
+  <div class="<%= container_class %>" data-groupid="<%= group.id %>">
+    <div class="media-body mg-l-10">
+      <h6 class="tx-13 mg-b-3">
+        <%= link_to group.name, dashboard_group_path(group) %>
+      </h6>
+    </div>
+  </div>
+<% end %>

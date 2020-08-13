@@ -26,7 +26,7 @@ class InviteUser
     
     invitation = @tutor.invitations.new(phone: @phone, 
                                         group_id: @group_id)
-    
+                                            
     if invitation.save && invitation.send_invitation
       true
     else   

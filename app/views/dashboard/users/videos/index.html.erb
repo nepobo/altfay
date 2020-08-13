@@ -1,75 +1,82 @@
-<% content_for :top_menu do %>
-    <li class="nav-item">
-      <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
-        <%= t("header.dropdown.videos.videos") %>
-      <% end %>
-    </li>
-    <li class="nav-item">
-      <%= active_link_to dashboard_video_categories_path, class: "nav-link" do %>
-        <%= t("header.dropdown.videos.categories") %>
-      <% end %>
-    </li>
-    <li class="nav-item">
-      <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
-        <%= t("header.dropdown.videos.subscription_videos") %>
-      <% end %>
-    </li>
+<% content_for :javascripts do %>
+  <%= javascript_include_tag "jquery-ui/widgets/sortable", defer: true  %>
+  <%= javascript_include_tag "dashboard_custom/sort", defer: true  %>
 <% end %>
 
-<div class="documents pb-5">
-  <div class="container-fluid pt-6">
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
 
-    <% filters_expanded = params[:video_category_id].present? %>
-    <%= form_tag dashboard_videos_path, method: :get, id: "videoFiltersForm" do %>
-      <div class="row filters-row">
-          <div class="col-md-6 col-sm-12">
-              <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                  <button class="btn btn-outline-secondary" type="button" data-toggle="collapse" href="#filtersForm" role="button" aria-expanded="<%= filters_expanded  %>" aria-controls="filtersForm">
-                    <i class="fa fa-chevron-up"></i>
-                    <i class="fa fa-chevron-down"></i>
-                    <%= t("filters") %>
-                  </button>
-                </div>
-                <%= text_field_tag :search, params[:search], class: "form-control", placeholder: t('quick_search') %> 
+<% content_for :body_class, "app-filemgr" %>  
+
+<% content_for :left_sidebar_header do %>
+  <h6><%= t("files") %></h6>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/shared/files_menu" %>
+<% end %>
+
+<%= content_for :content_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
+  </div>
+  <div class="d-none d-sm-block">
+    <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters', class: "form-inline" do %>
+      <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
+      <%= label_tag :per_page, t("show_by"), class: "ml-3 mr-1" %>
+      <%= select_tag :per_page, options_for_select([12, 24, 48, 96], params[:per_page]), class: "form-control", style: "width: 70px;" %>
+      <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" if params[:video_category_id].present? %>   
+    <% end %>
+  </div>
+  <nav class="nav d-sm-none d-flex mg-l-auto">
+    <a class="nav-link" data-toggle="collapse" href="#filtersForm" role="button" aria-controls="filtersForm"><i data-feather="filter"></i></a>
+  </nav>
+<% end %>
+
+<% content_for :content_body do %>
+  <% filters_expanded = params[:video_category_id].present? %>
+  <div class="<%= filters_expanded  ? 'd-visible d-sm-none row collapse show' : 'd-visible d-sm-none row collapse' %>" id="filtersForm">
+    <div class="col-sm-12 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <div>
+            <%= form_tag dashboard_videos_path, method: :get, id: 'pupilVideoFilters' do %>
+              <div class="form-group">
+                <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
               </div>
-          </div>
-        
-          <div class="col-md-3 col-sm-6 col-3 ">
-            <%= select_tag :per_page, options_for_select([12, 24, 48, 96], params[:per_page]), class: "form-control", style: "width: 70px;" %>
-          </div>
-        
-          <div class="col-md-3 col-sm-6 col-9 text-right">
-            <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary" %>
-          </div>
-        
-          <div class="col-sm-12">
-            <div class="<%= filters_expanded  ? 'collapse show' : 'collapse' %>" id="filtersForm">
-              <div class="card card-body">
-                <div class="row">
-                  <div class="col-sm-6">
-                    <div class="form-group">
-                      <%= label_tag t("video.category"), nil, class: "form-label" %>
-                      <%= select_tag :video_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:video_category_id]), include_blank: t("video_category.all_categories"), class: "form-control custom-select" %>
-                    </div>
-                  </div>
-                  <div class="col-md-12">
-                    <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn-default btn" %>
-                  </div>  
-                </div>      
+              <div class="form-group">
+                <%= label_tag :per_page, t("show_by"), class: "mr-1 d-inline-block" %>
+                <%= select_tag :per_page, options_for_select([12, 24, 48, 96], params[:per_page]), class: "form-control d-inline-block", style: "width: 70px;" %>
               </div>
-            </div>
-          </div> 
-    
-      </div>
-    <% end %> 
-    
-    <br/>   
-    <div class="row">
-      <div class="col-12" id="videos">
-        <%= render "list", videos: @videos %>
+              <%= link_to t("reset_filters"), dashboard_videos_path, class: "btn btn-white" %>   
+            <% end %>
+          </div>
+        </div>
       </div>
     </div>
-    
+  </div>  
+  
+  <div class="row">
+    <div class="col-12" id="videos">
+      <%= render "list", videos: @videos %>
+    </div>
   </div>
-</div>
+<% end %>
+
+<% content_for :right_sidebar do %>
+  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("video.videos") %></h5>
+
+  <hr class="mg-y-20">
+
+  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
+  <nav class="nav flex-column contact-content-nav mg-b-25">
+    <%= link_to new_dashboard_video_path, class: "nav-link", data: { modal: true } do %>
+      <i data-feather="plus"></i> <%= t("video.new_video_title") %>
+    <% end %>
+    <%= link_to dashboard_video_categories_path, class: "nav-link", data: { modal: true } do %>
+      <i data-feather="list"></i> <span><%= t("video_category.video_categories") %></span>
+    <% end %>
+  </nav> 
+<% end %>

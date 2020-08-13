@@ -1,12 +1,14 @@
 class Dashboard::Users::PupilVideosController < DashboardController
   before_action :find_video, only: :show
-  breadcrumb I18n.t("video.videos"), :dashboard_pupil_videos_path, except: :index
   
+  respond_to :html, :json
+    
   def index
     base_scope = User::Video.accessible_for(current_user)
     base_scope = base_scope.find_by_tutor(params[:tutor_id]) if params[:tutor_id].present? 
     base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
+    per_page = params[:per_page].present? ? params[:per_page].to_i : 12
     @tutors = current_user.tutors
     @category = User::VideoCategory.find_by_id params[:video_category_id]
     @categories = [] 
@@ -15,7 +17,7 @@ class Dashboard::Users::PupilVideosController < DashboardController
     @videos = if @category.present? 
       base_scope.ordered
     else 
-      base_scope.ordered.page(params[:page]).per(12) 
+      base_scope.ordered.page(params[:page]).per(per_page) 
     end 
   end
   
@@ -27,13 +29,14 @@ class Dashboard::Users::PupilVideosController < DashboardController
       @video_title = @video.title
       @url = @video.url
     end
-    @related_videos = @video.related_videos
+    respond_modal_with @video
   end  
   
   private
   
     def find_video
-      @video = User::Video.accessible_for(current_user).find params[:id]
+      @video = User::Video.find params[:id] 
+      #User::Video.accessible_for(current_user).find params[:id]
       @time_stamp = @video.time_stamps.find_by_id params[:ts] if params.key?(:ts)
     end  
 end

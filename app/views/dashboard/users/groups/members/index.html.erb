@@ -1,29 +1,30 @@
-<%# breadcrumb  t("group_member.members"), dashboard_group_members_path(@group) %>
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar" data-url="<%= dashboard_groups_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+  <%= link_to  new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
+  <% end %>
+<% end %>
 
-<% content_for :top_menu do %>
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/users/groups/list", groups: @groups %>
+<% end %>  
+
+<% content_for :content_header do %>
   <%= render "dashboard/users/groups/menu", group: @group %>
 <% end %>
 
-<div class="pb-5">
-  <div class="container-fluid pt-6">
-    <%= render "dashboard/shared/components/subtitle", subtitle: @group.name, search: true %>
-    
-    <div class="row">
-      <div class="col-sm-12 text-right mb-3">
-        <%= link_to t("group_member.add_members"), "#", class: "btn btn-sm btn-secondary", data: {toggle: "modal", target: "#addMembersModal"} %>
-        <%= link_to t("group_member.import_members"), "#", class: "btn btn-sm btn-secondary", data: {toggle: "modal", target: "#importMembersModal"} %>
-        <%= link_to t("group_member.delete_members"), "#", class: "btn btn-sm btn-danger", id: "deleteGroupContentBtn" %>
-      </div>  
-    </div>
-    
-    <div class="row">
-      <div class="col-12">
-        <div id="groupMembers">
-          <%= render "list", members: @members, group: @group %> 
-        </div>
-      </div>
-    </div>
-    <%= render "add_members_modal" %>
-    <%= render "import_members_modal" %>
-  </div>
-</div>
+<% content_for :content_body do %>
+  <%= render "list", members: @members, group: @group %>
+<% end %>
+
+<% content_for :right_sidebar do %>
+  <%= render "actions", group: @group %>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "add_members_modal" %>
+  <%= render "import_members_modal" %>
+<% end %>  

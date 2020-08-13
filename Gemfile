@@ -37,6 +37,11 @@ gem 'jquery-ui-rails'
 # Turbolinks makes navigating your web application faster. Read more: https://github.com/turbolinks/turbolinks
 gem 'turbolinks', '~> 5'
 
+# Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
+# to manage application-like JavaScript in Rails.
+gem 'webpacker', '~> 4.x'
+gem 'js-routes'
+
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.5'
 
@@ -47,6 +52,8 @@ gem 'redis', '~> 4.0'
 gem 'bcrypt', '~> 3.1.7'
 
 gem 'active_link_to'
+
+gem 'active_model_serializers'
 
 # Authentication.
 gem 'omniauth'
@@ -71,6 +78,7 @@ gem 'bootstrap4-datetime-picker-rails'
 gem 'recurring_select'
 gem 'loaf'
 gem 'filesize', '~> 0.2.0'
+gem 'responders'
 
 gem 'browser-timezone-rails'
 
@@ -146,8 +154,6 @@ group :test do
   gem 'action-cable-testing'
   gem 'rails-controller-testing'
   gem 'shoulda-matchers', '~> 3.1'
-  gem 'faker'
-  gem "factory_bot_rails"
   gem 'webmock'
   # Ruby linting.
   gem 'rubocop'
@@ -161,12 +167,21 @@ group :development do
   gem "binding_of_caller"
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
+  gem 'foreman'
   gem 'spring-watcher-listen', '~> 2.0.0'
   gem 'capistrano', "~> 3.11", require: false
   gem 'capistrano-rails', require: false
   gem 'capistrano-rbenv', require: false
   gem 'capistrano-bundler', require: false
   gem 'capistrano3-puma',   require: false
+  gem 'capistrano-yarn', require: false
+  gem 'capistrano-nvm', require: false
+end
+
+group :development, :test do
+  gem 'faker'
+  gem 'factory_bot_rails'
+  gem 'pry-rails'
 end
 
 gem 'remote_syslog_logger'

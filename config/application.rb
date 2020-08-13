@@ -27,7 +27,7 @@ module Fay
     config.i18n.available_locales.each do |locale|
       config.i18n.fallbacks[locale] = [locale, :ru]
     end
-    
+
     config.to_prepare do
       ActionView::Base.field_error_proc = proc do |html_tag|
         html_tag.html_safe
@@ -76,7 +76,7 @@ module Fay
 
     # Determine if app should enable email verification
     config.enable_email_verification = (ENV['ALLOW_MAIL_NOTIFICATIONS'] == "true")
-    
+
     config.enable_sms_verification = (ENV['ALLOW_SMS_NOTIFICATIONS'] == "true")
 
     # Determine if app should allow non-omniauth signup/login.
@@ -99,7 +99,19 @@ module Fay
 
     # The maximum number of rooms included in one bbbapi call
     config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 25 : ENV['PAGINATION_NUMBER'].to_i
-    
+
     config.assets.paths << Rails.root.join("app", "assets", "fonts")
+
+    config.generators do |g|
+      g.test_framework :rspec,
+        fixtures: true,
+        view_specs: false,
+        helper_specs: false,
+        routing_specs: false,
+        controller_specs: false,
+        request_specs: true
+
+      g.fixture_replacement :factory_bot, dir: 'spec/factories/'
+    end
   end
 end

@@ -104,6 +104,11 @@ GEM
     active_link_to (1.0.5)
       actionpack
       addressable
+    active_model_serializers (0.10.10)
+      actionpack (>= 4.1, < 6.1)
+      activemodel (>= 4.1, < 6.1)
+      case_transform (>= 0.2)
+      jsonapi-renderer (>= 0.1.1.beta1, < 0.3)
     activeadmin (2.1.0)
       arbre (~> 1.2, >= 1.2.1)
       formtastic (~> 3.1)
@@ -191,12 +196,16 @@ GEM
       sshkit (>= 1.9.0)
     capistrano-bundler (1.5.0)
       capistrano (~> 3.1)
+    capistrano-nvm (0.0.7)
+      capistrano (~> 3.1)
     capistrano-rails (1.4.0)
       capistrano (~> 3.1)
       capistrano-bundler (~> 1.1)
     capistrano-rbenv (2.1.4)
       capistrano (~> 3.1)
       sshkit (~> 1.3)
+    capistrano-yarn (2.0.2)
+      capistrano (~> 3.0)
     capistrano3-puma (3.1.1)
       capistrano (~> 3.7)
       capistrano-bundler
@@ -212,6 +221,8 @@ GEM
       activemodel (>= 4.0.0)
       activesupport (>= 4.0.0)
       mime-types (>= 1.16)
+    case_transform (0.2)
+      activesupport
     caxlsx (3.0.0)
       htmlentities (~> 4.3, >= 4.3.4)
       mimemagic (~> 0.3)
@@ -301,6 +312,7 @@ GEM
       railties (>= 3.2, < 6.1)
     font-awesome-sass (4.7.0)
       sass (>= 3.2)
+    foreman (0.87.1)
     formatador (0.2.5)
     formtastic (3.1.5)
       actionpack (>= 3.2.13)
@@ -343,9 +355,13 @@ GEM
       thor (>= 0.14, < 2.0)
     jquery-ui-rails (5.0.5)
       railties (>= 3.2.16)
+    js-routes (1.4.9)
+      railties (>= 4)
+      sprockets-rails
     js_cookie_rails (2.2.0)
       railties (>= 3.1)
     json (2.2.0)
+    jsonapi-renderer (0.2.2)
     jwt (2.2.1)
     kaminari (1.1.1)
       activesupport (>= 4.1.0)
@@ -444,12 +460,19 @@ GEM
     pg (0.21.0)
     phonelib (0.6.36)
     popper_js (1.14.5)
+    pry (0.12.2)
+      coderay (~> 1.1.0)
+      method_source (~> 0.9.0)
+    pry-rails (0.3.9)
+      pry (>= 0.10.4)
     public_suffix (3.1.0)
     puma (3.12.1)
     pundit (2.0.0)
       activesupport (>= 3.0.0)
     pyu-ruby-sasl (0.0.3.3)
-    rack (2.2.2)
+    rack (2.0.7)
+    rack-proxy (0.6.5)
+      rack
     rack-test (1.1.0)
       rack (>= 1.0, < 3)
     rails (5.1.7)
@@ -692,6 +715,10 @@ GEM
       addressable (>= 2.3.6)
       crack (>= 0.3.2)
       hashdiff (>= 0.4.0, < 2.0.0)
+    webpacker (4.2.2)
+      activesupport (>= 4.2)
+      rack-proxy (>= 0.6.1)
+      railties (>= 4.2)
     websocket-driver (0.6.5)
       websocket-extensions (>= 0.1.0)
     websocket-extensions (0.1.4)
@@ -707,6 +734,7 @@ PLATFORMS
 DEPENDENCIES
   action-cable-testing
   active_link_to
+  active_model_serializers
   activeadmin
   activeadmin-globalize!
   ancestry
@@ -723,8 +751,10 @@ DEPENDENCIES
   byebug
   capistrano (~> 3.11)
   capistrano-bundler
+  capistrano-nvm
   capistrano-rails
   capistrano-rbenv
+  capistrano-yarn
   capistrano3-puma
   capybara (~> 2.13)
   carrierwave
@@ -739,6 +769,7 @@ DEPENDENCIES
   filesize (~> 0.2.0)
   filters_spam (~> 0.4)
   font-awesome-rails
+  foreman
   friendly_id (~> 5.2.4)
   friendly_id-globalize
   globalize (~> 5.1.0)
@@ -747,6 +778,7 @@ DEPENDENCIES
   jbuilder (~> 2.5)
   jquery-rails
   jquery-ui-rails
+  js-routes
   letter_opener
   listen (>= 3.0.5, < 3.2)
   loaf
@@ -760,6 +792,7 @@ DEPENDENCIES
   omniauth-twitter
   pg (~> 0.18)
   phonelib
+  pry-rails
   puma (~> 3.7)
   pundit
   rails (~> 5.1.6)
@@ -777,6 +810,7 @@ DEPENDENCIES
   refinerycms-page-images (~> 4.0.0)!
   refinerycms-wymeditor (~> 2.0, >= 2.0.0)!
   remote_syslog_logger
+  responders
   rolify
   rollbar
   rspec-rails (~> 3.7)
@@ -796,6 +830,7 @@ DEPENDENCIES
   uglifier (>= 1.3.0)
   web-console (>= 3.3.0)
   webmock
+  webpacker (~> 4.x)
 
 BUNDLED WITH
    2.0.1

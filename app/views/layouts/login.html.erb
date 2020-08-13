@@ -17,7 +17,8 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
 
     <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload', 'defer': true %>
+    <%= yield :javascripts %>
     
     <script type="text/javascript">
       // Rail-ish function to translate a string, according to the Rails locales
@@ -42,22 +43,19 @@
     <%= render "/shared/yandex_metrics" %>
   </head>
 
-  <body class="app-background login" 
+  <body class="login" 
         data-controller="<%= params[:controller] %>" 
         data-action="<%= params[:action] %>" 
         data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
   >
-    <%= render "dashboard/shared/login_header" %>
 
-    <div class="wrapper">
-      
+    <div class="layout">
+            
       <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
 
       <%= yield %>
 
     </div>
 
-    <%= render "dashboard/shared/footer" %>
-    <%= yield :footer_javascripts %>
   </body>
 </html>

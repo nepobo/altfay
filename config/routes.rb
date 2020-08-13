@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'subdomain_route'
 
 Rails.application.routes.draw do
@@ -39,7 +40,7 @@ Rails.application.routes.draw do
       match '/terms', to: 'users#terms', via: [:get, :post]
 
       # Password reset resources.
-      resources :password_resets, only: [:new, :create, :edit, :update] do 
+      resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
         post :verify, as: :verify, on: :member
       end  
 
@@ -99,9 +100,39 @@ Rails.application.routes.draw do
             delete :unsubscribe
           end
         end
+        resources :contacts
+        resources :files, only: :index 
+        resources :conversations do
+          collection do 
+            get :select_contact
+            post :create_direct_conversation
+          end   
+          scope module: 'conversations' do 
+            resources :participants, only: :destroy do 
+              collection do 
+                get  :candidates
+                post :bulk_create
+              end  
+            end
+            resources :groups, only: :destroy do 
+              collection do 
+                get  :candidates
+                post :bulk_create
+              end  
+            end
+            resources :message_attachments do 
+              collection do 
+                get :videos
+                get :documents
+                post :add_documents
+                post :add_videos
+              end  
+            end  
+          end  
+        end  
         resources :groups do 
           scope module: 'groups' do
-            resources :members, only: :index do 
+            resources :members, only: [:index, :destroy] do 
               collection do 
                 post :bulk_create
                 post :bulk_destroy
@@ -114,6 +145,10 @@ Rails.application.routes.draw do
                 get  :show_categories_list
                 post :bulk_create
                 post :bulk_destroy
+              end
+              member do 
+                delete :destroy_document
+                delete :destroy_document_category
               end  
             end
             resources :videos, only: :index do 
@@ -122,16 +157,21 @@ Rails.application.routes.draw do
                 get  :show_categories_list
                 post :bulk_create
                 post :bulk_destroy
-              end  
+              end
+              member do 
+                delete :destroy_video
+                delete :destroy_video_category
+              end
             end
           end  
-        end  
+        end
+        resources :notifications, only: :show  
       end
       
       resources :companies do 
         scope module: 'companies' do
-          resources :subscriptions, only: [:index, :destroy, :create]
-          resources :employees, only: [:index]
+          resources :subscriptions, only: [:index, :destroy, :create, :show]
+          resources :employees, only: [:index, :show]
         end  
       end  
       
@@ -173,17 +213,19 @@ Rails.application.routes.draw do
           get 'logout'
           post 'notify', as: :notify
           get 'export_attendees', as: :export_attendees
+          get 'details', as: :details
         end
       end 
           
       get '/recordings', to: 'recordings#index', as: :recordings
-      
+        
       post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
           
       # Recording operations routes
       scope '/:meetingID' do
         # Manage recordings
         scope '/:record_id' do
+          get '/', to: 'recordings#edit', as: :edit_recording
           post '/', to: 'recordings#update_recording', as: :update_recording
           delete '/', to: 'recordings#delete_recording', as: :delete_recording
         end
@@ -191,6 +233,23 @@ Rails.application.routes.draw do
           
       root to: 'main#index', as: :root
     end
+  end
+  
+  namespace :api, :defaults => {:format => :json} do
+     namespace :v1 do
+       resources :videos do
+         member do 
+           post :update_transcoding_status
+         end 
+       end
+       resources :documents do
+         member do 
+           post :update_status
+         end 
+       end
+       resources :notifications
+       resources :conversation_messages, only: :index
+     end
   end
   
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
@@ -212,20 +271,5 @@ Rails.application.routes.draw do
       #get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
     end  
   end 
-  
-  namespace :api, :defaults => {:format => :json} do
-     namespace :v1 do
-       resources :videos do
-         member do 
-           post :update_transcoding_status
-         end 
-       end
-       resources :documents do
-         member do 
-           post :update_status
-         end 
-       end
-     end
-  end
-      
+        
 end

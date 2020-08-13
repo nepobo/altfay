@@ -25,7 +25,7 @@ class User < ApplicationRecord
   has_many :videos, class_name: "User::Video", dependent: :destroy
   has_many :articles, class_name: "User::Article", dependent: :destroy
   has_many :pupil_subscriptions, class_name: "Subscription",
-                                 foreign_key: :tutor_id, 
+                                 foreign_key: :tutor_id,
                                  dependent: :destroy
   has_many :pupils, through: :pupil_subscriptions
   has_many :tutor_subscriptions, class_name: "Subscription", dependent: :destroy
@@ -40,13 +40,27 @@ class User < ApplicationRecord
   has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy
   has_many :document_categories, class_name: "User::DocumentCategory", dependent: :destroy
   has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
+
+  has_many :conversation_participants,
+    class_name: 'Chat::ConversationParticipant',
+    foreign_key: :user_id,
+    dependent: :nullify
+
+  has_many :conversations, through: :conversation_participants
+  has_many :messages, class_name: 'Chat::Message', dependent: :nullify
+
   has_many :groups, class_name: "User::Group", dependent: :destroy
   has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
   has_many :tutor_groups, through: :group_memberships, source: :group
-  has_many :potential_tutors, dependent: :destroy                            
+
+  has_many :potential_tutors, dependent: :destroy
+  has_many :notifications, dependent: :destroy                        
+
   has_and_belongs_to_many :occupations
+
   belongs_to :default_meeting, class_name: 'Meeting', foreign_key: :meeting_id, required: false
   belongs_to :main_tutor, class_name: 'User', foreign_key: :main_tutor_id, required: false
+
   belongs_to :company, required: false
   
   after_create :set_phone_e164
@@ -68,14 +82,15 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
-                               
-  accepts_nested_attributes_for :profile, allow_destroy: false                             
-                               
+
+  accepts_nested_attributes_for :profile, allow_destroy: false
+
   scope :ordered, -> { order(:first_name, :last_name) }
   scope :search_by_full_name, 
     -> (query) { where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?", "%#{query.try(:downcase)}%") }           
   scope :members_of_groups, -> (group_ids) { joins(:tutor_groups).where("user_groups.id IN (?)", group_ids) }
   scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
+  scope :exclude_user, -> (user) { where.not(id: user&.id) }  
                                
   mount_uploader :avatar, AvatarUploader                             
 
@@ -84,7 +99,7 @@ class User < ApplicationRecord
   
   alias_method :user_videos, :videos
 
-  class << self    
+  class << self
     def find_by_phone_number(phone_number)
       cphone = Phonelib.parse(phone_number)
       return nil unless cphone.valid?
@@ -105,7 +120,7 @@ class User < ApplicationRecord
     User.joins(:group_memberships)
         .where(user_group_members: {group_id: groups.pluck(:id)})
   end
-  
+
   def attended_meetings
     meeting_attendees.map(&:meeting).uniq
   end  
@@ -146,23 +161,28 @@ class User < ApplicationRecord
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))          
      .ordered
-     .uniq
+     .distinct
   end  
   
   def accessible_meetings
     return company_meetings if company_admin? && interface_admin?
-    meetings + subscription_meetings       
-  end  
+    Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
+  end
   
+  def contacts
+    contact_ids = [tutors.pluck(:id) + pupils.pluck(:id)].flatten.uniq
+    User.where(id: contact_ids).ordered
+  end
+    
   def admin? 
     has_role? :admin
   end
-  
-  def tutor? 
+
+  def tutor?
     has_role? :tutor
   end
-  
-  def pupil? 
+
+  def pupil?
     has_role? :pupil
   end
   
@@ -178,7 +198,7 @@ class User < ApplicationRecord
   def name
     self.first_name
   end
-  
+
   def full_name
     fname = [self.first_name, self.last_name].join(' ')
     return fname unless I18n.locale == :en
@@ -196,10 +216,10 @@ class User < ApplicationRecord
     rec_list.each { |rec| rec[:isAdmin] = true }
     rec_list
   end
-  
+
   def recordings
     get_recordings(attended_meetings, true)
-  end  
+  end
 
   def all_recordings
     (authored_recordings + recordings).sort_by { |rec| rec[:endTime] }.reverse
@@ -216,7 +236,7 @@ class User < ApplicationRecord
     return true unless Rails.configuration.enable_sms_verification
     phone_verified
   end
-  
+
   def send_activation_email(url)
     UserMailer.verify_email(self, url).deliver
   end
@@ -280,7 +300,7 @@ class User < ApplicationRecord
   def self.new_token
     SecureRandom.urlsafe_base64
   end
-    
+
   def allowed_to_send_new_pin_for_action?(action)
     return true unless pins.any?
     last_pin = pins.where(action_type: action).last
@@ -288,13 +308,13 @@ class User < ApplicationRecord
     return true if last_pin.created_at <= Time.now - User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES.minutes
     false
   end
-  
+
   def save_password(opts)
     self.password = opts[:password]
     self.password_confirmation = opts[:password_confirmation]
     save(validate: false)
-  end  
-  
+  end
+
   def add_subscriber(user)
     return unless user.present?
     return unless tutor?
@@ -302,28 +322,34 @@ class User < ApplicationRecord
     return if has_subscriber?(user)
     pupil_subscriptions.create(user_id: user.id)
   end
-  
+
   def has_subscriber?(user)
     return false unless user.present?
     pupil_subscriptions.find_by_user_id(user.id).present?
-  end  
-  
+  end
+
   def approve_invitation(invitation)
     return unless invitation
     invitation.tutor.add_subscriber(self)
-    invitation.group.add_members([self.id]) if invitation.group.present?  
+    invitation.group.add_members([self.id]) if invitation.group.present?
+    invitation.notification&.destroy
     invitation.destroy
   end
-  
+
+  def chat
+    @chat ||= Chat::Base.new(user: self)
+  end
+
   def refuse_invitation(invitation)
+    invitation.notification&.destroy
     invitation.destroy
   end
-  
+
   def show_become_tutor_link?
     return false if tutor?
     PotentialTutor.find_by_user_id(self.id).blank?
   end
-  
+
   def create_personal_page
     return true if page.present?
     subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english).gsub("'", "").gsub("#", "")
@@ -333,7 +359,7 @@ class User < ApplicationRecord
     personal_page = build_page(subdomain: subdomain)
     personal_page.save
   end
-  
+
   def create_tutor_profile
     return true if profile.present?
     create_profile
@@ -341,15 +367,27 @@ class User < ApplicationRecord
   
   def update_language(language)
     update_attributes(language: language) if I18n.available_locales.map(&:to_s).include?(language)
+  end
+  
+  def document_file_size_limit
+    tutor? ? profile.document_size_limit : 0.1 # 100 MB for pupils
+  end
+  
+  def online!
+    update_attributes(online: true)
+  end
+  
+  def offline!
+    update_attributes(online: false)
   end  
    
   private
-  
+
     def sanitize_phone
       return unless phone
       self.phone.gsub!(/\s+/, "")
     end
-  
+
     def set_phone_e164
       cphone = Phonelib.parse(self.phone)
       update_attributes(phone_e164: cphone.e164, phone_verified: false)
@@ -362,7 +400,7 @@ class User < ApplicationRecord
       save
       token
     end
-  
+
     def phone_uniqueness
       cphone = Phonelib.parse(self.phone)
       return unless cphone.valid?
@@ -370,17 +408,17 @@ class User < ApplicationRecord
       users_scope = users_scope.where.not(id: self.id) unless new_record?
       errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
     end
-    
+
     def get_recordings(meetings, only_public=false)
       pag_num = Rails.configuration.pagination_number
 
       meeting_list  = meetings
       return [] if meeting_list.empty?
-      
+
       pag_loops = meeting_list.length / pag_num - 1
 
       res = { recordings: [] }
-      
+
       (0..pag_loops).each do |i|
         pag_meetings = meeting_list[pag_num * i, pag_num]
 

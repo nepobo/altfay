@@ -18,13 +18,25 @@ set :deploy_via, :remote_cache
 set :keep_releases, 5
 
 set :linked_files, %w(.env config/database.yml)
-set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle public/uploads public/system)
+set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle 
+                     public/uploads public/system)
+                     
+#node_modules client/node_modules                     
 
 # ----- RBENV ----------
 set :rbenv_type, :user
 set :rbenv_ruby, '2.5.1'
 set :rbenv_prefix, "RBENV_ROOT=#{fetch(:rbenv_path)} RBENV_VERSION=#{fetch(:rbenv_ruby)} #{fetch(:rbenv_path)}/bin/rbenv exec"
 set :rbenv_roles, :all
+
+set :nvm_type, :user # or :system, depends on your nvm setup
+set :nvm_node, 'v12.14.1'
+set :nvm_map_bins, %w{node npm yarn}
+
+set :yarn_target_path, -> { release_path } #
+set :yarn_flags, '--silent --no-progress'    # default
+set :yarn_roles, :all                                     # default
+set :yarn_env_variables, {}
 
 namespace :deploy do
   desc 'Initial Deploy'
@@ -42,7 +54,7 @@ namespace :deploy do
     end
   end
 
-  after  :finishing,    :compile_assets
+  #after  :finishing,    :compile_assets
   after  :finishing,    :cleanup
   after  :finishing,    :restart
 end

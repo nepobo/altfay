@@ -36,7 +36,11 @@ ru:
         recurring: Расписание
       group: 
         name: Название
-        description: Описание  
+        description: Описание
+      password_reset:
+        phone: Номер телефона
+      conversation:
+        name: Название     
     label:
       document:
         title: Название
@@ -77,7 +81,9 @@ ru:
         send_email: Отправлять уведомления о любых изменениях участникам 
       group: 
         name: Название
-        description: Описание  
+        description: Описание 
+      conversation:
+        name: Название   
   activemodel:
     attributes:
       registration:
@@ -136,7 +142,9 @@ ru:
         participant_ids: Участники
       group: 
         name: Название
-        description: Описание  
+        description: Описание
+      conversation:
+        name: Name    
   views:
     pagination:
       first: "&laquo; First"
@@ -186,6 +194,8 @@ ru:
   phone: Телефон
   enter_your_name: Введите Ваше имя!
   code: Код
+  my_files: Мои файлы
+  shared_files: Со мной поделились
   occupations: Направления
   errors:
     internal:
@@ -219,7 +229,8 @@ ru:
   footer:
     powered_by: "Работает на %{href}."
   forgot_password:
-    subtitle: Забыли пароль
+    title: Забыли пароль
+    subtitle: Введите ваш номер телефона
     email: Email
     submit: Отправить
   dashboard:
@@ -275,6 +286,9 @@ ru:
   invalid_login_method: Не удалось войти из-за несоответствия аккаунта. Вам необходимо выполнить вход с использованием omniauth.
   invite_message: "Для приглашения на встречу отправьте следующую ссылку:"
   javascript:
+    edit: Изменить
+    delete: Удалить
+    search: Поиск
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -286,9 +300,23 @@ ru:
         file_size_is_too_large: Недопустимый размер файла. Максимальный размер 
         upload_error: Ошибка при загрузке файла
         do_you_want_to_continue: Вы хотите продолжить?
+    notification:
+      notifications: Уведомления
+      view_all_notifications: Смотреть все уведомления
+      no_notification: Нет новых уведомлений    
     group_content:
       error:
-        select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить  
+        select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить 
+    chat:
+      conversation:
+        participants_list: Список участников
+        add_participants: Добавить участников
+        destroy_confirm_text: Вы действительно хотите удалить беседу?
+        write_message: Написать сообщение
+        groups_list: Cписок групп
+        add_file: Отправить файл
+        send: Отправить
+        write_message: Сообщение 
   landing:
     about: "%{href} это простой внешний интерфейс для Вашего сервера вебконференций с открытым кодом BigBlueButton. Вы можете создавать собственные комнаты для встреч или присоединяться к комнатам созданным другими пользователями используя короткую и удобную ссылку."
     welcome: Добро пожаловать в Altfay
@@ -360,7 +388,9 @@ ru:
       or: или
       with: "Зарегистрироваться используя %{provider}"
       forgot_password: "Забыли пароль?"
-      dont_have_an_account_yet: Ещё не зарегистрировались?
+      dont_have_an_account_yet: Ещё нет аккаунта?
+      sign_up: Регистрация
+      remember_me: Запомнить меня
     update_time_zone:
       title: Укажите ваш часовой пояс 
     become_tutor:
@@ -404,6 +434,8 @@ ru:
     recorded_on: "Записано %{date}"
     minutes: мин.
     hours: час.
+    successfully_updated: Запись успешно изменена
+    unable_to_update: Невозможно изменить запись
     table:
       name: Наименование
       thumbnails: Миниатюры
@@ -413,6 +445,7 @@ ru:
       formats: Форматы
       view: Смотреть
     visibility:
+      title: Видимость
       public: Общедоступно
       unlisted: Не показывать в списке
   rename: Переименовать
@@ -491,6 +524,7 @@ ru:
   approve: Принять
   refuse: Отклонить
   change: Изменить
+  show_by: Показать по
   unsubscribe: Удалить подписку
   time_zone: Часовой пояс
   verify:
@@ -512,6 +546,7 @@ ru:
     request_new_code: Запросить новый код
     request_new_code_title: Вы можете запросить новый код по истечении 
     seconds: секунд
+    code_has_been_sent:  Код был успешно отправлен
     password_reset:
       title: Подтвердите смену пароля
   simple_calendar:
@@ -559,7 +594,7 @@ ru:
     subscription_documents: Документы по подпискам
     no_matched_documents: Не удалось найти документы
     no_user_documents: Документы не найдены
-    new_document_title: Создать документ
+    new_document_title: Добавить документ
     edit_document_title: Изменить документ
     create_document_success: Документ успешно создан
     create_document_error: При создании документа произошла ошибка
@@ -663,7 +698,10 @@ ru:
     today: Сегодня
     for_week: Неделя
     for_month: Месяц
+    list: Список
+    calendar: Календарь
     no_meetings_today: У вас нет конференций сегодня
+    no_upcoming_meetings: У вас нет предстоящих конференций
     link: Ссылка на конференцию
     meetings: Конференции
     upcoming: Предстоящие конференции
@@ -676,12 +714,13 @@ ru:
     id: Идентификатор конференции
     notify_users: Отправить уведомления участникам
     no_meetings_found: Конференции не найдены
-    new_meeting_title: Запланировать новую конференцию
+    new_meeting_title:  Новая конференция
     destroy_confirm_text: Вы действитльно хотите удалить конференцию?
     create_meeting_success: Конференция успешно создана
     create_meeting_error: Проблемы при создании конференции
     update_meeting_success: Конференция успешно изменена
     update_meeting_error: При изменении конференции произошла ошибка
+    destroy_meeting_error: При удалении конференции произошла ошибка
     edit_meeting_title: Изменить настройки конференции
     you_dont_have_access: Конференция не доступна
     notifications_were_successfully_sent: Уведомления были успешно отправлены
@@ -749,13 +788,39 @@ ru:
     destroy_group_success: Группа успешно удалена
     destroy_group_error: При удалении группы произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить группу?
+    search_groups: Поиск
+    details: Детали
     name: Название
     description: Описание
     main_settings: Параметры
+  chat:
+    chat: Чат
+    direct_messages: Прямые сообщения
+    conversation:
+      all_conversations: Беседы
+      create_conversation: Создать беседу
+      create_conversation_success: Беседа успешно создана
+      create_conversation_error: При создании беседы произошла ошибка
+      update_conversation_success: Беседа была успешно изменена
+      update_conversation_error: При изменении беседы произошла ошибка
+      participants_list: Список участников
+      groups_list: Список групп
+      add_participants: Добавить участников
+      add_groups: Добавить группы
+      destroy_confirm_text: Вы действительно хотите удалить беседу?
+      write_message: Написать сообщение
+      select_contact: Выберите контакт
+      unable_to_create_message: Невозможно создать сообщение
+  notification:
+    notifications: Уведомления
+    view_all_notifications: Смотреть все уведомления
+    no_notification: Нет новых уведомлений
   group_member:
     members: Участники
     name: Имя
     create_success: Участники успешно добавлены
+    destroy_success: Участник успешно удалён
+    destroy_error: Невозможно удалить
     add_members: Добавить участников
     delete_members: Удалить
     no_members: В данной группе ещё нет участников
@@ -791,6 +856,11 @@ ru:
     find_by_video_title_or_category: Найти по названию видео или категории
     find_by_document_title_or_category: Найти по названию документа или категории
     find_by_category_name: Поиск по названию категории
+  files: Файлы
+  employee:
+    employee: Сотрудник
+    employee_information: Информация о сотруднике
+    there_are_no_employees: В компании ещё нет сотрудников
   tutor:
     tutor: Тренер
     tutors: Тренеры
@@ -804,7 +874,21 @@ ru:
     no_tutors:
       title: К сожалению, тренеры не найдены 
       subtitle: ""
-    no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены 
+    no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены
+  contact: 
+    you_dont_have_any_contacts_yet: У вас ещё нет контактов
+    there_are_no_contacts: Контакты не найдены
+    find_contacts_pupil_text: Для добавления тренера в контакты перейдите на страницу нужного вам тренера и нажмите на кнопку 'Подписаться'
+    find_contacts_tutor_text: Чтобы добавить новый контакт нажмите на кнопку 'Пригласить пользователя' и введите его номер телефона   
+    contacts: Контакты
+    firstname: Имя
+    middlename: Отчество
+    lastname: Фамилия
+    mobile_phone: Номер телефона
+    email: Email
+    contact_information: Информация о контакте
+    search_contacts: Поиск
+    destroy_confirm_text: Вы действительно хотите удалить %{name}?
   subscription:
     title: Подписчики
     menu_title: Подписки
@@ -832,8 +916,9 @@ ru:
     create_success_message: Заявка успешно отправлена, в ближайшее время мы с вами свяжемся
     email_subject: Новая заявка на роль тренера
   invitation:
+    invitation: Приглашение
     created_at: Дата
-    invite_btn_title: Пригласить подписчика
+    invite_btn_title: Пригласить пользователя
     title: Пригласить
     group: Группа
     invite_help_text: Введите номер телефона
@@ -849,6 +934,8 @@ ru:
     invalid_phone: Некорректный номер телефона
     user_is_already_invited: Вы уже отправляли приглашение на данный номер
     user_is_already_subscribed: Данный пользователь уже является вашим подписчиком
+    notification_text: "%{tutor_name} хочет добавить вас в контакты."
+    notification_text_with_group: "%{tutor_name} пригласил вас в группу %{group_name}."
     show:
       title: Вы получили приглашение от %{tutor_name}
       approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}
@@ -875,6 +962,10 @@ ru:
     event_creator: Организатор мероприятия
     event_attendee: Участник мероприятия
   frontend:
+    top_menu:
+      contacts: Контакты
+      files: Файлы
+      meetings: Конференции
     trainers: Тренеры
     categories: Категории
     header:
@@ -970,18 +1061,18 @@ ru:
       short: "%-d %b"
     month_names:
     - 
-    - января
-    - февраля
-    - марта
-    - апреля
-    - мая
-    - июня
-    - июля
-    - августа
-    - сентября
-    - октября
-    - ноября
-    - декабря
+    - январь
+    - февраль
+    - март
+    - апрель
+    - май
+    - июнь
+    - июль
+    - август
+    - сентябрь
+    - октябрь
+    - ноябрь
+    - декабрь
     order:
     - :day
     - :month

@@ -43,6 +43,8 @@ class Meeting < ApplicationRecord
   scope :ordered, -> { order(start_time: :asc) }
   scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
   scope :ordered_by_last_session, -> { order(last_session: :desc) }
+  scope :with_name, 
+        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") } 
   
   alias_method :meeting_attendees, :attendees
   
@@ -83,7 +85,8 @@ class Meeting < ApplicationRecord
       minutes = start_time.min
       stime = date + hour.hours + minutes.minutes
       Meeting.new(id: id, uid: uid, name: name, start_time: stime, 
-                  orig_start_time: start_time, user_id: user_id)
+                  orig_start_time: start_time, user_id: user_id, 
+                  description: description, bbb_id: bbb_id)
     end   
   end
     

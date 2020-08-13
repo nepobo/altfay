@@ -1,41 +1,26 @@
-<div class="card">
-  <div class="table-responsive">
-    <table class="table table-hover table-outline table-vcenter card-table" id="groupContentList">
-      <thead>
-        <tr>
-          <th width="5%">
-            <%#= check_box_tag "all_members" %>
-          </th>
-          <th width="95%" class="text-left">
-            <%= t("group_member.name") %>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <% if members.empty? %>
-          <tr>
-            <td colspan="7" class="text-center h4 p-6 font-weight-normal">
-              <% if params[:search].present? %>
-                <%= t("group_member.no_members_found_for_query", query: params[:search]) %>
-              <% else %>
-                <%= t("group_member.no_members") %>
-              <% end %>  
-            </td>
-          </tr>
-        <% else %>
-          <%= form_tag bulk_destroy_dashboard_group_members_path(@group), id: "deleteGroupContentForm" do %>
-            <% members.each do |member| %>
-              <%= render "member", member: member, group: group %>
-            <% end %>
-          <% end %>  
-        <% end %>
-      </tbody>
-    </table>
+<div class="d-flex align-items-center justify-content-between mg-b-25">
+  <h6 class="mg-b-0"><%= group.name %></h6>
+  <div class="d-flex">
+    <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-sm-none"><i data-feather="more-horizontal"></i></a>
   </div>
 </div>
 
-<div class="row">
-  <div class="col-md-12 text-center">
-    <%= paginate members %>
-  </div>  
-</div>
+<% if members.empty? %>
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <% if params[:search].present? %>
+        <%= t("group_member.no_members_found_for_query", query: params[:search]) %>
+      <% else %>
+        <%= t("group_member.no_members") %>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <%= form_tag bulk_destroy_dashboard_group_members_path(group), id: "deleteGroupContentForm" do %>
+    <div class="row">
+      <% members.each do |member| %>
+        <%= render "member", member: member, group: group %>
+      <% end %>
+    </div>
+  <% end %>  
+<% end %>

@@ -1,8 +1,9 @@
 require "file_type_icon"
 
 class Dashboard::Users::Groups::DocumentsController < DashboardController
+  before_action :find_groups
   before_action :find_group
-       
+         
   def index
     @group_documents = @group.documents.ordered
     @group_categories = @group.document_categories.ordered
@@ -37,9 +38,23 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
     @group.delete_content(params[:document_category_ids], "User::DocumentCategory") if params[:document_category_ids].present?
     @group.delete_content(params[:document_ids], 'User::Document')
     redirect_to dashboard_group_documents_path(@group)
-  end    
+  end
+  
+  def destroy_document
+    @group.delete_content([params[:id]], 'User::Document')
+    redirect_to dashboard_group_documents_path(@group)
+  end   
+  
+  def destroy_document_category
+    @group.delete_content([params[:id]], 'User::DocumentCategory')
+    redirect_to dashboard_group_documents_path(@group)
+  end
     
   private
+  
+    def find_groups
+      @groups = current_user.groups.ordered 
+    end 
   
     def find_group
       @group = current_user.groups.find params[:group_id]

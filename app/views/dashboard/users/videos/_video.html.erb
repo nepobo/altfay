@@ -1,11 +1,31 @@
-<div class="col-md-3 col-sm-4 col-12" id="video_<%= video.id %>">
-  <div class="card video-box">
-    <%= link_to dashboard_video_path(video) do %>
-      <%= image_tag video.image_url, class: "card-img-top" %>
-    <% end %>
-    <div class="card-body">
-      <h5 class="card-title ellipsis"><%= link_to video.title, dashboard_video_path(video) %></h5>
-      <p class="video-category ellipsis"><small><%= video.category.full_title if video.category.present? %></small></p>
+<div class="col-6 col-sm-4 col-md-3 col-lg-3 file-video" id="video_<%= video.id %>">
+  <div class="card card-file">
+    <div class="dropdown-file">
+      <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <!-- <a href="#modalShare" data-toggle="modal" class="dropdown-item share"><i data-feather="share"></i>Share</a> -->
+        <%= link_to edit_dashboard_video_path(video), class: "dropdown-item rename", data: { modal: true } do %>
+          <i data-feather="edit"></i> <%= t("edit") %>
+        <% end %>
+        <%= link_to dashboard_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
+          <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
+        <% end %>
+        <%= link_to dashboard_video_path(video), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+          <i data-feather="trash"></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div><!-- dropdown -->
+    <div class="card-file-thumb tx-danger" >
+      <%= link_to dashboard_video_path(video), data: { modal: true } do %>
+        <%= image_tag video.image_url %>
+      <% end %>
     </div>
+    <div class="card-body">
+      <h6><%= link_to video.title, dashboard_video_path(video), class: "link-02", data: { modal: true } %></h6>
+      <p class="ellipsis video-category">
+        <%= video.category.full_title if video.category.present? %>
+      </p>
+    </div>
+    <!-- <div class="card-footer"><span class="d-none d-sm-inline">Last accessed: </span>2 hours ago</div> -->
   </div>
-</div>
+</div><!-- col -->

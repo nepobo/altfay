@@ -13,16 +13,12 @@
         </div>
         <% cat_videos = videos.select { |vid| vid.category == category } %>
         <% cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
-          <div class="col-md-3 col-sm-4 col-12">
             <%= render "video", video: video, hide_category: false %>
-          </div>  
         <% end %>
       <% end %>
     <% else %>
       <% videos.each do |video| %>
-        <div class="col-md-3 col-sm-4 col-12">
           <%= render "video", video: video, hide_category: false %>
-        </div>  
       <% end %>
     <% end %> 
   </div>  

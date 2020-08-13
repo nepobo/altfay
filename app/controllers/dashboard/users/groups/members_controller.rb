@@ -1,17 +1,22 @@
 class Dashboard::Users::Groups::MembersController < DashboardController
+  before_action :find_groups
   before_action :find_group
-  #breadcrumb I18n.t("group.groups"), :dashboard_groups_path
-  #breadcrumb -> { User::Group.find_by_id(params[:group_id]).try(:name) }, 
-  #           -> { dashboard_group_path(@group) }
+  before_action :find_member, only: :destroy
+  
+  #respond_to :html, :json
        
   def index
     @members = @group.members
     @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
-    @members = @members.ordered  
+    @members = @members.ordered
     @applicants = @group.applicants
-    @members = @members.page(params[:page]).per(10)
   end
   
+  def destroy
+    @member.destroy
+    redirect_to dashboard_group_members_path(@group) 
+  end  
+    
   def bulk_create
     @group.add_members(params[:user_ids]) if params[:user_ids]
     redirect_to dashboard_group_members_path(@group)
@@ -29,6 +34,8 @@ class Dashboard::Users::Groups::MembersController < DashboardController
       return
     end  
     
+    @applicants = @group.applicants
+    
     import = @group.members_imports.new(file: params[:file], 
                                         send_invitation: params[:send_invitation])
     if import.save
@@ -42,15 +49,19 @@ class Dashboard::Users::Groups::MembersController < DashboardController
     
   private
   
-    def find_group
-      @group = current_user.groups.find params[:group_id]
-    end
+  def find_groups
+    @groups = current_user.groups.ordered 
+  end   
+  
+  def find_group
+    @group = current_user.groups.find params[:group_id]
+  end
     
-    def find_member
-      @member = @group.members.find params[:id]
-    end  
+  def find_member
+    @member = @group.members.find params[:id]
+  end  
 
-    def member_params
-      params.require(:member).permit(:user_group_id, :user_id)
-    end
+  def member_params
+    params.require(:member).permit(:user_group_id, :user_id)
+  end
 end

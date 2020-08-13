@@ -18,5 +18,19 @@ module UsersHelper
   def groups_list_for(user, tutor)
     return "" unless tutor && user 
     user.tutor_groups.where(user_id: tutor.id).map(&:name).join(", ")
+  end
+  
+  def user_avatar(user:, size:, show_online_status: true)
+    content_tag(:div, class: "avatar avatar-#{size} #{user.online? && show_online_status ? 'avatar-online' : ''}") do
+      if user.avatar.present? 
+        content_tag(:img, nil, src: user.avatar.url, 
+                    class: "rounded-circle"
+                    )  
+      else 
+        content_tag(:span, user.first_name.first&.capitalize, 
+                    class: "avatar-initial rounded-circle"
+                    )  
+      end           
+    end
   end  
 end

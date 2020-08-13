@@ -1,10 +1,10 @@
-<% url = @document.new_record? ? dashboard_documents_path : dashboard_document_path(@document) %>
+<% url = document.new_record? ? dashboard_documents_path : dashboard_document_path(document) %>
 
-<%= form_for @document, 
+<%= form_for document, 
     as: :document, 
-    url: url, method: @document.new_record? ? :post : :put, 
-    html: { class: "card" } do |f|  %>
-  <div class="card-body" id="uploadForm" data-filesize="<%= @file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>">
+    url: url, method: document.new_record? ? :post : :put, 
+    html: { class: "card", data: { modal: true, remote: true } } do |f|  %>
+  <div class="card-body" id="uploadForm" data-resource="document" data-filesize="<%= file_size_limit %>" data-user="<%= current_user.id %>" data-endpoint="<%= app_config.media_server_upload_endpoint %>">
     <%= f.hidden_field :file_orig_name %>
     <%= f.hidden_field :file_url %>
     <%= f.hidden_field :file_type %>
@@ -14,38 +14,39 @@
         <div class="col-md-12">
           <%= f.label :title, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.text_field :title, class: "form-control #{form_is_invalid?(@document, :title)}", required: true, placeholder: true %>
-          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:title).first %></div>
+          <%= f.text_field :title, class: "form-control #{form_is_invalid?(document, :title)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:title).first %></div>
         </div>
       </div>
-      <br/>
-      <div class="row">
-        <div class="col-md-12">
-          <%= f.label :document_category_id, class: "form-label" %>
-          <span class="form-required"></span>
-          <%= f.select(:document_category_id, nested_categories_dropdown(current_user.document_categories.ordered.arrange), {prompt: t("document.select_category"), include_blank: true, selected: @document.category.try(:id)}, {class: "form-control #{form_is_invalid?(@document, :document_category_id)}"}) %>
-          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:document_category_id).first %></div>
+      <% if current_user.tutor? %>
+        <br/>
+        <div class="row">
+          <div class="col-md-12">
+            <%= f.label :document_category_id, class: "form-label" %>
+            <span class="form-required"></span>
+            <%= f.select(:document_category_id, nested_categories_dropdown(current_user.document_categories.ordered.arrange), {prompt: t("document.select_category"), include_blank: true, selected: document.category.try(:id)}, {class: "form-control #{form_is_invalid?(document, :document_category_id)}"}) %>
+            <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:document_category_id).first %></div>
+          </div>
         </div>
-      </div>
-      <br/>
-      <div class="row">
-        <div class="col-md-12">
-          <label class="custom-switch">
-            <%= f.check_box :is_free, class: "custom-switch-input form-control", placeholder: true %>
-            <span class="custom-switch-indicator"></span>
-          </label>
-          <%= f.label :is_free %>
-          <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:is_free).first %></div>
+        <br/>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="custom-control custom-switch">
+              <%= f.check_box :is_free, class: "custom-control-input" %>
+              <%= f.label :is_free, nil, class: "custom-control-label" %>
+            </div>
+            <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:is_free).first %></div>
+          </div>
         </div>
-      </div>
-      <% if @document.new_record? %>
+      <% end %>
+      <% if document.new_record? %>
         <br/>
         <%= f.label :file, class: "form-label" %>
         <div class="row">
           <div class="col-md-12">
             <%= f.file_field :file %>
-            <div class="invalid-feedback d-block"><%= @document.errors.full_messages_for(:file).first %></div>
-            <small><%= t("video.size_is_not_more_than", size: @file_size_limit) %></small>
+            <div class="invalid-feedback d-block"><%= document.errors.full_messages_for(:file).first %></div>
+            <small><%= t("video.size_is_not_more_than", size: file_size_limit) %></small>
           </div>
         </div>
       <% end %>  
@@ -71,8 +72,8 @@
   </div>  
   <div class="card-footer text-right">
     <div class="d-flex">
-       <%= link_to t("cancel"), :back, class: "btn btn-link" %>
-       <%= f.submit @document.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= f.submit document.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
     </div>
   </div>
 <% end %>

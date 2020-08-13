@@ -11,7 +11,7 @@
         <div class="modal-body">
           <div class="row">
             <div class="col-md-12">
-              <p><span class="badge badge-default">1</span><%= t("group_member.import_step_1_text") %> <%= link_to "users.csv", refinery.root_url+'users.csv', { target: '_blank' } %></p>
+              <p><span class="badge badge-default">1</span><%= t("group_member.import_step_1_text") %> <%= link_to "users.csv", "/users.csv", { target: '_blank' } %></p>
               <p><span class="badge badge-default">2</span><%= t("group_member.import_step_2_text") %></p>
               <p><span class="badge badge-default">3</span><%= t("group_member.import_step_3_text") %></p>
               <p><span class="badge badge-default">4</span><%= t("group_member.import_step_4_text") %></p>
@@ -25,12 +25,11 @@
           </br>
           <div class="row">
             <div class="col-md-12">
-              <div class="form-inline">
-                <label class="custom-switch">
-                  <%= check_box_tag :send_invitation, true, nil, class: "custom-switch-input form-control" %>
-                  <span class="custom-switch-indicator"></span>
-                </label>
-                <%= label_tag :send_invitation, t("group_member.send_invitation"), class: "ml-1" %>
+              <div class="form-inline">            
+                <div class="custom-control custom-switch">
+                  <%= check_box_tag :send_invitation, true, nil, class: "custom-control-input" %>
+                  <%= label_tag :send_invitation, t("group_member.send_invitation"), class: "custom-control-label" %>
+                </div>
               </div>
             </div>
           </div>    

@@ -8,6 +8,7 @@ class Dashboard::PasswordResetsController < DashboardController
   layout "login"
 
   def index
+    redirect_to new_dashboard_password_reset_path
   end
 
   def create

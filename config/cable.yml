@@ -7,5 +7,10 @@ development:
 
 test:
   adapter: test
+  
+staging:
+  adapter: redis
+  url: redis://localhost:6379
+  channel_prefix: fay_staging
 
 production: *redis

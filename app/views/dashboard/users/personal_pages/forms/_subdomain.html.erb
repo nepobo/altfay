@@ -17,17 +17,14 @@
     <div class="row"> 
       <div class="col-md-12">
         <%= f.label :show_ru_version, t("personal_page.show_page_for"), class: "form-label" %>
-        <div class="custom-switches-stacked">
-          <label class="custom-switch">
-            <%= f.check_box :show_ru_version, class: "custom-switch-input form-control" %>
-            <span class="custom-switch-indicator"></span>
-            <span class="custom-switch-description"><%= t("personal_page.attributes.show_ru_version") %></span>
-          </label> 
-          <label class="custom-switch">
-            <%= f.check_box :show_en_version, class: "custom-switch-input form-control" %>
-            <span class="custom-switch-indicator"></span>
-            <span class="custom-switch-description"><%= t("personal_page.attributes.show_en_version") %></span>
-          </label>   
+        <div class="custom-control custom-switch">
+          <%= f.check_box :show_ru_version, class: "custom-control-input" %>
+          <%= f.label :show_ru_version, t("personal_page.attributes.show_ru_version"), class: "custom-control-label" %>
+        </div>
+        <div class="custom-control custom-switch">
+          <input type="checkbox" class="custom-control-input" id="customSwitch1">
+          <%= f.check_box :show_en_version, class: "custom-control-input" %>
+          <%= f.label :show_en_version, t("personal_page.attributes.show_en_version"), class: "custom-control-label" %>
         </div>
       </div>
       <div class="col-md-12"><small><%#= I18n.t("personal_page.translation_warning") %></small></div>
@@ -37,7 +34,7 @@
     <div class="row">
       <div class="col-md-2 col-12">
         <span class="mr-5 mt-2">
-          <%= image_tag(@page.user_avatar.thumb.url, class: '') %>
+          <%= image_tag(@page.user_avatar.thumb.url, width: "80px", height: "auto") %>
         </span>
       </div>
       <div class="col-md-10 col-12 mt-5">
