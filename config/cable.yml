@@ -12,6 +12,4 @@ staging:
   adapter: async
 
 production: 
-  adapter: redis
-  url: redis://localhost:6379
-  channel_prefix: fay_prod
+  adapter: async
