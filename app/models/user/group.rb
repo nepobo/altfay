@@ -38,16 +38,20 @@ class User::Group < ApplicationRecord
   end
   
   def added_videos
+    cat_ids = video_categories.map(&:id).compact
+    video_categories.map { |cat| cat_ids << cat.descendant_ids }
     User::Video.left_joins(:category, :owner)
       .where("user_video_categories.id IN (?) OR user_videos.id IN (?) AND user_videos.user_id = ?", 
-              video_categories.pluck(:id), videos.pluck(:id), owner.id)
+              cat_ids.flatten.uniq, videos.pluck(:id), owner.id)
       .uniq
   end
   
   def added_documents
+    cat_ids = document_categories.map(&:id).compact
+    document_categories.map { |cat| cat_ids << cat.descendant_ids }
     User::Document.left_joins(:category, :owner)
       .where("user_document_categories.id IN (?) OR user_documents.id IN (?) AND user_documents.user_id = ?", 
-              document_categories.pluck(:id), documents.pluck(:id), owner.id)
+              cat_ids.flatten.uniq, documents.pluck(:id), owner.id)
       .uniq
   end
   

@@ -21,7 +21,9 @@
             (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first) %>
             <%= link_to @current_company.name, company_root_page.url %>
           <% else %>
-            <%= link_to Refinery::Core.site_name, refinery.root_url(subdomain: false) %>
+            <%= link_to refinery.root_url(subdomain: false) do %>
+              <%= image_tag "frontend/logo.png", height: "55px", width: "auto" %>
+            <% end %>
           <% end %>  
         </h1>  
     </div>

@@ -14,7 +14,7 @@
           <li>
             <%= button_to create_direct_conversation_dashboard_conversations_path(user_id: contact.id) do %>
               <%= user_avatar(user: contact, size: 'xs') %>
-              <text class="ml-1"><%= contact.full_name %> ( <%= contact.phone_e164 %> )</text>              
+              <text class="ml-1"><%= contact.full_name %> <%= "( #{contact.phone_e164} )" unless contact.tutor? %></text>              
             <% end %>  
           </li>
         <% end %>

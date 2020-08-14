@@ -11,7 +11,7 @@
         <h6 class="tx-13 mg-b-3">
           <%= link_to contact.full_name, dashboard_contact_path(contact), remote: true %>
         </h6>
-        <span class="tx-12"><%= contact.phone_e164 %></span>
+        <span class="tx-12"><%= contact.phone_e164 unless contact.tutor? %></span>  
       </div>
     </div>
   <% end %>

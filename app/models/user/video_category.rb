@@ -18,13 +18,15 @@ class User::VideoCategory < ApplicationRecord
     else 
       user.tutor_groups
     end  
-    cat_ids = User::Group::Content.
+    categories = User::Group::Content.
                           joins(:group).
                           where(contentable_type: "User::VideoCategory",
                                 user_groups: {id: groups_list.pluck(:id)}
                                ).
-                          pluck(:contentable_id)
-    where(id: cat_ids)                      
+                          map(&:contentable).compact                          
+    cat_ids = categories.map(&:id)
+    categories.map { |cat| cat_ids << cat.descendant_ids }
+    where(id: cat_ids.flatten.uniq)                      
   end
   
   def to_param
