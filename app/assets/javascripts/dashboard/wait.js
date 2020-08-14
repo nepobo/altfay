@@ -6,7 +6,7 @@ $(document).on("turbolinks:load", function(){
   if(controller == "dashboard/meetings" && action == "join"){
     App.waiting = App.cable.subscriptions.create({
       channel: "WaitingChannel",
-      uid: $(".background").attr("meeting")
+      uid: $("#meetingEvent").attr("meeting")
     }, {
       received: function(data){
         console.log(data)
@@ -21,7 +21,7 @@ $(document).on("turbolinks:load", function(){
   if(controller == "dashboard/meetings" && action == "show"){
     App.waiting = App.cable.subscriptions.create({
       channel: "WaitingChannel",
-      uid: $(".background").attr("meeting")
+      uid: $("#meetingEvent").attr("meeting")
     }, {
       received: function(data){
         console.log(data)

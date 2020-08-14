@@ -1,5 +1,5 @@
 <div class="mg-t-50"></div>
-<div class="d-flex flex-column align-items-center justify-content-center mg-t-50" meeting="<%= meeting.uid %>">
+<div class="d-flex flex-column align-items-center justify-content-center mg-t-50" id="meetingEvent" meeting="<%= meeting.uid %>">
   <div class="wd-150 wd-sm-250 mg-b-20 text-center"><%= image_tag meeting.owner.avatar.thumb.url, class: "rounded-circle" %></div>
   <h6 class="mg-b-20"><%= meeting.owner.full_name %></h6>
   <h4 class="tx-20 tx-sm-24"><%= meeting.name %></h4>
