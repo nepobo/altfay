@@ -86,6 +86,9 @@ form .iti {
     background-color: #d9e8ff;
     border-color:#0168fa;
     color: #001737;
+    .fc-content {
+      white-space: normal;
+    }
     &:hover {
       color: lighten(#001737, 30%);
     }

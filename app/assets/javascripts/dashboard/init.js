@@ -54,7 +54,7 @@ $(document).on('turbolinks:load', function(){
       $(this).addClass('d-none');
     });
   }
-  
+    
   //var phoneInput = $('.phone-input');
   //if (phoneInput.length > 0) {
   //  var cleave = new Cleave('.phone-input', {

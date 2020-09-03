@@ -60,7 +60,13 @@ $(function() {
     // Load modal dialog from server
     $.get(
       location,
-      data => { $(modal_holder_selector).html(data).find(modal_selector).modal(); }
+      data => { $(modal_holder_selector).html(data).find(modal_selector).modal().on('hide.bs.modal', function(e) {
+                  var video = $(this).find('video')[0];
+                  if ( video ) {
+                    video.pause()
+                  }
+                }) 
+              }
     ).done(function() {
       $(document).off('focusin.modal');
     });
