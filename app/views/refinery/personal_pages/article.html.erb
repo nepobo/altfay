@@ -1,0 +1,46 @@
+<% content_for :breadcrumbs_page_title, @article.title %>
+
+<% content_for :breadcrumbs do %>
+  <ul>
+    <li><%= link_to personal_page.owner.full_name, 
+            refinery.root_path(subdomain: personal_page.subdomain) %>
+    </li>
+    <li>
+      <%= link_to t('frontend.personal_page.menu.articles'), 
+          refinery_personal_page_articles_path(subdomain: personal_page.subdomain) %>
+    </li>
+    <li><%= @article.title %></li>
+  </ul>
+<% end %>
+
+<div class="content margin-top60 margin-bottom60">
+  <div class="container">
+    <div class="row">
+      <div class="posts-block col-sm-12">
+        <article class="post hentry">
+          <div class="post-image">
+            <%= image_tag(@article.hero_image.url) %>
+          </div>
+          <header class="post-header">
+              <h2><%= @article.title %></h2>
+              <div class="blog-entry-meta">
+                  <div class="blog-entry-meta-date">
+                      <i class="fa fa-clock-o"></i>
+                      <span>
+                        <%= l(@article.published_at.to_date, :format => :long) %>
+                      </span>
+                  </div>
+                  <div class="blog-entry-meta-author">
+                      <i class="fa fa-user"></i>
+                      <%= @article.author.full_name %>
+                  </div>
+              </div>
+          </header>
+          <div class="post-content">
+             <%= raw @article.content %>
+          </div>
+        </article>
+      </div>  
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,77 @@
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
+
+<% content_for :body_class, "app-filemgr" %>  
+
+<% content_for :left_sidebar_header do %>
+  <h6><%= t("files") %></h6>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/shared/files_menu" %>
+<% end %>
+
+<%= content_for :content_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
+  </div>
+  <div class="d-none d-sm-block">
+    <%= form_tag dashboard_documents_path, method: :get, id: 'pupilVideoFilters', class: "form-inline" do %>
+      <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
+      <%= label_tag :per_page, t("show_by"), class: "ml-3 mr-1" %>
+      <%= select_tag :per_page, options_for_select([12, 24, 48, 96], params[:per_page]), class: "form-control", style: "width: 70px;" %>
+      <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn-default btn" if params[:document_category_id].present? %>   
+    <% end %>
+  </div>  
+  <nav class="nav d-sm-none d-flex mg-l-auto">
+    <a class="nav-link" data-toggle="collapse" href="#filtersForm" role="button" aria-controls="filtersForm"><i data-feather="filter"></i></a>
+  </nav>
+<% end %>
+
+<% content_for :content_body do %>
+  <% filters_expanded = params[:document_category_id].present? %>
+  <div class="<%= filters_expanded  ? 'd-visible d-sm-none row collapse show' : 'd-visible d-sm-none row collapse' %>" id="filtersForm">
+    <div class="col-sm-12 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <div>
+            <%= form_tag dashboard_documents_path, method: :get, id: 'pupilVideoFilters' do %>
+              <div class="form-group">
+                <%= select_tag :document_category_id, options_for_select(nested_categories_dropdown(@categories.arrange(order: :title)), params[:document_category_id]), include_blank: t("document_category.all_categories"), class: "form-control custom-select" %>
+              </div>
+              <div class="form-group">
+                <%= label_tag :per_page, t("show_by"), class: "mr-1 d-inline-block" %>
+                <%= select_tag :per_page, options_for_select([12, 24, 48, 96], params[:per_page]), class: "form-control d-inline-block", style: "width: 70px;" %>
+              </div>
+              <%= link_to t("reset_filters"), dashboard_documents_path, class: "btn btn-white" %>   
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  
+  <div class="row">
+    <div class="col-12" id="documents">
+      <%= render "list", documents: @documents %>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :right_sidebar do %>
+  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("document.documents") %></h5>
+
+  <hr class="mg-y-20">
+
+  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
+  <nav class="nav flex-column contact-content-nav mg-b-25">
+    <%= link_to new_dashboard_document_path, class: "nav-link", data: { modal: true } do %>
+      <i data-feather="plus"></i> <%= t("document.new_document_title") %>
+    <% end %>
+    <%= link_to dashboard_document_categories_path, class: "nav-link", data: { modal: true } do %>
+      <i data-feather="list"></i> <%= t("document_category.document_categories") %>
+    <% end %>
+  </nav>
+<% end %>

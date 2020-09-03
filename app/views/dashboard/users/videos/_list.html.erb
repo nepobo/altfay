@@ -1,0 +1,32 @@
+<% if videos.empty? %>
+  <div class="text-center h4 p-6 font-weight-normal">
+    <%= t("video.no_user_videos") %> 
+  </div>
+<% else %>
+  <div class="row sortable" data-url="<%= sort_dashboard_videos_path %>">
+    <br/>
+    <% if @category.present? && @category.descendants.any? %>
+      <% categories = category_descendants_list(@category, @categories) %>
+      <% categories.each do |category| %>
+        <div class="col-sm-12 text-center">
+          <%= category.title %>
+        </div>
+        <% cat_videos = videos.select { |vid| vid.category == category } %>
+        <% cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
+          <%= render "dashboard/users/videos/video", video: video %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <% videos.each do |video| %>
+        <%= render "dashboard/users/videos/video", video: video %>
+      <% end %>
+    <% end %>  
+  </div> 
+  <% if videos.respond_to?(:total_pages) %> 
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate videos %>
+      </div>  
+    </div>
+  <% end %>    
+<% end %>

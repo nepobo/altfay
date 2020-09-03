@@ -1,0 +1,47 @@
+<% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
+<% playback = sorted_formats.first %>
+<% recording_name = if recording[:metadata][:name] %>
+  <% recording[:metadata][:name] %>
+<% else %>
+  <% recording[:name] %>
+<% end %>
+
+<div class="col-6 col-sm-4 col-md-3 col-lg-3 file-recording">
+  <div class="card card-file">
+    <div class="dropdown-file">
+      <% if recording[:isAdmin] && meeting_uid_from_bbb(recording[:meetingID]).present? %>
+        <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <%= link_to "#", class: "dropdown-item rename", data: { toggle: "modal", target: "#recordingModal#{ recording[:recordID] }" } do %> 
+            <i data-feather="edit"></i> <%= t("edit") %>
+          <% end %>
+          <%= link_to dashboard_delete_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID]), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+            <i data-feather="trash"></i> <%= t("destroy") %>
+          <% end %>
+        </div>
+      <% end %>  
+    </div><!-- dropdown -->
+    <div class="card-file-thumb tx-pink" >
+      <%= link_to playback[:url], target: "_blank" do %>
+        <i class="far fa-file-video"></i>
+      <% end %>  
+    </div>
+    <div class="card-body">
+      <h6><text><%= link_to recording_name, playback[:url], class: "link-02", target: "_blank" %></text></h6>
+      <p class="ellipsis recording-date">
+        <%= t("recording.recorded_on", date: recording_date(recording[:startTime])) %>
+      </p>
+      <p class="ellipsis recording-visibility">
+        <%= t("recording.visibility.title") %>: 
+        <% if recording[:metadata][:"gl-listed"] == "true" %> 
+          <%= t("recording.visibility.public") %>
+        <% else %>
+          <%= t("recording.visibility.unlisted") %>
+        <% end %> 
+      </p>
+    </div>
+    <div class="card-footer">
+      <%= recording_length(recording[:playbacks]) %>
+    </div>
+  </div>
+</div><!-- col -->

@@ -1,0 +1,20 @@
+<div class="pd-20 mg-b-20">
+  <label class="tx-uppercase tx-sans tx-10 tx-medium tx-spacing-1 tx-color-03 mg-b-15"><%= t("meeting.upcoming") %></label>
+  <div class="schedule-group">
+    <% if events.any? %>
+      <% events.each do |event| %>
+        <%= link_to details_dashboard_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "schedule-item bd-l bd-2 bd-primary" do %>
+          <h6><%= event.name %></h6>
+          <span>
+            <%= l(event.start_time, format: :long) if event.start_time %>
+            <%= [", ", event.owner.full_name].join unless event.owner == current_user %>
+          </span>
+        <% end %>
+      <% end %>
+    <% else %>
+      <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
+        <%= t("meeting.no_upcoming_meetings") %>
+      </div>
+    <% end %>  
+  </div>
+</div>

@@ -1,0 +1,26 @@
+
+
+<div class="<%= grid_classes %> product-cols first">
+    <div class="product-block">
+        <div class="image ">
+            <div class="flip">
+              <a href="<%= personal_page_url(tutor.page) %>">
+                <%= image_tag tutor.page.user_avatar.thumb.url, class: "front img-responsive", alt: tutor.full_name %>
+              </a> 
+            </div>
+            <!-- /Swap image -->
+        </div>
+        <div class="product-meta tutor-box">
+            <div class="left">
+                <h3 class="name ellipsis">
+                  <%= link_to refinery.root_url(subdomain: tutor.page.subdomain, locale: I18n.locale) do %>
+                    <%= tutor.full_name %>
+                  <% end %>
+                </h3>
+                <div class="occupations ellipsis">
+                   <%= tutor.occupations.map(&:title).join(', ') %>
+                </div>   
+            </div>
+        </div>
+    </div>
+</div>

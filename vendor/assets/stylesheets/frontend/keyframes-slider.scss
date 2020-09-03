@@ -1,0 +1,150 @@
+.sect-banner {
+  /*display: table;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  height: 100vh;
+  color: rgba(255, 255, 255, 0.9);*/
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  height: 400px;
+  color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  margin-bottom: 30px;
+  padding-top: 140px;
+ }
+  .sect-banner:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(118, 144, 164, 0.4);
+    z-index: 0; }
+  .sect-banner .v-center {
+    position: relative;
+    z-index: 2; }
+  .sect-banner .v-center {
+    display: block;
+    position: relative;
+    z-index: 4;
+    padding: 0 5%; }
+    .sect-banner .v-center h1 {
+      -webkit-animation: fade-in ease-in-out 2s 0.5s both;
+      -moz-animation: fade-in ease-in-out 2s 0.5s both;
+      animation: fade-in ease-in-out 2s 0.5s both;
+      color: rgba(255, 255, 255, 0.9); }
+    .sect-banner .v-center p {
+      font-size: 120%;
+      -webkit-animation: fade-in ease-in-out 2s 1s both;
+      -moz-animation: fade-in ease-in-out 2s 1s both;
+      animation: fade-in ease-in-out 2s 1s both; }
+  .sect-banner ul {
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 0px;
+  }
+  .sect-banner ul.kf-slider {
+    list-style-type: none;
+  }
+  .sect-banner ul.kf-slider li {
+    height: 400px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    z-index: 0;
+    opacity: 0;
+    -webkit-animation: fade-out 24s infinite both;
+    -moz-animation: fade-out 24s infinite both;
+    animation: fade-out 24s infinite both; }
+    /*background-image: asset-url("frontend/keyframes-slider/picture1"); }
+    @media (min-width: 58em) {
+      .sect-banner ul.kf-slider li {
+        background-image: asset-url("frontend/keyframes-slider/picture1"); } } */
+  .sect-banner ul.kf-slider li:nth-child(2) {
+    /*background-image: asset-url("frontend/keyframes-slider/picture2");*/
+    -webkit-animation-delay: 4s;
+    -moz-animation-delay: 4s;
+    animation-delay: 4s; }
+    /*@media (min-width: 58em) {
+      .sect-banner ul.kf-slider li:nth-child(2) {
+        background-image: asset-url("frontend/keyframes-slider/picture2"); } } */
+  .sect-banner ul.kf-slider li:nth-child(3) {
+    /*background-image: asset-url("frontend/keyframes-slider/picture3");*/
+    -webkit-animation-delay: 8s;
+    -moz-animation-delay: 8s;
+    animation-delay: 8s; }
+    /*@media (min-width: 58em) {
+      .sect-banner ul.kf-slider li:nth-child(3) {
+        background-image: asset-url("frontend/keyframes-slider/picture3"); } } */
+  .sect-banner ul.kf-slider li:nth-child(4) {
+    -webkit-animation-delay: 12s;
+    -moz-animation-delay: 12s;
+    animation-delay: 12s; }
+  .sect-banner ul.kf-slider li:nth-child(5) {
+    -webkit-animation-delay: 16s;
+    -moz-animation-delay: 16s;
+    animation-delay: 16s; }
+  .sect-banner ul.kf-slider li:nth-child(6) {
+    -webkit-animation-delay: 20s;
+    -moz-animation-delay: 20s;
+    animation-delay: 20s; }
+  .sect-banner .banner-bg {
+    height: 100% !important;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    z-index: 0;
+    background-image: asset-url("frontend/keyframes-slider/picture1");
+    -webkit-animation: slider-sm ease-in-out 30s both infinite;
+    -moz-animation: slider-sm ease-in-out 30s both infinite;
+    animation: slider-sm ease-in-out 30s both infinite; }
+    @media (min-width: 58em) {
+      .sect-banner .banner-bg {
+        background-image: asset-url("frontend/keyframes-slider/picture1");
+        -webkit-animation: slider-lg ease-in-out 30s both infinite;
+        -moz-animation: slider-lg ease-in-out 30s both infinite;
+        animation: slider-lg ease-in-out 30s both infinite; } }
+
+@-webkit-keyframes fade-in {
+  0% {
+    opacity: 0; }
+  100% {
+    opacity: 1; } }
+@-moz-keyframes fade-in {
+  0% {
+    opacity: 0; }
+  100% {
+    opacity: 1; } }
+@keyframes fade-in {
+  0% {
+    opacity: 0; }
+  100% {
+    opacity: 1; } }
+/*----------------------------------------------   
+--Fade out for slider
+-----------------------------------------------  */
+@-webkit-keyframes fade-out {
+  33% {
+    opacity: 1; }
+  66% {
+    opacity: 0; } }
+@-moz-keyframes fade-out {
+  33% {
+    opacity: 1; }
+  66% {
+    opacity: 0; } }
+@keyframes fade-out {
+  33% {
+    opacity: 1; }
+  66% {
+    opacity: 0; } }

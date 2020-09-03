@@ -1,0 +1,31 @@
+$(document).on('turbolinks:load', function(){ 
+
+  $('#inviteModal').on('shown.bs.modal', function (e) { 
+    var phoneInput = document.querySelector('.phone-input');
+    if (phoneInput) {
+      var curCountry = $(".phone-input").data('country');
+      var country;
+      if (curCountry) {
+        country = curCountry
+      } else {
+        country = "auto"
+      };
+      window.intlTelInput(phoneInput, {
+        preferredCountries: ["ru", "us"],
+        autoPlaceholder: "aggressive",
+        formatOnDisplay: true,
+        separateDialCode: true,
+        initialCountry: country,
+        hiddenInput: "invitation[phone]",
+        geoIpLookup: function(success, failure) {
+          $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+            var countryCode = (resp && resp.country) ? resp.country : "";
+            success(countryCode);
+          });
+        },
+        utilsScript: "<%= asset_url 'libphonenumber/utils.js' %>"
+      });
+    };
+  });
+
+})  

@@ -1,0 +1,35 @@
+<div class="modal fade add-group-content-modal" id="addGroupDocumentsModal" tabindex="-1" role="dialog" aria-labelledby="addDocumentsModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addDocumentsModalLabel"><%= t("group_content.add_documents") %></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <%= form_tag bulk_create_dashboard_group_documents_path do %>
+        <div class="modal-body">
+          <div>
+            <label class="custom-switch">
+              <input type="radio" data-url="<%= show_categories_list_dashboard_group_documents_path(@group) %>" name="add_group_content_modal_mode" checked="checked" value="categories" class="custom-switch-input">
+              <span class="custom-switch-indicator"></span>
+              <span class="custom-switch-description"><%= t("group_content.categories") %></span>
+            </label>
+            <label class="custom-switch">
+              <input type="radio" data-url="<%= show_documents_list_dashboard_group_documents_path(@group) %>" name="add_group_content_modal_mode" value="documents" class="custom-switch-input">
+              <span class="custom-switch-indicator"></span>
+              <span class="custom-switch-description"><%= t("group_content.documents") %></span>
+            </label>
+          </div>  
+          <ul id="groupContent">
+            <%= render "categories_modal_list", categories: @categories, group_categories: @group_categories %>
+          </ul>  
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t("cancel") %></button>
+          <button type="submit" class="btn btn-primary"><%= t("add") %></button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

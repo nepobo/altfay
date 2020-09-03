@@ -1,0 +1,105 @@
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar" data-url="<%= dashboard_groups_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+  <%= link_to  new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
+  <% end %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= render "dashboard/users/groups/list", groups: @groups %>
+<% end %>  
+
+<% content_for :content_header do %>
+  <%= render "dashboard/users/groups/menu", group: @group %>
+<% end %>
+
+<% content_for :content_body do %>
+  <div class="row mt-2">
+    <div class="col-12">
+      <p class="subtitle"><%= t("group_member.import.page_title", group: @group.name) %></p>
+    </div>
+  </div>
+  <hr class="mt-0 mb-3">
+  
+  <div class="row">
+    <div class="col-12">
+        <div class="accordion" id="accordionImport">
+          <div class="card">
+            <div class="card-header" id="headingOne">
+              <h5 class="mb-0">
+                <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                  <%= t("group_member.import.added") %>: <%= @result[:added].size %>
+                </button>
+              </h5>
+            </div>
+
+            <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionImport">
+              <div class="card-body">
+                <ul>
+                  <% @result[:added].each do |item| %>
+                    <li>
+                      <%= item[:item] %>
+                    </li>  
+                  <% end %>  
+                </ul>  
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header" id="headingTwo">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  <%= t("group_member.import.invited") %>: <%= @result[:invited].size %>
+                </button>
+              </h5>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionImport">
+              <div class="card-body">
+                <ul>
+                  <% @result[:invited].each do |item| %>
+                    <li>
+                      <%= item[:item] %>
+                    </li>  
+                  <% end %>  
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" id="headingThree">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  <%= t("group_member.import.failed") %>: <%= @result[:failed].size %>
+                </button>
+              </h5>
+            </div>
+            <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionImport">
+              <div class="card-body">
+                <ul>
+                  <% @result[:failed].each do |item| %>
+                    <li>
+                      <%= item[:item]%>: <%= item[:message] if item[:message].present? %>
+                    </li>  
+                  <% end %>  
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :right_sidebar do %>
+  <%= render "actions", group: @group %>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "add_members_modal" %>
+  <%= render "import_members_modal" %>
+<% end %>  

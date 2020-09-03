@@ -1,0 +1,23 @@
+class NotificationsChannelBroadcast
+  attr_reader :channel, :user
+  
+  def initialize(user:)
+    @user = user
+    @channel = "notifications_#{@user.id}_channel"
+  end
+    
+  def send_new_notification(notification)
+    ActionCable.server.broadcast(channel,
+      success: true,
+      action: 'new_notification',
+      notification: NotificationSerializer.new(notification).to_json
+    )
+  end
+  
+  def send_new_unread_notifications_size
+    ActionCable.server.broadcast(channel,
+      action: 'update_unread_notifications_size',
+      unread_size: user.notifications.unread.size
+    )
+  end
+end

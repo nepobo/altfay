@@ -1,0 +1,53 @@
+<% content_for :top_menu do %>
+    <li class="nav-item">
+      <%= active_link_to dashboard_subscriptions_path, class: "nav-link" do %>
+        <%= t("subscription.title") %>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= active_link_to dashboard_tutors_path, class: "nav-link" do %>
+        <%= t("subscription.pupil_title") %>
+      <% end %>
+    </li>
+<% end %>
+
+<div class="documents pb-5">
+  <div class="container-fluid pt-6">
+
+    <%= render "dashboard/shared/components/subtitle", subtitle: t("subscription.title"), search: true %>
+    <div class="row">
+      <div class="col-md-12 mb-4 text-right">
+        <%= link_to t("invitation.invite_btn_title"), "#", class: "btn btn-primary btn-sm", data: {toggle: "modal", target: "#inviteModal"} %>  
+      </div>  
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table table-hover table-outline table-vcenter card-table">
+              <thead>
+                <tr>
+                  <th><%= t("subscription.name") %></th>
+                  <th><%= t("subscription.phone") %></th>
+                  <th><%= t("subscription.email") %></th>
+                  <th><%= t("subscription.groups") %></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="subscriptions-table">
+                <%= render 'list', subscriptions: @subscriptions %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <%= paginate @subscriptions %>
+      </div>  
+    </div>
+  </div>
+</div>
+
+<%= render "invite_modal" %>

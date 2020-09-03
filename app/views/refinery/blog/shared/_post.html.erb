@@ -1,0 +1,46 @@
+<% if post.live? %>
+  <article class="post hentry" id="<%= dom_id(post) %>">
+    <% image = post.images.first %>
+    <% if image.present? %>
+      <div class="post-image">
+        <%= link_to image_tag(image.url), refinery.blog_post_path(post) %>
+      </div>
+    <% end %>
+    <header class="post-header">
+        <h2><%= link_to post.title, refinery.blog_post_path(post) %></h2>
+        <div class="blog-entry-meta">
+            <div class="blog-entry-meta-date">
+                <i class="fa fa-clock-o"></i>
+                <span>
+                  <%= l(post.published_at.to_date, :format => :long) %>
+                </span>
+            </div>
+            <% if post.author_username.present? %>
+              <div class="blog-entry-meta-author">
+                  <i class="fa fa-user"></i>
+                  <%= post.author_username %>
+              </div>
+            <% end %>
+            <% if (tags = post.tags).any? %>
+              <div class="blog-entry-meta-tags">
+                  <i class="fa fa-tags"></i>
+                  <%=raw tags.collect { |tag| link_to tag, refinery.blog_tagged_posts_path(tag.id, tag.name.parameterize) }.to_sentence %>
+              </div>
+            <% end %> 
+        </div>
+    </header>
+    <div class="post-content">
+      <% if blog_post_teaser_enabled? %>
+        <%= blog_post_teaser(post) %>
+      <% else %>
+        <%= post.body.html_safe %>
+      <% end %>
+    </div>
+    <footer>
+      <% if blog_post_teaser_enabled? && post.custom_teaser.present? %>
+        <%= link_to t('read_more', :scope => 'refinery.blog.shared.posts'), refinery.blog_post_path(post), class: "btn btn-color" %>
+      <% end %>
+    </footer>
+  </article>
+  <%= render partial: "refinery/star" %>
+<% end %>

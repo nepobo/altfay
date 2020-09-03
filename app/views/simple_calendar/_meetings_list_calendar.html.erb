@@ -1,0 +1,43 @@
+<div class="fc-toolbar fc-header-toolbar">
+  <div class="fc-left">
+    <div class="fc-button-group">
+      <%= link_to calendar.url_for_previous_view, class: "fc-prev-button fc-button fc-state-default fc-corner-left", aria: {label: "prev"} do %>
+        <span class="fc-icon fc-icon-left-single-arrow"></span>
+      <% end %>
+      <%= link_to calendar.url_for_next_view, class: "fc-next-button fc-button fc-state-default fc-corner-right", aria: {label: "next"}  do %>
+        <span class="fc-icon fc-icon-right-single-arrow"></span>
+      <% end %>
+    </div>
+  </div>
+  <div class="fc-right">
+    <div class="fc-button-group">
+      <%= active_link_to main_app.dashboard_meetings_path(mode: 'month'), class: "fc-button fc-state-default fc-corner-left", active: { mode: 'month' }, class_active: "fc-state-active" do %>
+        <%= t("meeting.for_month") %>
+      <% end %>
+      <%= active_link_to main_app.dashboard_meetings_path(mode: 'week'), class: "fc-button fc-state-default", active: { mode: 'week' }, class_active: "fc-state-active" do %>
+        <%= t("meeting.for_week") %>
+      <% end %>
+      <%= active_link_to main_app.dashboard_meetings_path, class: "fc-button fc-state-default fc-corner-right", active: { mode: nil }, class_active: "fc-state-active" do %>
+        <%= t("meeting.list") %>
+      <% end %>
+    </div>
+  </div>
+  <div class="fc-center">
+      <h2><%= t('date.month_names')[start_date.month] %> <%= start_date.year %></h2>
+  </div>
+  <div class="fc-clear"></div>
+</div>
+
+<div class="fc-view-container">
+  <div class="fc-view fc-listWeek-view fc-list-view fc-widget-content">
+    <div class="fc-scroller">
+      <table class="fc-list-table">
+        <tbody>
+          <% date_range.each do |day| %> 
+            <% block.call day, sorted_events.fetch(day, []) %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

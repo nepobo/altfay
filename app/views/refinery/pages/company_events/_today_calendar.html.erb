@@ -1,0 +1,15 @@
+<% events.each do |event| %>
+  <% next unless event.start_time %>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="d-flex mr-2">
+        <div class="">
+          <%= event_time(event) %>
+        </div>
+        <div class="">
+          <%= link_to event.name, main_app.dashboard_meeting_path(event, date: event.start_time.to_date)  %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

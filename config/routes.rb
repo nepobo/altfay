@@ -1,0 +1,275 @@
+# frozen_string_literal: true
+
+require 'subdomain_route'
+
+Rails.application.routes.draw do
+  
+  mount Ckeditor::Engine => '/ckeditor'
+  
+  # Redirect www to root
+  constraints subdomain: 'www' do
+    get ':any', to: redirect(subdomain: nil, path: '/%{any}'), any: /.*/
+  end
+
+  ActiveAdmin.routes(self)
+  
+  namespace :admin do 
+    resources :users do 
+      resources :meetings do 
+        resources :recordings, only: :index
+        resources :meeting_attendees
+      end  
+    end  
+  end
+  
+  scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
+    namespace :dashboard do
+      get 'health_check', to: 'health_check/health_check#index'
+      
+      # Error routes.
+      match '/404', to: 'errors#not_found', via: :all, as: :not_found_page
+      match '/422', to: 'errors#unprocessable', via: :all
+      match '/500', to: 'errors#internal_error', via: :all
+
+      # Signup routes.
+      get '/signup', to: 'registrations#new', as: :signup
+      post '/signup', to: 'registrations#create', as: :create_user
+      get '/login', to: 'sessions#new', as: :login
+
+      # Redirect to terms page
+      match '/terms', to: 'users#terms', via: [:get, :post]
+
+      # Password reset resources.
+      resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
+        post :verify, as: :verify, on: :member
+      end  
+
+      # User resources.
+      scope '/u' do
+        # Handles login of greenlight provider accounts.
+        post '/login', to: 'sessions#create', as: :create_session
+
+        # Log the user out of the session.
+        get '/logout', to: 'sessions#destroy'
+
+        # Account management.
+        get '/:user_uid/edit', to: 'users#edit', as: :edit_user
+        patch '/:user_uid/edit', to: 'users#update', as: :update_user
+        delete '/:user_uid', to: 'users#destroy', as: :delete_user
+        patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', as: :update_user_time_zone
+        patch '/:user_uid/change_interface', to: 'users#change_interface', as: :change_user_interface
+        patch '/update_language', to: 'users#update_language', as: :update_user_language
+              
+        get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
+        post '/:user_uid/account_activations', to: 'account_activations#request_code', 
+                                               as: :account_activation_request_code
+        match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code',
+                                                            via: [:get, :post],  
+                                                            as: :account_activation_submit_code
+      end
+      
+      scope module: 'users' do
+        get '/personal_page', to: 'personal_pages#edit', as: :edit_personal_page
+        put '/personal_page', to: 'personal_pages#update', as: :update_personal_page 
+        
+        get '/schedule', to: 'schedule_items#index', as: :user_schedule
+        post '/schedule', to: 'schedule_items#create'
+        delete '/schedule', to: 'schedule_items#destroy'
+        post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
+              
+        resources :documents
+        resources :videos do 
+          resources :time_stamps
+          collection do 
+            patch :sort
+          end  
+        end
+        resources :video_categories
+        resources :document_categories
+        resources :pupil_videos, only: [:index, :show]
+        resources :pupil_documents, only: :index
+        resources :articles do 
+          member do 
+            put :publish, as: :publish
+            put :unpublish, as: :unpublish
+          end  
+        end
+        resources :tutors, only: :index do 
+          member do
+            post :subscribe
+            delete :unsubscribe
+          end
+        end
+        resources :contacts
+        resources :files, only: :index 
+        resources :conversations do
+          collection do 
+            get :select_contact
+            post :create_direct_conversation
+          end   
+          scope module: 'conversations' do 
+            resources :participants, only: :destroy do 
+              collection do 
+                get  :candidates
+                post :bulk_create
+              end  
+            end
+            resources :groups, only: :destroy do 
+              collection do 
+                get  :candidates
+                post :bulk_create
+              end  
+            end
+            resources :message_attachments do 
+              collection do 
+                get :videos
+                get :documents
+                post :add_documents
+                post :add_videos
+              end  
+            end  
+          end  
+        end  
+        resources :groups do 
+          scope module: 'groups' do
+            resources :members, only: [:index, :destroy] do 
+              collection do 
+                post :bulk_create
+                post :bulk_destroy
+                match :import, via: [:get, :post]
+              end  
+            end
+            resources :documents, only: :index do 
+              collection do
+                get  :show_documents_list
+                get  :show_categories_list
+                post :bulk_create
+                post :bulk_destroy
+              end
+              member do 
+                delete :destroy_document
+                delete :destroy_document_category
+              end  
+            end
+            resources :videos, only: :index do 
+              collection do
+                get  :show_videos_list
+                get  :show_categories_list
+                post :bulk_create
+                post :bulk_destroy
+              end
+              member do 
+                delete :destroy_video
+                delete :destroy_video_category
+              end
+            end
+          end  
+        end
+        resources :notifications, only: :show  
+      end
+      
+      resources :companies do 
+        scope module: 'companies' do
+          resources :subscriptions, only: [:index, :destroy, :create, :show]
+          resources :employees, only: [:index, :show]
+        end  
+      end  
+      
+      resources :subscriptions, only: [:index, :destroy] do 
+        member do
+          put :update_access_level, as: :update_access_level
+        end
+      end
+
+      # Handles Omniauth authentication.
+      #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
+      #get '/auth/failure', to: 'sessions#omniauth_fail'
+      
+      resources :invitations, only: [:show, :create] do 
+        member do 
+          post :approve
+          post :refuse
+        end  
+      end
+      
+      resources :potential_tutors, only: :create
+
+      # Room resources.
+      resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
+        member do
+          post '/', to: 'rooms#join', as: :join
+          patch '/', to: 'rooms#update', as: :update
+          post 'update_settings'
+          post 'start'
+          get 'logout'
+        end
+      end  
+      
+      resources :meetings, param: :meeting_uid do
+        member do
+          post '/', to: 'meetings#join', as: :join
+          patch '/', to: 'meetings#rename_recording', as: :rename_recording
+          post 'start'
+          get 'logout'
+          post 'notify', as: :notify
+          get 'export_attendees', as: :export_attendees
+          get 'details', as: :details
+        end
+      end 
+          
+      get '/recordings', to: 'recordings#index', as: :recordings
+        
+      post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
+          
+      # Recording operations routes
+      scope '/:meetingID' do
+        # Manage recordings
+        scope '/:record_id' do
+          get '/', to: 'recordings#edit', as: :edit_recording
+          post '/', to: 'recordings#update_recording', as: :update_recording
+          delete '/', to: 'recordings#delete_recording', as: :delete_recording
+        end
+      end
+          
+      root to: 'main#index', as: :root
+    end
+  end
+  
+  namespace :api, :defaults => {:format => :json} do
+     namespace :v1 do
+       resources :videos do
+         member do 
+           post :update_transcoding_status
+         end 
+       end
+       resources :documents do
+         member do 
+           post :update_status
+         end 
+       end
+       resources :notifications
+       resources :conversation_messages, only: :index
+     end
+  end
+  
+  mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
+  
+  Refinery::Core::Engine.routes.draw do
+    get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
+    get "tutors", to: "tutors#index", as: "refinery_tutors"
+    
+    #get "test_meeting_url", to: "meetings#index"
+    
+    constraints(SubdomainRoute) do
+      root to: 'personal_pages#index', as: "refinery_personal_page" 
+      get "schedule", to: "personal_pages#schedule", as: "refinery_personal_page_schedule"
+      get "articles", to: "personal_pages#articles", as: "refinery_personal_page_articles"
+      get "articles/:slug", to: "personal_pages#article", as: "refinery_personal_page_article"
+      get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
+      get "videos", to: "personal_pages#videos", as: "refinery_personal_page_videos"
+      get "videos/:id", to: "personal_pages#video", as: "refinery_personal_page_video"
+      #get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
+    end  
+  end 
+        
+end

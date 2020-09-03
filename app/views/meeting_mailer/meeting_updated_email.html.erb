@@ -1,0 +1,30 @@
+<div style="text-align:center; font-family:'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <div style="display:inline-block; background-color:#F5F7FB; border:1px solid #d3d3d3; padding: 25px 70px">
+
+      <h2 style="margin-bottom:30px">
+        <%= t('mailer.meeting.meeting_updated_email.subject', name: @meeting.name) %>
+      </h2>
+
+      <p>
+        <%= t('mailer.meeting.tutor') %>: <%= @meeting.owner.full_name %>
+      </p>
+      <p>
+        <%= t('mailer.meeting.time') %>: <%= @meeting.start_time.in_time_zone(@user.time_zone).strftime("%d.%m.%Y %H:%M (GMT %:z)") %>
+      </p>
+      <% unless @meeting.recurring.empty? %>
+        <p>
+          <%= t('mailer.meeting.schedule') %>: <%= @meeting.rule.to_s %>
+        </p>
+      <% end %>
+      <p>
+        <%= t('mailer.meeting.link') %>: <a href="<%= @meeting.invite_url %>"><%= @meeting.invite_url %></a>
+      </p>
+      
+      <p>
+        <small>
+          <%= t("mailer.footer.title_html", url: link_to("altfay.com", Rails.configuration.base_url)) %>
+        </small>  
+      </p>
+
+    </div>
+</div>

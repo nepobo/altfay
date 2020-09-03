@@ -1,0 +1,18 @@
+wb = xlsx_package.workbook
+
+wb.styles do |style|
+  project_heading = style.add_style(b: true, sz: 14)
+  heading = style.add_style(b: true)
+
+  wb.add_worksheet(name: truncate(@meeting.name, length: 30)) do |sheet|
+    #sheet.add_row ["attendees"], style: project_heading
+    sheet.add_row [t("downloaded_at"), Time.now.strftime("%b %-d, %Y")]
+    sheet.add_row []
+    @attendees.each do |date, attendees|
+      sheet.add_row [date], style: heading
+      attendees.map {|a| a.user.full_name }.uniq.each do |attendee|
+        sheet.add_row [attendee]
+      end  
+    end
+  end
+end

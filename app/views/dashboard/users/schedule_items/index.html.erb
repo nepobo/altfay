@@ -1,0 +1,19 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <h1><%= t("schedule.schedule") %></h1>
+      <p><%= raw t("schedule.tip", minutes: current_user.lesson_duration, url: ("<a href=#{dashboard_update_user_path(current_user, setting: :schedule)}>настройках</a>").html_safe) %></p>
+      <%= form_for current_user, url: dashboard_set_user_lesson_duration_path, method: :post, html: {id: 'lesson-duration-form', class: ""} do |f|  %>
+        <div class="form-group row">
+          <%= f.label t("settings.schedule.lesson_duration"), class: "col-form-label col-sm-4 col-md-3 col-lg-2" %>
+          <div class="col-sm-4 col-md-3">
+            <%= f.select :lesson_duration, lesson_duration_options, {}, { class: "form-control custom-select" } %>
+          </div>  
+        </div>
+      <% end %>
+      <div id="schedule">
+        <%= render partial: 'schedule_items', locals: {schedule_items: @schedule_items} %>
+      </div>  
+    </div>  
+  </div>  
+</div> 

@@ -1,0 +1,13 @@
+<% slideshow = Refinery::ImageSlideshows::ImageSlideshow.includes(:image_slides).find_by_title('Home Page Slideshow') %>
+<section class="sect-banner">
+	<!-- Slider animation -->
+	<ul class="kf-slider">
+		<% slideshow && slideshow.image_slides.each_with_index do |image_slide, index| %>
+			<li style="background-image: url(<%= image_slide.image.url %>)">
+				<%= raw image_slide.body %>
+			</li>
+		<% end %>
+	</ul>
+	<div class="v-center">
+	</div>
+</section>

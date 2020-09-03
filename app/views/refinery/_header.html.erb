@@ -1,0 +1,83 @@
+<div class="top-bar hidden-xs">
+  <div>
+    <div class="container">
+      <%= render "refinery/language_selector" %>
+      <div class="phone-login pull-right">
+          <% if ::Refinery::Setting.find_or_set(:show_phone_on_header, false) %>
+            <a><i class="fa fa-phone"></i> <%= ::Refinery::Setting.find_or_set(:altfay_phone, '12345') %></a>
+          <% end %>
+          <%= render 'refinery/top_header_menu' %> 
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main-header">
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo pull-left">
+      <% if @current_company &&
+        (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first) %>
+        <h1><%= link_to @current_company.name, company_root_page.url %></h1>
+      <% else %>
+        <%= link_to refinery.root_url(subdomain: false) do %>
+          <%= image_tag "frontend/logo.png", height: "55px", width: "auto" %>
+        <% end %>
+      <% end %> 
+    </div>
+    <!-- /Logo -->
+    <div class="language-select-mobile" >
+      <%= render "refinery/language_selector" %>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile navbar-header">
+        <a class="navbar-toggle" data-toggle="collapse" href=".navbar-collapse">
+        <i class="fa fa-bars fa-2x"></i>
+        </a> 
+    </div>
+    
+    <% if false # personal_page.present? %>
+      <nav id="menu" class="collapse navbar-collapse menu" role="navigation">
+        <ul class="nav navbar-nav">
+          <li>
+            <%= link_to t("frontend.personal_page.menu.information"), refinery_personal_page_url(subdomain: personal_page.subdomain), id: (params[:action] == 'index' ? 'current' : nil) %>
+          </li>
+          <li>
+            <%= link_to t("frontend.personal_page.menu.schedule"), refinery_personal_page_schedule_url(subdomain: personal_page.subdomain), id: (params[:action] == 'schedule' ? 'current' : nil) %>
+          </li>
+          <li>
+            <%= link_to t("frontend.personal_page.menu.articles"), refinery_personal_page_articles_url(subdomain: personal_page.subdomain), id: (params[:action] == 'articles' ? 'current' : nil) %>
+          </li>
+          <li>
+            <%= link_to t("frontend.personal_page.menu.documents"), refinery_personal_page_documents_url(subdomain: personal_page.subdomain), id: (params[:action] == 'documents' ? 'current' : nil) %>
+          </li>
+          <li>
+            <%= link_to t("frontend.personal_page.menu.videos"), refinery_personal_page_videos_url(subdomain: personal_page.subdomain), id: (params[:action] == 'videos' ? 'current' : nil) %>
+          </li>
+        </ul>
+      </nav>
+    <% elsif @current_company.present? &&
+            (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first)
+    %>
+      <%=
+        pages = Refinery::Menu.new company_root_page.descendants.fast_menu
+        main_menu = Refinery::Pages::MenuPresenter.new(pages, self)
+        main_menu.menu_role = 'navigation'
+        main_menu.to_html
+      %>
+    <% else %>
+      <nav class="collapse navbar-collapse menu registrations-links" role="navigation">
+        <ul class="nav navbar-nav sf-menu">
+          <%= render 'refinery/top_header_mobile_menu' %> 
+        </ul>
+      </nav>  
+      <%# cache [I18n.locale, 'main_menu', @page, Refinery::Page.fast_menu.map(&:updated_at).max] do %>
+        <%=
+          main_menu = Refinery::Pages::MenuPresenter.new(refinery_menu_pages, self)
+          main_menu.menu_role = 'navigation'
+          main_menu.to_html
+        %>
+      <%# end %>
+    <% end %>  
+  </div>
+</div>

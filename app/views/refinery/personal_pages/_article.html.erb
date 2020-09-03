@@ -1,0 +1,27 @@
+<article class="post hentry">
+  <div class="post-image">
+    <%= link_to image_tag(article.hero_image.url), refinery_personal_page_article_path(article.slug) %>
+  </div>
+  <header class="post-header">
+      <h2><%= link_to article.title, refinery_personal_page_article_path(article.slug) %></h2>
+      <div class="blog-entry-meta">
+          <div class="blog-entry-meta-date">
+              <i class="fa fa-clock-o"></i>
+              <span>
+                <%= l(article.published_at.to_date, :format => :long) %>
+              </span>
+          </div>
+          <div class="blog-entry-meta-author">
+              <i class="fa fa-user"></i>
+              <%= article.author.full_name %>
+          </div>
+      </div>
+  </header>
+  <div class="post-content">
+     <%= raw article.teaser %>
+  </div>
+  <footer>
+    <%= link_to t('read_more'), refinery_personal_page_article_path(article.slug), class: "btn btn-color" %>
+  </footer>
+</article>
+<%= render partial: "refinery/star" %>

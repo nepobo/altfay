@@ -1,0 +1,40 @@
+class Notification < ApplicationRecord
+  belongs_to :user
+  belongs_to :notificatable, polymorphic: true
+  
+  scope :unread, -> { where(is_read: false) }
+  
+  def avatar_url
+    case self.notificatable_type
+    when "Invitation"
+      notificatable.tutor.avatar.url
+    else 
+      ""
+    end
+  end  
+  
+  def message
+    case self.notificatable_type
+    when "Invitation"
+      notif_message = if notificatable.group.present? 
+        I18n.t("invitation.notification_text_with_group", 
+                 tutor_name: notificatable.tutor.full_name, 
+                 group_name: notificatable.group.name
+              )
+      else 
+        I18n.t("invitation.notification_text")
+      end
+      notif_message          
+    else 
+      ""
+    end    
+  end  
+  
+  def read
+    update_attributes(is_read: true)
+  end  
+  
+  def to_param
+    id
+  end  
+end  

@@ -1,0 +1,17 @@
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("header.dropdown.settings") %></label>
+<nav class="nav nav-sidebar tx-13">
+  <% if current_user.tutor? %>
+    <%= active_link_to dashboard_edit_personal_page_path, class: "nav-link" do %>
+      <i data-feather="edit-3"></i> <span><%= t("header.dropdown.personal_page.title") %></span>
+    <% end %>
+  <% end %>
+  <%= active_link_to dashboard_edit_user_path(current_user, setting: "account"), class: "nav-link", active: { setting: "account" } do %>
+    <i data-feather="user"></i> <span><%= t("settings.account.title") %></span>
+  <% end %>
+  <%= active_link_to dashboard_edit_user_path(current_user, setting: "password"), class: "nav-link", active: { setting: "password" } do %>
+    <i data-feather="lock"></i> <span><%= t("settings.password.title") %></span>
+  <% end %>
+  <%= active_link_to dashboard_edit_user_path(current_user, setting: "delete"), class: "nav-link", active: { setting: "delete" } do %>
+    <i data-feather="trash-2"></i> <span><%= t("settings.delete.title") %></span>
+  <% end %>
+</nav>

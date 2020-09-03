@@ -1,0 +1,42 @@
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
+
+<% content_for :body_class, "app-calendar no-right-sidebar" %>
+
+<% content_for :content_body_class, "calendar-content-body" %>
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar" data-url="<%= dashboard_meetings_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>
+  <% if policy(Meeting).create? %>
+    <%= link_to  new_dashboard_meeting_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+      <span data-toggle="tooltip" title="<%= t("meeting.new_meeting_title") %>"><i data-feather="plus"></i></span>
+    <% end %>
+  <% end %>   
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= link_to "#", class: "btn btn-xs btn-primary btn-block d-block d-lg-none", data: { toggle: "mainContent" } do %>
+    <%= t("meeting.calendar") %> <i data-feather="arrow-right"></i>
+  <% end %>
+  <div id="upcomingEvents">
+    <%= render "list", events: @upcoming_events %>
+  </div>
+<% end %>  
+
+<% content_for :content_body do %>
+  <%= render "month_calendar", events: @events %>
+<% end %>
+
+<% content_for :modals do %>
+  <div class="modal calendar-modal-event fade effect-scale" id="modalCalendarEvent" role="dialog" aria-hidden="true"></div>
+  <div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true"></div>
+<% end %> 
+
+
+
+   

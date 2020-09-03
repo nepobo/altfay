@@ -1,0 +1,68 @@
+<%= content_for :title, t('group_content.add_documents') %>
+
+<%= form_tag add_documents_dashboard_conversation_message_attachments_path(@conversation) do %>
+  <div class="card-body add-group-content-modal">
+    <% if current_user.tutor? %>
+      <div class="row">
+        <div class="col-md-12 mb-3 d-flex justify-content-between">
+          <div>
+            <%= link_to documents_dashboard_conversation_message_attachments_path(@conversation), class: "btn btn-white btn-xs disabled", data: { modal: true }, disabled: true do %>
+              <%= t('document.documents') %>
+            <% end %>
+            <%= link_to videos_dashboard_conversation_message_attachments_path(@conversation), class: "btn btn-white btn-xs", data: { modal: true } do %>
+              <%= t('video.videos') %>
+            <% end %>
+          </div>
+          <div>
+            <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary btn-xs", data: { modal: true } %>
+          </div>    
+        </div>
+      </div>
+    <% else %>
+        <div class="row">
+          <div class="col-md-12">
+              <%= link_to t("document.new_document_title"), new_dashboard_document_path, class: "btn btn-primary btn-xs btn-block", data: { modal: true } %>
+          </div>
+        </div>
+    <% end %>
+    <div class="row">
+      <div class="col-md-12 mb-2 mt-2">
+        <input type="text" name="search" value="" class="form-control" placeholder="<%= t('group_content.find_by_document_title_or_category') %>"/>
+      </div>  
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-md-12 modal-vertical-content">
+        <% if @documents.any? %>
+          <ul>
+            <% @documents.each do |document| %>
+              <li>
+                <label class="custom-control custom-checkbox">
+                  <%= check_box_tag "document_ids[]", document.id, false, class: "custom-control-input" %>
+                  <span class="custom-control-label">
+                    <text>
+                      <%= [image_tag(FileTypeIcon.for_file_type(document.file_type), width: "25px"), document.title].join(" ").html_safe %>
+                      <% if document.category %>
+                        <small>/ <%= document.category.full_title %></small>
+                      <% end %>
+                    </text>   
+                  </span>
+                </label>               
+              </li>
+            <% end %>
+          </ul> 
+        <% else %>
+          <div class="text-center">
+            <%= t("document.no_user_documents") %>
+          </div>
+        <% end %>
+      </div>  
+    </div>   
+  </div>
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= submit_tag t("add"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %> 

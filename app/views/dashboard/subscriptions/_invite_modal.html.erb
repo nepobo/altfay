@@ -1,0 +1,56 @@
+<div class="modal fade" id="inviteModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content text-center">
+      <div class="modal-body">
+        <div class="card-title">
+          <%= t("invitation.invite_help_text") %>
+        </div>  
+        
+        <%= form_for :invitation, url: dashboard_invitations_path, method: :post do |f|  %>
+          <div class="card-body p-6">
+            <div class="form-group">
+              <%= phone_field_tag :short_phone, nil, class: "form-control phone-input", required: true %>
+            </div>
+            <div class="form-group">
+              <%= f.select :group_id, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, nil), {include_blank: true, prompt: t("subscription.select_group")}, { class: "form-control multiselect" } %>
+            </div>      
+          </div>
+          <div class="card-footer">
+            <%= f.submit t("invitation.title"), class: "btn btn-primary float-right" %>
+            <%= link_to t("cancel"), "#", class: "btn btn-link float-left", data: {dismiss: "modal"},  aria: {label: "Close"} %>
+          </div>
+        <% end %>  
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $('#inviteModal').on('shown.bs.modal', function (e) { 
+    var phoneInput = document.querySelector('.phone-input');
+    if (phoneInput) {
+      var curCountry = $(".phone-input").data('country');
+      var country;
+      if (curCountry) {
+        country = curCountry
+      } else {
+        country = "auto"
+      };
+      window.intlTelInput(phoneInput, {
+        preferredCountries: ["ru", "us"],
+        autoPlaceholder: "aggressive",
+        formatOnDisplay: true,
+        separateDialCode: true,
+        initialCountry: country,
+        hiddenInput: "invitation[phone]",
+        geoIpLookup: function(success, failure) {
+          $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+            var countryCode = (resp && resp.country) ? resp.country : "";
+            success(countryCode);
+          });
+        },
+        utilsScript: "<%= asset_url 'libphonenumber/utils.js' %>"
+      });
+    };
+  });
+</script>  

@@ -1,0 +1,30 @@
+<div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 file-document" id="document_<%= document.id %>">
+  <div class="card card-file">
+    <div class="dropdown-file">
+      <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <!-- <a href="#modalShare" data-toggle="modal" class="dropdown-item share"><i data-feather="share"></i>Share</a> -->
+        <%= link_to edit_dashboard_document_path(document), class: "dropdown-item rename", data: { modal: true } do %>
+          <i data-feather="edit"></i> <%= t("edit") %>
+        <% end %>
+        <%= link_to dashboard_document_path(document), method: :delete, class: "dropdown-item delete", data: { confirm: t("document.destroy_confirm_text") } do %>
+          <i data-feather="trash"></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div><!-- dropdown -->
+    <div class="card-file-thumb tx-danger" >
+      <%= link_to document.url, target: "_blank"  do %>
+        <%= image_tag(FileTypeIcon.for_file_type(document.file_type), width: "40px") %>
+      <% end %>
+    </div>
+    <div class="card-body">
+      <h6><%= link_to document.title, document.url, class: "link-02", target: "_blank" %></h6>
+      <p class="ellipsis document-category">
+        <%= document.category&.full_title %>
+      </p>
+    </div>
+    <div class="card-footer"><span class="d-none d-sm-inline">
+      <%= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>
+    </div>
+  </div>
+</div><!-- col -->

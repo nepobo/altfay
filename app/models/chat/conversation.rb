@@ -1,0 +1,86 @@
+# frozen_string_literal: true
+
+module Chat
+  class Conversation < ApplicationRecord
+    enum convo_mode: [:group, :direct], _prefix: :mode
+    
+    has_many :conversation_participants,
+      class_name: 'Chat::ConversationParticipant',
+      dependent: :destroy,
+      foreign_key: :chat_conversation_id
+      
+    has_many :conversation_groups,
+      class_name: 'Chat::ConversationGroup',
+      dependent: :destroy,
+      foreign_key: :chat_conversation_id
+
+    has_many :messages,
+      class_name: 'Chat::Message',
+      dependent: :destroy,
+      foreign_key: :chat_conversation_id
+
+    has_many :participants, through: :conversation_participants
+    has_many :groups, through: :conversation_groups, class_name: 'User::Group'
+    
+    validates :name, presence: true
+    
+    scope :ordered, -> { order(:name) }
+    
+    def self.available_for(user)
+      return user.conversations if user.tutor?
+      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id).pluck(:chat_conversation_id) + 
+                         Chat::ConversationGroup.where(user_group_id: user.group_memberships.pluck(:group_id))
+                                                .pluck(:chat_conversation_id)
+      Chat::Conversation.where(id: conversation_ids) 
+    end  
+    
+    def candidates
+      return User.none unless admin.present?
+      admin.contacts.where.not(id: conversation_participants.pluck(:user_id)).ordered
+    end
+    
+    def candidate_groups
+      return User::Group.none unless admin.present?
+      admin.groups.where.not(id: conversation_groups.pluck(:user_group_id)).ordered
+    end
+    
+    def admin
+      conversation_participants.where(is_owner: true).first&.participant
+    end
+    
+    def all_participants
+      user_ids = conversation_participants.where(is_owner: false).pluck(:user_id) + 
+                 User::Group::Member.where(group_id: groups.pluck(:id)).pluck(:user_id)
+      User.where(id: user_ids)          
+    end  
+    
+    def name_for(user)
+      return self.name if mode_group?
+      interlocutor = participants.where.not(id: user.id).first
+      interlocutor.present? ? interlocutor.full_name : self.name
+    end
+    
+    def interlocutor_for(user)
+      participants.where.not(id: user.id).first
+    end
+    
+    def update_online_status_for_user(user:, online:)
+      participant = conversation_participants.where(user_id: user.id).first
+      participant.update_attributes(online: online)
+    end
+    
+    def reset_unread_messages_size(user:)
+      participant = conversation_participants.where(user_id: user.id).first
+      participant.update_attributes(unread_messages_size: 0)
+    end 
+    
+    def unread_messages_size(user:)
+      participant = conversation_participants.where(user_id: user.id).first
+      participant.unread_messages_size
+    end  
+      
+    def to_param
+      self.id
+    end  
+  end
+end

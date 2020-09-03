@@ -1,0 +1,36 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %>  
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" id="search_bar">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% if @grouped_employees.any? %>
+    <%= render "employees_list", grouped_employees: @grouped_employees %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("employee.there_are_no_employees") %></label>
+    </div>
+  <% end %>  
+<% end %>
+
+<%= content_for :content_header do %>
+  <nav class="nav">
+    <a href="#contactInformation" class="nav-link active" data-toggle="tab"><%= t("employee.employee_information") %></a>
+  </nav>
+<% end %>
+
+<% content_for :content_body do %>
+  <% if @employee %>
+    <%= render "employee_information", employee: @employee %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("employee.there_are_no_employees") %></h2>
+      </div>
+    </div>
+  <% end %>  
+<% end %>

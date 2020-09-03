@@ -1,0 +1,82 @@
+<header class="navbar navbar-header navbar-header-fixed">
+  <% if layout == "chat" %>
+    <a href="" id="chatContentClose" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% else %>  
+    <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
+  <% end %>
+  <div class="navbar-brand">
+    <%= link_to dashboard_root_path, class: "df-logo" do %>
+      Alt<span>fay</span>
+    <% end %>
+  </div><!-- navbar-brand -->
+  <div id="navbarMenu" class="navbar-menu-wrapper">
+    <div class="navbar-menu-header">
+      <%= link_to dashboard_root_path, class: "df-logo" do %>
+        Alt<span>fay</span>
+      <% end %>
+      <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
+    </div><!-- navbar-menu-header -->
+    <ul class="nav navbar-menu"> 
+      <!--<li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none">Main Navigation</li>
+      <%#= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
+        <i data-feather="users"></i> <%#= t("frontend.top_menu.contacts") %>
+      <%# end %>
+      <%#= active_link_to dashboard_videos_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/videos", "dashboard/users/documents", "dashboard/recordings",  "dashboard/users/video_categories",  "dashboard/users/document_categories"], []] do %>
+        <i data-feather="file"></i> <%#= t("frontend.top_menu.files") %>
+      <%# end %>
+      <%#= active_link_to dashboard_meetings_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="video"></i> <%#= t("frontend.top_menu.meetings") %>
+      <%# end %>
+      <%# if current_user.try(:page) && policy(current_user.page).update? %>
+        <%#= active_link_to dashboard_edit_personal_page_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="book-open"></i> <%#= t("header.dropdown.personal_page.title") %>
+        <%# end %>
+      <%# end %>-->
+    </ul>
+  </div><!-- navbar-menu-wrapper -->
+  <div class="navbar-right">
+    <% if current_user.show_become_tutor_link? %>
+      <div>
+        <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+          <span class="d-none d-sm-block"><%= t("potential_tutor.become_tutor") %></span>
+          <span class="d-visible d-sm-none"><i data-feather="edit-3"></i></span>
+        <% end %>
+      </div>   
+    <% end %>
+    <% if current_user.company_admin? %>
+      <% interface_for_change = current_user.interface_default? ? "admin" : "default" %>
+      <%= form_for current_user, url: dashboard_change_user_interface_path(current_user) do |f| %>
+        <button type="submit" class="btn btn-sm">
+          <span class="d-none d-sm-block"><%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}", company_name: current_user.curated_company&.name)) %></span>
+          <span class="d-visible d-sm-none"><i data-feather="toggle-right"></i></span>
+        </button>
+      <% end %>
+    <% end %> 
+    <div class="dropdown dropdown-notification" id="notificationsCenter">
+    </div><!-- dropdown -->
+    <div class="dropdown dropdown-profile">
+      <a href="" class="dropdown-link" data-toggle="dropdown" data-display="static">
+        <%= user_avatar(user: current_user, size: "sm", show_online_status: false) %>
+      </a><!-- dropdown-link -->
+      <div class="dropdown-menu dropdown-menu-right tx-13">
+        <div class="mg-b-15">
+          <%= user_avatar(user: current_user, size: "lg", show_online_status: false) %>
+        </div>
+        <h6 class="tx-semibold mg-b-5"><%= current_user.full_name %></h6>
+        <p class="mg-b-25 tx-12 tx-color-03"></p>
+        <%= link_to dashboard_edit_user_path(current_user, setting: "account", sidebar: true), class: "dropdown-item" do %>
+          <i data-feather="settings"></i> <%= t("header.dropdown.settings") %>
+        <% end %>
+        <% if current_user.has_role? :admin %>
+          <%= link_to "/admin", class: "dropdown-item" do %>
+            <i data-feather="user"></i> <%= t("header.dropdown.admin_dashboard") %>
+          <% end %>
+        <% end %>
+        <div class="dropdown-divider"></div>
+        <%= link_to dashboard_logout_path, class: "dropdown-item" do %>
+          <i data-feather="log-out"></i> <%= t("header.dropdown.signout") %>
+        <% end %>
+      </div><!-- dropdown-menu -->
+    </div><!-- dropdown -->
+  </div><!-- navbar-right -->
+</header><!-- navbar -->
