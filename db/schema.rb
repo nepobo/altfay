@@ -1,0 +1,819 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# Note that this schema.rb definition is the authoritative source for your
+# database schema. If you need to create the application database on another
+# system, you should be using db:schema:load, not running all the migrations
+# from scratch. The latter is a flawed and unsustainable approach (the more migrations
+# you'll amass, the slower it'll run and the greater likelihood for issues).
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema.define(version: 20200808083406) do
+
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "plpgsql"
+
+  create_table "active_admin_comments", id: :serial, force: :cascade do |t|
+    t.string "namespace"
+    t.text "body"
+    t.string "resource_type"
+    t.integer "resource_id"
+    t.string "author_type"
+    t.integer "author_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["author_type", "author_id"], name: "index_active_admin_comments_on_author_type_and_author_id"
+    t.index ["namespace"], name: "index_active_admin_comments_on_namespace"
+    t.index ["resource_type", "resource_id"], name: "index_active_admin_comments_on_resource_type_and_resource_id"
+  end
+
+  create_table "chat_conversation_groups", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_group_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_conversation_id"], name: "index_chat_conversation_groups_on_chat_conversation_id"
+    t.index ["user_group_id", "chat_conversation_id"], name: "index_conversation_participants_on_group_id_and_conversation_id", unique: true
+    t.index ["user_group_id"], name: "index_chat_conversation_groups_on_user_group_id"
+  end
+
+  create_table "chat_conversation_participants", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "is_owner", default: false
+    t.boolean "online", default: false
+    t.integer "unread_messages_size", default: 0
+    t.index ["chat_conversation_id"], name: "index_chat_conversation_participants_on_chat_conversation_id"
+    t.index ["user_id", "chat_conversation_id"], name: "index_conversation_participants_on_user_id_and_conversation_id", unique: true
+    t.index ["user_id"], name: "index_chat_conversation_participants_on_user_id"
+  end
+
+  create_table "chat_conversations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "name"
+    t.integer "convo_mode", default: 0
+    t.index ["convo_mode"], name: "index_chat_conversations_on_convo_mode"
+  end
+
+  create_table "chat_message_attachments", force: :cascade do |t|
+    t.bigint "chat_message_id", null: false
+    t.bigint "attachment_id"
+    t.string "attachment_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachment_type", "attachment_id"], name: "chat_message_attachments_index_on_attachment_type_and_id"
+    t.index ["chat_message_id"], name: "index_chat_message_attachments_on_chat_message_id"
+  end
+
+  create_table "chat_messages", force: :cascade do |t|
+    t.bigint "chat_conversation_id"
+    t.bigint "user_id"
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_conversation_id"], name: "index_chat_messages_on_chat_conversation_id"
+    t.index ["user_id"], name: "index_chat_messages_on_user_id"
+  end
+
+  create_table "ckeditor_assets", force: :cascade do |t|
+    t.string "data_file_name", null: false
+    t.string "data_content_type"
+    t.integer "data_file_size"
+    t.string "type", limit: 30
+    t.integer "width"
+    t.integer "height"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["type"], name: "index_ckeditor_assets_on_type"
+  end
+
+  create_table "companies", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.string "content_page_slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "company_subscriptions", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_subscriptions_on_company_id"
+    t.index ["user_id"], name: "index_company_subscriptions_on_user_id"
+  end
+
+  create_table "friendly_id_slugs", force: :cascade do |t|
+    t.string "slug", null: false
+    t.integer "sluggable_id", null: false
+    t.string "sluggable_type", limit: 50
+    t.string "scope"
+    t.datetime "created_at"
+    t.string "locale"
+    t.index ["locale"], name: "index_friendly_id_slugs_on_locale"
+    t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
+    t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
+    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "invitations", force: :cascade do |t|
+    t.integer "tutor_id"
+    t.integer "user_id"
+    t.string "phone", limit: 32
+    t.string "phone_e164", limit: 32
+    t.string "key", limit: 40
+    t.datetime "approved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "sent_times", default: 0
+    t.integer "group_id"
+    t.index ["key"], name: "index_invitations_on_key"
+  end
+
+  create_table "meeting_attendees", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "meeting_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_attendees_on_meeting_id"
+    t.index ["user_id"], name: "index_meeting_attendees_on_user_id"
+  end
+
+  create_table "meeting_groups", force: :cascade do |t|
+    t.integer "meeting_id", null: false
+    t.integer "user_group_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_groups_on_meeting_id"
+    t.index ["user_group_id"], name: "index_meeting_groups_on_user_group_id"
+  end
+
+  create_table "meeting_participants", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "meeting_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_participants_on_meeting_id"
+    t.index ["user_id"], name: "index_meeting_participants_on_user_id"
+  end
+
+  create_table "meetings", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.text "description"
+    t.string "uid"
+    t.datetime "start_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "time_zone", default: "UTC"
+    t.string "bbb_id"
+    t.integer "sessions", default: 0
+    t.datetime "last_session"
+    t.string "settings", default: "{ }"
+    t.string "moderator_pw"
+    t.string "attendee_pw"
+    t.boolean "default"
+    t.text "recurring"
+    t.integer "access_mode", default: 0
+    t.string "password"
+    t.integer "creator_id"
+    t.boolean "send_email", default: false
+    t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
+    t.index ["name"], name: "index_meetings_on_name"
+    t.index ["uid"], name: "index_meetings_on_uid"
+    t.index ["user_id"], name: "index_meetings_on_user_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "notificatable_type"
+    t.bigint "notificatable_id"
+    t.boolean "is_read", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["notificatable_type", "notificatable_id"], name: "index_notifications_on_notificatable_type_and_notificatable_id"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
+  end
+
+  create_table "occupation_translations", force: :cascade do |t|
+    t.integer "occupation_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.index ["locale"], name: "index_occupation_translations_on_locale"
+    t.index ["occupation_id"], name: "index_occupation_translations_on_occupation_id"
+  end
+
+  create_table "occupations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "slug"
+    t.integer "parent_id"
+    t.integer "position", default: 0
+    t.index ["slug"], name: "index_occupations_on_slug", unique: true
+  end
+
+  create_table "occupations_users", id: false, force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "occupation_id", null: false
+  end
+
+  create_table "potential_tutors", force: :cascade do |t|
+    t.integer "user_id"
+    t.text "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_potential_tutors_on_user_id"
+  end
+
+  create_table "refinery_authentication_devise_roles", id: :serial, force: :cascade do |t|
+    t.string "title"
+  end
+
+  create_table "refinery_authentication_devise_roles_users", id: false, force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "role_id"
+    t.index ["role_id", "user_id"], name: "refinery_roles_users_role_id_user_id"
+    t.index ["user_id", "role_id"], name: "refinery_roles_users_user_id_role_id"
+  end
+
+  create_table "refinery_authentication_devise_user_plugins", id: :serial, force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.integer "position"
+    t.index ["name"], name: "index_refinery_authentication_devise_user_plugins_on_name"
+    t.index ["user_id", "name"], name: "refinery_user_plugins_user_id_name", unique: true
+  end
+
+  create_table "refinery_authentication_devise_users", id: :serial, force: :cascade do |t|
+    t.string "username", null: false
+    t.string "email", null: false
+    t.string "encrypted_password", null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.integer "sign_in_count"
+    t.datetime "remember_created_at"
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string "slug"
+    t.string "full_name"
+    t.index ["id"], name: "index_refinery_authentication_devise_users_on_id"
+    t.index ["slug"], name: "index_refinery_authentication_devise_users_on_slug"
+  end
+
+  create_table "refinery_blog_categories", id: :serial, force: :cascade do |t|
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string "slug"
+    t.index ["id"], name: "index_refinery_blog_categories_on_id"
+    t.index ["slug"], name: "index_refinery_blog_categories_on_slug"
+  end
+
+  create_table "refinery_blog_categories_blog_posts", id: :serial, force: :cascade do |t|
+    t.integer "blog_category_id"
+    t.integer "blog_post_id"
+    t.index ["blog_category_id", "blog_post_id"], name: "index_blog_categories_blog_posts_on_bc_and_bp"
+  end
+
+  create_table "refinery_blog_category_translations", force: :cascade do |t|
+    t.integer "refinery_blog_category_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.string "slug"
+    t.index ["locale"], name: "index_refinery_blog_category_translations_on_locale"
+    t.index ["refinery_blog_category_id"], name: "index_a0315945e6213bbe0610724da0ee2de681b77c31"
+  end
+
+  create_table "refinery_blog_comments", id: :serial, force: :cascade do |t|
+    t.integer "blog_post_id"
+    t.boolean "spam"
+    t.string "name"
+    t.string "email"
+    t.text "body"
+    t.string "state"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.index ["blog_post_id"], name: "index_refinery_blog_comments_on_blog_post_id"
+    t.index ["id"], name: "index_refinery_blog_comments_on_id"
+  end
+
+  create_table "refinery_blog_post_translations", force: :cascade do |t|
+    t.integer "refinery_blog_post_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "body"
+    t.text "custom_teaser"
+    t.string "custom_url"
+    t.string "slug"
+    t.string "title"
+    t.index ["locale"], name: "index_refinery_blog_post_translations_on_locale"
+    t.index ["refinery_blog_post_id"], name: "index_refinery_blog_post_translations_on_refinery_blog_post_id"
+  end
+
+  create_table "refinery_blog_posts", id: :serial, force: :cascade do |t|
+    t.string "title"
+    t.text "body"
+    t.boolean "draft"
+    t.datetime "published_at"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.integer "user_id"
+    t.string "custom_url"
+    t.text "custom_teaser"
+    t.string "source_url"
+    t.string "source_url_title"
+    t.integer "access_count", default: 0
+    t.string "slug"
+    t.string "username"
+    t.index ["access_count"], name: "index_refinery_blog_posts_on_access_count"
+    t.index ["id"], name: "index_refinery_blog_posts_on_id"
+    t.index ["slug"], name: "index_refinery_blog_posts_on_slug"
+  end
+
+  create_table "refinery_image_page_translations", force: :cascade do |t|
+    t.integer "refinery_image_page_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "caption"
+    t.index ["locale"], name: "index_refinery_image_page_translations_on_locale"
+    t.index ["refinery_image_page_id"], name: "index_186c9a170a0ab319c675aa80880ce155d8f47244"
+  end
+
+  create_table "refinery_image_pages", force: :cascade do |t|
+    t.integer "image_id"
+    t.integer "page_id"
+    t.integer "position"
+    t.text "caption"
+    t.string "page_type", default: "page"
+    t.index ["image_id"], name: "index_refinery_image_pages_on_image_id"
+    t.index ["page_id"], name: "index_refinery_image_pages_on_page_id"
+  end
+
+  create_table "refinery_image_slide_translations", force: :cascade do |t|
+    t.integer "refinery_image_slide_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.string "caption"
+    t.string "link_url"
+    t.text "body"
+    t.index ["locale"], name: "index_refinery_image_slide_translations_on_locale"
+    t.index ["refinery_image_slide_id"], name: "index_5ac35453397a11bd57cdf12fa8d7a3d98afd3e0e"
+  end
+
+  create_table "refinery_image_slides", force: :cascade do |t|
+    t.string "title"
+    t.integer "position"
+    t.integer "image_slideshow_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "image_id"
+    t.string "caption"
+    t.string "link_url"
+  end
+
+  create_table "refinery_image_slideshows", force: :cascade do |t|
+    t.string "title"
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "js_config"
+    t.string "height"
+    t.string "width"
+  end
+
+  create_table "refinery_image_translations", force: :cascade do |t|
+    t.integer "refinery_image_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_alt"
+    t.string "image_title"
+    t.index ["locale"], name: "index_refinery_image_translations_on_locale"
+    t.index ["refinery_image_id"], name: "index_refinery_image_translations_on_refinery_image_id"
+  end
+
+  create_table "refinery_images", id: :serial, force: :cascade do |t|
+    t.string "image_mime_type"
+    t.string "image_name"
+    t.integer "image_size"
+    t.integer "image_width"
+    t.integer "image_height"
+    t.string "image_uid"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  create_table "refinery_inquiries_inquiries", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "email"
+    t.string "phone"
+    t.text "message"
+    t.boolean "spam", default: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string "company"
+    t.index ["id"], name: "index_refinery_inquiries_inquiries_on_id"
+  end
+
+  create_table "refinery_page_part_translations", force: :cascade do |t|
+    t.integer "refinery_page_part_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "body"
+    t.index ["locale"], name: "index_refinery_page_part_translations_on_locale"
+    t.index ["refinery_page_part_id"], name: "index_refinery_page_part_translations_on_refinery_page_part_id"
+  end
+
+  create_table "refinery_page_parts", id: :serial, force: :cascade do |t|
+    t.integer "refinery_page_id"
+    t.string "slug"
+    t.integer "position"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string "title"
+    t.index ["id"], name: "index_refinery_page_parts_on_id"
+    t.index ["refinery_page_id"], name: "index_refinery_page_parts_on_refinery_page_id"
+  end
+
+  create_table "refinery_page_translations", force: :cascade do |t|
+    t.integer "refinery_page_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.string "custom_slug"
+    t.string "menu_title"
+    t.string "slug"
+    t.index ["locale"], name: "index_refinery_page_translations_on_locale"
+    t.index ["refinery_page_id"], name: "index_refinery_page_translations_on_refinery_page_id"
+  end
+
+  create_table "refinery_pages", id: :serial, force: :cascade do |t|
+    t.integer "parent_id"
+    t.string "path"
+    t.boolean "show_in_menu", default: true
+    t.string "link_url"
+    t.string "menu_match"
+    t.boolean "deletable", default: true
+    t.boolean "draft", default: false
+    t.boolean "skip_to_first_child", default: false
+    t.integer "lft"
+    t.integer "rgt"
+    t.integer "depth"
+    t.string "view_template"
+    t.string "layout_template"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.integer "children_count", default: 0, null: false
+    t.index ["depth"], name: "index_refinery_pages_on_depth"
+    t.index ["id"], name: "index_refinery_pages_on_id"
+    t.index ["lft"], name: "index_refinery_pages_on_lft"
+    t.index ["parent_id"], name: "index_refinery_pages_on_parent_id"
+    t.index ["rgt"], name: "index_refinery_pages_on_rgt"
+  end
+
+  create_table "refinery_resource_translations", force: :cascade do |t|
+    t.integer "refinery_resource_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "resource_title"
+    t.index ["locale"], name: "index_refinery_resource_translations_on_locale"
+    t.index ["refinery_resource_id"], name: "index_refinery_resource_translations_on_refinery_resource_id"
+  end
+
+  create_table "refinery_resources", id: :serial, force: :cascade do |t|
+    t.string "file_mime_type"
+    t.string "file_name"
+    t.integer "file_size"
+    t.string "file_uid"
+    t.string "file_ext"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  create_table "refinery_settings", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.text "value"
+    t.boolean "destroyable", default: true
+    t.string "scoping"
+    t.boolean "restricted", default: false
+    t.string "form_value_type"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string "slug"
+    t.string "title"
+    t.index ["name"], name: "index_refinery_settings_on_name"
+  end
+
+  create_table "roles", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "resource_type"
+    t.integer "resource_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name", "resource_type", "resource_id"], name: "index_roles_on_name_and_resource_type_and_resource_id"
+    t.index ["name"], name: "index_roles_on_name"
+    t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
+  end
+
+  create_table "rooms", id: :serial, force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.string "uid"
+    t.string "bbb_id"
+    t.integer "sessions", default: 0
+    t.datetime "last_session"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "room_settings", default: "{ }"
+    t.string "moderator_pw"
+    t.string "attendee_pw"
+    t.integer "meeting_id"
+    t.index ["bbb_id"], name: "index_rooms_on_bbb_id"
+    t.index ["last_session"], name: "index_rooms_on_last_session"
+    t.index ["meeting_id"], name: "index_rooms_on_meeting_id"
+    t.index ["name"], name: "index_rooms_on_name"
+    t.index ["sessions"], name: "index_rooms_on_sessions"
+    t.index ["uid"], name: "index_rooms_on_uid"
+    t.index ["user_id"], name: "index_rooms_on_user_id"
+  end
+
+  create_table "seo_meta", id: :serial, force: :cascade do |t|
+    t.integer "seo_meta_id"
+    t.string "seo_meta_type"
+    t.string "browser_title"
+    t.text "meta_description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["id"], name: "index_seo_meta_on_id"
+    t.index ["seo_meta_id", "seo_meta_type"], name: "id_type_index_on_seo_meta"
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.integer "tutor_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "access_level", default: 0
+  end
+
+  create_table "taggings", id: :serial, force: :cascade do |t|
+    t.integer "tag_id"
+    t.string "taggable_type"
+    t.integer "taggable_id"
+    t.string "tagger_type"
+    t.integer "tagger_id"
+    t.string "context"
+    t.datetime "created_at"
+    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
+  end
+
+  create_table "tags", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.integer "taggings_count", default: 0
+    t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
+  create_table "tutor_profiles", force: :cascade do |t|
+    t.integer "user_id"
+    t.float "video_size_limit", default: 1.8
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.float "document_size_limit", default: 0.2
+    t.index ["user_id"], name: "index_tutor_profiles_on_user_id"
+  end
+
+  create_table "user_articles", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "title"
+    t.string "sub_title"
+    t.text "content"
+    t.boolean "published", default: false
+    t.datetime "published_at"
+    t.string "hero_image"
+    t.string "slug"
+    t.text "teaser"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "user_document_categories", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "title"
+    t.string "ancestry"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ancestry"], name: "index_user_document_categories_on_ancestry"
+    t.index ["user_id"], name: "index_user_document_categories_on_user_id"
+  end
+
+  create_table "user_documents", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "access_level"
+    t.string "title"
+    t.string "attachment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "description"
+    t.boolean "is_free", default: false
+    t.string "file_orig_name"
+    t.string "file_url"
+    t.integer "file_size"
+    t.string "file_type", limit: 255
+    t.string "file_uid"
+    t.integer "status"
+    t.integer "document_category_id"
+    t.index ["document_category_id"], name: "index_user_documents_on_document_category_id"
+    t.index ["user_id"], name: "index_user_documents_on_user_id"
+  end
+
+  create_table "user_group_contents", force: :cascade do |t|
+    t.integer "group_id"
+    t.bigint "contentable_id"
+    t.string "contentable_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contentable_type", "contentable_id"], name: "user_group_content_index"
+  end
+
+  create_table "user_group_members", force: :cascade do |t|
+    t.integer "group_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_user_group_members_on_group_id"
+    t.index ["user_id"], name: "index_user_group_members_on_user_id"
+  end
+
+  create_table "user_group_members_imports", force: :cascade do |t|
+    t.integer "group_id"
+    t.string "file"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "send_invitation", default: false
+  end
+
+  create_table "user_groups", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_groups_on_user_id"
+  end
+
+  create_table "user_personal_page_translations", force: :cascade do |t|
+    t.integer "user_personal_page_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "description"
+    t.text "short_description"
+    t.index ["locale"], name: "index_user_personal_page_translations_on_locale"
+    t.index ["user_personal_page_id"], name: "index_user_personal_page_translations_on_user_personal_page_id"
+  end
+
+  create_table "user_personal_pages", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "subdomain"
+    t.string "user_avatar"
+    t.boolean "published"
+    t.boolean "show_ru_version", default: false
+    t.boolean "show_en_version", default: false
+    t.index ["user_id"], name: "index_user_personal_pages_on_user_id"
+  end
+
+  create_table "user_pins", id: :serial, force: :cascade do |t|
+    t.integer "user_id"
+    t.string "code", limit: 5
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "error_message"
+    t.integer "action_type", default: 0
+    t.index ["user_id"], name: "index_user_pins_on_user_id"
+  end
+
+  create_table "user_schedule_items", id: :serial, force: :cascade do |t|
+    t.integer "user_id"
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "user_video_categories", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "ancestry"
+    t.index ["ancestry"], name: "index_user_video_categories_on_ancestry"
+    t.index ["user_id"], name: "index_user_video_categories_on_user_id"
+  end
+
+  create_table "user_video_time_stamps", force: :cascade do |t|
+    t.integer "video_id"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "default", default: false
+    t.integer "time_from_min", default: 0
+    t.integer "time_from_sec", default: 0
+    t.integer "time_to_min", default: 0
+    t.integer "time_to_sec", default: 0
+    t.index ["video_id"], name: "index_user_video_time_stamps_on_video_id"
+  end
+
+  create_table "user_videos", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "title"
+    t.text "description"
+    t.integer "access_level", default: 0
+    t.string "file_orig_name"
+    t.string "file_url"
+    t.integer "file_size"
+    t.string "file_type", limit: 32
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "file_uid"
+    t.integer "status", default: 0
+    t.integer "video_category_id"
+    t.boolean "is_free", default: false
+    t.integer "position", default: 0
+    t.index ["user_id"], name: "index_user_videos_on_user_id"
+  end
+
+  create_table "users", id: :serial, force: :cascade do |t|
+    t.integer "room_id"
+    t.string "provider"
+    t.string "uid"
+    t.string "name"
+    t.string "username"
+    t.string "email"
+    t.string "social_uid"
+    t.string "image"
+    t.string "password_digest"
+    t.boolean "accepted_terms", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "email_verified", default: false
+    t.string "language", default: "default"
+    t.string "reset_digest"
+    t.datetime "reset_sent_at"
+    t.string "activation_digest"
+    t.datetime "activated_at"
+    t.string "phone"
+    t.boolean "phone_verified", default: false
+    t.integer "lesson_duration", default: 60
+    t.string "avatar"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "phone_e164"
+    t.integer "main_tutor_id"
+    t.string "time_zone", default: "UTC"
+    t.integer "meeting_id"
+    t.string "slug"
+    t.integer "company_id"
+    t.integer "interface", default: 0
+    t.boolean "online", default: false
+    t.index ["company_id"], name: "index_users_on_company_id"
+    t.index ["meeting_id"], name: "index_users_on_meeting_id"
+    t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
+    t.index ["room_id"], name: "index_users_on_room_id"
+    t.index ["slug"], name: "index_users_on_slug", unique: true
+  end
+
+  create_table "users_roles", id: false, force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "role_id"
+    t.index ["role_id"], name: "index_users_roles_on_role_id"
+    t.index ["user_id", "role_id"], name: "index_users_roles_on_user_id_and_role_id"
+    t.index ["user_id"], name: "index_users_roles_on_user_id"
+  end
+
+  add_foreign_key "chat_conversation_groups", "chat_conversations"
+  add_foreign_key "chat_conversation_groups", "user_groups"
+  add_foreign_key "chat_conversation_participants", "chat_conversations"
+  add_foreign_key "chat_conversation_participants", "users"
+  add_foreign_key "chat_messages", "chat_conversations"
+  add_foreign_key "chat_messages", "users"
+end

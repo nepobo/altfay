@@ -1,0 +1,94 @@
+{
+  "application.js": "/packs/js/application-e50cf9ad10b682d70918.js",
+  "application.js.map": "/packs/js/application-e50cf9ad10b682d70918.js.map",
+  "components/Client.js": "/packs/js/components/Client-b4993563fa92a2660651.js",
+  "components/Client.js.map": "/packs/js/components/Client-b4993563fa92a2660651.js.map",
+  "components/Conversation.js": "/packs/js/components/Conversation-3ae2de0b1cd8cb8ca20c.js",
+  "components/Conversation.js.map": "/packs/js/components/Conversation-3ae2de0b1cd8cb8ca20c.js.map",
+  "components/ConversationMessageForm.js": "/packs/js/components/ConversationMessageForm-0f22b785a17af9271304.js",
+  "components/ConversationMessageForm.js.map": "/packs/js/components/ConversationMessageForm-0f22b785a17af9271304.js.map",
+  "components/ConversationMessages.js": "/packs/js/components/ConversationMessages-ba0f6461000ac56f82fd.js",
+  "components/ConversationMessages.js.map": "/packs/js/components/ConversationMessages-ba0f6461000ac56f82fd.js.map",
+  "components/Notifications.js": "/packs/js/components/Notifications-0850c657a98444085d19.js",
+  "components/Notifications.js.map": "/packs/js/components/Notifications-0850c657a98444085d19.js.map",
+  "conversation_container.js": "/packs/js/conversation_container-00b3bf67582472059008.js",
+  "conversation_container.js.map": "/packs/js/conversation_container-00b3bf67582472059008.js.map",
+  "entrypoints": {
+    "application": {
+      "js": [
+        "/packs/js/application-e50cf9ad10b682d70918.js"
+      ],
+      "js.map": [
+        "/packs/js/application-e50cf9ad10b682d70918.js.map"
+      ]
+    },
+    "components/Client": {
+      "js": [
+        "/packs/js/components/Client-b4993563fa92a2660651.js"
+      ],
+      "js.map": [
+        "/packs/js/components/Client-b4993563fa92a2660651.js.map"
+      ]
+    },
+    "components/Conversation": {
+      "js": [
+        "/packs/js/components/Conversation-3ae2de0b1cd8cb8ca20c.js"
+      ],
+      "js.map": [
+        "/packs/js/components/Conversation-3ae2de0b1cd8cb8ca20c.js.map"
+      ]
+    },
+    "components/ConversationMessageForm": {
+      "js": [
+        "/packs/js/components/ConversationMessageForm-0f22b785a17af9271304.js"
+      ],
+      "js.map": [
+        "/packs/js/components/ConversationMessageForm-0f22b785a17af9271304.js.map"
+      ]
+    },
+    "components/ConversationMessages": {
+      "js": [
+        "/packs/js/components/ConversationMessages-ba0f6461000ac56f82fd.js"
+      ],
+      "js.map": [
+        "/packs/js/components/ConversationMessages-ba0f6461000ac56f82fd.js.map"
+      ]
+    },
+    "components/Notifications": {
+      "js": [
+        "/packs/js/components/Notifications-0850c657a98444085d19.js"
+      ],
+      "js.map": [
+        "/packs/js/components/Notifications-0850c657a98444085d19.js.map"
+      ]
+    },
+    "conversation_container": {
+      "js": [
+        "/packs/js/conversation_container-00b3bf67582472059008.js"
+      ],
+      "js.map": [
+        "/packs/js/conversation_container-00b3bf67582472059008.js.map"
+      ]
+    },
+    "helpers/Toastr": {
+      "js": [
+        "/packs/js/helpers/Toastr-300bc701f5406406dc2d.js"
+      ],
+      "js.map": [
+        "/packs/js/helpers/Toastr-300bc701f5406406dc2d.js.map"
+      ]
+    },
+    "notifications_container": {
+      "js": [
+        "/packs/js/notifications_container-0e266a7e2bb152987a1a.js"
+      ],
+      "js.map": [
+        "/packs/js/notifications_container-0e266a7e2bb152987a1a.js.map"
+      ]
+    }
+  },
+  "helpers/Toastr.js": "/packs/js/helpers/Toastr-300bc701f5406406dc2d.js",
+  "helpers/Toastr.js.map": "/packs/js/helpers/Toastr-300bc701f5406406dc2d.js.map",
+  "notifications_container.js": "/packs/js/notifications_container-0e266a7e2bb152987a1a.js",
+  "notifications_container.js.map": "/packs/js/notifications_container-0e266a7e2bb152987a1a.js.map"
+}
