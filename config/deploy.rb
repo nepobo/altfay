@@ -1,5 +1,5 @@
 set :application, 'fay'
-set :repo_url, "git@github.com:ivanfefilov/fay.git"
+set :repo_url, "git@bitbucket.org:macrocoders/altfay.git"
 
 #ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }
 #set :scm, :git
