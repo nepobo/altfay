@@ -19,7 +19,7 @@ set :keep_releases, 5
 
 set :linked_files, %w(.env config/database.yml)
 set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle 
-                     public/uploads public/system)
+                     public/uploads public/system node_modules)
                      
 #node_modules client/node_modules                     
 
@@ -35,8 +35,13 @@ set :nvm_map_bins, %w{node npm yarn}
 
 set :yarn_target_path, -> { release_path } #
 set :yarn_flags, '--silent --no-progress'    # default
-set :yarn_roles, :all                                     # default
+set :yarn_roles, :all                        # default
 set :yarn_env_variables, {}
+
+set :default_env, {
+   PATH: '$HOME/.nvm/versions/node/v12.14.1/bin/:$PATH',
+   NODE_ENVIRONMENT: 'production'
+}
 
 namespace :deploy do
   desc 'Initial Deploy'
