@@ -161,12 +161,17 @@ form {
     color: #8392a5;
   }
   .card-file-thumb {
-    background: transparent; 
+    background: transparent;
+    text-align: center;
   }
   img {
-    width: 100%;
+    width: 90%;
     height: auto;
     max-height: 120px;
+    @media (max-width: 576px) {
+      max-height: 95px;
+      width: 85%;
+    }
   }
 }
 
@@ -326,6 +331,14 @@ form {
     height: auto;
     max-height: 200px;
     overflow-y: auto;
+  }
+}
+
+#search_bar {
+  input {
+    @media (min-width: 576px) and (max-width: 620px){
+      width: 100px;
+    }
   }
 }
 
