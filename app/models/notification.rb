@@ -22,7 +22,7 @@ class Notification < ApplicationRecord
                  group_name: notificatable.group.name
               )
       else 
-        I18n.t("invitation.notification_text")
+        I18n.t("invitation.notification_text", tutor_name: notificatable.tutor.full_name)
       end
       notif_message          
     else 
