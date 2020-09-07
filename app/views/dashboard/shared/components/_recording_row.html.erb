@@ -31,13 +31,18 @@
       <p class="ellipsis recording-date">
         <%= t("recording.recorded_on", date: recording_date(recording[:startTime])) %>
       </p>
+      <% if recording.key?(:isAdmin) %>
+        <p class="ellipsis recording-visibility">
+          <%= t("recording.visibility.title") %>: 
+          <% if recording[:metadata][:"gl-listed"] == "true" %> 
+            <%= t("recording.visibility.public") %>
+          <% else %>
+            <%= t("recording.visibility.unlisted") %>
+          <% end %> 
+        </p>
+      <% end %>
       <p class="ellipsis recording-visibility">
-        <%= t("recording.visibility.title") %>: 
-        <% if recording[:metadata][:"gl-listed"] == "true" %> 
-          <%= t("recording.visibility.public") %>
-        <% else %>
-          <%= t("recording.visibility.unlisted") %>
-        <% end %> 
+        <%= t("tutor.tutor") %>: <%= recording[:tutor_name] %> 
       </p>
     </div>
     <div class="card-footer">

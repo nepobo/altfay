@@ -1,7 +1,12 @@
 <div class="d-flex align-items-center justify-content-between mg-b-25">
   <h6 class="mg-b-0"><%= group.name %></h6>
   <div class="d-flex">
-    <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-sm-none"><i data-feather="more-horizontal"></i></a>
+    <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: {toggle: "modal", target: "#addGroupVideosModal"} do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group_content.add_videos") %></span>
+    <% end %>
+    <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center", id: "deleteGroupContentBtn" do %>
+      <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group_content.delete_videos") %></span>
+    <% end %>
   </div>
 </div>
 

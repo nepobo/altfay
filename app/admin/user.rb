@@ -4,6 +4,11 @@ ActiveAdmin.register User do
                 occupation_ids: [], 
                 profile_attributes: [:id, :video_size_limit, :document_size_limit]
   
+  scope :all, default: true
+  scope("pupils") { |scope| User.with_role(:pupil) }
+  scope("tutors") { |scope| User.with_role(:tutor) }
+  scope("phone not verified") { |scope| User.where(phone_verified: false) }
+  
   index do
     id_column
     column :first_name
@@ -37,6 +42,9 @@ ActiveAdmin.register User do
       end  
       row :accepted_terms
       row :phone_verified
+      row "Subdomain" do |user|
+        user.page&.subdomain || "-"
+      end  
       row "Max video file size" do |user|
         user.tutor? ? user.profile.video_size_limit : ""
       end

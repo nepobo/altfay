@@ -6,6 +6,10 @@
   <div class="row sortable" data-url="<%= sort_dashboard_videos_path %>">
     <br/>
     <% if @category.present? && @category.descendants.any? %>
+      <% top_cat_videos = videos.select { |vid| vid.category == @category } %>
+      <% top_cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
+        <%= render "dashboard/users/videos/video", video: video, category: @category %>
+      <% end %>
       <% categories = category_descendants_list(@category, @categories) %>
       <% categories.each do |category| %>
         <div class="col-sm-12 text-center">
@@ -13,12 +17,12 @@
         </div>
         <% cat_videos = videos.select { |vid| vid.category == category } %>
         <% cat_videos.sort_by{ |v| [v.position, v.title] }.each do |video| %>
-          <%= render "dashboard/users/videos/video", video: video %>
+          <%= render "dashboard/users/videos/video", video: video, category: @category %>
         <% end %>
       <% end %>
     <% else %>
       <% videos.each do |video| %>
-        <%= render "dashboard/users/videos/video", video: video %>
+        <%= render "dashboard/users/videos/video", video: video, category: @category %>
       <% end %>
     <% end %>  
   </div> 

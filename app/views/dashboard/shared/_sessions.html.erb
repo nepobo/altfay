@@ -1,7 +1,7 @@
 <% if search %>
   <% content_for :files_filters do %>
     <i data-feather="search"></i>
-    <div class="search-form" id="search_bar">
+    <div class="search-form" data-target="search">
       <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
     </div>
   <% end %>

@@ -9,6 +9,9 @@ ActiveAdmin.register PotentialTutor do
     column "phone" do |record|
       record.user.phone_e164
     end
+    column "tutor?" do |record|
+      record.user.tutor?
+    end  
     column "message" do |record|
       truncate(record.message, length: 50)
     end  

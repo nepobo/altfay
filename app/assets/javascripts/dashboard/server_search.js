@@ -2,12 +2,12 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
   
-  var search_input = $('#search_bar');
-  var url = $('#search_bar').data("url") || window.location.pathname;
-
+  var search_input = $('[data-target~="search"]');
+  
   search_input.bind("keyup", function(){
     // Retrieve the current search query
-    var search_query = search_input.find(".form-control").val();
+    var search_query = $(this).find(".form-control").val();
+    var url = $(this).data("url") || window.location.pathname;
 
     $.ajax({
       url: url,
@@ -18,13 +18,5 @@ $(document).on('turbolinks:load', function(){
         'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
       }
     })
-    //.done(function(data) { 
-    //  if (controller == "dashboard/users/videos" && action == "index") {  
-    //    categoryFilter = $("select#video_category_id");
-    //    if (categoryFilter) {
-    //      categoryFilter.val("");
-    //    }
-    //  }  
-    //})
   });
 });

@@ -19,7 +19,7 @@
 
 <%= content_for :content_header do %>
   <i data-feather="search"></i>
-  <div class="search-form" id="search_bar">
+  <div class="search-form" data-target="search">
     <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
   </div>
   <div class="d-none d-sm-block">
@@ -74,7 +74,7 @@
 
   <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
   <nav class="nav flex-column contact-content-nav mg-b-25">
-    <%= link_to new_dashboard_video_path, class: "nav-link", data: { modal: true } do %>
+    <%= link_to new_dashboard_video_path(video_category_id: @category&.id), class: "nav-link", data: { modal: true } do %>
       <i data-feather="plus"></i> <%= t("video.new_video_title") %>
     <% end %>
     <%= link_to dashboard_video_categories_path, class: "nav-link", data: { modal: true } do %>

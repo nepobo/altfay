@@ -7,7 +7,7 @@
 
 <% content_for :left_sidebar_header do %>
   <i data-feather="search"></i>
-  <div class="search-form" id="search_bar" data-url="<%= dashboard_meetings_path %>">
+  <div class="search-form" data-target="search" data-url="<%= dashboard_meetings_path %>">
     <input type="search" class="form-control" placeholder="<%= t("search") %>">
   </div>  
   <% if policy(Meeting).create? %>

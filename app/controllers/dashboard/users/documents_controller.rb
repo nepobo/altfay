@@ -20,11 +20,13 @@ class Dashboard::Users::DocumentsController < DashboardController
     @document = current_user.documents.new
     @file_size_limit = current_user.document_file_size_limit
     #authorize @document
+    session[:document_category_id] = params[:document_category_id]
     respond_modal_with @document
   end
   
   def edit
     @file_size_limit = current_user.profile.document_size_limit
+    session[:document_category_id] = params[:document_category_id]
     respond_modal_with @document
   end
   
@@ -38,7 +40,8 @@ class Dashboard::Users::DocumentsController < DashboardController
       flash[:alert] = I18n.t("document.create_document_error")
     end
     if request.referer && request.referer.include?("dashboard/documents")
-      respond_modal_with @document, location: dashboard_documents_path
+      respond_modal_with @document, location: dashboard_documents_path(document_category_id: session[:document_category_id])
+      session.delete(:document_category_id)
       return
     end  
   end
@@ -51,7 +54,7 @@ class Dashboard::Users::DocumentsController < DashboardController
     else
       flash[:alert] = I18n.t("document.update_document_error")
     end
-    respond_modal_with @document, location: dashboard_documents_path
+    respond_modal_with @document, location: dashboard_documents_path(document_category_id: session[:document_category_id])
   end  
   
   def destroy

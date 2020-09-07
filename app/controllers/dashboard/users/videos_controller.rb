@@ -35,10 +35,12 @@ class Dashboard::Users::VideosController < DashboardController
     @video = current_user.videos.new
     @file_size_limit = current_user.profile.video_size_limit
     authorize @video
+    session[:video_category_id] = params[:video_category_id]
     respond_modal_with @video
   end
   
   def edit
+    session[:video_category_id] = params[:video_category_id]
     respond_modal_with @video
   end
   
@@ -52,7 +54,8 @@ class Dashboard::Users::VideosController < DashboardController
       flash[:alert] = I18n.t("video.create_video_error")
     end
     if request.referer && request.referer.include?("dashboard/videos")
-      respond_modal_with @video, location: dashboard_videos_path
+      respond_modal_with @video, location: dashboard_videos_path(video_category_id: session[:video_category_id])
+      session.delete(:video_category_id)
       return
     end 
   end
@@ -64,7 +67,7 @@ class Dashboard::Users::VideosController < DashboardController
     else
       flash[:alert] = I18n.t("video.update_video_error")
     end
-    respond_modal_with @video, location: dashboard_videos_path
+    respond_modal_with @video, location: dashboard_videos_path(video_category_id: session[:video_category_id])
   end  
   
   def destroy

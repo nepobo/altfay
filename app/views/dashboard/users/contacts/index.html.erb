@@ -1,6 +1,8 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %> 
+
 <% content_for :left_sidebar_header do %>
   <i data-feather="search"></i>
-  <div class="search-form" id="search_bar">
+  <div class="search-form" data-target="search">
     <input type="search" class="form-control" placeholder="<%= t("contact.search_contacts") %>">
   </div>
   <% if current_user.tutor? %>
@@ -37,7 +39,6 @@
   <nav class="nav">
     <a href="#contactInformation" class="nav-link active" data-toggle="tab"><%= t("contact.contact_information") %></a>
   </nav>
-  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-xl-none"><i data-feather="more-horizontal"></i></a>
 <% end %>
 
 <% content_for :content_body do %>
@@ -64,8 +65,4 @@
       </div>
     </div>
   <% end %>  
-<% end %>
-
-<% content_for :right_sidebar do %>
-  <%= render "contact_information_sidebar", contact: @contact if @contact %>
 <% end %>

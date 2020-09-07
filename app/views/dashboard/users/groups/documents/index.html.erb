@@ -1,10 +1,12 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %> 
+
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
 <% end %>
 
 <% content_for :left_sidebar_header do %>
   <i data-feather="search"></i>
-  <div class="search-form" id="search_bar" data-url="<%= dashboard_groups_path %>">
+  <div class="search-form" data-target="search" data-url="<%= dashboard_groups_path %>">
     <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
   </div>
   <%= link_to  new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
@@ -22,25 +24,6 @@
 
 <% content_for :content_header do %>
   <%= render "dashboard/users/groups/menu", group: @group %>
-<% end %>
-
-<% content_for :right_sidebar do %>
-  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= @group.name %></h5>
-  <p class="tx-13 tx-lg-12 tx-xl-13 tx-color-03 mg-b-20">
-    <%= truncate(@group.description, lenght: 100) %>
-  </p>
-
-  <hr class="mg-y-20">
-
-  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
-  <nav class="nav flex-column contact-content-nav mg-b-25">
-    <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#addGroupDocumentsModal"} do %>
-      <i data-feather="plus"></i> <%= t("group_content.add_documents") %>
-    <% end %>
-    <%= link_to "#", class: "nav-link", id: "deleteGroupContentBtn" do %>
-      <i data-feather="trash"></i> <%= t("group_content.delete_documents") %>
-    <% end %>
-  </nav> 
 <% end %>
 
 <% content_for :modals do %>
