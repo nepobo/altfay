@@ -779,6 +779,7 @@ ru:
     no_matched_groups: Группы не найдены 
     no_user_groups: Группы не найдены
     no_user_groups_found: Группы по запросу `%{search}` не найдены
+    there_are_no_groups: У вас ещё нет групп
     new_group_title: Создать группу
     edit_group_title: Изменить группу
     create_group_success: Группа успешно создана

@@ -773,6 +773,7 @@ en:
     no_matched_groups: Groups aren't found 
     no_user_groups: Groups arent't found
     no_user_groups_found: Groups matching `%{search}` aren't found
+    there_are_no_groups: There are no groups
     new_group_title: Create group
     edit_group_title: Change group
     create_group_success: Group has been successfully created

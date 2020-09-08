@@ -9,13 +9,13 @@ class Dashboard::Users::Conversations::GroupsController < DashboardController
   end
   
   def bulk_create
-    @chat.add_groups( id: @conversation.id, 
+    current_user.chat.add_groups( id: @conversation.id, 
                       group_ids: params[:group_ids] ) if params[:group_ids]
     redirect_to dashboard_conversation_path(@conversation)
   end
   
   def destroy
-    @chat.remove_group_from_conversation( id: @conversation.id, 
+    current_user.chat.remove_group_from_conversation( id: @conversation.id, 
                                           group_id: params[:id] )
     redirect_to dashboard_conversation_path(@conversation)
   end  

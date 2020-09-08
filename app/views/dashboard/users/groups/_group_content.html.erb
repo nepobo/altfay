@@ -9,13 +9,32 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <%= render "list", groups: groups %>
+  <% if groups.any? %>
+    <%= render "list", groups: groups %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("group.there_are_no_groups") %></label>
+    </div>
+  <% end %>  
 <% end %>  
 
 <% content_for :content_header do %>
-  <%= render "menu", group: group %>
+  <%= render "menu", group: group if group.present? %>
 <% end %>
 
 <% content_for :content_body do %>
-  <%= render "group_details", group: group %>
+  <% if group.present? %>
+    <%= render "group_details", group: group %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("group.there_are_no_groups") %></h2>
+        <div class="mt-3">
+          <%= link_to new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+            <i data-feather="plus"></i> <%= t("group.new_group_title") %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>  
 <% end %>
