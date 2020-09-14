@@ -145,7 +145,7 @@ class Conversation extends Component {
               { conversation.participants.length > 0 &&
                 <div>
                   <div className="tx-10 tx-uppercase tx-medium tx-color-03 tx-sans tx-spacing-1 pd-l-10">{ window.t('chat.conversation.participants_list') }</div>
-                  { conversation.participants.map(participant => (
+                  { conversation.participants.filter(p => this.props.current_user_id !== p.id).map(participant => (
                     <div className="media" key={"participant" + participant.id}>
                       { !participant.avatar_present && 
                         <div className="avatar avatar-xs">

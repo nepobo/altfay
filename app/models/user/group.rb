@@ -3,6 +3,7 @@ class User::Group < ApplicationRecord
   
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   has_many :members, class_name: "User::Group::Member"
+  has_many :users, through: :members
   has_many :contents, class_name: "User::Group::Content", dependent: :destroy
   has_many :documents, through: :contents, source: :contentable,
            :source_type => 'User::Document'
@@ -12,7 +13,8 @@ class User::Group < ApplicationRecord
            :source_type => 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
            :source_type => 'User::VideoCategory'
-  has_many :members_imports, class_name: "User::Group::MembersImport", foreign_key: :group_id        
+  has_many :members_imports, class_name: "User::Group::MembersImport", foreign_key: :group_id
+  has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation' 
 
   validates :name, presence: true
   
@@ -60,8 +62,23 @@ class User::Group < ApplicationRecord
     user_ids.each do |u_id|
       next if u_id == self.user_id
       members.create(user_id: u_id) unless existing_user_ids.include?(u_id)
+      # add to conversation
+      conversations.each do |conversation|
+        conversation.participants << User.find(u_id)
+      end  
     end  
   end
+  
+  def delete_members(user_ids)
+    members.where(id: params[:member_ids]).destroy_all
+    return conversations.blank?
+    # remove from conversation
+    convo_participants = Chat::ConversationParticipant.where("chat_conversation_id IN (?) 
+                                                              AND user_id IN (?)", 
+                                                              conversations.pluck(:id), 
+                                                              user_ids)
+    convo_participants.destroy_all                                                           
+  end  
   
   def add_documents(document_ids)
     existing_document_ids = documents.pluck(:id)

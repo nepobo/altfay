@@ -28,9 +28,7 @@ module Chat
     
     def self.available_for(user)
       return user.conversations if user.tutor?
-      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id).pluck(:chat_conversation_id) + 
-                         Chat::ConversationGroup.where(user_group_id: user.group_memberships.pluck(:group_id))
-                                                .pluck(:chat_conversation_id)
+      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id).pluck(:chat_conversation_id)
       Chat::Conversation.where(id: conversation_ids) 
     end  
     
@@ -49,8 +47,7 @@ module Chat
     end
     
     def all_participants
-      user_ids = conversation_participants.where(is_owner: false).pluck(:user_id) + 
-                 User::Group::Member.where(group_id: groups.pluck(:id)).pluck(:user_id)
+      user_ids = conversation_participants.where(is_owner: false).pluck(:user_id)
       User.where(id: user_ids)          
     end  
     
