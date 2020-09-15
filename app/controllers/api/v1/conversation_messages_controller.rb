@@ -10,6 +10,10 @@ class Api::V1::ConversationMessagesController < Api::V1::ApiBaseController
     base_scope = base_scope.search_by_body_or_attachment_name params[:search] if params[:search].present?
     messages = base_scope.page(params[:page]).per(10).reverse
     render json: messages, each_serializer: Chat::MessageSerializer
+  end
+  
+  def unread_conversations
+    conversation_participants = Chat::ConversationParticipant.with_unread_messages(user)
   end  
 
 end

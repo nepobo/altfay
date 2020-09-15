@@ -1,10 +1,10 @@
 class User::Group < ApplicationRecord
   self.table_name = "user_groups"
   
-  belongs_to :owner, class_name: "User", foreign_key: :user_id
-  has_many :members, class_name: "User::Group::Member"
+  belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  has_many :members, class_name: 'User::Group::Member'
   has_many :users, through: :members
-  has_many :contents, class_name: "User::Group::Content", dependent: :destroy
+  has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
   has_many :documents, through: :contents, source: :contentable,
            :source_type => 'User::Document'
   has_many :document_categories, through: :contents, source: :contentable,
@@ -13,7 +13,8 @@ class User::Group < ApplicationRecord
            :source_type => 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
            :source_type => 'User::VideoCategory'
-  has_many :members_imports, class_name: "User::Group::MembersImport", foreign_key: :group_id
+  has_many :members_imports, class_name: 'User::Group::MembersImport', foreign_key: :group_id
+  has_many :conversation_groups, class_name: 'Chat::ConversationGroup', foreign_key: :user_group_id
   has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation' 
 
   validates :name, presence: true

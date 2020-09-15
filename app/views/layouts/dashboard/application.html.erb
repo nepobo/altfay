@@ -9,6 +9,7 @@
     <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload', 'defer': true %>
     <%#= javascript_include_tag 'dashforge/dashforge.contacts', 'data-turbolinks-track': 'reload', 'defer': true %>
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
+    <%= javascript_packs_with_chunks_tag 'new_messages_container' %>
     <%= yield :javascripts %>
   </head>
 

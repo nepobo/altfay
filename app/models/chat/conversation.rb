@@ -25,7 +25,7 @@ module Chat
     validates :name, presence: true
     
     scope :ordered, -> { order(:name) }
-    
+        
     def self.available_for(user)
       return user.conversations if user.tutor?
       conversation_ids = Chat::ConversationParticipant.where(user_id: user.id).pluck(:chat_conversation_id)

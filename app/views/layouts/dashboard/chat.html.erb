@@ -9,6 +9,7 @@
     <%= javascript_include_tag 'dashforge/dashforge.chat', 'data-turbolinks-track': 'reload', 'defer': true %>
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
     <%= javascript_packs_with_chunks_tag 'conversation_container' %>
+    <%= javascript_packs_with_chunks_tag 'new_messages_container' %>
     <%= javascript_tag do %>
       <% if @conversation.present? %>
         window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>

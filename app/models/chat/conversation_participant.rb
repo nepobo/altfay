@@ -10,6 +10,11 @@ module Chat
       message: 'duplicated within conversation scope',
     }
     
+    def self.with_unread_messages(user)
+      where("user_id = ? AND unread_messages_size > 0", user.id).
+      order(unread_messages_size: :desc)        
+    end 
+    
     def to_param
       id
     end  

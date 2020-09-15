@@ -304,6 +304,9 @@ ru:
       notifications: Уведомления
       view_all_notifications: Смотреть все уведомления
       no_notification: Нет новых уведомлений    
+    message:
+      messages: Сообщения
+      no_messages: Нет новых сообщений
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить 
