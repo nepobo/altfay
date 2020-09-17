@@ -694,6 +694,11 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
     there_are_no_categories: Категории не найдены. Добавьте первую
+  subcategory: 
+    zero: нет подкатегорий
+    one: 1 подкатегория
+    few: "%{count} подкатегории" 
+    other: "%{count} подкатегории"  
   meeting:
     today: Сегодня
     for_week: Неделя

@@ -27,31 +27,30 @@ $(document).on('turbolinks:load', function(){
   if ( controller == "dashboard/users/groups/videos" || 
        controller == "dashboard/users/groups/documents" ) {
     
-    /*
+    
     $("input[name='video_category_ids[]']").on("change", function(){
       var id = $(this).data("id");
       var isChecked = $(this).is(":checked");
       $(`input[data-parent='${id}']`).each(function(index) {
-        if ( !$(this).is(":disabled") ) {
+        if ( !$(this).data("added") == true ) { 
           $(this).prop('checked', isChecked);
+          $(this).prop('disabled', isChecked);
           $(this).trigger("change");
         }  
       });
     });
-    */
     
-    /*
     $("input[name='document_category_ids[]']").on("change", function(){
       var id = $(this).data("id");
       var isChecked = $(this).is(":checked");
       $(`input[data-parent='${id}']`).each(function(index) {
-        if ( !$(this).is(":disabled") ) {
+        if ( !$(this).data("added") == true  ) {
           $(this).prop('checked', isChecked);
+          $(this).prop('disabled', isChecked);
           $(this).trigger("change");
         }  
       });
     });
-    */
     
     $("input[name='add_group_content_modal_mode']").on("change", function(){
       var url = $(this).data("url");

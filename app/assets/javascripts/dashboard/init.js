@@ -13,6 +13,8 @@ $(document).on('turbolinks:load', function(){
     country = "RU"
   }
   
+  $('[data-toggle="popover"]').popover({html: true});
+  
   var hideSidebar = function() {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('contact-content-show');

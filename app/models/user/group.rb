@@ -102,10 +102,36 @@ class User::Group < ApplicationRecord
   def delete_content(content_item_ids, content_type)
     contents.where("contentable_id IN (?) AND 
                     contentable_type = '#{content_type}'", 
-                    content_item_ids).destroy_all
+                    find_deletable_content(content_item_ids, content_type)).destroy_all
   end
-    
+  
+  def video_categories_with_descendants
+    cat_ids = video_categories.map(&:id)
+    video_categories.map { |cat| cat_ids << cat.descendant_ids }
+    User::VideoCategory.where(id: cat_ids.flatten.uniq) 
+  end
+  
+  def document_categories_with_descendants
+    cat_ids = document_categories.map(&:id)
+    document_categories.map { |cat| cat_ids << cat.descendant_ids }
+    User::DocumentCategory.where(id: cat_ids.flatten.uniq) 
+  end 
+      
   def to_param
     self.id
-  end  
+  end
+  
+  private 
+  
+    def find_deletable_content(content_item_ids, content_type)
+      cat_ids = if content_type == "User::VideoCategory"
+        categories = owner.video_categories.where(id: content_item_ids)
+        categories.map { |cat| [cat.id, cat.descendant_ids] }.flatten
+      elsif content_type == "User::DocumentCategory"
+        categories = owner.document_categories.where(id: content_item_ids)
+        categories.map { |cat| [cat.id, cat.descendant_ids] }.flatten
+      else   
+        content_item_ids
+      end    
+    end     
 end  

@@ -688,6 +688,11 @@ en:
     destroy_confirm_text: Are you sure?
     all_categories: All categories
     there_are_no_categories: There no categories
+  subcategory: 
+    zero: no subcategories
+    one: 1 subcategory
+    few: "%{count} subcategories"
+    other: "%{count} subcategories"   
   meeting:
     today: Today
     for_week: Week

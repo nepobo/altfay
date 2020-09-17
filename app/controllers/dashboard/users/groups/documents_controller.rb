@@ -6,12 +6,13 @@ class Dashboard::Users::Groups::DocumentsController < DashboardController
          
   def index
     @group_documents = @group.documents.ordered
-    @group_categories = @group.document_categories.ordered
+    @group_categories = @group.document_categories.ordered.arrange
     @categories = current_user.document_categories.ordered.arrange
+    @added_categories = @group.document_categories_with_descendants.ordered
   end
   
   def show_categories_list
-    @group_categories = @group.document_categories.ordered
+    @added_categories = @group.document_categories_with_descendants.ordered
     @categories = current_user.document_categories.ordered.arrange
     respond_to do |format|
       format.js
