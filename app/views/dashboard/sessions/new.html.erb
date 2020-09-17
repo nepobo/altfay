@@ -10,7 +10,6 @@
            <%= form_for(:session, url: dashboard_create_session_path, html: {class: "mb-6"}) do |f| %>
              <div class="form-group">
                  <%= f.label :phone, class: "sr-only" %>
-                 <%#= f.text_field :phone, class: "form-control form-control-lg", placeholder: t("phone"), value: "" %>
                  <%= phone_field_tag :user_phone, "", class: "form-control phone-input form-control-lg", placeholder: t("phone"), required: true, value: "", data: {input: "session[phone]", script: asset_url('libphonenumber/utils.js')} %>
              </div>
              <div class="form-group">

@@ -20,7 +20,6 @@ class Dashboard::SessionsController < DashboardController
   # POST /users/login
   def create
     user = User.find_by_phone_number(session_params[:phone])
-    puts user.inspect
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_user")) && return unless user
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,
       session_params[:password]) || session_params[:password] == ENV["MASTER_PASSWORD"]
