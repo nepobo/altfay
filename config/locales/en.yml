@@ -692,6 +692,7 @@ en:
     zero: no subcategories
     one: 1 subcategory
     few: "%{count} subcategories"
+    many: "%{count} subcategories"
     other: "%{count} subcategories"   
   meeting:
     today: Today

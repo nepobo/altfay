@@ -697,7 +697,8 @@ ru:
   subcategory: 
     zero: нет подкатегорий
     one: 1 подкатегория
-    few: "%{count} подкатегории" 
+    few: "%{count} подкатегории"
+    many: "%{count} подкатегории"
     other: "%{count} подкатегории"  
   meeting:
     today: Сегодня
