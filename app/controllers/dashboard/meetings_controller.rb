@@ -235,6 +235,10 @@ class Dashboard::MeetingsController < DashboardController
     end  
 
     def find_meeting
-      @meeting = Meeting.find_by!(uid: params[:meeting_uid])
+      @meeting = Meeting.find_by_uid params[:meeting_uid]
+      unless @meeting
+        flash[:alert] = I18n.t("meeting.unable_to_find_meeting")
+        redirect_to(dashboard_meetings_path) && return 
+      end  
     end
 end

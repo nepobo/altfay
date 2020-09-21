@@ -721,6 +721,7 @@ en:
     update_meeting_success: Meeting has been successfully updated
     update_meeting_error: Unable to update meeting
     destroy_meeting_error: Unable to delete meeting
+    unable_to_find_meeting: Unable to find meeting
     edit_meeting_title: Change meeting settings
     you_dont_have_access: You don't have access to this meeting
     notifications_were_successfully_sent: Notifications have been successfully sent

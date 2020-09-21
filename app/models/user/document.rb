@@ -66,7 +66,7 @@ class User::Document < ApplicationRecord
   
   def url
     return attachment.url if attachment.present?
-    [app_config.media_server_url, "documents/", self.file_uid].join
+    [app_config.media_server_url, "documents/", self.file_uid, "?t=#{self.title_with_extension}"].join
   end
   
   def image_url
@@ -84,7 +84,17 @@ class User::Document < ApplicationRecord
   def original_file_name
     return attachment.file.filename if attachment.present?
     self.file_orig_name
-  end  
+  end
+  
+  def file_extension
+    return "" if self.file_orig_name.blank?
+    match_data = self.file_orig_name.match(/.{1}[a-zA-Z0-9]{1,5}$/)
+    match_data.present? ? match_data[0] : ""
+  end
+  
+  def title_with_extension
+    [self.title, file_extension].join
+  end      
   
   private 
   

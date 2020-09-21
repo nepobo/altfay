@@ -727,6 +727,7 @@ ru:
     update_meeting_success: Конференция успешно изменена
     update_meeting_error: При изменении конференции произошла ошибка
     destroy_meeting_error: При удалении конференции произошла ошибка
+    unable_to_find_meeting: Конференция не найдена
     edit_meeting_title: Изменить настройки конференции
     you_dont_have_access: Конференция не доступна
     notifications_were_successfully_sent: Уведомления были успешно отправлены
