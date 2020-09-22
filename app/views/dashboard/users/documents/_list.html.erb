@@ -5,8 +5,28 @@
 <% else %>
   <div class="row">
     <br/>
-    <% documents.each do |document| %>
-      <%= render "document", document: document, category: category %>
+    <%# documents.each do |document| %>
+      <%#= render "document", document: document, category: category %>
+    <%# end %>
+    <% if category.present? && category.descendants.any? %>
+      <% top_cat_docs = documents.select { |doc| doc.category == category } %>
+      <% top_cat_docs.sort_by{ |d| d.title }.each do |document| %>
+        <%= render "document", document: document, category: category %>
+      <% end %>
+      <% subcategories = category_descendants_list(category, categories) %>
+      <% subcategories.each do |subcategory| %>
+        <div class="col-sm-12 text-center">
+          <%= subcategory.title %>
+        </div>
+        <% cat_docs = documents.select { |doc| doc.category == subcategory } %>
+        <% cat_docs.sort_by{ |d| d.title }.each do |document| %>
+          <%= render "document", document: document, category: category %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <% documents.each do |document| %>
+        <%= render "document", document: document, category: category %>
+      <% end %>
     <% end %>
   </div> 
   

@@ -13,7 +13,11 @@ class Dashboard::Users::DocumentsController < DashboardController
     per_page = params[:per_page].present? ? params[:per_page].to_i : 12
     @category = current_user.document_categories.find_by_id params[:document_category_id]
     @categories = current_user.document_categories
-    @documents = base_scope.ordered.page(params[:page]).per(per_page)  
+    @documents = if params[:document_category_id].present? 
+      base_scope.ordered
+    else 
+      base_scope.ordered.page(params[:page]).per(per_page) 
+    end  
   end
   
   def new

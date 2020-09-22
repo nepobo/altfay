@@ -30,6 +30,12 @@ module CategoriesHelper
     result
   end
   
+  def category_descendants(category)
+    return "" if category.descendants.blank?
+    list = category_descendants_list(category, category.descendants)
+    list.map { |cat| "#{cat.full_title}</br>" }.join.html_safe
+  end  
+  
   def categories_list(categories, resource="video", category=nil, level=0)
     ul_class = level.zero? ? '' : 'collapse show'
     content_tag(:ul, class: "list-group #{ul_class} level#{level}", id: "menu#{level}-#{category.try(:id)}") do

@@ -11,7 +11,7 @@
 </div>
 
 <div id="groupContentList">
-  <% if documents.empty? && categories.empty? %>
+  <% if documents.empty? && categories.blank? %>
     <div class="row">
       <div class="col-md-12 text-center h4 p-6 font-weight-normal">
         <%= t("group_content.no_documents") %>
@@ -19,11 +19,11 @@
     </div>
   <% else %>
     <%= form_tag bulk_destroy_dashboard_group_documents_path(group), id: "deleteGroupContentForm" do %>
-      <% if categories.any? %>
+      <% unless categories.blank? %>
         <hr class="mg-y-40 bd-0">
         <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("document_category.document_categories") %></label>
         <div class="row">
-          <% nested_categories_list(categories: categories.arrange, use_full_title: true).each do |category| %>
+          <% categories.each do |category, sub_categories| %>
             <%= render "category", category: category, group: group %>
           <% end %>
         </div>  

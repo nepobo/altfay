@@ -1,5 +1,5 @@
 $("#groupContent").html("<%= j render(partial: 'categories_modal_list', 
-                         locals: {categories: @categories, group_categories: @group_categories}) %>");
+                         locals: {categories: @categories, added_categories: @added_categories}) %>");
                          
 var search_input = $("input[name='search_category']");
 
@@ -19,12 +19,14 @@ search_input.bind("keyup", function(){
   });
 });
 
+
 $("input[name='document_category_ids[]']").on("change", function(){
   var id = $(this).data("id");
   var isChecked = $(this).is(":checked");
   $(`input[data-parent='${id}']`).each(function(index) {
-    if ( !$(this).is(":disabled") ) {
+    if ( !$(this).data("added") == true  ) {
       $(this).prop('checked', isChecked);
+      $(this).prop('disabled', isChecked);
       $(this).trigger("change");
     }  
   });

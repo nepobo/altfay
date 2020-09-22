@@ -697,6 +697,12 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
     there_are_no_categories: Категории не найдены. Добавьте первую
+  subcategory: 
+    zero: нет подкатегорий
+    one: 1 подкатегория
+    few: "%{count} подкатегории"
+    many: "%{count} подкатегории"
+    other: "%{count} подкатегории"  
   meeting:
     today: Сегодня
     for_week: Неделя
@@ -724,6 +730,7 @@ ru:
     update_meeting_success: Конференция успешно изменена
     update_meeting_error: При изменении конференции произошла ошибка
     destroy_meeting_error: При удалении конференции произошла ошибка
+    unable_to_find_meeting: Конференция не найдена
     edit_meeting_title: Изменить настройки конференции
     you_dont_have_access: Конференция не доступна
     notifications_were_successfully_sent: Уведомления были успешно отправлены

@@ -30,7 +30,6 @@ class User::Document < ApplicationRecord
   scope :search_by_title, 
     -> (query) { where("lower(user_documents.title) LIKE ?", "%#{query.try(:downcase)}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
-  scope :find_by_category, -> (category_id) { where(document_category_id: category_id) }
   scope :ready_for_sharing, -> { where(status: "ready") }        
   
   def self.accessible_for(user)
@@ -54,13 +53,20 @@ class User::Document < ApplicationRecord
       .order("users.id, user_document_categories.id, user_documents.title")
   end 
   
+  def self.find_by_category(category_id)
+    category = User::DocumentCategory.find_by_id category_id
+    return all unless category
+    cat_ids = [category.id, category.descendant_ids].flatten
+    where(document_category_id: cat_ids)
+  end
+  
   def to_param
     id
   end
   
   def url
     return attachment.url if attachment.present?
-    [app_config.media_server_url, "documents/", self.file_uid].join
+    [app_config.media_server_url, "documents/", self.file_uid, "?t=#{self.title_with_extension}"].join
   end
   
   def image_url
@@ -78,7 +84,17 @@ class User::Document < ApplicationRecord
   def original_file_name
     return attachment.file.filename if attachment.present?
     self.file_orig_name
-  end  
+  end
+  
+  def file_extension
+    return "" if self.file_orig_name.blank?
+    match_data = self.file_orig_name.match(/.{1}[a-zA-Z0-9]{1,5}$/)
+    match_data.present? ? match_data[0] : ""
+  end
+  
+  def title_with_extension
+    [self.title, file_extension].join
+  end      
   
   private 
   

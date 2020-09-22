@@ -4,12 +4,13 @@ class Dashboard::Users::Groups::VideosController < DashboardController
        
   def index
     @group_videos = @group.videos.ordered
-    @group_categories = @group.video_categories.ordered
+    @group_categories = @group.video_categories.ordered.arrange
     @categories = current_user.video_categories.ordered.arrange
+    @added_categories = @group.video_categories_with_descendants.ordered
   end
   
   def show_categories_list
-    @group_categories = @group.video_categories.ordered
+    @added_categories = @group.video_categories_with_descendants.ordered
     @categories = current_user.video_categories.ordered.arrange
     respond_to do |format|
       format.js

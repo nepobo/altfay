@@ -13,6 +13,15 @@ $(document).on('turbolinks:load', function(){
     country = "RU"
   }
   
+  $('[data-toggle="popover"]').popover({html: true});
+  
+  $('body').on('click', function (e) {
+    if ($(e.target).data('toggle') !== 'popover'
+        && $(e.target).parents('.popover.in').length === 0) { 
+        $('[data-toggle="popover"]').popover('hide');
+    }
+  });
+  
   var hideSidebar = function() {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('contact-content-show');

@@ -425,7 +425,7 @@ en:
     twitter: Twitter
   recording:
     email: Email Recording
-    no_recordings: This room has no %{inject}recordings.
+    no_recordings: There are no recordings.
     no_user_recordings: You currently have no recordings.
     no_matched_recordings: No %{inject} recordings match your search.
     recorded_on: Recorded on %{date}
@@ -691,6 +691,12 @@ en:
     destroy_confirm_text: Are you sure?
     all_categories: All categories
     there_are_no_categories: There no categories
+  subcategory: 
+    zero: no subcategories
+    one: 1 subcategory
+    few: "%{count} subcategories"
+    many: "%{count} subcategories"
+    other: "%{count} subcategories"   
   meeting:
     today: Today
     for_week: Week
@@ -718,6 +724,7 @@ en:
     update_meeting_success: Meeting has been successfully updated
     update_meeting_error: Unable to update meeting
     destroy_meeting_error: Unable to delete meeting
+    unable_to_find_meeting: Unable to find meeting
     edit_meeting_title: Change meeting settings
     you_dont_have_access: You don't have access to this meeting
     notifications_were_successfully_sent: Notifications have been successfully sent
