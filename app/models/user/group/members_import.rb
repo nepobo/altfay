@@ -21,6 +21,7 @@ class User::Group::MembersImport < ApplicationRecord
     tutor = group.owner
     CSV.parse(file.read).each_with_index do |row, index|
       number = row[0]
+      next if number.blank?
       next if FAKES_PHONES.include?(number)
       phone = Phonelib.parse(number)      
       
