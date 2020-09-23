@@ -346,6 +346,15 @@ form {
   }
 }
 
+#notificationsCenter {
+  .dropdown-message, .dropdown-notification {
+    display: inline;
+  }
+  .dropdown-notification {
+    margin-left: 15px;
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

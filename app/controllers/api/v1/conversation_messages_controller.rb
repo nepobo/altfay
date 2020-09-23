@@ -12,8 +12,9 @@ class Api::V1::ConversationMessagesController < Api::V1::ApiBaseController
     render json: messages, each_serializer: Chat::MessageSerializer
   end
   
-  def unread_conversations
-    conversation_participants = Chat::ConversationParticipant.with_unread_messages(user)
+  def get_unread_messages
+    messages = Chat::ConversationParticipant.with_unread_messages(user)
+    render json: messages, each_serializer: Chat::MessageSerializer
   end  
 
 end
