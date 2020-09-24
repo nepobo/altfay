@@ -15,6 +15,12 @@ $(document).on('turbolinks:load', function(){
   
   $('[data-toggle="popover"]').popover({html: true});
   
+  if ($("#updateTimeZoneModal").length > 0) {
+    $("#updateTimeZoneModal").modal({
+      show: true
+    });
+  };
+  
   $('body').on('click', function (e) {
     if ($(e.target).data('toggle') !== 'popover'
         && $(e.target).parents('.popover.in').length === 0) { 

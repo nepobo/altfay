@@ -30,8 +30,7 @@
     <%= active_link_to dashboard_edit_personal_page_path(sidebar: true), data: {toggle: "tooltip", placement: "right", "original-title" => t("header.dropdown.settings")}, class: "nav-link", active: [['dashboard/users/personal_pages', 'dashboard/users'], []] do %>
       <i data-feather="settings"></i>
     <% end %>
-  <% end %>
-  <% if current_user.pupil? %>
+  <% else %>
     <%= active_link_to dashboard_edit_user_path(current_user, setting: "account", sidebar: true), data: {toggle: "tooltip", placement: "right", "original-title" => t("header.dropdown.settings")}, class: "nav-link", active: [['dashboard/users/personal_pages', 'dashboard/users'], []] do %>
       <i data-feather="settings"></i>
     <% end %>
