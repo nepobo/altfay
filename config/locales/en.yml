@@ -300,7 +300,8 @@ en:
       no_notification: There are no notifications
     message:
       messages: Messages
-      no_messages: There are no unread messages       
+      no_messages: There are no unread messages
+      view_all_messages: View all messages       
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete

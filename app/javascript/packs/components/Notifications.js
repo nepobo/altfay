@@ -1,6 +1,8 @@
 import React, { Component } from 'react'
 import { client } from './Client'
 import ActionCable  from 'actioncable'
+import UserAvatar from './../helpers/UserAvatar'
+import InfiniteScroll from 'react-infinite-scroll-component'
 
 class Notifications extends Component {  
   
@@ -8,7 +10,9 @@ class Notifications extends Component {
     unreadCount: 0,
     notifications: [],
     unreadMessages: [],
-    unreadMessagesCount: 2
+    unreadMessagesCount: 0,
+    hasMoreUnreaMessages: true,
+    unreadMessagesPage: 0
   }
   
   subscription = {}
@@ -18,6 +22,7 @@ class Notifications extends Component {
     let _this = this
     
     this.getNotifications()
+    this.getUnreadMessages()
     
     let listener = {
       received(data) {
@@ -53,6 +58,21 @@ class Notifications extends Component {
     });
   }
   
+  getUnreadMessages() {
+    const current_page = this.state.unreadMessagesPage + 1
+    client.getUnreadMessages(current_page).
+    then((response) => {
+      const hasMoreUnreaMessages = response.pagination && this.state.unreadMessages.length < response.pagination.total_count 
+      this.setState(Object.assign({},this.state,  
+                      { unreadMessages: response.messages, 
+                       unreadMessagesCount: response.pagination.total_count,
+                       unreadMessagesPage: response.pagination.current || current_page,
+                       hasMoreUnreaMessages: hasMoreUnreaMessages 
+                      }
+                    ))
+    });           
+  }
+  
   addNewNotification(data) {
     const newNotification = JSON.parse(data.notification)
     this.setState({ notifications: this.state.notifications.concat([newNotification]), 
@@ -83,19 +103,38 @@ class Notifications extends Component {
             { unreadMessages.length === 0 &&
               <p className="dropdown-item" >{ window.t("message.no_messages") }</p>
             }
-            { unreadMessages.length > 0 && unreadMessages.map(message => (
-                <a href={ Routes.dashboard_conversation_path(message.conversation_id) } className="dropdown-item" key={message.id} >
-                  <div className="media">
-                    <div className="avatar avatar-sm">
-                      <img src={ message.user.avatar_url } className="rounded-circle" alt="" />
+            <div className="unread-messages-container">
+              <InfiniteScroll
+                dataLength={this.state.unreadMessages.length}
+                next={this.getUnreadMessages.bind(this)}
+                hasMore={this.state.hasMoreUnreaMessages}
+                loader={<h4>Loading...</h4>}
+                height={300}
+                endMessage={
+                  <p style={{ textAlign: "center" }}>
+                    <b>Yay! You have seen it all</b>
+                  </p>
+                }
+              >
+                { unreadMessages.length > 0 && unreadMessages.map(message => (
+                  <a href={ Routes.dashboard_conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
+                    <div className="media">
+                      <UserAvatar user={message.user} />
+                      <div className="media-body mg-l-15">
+                        <strong>{ message.user.full_name }</strong>
+                        <p dangerouslySetInnerHTML={{__html: message.body}}></p>
+                        <span>{ message.created_date }</span>
+                      </div>
                     </div>
-                    <div className="media-body mg-l-15">
-                      <p>{ message.body }</p>
-                      <span>{ message.created_date }</span>
-                    </div>
-                  </div>
-                </a>
-              ))
+                  </a>
+                ))
+                }
+              </InfiniteScroll>
+            </div>
+            { unreadMessages.length > 3 &&
+              <div className="dropdown-footer">
+                <a href="">{ window.t("message.view_all_messages") }</a>
+              </div>
             }
           </div>
         </div>

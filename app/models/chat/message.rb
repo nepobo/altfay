@@ -14,6 +14,16 @@ module Chat
   
     private
     
+    def self.unread_by(user)
+      return none unless user
+      joins(conversation: :conversation_participants).
+      where("chat_conversation_participants.user_id = ? AND
+             chat_messages.user_id != ? AND  
+             chat_messages.created_at > 
+             chat_conversation_participants.last_visited_at", user.id, user.id).
+      order("chat_messages.created_at DESC")      
+    end  
+    
     def update_unread_messages_counter
       conversation.reload
       conversation.conversation_participants.each do |participant|

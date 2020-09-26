@@ -353,6 +353,12 @@ form {
   .dropdown-notification {
     margin-left: 15px;
   }
+  .dropdown-message {
+    .dropdown-menu-right.show .unread-messages-container {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+  }
 }
 
 @media (min-width: 1200px) {
