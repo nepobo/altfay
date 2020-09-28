@@ -23,8 +23,7 @@ class Dashboard::Users::Groups::MembersController < DashboardController
   end
   
   def bulk_destroy
-    members = @group.members.where(id: params[:member_ids])
-    members.destroy_all
+    @group.delete_members(params[:user_ids]) if params[:user_ids]
     redirect_to dashboard_group_members_path(@group)
   end
   

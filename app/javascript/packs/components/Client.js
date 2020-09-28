@@ -18,6 +18,14 @@ class Client {
       });            
   }
   
+  getUnreadMessages(page) {
+    return this.callApi("/api/v1/conversation_messages/get_unread_messages.json?page=" + page)
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(url, {
       method: method,

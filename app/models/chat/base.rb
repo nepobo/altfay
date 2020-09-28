@@ -50,7 +50,19 @@ module Chat
       end  
 
       conversation.save!
-    end  
+    end 
+    
+    def remove_participants(id:, participant_ids:)
+      conversation = find_conversation(id: id)
+
+      return unless conversation
+      
+      participant_ids.each do |participant_id|
+        conversation.participants.delete User.find(participant_id)
+      end  
+
+      conversation.save!
+    end   
 
     def add_to_conversation(id:, participant_id:)
       conversation = find_conversation(id: id)
@@ -76,8 +88,14 @@ module Chat
       conversation = find_conversation(id: id)
 
       return unless conversation
-
-      conversation.groups << User::Group.find(group_id)
+      
+      group = User::Group.find(group_id)
+      
+      conversation.groups << group
+      
+      group.users.each do |user|
+        conversation.participants << user
+      end 
 
       conversation.save!
     end
@@ -88,7 +106,13 @@ module Chat
       return unless conversation
       
       group_ids.each do |group_id|
-        conversation.groups << User::Group.find(group_id)
+        group = User::Group.find group_id
+        
+        conversation.groups << group
+        
+        group.users.each do |user|
+          conversation.participants << user
+        end 
       end  
 
       conversation.save!
@@ -99,7 +123,13 @@ module Chat
 
       return unless conversation
 
-      conversation.groups.delete User::Group.find(group_id)
+      group = User::Group.find(group_id)
+      
+      group.users.each do |user|
+        conversation.participants.delete user
+      end
+      
+      conversation.groups.delete group
 
       conversation.save!
     end

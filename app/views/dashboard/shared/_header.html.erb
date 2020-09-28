@@ -16,22 +16,7 @@
       <% end %>
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div><!-- navbar-menu-header -->
-    <ul class="nav navbar-menu"> 
-      <!--<li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none">Main Navigation</li>
-      <%#= active_link_to dashboard_contacts_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/groups", "dashboard/users/contacts", "dashboard/users/conversations"], []] do %>
-        <i data-feather="users"></i> <%#= t("frontend.top_menu.contacts") %>
-      <%# end %>
-      <%#= active_link_to dashboard_videos_path, class: "nav-link", class_active: 'active', wrap_tag: :li, wrap_class: 'nav-item', active: [["dashboard/users/videos", "dashboard/users/documents", "dashboard/recordings",  "dashboard/users/video_categories",  "dashboard/users/document_categories"], []] do %>
-        <i data-feather="file"></i> <%#= t("frontend.top_menu.files") %>
-      <%# end %>
-      <%#= active_link_to dashboard_meetings_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="video"></i> <%#= t("frontend.top_menu.meetings") %>
-      <%# end %>
-      <%# if current_user.try(:page) && policy(current_user.page).update? %>
-        <%#= active_link_to dashboard_edit_personal_page_path, class: "nav-link", class_active: 'active',  wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="book-open"></i> <%#= t("header.dropdown.personal_page.title") %>
-        <%# end %>
-      <%# end %>-->
+    <ul class="nav navbar-menu">
     </ul>
   </div><!-- navbar-menu-wrapper -->
   <div class="navbar-right">
@@ -52,8 +37,7 @@
         </button>
       <% end %>
     <% end %> 
-    <div class="dropdown dropdown-notification" id="notificationsCenter">
-    </div><!-- dropdown -->
+    <div id="notificationsCenter"></div>
     <div class="dropdown dropdown-profile">
       <a href="" class="dropdown-link" data-toggle="dropdown" data-display="static">
         <%= user_avatar(user: current_user, size: "sm", show_online_status: false) %>

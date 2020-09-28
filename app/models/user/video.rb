@@ -97,7 +97,17 @@ class User::Video < ApplicationRecord
   
   def transcoding?
     ["uploaded", "transcoding"].include?(status)
-  end    
+  end
+  
+  def file_extension
+    return "" if self.file_orig_name.blank?
+    match_data = self.file_orig_name.match(/.{1}[a-zA-Z0-9]{1,5}$/)
+    match_data.present? ? match_data[0] : ""
+  end
+  
+  def title_with_extension
+    [self.title, file_extension].join
+  end  
     
   private 
   

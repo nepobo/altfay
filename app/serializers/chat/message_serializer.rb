@@ -1,5 +1,5 @@
 class Chat::MessageSerializer < ActiveModel::Serializer
-  attributes :id, :body, :created_at 
+  attributes :id, :body, :created_at, :chat_conversation_id
   
   belongs_to :user, serializer: UserSerializer
   has_many :attachments, serializer: Chat::MessageAttachmentSerializer

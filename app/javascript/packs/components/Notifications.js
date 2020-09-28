@@ -1,12 +1,18 @@
 import React, { Component } from 'react'
 import { client } from './Client'
 import ActionCable  from 'actioncable'
+import UserAvatar from './../helpers/UserAvatar'
+import InfiniteScroll from 'react-infinite-scroll-component'
 
 class Notifications extends Component {  
   
   state = {
     unreadCount: 0,
-    notifications: []
+    notifications: [],
+    unreadMessages: [],
+    unreadMessagesCount: 0,
+    hasMoreUnreaMessages: true,
+    unreadMessagesPage: 0
   }
   
   subscription = {}
@@ -16,6 +22,7 @@ class Notifications extends Component {
     let _this = this
     
     this.getNotifications()
+    this.getUnreadMessages()
     
     let listener = {
       received(data) {
@@ -26,6 +33,9 @@ class Notifications extends Component {
         case 'update_unread_notifications_size':
           _this.updateUnreadNotificationsSize(data)
           break
+        case 'new_unread_message':
+          _this.addNewUnreadMessage(data)
+          break  
         }
         console.log("received, channel:" + _this.channelName, data)
       }
@@ -51,6 +61,33 @@ class Notifications extends Component {
     });
   }
   
+  getUnreadMessages() {
+    client.getUnreadMessages(this.state.unreadMessagesPage + 1).
+    then((response) => {
+      if ( response.messages.length > 0 ) {
+        this.setState(Object.assign({},this.state, { unreadMessages: this.state.unreadMessages.concat(response.messages) }))
+      }
+      if (response.pagination) {
+        this.setState(Object.assign({}, this.state, 
+          {
+            unreadMessagesCount: response.pagination.total_count,
+            unreadMessagesPage: response.pagination.current,
+            hasMoreUnreaMessages: this.state.unreadMessages.length < response.pagination.total_count 
+          }
+        ))
+      } else {
+        this.setState(Object.assign({}, this.state, { hasMoreUnreaMessages: false }))
+      }
+    })           
+  }
+  
+  addNewUnreadMessage(data) {
+    console.log(data)
+    const newMessage = JSON.parse(data.message)
+    this.setState({ unreadMessages: [newMessage].concat(this.state.unreadMessages), 
+                    unreadMessagesCount: this.state.unreadMessagesCount + 1 })
+  }
+  
   addNewNotification(data) {
     const newNotification = JSON.parse(data.notification)
     this.setState({ notifications: this.state.notifications.concat([newNotification]), 
@@ -63,40 +100,92 @@ class Notifications extends Component {
 
   render() {
     
-    const { notifications } = this.state
+    const { notifications, unreadMessages, unreadCount, unreadMessagesCount } = this.state
     
     return (
       <>
-        <a href="" className="dropdown-link new-indicator" data-toggle="dropdown">
-          <i data-feather="bell"></i>
-          { this.state.unreadCount > 0 && 
-            <span>{ this.state.unreadCount }</span>
-          }  
-        </a>
-        <div className="dropdown-menu dropdown-menu-right">
-          <div className="dropdown-header">
-            { window.t("notification.notifications") }
+        <div className="dropdown dropdown-message">
+          <a href="" className="dropdown-link new-indicator" data-toggle="dropdown">
+            <i data-feather="message-square"></i>
+            { unreadMessagesCount > 0 && 
+              <span>{ unreadMessagesCount }</span>
+            }  
+          </a>
+          <div className="dropdown-menu dropdown-menu-right">
+            <div className="dropdown-header">
+              { window.t("message.messages") }
+            </div>
+            { unreadMessages.length === 0 &&
+              <p className="dropdown-item" >{ window.t("message.no_messages") }</p>
+            }
+            <div className="unread-messages-container">
+              <InfiniteScroll
+                dataLength={this.state.unreadMessages.length}
+                next={this.getUnreadMessages.bind(this)}
+                hasMore={this.state.hasMoreUnreaMessages}
+                loader={<div className="text-center spinner-border text-primary" role="status"><span className="sr-only">Loading...</span></div>}
+                endMessage={<div></div>}
+              >
+                { unreadMessages.length > 0 && unreadMessages.map(message => (
+                  <a href={ Routes.dashboard_conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
+                    <div className="media">
+                      <UserAvatar user={message.user} />
+                      <div className="media-body mg-l-15">
+                        <strong>{ message.user.full_name }</strong>
+                        { message.attachments.length > 0 &&
+                          <p dangerouslySetInnerHTML={{__html: message.attachments[0].name}}></p>
+                        } 
+                        { message.attachments.length === 0 && 
+                          <p dangerouslySetInnerHTML={{__html: message.body}}></p>
+                        }
+                        <span>{ message.created_date }</span>
+                      </div>
+                    </div>
+                  </a>
+                ))
+                }
+              </InfiniteScroll>
+            </div>
+            { unreadMessages.length > 3 &&
+              <div className="dropdown-footer">
+                <a href="">{ window.t("message.view_all_messages") }</a>
+              </div>
+            }
           </div>
-          { notifications.length === 0 &&
-            <p className="dropdown-item" >{ window.t("notification.no_notification") }</p>
-          }
-          { notifications.length > 0 && notifications.map(notification => (
-              <a href={ Routes.dashboard_notification_path(notification.id) } className="dropdown-item" key={notification.id} data-modal="true">
-                <div className="media">
-                  <div className="avatar avatar-sm">
-                    <img src={ notification.avatar_url } className="rounded-circle" alt="" />
+        </div>
+        
+        <div className="dropdown dropdown-notification">
+          <a href="" className="dropdown-link new-indicator" data-toggle="dropdown">
+            <i data-feather="bell"></i>
+            { this.state.unreadCount > 0 && 
+              <span>{ this.state.unreadCount }</span>
+            }  
+          </a>
+          <div className="dropdown-menu dropdown-menu-right">
+            <div className="dropdown-header">
+              { window.t("notification.notifications") }
+            </div>
+            { notifications.length === 0 &&
+              <p className="dropdown-item" >{ window.t("notification.no_notification") }</p>
+            }
+            { notifications.length > 0 && notifications.map(notification => (
+                <a href={ Routes.dashboard_notification_path(notification.id) } className="dropdown-item" key={notification.id} data-modal="true">
+                  <div className="media">
+                    <div className="avatar avatar-sm">
+                      <img src={ notification.avatar_url } className="rounded-circle" alt="" />
+                    </div>
+                    <div className="media-body mg-l-15">
+                      <p>{ notification.message }</p>
+                      <span>{ notification.date }</span>
+                    </div>
                   </div>
-                  <div className="media-body mg-l-15">
-                    <p>{ notification.message }</p>
-                    <span>{ notification.date }</span>
-                  </div>
-                </div>
-              </a>
-            ))
-          }
-          {/*<div className="dropdown-footer">
-            <a href="">{ window.t("notification.view_all_notifications") }</a>
-          </div>*/}
+                </a>
+              ))
+            }
+            {/*<div className="dropdown-footer">
+              <a href="">{ window.t("notification.view_all_notifications") }</a>
+            </div>*/}
+          </div>
         </div>
       </>
     )

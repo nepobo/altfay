@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require "notifications_channel_broadcast"
 
 module Chat
   class Message < ApplicationRecord
@@ -14,12 +15,23 @@ module Chat
   
     private
     
+    def self.unread_by(user)
+      return none unless user
+      joins(conversation: :conversation_participants).
+      where("chat_conversation_participants.user_id = ? AND
+             chat_messages.user_id != ? AND  
+             chat_messages.created_at > 
+             chat_conversation_participants.last_visited_at", user.id, user.id).
+      order("chat_messages.created_at DESC")      
+    end  
+    
     def update_unread_messages_counter
       conversation.reload
       conversation.conversation_participants.each do |participant|
         next if participant.user_id == self.user_id
         next if participant.online
         participant.increment!(:unread_messages_size)
+        NotificationsChannelBroadcast.new(user: participant.participant).send_new_unread_message(self)
       end  
     end    
   end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20200808083406) do
+ActiveRecord::Schema.define(version: 20200923120659) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -47,6 +47,7 @@ ActiveRecord::Schema.define(version: 20200808083406) do
     t.boolean "is_owner", default: false
     t.boolean "online", default: false
     t.integer "unread_messages_size", default: 0
+    t.datetime "last_visited_at"
     t.index ["chat_conversation_id"], name: "index_chat_conversation_participants_on_chat_conversation_id"
     t.index ["user_id", "chat_conversation_id"], name: "index_conversation_participants_on_user_id_and_conversation_id", unique: true
     t.index ["user_id"], name: "index_chat_conversation_participants_on_user_id"
