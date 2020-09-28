@@ -5,5 +5,5 @@ json.pagination do
   json.next     (current == total ? nil : (current + 1))
   json.per_page per_page
   json.pages    total
-  json.total_count collection.total_count
+  json.total_count collection.count
 end

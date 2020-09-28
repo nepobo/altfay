@@ -33,6 +33,9 @@ class Notifications extends Component {
         case 'update_unread_notifications_size':
           _this.updateUnreadNotificationsSize(data)
           break
+        case 'new_unread_message':
+          _this.addNewUnreadMessage(data)
+          break  
         }
         console.log("received, channel:" + _this.channelName, data)
       }
@@ -59,18 +62,30 @@ class Notifications extends Component {
   }
   
   getUnreadMessages() {
-    const current_page = this.state.unreadMessagesPage + 1
-    client.getUnreadMessages(current_page).
+    client.getUnreadMessages(this.state.unreadMessagesPage + 1).
     then((response) => {
-      const hasMoreUnreaMessages = response.pagination && this.state.unreadMessages.length < response.pagination.total_count 
-      this.setState(Object.assign({},this.state,  
-                      { unreadMessages: response.messages, 
-                       unreadMessagesCount: response.pagination.total_count,
-                       unreadMessagesPage: response.pagination.current || current_page,
-                       hasMoreUnreaMessages: hasMoreUnreaMessages 
-                      }
-                    ))
-    });           
+      if ( response.messages.length > 0 ) {
+        this.setState(Object.assign({},this.state, { unreadMessages: this.state.unreadMessages.concat(response.messages) }))
+      }
+      if (response.pagination) {
+        this.setState(Object.assign({}, this.state, 
+          {
+            unreadMessagesCount: response.pagination.total_count,
+            unreadMessagesPage: response.pagination.current,
+            hasMoreUnreaMessages: this.state.unreadMessages.length < response.pagination.total_count 
+          }
+        ))
+      } else {
+        this.setState(Object.assign({}, this.state, { hasMoreUnreaMessages: false }))
+      }
+    })           
+  }
+  
+  addNewUnreadMessage(data) {
+    console.log(data)
+    const newMessage = JSON.parse(data.message)
+    this.setState({ unreadMessages: [newMessage].concat(this.state.unreadMessages), 
+                    unreadMessagesCount: this.state.unreadMessagesCount + 1 })
   }
   
   addNewNotification(data) {
@@ -108,13 +123,8 @@ class Notifications extends Component {
                 dataLength={this.state.unreadMessages.length}
                 next={this.getUnreadMessages.bind(this)}
                 hasMore={this.state.hasMoreUnreaMessages}
-                loader={<h4>Loading...</h4>}
-                height={300}
-                endMessage={
-                  <p style={{ textAlign: "center" }}>
-                    <b>Yay! You have seen it all</b>
-                  </p>
-                }
+                loader={<div className="text-center spinner-border text-primary" role="status"><span className="sr-only">Loading...</span></div>}
+                endMessage={<div></div>}
               >
                 { unreadMessages.length > 0 && unreadMessages.map(message => (
                   <a href={ Routes.dashboard_conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
@@ -122,7 +132,12 @@ class Notifications extends Component {
                       <UserAvatar user={message.user} />
                       <div className="media-body mg-l-15">
                         <strong>{ message.user.full_name }</strong>
-                        <p dangerouslySetInnerHTML={{__html: message.body}}></p>
+                        { message.attachments.length > 0 &&
+                          <p dangerouslySetInnerHTML={{__html: message.attachments[0].name}}></p>
+                        } 
+                        { message.attachments.length === 0 && 
+                          <p dangerouslySetInnerHTML={{__html: message.body}}></p>
+                        }
                         <span>{ message.created_date }</span>
                       </div>
                     </div>

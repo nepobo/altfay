@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require "notifications_channel_broadcast"
 
 module Chat
   class Message < ApplicationRecord
@@ -30,6 +31,7 @@ module Chat
         next if participant.user_id == self.user_id
         next if participant.online
         participant.increment!(:unread_messages_size)
+        NotificationsChannelBroadcast.new(user: participant.participant).send_new_unread_message(self)
       end  
     end    
   end

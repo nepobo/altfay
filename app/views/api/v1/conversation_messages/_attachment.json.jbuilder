@@ -1,9 +1,9 @@
 json.extract! attachment, :id, :attachment_type, :attachment_id
 
-json.url user.attachment.url
+json.url attachment.attachment.url
 
-json.name user.attachment.title
+json.name attachment.attachment.title_with_extension
 
-json.image_url user.attachment.image_url
+json.image_url attachment.attachment.image_url
 
-json.is_video user.attachment_type == "User::Video"
+json.is_video attachment.attachment_type == "User::Video"
