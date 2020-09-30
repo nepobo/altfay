@@ -445,7 +445,7 @@ en:
     visibility:
       title: Visibility
       public: Public
-      unlisted: Unlisted
+      unlisted: Visible only for participants
   rename: Rename
   reset_password:
     subtitle: Reset Password

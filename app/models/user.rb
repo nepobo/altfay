@@ -218,11 +218,13 @@ class User < ApplicationRecord
   end
 
   def recordings
-    get_recordings(attended_meetings, true)
+    attended_meeting_recordings = get_recordings(attended_meetings, false)
+    public_recordings = get_recordings(subscription_meetings, true)
+    (attended_meeting_recordings + public_recordings)
   end
 
   def all_recordings
-    (authored_recordings + recordings).sort_by { |rec| rec[:endTime] }.reverse
+    (authored_recordings + recordings).uniq.sort_by { |rec| rec[:endTime] }.reverse
   end
 
   # Activates an account and initialize a users main room
