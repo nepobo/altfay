@@ -20,7 +20,7 @@ class Dashboard::RegistrationsController < DashboardController
   private
 
   def ensure_unauthenticated
-    redirect_to(dashboard_meetings_path) && return if current_user
+    redirect_to(dashboard_contacts_path) && return if current_user
   end
 
   def registration_params

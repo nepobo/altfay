@@ -48,7 +48,7 @@ class Dashboard::SessionsController < DashboardController
   end
   
   def ensure_unauthenticated
-    redirect_to dashboard_meetings_path if current_user
+    redirect_to dashboard_contacts_path if current_user
   end
   
   def approve_invitation(user)

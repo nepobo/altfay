@@ -49,7 +49,7 @@ class Dashboard::AccountActivationsController < DashboardController
   private
   
   def ensure_unauthenticated
-    redirect_to(dashboard_meetings_path) && return if current_user && current_user.activated?
+    redirect_to(dashboard_contacts_path) && return if current_user && current_user.activated?
   end
   
   def send_registration_email
