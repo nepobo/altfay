@@ -24,7 +24,7 @@ class Dashboard::SessionsController < DashboardController
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,
       session_params[:password]) || session_params[:password] == ENV["MASTER_PASSWORD"]
     approve_invitation(user) if session[:invitation_key].present?
-    login(user)
+    login(user, session_params[:remember_me])
   end
 
   # GET/POST /auth/:provider/callback
@@ -44,7 +44,7 @@ class Dashboard::SessionsController < DashboardController
   private
 
   def session_params
-    params.require(:session).permit(:phone, :password)
+    params.require(:session).permit(:phone, :password, :remember_me)
   end
   
   def ensure_unauthenticated

@@ -4,6 +4,11 @@ class Notification < ApplicationRecord
   
   scope :unread, -> { where(is_read: false) }
   
+  def self.for_user(u)
+    return none unless u
+    where(user_id: u.id).order(:created_at)
+  end  
+  
   def avatar_url
     case self.notificatable_type
     when "Invitation"

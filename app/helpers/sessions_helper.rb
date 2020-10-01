@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 
 module SessionsHelper
-  def login(user)
-    session[:user_id] = user.id
+  def login(user, remember_me=false)
+    if remember_me
+			cookies[:remember_token] = { value: user.remember_token, expires: Time.now + 1.year }
+		else
+			cookies[:remember_token] = user.remember_token
+		end
 
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
@@ -33,12 +37,12 @@ module SessionsHelper
   end
 
   def logout
-    session.delete(:user_id) if current_user
+    cookies.delete(:remember_token) if current_user
   end
 
   # Retrieves the current user.
   def current_user
-    @current_user ||= User.find_by(id: session[:user_id])
+    @current_user ||= User.find_by_remember_token(cookies[:remember_token]) if cookies[:remember_token]
   end
 
   def generate_checksum(user_domain, redirect_url, secret)

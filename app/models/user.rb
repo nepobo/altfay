@@ -63,6 +63,7 @@ class User < ApplicationRecord
 
   belongs_to :company, required: false
   
+  before_create { generate_token(:remember_token) }
   after_create :set_phone_e164
   before_save { email.try(:downcase!) }
   before_save :sanitize_phone
@@ -402,6 +403,12 @@ class User < ApplicationRecord
       save
       token
     end
+    
+    def generate_token(column)
+	    begin 
+		    self[column] = SecureRandom.urlsafe_base64
+	    end while User.exists?(column => self[column])
+    end  
 
     def phone_uniqueness
       cphone = Phonelib.parse(self.phone)
