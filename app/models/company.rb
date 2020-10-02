@@ -5,6 +5,9 @@ class Company < ApplicationRecord
                            foreign_key: :company_id,
                            dependent: :destroy
   has_many :pupils, through: :subscriptions
+  has_many :groups, class_name: "Company::Group",
+                    foreign_key: :company_id,
+                    dependent: :destroy
   
   validates :name, presence: true
   

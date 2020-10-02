@@ -1,0 +1,12 @@
+<%= active_link_to dashboard_company_group_path(@company), class: "nav-link", active: [['dashboard/companies/groups'], ['show', 'index']] do %>
+  <%= t("group.main_settings") %>
+<% end %>
+<%#= active_link_to dashboard_group_members_path(group), class: "nav-link",  data: {turbolinks: false} do %>
+  <%#= t("group_member.members") %>
+<%# end %>
+<%#= active_link_to dashboard_group_documents_path(group), class: "nav-link", data: {turbolinks: false} do %>
+  <%#= t("group_content.documents") %>
+<%# end %>
+<%#= active_link_to dashboard_group_videos_path(group), class: "nav-link", data: {turbolinks: false} do %>
+  <%#= t("group_content.videos") %>
+<%# end %>
