@@ -1,15 +1,20 @@
 <% if current_user.company_admin? && current_user.interface_admin? %>
-  <%= active_link_to dashboard_meetings_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %>
-    <i data-feather="video"></i>
-  <% end %>
-  <%= active_link_to dashboard_company_subscriptions_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
+  <%= active_link_to dashboard_company_contacts_path(@company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
     <i data-feather="user"></i>
   <% end %>
-  <%= active_link_to dashboard_company_employees_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("sidebar.employees")} do %>
+  <!--
+  <%#= active_link_to dashboard_company_subscriptions_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
+    <i data-feather="user"></i>
+  <%# end %>
+  <%#= active_link_to dashboard_company_employees_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("sidebar.employees")} do %>
     <i data-feather="users"></i>
-  <% end %>
+  <%# end %>
+  -->
   <%= active_link_to dashboard_company_groups_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
     <i data-feather="users"></i>
+  <% end %>
+  <%= active_link_to dashboard_meetings_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %>
+    <i data-feather="video"></i>
   <% end %>
 <% else %>
   <%= active_link_to dashboard_contacts_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>

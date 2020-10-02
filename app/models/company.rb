@@ -28,10 +28,10 @@ class Company < ApplicationRecord
     subscriptions.find_by_user_id(user.id).present?
   end 
   
-  def users_and_pupils
+  def contacts
     u_ids = pupils.pluck(:id) + users.pluck(:id)
-    User.where(id: u_ids)
-  end  
+    User.where(id: u_ids).ordered
+  end
   
   def to_param
     id

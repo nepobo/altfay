@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201001110452) do
+ActiveRecord::Schema.define(version: 20201002115330) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -99,6 +99,24 @@ ActiveRecord::Schema.define(version: 20201001110452) do
     t.string "content_page_slug"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "company_group_members", force: :cascade do |t|
+    t.integer "group_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_company_group_members_on_group_id"
+    t.index ["user_id"], name: "index_company_group_members_on_user_id"
+  end
+
+  create_table "company_groups", force: :cascade do |t|
+    t.integer "company_id"
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_groups_on_company_id"
   end
 
   create_table "company_subscriptions", force: :cascade do |t|

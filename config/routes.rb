@@ -97,7 +97,6 @@ Rails.application.routes.draw do
         resources :tutors, only: :index do 
           member do
             post :subscribe
-            delete :unsubscribe
           end
         end
         resources :contacts
@@ -173,14 +172,9 @@ Rails.application.routes.draw do
           resources :subscriptions, only: [:index, :destroy, :create, :show]
           resources :employees, only: [:index, :show]
           resources :groups
+          resources :contacts
         end  
       end  
-      
-      resources :subscriptions, only: [:index, :destroy] do 
-        member do
-          put :update_access_level, as: :update_access_level
-        end
-      end
 
       # Handles Omniauth authentication.
       #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
