@@ -508,6 +508,8 @@ en:
     subtitle: Create an Account
     title: Sign up
     with: Sign up with %{provider}
+    company_welcome: Registration in %{company_name}
+    group: Group
   terms:
     accept: I have read and accept the %{href}
     accept_existing: I accept the Privacy Policy

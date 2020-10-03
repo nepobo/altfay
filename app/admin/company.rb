@@ -1,7 +1,20 @@
 ActiveAdmin.register Company do
-  permit_params :name, :content_page_slug, :user_id
+  permit_params :name, :content_page_slug, :user_id,
+                page_attributes: [:id, :subdomain]
   
   filter :name
+  
+  index do
+    id_column
+    column :admin
+    column :name
+    column :content_page_slug
+    column "subdomain" do |company|
+      company.page&.subdomain
+    end  
+    column :created_at
+    actions
+  end
   
   form do |f|
     f.semantic_errors *f.object.errors.keys
@@ -9,6 +22,9 @@ ActiveAdmin.register Company do
       f.input :name
       f.input :content_page_slug
       f.input :admin, collection: User.where(company_id: object&.id)
+      f.has_many :page, heading: 'Personal page', allow_destroy: false, new_record: true do |p|
+        p.input :subdomain
+      end
     end
     f.actions
   end

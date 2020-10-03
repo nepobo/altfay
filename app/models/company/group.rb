@@ -9,6 +9,11 @@ class Company::Group < ApplicationRecord
   
   scope :ordered, -> { order(:name) }
   scope :find_by_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
+  
+  def add_member(user)
+    return unless user
+    members.create(user_id: user.id)
+  end  
       
   def to_param
     self.id

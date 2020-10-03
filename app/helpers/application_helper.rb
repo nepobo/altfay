@@ -70,8 +70,12 @@ module ApplicationHelper
   end
   
   def personal_page
-    @personal_page ||= User::PersonalPage.find_by_subdomain(request.subdomain)
+    @personal_page ||= PersonalPage.find_by_subdomain(request.subdomain)
   end
+  
+  def current_company
+    @current_company ||= personal_page&.company 
+  end  
   
   def find_page_title(page)
     page.menu_title.present? ? page.menu_title : page.title

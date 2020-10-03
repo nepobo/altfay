@@ -35,8 +35,8 @@ Rails.application.config.to_prepare do
         if ::Refinery::I18n.has_locale?(locale = params[:locale].try(:to_sym))
           ::I18n.locale = locale
           cookies[:locale] = {
-            :value => locale,
-            :expires => 1.year.from_now.utc
+            value: locale,
+            expires: 1.year.from_now.utc
           }
         elsif ::Refinery::I18n.has_locale?(locale = cookies[:locale].try(:to_sym))
           ::I18n.locale = locale

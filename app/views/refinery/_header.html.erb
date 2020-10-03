@@ -57,11 +57,11 @@
         </ul>
       </nav>
     <% elsif @current_company.present? &&
-            (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first)
+      (company_root_page = Refinery::Page.by_slug(@current_company.content_page_slug).first)
     %>
       <%=
         pages = Refinery::Menu.new company_root_page.descendants.fast_menu
-        main_menu = Refinery::Pages::MenuPresenter.new(pages, self)
+        main_menu = Refinery::Pages::MenuPresenter.new(pages, self, @current_company.page&.subdomain)
         main_menu.menu_role = 'navigation'
         main_menu.to_html
       %>

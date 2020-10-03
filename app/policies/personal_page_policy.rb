@@ -1,4 +1,4 @@
-class User::PersonalPagePolicy < ApplicationPolicy
+class PersonalPagePolicy < ApplicationPolicy
   def update? 
     user.tutor?
   end  

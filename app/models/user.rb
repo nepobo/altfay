@@ -15,7 +15,7 @@ class User < ApplicationRecord
   
   enum interface: [ :default, :admin ], _prefix: :interface
   
-  has_one :page, class_name: "User::PersonalPage", dependent: :destroy
+  has_one :page, class_name: "PersonalPage", dependent: :destroy
   has_one :profile, class_name: "TutorProfile", dependent: :destroy
   has_one :curated_company, class_name: "Company", dependent: :nullify
   has_many :meetings, dependent: :destroy
@@ -357,7 +357,7 @@ class User < ApplicationRecord
     return true if page.present?
     subdomain = Translit.convert(self.last_name.downcase.gsub(" ", ""), :english).gsub("'", "").gsub("#", "")
     subdomain_default = [subdomain, "#{(0...6).map { (65 + rand(26)).chr }.join.downcase}"].join("-")
-    subdomain = subdomain_default if User::PersonalPage.exists?(subdomain: subdomain)
+    subdomain = subdomain_default if PersonalPage.exists?(subdomain: subdomain)
     subdomain = subdomain_default unless subdomain.match(/\A[a-z]+[a-z\d\-]*\z/).present?
     personal_page = build_page(subdomain: subdomain)
     personal_page.save

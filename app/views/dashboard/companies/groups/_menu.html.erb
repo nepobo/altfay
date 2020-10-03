@@ -1,4 +1,4 @@
-<%= active_link_to dashboard_company_group_path(@company), class: "nav-link", active: [['dashboard/companies/groups'], ['show', 'index']] do %>
+<%= active_link_to dashboard_company_group_path(@company, @group), class: "nav-link", active: [['dashboard/companies/groups'], ['show', 'index']] do %>
   <%= t("group.main_settings") %>
 <% end %>
 <%#= active_link_to dashboard_group_members_path(group), class: "nav-link",  data: {turbolinks: false} do %>
