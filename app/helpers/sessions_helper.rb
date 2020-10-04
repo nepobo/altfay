@@ -42,7 +42,8 @@ module SessionsHelper
   end
 
   def logout
-    cookies.delete(:remember_token, domain: ".#{app_config.host}") if current_user
+    return unless current_user
+    cookies.delete(:remember_token, domain: :all)
   end
 
   # Retrieves the current user.
