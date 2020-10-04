@@ -14,8 +14,13 @@ class Dashboard::SessionsController < DashboardController
   # GET /users/logout
   def destroy
     logout
-    redirect_to refinery.root_url
+    redirect_to dashboard_logout_all_path
   end
+  
+  def destroy_all
+    logout_all
+    redirect_to refinery.root_url
+  end  
 
   # POST /users/login
   def create

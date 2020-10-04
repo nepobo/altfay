@@ -51,6 +51,7 @@ Rails.application.routes.draw do
 
         # Log the user out of the session.
         get '/logout', to: 'sessions#destroy'
+        get '/logout_all', to: 'sessions#destroy_all', as: :logout_all
 
         # Account management.
         get '/:user_uid/edit', to: 'users#edit', as: :edit_user
