@@ -2,7 +2,7 @@ class Dashboard::Companies::SubscriptionsController < DashboardController
   before_action :find_company
   
   def index
-    base_scope = @company.pupils
+    base_scope = @company.pupils.ordered
     base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]  
     @contact = base_scope.first
     @grouped_contacts = base_scope.group_by { |c| c.full_name.first }                                        

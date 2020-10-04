@@ -33,7 +33,11 @@ module SessionsHelper
     url = if session[:return_to] && session[:return_to] != dashboard_root_url
       session[:return_to]
     else
-      dashboard_contacts_url
+      if user.company_admin? && user.interface_admin?
+        dashboard_company_subscriptions_path(user.curated_company)
+      else  
+        dashboard_contacts_url
+      end  
     end
 
     session.delete :return_to if session[:return_to]

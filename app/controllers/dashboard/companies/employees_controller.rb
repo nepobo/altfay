@@ -2,7 +2,7 @@ class Dashboard::Companies::EmployeesController < DashboardController
   before_action :find_company
     
   def index
-    base_scope = @company.users
+    base_scope = @company.users.ordered
     base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]  
     @employee = base_scope.first
     @grouped_employees = base_scope.group_by { |e| e.full_name.first }                                        
