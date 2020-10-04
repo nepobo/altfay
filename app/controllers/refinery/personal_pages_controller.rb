@@ -6,6 +6,13 @@ class Refinery::PersonalPagesController < ApplicationController
   #before_action :check_page_published
   
   def index
+    if current_company && 
+      (company_root_page = Refinery::Page.by_slug(current_company.content_page_slug).first)
+      page_url = company_root_page.url
+      page_url[:only_path] = false if page_url.is_a?(Hash) 
+      redirect_to(page_url) && return
+    end
+    render layout: determine_layout
   end  
   
   def contact
@@ -43,6 +50,11 @@ class Refinery::PersonalPagesController < ApplicationController
   end
   
   private
+  
+    def determine_layout
+      @personal_page.company.present? ? "company" : "personal_page"
+    end  
+  
     def check_page_present
       redirect_to refinery.root_url(subdomain: false) unless personal_page.present?
     end  

@@ -4,6 +4,12 @@ Refinery::Pages::MenuPresenter.class_eval do
   self.selected_css = 'active'
   self.link_tag_css = 'sf-with-ul'
   
+  def initialize(collection, context, subdomain=nil)
+    @collection = collection
+    @context = context
+    @subdomain = subdomain
+  end  
+  
   def render_menu_items(menu_items, depth=nil)
     if menu_items.present?
       css_class = depth.present? ? "" : list_tag_css
@@ -35,10 +41,12 @@ Refinery::Pages::MenuPresenter.class_eval do
   
   def render_menu_item_link(menu_item)
     link_title = menu_item.title.html_safe
+    link_url = menu_item.url
+    link_url[:only_path] = false if link_url.is_a?(Hash) && @subdomain.present?
     if selected_item?(menu_item)
-      link_to(link_title, context.refinery.url_for(menu_item.url), id: "current" )
+      link_to(link_title, context.refinery.url_for(link_url), id: "current" )
     else 
-      link_to(link_title, context.refinery.url_for(menu_item.url))
+      link_to(link_title, context.refinery.url_for(link_url))
     end  
   end
 end  

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201001110452) do
+ActiveRecord::Schema.define(version: 20201003074021) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -99,6 +99,24 @@ ActiveRecord::Schema.define(version: 20201001110452) do
     t.string "content_page_slug"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "company_group_members", force: :cascade do |t|
+    t.integer "group_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_company_group_members_on_group_id"
+    t.index ["user_id"], name: "index_company_group_members_on_user_id"
+  end
+
+  create_table "company_groups", force: :cascade do |t|
+    t.integer "company_id"
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_groups_on_company_id"
   end
 
   create_table "company_subscriptions", force: :cascade do |t|
@@ -223,6 +241,28 @@ ActiveRecord::Schema.define(version: 20201001110452) do
   create_table "occupations_users", id: false, force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "occupation_id", null: false
+  end
+
+  create_table "personal_page_translations", force: :cascade do |t|
+    t.integer "personal_page_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "description"
+    t.text "short_description"
+    t.index ["locale"], name: "index_personal_page_translations_on_locale"
+    t.index ["personal_page_id"], name: "index_personal_page_translations_on_personal_page_id"
+  end
+
+  create_table "personal_pages", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "subdomain"
+    t.string "user_avatar"
+    t.boolean "published"
+    t.boolean "show_ru_version", default: false
+    t.boolean "show_en_version", default: false
+    t.integer "company_id"
+    t.index ["user_id"], name: "index_personal_pages_on_user_id"
   end
 
   create_table "potential_tutors", force: :cascade do |t|
@@ -679,27 +719,6 @@ ActiveRecord::Schema.define(version: 20201001110452) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_user_groups_on_user_id"
-  end
-
-  create_table "user_personal_page_translations", force: :cascade do |t|
-    t.integer "user_personal_page_id", null: false
-    t.string "locale", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.text "description"
-    t.text "short_description"
-    t.index ["locale"], name: "index_user_personal_page_translations_on_locale"
-    t.index ["user_personal_page_id"], name: "index_user_personal_page_translations_on_user_personal_page_id"
-  end
-
-  create_table "user_personal_pages", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "subdomain"
-    t.string "user_avatar"
-    t.boolean "published"
-    t.boolean "show_ru_version", default: false
-    t.boolean "show_en_version", default: false
-    t.index ["user_id"], name: "index_user_personal_pages_on_user_id"
   end
 
   create_table "user_pins", id: :serial, force: :cascade do |t|

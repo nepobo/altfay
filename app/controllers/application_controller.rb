@@ -3,6 +3,7 @@ require 'bigbluebutton_api'
 
 class ApplicationController < ActionController::Base
   include SessionsHelper
+  include ApplicationHelper
   
   before_action :check_subdomain
   before_action :set_locale
@@ -20,7 +21,7 @@ class ApplicationController < ActionController::Base
   end
   
   def check_subdomain
-    unless params[:controller] == "refinery/personal_pages"
+    unless (params[:controller] == "refinery/personal_pages" || current_company.present?)
       return if request.subdomain.blank?
       if params[:controller].include?('refinery')
         redirect_to refinery.url_for(subdomain: nil)

@@ -1,7 +1,7 @@
 class User::ScheduleItemPolicy < ApplicationPolicy
   def index?
-    false
-    #user.tutor?
+    #false
+    user.tutor?
   end
   
   def create?

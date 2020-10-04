@@ -3,9 +3,14 @@
 module SessionsHelper
   def login(user, remember_me=false)
     if remember_me
-			cookies[:remember_token] = { value: user.remember_token, expires: Time.now + 1.year }
+			cookies[:remember_token] = { value: user.remember_token, 
+                                   expires: Time.now + 1.year,
+                                   domain: ".#{app_config.host}"
+                                 }
 		else
-			cookies[:remember_token] = user.remember_token
+			cookies[:remember_token] = { value: user.remember_token, 
+                                   domain: ".#{app_config.host}"
+                                 }
 		end
 
     if Rails.configuration.enable_sms_verification
@@ -37,7 +42,7 @@ module SessionsHelper
   end
 
   def logout
-    cookies.delete(:remember_token) if current_user
+    cookies.delete(:remember_token, domain: ".#{app_config.host}") if current_user
   end
 
   # Retrieves the current user.

@@ -6,13 +6,13 @@ class User::Group < ApplicationRecord
   has_many :users, through: :members
   has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
   has_many :documents, through: :contents, source: :contentable,
-           :source_type => 'User::Document'
+           source_type: 'User::Document'
   has_many :document_categories, through: :contents, source: :contentable,
-           :source_type => 'User::DocumentCategory'         
+           source_type: 'User::DocumentCategory'         
   has_many :videos, through: :contents, source: :contentable,
-           :source_type => 'User::Video'
+           source_type: 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
-           :source_type => 'User::VideoCategory'
+           source_type: 'User::VideoCategory'
   has_many :members_imports, class_name: 'User::Group::MembersImport', foreign_key: :group_id
   has_many :conversation_groups, class_name: 'Chat::ConversationGroup', foreign_key: :user_group_id
   has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation' 

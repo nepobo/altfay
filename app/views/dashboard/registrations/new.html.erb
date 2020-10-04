@@ -6,9 +6,12 @@
           <!-- Heading -->
           <h1 class="font-bold text-center"><%= t("signup.subtitle") %></h1>
 
-          <!-- Text -->
-          <p class="text-center mb-6"><%= t("landing.welcome") %></p>
-
+          <% if @company %>
+            <p class="text-center mb-6"><%= t("signup.company_welcome", company_name: @company.name) %></p>
+          <% else %>
+            <p class="text-center mb-6"><%= t("landing.welcome") %></p>
+          <% end %>
+          
           <%= form_for @registration, url: dashboard_create_user_path, method: :post, html: {class: "mb-6"} do |f|  %> 
             <%= f.hidden_field :time_zone, value: cookies["browser.timezone"] %>
             <%= f.hidden_field :language, value: I18n.locale || "default" %>
@@ -58,6 +61,18 @@
                     <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:email).first %></div>
                   </div>
                 </div>
+                <% if @company && @company.groups.any? %>
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <%= f.label :company_group_id, class: "form-label" do %>
+                        <%= t("signup.group") %>
+                        <span class="form-required">*</span>
+                      <% end %>
+                      <%= f.select :company_group_id, options_for_select(@company.groups.collect {|g| [ g.name, g.id ] }, @registration.company_group_id), {include_blank: false}, {class: "form-control"} %>
+                      <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:company_group).first %></div>
+                    </div>
+                  </div>
+                <% end %>  
               </div>
               <div class="form-group">
                 <%= f.label :password, class: "form-label" do %>

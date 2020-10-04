@@ -1,6 +1,6 @@
 require 'test_helper'
 
-class User::PersonalPagePolicyTest < ActiveSupport::TestCase
+class PersonalPagePolicyTest < ActiveSupport::TestCase
   def test_scope
   end
 

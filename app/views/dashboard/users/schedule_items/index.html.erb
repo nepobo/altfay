@@ -1,4 +1,6 @@
-<div class="container-fluid">
+<% content_for :body_class, "app-filemgr no-right-sidebar" %> 
+
+<% content_for :content_body do %>
   <div class="row">
     <div class="col-md-12">
       <h1><%= t("schedule.schedule") %></h1>
@@ -15,5 +17,5 @@
         <%= render partial: 'schedule_items', locals: {schedule_items: @schedule_items} %>
       </div>  
     </div>  
-  </div>  
-</div> 
+  </div> 
+<% end %>
