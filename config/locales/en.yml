@@ -801,6 +801,8 @@ en:
     name: Name
     description: Description
     main_settings: Settings
+    info: Info
+    files: Files
   chat:
     chat: Chat
     direct_messages: Direct messages

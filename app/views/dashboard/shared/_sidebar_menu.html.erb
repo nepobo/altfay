@@ -20,6 +20,11 @@
       <i data-feather="users"></i>
     <% end %>
   <% end %>
+  <% unless current_user.tutor? %>
+    <%= active_link_to dashboard_pupil_groups_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
+      <i data-feather="users"></i>
+    <% end %>
+  <% end %>
   <%= active_link_to dashboard_conversations_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("chat.chat")} do %>
     <i data-feather="message-square"></i>
   <% end %>

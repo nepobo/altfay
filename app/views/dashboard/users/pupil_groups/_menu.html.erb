@@ -1,0 +1,6 @@
+<%= active_link_to dashboard_pupil_group_path(group), class: "nav-link", active: [['dashboard/users/pupil_groups'], ['show', 'index']] do %>
+  <%= t("group.info") %>
+<% end %>
+<%= active_link_to files_dashboard_pupil_group_path(group), class: "nav-link", data: {turbolinks: false} do %>
+  <%= t("group.files") %>
+<% end %>

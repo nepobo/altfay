@@ -10,6 +10,7 @@ module APIConcern
       if meetings.any?
         meeting = meetings.find { |m| m.bbb_id == r[:meetingID] }
         r[:tutor_name] = meeting.owner.full_name if meeting
+        r[:tutor_id] = meeting.owner.id if meeting
       end
       # Format playbacks in a more pleasant way.
       r[:playbacks] = if !r[:playback] || !r[:playback][:format]
