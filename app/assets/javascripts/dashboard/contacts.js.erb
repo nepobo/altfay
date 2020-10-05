@@ -18,8 +18,8 @@ $(document).on('turbolinks:load', function(){
         initialCountry: country,
         hiddenInput: "invitation[phone]",
         geoIpLookup: function(success, failure) {
-          $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-            var countryCode = (resp && resp.country) ? resp.country : "";
+          $.get("https://api.ipdata.co?api-key=e1b3dac13fa0e600f84dcadd1963893ba4cb52af830964b0bc4f2c62", function() {}, "jsonp").always(function(resp) {
+            var countryCode = (resp && resp.country_code) ? resp.country_code : "";
             success(countryCode);
           });
         },

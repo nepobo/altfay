@@ -807,6 +807,8 @@ ru:
     name: Название
     description: Описание
     main_settings: Параметры
+    info: Информация
+    files: Материалы
   chat:
     chat: Чат
     direct_messages: Прямые сообщения
