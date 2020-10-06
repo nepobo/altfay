@@ -12,9 +12,9 @@ class Dashboard::Users::PupilGroupsController < DashboardController
   
   def files
     @documents = @group.added_documents
-    #@document_categories = @documents.map(&:category).uniq
     @videos = @group.added_videos
-    #@video_categories = @videos.map(&:category).uniq.reject(&:blank?).arrange(order: :title)
+    @document_categories = @group.document_categories
+    @video_categories = @group.video_categories
     @recordings = current_user.all_recordings.select { |r| r[:tutor_id] == @group.owner.id }
   end  
      
