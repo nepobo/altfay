@@ -61,6 +61,6 @@ class Dashboard::Users::PupilGroups::FilesController < DashboardController
     def init_categories
       return [document_categories] if @document_category.present? 
       return [video_categories] if @video_category.present? 
-      [video_categories, document_categories].sort_by { |cat| cat.keys[0].title }
+      [video_categories, document_categories].sort_by { |cat| (cat.keys[0]&.title || "") }
     end  
 end
