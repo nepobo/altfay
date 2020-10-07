@@ -10,14 +10,6 @@ class Dashboard::Users::PupilGroupsController < DashboardController
   def show
   end
   
-  def files
-    @documents = @group.added_documents
-    @videos = @group.added_videos
-    @document_categories = @group.document_categories
-    @video_categories = @group.video_categories
-    @recordings = current_user.all_recordings.select { |r| r[:tutor_id] == @group.owner.id }
-  end  
-     
   private
     
     def find_groups

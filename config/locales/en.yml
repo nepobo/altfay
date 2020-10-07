@@ -241,6 +241,7 @@ en:
           no_employees: Employees aren't found
           no_employees_found: Employees with name `%{search}` aren't found  
   go_back: Go back
+  back: Back
   greenlight: Greenlight
   sidebar:
     employees: Employees

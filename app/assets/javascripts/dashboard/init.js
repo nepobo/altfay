@@ -41,7 +41,7 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/users/groups/documents" && action == "index" ||
       controller == "dashboard/users/groups/videos" && action == "index" ||
       controller == "dashboard/users/pupil_groups" && action == "show" || 
-      controller == "dashboard/users/pupil_groups" && action == "files" || 
+      controller == "dashboard/users/pupil_groups/files" && action == "index" || 
       controller == "dashboard/meetings" && action == "show" ||
       controller == "dashboard/users/documents" && action == "index" ||
       controller == "dashboard/recordings" && action == "index" ||
