@@ -11,8 +11,13 @@
         <%= document.category&.full_title %>
       </p>
     </div>
-    <div class="card-footer"><span class="d-none d-sm-inline">
-      <%= t("video.tutor") %>: </span><%= document.owner.full_name %>
+    <div class="card-footer">
+      <p class="ellipsis">
+        <span class="d-none d-sm-inline">
+          <%= t("video.tutor") %>: 
+        </span>
+        <%= document.owner.full_name %>
+      </p>
       <%#= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>
     </div>
   </div>
