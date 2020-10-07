@@ -472,6 +472,8 @@ en:
     wait:
       message: Oops! The meeting hasn't started yet.
       auto: You will automatically join when the meeting starts. 
+  subject:
+    subjects: Subjects    
   settings:
     account:
       fullname: Fullname

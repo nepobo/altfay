@@ -3,10 +3,14 @@ require 'bigbluebutton_api'
 
 class ApplicationController < ActionController::Base
   include SessionsHelper
-  include ApplicationHelper
   
   before_action :check_subdomain
   before_action :set_locale
+  
+  helper_method :current_user
+  helper_method :current_company
+  helper_method :personal_page
+  helper_method :personal_page_company
   
   protect_from_forgery with: :exception, prepend: true
   
@@ -20,8 +24,10 @@ class ApplicationController < ActionController::Base
     redirect_to dashboard_root_path, alert: exception.message
   end
   
+  protected
+  
   def check_subdomain
-    unless (params[:controller] == "refinery/personal_pages" || current_company.present?)
+    unless (params[:controller] == "refinery/personal_pages" || personal_page_company.present?)
       return if request.subdomain.blank?
       if params[:controller].include?('refinery')
         redirect_to refinery.url_for(subdomain: nil)
@@ -35,20 +41,35 @@ class ApplicationController < ActionController::Base
   def set_locale
     if current_user && current_user.language != 'default'
       parsed_locale = current_user.language
-      I18n.locale = extract_locale(parsed_locale) || I18n.default_locale
+      ::I18n.locale = extract_locale(parsed_locale) || ::I18n.default_locale
       return
     end
     find_or_set_locale                             
   end
   
-  def extract_locale(parsed_locale)
-    I18n.available_locales.map(&:to_s).include?(parsed_locale) ? parsed_locale : nil
+  def current_user
+    @current_user ||= ::User.find_by_remember_token(cookies[:remember_token]) if cookies[:remember_token]
   end
-  helper_method :extract_locale
+  
+  def current_company
+    @current_company ||= current_user&.company 
+  end
+  
+  def personal_page
+    @personal_page ||= ::PersonalPage.find_by_subdomain(request.subdomain)
+  end
+  
+  def personal_page_company
+    personal_page&.company
+  end
   
   private 
     
-    def default_url_options
-      { locale: I18n.locale }
-    end
+  def default_url_options
+    { locale: ::I18n.locale }
+  end
+    
+  def extract_locale(parsed_locale)
+    ::I18n.available_locales.map(&:to_s).include?(parsed_locale) ? parsed_locale : nil
+  end
 end

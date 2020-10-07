@@ -4,7 +4,8 @@ require 'bbb_api'
 require 'translit'
 
 class User < ApplicationRecord
-  rolify
+  rolify strict: true
+  
   include ::APIConcern
   include ::BbbApi
   include ActiveModel::Dirty
@@ -182,9 +183,17 @@ class User < ApplicationRecord
   def tutor?
     has_role? :tutor
   end
+  
+  def company_tutor?(company:)
+    has_role?(:tutor, company)
+  end  
 
   def pupil?
     has_role? :pupil
+  end
+  
+  def company_pupil?(company:)
+    has_role?(:pupil, company)
   end
   
   def company_admin?

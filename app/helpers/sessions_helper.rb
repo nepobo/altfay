@@ -53,11 +53,6 @@ module SessionsHelper
     cookies.delete(:remember_token, domain: :all)
   end  
 
-  # Retrieves the current user.
-  def current_user
-    @current_user ||= User.find_by_remember_token(cookies[:remember_token]) if cookies[:remember_token]
-  end
-
   def generate_checksum(user_domain, redirect_url, secret)
     string = user_domain + redirect_url + secret
     OpenSSL::Digest.digest('sha1', string).unpack("H*").first

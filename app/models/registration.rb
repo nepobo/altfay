@@ -97,6 +97,6 @@ class Registration
   def subscribe_user_to_company
     company = Company.find_by_id company_id
     return unless company
-    company.add_subscriber(@user, self.company_group_id)
+    #company.add_subscriber(@user, self.company_group_id)
   end 
 end  

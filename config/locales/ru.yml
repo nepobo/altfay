@@ -478,6 +478,8 @@ ru:
     wait:
       message: Ой! Встреча еще не началась.
       auto: "Когда встреча начнется, Вы присоединитесь автоматически."
+  subject:
+    subjects: Предметы    
   settings:
     account:
       fullname: Полное имя

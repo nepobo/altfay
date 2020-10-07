@@ -13,7 +13,9 @@ ActiveAdmin.register Company do
       company.page&.subdomain
     end  
     column :created_at
-    actions
+    actions do |company|
+      item I18n.t("subject.subjects"), admin_company_company_subjects_path(company), class: "member_link"
+    end  
   end
   
   form do |f|
