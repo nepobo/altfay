@@ -1,0 +1,83 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %> 
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+<% end %>
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= dashboard_pupil_groups_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% if @groups.any? %>
+    <%= render "dashboard/users/pupil_groups/list", groups: @groups %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("group.there_are_no_groups") %></label>
+    </div>
+  <% end %>  
+<% end %>  
+
+<% content_for :content_header do %>
+  <%= render "dashboard/users/pupil_groups/menu", group: @group if @group.present? %> 
+<% end %>
+
+<% content_for :content_body do %>
+  <% if @group.present? %>
+    
+    <% if @video_category.present? || @document_category.present? %>
+      <div class="row">
+        <div class="col-md-12 mb-3">
+          <%= link_to pupil_group_files_return_url(group: @group,
+                                                   video_category: @video_category,
+                                                   document_category: @document_category) do %>
+            <i class="fa fa-arrow-left" aria-hidden="true"></i> <%= t("back") %>
+          <% end %>
+        </div>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mg-b-25">
+        <h6 class="mg-b-0"><%= @video_category&.title || @document_category&.title %></h6>
+      </div>
+    <% end %>
+  
+    <% if @categories.any? %>
+      <div class="row">
+        <% @categories.each do |category_group|  %>
+          <% category_group.each do |category, sub_categories| %>
+            <%= render "category", group: @group, category: category %>
+          <% end %>  
+        <% end %>
+      </div>
+    <% end %>
+    
+    <% if @videos.any? %>
+      <div class="row">
+        <% @videos.each do |video| %>
+            <%= render "dashboard/users/pupil_videos/video", video: video, hide_category: false %>
+        <% end %>
+      </div>
+    <% end %>
+    
+    <% if @documents.any? %>
+      <div class="row">
+        <% @documents.each do |document| %>
+          <%= render "dashboard/users/pupil_documents/document", document: document %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if @recordings.present? && 
+      params[:video_category_id].blank? && 
+      params[:document_category_id].blank?
+    %>
+      <div class="row">
+        <% @recordings.each do |recording| %>
+          <%= render "dashboard/shared/components/recording_row", recording: recording %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

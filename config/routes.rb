@@ -131,9 +131,9 @@ Rails.application.routes.draw do
           end  
         end
         resources :pupil_groups, only: [:index, :show] do 
-          member do
-            get :files
-          end
+          scope module: 'pupil_groups' do
+            resources :files
+          end  
         end  
         resources :groups do 
           scope module: 'groups' do

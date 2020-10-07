@@ -66,4 +66,14 @@ module CategoriesHelper
       buffer
     end  
   end
+  
+  def pupil_group_files_return_url(group:, video_category:, document_category:)
+    if video_category && video_category.parent
+      dashboard_pupil_group_files_path(group, video_category_id: video_category.parent.id) 
+    elsif document_category && document_category.parent
+      dashboard_pupil_group_files_path(group, document_category_id: document_category.parent.id)    
+    else
+      dashboard_pupil_group_files_path(group)
+    end     
+  end  
 end  
