@@ -200,6 +200,10 @@ class User < ApplicationRecord
     curated_company.present? && curated_company.school?
   end
   
+  def default_company_admin?
+    curated_company.present? && curated_company.default?
+  end
+  
   def company_admin?
     curated_company.present?
   end

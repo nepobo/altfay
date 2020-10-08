@@ -45,11 +45,17 @@ class Company < ApplicationRecord
   end
   
   def tutors
-    User.with_role(:tutor, self).uniq
+    User.joins(:roles)
+        .where("roles.resource_id = ? AND 
+                roles.resource_type = ? 
+                AND roles.name = ?", self.id, "Company", "tutor")
   end
   
   def pupils
-    User.with_role(:pupil, self).uniq
+    User.joins(:roles)
+        .where("roles.resource_id = ? AND 
+                roles.resource_type = ? 
+                AND roles.name = ?", self.id, "Company", "pupil")
   end  
   
   def to_param

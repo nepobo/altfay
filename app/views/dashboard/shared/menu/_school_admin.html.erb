@@ -1,0 +1,6 @@
+<%= active_link_to dashboard_company_contacts_path(current_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
+  <i data-feather="user"></i>
+<% end %>
+<%= active_link_to dashboard_company_groups_path(current_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
+  <i data-feather="users"></i>
+<% end %>

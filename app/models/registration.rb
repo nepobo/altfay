@@ -58,8 +58,8 @@ class Registration
   def create_user
     hash = {}
     hash[:uid] = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
-		hash[:first_name] = first_name
-		hash[:last_name] = last_name
+		hash[:first_name] = first_name.strip
+		hash[:last_name] = last_name.strip
     hash[:email] = email
     hash[:phone] = phone
     hash[:accepted_terms] = accepted_terms

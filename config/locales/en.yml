@@ -330,6 +330,10 @@ en:
     select_a_school_role: Select your school role 
     select_class: Select a class
     select_subjects: Select subjects you are responsible for
+  school:
+    all_contacts: All
+    tutors: Tutors
+    pupils: Pupils
   mailer:
     user:
       password_reset:

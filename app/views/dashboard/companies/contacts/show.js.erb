@@ -1,0 +1,18 @@
+<% if @contact %>
+  $("#contentBody").html("<%= j render(partial: 'contact_information', locals: {contact: @contact}) %>");
+  
+  $('.contact-list .media').removeClass('active');
+  $("*[data-contactid='<%= @contact.id %>']").addClass('active');
+  
+  // showing contact information when clicking one of the list
+  // for mobile interaction only
+  if(window.matchMedia('(max-width: 991px)').matches) {
+    $('body').addClass('contact-content-show');
+    $('body').removeClass('contact-content-visible');
+    $('#contactContentHide').removeClass('d-none');
+  };
+  
+  feather.replace();
+<% else %>
+  alert("unable to find contact");
+<% end %>    

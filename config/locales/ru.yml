@@ -336,6 +336,10 @@ ru:
     select_a_school_role: Зарегистрироваться как 
     select_class: Выберите ваш класс
     select_subjects: Выберите предметы, которые вы ведете
+  school:
+    all_contacts: Все
+    tutors: Учителя
+    pupils: Ученики 
   mailer:
     user:
       password_reset:
