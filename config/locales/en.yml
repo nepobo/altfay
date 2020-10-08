@@ -481,7 +481,19 @@ en:
       message: Oops! The meeting hasn't started yet.
       auto: You will automatically join when the meeting starts. 
   subject:
-    subjects: Subjects    
+    subjects: Subjects
+    subject: Subject
+    there_are_no_subjects: There are no subjects
+    new_subject_title: Add subject
+    edit_subject_title: Edit subject
+    create_subject_success: Subject has been successfully created
+    create_subject_error: Unable to create a subject
+    update_subject_success: Group has been successfully updated
+    update_subject_error: Unable to update a subject
+    destroy_subject_success: Group has been successfully deleted
+    destroy_subject_error: Unable to delete a subject
+    destroy_confirm_text: Are you sure you want to delete the subject?
+    name: Title   
   settings:
     account:
       fullname: Fullname

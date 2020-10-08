@@ -179,8 +179,18 @@ Rails.application.routes.draw do
         scope module: 'companies' do
           resources :subscriptions, only: [:index, :destroy, :create, :show]
           resources :employees, only: [:index, :show]
-          resources :groups
           resources :contacts
+          resources :groups do 
+            scope module: 'groups' do  
+              resources :members, only: [:index, :destroy] do 
+                collection do 
+                  post :bulk_create
+                  post :bulk_destroy
+                end  
+              end
+              resources :subjects
+            end
+          end
         end  
       end  
 

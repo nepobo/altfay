@@ -1,0 +1,33 @@
+class Company::Group::Subject < ApplicationRecord
+  self.table_name = "company_group_subjects"
+
+  belongs_to :tutor, class_name: "User", foreign_key: :user_id
+  belongs_to :group, class_name: "Company::Group"
+  belongs_to :company_subject, class_name: "Company::Subject"
+  has_one :tutor_group, class_name: "User::Group", 
+                        foreign_key: :company_group_id,
+                        dependent: :destroy
+  
+  scope :ordered, -> { includes(:company_subject).order("company_subjects.title") }
+  
+  after_create :create_tutor_group
+  
+  def title
+    company_subject.title
+  end  
+
+  def to_param
+    id
+  end 
+  
+  private 
+  
+  def create_tutor_group
+    tutor_group = tutor.groups.new(name: "#{group.name} - #{company_subject.title}",
+                                   company_group_id: group.id)
+    if tutor_group.save  
+      tutor_group.add_members(group.members.pluck(:user_id))
+      group.members.each { |member| tutor.add_subscriber(member.user) }
+    end      
+  end  
+end  

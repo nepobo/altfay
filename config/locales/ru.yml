@@ -487,7 +487,20 @@ ru:
       message: Ой! Встреча еще не началась.
       auto: "Когда встреча начнется, Вы присоединитесь автоматически."
   subject:
-    subjects: Предметы    
+    subjects: Предметы
+    subject: Предмет
+    there_are_no_subjects: Предметы еще не добавлены
+    new_subject_title: Добавить предмет
+    edit_subject_title: Изменить пердмет
+    create_subject_success: Предмет успешно добавлен
+    create_subject_error: При добавлении предмета произошла ошибка
+    update_subject_success: Предмет успешно изменен
+    update_subject_error: При изменении предмета произошла ошибка
+    destroy_subject_success: Пердмет успешно удален
+    destroy_subject_error: При удалении предмета произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить предмет?
+    search_subjects: Поиск
+    name: Название    
   settings:
     account:
       fullname: Полное имя

@@ -2,6 +2,7 @@ class User::Group < ApplicationRecord
   self.table_name = "user_groups"
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  belongs_to :company_group, class_name: 'Company::Group', required: false
   has_many :members, class_name: 'User::Group::Member'
   has_many :users, through: :members
   has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
