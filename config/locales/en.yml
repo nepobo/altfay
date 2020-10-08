@@ -302,7 +302,7 @@ en:
     message:
       messages: Messages
       no_messages: There are no unread messages
-      view_all_messages: View all messages       
+      view_all_messages: View all messages      
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete
@@ -326,6 +326,10 @@ en:
   language_default: Default (browser language)
   ldap_error: Unable to connect to the LDAP server. Please check your LDAP configuration in the env file and ensure your server is running.
   login: Sign in
+  school_registration:
+    select_a_school_role: Select your school role 
+    select_class: Select a class
+    select_subjects: Select subjects you are responsible for
   mailer:
     user:
       password_reset:
@@ -874,6 +878,9 @@ en:
     employee: Employee
     employee_information: Employee information
     there_are_no_employees: There are no employees in company
+  role:
+    school_pupil: Pupil
+    school_tutor: Teacher  
   tutor:
     tutor: Trainer
     tutors: Trainers

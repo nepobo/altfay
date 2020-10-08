@@ -6,7 +6,6 @@ class Dashboard::RegistrationsController < DashboardController
   
   def new
     @registration = Registration.new
-    @company = Company.find_by_id params[:company_id]
   end
   
   def create
@@ -17,7 +16,7 @@ class Dashboard::RegistrationsController < DashboardController
        render :new 
     end    
   end
-
+  
   private
 
   def ensure_unauthenticated
@@ -28,7 +27,8 @@ class Dashboard::RegistrationsController < DashboardController
     params.require(:registration).permit(:first_name, :last_name, :email, 
                                          :phone, :password, :password_confirmation,
                                          :accepted_terms, :time_zone, :tutor_id,
-                                         :language, :company_id, :company_group_id)
+                                         :language, :company_id, :company_group_id,
+                                         :company_subject_ids)
   end
 end
   

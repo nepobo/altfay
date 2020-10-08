@@ -35,6 +35,8 @@ Rails.application.routes.draw do
       get '/signup', to: 'registrations#new', as: :signup
       post '/signup', to: 'registrations#create', as: :create_user
       get '/login', to: 'sessions#new', as: :login
+      get '/schools/:school_id/signup', to: 'school_registrations#new', as: :school_signup
+      post '/schools/:school_id/signup', to: 'school_registrations#create', as: :create_school_user
 
       # Redirect to terms page
       match '/terms', to: 'users#terms', via: [:get, :post]

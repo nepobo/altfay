@@ -1,6 +1,8 @@
 class Company < ApplicationRecord
   resourcify
   
+  enum company_type: [ :default, :school ]
+  
   belongs_to :admin, class_name: "User", foreign_key: :user_id, required: false
   has_one :page, class_name: "PersonalPage", dependent: :destroy
   has_many :users, dependent: :nullify 

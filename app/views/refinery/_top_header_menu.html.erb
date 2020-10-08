@@ -9,7 +9,13 @@
   <% end %>
   <% registration_link_params = {subdomain: false} %>
   <% registration_link_params[:company_id] = @current_company.id if @current_company %> 
-  <%= link_to main_app.dashboard_signup_url(registration_link_params) do %>
-    <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
-  <% end %>
+  <% if @current_company && @current_company.school? %>
+    <%= link_to main_app.dashboard_school_signup_url(@current_company) do %>
+      <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
+    <% end %>
+  <% else %>
+    <%= link_to main_app.dashboard_signup_url(registration_link_params) do %>
+      <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
+    <% end %>
+  <% end %>  
 <% end %>  

@@ -332,6 +332,10 @@ ru:
   language_default: По умолчанию (язык браузера)
   ldap_error: Невозможно соединиться с сервером LDAP. Пожалуйста проверьте Вашу конфигурацию LDAP в env-файле и убедитесь в работоспособности Вашего LDAP-сервера.
   login: Войти
+  school_registration:  
+    select_a_school_role: Зарегистрироваться как 
+    select_class: Выберите ваш класс
+    select_subjects: Выберите предметы, которые вы ведете
   mailer:
     user:
       password_reset:
@@ -880,6 +884,9 @@ ru:
     employee: Сотрудник
     employee_information: Информация о сотруднике
     there_are_no_employees: В компании ещё нет сотрудников
+  role:
+    school_pupil: Ученик
+    school_tutor: Учитель   
   tutor:
     tutor: Тренер
     tutors: Тренеры

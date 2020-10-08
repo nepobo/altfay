@@ -4,7 +4,7 @@ class Registration
   
   attr_accessor(
     :first_name, :last_name, :email, :phone, :time_zone, :tutor_id, :language,
-    :company_id, :accepted_terms, :company_group_id, :password, :password_confirmation
+    :company_id, :accepted_terms, :password, :password_confirmation
   )
   
   attr_reader :user
@@ -97,6 +97,6 @@ class Registration
   def subscribe_user_to_company
     company = Company.find_by_id company_id
     return unless company
-    #company.add_subscriber(@user, self.company_group_id)
+    company.add_subscriber(@user)
   end 
 end  

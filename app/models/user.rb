@@ -184,16 +184,20 @@ class User < ApplicationRecord
     has_role? :tutor
   end
   
-  def company_tutor?(company:)
-    has_role?(:tutor, company)
-  end  
-
   def pupil?
     has_role? :pupil
   end
   
-  def company_pupil?(company:)
-    has_role?(:pupil, company)
+  def school_pupil?
+    pupil? && company&.school? && has_role?(:pupil, company) 
+  end
+  
+  def school_tutor?
+    tutor? && company&.school? && has_role?(:tutor, company) 
+  end
+  
+  def school_admin?
+    curated_company.present? && curated_company.school?
   end
   
   def company_admin?
@@ -359,6 +363,7 @@ class User < ApplicationRecord
 
   def show_become_tutor_link?
     return false if tutor?
+    return false if school_pupil?
     PotentialTutor.find_by_user_id(self.id).blank?
   end
 
