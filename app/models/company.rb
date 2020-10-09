@@ -57,11 +57,7 @@ class Company < ApplicationRecord
                 roles.resource_type = ? 
                 AND roles.name = ?", self.id, "Company", "pupil")
   end  
-  
-  def to_param
-    id
-  end
-  
+
   private 
   
   def create_personal_page

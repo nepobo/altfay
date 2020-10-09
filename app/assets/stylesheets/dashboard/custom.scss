@@ -4,6 +4,10 @@ body.no-right-sidebar {
   }
 }
 
+nav.nav.flex-column {
+  flex-wrap: nowrap;
+}
+
 .cursor-pointer {
   cursor: pointer; 
 }

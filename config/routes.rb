@@ -172,6 +172,7 @@ Rails.application.routes.draw do
             end
           end  
         end
+        resources :homeworks
         resources :notifications, only: :show  
       end
       

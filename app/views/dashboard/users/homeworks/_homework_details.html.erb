@@ -1,0 +1,25 @@
+<div class="d-flex align-items-center justify-content-between mg-b-25">
+  <h6 class="mg-b-0"><%= homework.title %></h6>
+  <div class="d-flex">
+    <%= link_to edit_dashboard_homework_path(homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+      <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("edit") %></span>
+    <% end %> 
+    <%= link_to dashboard_homework_path(homework), method: :delete, data: { confirm: t("homework.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
+      <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
+    <% end %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 col-sm">
+    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.name") %></label>
+    <p class="mg-b-0"><%= homework.title %></p>
+  </div><!-- col -->
+</div><!-- row -->
+
+<div class="row mt-3">
+  <div class="col-sm mg-t-20 mg-sm-t-0">
+    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.description") %></label>
+    <p class="mg-b-0"><%= homework.description %></p>
+  </div><!-- col -->
+</div>

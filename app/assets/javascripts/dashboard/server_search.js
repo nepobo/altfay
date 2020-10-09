@@ -4,7 +4,8 @@ $(document).on('turbolinks:load', function(){
   
   var search_input = $('[data-target~="search"]');
   
-  search_input.bind("keyup", function(){
+  search_input.on("input", function(){ 
+    //keyup 
     // Retrieve the current search query
     var search_query = $(this).find(".form-control").val();
     var url = $(this).data("url") || window.location.pathname;

@@ -12,7 +12,7 @@ class Company::Group < ApplicationRecord
   validates :name, presence: true
   
   scope :ordered, -> { order(:name) }
-  scope :find_by_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
+  scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   
   def add_member(user)
     return unless user
@@ -34,9 +34,5 @@ class Company::Group < ApplicationRecord
   
   def delete_members(user_ids)
     members.where(id: params[:member_ids]).destroy_all                                                        
-  end  
-      
-  def to_param
-    self.id
   end
 end  

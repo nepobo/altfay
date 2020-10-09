@@ -11,10 +11,6 @@ class Company::Group::Member < ApplicationRecord
   after_create :add_member_to_tutor_groups
   before_destroy :remove_member_from_tutor_groups  
 
-  def to_param
-    id
-  end
-  
   private 
   
   def add_member_to_tutor_groups

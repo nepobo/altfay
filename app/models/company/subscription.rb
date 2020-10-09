@@ -11,10 +11,6 @@ class Company::Subscription < ApplicationRecord
   
   scope :ordered, -> { joins(:user).order("users.first_name, users.last_name") }
     
-  def to_param
-    id
-  end
-  
   private 
   
     def notify_company_admin

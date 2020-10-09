@@ -5,7 +5,7 @@ class Dashboard::Companies::GroupsController < DashboardController
   respond_to :html, :json, :xlsx
   
   def index
-    @groups = @groups.find_by_name(params[:search]) if params.key?(:search)
+    @groups = @groups.with_name(params[:search]) if params.key?(:search)
     @group = @groups.first
   end
   

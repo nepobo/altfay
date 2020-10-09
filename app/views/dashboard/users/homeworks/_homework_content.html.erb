@@ -1,0 +1,40 @@
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= dashboard_homeworks_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>
+  <%= link_to  new_dashboard_homework_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("homework.new_homework_title") %>"><i data-feather="plus"></i></span>
+  <% end %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% if homeworks.any? %>
+    <%= render "list", homeworks: homeworks %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("homework.there_are_no_homeworks") %></label>
+    </div>
+  <% end %>  
+<% end %>  
+
+<% content_for :content_header do %>
+  <%= render "menu", homework: homework if homework.present? %>
+<% end %>
+
+<% content_for :content_body do %>
+  <% if homework.present? %>
+    <%= render "homework_details", homework: homework %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("homework.there_are_no_homeworks") %></h2>
+        <div class="mt-3">
+          <%= link_to new_dashboard_homework_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+            <i data-feather="plus"></i> <%= t("homework.new_homework_title") %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>  
+<% end %>

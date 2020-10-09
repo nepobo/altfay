@@ -4,10 +4,6 @@ class PotentialTutor < ApplicationRecord
   after_create :notify_admins
   
   validates :message, presence: true, length: { maximum: 500 }
-  
-  def to_param
-    self.id
-  end  
 
   private 
   

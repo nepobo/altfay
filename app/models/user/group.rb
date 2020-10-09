@@ -16,12 +16,14 @@ class User::Group < ApplicationRecord
            source_type: 'User::VideoCategory'
   has_many :members_imports, class_name: 'User::Group::MembersImport', foreign_key: :group_id
   has_many :conversation_groups, class_name: 'Chat::ConversationGroup', foreign_key: :user_group_id
-  has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation' 
+  has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation'
+  has_many :homework_groups, class_name: 'User::HomeworkGroup'
+  has_many :homeworks, through: :homework_groups  
 
   validates :name, presence: true
   
   scope :ordered, -> { order(:name) }
-  scope :find_by_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
+  scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   
   def applicants
     return [] unless owner.tutor?
@@ -136,10 +138,6 @@ class User::Group < ApplicationRecord
     User::DocumentCategory.where(id: cat_ids.flatten.uniq) 
   end 
       
-  def to_param
-    self.id
-  end
-  
   private 
   
     def find_deletable_content(content_item_ids, content_type)

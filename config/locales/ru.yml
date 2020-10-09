@@ -37,6 +37,9 @@ ru:
       group: 
         name: Название
         description: Описание
+      homework:
+        title: Заголовок
+        description: Описание   
       password_reset:
         phone: Номер телефона
       conversation:
@@ -81,7 +84,10 @@ ru:
         send_email: Отправлять уведомления о любых изменениях участникам 
       group: 
         name: Название
-        description: Описание 
+        description: Описание
+      homework:
+        title: Заголовок
+        description: Описание  
       conversation:
         name: Название   
   activemodel:
@@ -143,8 +149,11 @@ ru:
       group: 
         name: Название
         description: Описание
+      homework:
+        title: Заголовок
+        description: Описание  
       conversation:
-        name: Name    
+        name: Название    
   views:
     pagination:
       first: "&laquo; First"
@@ -729,7 +738,25 @@ ru:
     one: 1 подкатегория
     few: "%{count} подкатегории"
     many: "%{count} подкатегории"
-    other: "%{count} подкатегории"  
+    other: "%{count} подкатегории"
+  homework:
+    homework: Задание
+    homeworks: Задания
+    no_matched_homeworks: Задания не найдены 
+    there_are_no_homeworks: Вы еще не добавляли заданий
+    new_homework_title: Создать задание
+    edit_homework_title: Изменить задание
+    create_homework_success: Задание успешно создано
+    create_homework_error: При создании задания произошла ошибка
+    update_homework_success: Задание успешно изменено
+    update_homework_error: При изменении задания произошла ошибка
+    destroy_homework_success: Задание успешно удалено
+    destroy_confirm_text: Вы действительно хотите удалить задание?
+    details: Детали
+    name: Заголовок
+    description: Описание
+    files: Материалы
+    groups: Группы
   meeting:
     today: Сегодня
     for_week: Неделя
@@ -740,6 +767,7 @@ ru:
     no_upcoming_meetings: У вас нет предстоящих конференций
     link: Ссылка на конференцию
     meetings: Конференции
+    meetings_brief: Конф. 
     upcoming: Предстоящие конференции
     previous: Прошедшие конференции
     name: Название

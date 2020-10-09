@@ -60,10 +60,6 @@ class User::Document < ApplicationRecord
     where(document_category_id: cat_ids)
   end
   
-  def to_param
-    id
-  end
-  
   def url
     return attachment.url if attachment.present?
     [app_config.media_server_url, "documents/", self.file_uid, "?t=#{self.title_with_extension}"].join

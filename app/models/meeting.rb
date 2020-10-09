@@ -52,6 +52,10 @@ class Meeting < ApplicationRecord
     started_today.ordered_by_last_session.take(3).select { |m| m.running? }
   end
   
+  def to_param
+    uid
+  end
+  
   def recurring=(value)
     if RecurringSelect.is_valid_rule?(value)
       super(RecurringSelect.dirty_hash_to_rule(value).try(:to_hash))

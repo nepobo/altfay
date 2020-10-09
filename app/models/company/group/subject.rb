@@ -16,10 +16,6 @@ class Company::Group::Subject < ApplicationRecord
     company_subject.title
   end  
 
-  def to_param
-    id
-  end 
-  
   private 
   
   def create_tutor_group

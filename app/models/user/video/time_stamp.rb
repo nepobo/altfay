@@ -27,11 +27,7 @@ class User::Video::TimeStamp < ApplicationRecord
   def title_with_stamps
     "#{self.title} (#{time_from_s} - #{time_to_s})"
   end
-                                               
-  def to_param
-    id
-  end
-  
+                                              
   def time_from_s
     [time_from_min, time_from_sec].join(".") 
   end

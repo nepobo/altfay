@@ -37,6 +37,9 @@ en:
       group: 
         name: Name
         description: Description
+      homework:
+        title: Title
+        description: Description  
       password_reset:
         phone: Phone number  
     label:
@@ -80,6 +83,9 @@ en:
       group: 
         name: Name
         description: Description
+      homework:
+        title: Title
+        description: Description  
       conversation:
         name: Name  
   activemodel:
@@ -141,6 +147,9 @@ en:
       group: 
         name: Name
         description: Description
+      homework:
+        title: Title
+        description: Description  
       conversation:
         name: Name  
   views:
@@ -722,7 +731,25 @@ en:
     one: 1 subcategory
     few: "%{count} subcategories"
     many: "%{count} subcategories"
-    other: "%{count} subcategories"   
+    other: "%{count} subcategories"
+  homework:
+    homeworks: Homeworks
+    homework: Homework   
+    no_matched_homeworks: No matched homeworks
+    there_are_no_homeworks: You haven't added any homework yet
+    new_homework_title: Create homework
+    edit_homework_title: Edit homework
+    create_homework_success: Homework has been successfully created
+    create_homework_error: Unable to create homework
+    update_homework_success: Homework has been successfully updated
+    update_homework_error: Unable to update homework
+    destroy_homework_success: Homework has been successfully deleted
+    destroy_confirm_text: Are you sure you want to delete this homework?
+    details: Details
+    title: Title
+    description: Description
+    files: Files
+    groups: Groups
   meeting:
     today: Today
     for_week: Week
@@ -733,6 +760,7 @@ en:
     no_upcoming_meetings: There no upcoming meetings
     link: Meeting link
     meetings: Meetings
+    meetings_brief: Meetings
     upcoming: Upcoming meetings
     previous: Previous meetings
     name: Name

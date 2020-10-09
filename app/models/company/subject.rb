@@ -7,8 +7,5 @@ class Company::Subject < ApplicationRecord
   
   scope :ordered, -> { order(:title) }
   scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
-      
-  def to_param
-    self.id
-  end
+
 end  
