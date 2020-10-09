@@ -4,12 +4,7 @@
       <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
       <div class="dropdown-menu dropdown-menu-right">
         <!-- <a href="#modalShare" data-toggle="modal" class="dropdown-item share"><i data-feather="share"></i>Share</a> -->
-        <%= link_to edit_dashboard_document_path(document, document_category_id: category&.id), class: "dropdown-item rename", data: { modal: true } do %>
-          <i data-feather="edit"></i> <%= t("edit") %>
-        <% end %>
-        <%= link_to dashboard_document_path(document), method: :delete, class: "dropdown-item delete", data: { confirm: t("document.destroy_confirm_text") } do %>
-          <i data-feather="trash"></i> <%= t("destroy") %>
-        <% end %>
+        <%= yield %>
       </div>
     </div><!-- dropdown -->
     <div class="card-file-thumb tx-danger" >

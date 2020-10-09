@@ -172,7 +172,18 @@ Rails.application.routes.draw do
             end
           end  
         end
-        resources :homeworks
+        resources :homeworks do
+          scope module: "homeworks" do 
+            resources :attachments do 
+              collection do 
+                get :videos
+                get :documents
+                post :add_documents
+                post :add_videos
+              end  
+            end 
+          end  
+        end
         resources :notifications, only: :show  
       end
       

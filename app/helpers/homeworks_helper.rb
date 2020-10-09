@@ -17,5 +17,9 @@ module HomeworksHelper
      I18n.t("group", count: homework.groups.size) 
     end    
   end
-
+  
+  def homework_created_date(homework)
+    homework.created_at.strftime("%d.%m.%Y")
+  end 
+  
 end  

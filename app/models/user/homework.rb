@@ -4,6 +4,7 @@ class User::Homework < ApplicationRecord
   belongs_to :user
   has_many :homework_groups
   has_many :groups, through: :homework_groups
+  has_many :attachments
   
   validates :title, presence: true
   
@@ -11,5 +12,19 @@ class User::Homework < ApplicationRecord
   scope :for_group, -> (group_id) { joins(:homework_groups)
                                     .where(user_homework_groups: {group_id: group_id} )
                                   }
-  scope :ordered, -> { order(created_at: :desc) }
+  scope :ordered, -> { order(created_at: :desc) } 
+  
+  def add_document_attachments(document_ids)
+    document_ids.each do |doc_id|
+      attachments.create(attachable_id: doc_id, 
+                         attachable_type: "User::Document")
+    end                     
+  end
+  
+  def add_video_attachments(video_ids)
+    video_ids.each do |video_id|
+      attachments.create(attachable_id: video_id, 
+                         attachable_type: "User::Video")
+    end                     
+  end  
 end  

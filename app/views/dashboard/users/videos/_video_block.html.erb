@@ -1,0 +1,11 @@
+<%= render "video", video: video, category: category  do %>
+  <%= link_to edit_dashboard_video_path(video, video_category_id: category&.id), class: "dropdown-item rename", data: { modal: true } do %>
+    <i data-feather="edit"></i> <%= t("edit") %>
+  <% end %>
+  <%= link_to dashboard_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
+    <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
+  <% end %>
+  <%= link_to dashboard_video_path(video), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+    <i data-feather="trash"></i> <%= t("destroy") %>
+  <% end %>
+<% end %>

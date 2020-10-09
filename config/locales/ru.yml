@@ -758,6 +758,9 @@ ru:
     files: Материалы
     groups: Группы
     all_groups: Все группы
+    added: Добавлено %{date}
+    add_attachments: Добавить вложения
+    attachments: Вложения
   meeting:
     today: Сегодня
     for_week: Неделя

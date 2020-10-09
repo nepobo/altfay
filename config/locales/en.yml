@@ -751,6 +751,9 @@ en:
     files: Files
     groups: Groups
     all_groups: All groups
+    added: Added %{date}
+    add_attachments: Add attachments
+    attachments: Attachments
   meeting:
     today: Today
     for_week: Week
