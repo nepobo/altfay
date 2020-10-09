@@ -1,0 +1,21 @@
+module HomeworksHelper
+  
+  def homework_groups(homework)
+    if homework.groups.any? 
+      homework.groups.map(&:name).join(", ")
+    else
+      I18n.t("homework.all_groups")  
+    end    
+  end
+  
+  def homework_groups_size_s(homework)
+    if homework.groups.blank?
+      I18n.t("homework.all_groups")
+    elsif homework.groups.size == 1
+      homework.groups.first&.name
+    else
+     I18n.t("group", count: homework.groups.size) 
+    end    
+  end
+
+end  

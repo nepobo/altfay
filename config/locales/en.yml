@@ -750,6 +750,7 @@ en:
     description: Description
     files: Files
     groups: Groups
+    all_groups: All groups
   meeting:
     today: Today
     for_week: Week
@@ -833,6 +834,11 @@ en:
     publish: Publish
     unpublish: Unpublish  
   group:
+    zero: no groups
+    one: 1 group
+    few: "%{count} groups"
+    many: "%{count} groups"
+    other: "%{count} groups"
     groups: Groups
     no_matched_groups: Groups aren't found 
     no_user_groups: Groups arent't found

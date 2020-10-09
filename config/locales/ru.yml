@@ -757,6 +757,7 @@ ru:
     description: Описание
     files: Материалы
     groups: Группы
+    all_groups: Все группы
   meeting:
     today: Сегодня
     for_week: Неделя
@@ -840,6 +841,11 @@ ru:
     publish: Опубликовать
     unpublish: Снять с публикации
   group:
+    zero: нет групп
+    one: 1 группа
+    few: "%{count} группы"
+    many: "%{count} групп"
+    other: "%{count} групп"
     groups: Группы
     no_matched_groups: Группы не найдены 
     no_user_groups: Группы не найдены

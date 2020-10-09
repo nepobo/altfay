@@ -5,6 +5,7 @@ class Dashboard::Users::HomeworksController < DashboardController
   respond_to :html, :json, :xlsx
   
   def index
+    @homeworks = @homeworks.for_group(params[:group_id]) if params[:group_id].present?
     @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
     @homework = @homeworks.first
   end
