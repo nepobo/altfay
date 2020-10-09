@@ -72,14 +72,6 @@ $(document).on('turbolinks:load', function(){
     });
   }
     
-  //var phoneInput = $('.phone-input');
-  //if (phoneInput.length > 0) {
-  //  var cleave = new Cleave('.phone-input', {
-  //    phone: true,
-  //    phoneRegionCode: country
-  //  })
-  //};
-    
   $('.toast').toast('show');
   
   var phoneInput = document.querySelector('.phone-input');
@@ -91,7 +83,7 @@ $(document).on('turbolinks:load', function(){
     if (curCountry) {
       country = curCountry
     } else {
-      country = "auto"
+      country = "ru"
     };
     window.intlTelInput(phoneInput, {
       preferredCountries: ["ru", "us"],
@@ -102,7 +94,7 @@ $(document).on('turbolinks:load', function(){
       hiddenInput: inputName,
       geoIpLookup: function(success, failure) {
         $.get("https://api.ipdata.co?api-key=e1b3dac13fa0e600f84dcadd1963893ba4cb52af830964b0bc4f2c62", function() {}, "jsonp").always(function(resp) {
-          var countryCode = (resp && resp.country_code) ? resp.country_code : "";
+          var countryCode = (resp && resp.country_code) ? resp.country_code : "ru";
           success(countryCode);
         });
       },
