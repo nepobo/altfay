@@ -1,0 +1,29 @@
+<% submissions.each do |submission| %>
+  <div class="row mb-3">
+    <div class="col-md-12 card <%= submission_card_border_class(submission) %>">
+      <div class="card-body">
+        <p class="card-text">
+          <small class="text-muted"><%= t("submission.added_at", date: submission.created_at.strftime("%d.%m.%Y %H:%M")) %></small>
+          <span class="badge float-right <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span>
+        </p>
+        <p class="card-text"><%= submission.description %></p>
+        <% if submission.attachments.any? %>
+          <p class="card-text">
+            <% submission.attachments.each do |attachment| %>
+              <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+            <% end %>
+          </p>
+        <% end %>
+        <% if submission.comment.present? %>
+          <p><%= t("submission.tutor_comment") %></p>
+          <p class="card-text"><%= submission.comment %></p>
+        <% end %>
+        <% if submission.active? %>
+          <%= link_to dashboard_pupil_homework_submission_path(homework, submission), method: :delete, data: { confirm: t("submission.destroy_confirm_text") }, class: "btn btn-sm btn-white" do %>
+            <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
+          <% end %>
+        <% end %>  
+      </div>
+    </div>
+  </div>
+<% end %>

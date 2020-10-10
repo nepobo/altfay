@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201009152034) do
+ActiveRecord::Schema.define(version: 20201010063641) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -755,6 +755,17 @@ ActiveRecord::Schema.define(version: 20201009152034) do
   create_table "user_homework_groups", force: :cascade do |t|
     t.bigint "group_id", null: false
     t.bigint "homework_id", null: false
+  end
+
+  create_table "user_homework_submissions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "homework_id", null: false
+    t.json "attachments"
+    t.integer "status", default: 0
+    t.text "comment"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "user_homeworks", force: :cascade do |t|

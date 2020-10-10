@@ -1,0 +1,76 @@
+class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardController
+  before_action :find_homework
+  before_action :find_submissions
+  before_action :find_submission, only: [:show, :edit, :update, :destroy]
+    
+  respond_to :html, :json
+  
+  def index
+  end
+  
+  def new
+    @submission = @homework.submissions.new(user: current_user)
+    #authorize @submission
+    respond_modal_with @submission
+  end
+  
+  def edit
+    respond_modal_with @submission
+  end
+  
+  def show
+  end  
+  
+  def create
+    puts params
+    @submission= @homework.submissions
+                          .new(submission_params.merge(user: current_user))
+    #authorize @submission
+    
+    if @submission.save
+      flash[:success] = I18n.t("submission.created")
+    else
+      flash.now[:alert] = I18n.t("submission.not_created")
+    end
+    respond_modal_with @submission, 
+      location: dashboard_pupil_homework_submissions_path(@homework)    
+  end
+  
+  def update
+    #authorize @submission
+    if @submission.update_attributes(submission_params)
+      flash[:success] = I18n.t("submission.updated")
+    else
+      flash.now[:alert] = I18n.t("submission.not_updated")
+    end
+    respond_modal_with @submission, 
+      location: dashboard_pupil_homework_submissions_path(@homework)
+  end  
+  
+  def destroy
+    #authorize @submission
+    @submission.destroy
+    redirect_to dashboard_pupil_homework_submissions_path(@homework)
+  end
+         
+  private
+  
+    def find_homework
+      @homeworks = User::Homework.assigned_to(current_user)
+      @homework = @homeworks.find params[:pupil_homework_id]
+    end  
+    
+    def find_submissions
+      @submissions = @homework.submissions.sent_by_user(current_user).ordered
+    end  
+  
+    def find_submission
+      @submission = @submissions.find params[:id]
+    end  
+
+    def submission_params
+      params.require(:submission).permit(:description, 
+                                         attachments: [])
+    end
+
+end

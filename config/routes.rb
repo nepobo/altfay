@@ -172,6 +172,11 @@ Rails.application.routes.draw do
             end
           end  
         end
+        resources :pupil_homeworks, only: [:index, :show] do
+          scope module: "pupil_homeworks" do 
+            resources :submissions
+          end   
+        end
         resources :homeworks do
           scope module: "homeworks" do 
             resources :attachments do 

@@ -5,6 +5,7 @@ class User::Homework < ApplicationRecord
   has_many :homework_groups
   has_many :groups, through: :homework_groups
   has_many :attachments
+  has_many :submissions
   
   validates :title, presence: true
   
@@ -13,6 +14,13 @@ class User::Homework < ApplicationRecord
                                     .where(user_homework_groups: {group_id: group_id} )
                                   }
   scope :ordered, -> { order(created_at: :desc) } 
+  
+  def self.assigned_to(pupil)
+    return none unless pupil
+    joins(:homework_groups)
+    .where(user_homework_groups: { group_id: pupil.tutor_groups.ids })
+    .ordered
+  end  
   
   def add_document_attachments(document_ids)
     document_ids.each do |doc_id|

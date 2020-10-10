@@ -39,7 +39,11 @@ ru:
         description: Описание
       homework:
         title: Заголовок
-        description: Описание   
+        description: Описание
+      submission:
+        comment: Комментарий
+        description: Описание
+        attachments: Вложения     
       password_reset:
         phone: Номер телефона
       conversation:
@@ -87,7 +91,11 @@ ru:
         description: Описание
       homework:
         title: Заголовок
-        description: Описание  
+        description: Описание
+      submission:
+        comment: Комментарий
+        description: Описание
+        attachments: Вложения    
       conversation:
         name: Название   
   activemodel:
@@ -151,7 +159,11 @@ ru:
         description: Описание
       homework:
         title: Заголовок
-        description: Описание  
+        description: Описание
+      submission:
+        comment: Комментарий
+        description: Описание
+        attachments: Вложения     
       conversation:
         name: Название    
   views:
@@ -761,6 +773,30 @@ ru:
     added: Добавлено %{date}
     add_attachments: Добавить вложения
     attachments: Вложения
+  submission:
+    submissions: Решения
+    submission: Решение  
+    no_matched_submissions: Решения не найдены
+    there_are_no_submissions: Вы еще не добавляли ни одного решения
+    new: Добавить решение
+    edit: Изменить решение
+    created: Решение было успешно добавлено
+    not_created: При создании решения произошла ошибка
+    updated: Решение было успешно изменено
+    not_updated: При изменении решения произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить решение?
+    comment: Комментарий
+    description: Описание
+    groups: Группы
+    added_at: Добавлено %{date}
+    updated_at: Изменено %{date}
+    add_attachments: Добавить вложения
+    attachments: Вложения
+    tutor_comment: Комментарий от преподавателя
+    status:
+      active: На проверке
+      approved: Проверено
+      rejected: На доработку
   meeting:
     today: Сегодня
     for_week: Неделя

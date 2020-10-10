@@ -2,7 +2,7 @@ class Dashboard::Users::HomeworksController < DashboardController
   before_action :find_homeworks
   before_action :find_homework, only: [:show, :edit, :update, :destroy]
     
-  respond_to :html, :json, :xlsx
+  respond_to :html, :json
   
   def index
     @homeworks = @homeworks.for_group(params[:group_id]) if params[:group_id].present?

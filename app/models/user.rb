@@ -16,12 +16,23 @@ class User < ApplicationRecord
   
   enum interface: [ :default, :admin ], _prefix: :interface
   
+  belongs_to :default_meeting, 
+             class_name: "Meeting", 
+             foreign_key: :meeting_id, 
+             required: false
+  belongs_to :main_tutor, 
+             class_name: "User", 
+             foreign_key: :main_tutor_id, 
+             required: false     
+  belongs_to :company, required: false
   has_one :page, class_name: "PersonalPage", dependent: :destroy
   has_one :profile, class_name: "TutorProfile", dependent: :destroy
   has_one :curated_company, class_name: "Company", dependent: :nullify
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
-  has_many :schedule_items, class_name: "User::ScheduleItem", dependent: :destroy
+  has_many :schedule_items, 
+           class_name: "User::ScheduleItem", 
+           dependent: :destroy
   has_many :documents, class_name: "User::Document", dependent: :destroy
   has_many :videos, class_name: "User::Video", dependent: :destroy
   has_many :articles, class_name: "User::Article", dependent: :destroy
@@ -38,32 +49,34 @@ class User < ApplicationRecord
                          foreign_key: :tutor_id,
                          dependent: :destroy
   has_many :incoming_invitations, class_name: "Invitation", dependent: :destroy
-  has_many :video_categories, class_name: "User::VideoCategory", dependent: :destroy
-  has_many :document_categories, class_name: "User::DocumentCategory", dependent: :destroy
-  has_many :meeting_attendees, dependent: :destroy, class_name: "Meeting::Attendee"
-
+  has_many :video_categories, 
+           class_name: "User::VideoCategory", 
+           dependent: :destroy
+  has_many :document_categories, 
+           class_name: "User::DocumentCategory", 
+           dependent: :destroy
+  has_many :meeting_attendees, 
+           dependent: :destroy, 
+           class_name: "Meeting::Attendee"
   has_many :conversation_participants,
-    class_name: "Chat::ConversationParticipant",
-    foreign_key: :user_id,
-    dependent: :nullify
-
+           class_name: "Chat::ConversationParticipant",
+           foreign_key: :user_id,
+           dependent: :nullify
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: "Chat::Message", dependent: :nullify
-
   has_many :groups, class_name: "User::Group", dependent: :destroy
-  has_many :group_memberships, class_name: "User::Group::Member", foreign_key: :user_id
+  has_many :group_memberships, 
+           class_name: "User::Group::Member", 
+           foreign_key: :user_id
   has_many :tutor_groups, through: :group_memberships, source: :group
 
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
-  has_many :homeworks, class_name: "User::Homework", dependent: :destroy                     
-
+  has_many :homeworks, class_name: "User::Homework", dependent: :destroy 
+  has_many :homework_submissions, 
+           class_name: "User::Homework::Submission", 
+           dependent: :destroy
   has_and_belongs_to_many :occupations
-
-  belongs_to :default_meeting, class_name: "Meeting", foreign_key: :meeting_id, required: false
-  belongs_to :main_tutor, class_name: "User", foreign_key: :main_tutor_id, required: false
-
-  belongs_to :company, required: false
   
   before_create { generate_token(:remember_token) }
   after_create :set_phone_e164
