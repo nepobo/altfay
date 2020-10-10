@@ -12,4 +12,9 @@ class User::Homework::Submission < ApplicationRecord
   
   scope :sent_by_user, -> (user_id) { where(user_id: user_id) }
   scope :ordered, -> { order(created_at: :desc) }
+  
+  def self.with_status(status_code)
+    return none unless statuses.keys.include?(status_code)
+    where(status: status_code)
+  end  
 end  

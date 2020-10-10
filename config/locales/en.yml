@@ -770,7 +770,7 @@ en:
     submissions: Submissions
     submission: Submission  
     no_matched_submissions: No matched submissions
-    there_are_no_submissions: You haven't sent any submissions yet
+    there_are_no_submissions: There are no submissions
     new: Add submission
     edit: Edit submission
     created: Submission has been successfully added
@@ -786,9 +786,16 @@ en:
     add_attachments: Add attachments
     attachments: Attachments
     tutor_comment: Tutor's comment
+    accept: Accept
+    reject: Reject
+    comment: Comment
+    all: All
+    active: Active
+    accepted: Accepted
+    rejected: Rejected
     status:
       active: Active
-      approved: Approved
+      accepted: Accepted
       rejected: Rejected
   meeting:
     today: Today

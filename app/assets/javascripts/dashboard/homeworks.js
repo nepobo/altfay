@@ -2,7 +2,8 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
     
-  if (controller == "dashboard/users/homeworks") {
+  if (controller == "dashboard/users/homeworks" || 
+      controller == "dashboard/users/homeworks/submissions") {
     
     $("select[name='group_id']").on("change", function(){
       var group_id = this.value;

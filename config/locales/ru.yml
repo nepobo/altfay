@@ -777,7 +777,7 @@ ru:
     submissions: Решения
     submission: Решение  
     no_matched_submissions: Решения не найдены
-    there_are_no_submissions: Вы еще не добавляли ни одного решения
+    there_are_no_submissions: Решения не найдены
     new: Добавить решение
     edit: Изменить решение
     created: Решение было успешно добавлено
@@ -793,9 +793,16 @@ ru:
     add_attachments: Добавить вложения
     attachments: Вложения
     tutor_comment: Комментарий от преподавателя
+    accept: Принять
+    reject: Отклонить
+    comment: Комментарий
+    all: Все
+    active: На проверку
+    accepted: Одобрено
+    rejected: Отклонено
     status:
       active: На проверке
-      approved: Проверено
+      accepted: Проверено
       rejected: На доработку
   meeting:
     today: Сегодня

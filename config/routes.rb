@@ -178,7 +178,14 @@ Rails.application.routes.draw do
           end   
         end
         resources :homeworks do
-          scope module: "homeworks" do 
+          scope module: "homeworks" do
+            resources :submissions do
+              member do
+                get :open_reject_modal  
+                post :accept
+                post :reject
+              end
+            end  
             resources :attachments do 
               collection do 
                 get :videos
