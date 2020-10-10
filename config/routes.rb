@@ -79,7 +79,8 @@ Rails.application.routes.draw do
         post '/schedule', to: 'schedule_items#create'
         delete '/schedule', to: 'schedule_items#destroy'
         post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
-              
+        get '/school_schedule', to: 'schedule_items#school_schedule', as: :school_schedule
+        
         resources :documents
         resources :videos do 
           resources :time_stamps
@@ -217,10 +218,6 @@ Rails.application.routes.draw do
           end
         end  
       end  
-
-      # Handles Omniauth authentication.
-      #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
-      #get '/auth/failure', to: 'sessions#omniauth_fail'
       
       resources :invitations, only: [:show, :create] do 
         member do 

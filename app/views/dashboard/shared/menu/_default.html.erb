@@ -41,6 +41,12 @@
 <%#= active_link_to dashboard_schedule_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %> 
   <!-- <i data-feather="calendar"></i> -->
 <%# end %>
+<% if current_user.company.present? && current_user.company.school? %>
+  <%= active_link_to dashboard_school_schedule_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("schedule.schedule")} do %> 
+    <i data-feather="calendar"></i>
+    <div><%= t("schedule.schedule") %></div>
+  <% end %>
+<% end %>
 <% if current_user.tutor? %>
   <%= active_link_to dashboard_edit_personal_page_path(sidebar: true), data: {toggle: "tooltip", placement: "right", "original-title" => t("header.dropdown.settings")}, class: "nav-link", active: [['dashboard/users/personal_pages', 'dashboard/users'], []] do %>
     <i data-feather="settings"></i>
