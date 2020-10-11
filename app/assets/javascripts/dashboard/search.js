@@ -35,7 +35,8 @@ $(document).on('turbolinks:load', function(){
     });
   }
   
-  if(controller == "dashboard/users/groups/members" && action == "index"){
+  if (controller == "dashboard/users/groups/members" && action == "index" ||
+      controller == "dashboard/companies/groups/members" && action == "index") {
     var search_input = $("input[name='search_group_member']");
     
     $('#addMembersModal').on('shown.bs.modal', function () {

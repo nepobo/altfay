@@ -17,7 +17,6 @@ module SessionsHelper
       check_phone_verified(user)
     else 
       redirect_to return_to_url(user)
-      #redirect_to dashboard_meetings_path
     end
   end
 
@@ -33,11 +32,7 @@ module SessionsHelper
     url = if session[:return_to] && session[:return_to] != dashboard_root_url
       session[:return_to]
     else
-      if user.company_admin? && user.interface_admin?
-        dashboard_company_subscriptions_path(user.curated_company)
-      else  
-        dashboard_contacts_url
-      end  
+      current_user_default_url
     end
 
     session.delete :return_to if session[:return_to]
@@ -53,46 +48,4 @@ module SessionsHelper
     cookies.delete(:remember_token, domain: :all)
   end  
 
-  # Retrieves the current user.
-  def current_user
-    @current_user ||= User.find_by_remember_token(cookies[:remember_token]) if cookies[:remember_token]
-  end
-
-  def generate_checksum(user_domain, redirect_url, secret)
-    string = user_domain + redirect_url + secret
-    OpenSSL::Digest.digest('sha1', string).unpack("H*").first
-  end
-
-  def parse_user_domain(hostname)
-    return hostname.split('.').first if Rails.configuration.url_host.empty?
-    Rails.configuration.url_host.split(',').each do |url_host|
-      if hostname.include?(url_host)
-        return hostname.chomp(url_host).chomp('.')
-      end
-    end
-    ''
-  end
-
-  def omniauth_options(env)
-    gl_redirect_url = (Rails.env.production? ? "https" : env["rack.url_scheme"]) + "://" + env["SERVER_NAME"] + ":" +
-        env["SERVER_PORT"]
-    user_domain = parse_user_domain(env["SERVER_NAME"])
-    env['omniauth.strategy'].options[:customer] = user_domain
-    env['omniauth.strategy'].options[:gl_redirect_url] = gl_redirect_url
-    env['omniauth.strategy'].options[:default_callback_url] = Rails.configuration.gl_callback_url
-    env['omniauth.strategy'].options[:checksum] = generate_checksum(user_domain, gl_redirect_url,
-      Rails.configuration.launcher_secret)
-  end
-
-  def google_omniauth_hd(env, hd)
-    hd_opts = hd.split(',')
-    env['omniauth.strategy'].options[:hd] =
-      if hd_opts.empty?
-        nil
-      elsif hd_opts.length == 1
-        hd_opts[0]
-      else
-        hd_opts
-      end
-  end
 end

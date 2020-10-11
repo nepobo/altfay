@@ -37,7 +37,11 @@ class Dashboard::Users::ScheduleItemsController < DashboardController
         format.json { render json: {success: false, error_message: t("schedule.update_lesson_duration.error_message")}, status: :unprocessable_entity }
       end
     end
-  end  
+  end
+  
+  def school_schedule
+    render layout: "dashboard/application_nosidebar"
+  end
 
   private
 

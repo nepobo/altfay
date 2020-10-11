@@ -1,0 +1,49 @@
+<%= content_for :title, t('group_content.add_videos') %>
+
+<%= form_tag add_videos_dashboard_homework_attachments_path(@homework) do %>
+  <div class="card-body add-group-content-modal">
+    <div class="row">
+      <div class="col-md-12 mb-3 d-flex justify-content-between">
+        <div>
+          <%= link_to documents_dashboard_homework_attachments_path(@homework), class: "btn btn-white btn-xs", data: { modal: true } do %>
+            <%= t('document.documents') %>
+          <% end %>
+          <%= link_to videos_dashboard_homework_attachments_path(@homework), class: "btn btn-white btn-xs disabled", data: { modal: true }, disabled: true do %>
+            <%= t('video.videos') %>
+          <% end %>
+        </div>
+        <div>
+          <%= link_to t("video.new_video_title"), new_dashboard_video_path, class: "btn btn-primary btn-xs", data: { modal: true } %>
+        </div>    
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mb-2 mt-2">
+        <input type="text" name="search" value="" class="form-control" placeholder="<%= t('group_content.find_by_video_title_or_category') %>"/>
+      </div>  
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-md-12 modal-vertical-content">
+        <ul>
+          <% @videos.each do |video| %>
+            <li>
+              <label class="custom-control custom-checkbox">
+                <%= check_box_tag "video_ids[]", video.id, false, class: "custom-control-input" %>
+                <span class="custom-control-label">
+                  <text><%= video.title %> <small><%= video.category&.full_title %></small></text>
+                </span>
+              </label>               
+            </li>
+          <% end %>
+        </ul> 
+      </div>  
+    </div>   
+  </div>
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= submit_tag t("add"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %> 

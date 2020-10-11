@@ -1,0 +1,31 @@
+<div class="d-flex align-items-center justify-content-between mg-b-25">
+  <div>
+    <h6 class="mg-b-0"><%= homework.title %></h6>
+    <small>
+      <%= t("homework.added", date: homework_created_date(homework)) %>
+    </small>
+  </div>
+  <div class="d-flex">
+    <%= link_to new_dashboard_pupil_homework_submission_path(homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.new") %></span>
+    <% end %>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-sm mg-sm-t-0">
+    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.description") %></label>
+    <p class="mg-b-0"><%= homework.description %></p>
+  </div><!-- col -->
+</div>
+
+<% if homework.attachments.any? %>
+  <div class="row mt-3">
+    <div class="col-sm mg-sm-t-0">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.attachments") %></label>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <%= render "attachments", homework: homework, attachments: homework.attachments %>
+  </div>
+<% end %>

@@ -1,2 +1,9 @@
 $('.modal-backdrop').remove();
-$("a.chat-plus").click();
+
+if ("<%= @open_conv_attachments_popup %>") {
+  $("a.chat-plus").click();  
+};
+
+if ("<%= @open_homework_attachments_popup %>") {
+  $("a#homeworkAttachmentsLink").click();
+};

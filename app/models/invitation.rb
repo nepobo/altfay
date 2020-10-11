@@ -29,10 +29,6 @@ class Invitation < ApplicationRecord
                          update_attributes(sent_times: self.sent_times + 1)
   end
   
-  def to_param
-    id
-  end  
-      
   private
   
     def init_fields

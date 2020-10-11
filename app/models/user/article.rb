@@ -26,8 +26,5 @@ class User::Article < ApplicationRecord
   def unpublish
     update_attributes(published: false, published_at: nil)
   end    
-  
-  def to_param
-    id
-  end
+
 end

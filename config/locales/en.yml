@@ -37,6 +37,13 @@ en:
       group: 
         name: Name
         description: Description
+      homework:
+        title: Title
+        description: Description
+      submission:
+        comment: Comment
+        description: Description
+        attachments: Attachments
       password_reset:
         phone: Phone number  
     label:
@@ -80,6 +87,13 @@ en:
       group: 
         name: Name
         description: Description
+      homework:
+        title: Title
+        description: Description
+      submission:
+        comment: Comment
+        description: Description
+        attachments: Attachments   
       conversation:
         name: Name  
   activemodel:
@@ -141,6 +155,13 @@ en:
       group: 
         name: Name
         description: Description
+      homework:
+        title: Title
+        description: Description
+      submission:
+        comment: Comment
+        description: Description
+        attachments: Attachments    
       conversation:
         name: Name  
   views:
@@ -182,6 +203,8 @@ en:
   copy: Copy
   delete: Delete
   start: Start
+  start_lesson: Start lesson
+  join_lesson: Join lesson
   join: Join
   delivery_error: An error occured during sms delivery. Please contact an administrator!
   docs: Documentation
@@ -302,7 +325,7 @@ en:
     message:
       messages: Messages
       no_messages: There are no unread messages
-      view_all_messages: View all messages       
+      view_all_messages: View all messages      
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete
@@ -326,6 +349,14 @@ en:
   language_default: Default (browser language)
   ldap_error: Unable to connect to the LDAP server. Please check your LDAP configuration in the env file and ensure your server is running.
   login: Sign in
+  school_registration:
+    select_a_school_role: Select your school role 
+    select_class: Select a class
+    select_subjects: Select subjects you are responsible for
+  school:
+    all_contacts: All
+    tutors: Tutors
+    pupils: Pupils
   mailer:
     user:
       password_reset:
@@ -472,6 +503,20 @@ en:
     wait:
       message: Oops! The meeting hasn't started yet.
       auto: You will automatically join when the meeting starts. 
+  subject:
+    subjects: Subjects
+    subject: Subject
+    there_are_no_subjects: There are no subjects
+    new_subject_title: Add subject
+    edit_subject_title: Edit subject
+    create_subject_success: Subject has been successfully created
+    create_subject_error: Unable to create a subject
+    update_subject_success: Group has been successfully updated
+    update_subject_error: Unable to update a subject
+    destroy_subject_success: Group has been successfully deleted
+    destroy_subject_error: Unable to delete a subject
+    destroy_confirm_text: Are you sure you want to delete the subject?
+    name: Title   
   settings:
     account:
       fullname: Fullname
@@ -700,7 +745,60 @@ en:
     one: 1 subcategory
     few: "%{count} subcategories"
     many: "%{count} subcategories"
-    other: "%{count} subcategories"   
+    other: "%{count} subcategories"
+  homework:
+    homeworks: Homeworks
+    homework: Homework   
+    no_matched_homeworks: No matched homeworks
+    there_are_no_homeworks: You haven't added any homework yet
+    new_homework_title: Create homework
+    edit_homework_title: Edit homework
+    create_homework_success: Homework has been successfully created
+    create_homework_error: Unable to create homework
+    update_homework_success: Homework has been successfully updated
+    update_homework_error: Unable to update homework
+    destroy_homework_success: Homework has been successfully deleted
+    destroy_confirm_text: Are you sure you want to delete this homework?
+    details: Details
+    title: Title
+    description: Description
+    files: Files
+    groups: Groups
+    all_groups: All groups
+    added: Added %{date}
+    add_attachments: Add attachments
+    attachments: Attachments
+  submission:
+    submissions: Submissions
+    submission: Submission  
+    no_matched_submissions: No matched submissions
+    there_are_no_submissions: There are no submissions
+    new: Add submission
+    edit: Edit submission
+    created: Submission has been successfully added
+    not_created: Unable to add submission
+    updated: Submission has been successfully updated
+    not_updated: Unable to update submission
+    destroy_confirm_text: Are you sure you want to delete this submission?
+    comment: Comment
+    description: Description
+    groups: Groups
+    added_at: Added %{date}
+    updated_at: Updated %{date}
+    add_attachments: Add attachments
+    attachments: Attachments
+    tutor_comment: Tutor's comment
+    accept: Accept
+    reject: Reject
+    comment: Comment
+    all: All
+    active: Active
+    accepted: Accepted
+    rejected: Rejected
+    status:
+      active: Active
+      accepted: Accepted
+      rejected: Rejected
   meeting:
     today: Today
     for_week: Week
@@ -711,6 +809,7 @@ en:
     no_upcoming_meetings: There no upcoming meetings
     link: Meeting link
     meetings: Meetings
+    meetings_brief: Meetings
     upcoming: Upcoming meetings
     previous: Previous meetings
     name: Name
@@ -758,7 +857,9 @@ en:
     wait:
       start_time_message: Starts at %{start_date}, %{start_time}
       message: Oops! The meeting hasn't started yet.
+      message_lesson: The lesson hasn't started yet.
       auto: You will automatically join when the meeting starts. 
+      auto_lesson: Please wait until the teacher starts it 
     finished:
       message: Meeting is finished  
   article:
@@ -783,6 +884,11 @@ en:
     publish: Publish
     unpublish: Unpublish  
   group:
+    zero: no groups
+    one: 1 group
+    few: "%{count} groups"
+    many: "%{count} groups"
+    other: "%{count} groups"
     groups: Groups
     no_matched_groups: Groups aren't found 
     no_user_groups: Groups arent't found
@@ -872,6 +978,9 @@ en:
     employee: Employee
     employee_information: Employee information
     there_are_no_employees: There are no employees in company
+  role:
+    school_pupil: Pupil
+    school_tutor: Teacher  
   tutor:
     tutor: Trainer
     tutors: Trainers

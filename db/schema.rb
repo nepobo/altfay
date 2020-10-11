@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201003074021) do
+ActiveRecord::Schema.define(version: 20201010133951) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -99,6 +99,7 @@ ActiveRecord::Schema.define(version: 20201003074021) do
     t.string "content_page_slug"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "company_type", default: 0
   end
 
   create_table "company_group_members", force: :cascade do |t|
@@ -110,6 +111,15 @@ ActiveRecord::Schema.define(version: 20201003074021) do
     t.index ["user_id"], name: "index_company_group_members_on_user_id"
   end
 
+  create_table "company_group_subjects", force: :cascade do |t|
+    t.integer "company_subject_id", null: false
+    t.integer "group_id", null: false
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_company_group_subjects_on_group_id"
+  end
+
   create_table "company_groups", force: :cascade do |t|
     t.integer "company_id"
     t.string "name"
@@ -117,6 +127,16 @@ ActiveRecord::Schema.define(version: 20201003074021) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_company_groups_on_company_id"
+  end
+
+  create_table "company_subject_users", id: false, force: :cascade do |t|
+    t.integer "company_subject_id", null: false
+    t.integer "user_id", null: false
+  end
+
+  create_table "company_subjects", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "title"
   end
 
   create_table "company_subscriptions", force: :cascade do |t|
@@ -201,6 +221,7 @@ ActiveRecord::Schema.define(version: 20201003074021) do
     t.integer "creator_id"
     t.boolean "send_email", default: false
     t.integer "access_mode", default: 0
+    t.bigint "group_id"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
@@ -718,7 +739,44 @@ ActiveRecord::Schema.define(version: 20201003074021) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "company_group_id"
+    t.bigint "company_group_subject_id"
     t.index ["user_id"], name: "index_user_groups_on_user_id"
+  end
+
+  create_table "user_homework_attachments", force: :cascade do |t|
+    t.bigint "homework_id", null: false
+    t.bigint "attachable_id", null: false
+    t.string "attachable_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachable_id", "attachable_type"], name: "index_user_hw_att_on_attachable_id_and_attachable_type"
+    t.index ["homework_id"], name: "index_user_homework_attachments_on_homework_id"
+  end
+
+  create_table "user_homework_groups", force: :cascade do |t|
+    t.bigint "group_id", null: false
+    t.bigint "homework_id", null: false
+  end
+
+  create_table "user_homework_submissions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "homework_id", null: false
+    t.json "attachments"
+    t.integer "status", default: 0
+    t.text "comment"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "user_homeworks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_homeworks_on_user_id"
   end
 
   create_table "user_pins", id: :serial, force: :cascade do |t|

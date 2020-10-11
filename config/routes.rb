@@ -35,6 +35,8 @@ Rails.application.routes.draw do
       get '/signup', to: 'registrations#new', as: :signup
       post '/signup', to: 'registrations#create', as: :create_user
       get '/login', to: 'sessions#new', as: :login
+      get '/schools/:school_id/signup', to: 'school_registrations#new', as: :school_signup
+      post '/schools/:school_id/signup', to: 'school_registrations#create', as: :create_school_user
 
       # Redirect to terms page
       match '/terms', to: 'users#terms', via: [:get, :post]
@@ -77,7 +79,8 @@ Rails.application.routes.draw do
         post '/schedule', to: 'schedule_items#create'
         delete '/schedule', to: 'schedule_items#destroy'
         post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
-              
+        get '/school_schedule', to: 'schedule_items#school_schedule', as: :school_schedule
+        
         resources :documents
         resources :videos do 
           resources :time_stamps
@@ -130,7 +133,8 @@ Rails.application.routes.draw do
             end  
           end  
         end
-        resources :pupil_groups, only: [:index, :show] do 
+        resources :pupil_groups, only: [:index, :show] do
+          get 'join_meeting', on: :member
           scope module: 'pupil_groups' do
             resources :files
           end  
@@ -170,6 +174,30 @@ Rails.application.routes.draw do
             end
           end  
         end
+        resources :pupil_homeworks, only: [:index, :show] do
+          scope module: "pupil_homeworks" do 
+            resources :submissions
+          end   
+        end
+        resources :homeworks do
+          scope module: "homeworks" do
+            resources :submissions do
+              member do
+                get :open_reject_modal  
+                post :accept
+                post :reject
+              end
+            end  
+            resources :attachments do 
+              collection do 
+                get :videos
+                get :documents
+                post :add_documents
+                post :add_videos
+              end  
+            end 
+          end  
+        end
         resources :notifications, only: :show  
       end
       
@@ -177,14 +205,20 @@ Rails.application.routes.draw do
         scope module: 'companies' do
           resources :subscriptions, only: [:index, :destroy, :create, :show]
           resources :employees, only: [:index, :show]
-          resources :groups
           resources :contacts
+          resources :groups do 
+            scope module: 'groups' do  
+              resources :members, only: [:index, :destroy] do 
+                collection do 
+                  post :bulk_create
+                  post :bulk_destroy
+                end  
+              end
+              resources :subjects
+            end
+          end
         end  
       end  
-
-      # Handles Omniauth authentication.
-      #match '/auth/:provider/callback', to: 'sessions#omniauth', via: [:get, :post], as: :omniauth_session
-      #get '/auth/failure', to: 'sessions#omniauth_fail'
       
       resources :invitations, only: [:show, :create] do 
         member do 

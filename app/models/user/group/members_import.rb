@@ -65,8 +65,5 @@ class User::Group::MembersImport < ApplicationRecord
     #end
     {added: added, failed: failed, invited: invited}  
   end  
-  
-  def to_param
-    id
-  end                                                 
+                                                
 end

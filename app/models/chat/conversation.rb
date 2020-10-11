@@ -79,10 +79,6 @@ module Chat
     def set_last_visited_date(user:)
       participant = conversation_participants.where(user_id: user.id).first
       participant.update_attributes(last_visited_at: Time.current)
-    end    
-      
-    def to_param
-      self.id
-    end  
+    end
   end
 end

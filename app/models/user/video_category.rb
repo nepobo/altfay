@@ -29,10 +29,6 @@ class User::VideoCategory < ApplicationRecord
     where(id: cat_ids.flatten.uniq)                      
   end
   
-  def to_param
-    id
-  end
-  
   def full_title
     return self.title unless ancestors?
     [ancestors.pluck(:title).flatten, self.title].join("/") 

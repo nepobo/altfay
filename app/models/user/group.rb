@@ -2,6 +2,8 @@ class User::Group < ApplicationRecord
   self.table_name = "user_groups"
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  belongs_to :company_group, class_name: 'Company::Group', required: false
+  has_one  :meeting, dependent: :destroy
   has_many :members, class_name: 'User::Group::Member'
   has_many :users, through: :members
   has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
@@ -15,12 +17,14 @@ class User::Group < ApplicationRecord
            source_type: 'User::VideoCategory'
   has_many :members_imports, class_name: 'User::Group::MembersImport', foreign_key: :group_id
   has_many :conversation_groups, class_name: 'Chat::ConversationGroup', foreign_key: :user_group_id
-  has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation' 
+  has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation'
+  has_many :homework_groups, class_name: 'User::HomeworkGroup'
+  has_many :homeworks, through: :homework_groups  
 
   validates :name, presence: true
   
   scope :ordered, -> { order(:name) }
-  scope :find_by_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
+  scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   
   def applicants
     return [] unless owner.tutor?
@@ -133,12 +137,18 @@ class User::Group < ApplicationRecord
     cat_ids = document_categories.map(&:id)
     document_categories.map { |cat| cat_ids << cat.descendant_ids }
     User::DocumentCategory.where(id: cat_ids.flatten.uniq) 
-  end 
-      
-  def to_param
-    self.id
   end
   
+  def create_default_meeting
+    group_meeting = Meeting.new(group_id: self.id,
+                                name: self.name, 
+                                user_id: owner.id,
+                                time_zone: owner.time_zone,
+                                access_mode: Meeting.access_modes[:for_groups],
+                                group_ids: [self.id])
+    throw(:abort) unless group_meeting.save                       
+  end  
+      
   private 
   
     def find_deletable_content(content_item_ids, content_type)

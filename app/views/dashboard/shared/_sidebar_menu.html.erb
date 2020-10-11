@@ -1,49 +1,9 @@
-<% if current_user.company_admin? && current_user.interface_admin? %>
-  <%= active_link_to dashboard_company_subscriptions_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
-    <i data-feather="user"></i>
-  <% end %>
-  <%= active_link_to dashboard_company_employees_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("sidebar.employees")} do %>
-    <i data-feather="user-check"></i>
-  <% end %>
-  <%= active_link_to dashboard_company_groups_path(current_user.curated_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
-    <i data-feather="users"></i>
-  <% end %>
-  <%= active_link_to dashboard_meetings_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %>
-    <i data-feather="video"></i>
-  <% end %>
+<% if current_user.default_company_admin? && current_user.interface_admin? %>
+  <%= render "dashboard/shared/menu/default_company_admin" %>
+<% elsif current_user.school_admin? && current_user.interface_admin? %>
+  <%= render "dashboard/shared/menu/school_admin" %>
+<% elsif current_user.school_tutor? || current_user.school_pupil? %>
+  <%= render "dashboard/shared/menu/school_member" %>
 <% else %>
-  <%= active_link_to dashboard_contacts_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("contact.contacts")} do %>
-    <i data-feather="user"></i>
-  <% end %>
-  <% if policy(User::Group).index? %>
-    <%= active_link_to dashboard_groups_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
-      <i data-feather="users"></i>
-    <% end %>
-  <% end %>
-  <% unless current_user.tutor? %>
-    <%= active_link_to dashboard_pupil_groups_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
-      <i data-feather="users"></i>
-    <% end %>
-  <% end %>
-  <%= active_link_to dashboard_conversations_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("chat.chat")} do %>
-    <i data-feather="message-square"></i>
-  <% end %>
-  <%= active_link_to dashboard_meetings_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %>
-    <i data-feather="video"></i>
-  <% end %>
-  <%= active_link_to (current_user.tutor? ? dashboard_videos_path(sidebar: true) : dashboard_pupil_videos_path(sidebar: true)), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("files")}, active: [['dashboard/users/videos', 'dashboard/users/documents', 'dashboard/recordings', 'dashboard/users/pupil_videos', 'dashboard/users/pupil_documents'], []] do %>
-    <i data-feather="film"></i>
-  <% end %>
-  <%#= active_link_to dashboard_schedule_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %> 
-    <!-- <i data-feather="calendar"></i> -->
-  <%# end %>
-  <% if current_user.tutor? %>
-    <%= active_link_to dashboard_edit_personal_page_path(sidebar: true), data: {toggle: "tooltip", placement: "right", "original-title" => t("header.dropdown.settings")}, class: "nav-link", active: [['dashboard/users/personal_pages', 'dashboard/users'], []] do %>
-      <i data-feather="settings"></i>
-    <% end %>
-  <% else %>
-    <%= active_link_to dashboard_edit_user_path(current_user, setting: "account", sidebar: true), data: {toggle: "tooltip", placement: "right", "original-title" => t("header.dropdown.settings")}, class: "nav-link", active: [['dashboard/users/personal_pages', 'dashboard/users'], []] do %>
-      <i data-feather="settings"></i>
-    <% end %>
-  <% end %>
+  <%= render "dashboard/shared/menu/default" %>
 <% end %>

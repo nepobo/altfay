@@ -69,7 +69,12 @@
     justify-content: center;
     color: #1b2e4b;
     border-radius: 0.25rem;
-    transition: all 0.2s ease-in-out; }
+    transition: all 0.2s ease-in-out;
+    flex-direction: column;
+    }
+  .chat-navleft .nav-link div {
+    font-size: 10px;
+  }    
     @media (prefers-reduced-motion: reduce) {
       .chat-navleft .nav-link {
         transition: none; } }

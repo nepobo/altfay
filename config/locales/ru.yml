@@ -37,6 +37,13 @@ ru:
       group: 
         name: Название
         description: Описание
+      homework:
+        title: Заголовок
+        description: Описание
+      submission:
+        comment: Комментарий
+        description: Описание
+        attachments: Вложения     
       password_reset:
         phone: Номер телефона
       conversation:
@@ -81,7 +88,14 @@ ru:
         send_email: Отправлять уведомления о любых изменениях участникам 
       group: 
         name: Название
-        description: Описание 
+        description: Описание
+      homework:
+        title: Заголовок
+        description: Описание
+      submission:
+        comment: Комментарий
+        description: Описание
+        attachments: Вложения    
       conversation:
         name: Название   
   activemodel:
@@ -143,8 +157,15 @@ ru:
       group: 
         name: Название
         description: Описание
+      homework:
+        title: Заголовок
+        description: Описание
+      submission:
+        comment: Комментарий
+        description: Описание
+        attachments: Вложения     
       conversation:
-        name: Name    
+        name: Название    
   views:
     pagination:
       first: "&laquo; First"
@@ -186,6 +207,8 @@ ru:
   copy: Копировать
   delete: Удалить
   start: Начать
+  start_lesson: Начать урок
+  join_lesson: Зайти на урок
   join: Присоединиться
   delivery_error: При отправке email произошла ошибка. Пожалуйста свяжитесь с администратором!
   docs: Документация
@@ -332,6 +355,14 @@ ru:
   language_default: По умолчанию (язык браузера)
   ldap_error: Невозможно соединиться с сервером LDAP. Пожалуйста проверьте Вашу конфигурацию LDAP в env-файле и убедитесь в работоспособности Вашего LDAP-сервера.
   login: Войти
+  school_registration:  
+    select_a_school_role: Зарегистрироваться как 
+    select_class: Выберите ваш класс
+    select_subjects: Выберите предметы, которые вы ведете
+  school:
+    all_contacts: Все
+    tutors: Учителя
+    pupils: Ученики 
   mailer:
     user:
       password_reset:
@@ -478,6 +509,21 @@ ru:
     wait:
       message: Ой! Встреча еще не началась.
       auto: "Когда встреча начнется, Вы присоединитесь автоматически."
+  subject:
+    subjects: Предметы
+    subject: Предмет
+    there_are_no_subjects: Предметы еще не добавлены
+    new_subject_title: Добавить предмет
+    edit_subject_title: Изменить пердмет
+    create_subject_success: Предмет успешно добавлен
+    create_subject_error: При добавлении предмета произошла ошибка
+    update_subject_success: Предмет успешно изменен
+    update_subject_error: При изменении предмета произошла ошибка
+    destroy_subject_success: Пердмет успешно удален
+    destroy_subject_error: При удалении предмета произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить предмет?
+    search_subjects: Поиск
+    name: Название    
   settings:
     account:
       fullname: Полное имя
@@ -706,7 +752,60 @@ ru:
     one: 1 подкатегория
     few: "%{count} подкатегории"
     many: "%{count} подкатегории"
-    other: "%{count} подкатегории"  
+    other: "%{count} подкатегории"
+  homework:
+    homework: Задание
+    homeworks: Задания
+    no_matched_homeworks: Задания не найдены 
+    there_are_no_homeworks: Вы еще не добавляли заданий
+    new_homework_title: Создать задание
+    edit_homework_title: Изменить задание
+    create_homework_success: Задание успешно создано
+    create_homework_error: При создании задания произошла ошибка
+    update_homework_success: Задание успешно изменено
+    update_homework_error: При изменении задания произошла ошибка
+    destroy_homework_success: Задание успешно удалено
+    destroy_confirm_text: Вы действительно хотите удалить задание?
+    details: Детали
+    name: Заголовок
+    description: Описание
+    files: Материалы
+    groups: Группы
+    all_groups: Все группы
+    added: Добавлено %{date}
+    add_attachments: Добавить вложения
+    attachments: Вложения
+  submission:
+    submissions: Решения
+    submission: Решение  
+    no_matched_submissions: Решения не найдены
+    there_are_no_submissions: Решения не найдены
+    new: Добавить решение
+    edit: Изменить решение
+    created: Решение было успешно добавлено
+    not_created: При создании решения произошла ошибка
+    updated: Решение было успешно изменено
+    not_updated: При изменении решения произошла ошибка
+    destroy_confirm_text: Вы действительно хотите удалить решение?
+    comment: Комментарий
+    description: Описание
+    groups: Группы
+    added_at: Добавлено %{date}
+    updated_at: Изменено %{date}
+    add_attachments: Добавить вложения
+    attachments: Вложения
+    tutor_comment: Комментарий от преподавателя
+    accept: Принять
+    reject: Отклонить
+    comment: Комментарий
+    all: Все
+    active: На проверку
+    accepted: Одобрено
+    rejected: Отклонено
+    status:
+      active: На проверке
+      accepted: Проверено
+      rejected: На доработку
   meeting:
     today: Сегодня
     for_week: Неделя
@@ -717,6 +816,7 @@ ru:
     no_upcoming_meetings: У вас нет предстоящих конференций
     link: Ссылка на конференцию
     meetings: Конференции
+    meetings_brief: Конф. 
     upcoming: Предстоящие конференции
     previous: Прошедшие конференции
     name: Название
@@ -765,6 +865,8 @@ ru:
       message: Конференция ещё не началась
       start_time_message: Время начала %{start_date}, %{start_time}
       auto: "Когда конференция начнется, Вы присоединитесь автоматически."
+      message_lesson: Урок еще не начался.
+      auto_lesson: Пожалуйста подождите пока учитель начнет его. 
     finished:
       message: Конференция завершена  
   article:
@@ -789,6 +891,11 @@ ru:
     publish: Опубликовать
     unpublish: Снять с публикации
   group:
+    zero: нет групп
+    one: 1 группа
+    few: "%{count} группы"
+    many: "%{count} групп"
+    other: "%{count} групп"
     groups: Группы
     no_matched_groups: Группы не найдены 
     no_user_groups: Группы не найдены
@@ -878,6 +985,9 @@ ru:
     employee: Сотрудник
     employee_information: Информация о сотруднике
     there_are_no_employees: В компании ещё нет сотрудников
+  role:
+    school_pupil: Ученик
+    school_tutor: Учитель   
   tutor:
     tutor: Тренер
     tutors: Тренеры

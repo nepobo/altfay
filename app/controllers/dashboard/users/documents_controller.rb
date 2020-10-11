@@ -47,7 +47,9 @@ class Dashboard::Users::DocumentsController < DashboardController
       respond_modal_with @document, location: dashboard_documents_path(document_category_id: session[:document_category_id])
       session.delete(:document_category_id)
       return
-    end  
+    end
+    @open_conv_attachments_popup = request.referer && request.referer.include?("dashboard/users/conversations") 
+    @open_homework_attachments_popup = request.referer && request.referer.include?("dashboard/users/homeworks") 
   end
   
   def update

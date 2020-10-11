@@ -4,7 +4,7 @@ class Registration
   
   attr_accessor(
     :first_name, :last_name, :email, :phone, :time_zone, :tutor_id, :language,
-    :company_id, :accepted_terms, :company_group_id, :password, :password_confirmation
+    :company_id, :accepted_terms, :password, :password_confirmation
   )
   
   attr_reader :user
@@ -58,8 +58,8 @@ class Registration
   def create_user
     hash = {}
     hash[:uid] = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
-		hash[:first_name] = first_name
-		hash[:last_name] = last_name
+		hash[:first_name] = first_name.strip
+		hash[:last_name] = last_name.strip
     hash[:email] = email
     hash[:phone] = phone
     hash[:accepted_terms] = accepted_terms
@@ -97,6 +97,6 @@ class Registration
   def subscribe_user_to_company
     company = Company.find_by_id company_id
     return unless company
-    company.add_subscriber(@user, self.company_group_id)
+    company.add_subscriber(@user)
   end 
 end  

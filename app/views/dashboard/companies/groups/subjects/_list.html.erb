@@ -1,0 +1,13 @@
+<% if subjects.empty? %>
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <%= t("subject.there_are_no_subjects") %>
+    </div>
+  </div>
+<% else %>
+  <div class="row">
+    <% subjects.each do |subject| %>
+      <%= render "subject", subject: subject, group: group, company: company %>
+    <% end %>
+  </div>
+<% end %>

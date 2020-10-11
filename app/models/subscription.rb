@@ -19,10 +19,6 @@ class Subscription < ApplicationRecord
     update_attributes(access_level: level)
   end
   
-  def to_param
-    id
-  end
-  
   private 
   
     def remove_pupil_from_groups

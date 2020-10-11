@@ -5,8 +5,4 @@ class Meeting::Attendee < ApplicationRecord
   belongs_to :meeting  
   
   #validates :user, uniqueness: { scope: :meeting }
-                                           
-  def to_param
-    id
-  end
 end

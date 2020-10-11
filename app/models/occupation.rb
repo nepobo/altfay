@@ -27,8 +27,4 @@ class Occupation < ApplicationRecord
   #def should_generate_new_friendly_id?
   #  title_changed?
   #end
-  
-  def to_param
-    slug
-  end
 end

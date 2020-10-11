@@ -6,23 +6,6 @@ module ApplicationHelper
   include MeetingsHelper
   include BbbApi
 
-  # Gets all configured omniauth providers.
-  def configured_providers
-    Rails.configuration.providers.select do |provider|
-      Rails.configuration.send("omniauth_#{provider}")
-    end
-  end
-
-  # Determines which providers can show a login button in the login modal.
-  def iconset_providers
-    configured_providers & [:google, :twitter, :microsoft_office365]
-  end
-
-  # Generates the login URL for a specific provider.
-  def omniauth_login_url(provider)
-    "#{Rails.configuration.relative_url_root}/auth/#{provider}"
-  end
-
   # Determine if application is configured to allow user signups.
   def allow_user_signup?
     Rails.configuration.allow_user_signup
@@ -68,18 +51,16 @@ module ApplicationHelper
   def is_home_page(page)
     page && page.link_url == "/"
   end
-  
-  def personal_page
-    @personal_page ||= PersonalPage.find_by_subdomain(request.subdomain)
+    
+  def get_country_by_phone(phone)
+    parsed_phone = Phonelib.parse(phone)
+    return nil unless parsed_phone.present?
+    parsed_phone.country
   end
-  
-  def current_company
-    @current_company ||= personal_page&.company 
-  end  
   
   def find_page_title(page)
     page.menu_title.present? ? page.menu_title : page.title
-  end  
+  end
   
   def browser_time_zone
     browser_tz = ActiveSupport::TimeZone.find_tzinfo(cookies["browser.timezone"])
@@ -92,10 +73,4 @@ module ApplicationHelper
     return false unless current_user
     current_user.company_admin? && current_user.interface_admin?
   end
-  
-  def get_country_by_phone(phone)
-    parsed_phone = Phonelib.parse(phone)
-    return nil unless parsed_phone.present?
-    parsed_phone.country
-  end  
 end

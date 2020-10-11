@@ -24,32 +24,38 @@
               <div class="container">
                   <div class="row">
                       <div class="slogan-content">
-                          <div class="col-lg-8 col-md-7">
-                             <h2 class="slogan-title"><%= @current_company&.name %> <%= @page.menu_title if @page %></h2>
-                          </div>
-                          <div class="col-lg-4 col-md-5">
-                              <% if current_user.blank? %>
-                                <div class="get-started">
-                                  <%= link_to t("frontend.personal_page.register"),
-                                              main_app.dashboard_signup_url(subdomain: nil, company_id: @current_company&.id), 
-                                              class: "btn-special btn-grey pull-right"
-                                  %>
-                                </div>
-                              <% else %>
-                                <% unless @current_company.has_subscriber?(current_user) %>
+                          <% if @current_company&.school? %>
+                            <div class="col-md-12">
+                              <h2 class="slogan-title"><%= @page.menu_title if @page %></h2>
+                            </div>
+                          <% else %>
+                            <div class="col-lg-8 col-md-7">
+                               <h2 class="slogan-title"><%= @current_company&.name %> <%= @page.menu_title if @page %></h2>
+                            </div>
+                            <div class="col-lg-4 col-md-5">
+                                <% if current_user.blank? %>
                                   <div class="get-started">
-                                    <%= link_to t("frontend.company.make_an_appointment"),
-                                                main_app.dashboard_company_subscriptions_path(@current_company.id), 
-                                                method: :post, 
-                                                remote: true, 
-                                                data: {turbolinks: false},
-                                                class: "btn-special btn-grey pull-right",
-                                                id: "subscribeBtn"
+                                    <%= link_to t("frontend.personal_page.register"),
+                                                main_app.dashboard_signup_url(subdomain: nil, company_id: @current_company&.id), 
+                                                class: "btn-special btn-grey pull-right"
                                     %>
                                   </div>
-                                <% end %>     
-                              <% end %>
-                          </div>
+                                <% else %>
+                                  <% unless @current_company.has_subscriber?(current_user) %>
+                                    <div class="get-started">
+                                      <%= link_to t("frontend.company.make_an_appointment"),
+                                                  main_app.dashboard_company_subscriptions_path(@current_company.id), 
+                                                  method: :post, 
+                                                  remote: true, 
+                                                  data: {turbolinks: false},
+                                                  class: "btn-special btn-grey pull-right",
+                                                  id: "subscribeBtn"
+                                      %>
+                                    </div>
+                                  <% end %>     
+                                <% end %>
+                            </div>
+                          <% end %>
                           <div class="clearfix"></div>
                       </div>
                   </div>

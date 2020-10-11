@@ -6,8 +6,8 @@ class Refinery::PersonalPagesController < ApplicationController
   #before_action :check_page_published
   
   def index
-    if current_company && 
-      (company_root_page = Refinery::Page.by_slug(current_company.content_page_slug).first)
+    if personal_page_company.present? && 
+      (company_root_page = Refinery::Page.by_slug(personal_page_company.content_page_slug).first)
       page_url = company_root_page.url
       page_url[:only_path] = false if page_url.is_a?(Hash) 
       redirect_to(page_url) && return

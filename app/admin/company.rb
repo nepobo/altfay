@@ -1,5 +1,5 @@
 ActiveAdmin.register Company do
-  permit_params :name, :content_page_slug, :user_id,
+  permit_params :name, :content_page_slug, :user_id, :company_type,
                 page_attributes: [:id, :subdomain]
   
   filter :name
@@ -13,7 +13,9 @@ ActiveAdmin.register Company do
       company.page&.subdomain
     end  
     column :created_at
-    actions
+    actions do |company|
+      item I18n.t("subject.subjects"), admin_company_company_subjects_path(company), class: "member_link"
+    end  
   end
   
   form do |f|
@@ -25,6 +27,7 @@ ActiveAdmin.register Company do
       f.has_many :page, heading: 'Personal page', allow_destroy: false, new_record: true do |p|
         p.input :subdomain
       end
+      f.input :company_type 
     end
     f.actions
   end

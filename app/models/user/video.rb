@@ -70,10 +70,6 @@ class User::Video < ApplicationRecord
     where(video_category_id: cat_ids)
   end  
   
-  def to_param
-    id
-  end
-  
   def related_videos
     return User::Video.none unless category.present?
     User::Video.find_by_category(category.id).ordered

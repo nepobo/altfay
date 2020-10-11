@@ -8,10 +8,6 @@ class Meeting::Participant < ApplicationRecord
   #after_destroy :send_restricted_meeting_notification
   
   validates :user, uniqueness: { scope: :meeting }
-                                           
-  def to_param
-    id
-  end
   
   private 
   

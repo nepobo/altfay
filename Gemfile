@@ -55,22 +55,12 @@ gem 'active_link_to'
 
 gem 'active_model_serializers'
 
-# Authentication.
-gem 'omniauth'
-gem 'omniauth-twitter'
-gem 'omniauth-google-oauth2'
-gem 'omniauth-microsoft-office365', '~> 0.0.7'
-gem 'omniauth-ldap'
-gem 'omniauth-bn-launcher', '~> 0.1.0'
-
 # BigBlueButton API wrapper.
 gem 'bigbluebutton-api-ruby'
 
 # Front-end.
 gem 'bootstrap', '~> 4.3.1'
-gem 'tabler-rubygem'
 gem "simple_calendar", "~> 2.0"
-#gem 'bootstrap-sass', '3.3.7'
 gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'

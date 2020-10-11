@@ -1,0 +1,7 @@
+<%= content_for :title, t("subject.new_subject_title") %>
+
+<%= render 'form', subject: @subject, 
+                   company: @company, 
+                   group: @group,
+                   subjects: @subjects,
+                   tutors: @tutors %>
