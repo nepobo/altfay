@@ -203,6 +203,7 @@ en:
   copy: Copy
   delete: Delete
   start: Start
+  start_lesson: Start lesson
   join: Join
   delivery_error: An error occured during sms delivery. Please contact an administrator!
   docs: Documentation

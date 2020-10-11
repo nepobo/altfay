@@ -3,6 +3,7 @@ class User::Group < ApplicationRecord
   
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   belongs_to :company_group, class_name: 'Company::Group', required: false
+  has_one  :meeting, dependent: :destroy
   has_many :members, class_name: 'User::Group::Member'
   has_many :users, through: :members
   has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
@@ -136,7 +137,17 @@ class User::Group < ApplicationRecord
     cat_ids = document_categories.map(&:id)
     document_categories.map { |cat| cat_ids << cat.descendant_ids }
     User::DocumentCategory.where(id: cat_ids.flatten.uniq) 
-  end 
+  end
+  
+  def create_default_meeting
+    group_meeting = Meeting.new(group_id: self.id,
+                                name: self.name, 
+                                user_id: owner.id,
+                                time_zone: owner.time_zone,
+                                access_mode: Meeting.access_modes[:for_groups],
+                                group_ids: [self.id])
+    throw(:abort) unless group_meeting.save                       
+  end  
       
   private 
   

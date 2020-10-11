@@ -17,7 +17,6 @@ module SessionsHelper
       check_phone_verified(user)
     else 
       redirect_to return_to_url(user)
-      #redirect_to dashboard_meetings_path
     end
   end
 
@@ -33,11 +32,7 @@ module SessionsHelper
     url = if session[:return_to] && session[:return_to] != dashboard_root_url
       session[:return_to]
     else
-      if user.company_admin? && user.interface_admin?
-        dashboard_company_subscriptions_path(user.curated_company)
-      else  
-        dashboard_contacts_url
-      end  
+      current_user_default_url
     end
 
     session.delete :return_to if session[:return_to]

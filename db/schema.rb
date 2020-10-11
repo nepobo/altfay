@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201010063641) do
+ActiveRecord::Schema.define(version: 20201010133951) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -221,6 +221,7 @@ ActiveRecord::Schema.define(version: 20201010063641) do
     t.integer "creator_id"
     t.boolean "send_email", default: false
     t.integer "access_mode", default: 0
+    t.bigint "group_id"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
@@ -739,6 +740,7 @@ ActiveRecord::Schema.define(version: 20201010063641) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_group_id"
+    t.bigint "company_group_subject_id"
     t.index ["user_id"], name: "index_user_groups_on_user_id"
   end
 

@@ -52,7 +52,12 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ||
       controller == "dashboard/meetings" && action == "join" || 
       controller == "dashboard/meetings" && action == "index" && !showSidebar || 
-      controller == "dashboard/users/homeworks" && action == "show" ) {
+      controller == "dashboard/users/homeworks" && action == "show" || 
+      controller == "dashboard/companies/groups" && action == "show" || 
+      controller == "dashboard/companies/groups/members" || 
+      controller == "dashboard/companies/groups/subjects" || 
+      controller == "dashboard/users/homeworks/submissions" ||
+      controller == "dashboard/users/pupil_homeworks/submissions") {
     hideSidebar();
   };
   

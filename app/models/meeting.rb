@@ -18,19 +18,25 @@ class Meeting < ApplicationRecord
       
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   belongs_to :creator, class_name: "User", required: false
-  has_many :meeting_participants, class_name: "Meeting::Participant", dependent: :destroy
-  has_many :participants, through: :meeting_participants, source: :user
-  has_many :meeting_groups, class_name: "Meeting::Group", dependent: :destroy
+  belongs_to :group, class_name: "User::Group", required: false
+  has_many :meeting_participants, 
+           class_name: "Meeting::Participant", 
+           dependent: :destroy
+  has_many :participants, 
+           through: :meeting_participants, 
+           source: :user
+  has_many :meeting_groups, 
+           class_name: "Meeting::Group", 
+           dependent: :destroy
   has_many :groups, through: :meeting_groups
-  has_many :attendees, class_name: "Meeting::Attendee", dependent: :destroy
+  has_many :attendees, 
+           class_name: "Meeting::Attendee", 
+           dependent: :destroy
   
   before_save :set_start_time
-  #after_save :send_meeting_updated_notifications, if: :need_to_send_updated_notification
   before_create :setup
-  #after_create :send_new_meeting_notifications
   after_save :check_subscriptions
   before_destroy :delete_all_recordings
-  #after_destroy :send_meeting_canceled_notifications
 
   validates :name, presence: true
   validates :participant_ids, presence: true, if: :need_participants_validation

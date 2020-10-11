@@ -2,6 +2,8 @@
   <%= render "dashboard/shared/menu/default_company_admin" %>
 <% elsif current_user.school_admin? && current_user.interface_admin? %>
   <%= render "dashboard/shared/menu/school_admin" %>
+<% elsif current_user.school_tutor? || current_user.school_pupil? %>
+  <%= render "dashboard/shared/menu/school_member" %>
 <% else %>
   <%= render "dashboard/shared/menu/default" %>
 <% end %>

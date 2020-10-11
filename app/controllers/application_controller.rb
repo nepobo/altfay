@@ -11,6 +11,7 @@ class ApplicationController < ActionController::Base
   helper_method :current_company
   helper_method :personal_page
   helper_method :personal_page_company
+  helper_method :current_user_default_url
   
   protect_from_forgery with: :exception, prepend: true
   
@@ -61,6 +62,22 @@ class ApplicationController < ActionController::Base
   
   def personal_page_company
     personal_page&.company
+  end
+  
+  def current_user_default_url
+    return dashboard_path unless current_user
+    user = current_user 
+    if user.default_company_admin? && user.interface_admin? 
+      dashboard_company_subscriptions_path(user.curated_company)
+    elsif user.school_admin? && user.interface_admin? 
+      dashboard_company_contacts_path(user.curated_company)
+    elsif user.school_tutor?
+      dashboard_groups_path
+    elsif user.school_pupil?
+      dashboard_pupil_groups_path
+    else
+      dashboard_contacts_path  
+    end   
   end
   
   private 
