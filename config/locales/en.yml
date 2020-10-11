@@ -750,7 +750,7 @@ en:
     homeworks: Homeworks
     homework: Homework   
     no_matched_homeworks: No matched homeworks
-    there_are_no_homeworks: You haven't added any homework yet
+    there_are_no_homeworks: There are no homeworks
     new_homework_title: Create homework
     edit_homework_title: Edit homework
     create_homework_success: Homework has been successfully created

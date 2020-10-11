@@ -757,7 +757,7 @@ ru:
     homework: Задание
     homeworks: Задания
     no_matched_homeworks: Задания не найдены 
-    there_are_no_homeworks: Вы еще не добавляли заданий
+    there_are_no_homeworks: Задания не найдены
     new_homework_title: Создать задание
     edit_homework_title: Изменить задание
     create_homework_success: Задание успешно создано
