@@ -3,14 +3,15 @@ $(document).on("turbolinks:load", function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/meetings" && action == "join"){
+  if (controller == "dashboard/meetings" && action == "join" || 
+      controller == "dashboard/users/pupil_groups" && action == "join_meeting") {
     App.waiting = App.cable.subscriptions.create({
       channel: "WaitingChannel",
       uid: $("#meetingEvent").attr("meeting")
     }, {
       received: function(data){
         console.log(data)
-        if(data.action = "started"){
+        if (data.action = "started") {
           request_to_join_meeting();
         }
       }
@@ -18,7 +19,7 @@ $(document).on("turbolinks:load", function(){
     console.log(App.waiting);
   }
   
-  if(controller == "dashboard/meetings" && action == "show"){
+  if (controller == "dashboard/meetings" && action == "show"){
     App.waiting = App.cable.subscriptions.create({
       channel: "WaitingChannel",
       uid: $("#meetingEvent").attr("meeting")
@@ -47,7 +48,7 @@ var request_to_join_meeting = function(){
     },
     success: function(){
       // Enqueue another trial just incase they didn't actually join.
-      if(join_attempts < 4){ setTimeout(request_to_join_meeting, 10000); }
+      if (join_attempts < 4) { setTimeout(request_to_join_meeting, 10000); }
       join_attempts++;
     }
   });

@@ -204,6 +204,7 @@ en:
   delete: Delete
   start: Start
   start_lesson: Start lesson
+  join_lesson: Join lesson
   join: Join
   delivery_error: An error occured during sms delivery. Please contact an administrator!
   docs: Documentation
@@ -856,7 +857,9 @@ en:
     wait:
       start_time_message: Starts at %{start_date}, %{start_time}
       message: Oops! The meeting hasn't started yet.
+      message_lesson: The lesson hasn't started yet.
       auto: You will automatically join when the meeting starts. 
+      auto_lesson: Please wait until the teacher starts it 
     finished:
       message: Meeting is finished  
   article:

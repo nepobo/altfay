@@ -6,19 +6,16 @@ class Dashboard::MeetingsController < DashboardController
   
   respond_to :html, :json, :xlsx
   
-  skip_before_action :ensure_user_logged_in, only: [:show, :join, :logout]
+  skip_before_action :ensure_user_logged_in, only: [:show, :join, :join_lesson, :logout]
   before_action :find_meetings, only: [:index, :show, :join]
   before_action :find_meeting, except: [:index, :create, :new]
   before_action :init_possible_participants, only: [:new, :edit, :create, :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
-  #before_action :set_time_zome, only: [:edit, :show, :update, :create]
-  breadcrumb I18n.t("meeting.meetings"), :dashboard_meetings_path, except: [:index, :show]
   
   def index
   end
   
   def new
-    #access_mode = company_admin_interface? ? "for_pupils" : "public"
     @meeting = Meeting.new(access_mode: "public", send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
@@ -120,7 +117,7 @@ class Dashboard::MeetingsController < DashboardController
       render :wait
     end
   end
-
+  
   def destroy
     @meeting.destroy if @meeting.can_managed_by?(current_user)
   rescue => exception
@@ -150,8 +147,7 @@ class Dashboard::MeetingsController < DashboardController
   end
 
   def logout
-    logout_path = current_user.present? ? dashboard_meetings_path : dashboard_meeting_path(@meeting)
-    redirect_to logout_path
+    redirect_to meeting_logout_path(@meeting)
   end
   
   def notify
@@ -188,6 +184,17 @@ class Dashboard::MeetingsController < DashboardController
       room_settings["joinViaHtml5"] = true
       room_settings.to_json
     end
+    
+    def meeting_logout_path(meeting)
+      return dashboard_meeting_path(meeting) unless current_user
+      if current_user.school_tutor? && meeting.group.present?
+        dashboard_group_path(meeting.group)
+      elsif current_user.school_pupil? && meeting.group.present?
+        dashboard_pupil_group_path(meeting.group)
+      else
+        dashboard_meetings_path
+      end        
+    end  
 
     def meeting_params
       params.require(:meeting).permit(:name, :description, :start_time, 
@@ -195,14 +202,6 @@ class Dashboard::MeetingsController < DashboardController
                                       :user_id, :creator_id, :send_email,
                                       participant_ids: [], group_ids: [])
     end
-    
-    #def set_time_zome
-    #  Time.zone = if @meeting.can_managed_by?(current_user)
-    #    @meeting.time_zone || current_user.time_zone
-    #  else
-    #    current_user.time_zone
-    #  end     
-    #end  
     
     def init_possible_participants
       @possible_participants = if company_admin_interface?

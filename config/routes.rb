@@ -133,7 +133,8 @@ Rails.application.routes.draw do
             end  
           end  
         end
-        resources :pupil_groups, only: [:index, :show] do 
+        resources :pupil_groups, only: [:index, :show] do
+          get 'join_meeting', on: :member
           scope module: 'pupil_groups' do
             resources :files
           end  
