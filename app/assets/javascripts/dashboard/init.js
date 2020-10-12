@@ -57,7 +57,8 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/companies/groups/members" || 
       controller == "dashboard/companies/groups/subjects" || 
       controller == "dashboard/users/homeworks/submissions" ||
-      controller == "dashboard/users/pupil_homeworks/submissions") {
+      controller == "dashboard/users/pupil_homeworks/submissions" || 
+      controller == "dashboard/users/pupil_groups" && action == "join_meeting") {
     hideSidebar();
   };
   
