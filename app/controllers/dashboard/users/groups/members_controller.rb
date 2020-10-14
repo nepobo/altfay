@@ -7,7 +7,7 @@ class Dashboard::Users::Groups::MembersController < DashboardController
        
   def index
     @members = @group.members
-    @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
+    @members = @members.with_name_or_phone_number(params[:search]) if params[:search].present?
     @members = @members.ordered
     @applicants = @group.applicants
   end
