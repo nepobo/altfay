@@ -719,7 +719,7 @@ ru:
       destroy_error: При удалении метки произошла ошибка
       destroy_confirm_text: Вы действительно хотите удалить метку?      
   video_category:
-    video_categories: Категории видео
+    video_categories: Категории
     add_new_category: Добавить категорию
     edit_category: Редактировать категорию
     new_category: Новая категория
@@ -733,7 +733,7 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
   document_category:
-    document_categories: Категории документов
+    document_categories: Категории
     add_new_category: Добавить категорию
     edit_category: Редактировать категорию
     new_category: Новая категория

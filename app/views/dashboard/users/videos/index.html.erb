@@ -7,7 +7,7 @@
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
 <% end %>
 
-<% content_for :body_class, "app-filemgr" %>  
+<% content_for :body_class, "app-filemgr no-right-sidebar" %>  
 
 <% content_for :left_sidebar_header do %>
   <h6><%= t("files") %></h6>
@@ -32,9 +32,7 @@
   </div>
   <nav class="nav d-sm-none d-flex mg-l-auto">
     <a class="nav-link mg-r-10" data-toggle="collapse" href="#filtersForm" role="button" aria-controls="filtersForm"><i data-feather="filter"></i></a>
-    <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto"><i data-feather="more-horizontal"></i></a>
   </nav>
-  <a href="" data-toggle="contactOptions" class="text-secondary mg-l-auto d-none d-sm-block d-md-block d-xl-none"><i data-feather="more-horizontal"></i></a>
 <% end %>
 
 <% content_for :content_body do %>
@@ -58,27 +56,23 @@
         </div>
       </div>
     </div>
-  </div>  
+  </div> 
+  
+  <div class="d-flex align-items-center justify-content-between mg-b-25">
+    <div class="mg-b-0"><%= t("video.videos") %></div>
+    <div class="d-flex">
+      <%= link_to new_dashboard_video_path(video_category_id: @category&.id), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
+      <% end %>
+      <%= link_to dashboard_video_categories_path, class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
+        <i data-feather="list"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("video_category.video_categories") %></span>
+      <% end %>
+    </div>
+  </div>
   
   <div class="row">
     <div class="col-12" id="videos">
       <%= render "list", videos: @videos %>
     </div>
   </div>
-<% end %>
-
-<% content_for :right_sidebar do %>
-  <h5 class="tx-18 tx-xl-20 mg-b-5"><%= t("video.videos") %></h5>
-
-  <hr class="mg-y-20">
-
-  <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-15"></label>
-  <nav class="nav flex-column contact-content-nav mg-b-25">
-    <%= link_to new_dashboard_video_path(video_category_id: @category&.id), class: "nav-link", data: { modal: true } do %>
-      <i data-feather="plus"></i> <%= t("video.new_video_title") %>
-    <% end %>
-    <%= link_to dashboard_video_categories_path, class: "nav-link", data: { modal: true } do %>
-      <i data-feather="list"></i> <span><%= t("video_category.video_categories") %></span>
-    <% end %>
-  </nav> 
 <% end %>
