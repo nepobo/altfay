@@ -80,7 +80,8 @@ class User::Video < ApplicationRecord
   end
   
   def manifest_url
-    [app_config.media_server_url, "videos/", self.file_uid, "/get_dash"].join
+    #[app_config.media_server_url, "videos/", self.file_uid, "/get_dash"].join
+    [app_config.media_server_url, "video_streames/", self.user_id, "/dash", "#{self.file_uid}_dash.mpd"].join
   end  
   
   def image_url
