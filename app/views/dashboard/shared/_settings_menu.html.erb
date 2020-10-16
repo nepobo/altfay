@@ -11,7 +11,9 @@
   <%= active_link_to dashboard_edit_user_path(current_user, setting: "password"), class: "nav-link", active: { setting: "password" } do %>
     <i data-feather="lock"></i> <span><%= t("settings.password.title") %></span>
   <% end %>
-  <%= active_link_to dashboard_edit_user_path(current_user, setting: "delete"), class: "nav-link", active: { setting: "delete" } do %>
-    <i data-feather="trash-2"></i> <span><%= t("settings.delete.title") %></span>
-  <% end %>
+  <!--
+  <%#= active_link_to dashboard_edit_user_path(current_user, setting: "delete"), class: "nav-link", active: { setting: "delete" } do %>
+    <i data-feather="trash-2"></i> <span><%#= t("settings.delete.title") %></span>
+  <%# end %>
+  -->
 </nav>

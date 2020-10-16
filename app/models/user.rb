@@ -61,13 +61,14 @@ class User < ApplicationRecord
   has_many :conversation_participants,
            class_name: "Chat::ConversationParticipant",
            foreign_key: :user_id,
-           dependent: :nullify
+           dependent: :destroy
   has_many :conversations, through: :conversation_participants
-  has_many :messages, class_name: "Chat::Message", dependent: :nullify
+  has_many :messages, class_name: "Chat::Message", dependent: :destroy
   has_many :groups, class_name: "User::Group", dependent: :destroy
   has_many :group_memberships, 
            class_name: "User::Group::Member", 
-           foreign_key: :user_id
+           foreign_key: :user_id,
+           dependent: :destroy
   has_many :tutor_groups, through: :group_memberships, source: :group
 
   has_many :potential_tutors, dependent: :destroy
