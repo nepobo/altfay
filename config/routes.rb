@@ -147,6 +147,7 @@ Rails.application.routes.draw do
                 post :bulk_create
                 post :bulk_destroy
                 match :import, via: [:get, :post]
+                get :export
               end  
             end
             resources :documents, only: :index do 

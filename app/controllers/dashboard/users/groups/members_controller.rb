@@ -44,7 +44,19 @@ class Dashboard::Users::Groups::MembersController < DashboardController
       flash[:alert] = import.errors.full_messages.first
       redirect_to dashboard_group_members_path(@group)
     end
-  end  
+  end 
+  
+  def export
+    @members = @group.members.ordered
+    respond_to do |format|
+      format.xlsx {
+        response.headers[
+          'Content-Disposition'
+        ] = "attachment; filename=#{[@group.name, I18n.t('group_member.members')].join(' ')}.xlsx"
+      }
+    format.html { redirect_to dashboard_group_members_path(@group) }
+    end
+  end   
     
   private
   

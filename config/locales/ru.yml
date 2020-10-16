@@ -182,6 +182,7 @@ ru:
   altfay: Altfay
   download: Скачать
   created: Дата создания
+  added: Дата добавления
   _yes: Да
   _no: Нет
   search: Поиск...
@@ -198,6 +199,8 @@ ru:
   read_more: Читать
   add: Добавить
   send: Отправить
+  import: Импорт
+  export: Экспорт
   downloaded_at: Дата выгрузки
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"

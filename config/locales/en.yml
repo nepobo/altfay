@@ -180,6 +180,7 @@ en:
   altfay: Altfay
   download: Download
   created: Created at
+  added: Added
   _yes: Yes
   _no: No
   search: Search...
@@ -196,6 +197,8 @@ en:
   read_more: Read more
   add: Add
   send: Send
+  import: Import
+  export: Export
   downloaded_at: Downloaded at
   cookies:
     cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
