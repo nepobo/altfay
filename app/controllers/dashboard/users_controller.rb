@@ -9,6 +9,7 @@ class Dashboard::UsersController < DashboardController
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in, only: [:terms, :update_language]
   skip_before_action :verify_authenticity_token, only: :update_language
+  skip_before_action :ensure_user_activated?, only: [:edit, :update]
 
   # GET /u/:user_uid/edit
   def edit
@@ -21,6 +22,7 @@ class Dashboard::UsersController < DashboardController
 
   # PATCH /u/:user_uid/edit
   def update
+    puts params
     if params[:setting] == "password"
       # Update the users password.
       errors = {}
