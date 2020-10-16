@@ -87,7 +87,7 @@ class User::Video < ApplicationRecord
   def image_url
     [app_config.media_server_url, 
      "video_images/", 
-     self.user_id,
+     "#{self.user_id}/",
      self.file_uid,
      ".jpg"].join
   end
