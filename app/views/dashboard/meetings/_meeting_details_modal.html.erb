@@ -53,7 +53,7 @@
     </p>
   <% end %>
   
-  <% if meeting.can_managed_by?(current_user) && meeting.access_public? %>
+  <% if meeting.can_managed_by?(current_user) %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.link") %></label>
     <form class="form-inline invite-form row">
       <div class="col-sm-8">

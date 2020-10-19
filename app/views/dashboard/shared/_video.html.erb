@@ -5,7 +5,7 @@
 <% else %>
   <div class="video-js-responsive-container vjs-hd">
     <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{"controls": true, "preload": "auto"}'>
-      <% if current_user&.id == 38 && video.owner&.id == 38 %>
+      <% if [38,2].include?(current_user&.id) %>
         <source src="<%= video.manifest_url %>" type="application/dash+xml">
       <% else %>
         <source src="<%= url %>" type="video/mp4">
