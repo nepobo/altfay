@@ -100,7 +100,7 @@ class User::Video < ApplicationRecord
      "video_images/", 
      "#{self.user_id}/",
      self.file_uid,
-     ".jpg"].join
+     ".jpg?t=#{self.updated_at.to_i}"].join
   end
   
   def ready?

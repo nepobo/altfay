@@ -5,15 +5,12 @@
 <% else %>
   <div class="video-js-responsive-container vjs-hd">
     <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{"controls": true, "preload": "auto"}'>
-      <% if [38,2].include?(current_user&.id) %>
-        <% if browser.safari? %>
-          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
-        <% else %>
-          <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">
-        <% end %>    
+      <% if browser.safari? %>
+        <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
       <% else %>
-        <source src="<%= url %>" type="video/mp4">
+        <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">
       <% end %>
+      <!-- <source src="<%#= url %>" type="video/mp4"> -->
       <p class='vjs-no-js'>
         To view this video please enable JavaScript, and consider upgrading to a web browser that
         <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
