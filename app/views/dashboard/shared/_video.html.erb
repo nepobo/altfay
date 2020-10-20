@@ -6,7 +6,11 @@
   <div class="video-js-responsive-container vjs-hd">
     <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{"controls": true, "preload": "auto"}'>
       <% if [38,2].include?(current_user&.id) %>
-        <source src="<%= video.manifest_url %>" type="application/dash+xml">
+        <% if browser.safari? %>
+          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
+        <% else %>
+          <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">
+        <% end %>    
       <% else %>
         <source src="<%= url %>" type="video/mp4">
       <% end %>
