@@ -1,0 +1,40 @@
+class User::FileFolder < ApplicationRecord
+  self.table_name = "user_folders"
+  
+  has_ancestry
+  
+  belongs_to :owner, class_name: "User", 
+                     foreign_key: :user_id
+  has_many :files, class_name: "User::File", 
+                   foreign_key: :folder_id, 
+                   dependent: :nullify
+  has_many :group_contents, as: :contentable, 
+                            class_name: "User::Group::Content"
+  has_many :groups, through: :group_contents 
+  
+  validates :name, presence: true
+  
+  scope :ordered, -> { order(:name) }
+  
+  def self.accessible_for(user, tutor_id=nil)
+    groups_list = if tutor_id.present? 
+      user.tutor_groups.where(user_id: tutor_id)
+    else 
+      user.tutor_groups
+    end  
+    folders = User::Group::Content.
+                          joins(:group).
+                          where(contentable_type: "User::FileFolder",
+                                user_groups: {id: groups_list.pluck(:id)}
+                               ).
+                          map(&:contentable).compact                          
+    folder_ids = folders.map(&:id)
+    folders.map { |folder| folder_ids << folder.descendant_ids }
+    where(id: folder_ids.flatten.uniq)                      
+  end
+  
+  def full_name
+    return self.name unless ancestors?
+    [ancestors.pluck(:name).flatten, self.name].join("/") 
+  end  
+end    

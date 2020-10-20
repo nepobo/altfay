@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201010133951) do
+ActiveRecord::Schema.define(version: 20201020120730) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -705,6 +705,28 @@ ActiveRecord::Schema.define(version: 20201010133951) do
     t.integer "document_category_id"
     t.index ["document_category_id"], name: "index_user_documents_on_document_category_id"
     t.index ["user_id"], name: "index_user_documents_on_user_id"
+  end
+
+  create_table "user_files", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "folder_id"
+    t.bigint "content_id", null: false
+    t.string "content_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["content_id", "content_type"], name: "index_user_files_on_content_id_and_content_type"
+    t.index ["folder_id"], name: "index_user_files_on_folder_id"
+    t.index ["user_id"], name: "index_user_files_on_user_id"
+  end
+
+  create_table "user_folders", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name"
+    t.string "ancestry"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ancestry"], name: "index_user_folders_on_ancestry"
+    t.index ["user_id"], name: "index_user_folders_on_user_id"
   end
 
   create_table "user_group_contents", force: :cascade do |t|

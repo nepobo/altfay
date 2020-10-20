@@ -35,6 +35,7 @@ class User < ApplicationRecord
            dependent: :destroy
   has_many :documents, class_name: "User::Document", dependent: :destroy
   has_many :videos, class_name: "User::Video", dependent: :destroy
+  has_many :files, class_name: "User::File", dependent: :destroy
   has_many :articles, class_name: "User::Article", dependent: :destroy
   has_many :pupil_subscriptions, class_name: "Subscription",
                                  foreign_key: :tutor_id,
@@ -49,6 +50,9 @@ class User < ApplicationRecord
                          foreign_key: :tutor_id,
                          dependent: :destroy
   has_many :incoming_invitations, class_name: "Invitation", dependent: :destroy
+  has_many :file_folders, 
+           class_name: "User::FileFolder", 
+           dependent: :destroy
   has_many :video_categories, 
            class_name: "User::VideoCategory", 
            dependent: :destroy
