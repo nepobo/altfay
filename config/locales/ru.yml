@@ -735,6 +735,10 @@ ru:
     destroy_error: Возникли ошибки при удалении категории
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
+  file:
+    files: Файлы
+    no_user_files: Файлы не найдены
+    destroy_confirm: Вы действительно хотите удалить этот файл? 
   document_category:
     document_categories: Категории
     add_new_category: Добавить категорию

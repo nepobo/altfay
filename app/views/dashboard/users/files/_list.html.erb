@@ -1,0 +1,35 @@
+<% if files.empty? %>
+  <div class="text-center h4 p-6 font-weight-normal">
+    <%= t("file.no_user_files") %> 
+  </div>
+<% else %>
+  <div class="row sortable" data-url="<%= sort_dashboard_files_path %>">
+    <br/>
+    <% files.each do |file| %>
+      <% if file.video? %>
+        <% video = file.content %>
+        <%= render "video", video: video do %>
+          <%= link_to edit_dashboard_video_path(video), class: "dropdown-item rename", data: { modal: true } do %>
+            <i data-feather="edit"></i> <%= t("edit") %>
+          <% end %>
+          <%= link_to dashboard_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
+            <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
+          <% end %>
+          <%= link_to dashboard_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+            <i data-feather="trash"></i> <%= t("destroy") %>
+          <% end %>
+        <% end %>
+      <% elsif file.document? %>
+        <% document = file.content %>
+        <%= render "document", document: document do %>
+          <%= link_to edit_dashboard_document_path(document), class: "dropdown-item rename", data: { modal: true } do %>
+            <i data-feather="edit"></i> <%= t("edit") %>
+          <% end %>
+          <%= link_to dashboard_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+            <i data-feather="trash"></i> <%= t("destroy") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>  
+  </div>    
+<% end %>

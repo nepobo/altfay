@@ -96,12 +96,20 @@ class User::Video < ApplicationRecord
   end   
   
   def image_url
+    return dev_image_url if Rails.env.development?
     [app_config.media_server_url, 
      "video_images/", 
      "#{self.user_id}/",
      self.file_uid,
      ".jpg?t=#{self.updated_at.to_i}"].join
   end
+  
+  def dev_image_url
+    [app_config.media_server_url, 
+     "videos/", 
+     self.file_uid, 
+     "/get_image"].join
+  end  
   
   def ready?
     status == "ready"

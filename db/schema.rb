@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201020120730) do
+ActiveRecord::Schema.define(version: 20201021114925) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -714,9 +714,19 @@ ActiveRecord::Schema.define(version: 20201020120730) do
     t.string "content_type", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "position", default: 0
     t.index ["content_id", "content_type"], name: "index_user_files_on_content_id_and_content_type"
     t.index ["folder_id"], name: "index_user_files_on_folder_id"
     t.index ["user_id"], name: "index_user_files_on_user_id"
+  end
+
+  create_table "user_folder_files", force: :cascade do |t|
+    t.bigint "file_id", null: false
+    t.bigint "folder_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["file_id"], name: "index_user_folder_files_on_file_id"
+    t.index ["folder_id"], name: "index_user_folder_files_on_folder_id"
   end
 
   create_table "user_folders", force: :cascade do |t|

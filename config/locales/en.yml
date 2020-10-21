@@ -728,6 +728,10 @@ en:
     destroy_error: Unable to delete category
     destroy_confirm_text: Are you sure?
     all_categories: All categories
+  file:
+    files: Files
+    no_user_files: There are no files
+    destroy_confirm: Are you sure?
   document_category:
     document_categories: Document categories
     add_new_category: Add new category

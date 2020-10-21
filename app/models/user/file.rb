@@ -2,12 +2,23 @@ class User::File < ApplicationRecord
   self.table_name = "user_files"
   
   belongs_to :owner, class_name: "User", foreign_key: :user_id
-  belongs_to :folder, class_name: "User::FileFolder", 
-                      foreign_key: :folder_id,
-                      required: false
   belongs_to :content, polymorphic: true
+  has_many :folder_files, class_name: "User::FolderFile", 
+                          foreign_key: :file_id, 
+                          dependent: :destroy
+  has_many :folders, through: :folder_files
   has_many :group_contents, as: :contentable, 
                             class_name: "User::Group::Content"
-  has_many :groups, through: :group_contents 
+  has_many :groups, through: :group_contents
+  
+  scope :ordered, -> { order(:position) }
+  
+  def video?
+    self.content_type == "User::Video"
+  end
+  
+  def document?
+    self.content_type == "User::Document"
+  end    
   
 end  
