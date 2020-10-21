@@ -88,6 +88,12 @@ Rails.application.routes.draw do
             patch :sort
           end  
         end
+        resources :files do 
+          collection do 
+            patch :sort
+          end
+        end  
+        resources :file_folders
         resources :video_categories
         resources :document_categories
         resources :pupil_videos, only: [:index, :show]
