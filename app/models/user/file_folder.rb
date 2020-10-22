@@ -10,7 +10,8 @@ class User::FileFolder < ApplicationRecord
                           dependent: :destroy
   has_many :files, through: :folder_files
   has_many :group_contents, as: :contentable, 
-                            class_name: "User::Group::Content"
+                            class_name: "User::Group::Content",
+                            dependent: :destroy
   has_many :groups, through: :group_contents 
   
   validates :name, presence: true

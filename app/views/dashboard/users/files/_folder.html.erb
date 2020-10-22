@@ -1,0 +1,30 @@
+<div class="col-sm-6 col-lg-4 col-xl-3">
+  <div class="media media-folder group-media-folder">
+    <i data-feather="folder"></i>
+    <div class="media-body">
+      <h6> 
+        <%= link_to folder.name, dashboard_folder_path(folder), class: "link-02" %>
+      </h6>
+      <span><%= t('file', count: folder.files.size) %></span>
+    </div>
+    <div class="dropdown-file">
+      <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <%= link_to edit_dashboard_folder_path(folder), class: "dropdown-item rename", data: { modal: true } do %>
+          <i data-feather="edit"></i> <%= t("edit") %>
+        <% end %>
+        <%= link_to dashboard_folder_path(folder), method: :delete, class: "dropdown-item delete", data: { confirm: t("folder.destroy_confirm") } do %>
+          <i data-feather="trash"></i> <%= t("destroy") %>
+        <% end %>
+        <!--
+        <a href="#modalViewDetails" data-toggle="modal" class="dropdown-item details"><i data-feather="info"></i>View Details</a>
+        <a href="#modalShare" data-toggle="modal" class="dropdown-item share"><i data-feather="share"></i>Share</a>
+        <a href="#modalCopy" data-toggle="modal" class="dropdown-item copy"><i data-feather="copy"></i>Copy to</a>
+        <a href="#modalMove" data-toggle="modal" class="dropdown-item move"><i data-feather="folder"></i>Move to</a>
+        <a href="#" class="dropdown-item rename"><i data-feather="edit"></i>Rename</a>
+        <a href="#" class="dropdown-item delete"><i data-feather="trash"></i>Delete</a>
+        -->
+      </div>
+    </div>
+  </div>
+</div>

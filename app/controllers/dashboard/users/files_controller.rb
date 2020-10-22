@@ -6,6 +6,7 @@ class Dashboard::Users::FilesController < DashboardController
   def index
     authorize User::File, :index?
     base_scope = current_user.files.includes(:owner)
+    base_folders_scope = current_user.file_folders.roots
     #base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
     #base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
     #@category = current_user.video_categories.find_by_id params[:video_category_id]
@@ -16,6 +17,7 @@ class Dashboard::Users::FilesController < DashboardController
     #  base_scope.ordered
     #else 
     @files = base_scope.ordered 
+    @folders = base_folders_scope.ordered
     #end  
   end
   

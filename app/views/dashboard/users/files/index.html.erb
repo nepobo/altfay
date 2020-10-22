@@ -26,22 +26,20 @@
 
 <% content_for :content_body do %>
   <div class="d-flex align-items-center justify-content-between mg-b-25">
-    <div class="mg-b-0"><%= t("file.files") %></div>
+    <h4 class="mg-b-15 mg-lg-b-25"><%= t("file.all_files") %></h4>
     <div class="d-flex">
       <%= link_to new_dashboard_file_path, class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
-        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
+        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("file.add_file") %></span>
       <% end %>
-      <!--
-      <%#= link_to dashboard_video_categories_path, class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
-        <i data-feather="list"></i> <span class="d-none d-sm-inline mg-l-5"><%#= t("video_category.video_categories") %></span>
-      <%# end %>
-      -->
+      <%= link_to new_dashboard_folder_path, class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
+        <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
+      <% end %>
     </div>
   </div>
   
   <div class="row">
     <div class="col-12" id="files">
-      <%= render "list", files: @files, folder: @folders %>
+      <%= render "list", files: @files, folders: @folders %>
     </div>
   </div>
 <% end %>

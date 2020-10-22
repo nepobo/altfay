@@ -47,7 +47,9 @@ ru:
       password_reset:
         phone: Номер телефона
       conversation:
-        name: Название     
+        name: Название
+      folder:
+        name: Название      
     label:
       document:
         title: Название
@@ -97,7 +99,9 @@ ru:
         description: Описание
         attachments: Вложения    
       conversation:
-        name: Название   
+        name: Название
+      folder:
+        name: Название     
   activemodel:
     attributes:
       registration:
@@ -165,7 +169,9 @@ ru:
         description: Описание
         attachments: Вложения     
       conversation:
-        name: Название    
+        name: Название
+      folder:
+        name: Название     
   views:
     pagination:
       first: "&laquo; First"
@@ -736,9 +742,28 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
     all_categories: Все категории
   file:
+    zero: нет файлов
+    one: 1 файл
+    few: "%{count} файлов"
+    many: "%{count} файлов"
+    other: "%{count} файлов"
+    all_files: Все файлы
     files: Файлы
     no_user_files: Файлы не найдены
-    destroy_confirm: Вы действительно хотите удалить этот файл? 
+    destroy_confirm: Вы действительно хотите удалить этот файл?
+    add_file: Добавить файл
+  folder:
+    folders: Папки
+    new: Новая папка
+    edit: Переименовать папку
+    add_folder: Добавить папку
+    created: Пака успешно добавлена
+    not_created: Возникли ошибки при создании папка
+    updated: Папка успешно изменена
+    not_updated: Папка не может быть изменена
+    destroyed: Папка успешно удалена
+    not_destroyed: Возникли ошибки при удалении папки
+    destroy_confirm: Вы действительно хотите удалить эту папку и все вложенные папки и файлы?
   document_category:
     document_categories: Категории
     add_new_category: Добавить категорию
