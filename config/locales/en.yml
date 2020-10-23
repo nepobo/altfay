@@ -316,6 +316,7 @@ en:
     edit: Edit
     delete: Delete
     search: Search
+    add_files: Upload Files
     room:
       mailer:
         subject: 'has invited you to view a recording.'

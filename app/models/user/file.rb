@@ -13,6 +13,10 @@ class User::File < ApplicationRecord
   
   scope :ordered, -> { order(:position) }
   
+  def self.roots
+    left_joins(:folder_files).where(user_folder_files: {id: nil})
+  end  
+  
   def video?
     self.content_type == "User::Video"
   end

@@ -322,6 +322,7 @@ ru:
     edit: Изменить
     delete: Удалить
     search: Поиск
+    add_files: Добавить файлы
     room:
       mailer:
         subject: 'has invited you to view a recording.'

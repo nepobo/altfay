@@ -295,6 +295,7 @@ Rails.application.routes.draw do
          end 
        end
        resources :notifications
+       resources :files, only: [:index, :create]
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages

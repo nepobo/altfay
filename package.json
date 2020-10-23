@@ -3,6 +3,7 @@
     "@babel/preset-react": "^7.8.3",
     "@rails/webpacker": "4.2.2",
     "@uppy/core": "^1.13.2",
+    "@uppy/locales": "^1.16.8",
     "@uppy/react": "^1.10.8",
     "@uppy/tus": "^1.7.7",
     "actioncable": "^5.2.4-3",
