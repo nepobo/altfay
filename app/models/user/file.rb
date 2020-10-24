@@ -13,6 +13,16 @@ class User::File < ApplicationRecord
   
   scope :ordered, -> { order(:position) }
   
+  def self.with_title(title)
+    return none unless title
+    joins("LEFT OUTER JOIN user_videos ON user_videos.id = user_files.content_id
+           AND user_files.content_type = 'User::Video'
+           LEFT OUTER JOIN user_documents ON user_documents.id = user_files.content_id
+           AND user_files.content_type = 'User::Document'")
+    .where("user_videos.title ILIKE ? OR user_documents.title ILIKE ?",
+          "%#{title}%", "%#{title}%")       
+  end  
+  
   def self.roots
     left_joins(:folder_files).where(user_folder_files: {id: nil})
   end  

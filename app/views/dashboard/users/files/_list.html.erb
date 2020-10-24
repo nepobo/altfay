@@ -5,7 +5,7 @@
 <% else %>
   <% if folders.any? %>
     <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("folder.folders") %></label>
-    <div class="row">
+    <div class="row sortable" data-url="<%= sort_dashboard_folders_path %>">
       <% folders.each do |folder| %>
         <%= render "dashboard/users/files/folder", folder: folder %>
       <% end %>

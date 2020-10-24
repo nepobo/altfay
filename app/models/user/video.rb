@@ -27,10 +27,9 @@ class User::Video < ApplicationRecord
   validate :file_presence
   
   scope :ordered, -> { order(:position, :title) }
-  scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
+  scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
   scope :find_by_category, -> (category_id) { where(video_category_id: category_id) }
-  scope :find_by_access_level, -> (access_level) { where(access_level: access_level) } 
   scope :free, -> { where(access_level: 0) }
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              

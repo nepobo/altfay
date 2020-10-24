@@ -88,7 +88,7 @@ Rails.application.routes.draw do
             patch :sort
           end  
         end
-        resources :files do 
+        resources :files, only: [:index, :destroy] do 
           collection do 
             patch :sort
           end

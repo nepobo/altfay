@@ -5,62 +5,19 @@ class Dashboard::Users::FilesController < DashboardController
   
   def index
     authorize User::File, :index?
-    base_scope = current_user.files.roots.includes(:owner)
-    base_folders_scope = current_user.file_folders.roots
-    #base_scope = base_scope.find_by_category(params[:video_category_id]) if params[:video_category_id].present?
-    #base_scope = base_scope.find_by_time_stamp_title(params[:search]) if params[:search].present?
-    #@category = current_user.video_categories.find_by_id params[:video_category_id]
-    #@categories = current_user.video_categories
-    #per_page = params[:per_page].present? ? params[:per_page].to_i : 12
-    #@search = params[:search]
-    #@videos = if params[:video_category_id].present? 
-    #  base_scope.ordered
-    #else 
+    base_scope = current_user.files.includes(:owner)
+    base_folders_scope = current_user.file_folders
+    search = params[:search]
+    if search && !search.empty?
+      base_scope = base_scope.with_title(search)
+      base_folders_scope = base_folders_scope.with_name(search)
+    else
+      base_scope = base_scope.roots
+      base_folders_scope = base_folders_scope.roots
+    end   
     @files = base_scope.ordered 
     @folders = base_folders_scope.ordered
   end
-  
-  def show
-  end  
-  
-  def new
-    #@file = current_user.videos.new
-    #@file_size_limit = current_user.profile.video_size_limit
-    #authorize @video
-    #session[:video_category_id] = params[:video_category_id]
-    #respond_modal_with @video
-  end
-  
-  def edit
-    #session[:video_category_id] = params[:video_category_id]
-    #respond_modal_with @video
-  end
-  
-  def create
-    #@video = current_user.videos.new(video_params)
-    #@file_size_limit = current_user.profile.video_size_limit
-    #authorize @video
-    #if @video.save
-    #  flash[:success] = I18n.t("video.create_video_success")
-    #else
-    #  flash[:alert] = I18n.t("video.create_video_error")
-    #end
-    #if request.referer && request.referer.include?("dashboard/videos")
-    #  respond_modal_with @video, location: dashboard_videos_path(video_category_id: session[:video_category_id])
-    #  session.delete(:video_category_id)
-    #  return
-    #end 
-  end
-  
-  def update
-    #authorize @video
-    #if @video.update_attributes(video_params)
-    #  flash[:success] = I18n.t("video.update_video_success")
-    #else
-    #  flash[:alert] = I18n.t("video.update_video_error")
-    #end
-    #respond_modal_with @video, location: dashboard_videos_path(video_category_id: session[:video_category_id])
-  end  
   
   def destroy
     authorize @file
@@ -84,7 +41,6 @@ class Dashboard::Users::FilesController < DashboardController
   
     def find_file
       @file = current_user.files.find params[:id]
-      #@file_size_limit = current_user.profile.video_size_limit
     end  
 
     def file_params

@@ -4,12 +4,14 @@ $(document).on('turbolinks:load', function(){
   
   var search_input = $('[data-target~="search"]');
   
-  search_input.on("input", function(){ 
+  function search(element) { 
     //keyup 
     // Retrieve the current search query
-    var search_query = $(this).find(".form-control").val();
-    var url = $(this).data("url") || window.location.pathname;
-
+    var search_query = $(element).find(".form-control").val();
+    var url = $(element).data("url") || window.location.pathname;
+    
+    $('[data-content~="searchable"]').html("<div class='row'><div class='col-12 text-center'><div class='spinner-border text-primary' role='status'><span class='sr-only'>Loading...</span></div></div></div>");
+    
     $.ajax({
       url: url,
       type: 'GET',
@@ -19,5 +21,9 @@ $(document).on('turbolinks:load', function(){
         'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
       }
     })
-  });
+  };
+  
+  search_input.on("input", $.debounce(500, function(){
+    search(this)
+  }));
 });

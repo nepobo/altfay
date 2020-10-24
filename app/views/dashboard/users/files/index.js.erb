@@ -1,1 +1,3 @@
-$("#files").html("<%= j render(partial: 'list', locals: {files: @files, folder: @folders}) %>");
+$("#files").html("<%= j render(partial: 'list', locals: {files: @files, folders: @folders}) %>");
+
+feather.replace();

@@ -16,7 +16,12 @@ class User::FileFolder < ApplicationRecord
   
   validates :name, presence: true
   
-  scope :ordered, -> { order(:name) }
+  scope :ordered, -> { order(:position, :name) }
+  
+  def self.with_name(folder_name)
+    return none unless folder_name
+    where("name ILIKE ?", "%#{folder_name}%")
+  end
   
   def self.accessible_for(user, tutor_id=nil)
     groups_list = if tutor_id.present? 

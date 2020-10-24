@@ -7,8 +7,15 @@ class Dashboard::Users::FoldersController < DashboardController
   end
   
   def show
-    @files = @folder.files.ordered
-    @folders = @folder.children.ordered
+    base_scope = @folder.files
+    base_folders_scope = @folder.children
+    search = params[:search]
+    if search && !search.empty?
+      base_scope = base_scope.with_title(search)
+      base_folders_scope = base_folders_scope.with_name(search)
+    end
+    @files = base_scope.ordered
+    @folders = base_folders_scope.ordered
   end  
   
   def new
@@ -16,7 +23,6 @@ class Dashboard::Users::FoldersController < DashboardController
     @parent_folder = current_user
                      .file_folders
                      .find_by_id(params[:parent_id]) if params.key?(:parent_id)
-    #authorize @video
     respond_modal_with @folder
   end
   
@@ -26,7 +32,6 @@ class Dashboard::Users::FoldersController < DashboardController
   
   def create
     @folder = current_user.file_folders.new(folder_params)
-    #authorize @video
     if @folder.save
       flash[:success] = I18n.t("folder.created")
     else
@@ -36,7 +41,6 @@ class Dashboard::Users::FoldersController < DashboardController
   end
   
   def update
-    #authorize @video
     if @folder.update_attributes(folder_params)
       flash[:success] = I18n.t("folder.updated")
     else
@@ -46,7 +50,6 @@ class Dashboard::Users::FoldersController < DashboardController
   end  
   
   def destroy
-    #authorize @folder
     if @folder.destroy
       flash[:success] = I18n.t("folder.destroyed")
     else
