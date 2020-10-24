@@ -116,6 +116,8 @@ class User < ApplicationRecord
   has_secure_password(validations: false)
   
   alias_method :user_videos, :videos
+  
+  delegate :file_storage_limit, to: :profile, allow_nil: true
 
   class << self
     def find_by_phone_number(phone_number)
@@ -437,7 +439,11 @@ class User < ApplicationRecord
   
   def offline!
     update_attributes(online: false)
-  end  
+  end
+  
+  def used_storage_space
+    videos.sum(:file_size) + documents.sum(:file_size)     
+  end
    
   private
 

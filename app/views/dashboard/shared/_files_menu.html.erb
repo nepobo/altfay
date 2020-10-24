@@ -31,3 +31,24 @@
     <% end %>
   <% end %>  
 </nav>
+
+<div>
+  <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-20 mg-b-15"><%= t("file.storage_status") %></label>
+
+  <div class="media align-items-start">
+    <i data-feather="database" class="wd-30 ht-30"></i>
+    <div class="media-body mg-l-10">
+      <div class="tx-12 mg-b-4">
+        <%= t("file.used_space", 
+            used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
+            limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
+            )
+        %>
+      </div>
+      <div class="progress ht-3 mg-b-20">
+        <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+  </div>
+  <!-- <p class="tx-12">Get 2TB (2,000GB) of storage now and get 40% off. Offers ends soon. <a href="">Learn more</a></p> -->
+</div>

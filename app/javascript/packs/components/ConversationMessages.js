@@ -123,7 +123,7 @@ class ConversationMessages extends Component {
                     { attachment.is_video && 
                       <div className="card">
                         <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } data-modal="true" >
-                          <img src={ attachment.image_url } className="card-img-top" alt={ attachment.name } />
+                          <img src={ attachment.image_url } className="card-img-top" alt={ attachment.name} />
                         </a>
                         <div className="card-body">
                           <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } className="card-link" data-modal="true" >
@@ -134,17 +134,10 @@ class ConversationMessages extends Component {
                     }
                     { !attachment.is_video && 
                       <div className="row no-gutters">
-                        <div className="col-md-3 col-4">
+                        <div className="col-12">
                           <a href={ attachment.url } target="_blank">
-                            <img src={ attachment.image_url } className="card-img" alt={ attachment.name } />
+                            <i class={attachment.icon + " " + attachment.icon_color}></i> { attachment.name }
                           </a>
-                        </div>
-                        <div className="col-md-9 col-8">
-                          <div className="card-body">
-                            <a href={ attachment.url } className="card-link" target="_blank">
-                              { attachment.name }
-                            </a>
-                          </div>
                         </div>
                       </div>
                     }

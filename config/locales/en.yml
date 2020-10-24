@@ -746,6 +746,8 @@ en:
     no_user_files: There are no files
     destroy_confirm: Are you sure?
     add_file: Add file
+    storage_status: Storage status
+    used_space: "%{used} used of %{limit}"
   folder:
     folders: Folders
     new: New folder

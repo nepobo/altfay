@@ -1,8 +1,8 @@
 <div class="col-6 col-sm-4 col-md-3 col-lg-3 file-document" id="document_<%= document.id %>">
   <div class="card card-file">
-    <div class="card-file-thumb tx-danger" >
+    <div class="card-file-thumb <%= FileTypeIcon.color(document.file_type) %>" >
       <%= link_to document.url, target: "_blank"  do %>
-        <%= image_tag(FileTypeIcon.for_file_type(document.file_type), width: "40px") %>
+        <i class="<%= FileTypeIcon.for_file_type(document.file_type) %>"></i>
       <% end %>
     </div>
     <div class="card-body">

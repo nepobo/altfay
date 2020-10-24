@@ -64,11 +64,7 @@ class User::Document < ApplicationRecord
     return attachment.url if attachment.present?
     [app_config.media_server_url, "documents/", self.file_uid, "?t=#{self.title_with_extension}"].join
   end
-  
-  def image_url
-    ActionController::Base.helpers.asset_url FileTypeIcon.for_file_type(self.file_type) 
-  end  
-    
+      
   def ready?
     status == "ready"
   end
@@ -90,7 +86,11 @@ class User::Document < ApplicationRecord
   
   def title_with_extension
     [self.title, file_extension].join
-  end      
+  end
+  
+  def image_url
+    ""
+  end  
   
   private 
   

@@ -32,5 +32,10 @@ module UsersHelper
                     )  
       end           
     end
-  end    
+  end 
+  
+  def percentage_of_used_space_storage(user:)
+    used_space_in_gib = user.used_storage_space.to_f / 1000000000 
+    (used_space_in_gib / user.file_storage_limit * 100).round(0) 
+  end     
 end

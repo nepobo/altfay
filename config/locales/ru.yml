@@ -753,6 +753,8 @@ ru:
     no_user_files: Файлы не найдены
     destroy_confirm: Вы действительно хотите удалить этот файл?
     add_file: Добавить файл
+    storage_status: Доступное место
+    used_space: "%{used} использовано из %{limit}"
   folder:
     folders: Папки
     new: Новая папка

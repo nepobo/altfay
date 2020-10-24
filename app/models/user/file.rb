@@ -21,8 +21,8 @@ class User::File < ApplicationRecord
            AND user_files.content_type = 'User::Document'")
     .where("user_videos.title ILIKE ? OR user_documents.title ILIKE ?",
           "%#{title}%", "%#{title}%")       
-  end  
-  
+  end
+    
   def self.roots
     left_joins(:folder_files).where(user_folder_files: {id: nil})
   end  

@@ -311,11 +311,10 @@ form {
     width: 250px;
   }
   .document-attachment {
-    text-align: center;
-    .card-body {
-      text-align: left;
+    text-align: left;
+    i {
+      font-size: 24px;
     }
-    width: 250px;
   }
   p {
     margin-bottom: 5px;
@@ -339,6 +338,12 @@ form {
     height: auto;
     max-height: 200px;
     overflow-y: auto;
+  }
+}
+
+.card-file-thumb {
+  a {
+    color: inherit;
   }
 }
 
