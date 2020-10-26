@@ -341,7 +341,8 @@ en:
         groups_list: Groups list
         add_file: Add File
         send: Send
-        write_message: Write message  
+        write_message: Write message
+        attachment_deleted: attachment is deleted 
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.

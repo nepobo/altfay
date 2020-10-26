@@ -19,13 +19,13 @@
   </div><!-- col -->
 </div>
 
-<% if homework.attachments.any? %>
+<% if homework.attachments.not_deleted.any? %>
   <div class="row mt-3">
     <div class="col-sm mg-sm-t-0">
       <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.attachments") %></label>
     </div>
   </div>
   <div class="row mt-2">
-    <%= render "attachments", homework: homework, attachments: homework.attachments %>
+    <%= render "attachments", homework: homework, attachments: homework.attachments.not_deleted %>
   </div>
 <% end %>
