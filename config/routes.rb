@@ -295,12 +295,17 @@ Rails.application.routes.draw do
          end 
        end
        resources :notifications
-       resources :files, only: [:index, :create]
+       resources :files, only: [:index, :create] do 
+         post :destroy_file, on: :collection
+       end 
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages
          end 
        end
+       resources :settings do
+         get :get_storage_limit, on: :collection
+       end 
      end
   end
   

@@ -4,6 +4,7 @@ import Uppy from '@uppy/core'
 import Russian from '@uppy/locales/lib/ru_RU'
 import Tus from '@uppy/tus'
 import { DashboardModal } from '@uppy/react'
+import { toastrNotification } from './../helpers/Toastr'
 
 import '@uppy/core/dist/style.css'
 import '@uppy/dashboard/dist/style.css'
@@ -14,7 +15,10 @@ class FileUploader extends React.Component {
 
     this.state = {
       modalOpen: false,
-      uploadedFiles: 0
+      uploadedFiles: 0,
+      storageLimit: 0,
+      usedSpace: 0,
+      isReady: false
     }
     
     const locale = this.props.currentLocale == "ru" ? Russian : 'en_EN'
@@ -35,10 +39,32 @@ class FileUploader extends React.Component {
         fileData.folder_id = this.props.folderId
       }
       this.createFile(fileData)
+      const newUsedSpace = this.state.usedSpace + file.size
+      this.setState(Object.assign({}, this.state, { usedSpace: newUsedSpace }))
+    })
+    
+    this.uppy.on('file-added', (file) => {
+      console.log("file added")
+      const afterUploadUsedSpace = this.state.usedSpace + file.size
+      if (afterUploadUsedSpace > this.state.storageLimit) {
+        console.log("paused because of limit")
+        //this.uppy.pauseResume(file.id)
+        this.uppy.removeFile(file.id)
+        toastr.error(window.t('file.storage_limit_is_exceeded'))
+      }
+    })
+    
+    this.uppy.on('file-removed', (file, reason) => {
+      console.log('Removed file', file)
+      client.deleteFile(file.uploadURL)
     })
 
     this.handleOpen = this.handleOpen.bind(this)
     this.handleClose = this.handleClose.bind(this)
+  }
+  
+  componentDidMount() {
+    this.getUserFileStorageLimit()
   }
 
   componentWillUnmount () {
@@ -46,9 +72,12 @@ class FileUploader extends React.Component {
   }
 
   handleOpen () {
-    this.setState({
-      modalOpen: true
-    })
+    console.log(this.state.usedSpace, this.state.storageLimit)
+    if (this.state.usedSpace < this.state.storageLimit) {
+      this.setState({ modalOpen: true })  
+    } else {
+      toastr.error(window.t('file.storage_limit_is_exceeded'))
+    }
   }
 
   handleClose () {
@@ -59,19 +88,26 @@ class FileUploader extends React.Component {
     })
   }
   
+  getUserFileStorageLimit() {
+    client.getTutorFileStorageLimit() 
+    .then((response) => {
+      this.setState({ storageLimit: response.limit, 
+                      usedSpace: response.used_space,
+                      isReady: true })
+    })
+  }
+  
   createFile(fileData) {
-    console.log("create file request")
     client.createFile(fileData)
     .then((response) => {
       this.setState({ uploadedFiles: this.state.uploadedFiles + 1 })
-      console.log(response)
     })
   }
 
   render () {
     return (
       <div>
-        <button className="btn btn-sm btn-white d-flex align-items-center mg-r-5" onClick={this.handleOpen}>
+        <button className="btn btn-sm btn-white d-flex align-items-center mg-r-5" onClick={this.handleOpen} disabled={!this.state.isReady}>
           <i data-feather="plus"></i> <span className="d-none d-sm-inline mg-l-5">{ window.t("add_files") }</span>
         </button>
         <DashboardModal
@@ -81,6 +117,8 @@ class FileUploader extends React.Component {
           onRequestClose={this.handleClose}
           target={"body"}
           proudlyDisplayPoweredByUppy={false}
+          showLinkToFileUploadResult={false}
+          showRemoveButtonAfterComplete={true}
         />
       </div>
     );

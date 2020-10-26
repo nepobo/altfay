@@ -1,6 +1,11 @@
 class User::File < ApplicationRecord
   self.table_name = "user_files"
   
+  JOIN_SQL = "LEFT OUTER JOIN user_videos ON user_videos.id = user_files.content_id
+              AND user_files.content_type = 'User::Video'
+              LEFT OUTER JOIN user_documents ON user_documents.id = user_files.content_id
+              AND user_files.content_type = 'User::Document'"
+  
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   belongs_to :content, polymorphic: true
   has_many :folder_files, class_name: "User::FolderFile", 
@@ -11,17 +16,22 @@ class User::File < ApplicationRecord
                             class_name: "User::Group::Content"
   has_many :groups, through: :group_contents
   
+  before_destroy :destroy_file_content
+  
   scope :ordered, -> { order(:position) }
   
   def self.with_title(title)
     return none unless title
-    joins("LEFT OUTER JOIN user_videos ON user_videos.id = user_files.content_id
-           AND user_files.content_type = 'User::Video'
-           LEFT OUTER JOIN user_documents ON user_documents.id = user_files.content_id
-           AND user_files.content_type = 'User::Document'")
+    joins(JOIN_SQL)
     .where("user_videos.title ILIKE ? OR user_documents.title ILIKE ?",
           "%#{title}%", "%#{title}%")       
   end
+  
+  def self.with_file_url(url)
+    return nil unless url
+    joins(JOIN_SQL)
+    .where("user_videos.file_url = ? OR user_documents.file_url = ?", url, url) 
+  end  
     
   def self.roots
     left_joins(:folder_files).where(user_folder_files: {id: nil})
@@ -33,6 +43,12 @@ class User::File < ApplicationRecord
   
   def document?
     self.content_type == "User::Document"
-  end    
+  end
+  
+  private 
+  
+  def destroy_file_content
+    content.destroy
+  end  
   
 end  

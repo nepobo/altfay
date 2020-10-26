@@ -10,6 +10,12 @@ class Api::V1::FilesController < Api::V1::ApiBaseController
     render json: { success: create_file.present? }
   end
   
+  def destroy_file
+    file = User::File.with_file_url(params[:file_url]).first
+    file.destroy if file
+    head :ok
+  end  
+  
   private
   
   def file_params

@@ -441,8 +441,14 @@ class User < ApplicationRecord
     update_attributes(online: false)
   end
   
+  def file_storage_limit_in_bytes
+    file_storage_limit * 1024 * 1024 * 1024
+  end  
+  
   def used_storage_space
-    videos.sum(:file_size) + documents.sum(:file_size)     
+    used_space = videos.sum(:file_size) + documents.sum(:file_size) 
+    return file_storage_limit_in_bytes if used_space > file_storage_limit_in_bytes
+    used_space    
   end
    
   private

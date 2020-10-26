@@ -26,8 +26,24 @@ class Client {
       });            
   }
   
+  getTutorFileStorageLimit() {
+    return this.callApi("/api/v1/settings/get_storage_limit.json")
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
   createFile(fileData) {
     return this.callApi('/api/v1/files.json', {}, 'POST', {file: fileData})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  deleteFile(fileUrl) {
+    return this.callApi('/api/v1/files/destroy_file.json', {}, 'POST', {file_url: fileUrl})
       .catch((error) => {
         client.handleApiError(error);
         return {};

@@ -348,7 +348,9 @@ en:
         groups_list: Groups list
         add_file: Add File
         send: Send
-        write_message: Write message  
+        write_message: Write message
+    file:
+      storage_limit_is_exceeded: File storage limit is exceeded     
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -748,6 +750,7 @@ en:
     add_file: Add file
     storage_status: Storage status
     used_space: "%{used} used of %{limit}"
+    destroyed: File was successfully destroyed
   folder:
     folders: Folders
     new: New folder
