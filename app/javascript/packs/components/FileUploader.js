@@ -44,11 +44,8 @@ class FileUploader extends React.Component {
     })
     
     this.uppy.on('file-added', (file) => {
-      console.log("file added")
       const afterUploadUsedSpace = this.state.usedSpace + file.size
       if (afterUploadUsedSpace > this.state.storageLimit) {
-        console.log("paused because of limit")
-        //this.uppy.pauseResume(file.id)
         this.uppy.removeFile(file.id)
         toastr.error(window.t('file.storage_limit_is_exceeded'))
       }
@@ -56,7 +53,9 @@ class FileUploader extends React.Component {
     
     this.uppy.on('file-removed', (file, reason) => {
       console.log('Removed file', file)
-      client.deleteFile(file.uploadURL)
+      if (file.uploadURL) {
+        client.deleteFile(file.uploadURL)  
+      }
     })
 
     this.handleOpen = this.handleOpen.bind(this)
@@ -91,8 +90,8 @@ class FileUploader extends React.Component {
   getUserFileStorageLimit() {
     client.getTutorFileStorageLimit() 
     .then((response) => {
-      this.setState({ storageLimit: response.limit, 
-                      usedSpace: response.used_space,
+      this.setState({ storageLimit: parseFloat(response.limit), 
+                      usedSpace: parseFloat(response.used_space),
                       isReady: true })
     })
   }

@@ -15,7 +15,7 @@
       <h6><%= link_to video.title, dashboard_video_path(video), class: "link-02", data: { modal: true } %></h6>
     </div>
     <div class="card-footer"><span class="d-none d-sm-inline">
-      <%#= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>
+      <%= Filesize.from([video.file_size, "B"].join(" ")).pretty if video.file_size %>
     </div>
   </div>
 </div>

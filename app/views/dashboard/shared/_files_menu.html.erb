@@ -1,54 +1,37 @@
-<% if current_user.tutor?  %>
-  <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("my_files") %></label>
-  <nav class="nav nav-sidebar tx-13">
-    <%= active_link_to dashboard_files_path, class: "nav-link" do %>
-      <i data-feather="file"></i> <span><%= t("file.files") %></span>
-    <% end %>
-    <%= active_link_to dashboard_videos_path, class: "nav-link" do %>
-      <i data-feather="film"></i> <span><%= t("video.videos") %></span>
-    <% end %>
-    <%= active_link_to dashboard_documents_path, class: "nav-link" do %>
-      <i data-feather="file"></i> <span><%= t("document.documents") %></span>
-    <% end %>
-    <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
-      <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
-    <% end %>
-  </nav>
-  <br/>
-<% end %>  
-
-<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("shared_files") %></label>
 <nav class="nav nav-sidebar tx-13">
-  <%= active_link_to dashboard_pupil_videos_path, class: "nav-link" do %>
-    <i data-feather="film"></i> <span><%= t("video.videos") %></span>
-  <% end %>
-  <%= active_link_to dashboard_pupil_documents_path, class: "nav-link" do %>
-    <i data-feather="file"></i> <span><%= t("document.documents") %></span>
-  <% end %>
-  <% unless current_user.tutor? %>
-    <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
-      <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
+  <% if current_user.tutor?  %>
+    <%= active_link_to dashboard_files_path, class: "nav-link", active: [['dashboard/users/files', 'dashboard/users/folders'], []] do %>
+      <i data-feather="folder"></i> <span><%= t("my_files") %></span>
     <% end %>
-  <% end %>  
+  <% end %>
+  <%= active_link_to dashboard_shared_files_path, class: "nav-link", active: [['dashboard/users/shared_files', 'dashboard/users/folders'], []] do %>
+    <i data-feather="file"></i> <span><%= t("shared_files") %></span>
+  <% end %>
+  <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
+    <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
+  <% end %>
 </nav>
+<br/>
 
-<div>
-  <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-20 mg-b-15"><%= t("file.storage_status") %></label>
+<% if current_user.tutor? %>
+  <div>
+    <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-20 mg-b-15"><%= t("file.storage_status") %></label>
 
-  <div class="media align-items-start">
-    <i data-feather="database" class="wd-30 ht-30"></i>
-    <div class="media-body mg-l-10">
-      <div class="tx-12 mg-b-4">
-        <%= t("file.used_space", 
-            used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
-            limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
-            )
-        %>
-      </div>
-      <div class="progress ht-3 mg-b-20">
-        <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="media align-items-start">
+      <i data-feather="database" class="wd-30 ht-30"></i>
+      <div class="media-body mg-l-10">
+        <div class="tx-12 mg-b-4">
+          <%= t("file.used_space", 
+              used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
+              limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
+              )
+          %>
+        </div>
+        <div class="progress ht-3 mg-b-20">
+          <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
       </div>
     </div>
+    <!-- <p class="tx-12">Get 2TB (2,000GB) of storage now and get 40% off. Offers ends soon. <a href="">Learn more</a></p> -->
   </div>
-  <!-- <p class="tx-12">Get 2TB (2,000GB) of storage now and get 40% off. Offers ends soon. <a href="">Learn more</a></p> -->
-</div>
+<% end %>

@@ -93,6 +93,7 @@ Rails.application.routes.draw do
             patch :sort
           end
         end
+        resources :shared_files, only: :index
         resources :folders do 
           collection do 
             patch :sort

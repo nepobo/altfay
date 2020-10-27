@@ -11,7 +11,7 @@ class Api::V1::FilesController < Api::V1::ApiBaseController
   end
   
   def destroy_file
-    file = User::File.with_file_url(params[:file_url]).first
+    file = User::File.with_file_url(params[:file_url])&.first
     file.destroy if file
     head :ok
   end  
