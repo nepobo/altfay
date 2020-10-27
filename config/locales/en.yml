@@ -584,6 +584,8 @@ en:
   change: Change
   show_by: Show by
   unsubscribe: Unsubscribe
+  copy: Copy to
+  move: Move to
   time_zone: Time zone
   verify:
     accept: Verify
@@ -751,6 +753,14 @@ en:
     storage_status: Storage status
     used_space: "%{used} used of %{limit}"
     destroyed: File was successfully destroyed
+    copy_file: Copy file to
+    copy_file_hint: Choose the folders to copy file in
+    copied: File was successfully copied
+    not_copied: Unable to copy the file
+    move_file: Move file to
+    move_file_hint: Choose the folder to move file in
+    moved: File was successfully moved
+    not_moved: Unable to move the file
   folder:
     folders: Folders
     new: New folder

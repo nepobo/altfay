@@ -45,6 +45,19 @@ class User::File < ApplicationRecord
     self.content_type == "User::Document"
   end
   
+  def copy_to(f_ids)
+    return false unless f_ids
+    folders_to_copy = owner.file_folders.where(id: f_ids)
+    return false unless folders_to_copy.any?
+    self.folders << folders_to_copy
+  end
+  
+  def move(from_folder:, to_folder:)
+    return false unless to_folder
+    self.folders.delete(owner.file_folders.find(from_folder)) if from_folder
+    self.folders << owner.file_folders.find(to_folder)
+  end  
+  
   private 
   
   def destroy_file_content

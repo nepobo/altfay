@@ -366,6 +366,11 @@ form {
   }
 }
 
+#modalFoldersList {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

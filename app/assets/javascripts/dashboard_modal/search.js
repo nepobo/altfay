@@ -1,15 +1,12 @@
 var controller = $("body").data('controller');
 var action = $("body").data('action');
 
-if (controller == "dashboard/users/conversations" && action == "show") {
+if (controller == "dashboard/users/conversations" && action == "show" || 
+    controller == "dashboard/users/files" || 
+    controller == "dashboard/users/folders" ) {
   var search_input = $("input[name='search']");
   var modal = $('#mainModal');
   
-  //$(modal).on('shown.bs.modal', function () {
-  //  search_input.val("");
-  //  search_input.trigger("keyup");
-  //});
-
   search_input.bind("keyup", function(){
 
     var search_query = search_input.val();

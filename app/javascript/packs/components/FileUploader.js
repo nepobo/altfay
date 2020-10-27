@@ -117,7 +117,7 @@ class FileUploader extends React.Component {
           target={"body"}
           proudlyDisplayPoweredByUppy={false}
           showLinkToFileUploadResult={false}
-          showRemoveButtonAfterComplete={true}
+          showRemoveButtonAfterComplete={false}
         />
       </div>
     );

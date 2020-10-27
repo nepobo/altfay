@@ -92,6 +92,12 @@ Rails.application.routes.draw do
           collection do 
             patch :sort
           end
+          member do 
+            get :show_copy_dialog
+            post :copy
+            get :show_move_dialog
+            post :move
+          end  
         end
         resources :shared_files, only: :index
         resources :folders do 

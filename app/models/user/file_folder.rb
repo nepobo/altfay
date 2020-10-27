@@ -17,6 +17,7 @@ class User::FileFolder < ApplicationRecord
   validates :name, presence: true
   
   scope :ordered, -> { order(:position, :name) }
+  scope :ordered_by_name, -> { order(:name) }
   
   def self.with_name(folder_name)
     return none unless folder_name
