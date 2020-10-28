@@ -81,8 +81,8 @@ Rails.application.routes.draw do
         post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
         get '/school_schedule', to: 'schedule_items#school_schedule', as: :school_schedule
         
-        resources :documents
-        resources :videos do 
+        resources :documents, only: [:index, :edit, :update]
+        resources :videos, only: [:index, :show, :edit, :update] do 
           resources :time_stamps
           collection do 
             patch :sort
@@ -97,6 +97,7 @@ Rails.application.routes.draw do
             post :copy
             get :show_move_dialog
             post :move
+            get :details
           end  
         end
         resources :shared_files, only: :index

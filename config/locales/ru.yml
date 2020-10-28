@@ -590,10 +590,12 @@ ru:
   refuse: Отклонить
   change: Изменить
   show_by: Показать по
+  view_details: Детали
   unsubscribe: Удалить подписку
   time_zone: Часовой пояс
   copy: Копировать
   move: Переместить
+  close: Закрыть
   verify:
     accept: Подтвердить
     activated: Профиль подтвержден!
@@ -752,6 +754,12 @@ ru:
     few: "%{count} файлов"
     many: "%{count} файлов"
     other: "%{count} файлов"
+    filename: Имя файла
+    description: Описание
+    filetype: Тип файла
+    filesize: Размер
+    created: Добавлен
+    folders: Папки
     all_files: Все файлы
     files: Файлы
     no_user_files: Файлы не найдены
@@ -760,6 +768,8 @@ ru:
     storage_status: Доступное место
     used_space: "%{used} использовано из %{limit}"
     destroyed: Файл был успешно удален
+    updated: Файл был успешно изменен
+    not_updated: При изменении файла произошла ошибка
     copy_file: Копировать файл
     copy_file_hint: Выберите папки для копирования файла
     copied: Файл успешно скопирован

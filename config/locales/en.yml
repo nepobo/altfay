@@ -583,9 +583,11 @@ en:
   refuse: Refuse
   change: Change
   show_by: Show by
+  view_details: View details
   unsubscribe: Unsubscribe
   copy: Copy to
   move: Move to
+  close: Close
   time_zone: Time zone
   verify:
     accept: Verify
@@ -745,6 +747,12 @@ en:
     few: "%{count} files"
     many: "%{count} files"
     other: "%{count} files"
+    filename: Filename
+    description: Description
+    filetype: File type
+    filesize: File size
+    created: Created
+    folders: Folders
     all_files: All files
     files: Files
     no_user_files: There are no files
@@ -753,6 +761,8 @@ en:
     storage_status: Storage status
     used_space: "%{used} used of %{limit}"
     destroyed: File was successfully destroyed
+    updated: File was successfully updated
+    not_updated: Unable to update the file
     copy_file: Copy file to
     copy_file_hint: Choose the folders to copy file in
     copied: File was successfully copied

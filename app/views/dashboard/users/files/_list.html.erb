@@ -20,6 +20,9 @@
         <% if file.video? %>
           <% video = file.content %>
           <%= render "dashboard/users/files/video", file: file, video: video do %>
+            <%= link_to details_dashboard_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
+              <i data-feather="info"></i> <%= t("view_details") %>
+            <% end %>
             <%= link_to edit_dashboard_video_path(video), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
@@ -39,6 +42,9 @@
         <% elsif file.document? %>
           <% document = file.content %>
           <%= render "dashboard/users/files/document", document: document, file: file do %>
+            <%= link_to details_dashboard_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
+              <i data-feather="info"></i> <%= t("view_details") %>
+            <% end %>
             <%= link_to edit_dashboard_document_path(document), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>

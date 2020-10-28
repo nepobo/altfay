@@ -1,5 +1,5 @@
 class Dashboard::Users::VideosController < DashboardController
-  before_action :find_video, only: [:edit, :show, :update, :destroy]
+  before_action :find_video, only: [:edit, :show, :update]
   
   respond_to :html, :json
   
@@ -31,54 +31,19 @@ class Dashboard::Users::VideosController < DashboardController
     respond_modal_with @video
   end  
   
-  def new
-    @video = current_user.videos.new
-    @file_size_limit = current_user.profile.video_size_limit
-    authorize @video
-    session[:video_category_id] = params[:video_category_id]
-    respond_modal_with @video
-  end
-  
   def edit
-    session[:video_category_id] = params[:video_category_id]
     respond_modal_with @video
-  end
-  
-  def create
-    @video = current_user.videos.new(video_params)
-    @file_size_limit = current_user.profile.video_size_limit
-    authorize @video
-    if @video.save
-      flash[:success] = I18n.t("video.create_video_success")
-    else
-      flash[:alert] = I18n.t("video.create_video_error")
-    end
-    if request.referer && request.referer.include?("dashboard/videos")
-      respond_modal_with @video, location: dashboard_videos_path(video_category_id: session[:video_category_id])
-      session.delete(:video_category_id)
-      return
-    end 
   end
   
   def update
     authorize @video
     if @video.update_attributes(video_params)
-      flash[:success] = I18n.t("video.update_video_success")
+      flash[:success] = I18n.t("file.updated")
     else
-      flash[:alert] = I18n.t("video.update_video_error")
+      flash[:alert] = I18n.t("file.not_updated")
     end
-    respond_modal_with @video, location: dashboard_videos_path(video_category_id: session[:video_category_id])
+    respond_modal_with @video, location: redirect_back_url(fallback_url: dashboard_files_path)
   end  
-  
-  def destroy
-    authorize @video
-    if @video.destroy
-      flash[:success] = I18n.t("video.destroy_video_success")
-    else
-      flash[:alert] = I18n.t("video.destroy_video_error")
-    end
-    redirect_to dashboard_videos_path
-  end
   
   def sort 
     params[:video].each_with_index do |id, index|
@@ -96,9 +61,6 @@ class Dashboard::Users::VideosController < DashboardController
     end  
 
     def video_params
-      params.require(:video).permit(:title, :file_orig_name, :is_free, 
-                                    :description, :file_url, :file_type, 
-                                    :position, :video_category_id)
+      params.require(:video).permit(:title, :description)
     end
-
 end

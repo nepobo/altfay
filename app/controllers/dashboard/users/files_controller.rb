@@ -58,6 +58,9 @@ class Dashboard::Users::FilesController < DashboardController
   end
   
   def move
+    unless params[:destination_folder_id].present?
+      redirect_back(fallback_location: dashboard_files_path) && return 
+    end
     if @file.move(from_folder: params[:source_folder_id],
                   to_folder: params[:destination_folder_id])
       flash[:success] = I18n.t("file.moved")
@@ -65,7 +68,11 @@ class Dashboard::Users::FilesController < DashboardController
       flash[:alert] = I18n.t("file.not_moved")
     end
     redirect_back(fallback_location: dashboard_files_path)
-  end         
+  end
+  
+  def details
+    respond_modal_with @file
+  end          
 
   private
   

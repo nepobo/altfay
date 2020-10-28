@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
   helper_method :personal_page
   helper_method :personal_page_company
   helper_method :current_user_default_url
+  helper_method :redirect_back_url
   
   protect_from_forgery with: :exception, prepend: true
   
@@ -79,6 +80,12 @@ class ApplicationController < ActionController::Base
       dashboard_contacts_path  
     end   
   end
+  
+  def redirect_back_url(fallback_url:)
+    referer = request.headers["Referer"]
+    redirect_to_referer = referer && URI(referer.to_s).host == request.host
+    redirect_to_referer ? referer : fallback_url
+  end 
   
   private 
     
