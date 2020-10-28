@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-require "notifications_channel_broadcast"
 
 module Chat
   class Message < ApplicationRecord

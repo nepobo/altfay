@@ -1,5 +1,3 @@
-require "notifications_channel_broadcast"
-
 class Dashboard::Users::NotificationsController < DashboardController
   before_action :find_notification, only: :show
   

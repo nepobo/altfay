@@ -22,12 +22,12 @@
       <% end %>  
     </div><!-- dropdown -->
     <div class="card-file-thumb tx-pink" >
-      <%= link_to playback[:url], target: "_blank" do %>
+      <%= link_to recording_url(playback[:url]), target: "_blank" do %>
         <i class="far fa-file-video"></i>
       <% end %>  
     </div>
     <div class="card-body">
-      <h6><text><%= link_to recording_name, playback[:url], class: "link-02", target: "_blank" %></text></h6>
+      <h6><text><%= link_to recording_name, recording_url(playback[:url]), class: "link-02", target: "_blank" %></text></h6>
       <p class="ellipsis recording-date">
         <%= t("recording.recorded_on", date: recording_date(recording[:startTime])) %>
       </p>

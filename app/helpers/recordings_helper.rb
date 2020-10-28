@@ -30,4 +30,9 @@ module RecordingsHelper
   def meeting_uid_from_bbb(bbb_id)
     Meeting.find_by(bbb_id: bbb_id)&.uid#[:uid]
   end
+  
+  def recording_url(url)
+    return url unless url.include?("online.altfay.com")
+    url.gsub("online.altfay.com", "conference.altfay.com")
+  end  
 end
