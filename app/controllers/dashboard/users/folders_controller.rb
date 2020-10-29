@@ -96,6 +96,20 @@ class Dashboard::Users::FoldersController < DashboardController
     end
     redirect_back(fallback_location: dashboard_files_path)
   end
+  
+  def show_share_dialog
+    @groups = current_user.groups.ordered 
+    respond_modal_with @groups
+  end
+  
+  def share
+    if @folder.share_with(params[:group_ids])
+      flash[:success] = I18n.t("folder.shared")
+    else 
+      flash[:alert] = I18n.t("folder.not_shared")
+    end
+    redirect_back(fallback_location: dashboard_files_path)  
+  end
 
   private
   

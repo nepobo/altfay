@@ -588,6 +588,7 @@ en:
   copy: Copy to
   move: Move to
   close: Close
+  share: Share
   time_zone: Time zone
   verify:
     accept: Verify
@@ -771,6 +772,10 @@ en:
     move_file_hint: Choose the folder to move file to
     moved: File was successfully moved
     not_moved: Unable to move the file
+    share_file: Share file
+    share_file_hint: This file will be accessible to members of groups you select
+    shared: File was successfully shared
+    not_shared: Unable to share the file
   folder:
     folders: Folders
     new: New folder
@@ -791,6 +796,11 @@ en:
     move_folder_hint: Choose the folder to move this folder to
     moved: Folder was successfully moved
     not_moved: Unable to move the folder
+    share_folder: Share folder
+    share_folder_hint: This folder and all children folders will be accessible to members of groups you select
+    shared: Folder was successfully shared
+    not_shared: Unable to share the folder
+    shared_with_groups: Shared with groups
   document_category:
     document_categories: Document categories
     add_new_category: Add new category

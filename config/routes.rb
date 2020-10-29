@@ -98,7 +98,9 @@ Rails.application.routes.draw do
             get :show_move_dialog
             post :move
             get :details
-          end  
+            get :show_share_dialog
+            post :share
+          end 
         end
         resources :shared_files, only: :index
         resources :folders do 
@@ -110,6 +112,8 @@ Rails.application.routes.draw do
             post :copy
             get :show_move_dialog
             post :move
+            get :show_share_dialog
+            post :share
           end
         end 
         resources :video_categories

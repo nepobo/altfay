@@ -13,6 +13,9 @@
         <%= link_to edit_dashboard_folder_path(folder), class: "dropdown-item rename", data: { modal: true } do %>
           <i data-feather="edit"></i> <%= t("edit") %>
         <% end %>
+        <%= link_to show_share_dialog_dashboard_folder_path(folder), class: "dropdown-item copy", data: { modal: true } do %>
+          <i data-feather="share"></i> <%= t("share") %>
+        <% end %>
         <!--
         <%#= link_to show_copy_dialog_dashboard_folder_path(folder), class: "dropdown-item copy", data: { modal: true } do %>
           <i data-feather="copy"></i> <%#= t("copy") %>

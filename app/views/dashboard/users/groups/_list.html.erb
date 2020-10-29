@@ -1,10 +1,6 @@
 <% groups.each do |group| %>
-  <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
-  <div class="<%= container_class %>" data-groupid="<%= group.id %>">
-    <div class="media-body mg-l-10">
-      <h6 class="tx-13 mg-b-3">
-        <%= link_to group.name, dashboard_group_path(group) %>
-      </h6>
-    </div>
-  </div>
+  <%= render "dashboard/users/groups/left_sidebar_group", group: group, current_group: current_group do %>
+    <%= link_to group.name, dashboard_group_path(group) %>
+  <% end %>  
 <% end %>
+

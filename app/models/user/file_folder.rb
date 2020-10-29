@@ -58,5 +58,13 @@ class User::FileFolder < ApplicationRecord
     return false unless folder_id
     self.parent_id = folder_id
     save
-  end 
+  end
+  
+  def share_with(g_ids)
+    return false unless g_ids
+    share_with_groups = owner.groups
+                             .where(id: g_ids)
+                             .where.not(id: groups.ids)
+    share_with_groups.each { |group| groups << group }  
+  end
 end    

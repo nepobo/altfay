@@ -10,7 +10,11 @@
 
 <% content_for :left_sidebar do %>
   <% if groups.any? %>
-    <%= render "list", groups: groups %>
+    <% groups.each do |group| %>
+      <%= render "left_sidebar_group", group: group, current_group: @group do %>
+        <%= link_to group.name, dashboard_group_path(group) %>
+      <% end %>  
+    <% end %>
   <% else %>
     <div class="d-lg-none">
       <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("group.there_are_no_groups") %></label>

@@ -70,6 +70,20 @@ class Dashboard::Users::FilesController < DashboardController
     redirect_back(fallback_location: dashboard_files_path)
   end
   
+  def show_share_dialog
+    @groups = current_user.groups.ordered 
+    respond_modal_with @groups
+  end
+  
+  def share
+    if @file.share_with(params[:group_ids])
+      flash[:success] = I18n.t("file.shared")
+    else 
+      flash[:alert] = I18n.t("file.not_shared")
+    end
+    redirect_back(fallback_location: dashboard_files_path)  
+  end
+  
   def details
     respond_modal_with @file
   end          

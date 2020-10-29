@@ -65,7 +65,15 @@ class User::File < ApplicationRecord
     return false unless to_folder
     self.folders.delete(owner.file_folders.find(from_folder)) if from_folder
     self.folders << owner.file_folders.find(to_folder)
-  end  
+  end
+  
+  def share_with(g_ids)
+    return false unless g_ids
+    share_with_groups = owner.groups
+                             .where(id: g_ids)
+                             .where.not(id: groups.ids)
+    share_with_groups.each { |group| groups << group }  
+  end 
   
   private 
   
