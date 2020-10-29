@@ -764,11 +764,11 @@ en:
     updated: File was successfully updated
     not_updated: Unable to update the file
     copy_file: Copy file to
-    copy_file_hint: Choose the folders to copy file in
+    copy_file_hint: Choose the folders to copy file to
     copied: File was successfully copied
     not_copied: Unable to copy the file
     move_file: Move file to
-    move_file_hint: Choose the folder to move file in
+    move_file_hint: Choose the folder to move file to
     moved: File was successfully moved
     not_moved: Unable to move the file
   folder:
@@ -783,6 +783,14 @@ en:
     destroyed: Folder has been successfully deleted
     not_destroyed: Unable to delete Folder
     destroy_confirm: Are you sure you want to delete this folder and all children folders and files inside it?
+    copy_folder: Copy folder to
+    copy_folder_hint: Choose the folders to copy this folder in
+    copied: Folder was successfully copied
+    not_copied: Unable to copy the folder
+    move_folder: Move folder to
+    move_folder_hint: Choose the folder to move this folder to
+    moved: Folder was successfully moved
+    not_moved: Unable to move the folder
   document_category:
     document_categories: Document categories
     add_new_category: Add new category

@@ -26,14 +26,16 @@
             <%= link_to edit_dashboard_video_path(video), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
-            <%= link_to dashboard_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
-              <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
-            <% end %>
-            <%= link_to show_copy_dialog_dashboard_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
-              <i data-feather="copy"></i> <%= t("copy") %>
-            <% end %>
+            <!-- 
+            <%#= link_to show_copy_dialog_dashboard_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
+              <i data-feather="copy"></i> <%#= t("copy") %>
+            <%# end %>
+            -->
             <%= link_to show_move_dialog_dashboard_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
+            <% end %>
+            <%= link_to dashboard_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
+              <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
             <% end %>
             <%= link_to dashboard_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
@@ -48,9 +50,11 @@
             <%= link_to edit_dashboard_document_path(document), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
-            <%= link_to show_copy_dialog_dashboard_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
-              <i data-feather="copy"></i> <%= t("copy") %>
-            <% end %>
+            <!-- 
+            <%#= link_to show_copy_dialog_dashboard_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
+              <i data-feather="copy"></i> <%#= t("copy") %>
+            <%# end %>
+            -->
             <%= link_to show_move_dialog_dashboard_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>

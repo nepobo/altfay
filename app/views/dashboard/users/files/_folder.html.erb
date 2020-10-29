@@ -13,16 +13,19 @@
         <%= link_to edit_dashboard_folder_path(folder), class: "dropdown-item rename", data: { modal: true } do %>
           <i data-feather="edit"></i> <%= t("edit") %>
         <% end %>
+        <!--
+        <%#= link_to show_copy_dialog_dashboard_folder_path(folder), class: "dropdown-item copy", data: { modal: true } do %>
+          <i data-feather="copy"></i> <%#= t("copy") %>
+        <%# end %>
+        -->
+        <%= link_to show_move_dialog_dashboard_folder_path(folder), class: "dropdown-item move", data: { modal: true } do %>
+          <i data-feather="folder"></i> <%= t("move") %>
+        <% end %>
         <%= link_to dashboard_folder_path(folder), method: :delete, class: "dropdown-item delete", data: { confirm: t("folder.destroy_confirm") } do %>
           <i data-feather="trash"></i> <%= t("destroy") %>
         <% end %>
         <!--
-        <a href="#modalViewDetails" data-toggle="modal" class="dropdown-item details"><i data-feather="info"></i>View Details</a>
         <a href="#modalShare" data-toggle="modal" class="dropdown-item share"><i data-feather="share"></i>Share</a>
-        <a href="#modalCopy" data-toggle="modal" class="dropdown-item copy"><i data-feather="copy"></i>Copy to</a>
-        <a href="#modalMove" data-toggle="modal" class="dropdown-item move"><i data-feather="folder"></i>Move to</a>
-        <a href="#" class="dropdown-item rename"><i data-feather="edit"></i>Rename</a>
-        <a href="#" class="dropdown-item delete"><i data-feather="trash"></i>Delete</a>
         -->
       </div>
     </div>

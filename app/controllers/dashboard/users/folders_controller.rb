@@ -1,5 +1,5 @@
 class Dashboard::Users::FoldersController < DashboardController
-  before_action :find_folder, only: [:edit, :show, :update, :destroy]
+  before_action :find_folder, exclude: [:index, :new, :create, :sort]
   
   respond_to :html, :json
   
@@ -65,6 +65,37 @@ class Dashboard::Users::FoldersController < DashboardController
     
     head :ok
   end
+  
+  def show_copy_dialog
+    @folders = current_user.file_folders.exclude_folders([@folder.id])
+    respond_modal_with @folders
+  end
+  
+  def copy
+    if @folder.copy_to(params[:folder_ids])
+      flash[:success] = I18n.t("folder.copied")
+    else 
+      flash[:alert] = I18n.t("folder.not_copied")
+    end
+    redirect_back(fallback_location: dashboard_files_path)  
+  end  
+  
+  def show_move_dialog
+    @folders = current_user.file_folders.exclude_folders([@folder.id])
+    respond_modal_with @folders
+  end
+  
+  def move
+    unless params[:destination_folder_id].present?
+      redirect_back(fallback_location: dashboard_files_path) && return 
+    end
+    if @folder.move_to(folder_id: params[:destination_folder_id])
+      flash[:success] = I18n.t("folder.moved")
+    else 
+      flash[:alert] = I18n.t("folder.not_moved")
+    end
+    redirect_back(fallback_location: dashboard_files_path)
+  end
 
   private
   
@@ -82,5 +113,5 @@ class Dashboard::Users::FoldersController < DashboardController
       else
         dashboard_files_path
       end    
-    end  
+    end 
 end

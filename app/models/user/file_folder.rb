@@ -18,6 +18,7 @@ class User::FileFolder < ApplicationRecord
   
   scope :ordered, -> { order(:position, :name) }
   scope :ordered_by_name, -> { order(:name) }
+  scope :exclude_folders, -> (ids) { where.not(id: ids) }
   
   def self.with_name(folder_name)
     return none unless folder_name
@@ -44,5 +45,18 @@ class User::FileFolder < ApplicationRecord
   def full_name
     return self.name unless ancestors?
     [ancestors.pluck(:name).flatten, self.name].join("/") 
-  end  
+  end
+  
+  def copy_to(f_ids)
+    #return false unless f_ids
+    #folders_to_copy = owner.file_folders.where(id: f_ids)
+    #return false unless folders_to_copy.any?
+    #self.folders << folders_to_copy
+  end
+  
+  def move_to(folder_id:)
+    return false unless folder_id
+    self.parent_id = folder_id
+    save
+  end 
 end    
