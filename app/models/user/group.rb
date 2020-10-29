@@ -15,6 +15,10 @@ class User::Group < ApplicationRecord
            source_type: 'User::Video'
   has_many :video_categories, through: :contents, source: :contentable,
            source_type: 'User::VideoCategory'
+  has_many :files, through: :contents, source: :contentable,
+           source_type: 'User::File'
+  has_many :folders, through: :contents, source: :contentable,
+           source_type: 'User::FileFolder'         
   has_many :members_imports, class_name: 'User::Group::MembersImport', foreign_key: :group_id
   has_many :conversation_groups, class_name: 'Chat::ConversationGroup', foreign_key: :user_group_id
   has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation'
@@ -62,6 +66,16 @@ class User::Group < ApplicationRecord
       .uniq
   end
   
+  def added_files
+    f_ids = folders.map(&:id).compact
+    folders.map { |folder| f_ids << folder.descendant_ids }
+    User::File.left_joins(:owner, :folder_files)
+      .where("user_folder_files.folder_id IN (?) OR 
+              user_files.id IN (?) AND user_files.user_id = ?", 
+              f_ids.flatten.uniq, files.pluck(:id), owner.id)
+      .uniq
+  end
+  
   def add_members(user_ids)
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |u_id|
@@ -102,6 +116,13 @@ class User::Group < ApplicationRecord
                       contentable_type: "User::Video")
     end  
   end
+  
+  def add_files(file_ids)
+    (file_ids - files.pluck(:id)).each do |file_id|
+      contents.create(contentable_id: file_id, 
+                      contentable_type: "User::File")
+    end  
+  end
     
   def add_video_categories(category_ids)
     existing_category_ids = video_categories.pluck(:id)
@@ -118,6 +139,13 @@ class User::Group < ApplicationRecord
       next if existing_category_ids.include?(category_id)
       contents.create(contentable_id: category_id, 
                       contentable_type: "User::DocumentCategory")
+    end  
+  end
+  
+  def add_folders(folder_ids)
+    (folder_ids - folders.pluck(:id)).each do |folder_id|
+      contents.create(contentable_id: folder_id, 
+                      contentable_type: "User::FileFolder")
     end  
   end
   
@@ -139,6 +167,12 @@ class User::Group < ApplicationRecord
     User::DocumentCategory.where(id: cat_ids.flatten.uniq) 
   end
   
+  def folders_with_descendants
+    f_ids = folders.map(&:id)
+    folders.map { |folder| f_ids << folder.descendant_ids }
+    User::FileFolder.where(id: f_ids.flatten.uniq) 
+  end
+  
   def create_default_meeting
     group_meeting = Meeting.new(group_id: self.id,
                                 name: self.name, 
@@ -158,6 +192,9 @@ class User::Group < ApplicationRecord
       elsif content_type == "User::DocumentCategory"
         categories = owner.document_categories.where(id: content_item_ids)
         categories.map { |cat| [cat.id, cat.descendant_ids] }.flatten
+      elsif content_type == "User::FileFolder"
+        group_folders = owner.file_folders.where(id: content_item_ids)
+        group_folders.map { |folder| [folder.id, folder.descendant_ids] }.flatten  
       else   
         content_item_ids
       end    

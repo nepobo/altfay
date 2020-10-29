@@ -2,7 +2,8 @@ $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if(controller == "dashboard/meetings" && action == "show" || controller == "dashboard/recordings" && action == "index"){
+  if ( controller == "dashboard/meetings" && action == "show" || 
+       controller == "dashboard/recordings" && action == "index" ){
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){
@@ -62,15 +63,9 @@ $(document).on('turbolinks:load', function(){
     });
   }
   
-  if (controller == "dashboard/users/groups/videos" && action == "index" || 
-      controller == "dashboard/users/groups/documents" && action == "index" ) {
-    var search_input = $("input[name='search_category']");
-    var modal;
-    if (controller == "dashboard/users/groups/videos") {
-      modal = $('#addGroupVideosModal');
-    } else {
-      modal = $('#addGroupDocumentsModal');
-    };
+  if (controller == "dashboard/users/groups/files" && action == "index" ) {
+    var search_input = $("input[name='search']");
+    var modal = $('#addGroupFilesModal');
     
     $(modal).on('shown.bs.modal', function () {
       search_input.val("");
@@ -80,12 +75,12 @@ $(document).on('turbolinks:load', function(){
     search_input.bind("keyup", function(){
 
       var search_query = search_input.val();
-      var categories_found = 0;
-      var categories = $(modal).find('li');
+      var items_found = 0;
+      var items = $(modal).find('li');
 
-      categories.each(function(){
+      items.each(function(){
         if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){
-          categories_found = categories_found + 1;
+          items_found = items_found + 1;
           $(this).show();
         }
         else{

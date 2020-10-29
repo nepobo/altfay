@@ -31,7 +31,16 @@ class User::File < ApplicationRecord
     return nil unless url
     joins(JOIN_SQL)
     .where("user_videos.file_url = ? OR user_documents.file_url = ?", url, url) 
-  end  
+  end
+  
+  def self.ordered_by_content
+    joins(JOIN_SQL)
+    .left_joins(:folder_files)
+    .order("user_folder_files.folder_id, 
+            user_files.position, 
+            user_videos.title,
+            user_documents.title")
+  end   
     
   def self.roots
     left_joins(:folder_files).where(user_folder_files: {id: nil})

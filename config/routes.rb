@@ -174,6 +174,18 @@ Rails.application.routes.draw do
                 get :export
               end  
             end
+            resources :files, only: :index do 
+              collection do
+                get  :show_files_list
+                get  :show_folders_list
+                post :bulk_create
+                post :bulk_destroy
+              end
+              member do 
+                delete :destroy_file
+                delete :destroy_folder
+              end  
+            end
             resources :documents, only: :index do 
               collection do
                 get  :show_documents_list
