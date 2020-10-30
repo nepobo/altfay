@@ -18,6 +18,7 @@ module Chat
     
     def find_or_create_direct_conversation(user_id:)
       conversation = user.conversations
+                         .mode_direct
                          .includes(:conversation_participants)
                          .find { |c| c.conversation_participants.pluck(:user_id).sort == [user.id, user_id.to_i].sort}        
       return conversation if conversation                                           
@@ -33,7 +34,7 @@ module Chat
     end  
 
     def find_conversation(id:)
-      Chat::Conversation.available_for(user).find id
+      Chat::Conversation.available_for(user).find_by_id id
     end
 
     def remove_conversation(id:)

@@ -120,7 +120,10 @@ class ConversationMessages extends Component {
                 <div dangerouslySetInnerHTML={{__html: message.body}} />
                 { message.attachments.map(attachment => (
                   <div className={"mb-3 " + (attachment.is_video ? "video-attachment" : "document-attachment") } key={ "attachment" + attachment.id } >
-                    { attachment.is_video && 
+                    { attachment.deleted &&
+                      <div dangerouslySetInnerHTML={{__html: `<small>*${window.t('chat.conversation.attachment_deleted')}</small>`}} />
+                    }
+                    { attachment.is_video && !attachment.deleted &&
                       <div className="card">
                         <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } data-modal="true" >
                           <img src={ attachment.image_url } className="card-img-top" alt={ attachment.name} />
@@ -132,7 +135,7 @@ class ConversationMessages extends Component {
                         </div>
                       </div>
                     }
-                    { !attachment.is_video && 
+                    { !attachment.is_video && !attachment.deleted &&
                       <div className="row no-gutters">
                         <div className="col-12">
                           <a href={ attachment.url } target="_blank">

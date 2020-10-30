@@ -5,7 +5,6 @@ module ApplicationCable
     identified_by :current_user
 
     def connect
-      #user = User.find_by(id: cookies.encrypted['_altfay_session']['user_id'])
       user = User.find_by_remember_token(cookies[:remember_token])
 
       #reject_unauthorized_connection unless user

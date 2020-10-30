@@ -70,6 +70,7 @@ class Dashboard::Users::ConversationsController < DashboardController
       
   def find_conversation
     @conversation = current_user.chat.find_conversation(id: params[:id])
+    redirect_to(dashboard_conversations_path) && return unless @conversation
   end
     
   def init_conversations

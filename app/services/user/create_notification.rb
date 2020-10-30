@@ -1,5 +1,3 @@
-require "notifications_channel_broadcast"
-
 class User::CreateNotification 
   
   attr_reader :user, :notificatable

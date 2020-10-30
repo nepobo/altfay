@@ -24,7 +24,9 @@ class NotificationsChannelBroadcast
   def send_new_unread_message(message)
     ActionCable.server.broadcast(channel,
       action: 'new_unread_message',
-      message: Api::V1::ConversationMessagesController.render(partial: 'api/v1/conversation_messages/message', locals: {message: message})
+      message: ActionController::Base.
+               render(partial: 'api/v1/conversation_messages/message', 
+                      locals: {message: message})
     )
   end
 end
