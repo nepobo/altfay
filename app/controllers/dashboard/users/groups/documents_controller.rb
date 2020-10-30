@@ -1,5 +1,3 @@
-require "file_type_icon"
-
 class Dashboard::Users::Groups::DocumentsController < DashboardController
   before_action :find_groups
   before_action :find_group

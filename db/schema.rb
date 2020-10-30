@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201024081623) do
+ActiveRecord::Schema.define(version: 20201030082245) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -704,6 +704,8 @@ ActiveRecord::Schema.define(version: 20201024081623) do
     t.string "file_uid"
     t.integer "status"
     t.integer "document_category_id"
+    t.datetime "discarded_at"
+    t.index ["discarded_at"], name: "index_user_documents_on_discarded_at"
     t.index ["document_category_id"], name: "index_user_documents_on_document_category_id"
     t.index ["user_id"], name: "index_user_documents_on_user_id"
   end
@@ -716,7 +718,9 @@ ActiveRecord::Schema.define(version: 20201024081623) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "position", default: 0
+    t.datetime "discarded_at"
     t.index ["content_id", "content_type"], name: "index_user_files_on_content_id_and_content_type"
+    t.index ["discarded_at"], name: "index_user_files_on_discarded_at"
     t.index ["folder_id"], name: "index_user_files_on_folder_id"
     t.index ["user_id"], name: "index_user_files_on_user_id"
   end
@@ -870,6 +874,8 @@ ActiveRecord::Schema.define(version: 20201024081623) do
     t.integer "video_category_id"
     t.integer "position", default: 0
     t.boolean "is_free", default: false
+    t.datetime "discarded_at"
+    t.index ["discarded_at"], name: "index_user_videos_on_discarded_at"
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 

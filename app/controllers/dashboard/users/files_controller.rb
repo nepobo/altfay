@@ -21,12 +21,12 @@ class Dashboard::Users::FilesController < DashboardController
   
   def destroy
     authorize @file
-    if @file.destroy
+    if @file.discard
       flash[:success] = I18n.t("file.destroyed")
     else
       flash[:alert] = I18n.t("file.not_destroyed")
     end
-    redirect_to dashboard_files_path
+    redirect_back(fallback_location: dashboard_files_path)
   end
   
   def sort 

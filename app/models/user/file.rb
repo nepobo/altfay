@@ -1,4 +1,8 @@
 class User::File < ApplicationRecord
+  include Discard::Model
+  
+  default_scope -> { kept }
+  
   self.table_name = "user_files"
   
   JOIN_SQL = "LEFT OUTER JOIN user_videos ON user_videos.id = user_files.content_id
@@ -15,9 +19,7 @@ class User::File < ApplicationRecord
   has_many :group_contents, as: :contentable, 
                             class_name: "User::Group::Content"
   has_many :groups, through: :group_contents
-  
-  before_destroy :destroy_file_content
-  
+    
   scope :ordered, -> { order(:position) }
   
   def self.with_title(title)
@@ -74,11 +76,5 @@ class User::File < ApplicationRecord
                              .where.not(id: groups.ids)
     share_with_groups.each { |group| groups << group }  
   end 
-  
-  private 
-  
-  def destroy_file_content
-    content.destroy
-  end  
   
 end  

@@ -1,5 +1,3 @@
-require "file_type_icon"
-
 class Dashboard::Users::DocumentsController < DashboardController
   before_action :find_document, only: [:edit, :update, :destroy]
   

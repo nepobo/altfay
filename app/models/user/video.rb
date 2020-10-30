@@ -1,5 +1,9 @@
 class User::Video < ApplicationRecord
+  include Discard::Model
+  
   self.table_name = "user_videos"
+  
+  default_scope -> { kept }
   
   attr_accessor :file
   

@@ -1,7 +1,9 @@
-require "file_type_icon"
-
 class User::Document < ApplicationRecord
+  include Discard::Model
+  
   self.table_name = "user_documents"
+  
+  default_scope -> { kept }
   
   attr_accessor :file
   
