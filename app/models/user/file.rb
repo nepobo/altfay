@@ -1,7 +1,7 @@
 class User::File < ApplicationRecord
   include Discard::Model
   
-  default_scope -> { kept }
+  #default_scope -> { kept }
   
   self.table_name = "user_files"
   

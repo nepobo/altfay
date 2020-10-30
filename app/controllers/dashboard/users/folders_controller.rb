@@ -1,5 +1,5 @@
 class Dashboard::Users::FoldersController < DashboardController
-  before_action :find_folder, exclude: [:index, :new, :create, :sort]
+  before_action :find_folder, except: [:index, :new, :create, :sort]
   
   respond_to :html, :json
   

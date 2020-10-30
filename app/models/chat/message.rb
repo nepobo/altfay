@@ -13,7 +13,16 @@ module Chat
     scope :ordered, -> { order("created_at DESC") }
     scope :search_by_body_or_attachment_name, 
       -> (query) { where("lower(body) LIKE ?", "%#{query.try(:downcase)}%") } 
-  
+      
+    def add_attachments(file_ids:)
+      return unless file_ids
+      files = user.files.where(id: file_ids)
+      files.each do |file|
+        attachments.create(attachment_id: file.content.id, 
+                           attachment_type: file.content.class.name)
+      end
+    end   
+      
     private
     
     def self.unread_by(user)
@@ -34,6 +43,6 @@ module Chat
         participant.increment!(:unread_messages_size)
         NotificationsChannelBroadcast.new(user: participant.participant).send_new_unread_message(self)
       end  
-    end    
+    end   
   end
 end

@@ -1,5 +1,6 @@
 import React, { Component } from 'react'
 import { client } from './Client'
+import FilesTree from './FilesTree'
 import mediumEditor from 'medium-editor/dist/js/medium-editor'
 import 'medium-editor/dist/css/medium-editor.min.css'
 import 'medium-editor/dist/css/themes/default.min.css'
@@ -81,7 +82,7 @@ class ConversationMessageForm extends Component {
     
     return (
       <>
-        <a href={ Routes.documents_dashboard_conversation_message_attachments_path(this.props.conversation.id) } data-toggle="tooltip" data-modal="true" title={ window.t("chat.conversation.add_file") } className="chat-plus"><i data-feather="plus"></i></a>
+        <FilesTree subscription={this.props.subscription} />
         <div
           id="conversation-text-editor"
           className="conversation-text-editor form-control align-self-center bd-0"

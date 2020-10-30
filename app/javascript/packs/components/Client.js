@@ -50,6 +50,14 @@ class Client {
       });        
   }
   
+  getFileStructure() {
+    return this.callApi("/api/v1/files/get_file_structure.json")
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(url, {
       method: method,

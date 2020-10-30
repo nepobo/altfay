@@ -19,8 +19,10 @@ class ConversationChannel < ApplicationCable::Channel
 
   def create_conversation_message(data)
     conversation.reload
-    message = conversation.messages.new({ user_id: current_user.id, body: data['message'] })
+    message = conversation.messages.new({ user_id: current_user.id, 
+                                          body: data['message'] })
     if message.save
+      message.add_attachments(file_ids: data['attachments'])
       ActionCable.server.broadcast(channel,
         success: true,
         action: 'create_message',

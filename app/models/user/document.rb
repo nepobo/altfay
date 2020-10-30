@@ -3,7 +3,7 @@ class User::Document < ApplicationRecord
   
   self.table_name = "user_documents"
   
-  default_scope -> { kept }
+  #default_scope -> { kept }
   
   attr_accessor :file
   

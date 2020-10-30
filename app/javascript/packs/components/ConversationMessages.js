@@ -139,7 +139,7 @@ class ConversationMessages extends Component {
                       <div className="row no-gutters">
                         <div className="col-12">
                           <a href={ attachment.url } target="_blank">
-                            <i class={attachment.icon + " " + attachment.icon_color}></i> { attachment.name }
+                            <i className={attachment.icon + " " + attachment.icon_color}></i> { attachment.name }
                           </a>
                         </div>
                       </div>

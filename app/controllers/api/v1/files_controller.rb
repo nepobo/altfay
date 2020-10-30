@@ -1,6 +1,8 @@
 module Api
   module V1
     class FilesController < ApiBaseController
+      include FoldersHelper
+      
       skip_before_action :authorize
       
       respond_to :json
@@ -16,7 +18,12 @@ module Api
         file = User::File.with_file_url(params[:file_url])&.first
         file.destroy if file
         head :ok
-      end  
+      end
+      
+      def get_file_structure
+        @folders = current_user.file_folders.ordered.arrange
+        render json: { file_structure: file_structure_json_list(folders: @folders).to_json }
+      end    
       
       private
       

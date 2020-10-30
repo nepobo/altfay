@@ -3,7 +3,7 @@ class User::Video < ApplicationRecord
   
   self.table_name = "user_videos"
   
-  default_scope -> { kept }
+  #default_scope -> { kept }
   
   attr_accessor :file
   
