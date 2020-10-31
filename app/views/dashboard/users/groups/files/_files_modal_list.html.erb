@@ -10,8 +10,8 @@
       <%= check_box_tag "file_ids[]", file.id, group_files.include?(file), disabled: group_files.include?(file), class: "custom-control-input" %>
       <span class="custom-control-label">
         <text>
-          <%= [content_tag(:i, "", class: FileTypeIcon.for_file_type(file.content.file_type)), file.content.title].join(" ").html_safe %>
-          <small><%= "(#{file.folders.first.full_name})" if file.folders.first.present? %></small>
+          <%= [content_tag(:i, "", class: FileTypeIcon.for_file_type(file.content.file_type)), file.name].join(" ").html_safe %>
+          <small><%= "(#{file.folder.full_name})" if file.folder.present? %></small>
         </text>   
       </span>
     </label>               

@@ -24,7 +24,8 @@ module Api
       
       def get_file_structure
         @folders = current_user.file_folders.ordered.arrange
-        render json: { file_structure: file_structure_json_list(folders: @folders).to_json }
+        @files = current_user.files.roots
+        render json: { file_structure: file_structure_json_list(files: @files, folders: @folders).to_json }
       end    
       
       private
@@ -42,10 +43,16 @@ module Api
             current_user.documents.new(file_params.except(:folder_id))
           end
           content.save!
-          file = current_user.files.create!({content_id: content.id,
-                                             content_type: content.class.name})
-          folder = current_user.file_folders.find_by_id file_params[:folder_id]
-          file.folders << folder unless folder.blank?
+          file = current_user.files.new({content_id: content.id,
+                                         content_type: content.class.name,
+                                         name: content.file_orig_name})
+          if file_params[:folder_id]
+            folder = current_user.file_folders
+                                 .where(id: file_params[:folder_id])
+                                 .first
+            file.folder_id = folder.id unless folder.blank?
+          end
+          file.save!
           file
         end
       end  

@@ -69,8 +69,8 @@ class User::Group < ApplicationRecord
   def added_files
     f_ids = folders.map(&:id).compact
     folders.map { |folder| f_ids << folder.descendant_ids }
-    User::File.left_joins(:owner, :folder_files)
-      .where("user_folder_files.folder_id IN (?) OR 
+    User::File.joins(:owner)
+      .where("user_files.folder_id IN (?) OR 
               user_files.id IN (?) AND user_files.user_id = ?", 
               f_ids.flatten.uniq, files.pluck(:id), owner.id)
       .uniq

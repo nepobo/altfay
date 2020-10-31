@@ -14,8 +14,11 @@ class User::Video < ApplicationRecord
                         foreign_key: :video_category_id,
                         required: false
   has_many :time_stamps, class_name: "User::Video::TimeStamp", 
-                         foreign_key: :video_id
-  has_many :group_contents, as: :contentable, class_name: "User::Group::Content"
+                         foreign_key: :video_id,
+                         dependent: :destroy
+  has_many :group_contents, as: :contentable, 
+                            class_name: "User::Group::Content",
+                            dependent: :destroy
   has_many :groups, through: :group_contents                       
   
   before_save :set_file_uid, if: :file_url_change_to_be_saved

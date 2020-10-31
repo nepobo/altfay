@@ -5,7 +5,7 @@
 <div class="card-body">
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.filename") %>:</div>
-    <div class="col-8"><%= content.title %></div>
+    <div class="col-8"><%= file.name %></div>
   </div>
   <!-- 
   <div class="row mg-b-10">
@@ -20,10 +20,6 @@
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.created") %>:</div>
     <div class="col-8"><%= content.created_at.strftime("%d.%m.%Y %H:%M") %></div>
-  </div>
-  <div class="row mg-b-10">
-    <div class="col-4"><%= t("file.folders") %>:</div>
-    <div class="col-8"><%= @file.folders.map(&:name).join(", ") %></div>
   </div>
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.shared_with_groups") %>:</div>

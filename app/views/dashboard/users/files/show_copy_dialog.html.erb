@@ -15,7 +15,7 @@
           <% nested_folders_list(folders: @folders.ordered_by_name.arrange, use_full_name: true).each do |folder| %>
             <li class="nav-item">
               <label class="custom-control custom-checkbox">
-                <% is_checked = @file.folder_ids.include?(folder[1]) %>
+                <% is_checked = @file.folder_id == folder[1] %>
                 <%= check_box_tag "folder_ids[]", folder[1], is_checked, disabled: is_checked, class: "custom-control-input" %>
                 <span class="custom-control-label">
                   <text><%= folder[0] %></text>

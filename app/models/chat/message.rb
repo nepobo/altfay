@@ -19,8 +19,8 @@ module Chat
       return unless file_ids
       files = user.files.where(id: file_ids)
       files.each do |file|
-        attachments.create(attachment_id: file.content.id, 
-                           attachment_type: file.content.class.name)
+        attachments.create(attachment_id: file.id, 
+                           attachment_type: file.class.name)
       end
     end   
       

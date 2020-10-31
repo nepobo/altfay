@@ -11,7 +11,7 @@ class Dashboard::Users::FoldersController < DashboardController
     base_folders_scope = @folder.children
     search = params[:search]
     if search && !search.empty?
-      base_scope = base_scope.with_title(search)
+      base_scope = base_scope.with_name(search)
       base_folders_scope = base_folders_scope.with_name(search)
     end
     @files = base_scope.ordered

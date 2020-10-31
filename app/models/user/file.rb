@@ -10,23 +10,38 @@ class User::File < ApplicationRecord
               LEFT OUTER JOIN user_documents ON user_documents.id = user_files.content_id
               AND user_files.content_type = 'User::Document'"
   
-  belongs_to :owner, class_name: "User", foreign_key: :user_id
+  belongs_to :owner, class_name: "User", 
+                     foreign_key: :user_id
+  belongs_to :creator, class_name: "User", 
+                       foreign_key: :creator_id                   
   belongs_to :content, polymorphic: true
-  has_many :folder_files, class_name: "User::FolderFile", 
-                          foreign_key: :file_id, 
-                          dependent: :destroy
-  has_many :folders, through: :folder_files
+  belongs_to :folder, class_name: "User::FileFolder", 
+                      foreign_key: :folder_id,
+                      required: false
   has_many :group_contents, as: :contentable, 
-                            class_name: "User::Group::Content"
+                            class_name: "User::Group::Content",
+                            dependent: :destroy
   has_many :groups, through: :group_contents
+  has_many :chat_message_attachments, as: :attachment,
+                                      class_name: "Chat::MessageAttachment",
+                                      dependent: :nullify
+  has_many :user_homework_attachments, as: :attachable,
+                                       class_name: "User::Homework::Attachment",
+                                       dependent: :nullify 
+  
+  before_destroy :destroy_content
+  
+  validates :name, presence: true
     
   scope :ordered, -> { order(:position) }
+  scope :ordered_by_content, -> { order(:folder_id, :position, :name) }
+  scope :roots, -> { where(folder_id: nil) }  
   
-  def self.with_title(title)
-    return none unless title
-    joins(JOIN_SQL)
-    .where("user_videos.title ILIKE ? OR user_documents.title ILIKE ?",
-          "%#{title}%", "%#{title}%")       
+  delegate :url, :image_url, :file_type, to: :content, allow_nil: true
+  
+  def self.with_name(name)
+    return none unless name
+    .where("name ILIKE ?", "%#{name}%")       
   end
   
   def self.with_file_url(url)
@@ -34,20 +49,7 @@ class User::File < ApplicationRecord
     joins(JOIN_SQL)
     .where("user_videos.file_url = ? OR user_documents.file_url = ?", url, url) 
   end
-  
-  def self.ordered_by_content
-    joins(JOIN_SQL)
-    .left_joins(:folder_files)
-    .order("user_folder_files.folder_id, 
-            user_files.position, 
-            user_videos.title,
-            user_documents.title")
-  end   
     
-  def self.roots
-    left_joins(:folder_files).where(user_folder_files: {id: nil})
-  end  
-  
   def video?
     self.content_type == "User::Video"
   end
@@ -57,24 +59,43 @@ class User::File < ApplicationRecord
   end
   
   def copy_to(f_ids)
-    return false unless f_ids
+    return make_copy.save unless f_ids
     folders_to_copy = owner.file_folders.where(id: f_ids)
-    return false unless folders_to_copy.any?
-    self.folders << folders_to_copy
+    folders_to_copy.each do |folder|
+      new_file = make_copy
+      new_file.folder_id = folder.id
+      new_file.save
+    end  
   end
   
   def move(from_folder:, to_folder:)
     return false unless to_folder
-    self.folders.delete(owner.file_folders.find(from_folder)) if from_folder
-    self.folders << owner.file_folders.find(to_folder)
+    self.folder_id = owner.file_folders.find(to_folder)&.id
+    save
   end
-  
+   
   def share_with(g_ids)
     return false unless g_ids
     share_with_groups = owner.groups
                              .where(id: g_ids)
                              .where.not(id: groups.ids)
     share_with_groups.each { |group| groups << group }  
+  end
+  
+  private
+  
+  def make_copy
+    owner.files.new({content_id: self.content_id,
+                     content_type: self.content_type,
+                     position: 0,
+                     name: [I18n.t("copy_of"), self.name].join(" ")})
   end 
+  
+  def destroy_content
+    copies = owner.files.where(content_id: self.content_id,
+                               content_type: self.content_type)
+                        .where.not(id: self.id)                                  
+    content.destroy unless copies.any?                           
+  end   
   
 end  

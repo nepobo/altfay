@@ -595,6 +595,7 @@ en:
   move: Move to
   close: Close
   share: Share
+  copy_of: Copy of
   time_zone: Time zone
   verify:
     accept: Verify

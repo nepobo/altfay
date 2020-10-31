@@ -114,7 +114,7 @@ class FileUploader extends React.Component {
           closeModalOnClickOutside
           open={this.state.modalOpen}
           onRequestClose={this.handleClose}
-          target={"body"}
+          target={document.body}
           proudlyDisplayPoweredByUppy={false}
           showLinkToFileUploadResult={false}
           showRemoveButtonAfterComplete={false}

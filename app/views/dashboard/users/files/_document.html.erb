@@ -12,7 +12,7 @@
       <% end %>
     </div>
     <div class="card-body">
-      <h6><%= link_to document.title, document.url, class: "link-02", target: "_blank" %></h6>
+      <h6><%= link_to file.name, document.url, class: "link-02", target: "_blank" %></h6>
     </div>
     <div class="card-footer"><span class="d-none d-sm-inline">
       <%= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>

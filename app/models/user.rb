@@ -36,6 +36,9 @@ class User < ApplicationRecord
   has_many :documents, class_name: "User::Document", dependent: :destroy
   has_many :videos, class_name: "User::Video", dependent: :destroy
   has_many :files, class_name: "User::File", dependent: :destroy
+  has_many :created_files, class_name: "User::File", 
+                           foreign_key: :creator_id,
+                           dependent: :nullify
   has_many :articles, class_name: "User::Article", dependent: :destroy
   has_many :pupil_subscriptions, class_name: "Subscription",
                                  foreign_key: :tutor_id,

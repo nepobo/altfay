@@ -9,7 +9,7 @@ class Dashboard::Users::FilesController < DashboardController
     base_folders_scope = current_user.file_folders
     search = params[:search]
     if search && !search.empty?
-      base_scope = base_scope.with_title(search)
+      base_scope = base_scope.with_name(search)
       base_folders_scope = base_folders_scope.with_name(search)
     else
       base_scope = base_scope.roots
@@ -21,11 +21,12 @@ class Dashboard::Users::FilesController < DashboardController
   
   def destroy
     authorize @file
-    if @file.discard
-      flash[:success] = I18n.t("file.destroyed")
-    else
-      flash[:alert] = I18n.t("file.not_destroyed")
-    end
+    #if #@file.discard
+    #  flash[:success] = I18n.t("file.destroyed")
+    #else
+    #  flash[:alert] = I18n.t("file.not_destroyed")
+    #end
+    @file.destroy
     redirect_back(fallback_location: dashboard_files_path)
   end
   

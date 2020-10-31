@@ -10,16 +10,19 @@ module FoldersHelper
     result
   end
   
-  def file_structure_json_list(folders:)
+  def file_structure_json_list(files:, folders:)
     result = []
     folders.map do |folder, sub_folders|
       node = {value: "folder-#{folder.id}", label: folder.name}
       node[:children] = file_structure_json_list(folders: sub_folders) #unless sub_folders.blank?
       folder.files.ordered.each do |file|
-        node[:children] << {value: file.id, label: file.content&.title}
+        node[:children] << {value: file.id, label: file.name}
       end  
       result << node
     end
+    files.each do |file|
+      result << {value: file.id, label: file.name}
+    end  
     result
   end
   

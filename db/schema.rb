@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201030082245) do
+ActiveRecord::Schema.define(version: 20201031161253) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -719,6 +719,8 @@ ActiveRecord::Schema.define(version: 20201030082245) do
     t.datetime "updated_at", null: false
     t.integer "position", default: 0
     t.datetime "discarded_at"
+    t.string "name"
+    t.bigint "creator_id"
     t.index ["content_id", "content_type"], name: "index_user_files_on_content_id_and_content_type"
     t.index ["discarded_at"], name: "index_user_files_on_discarded_at"
     t.index ["folder_id"], name: "index_user_files_on_folder_id"
@@ -741,6 +743,8 @@ ActiveRecord::Schema.define(version: 20201030082245) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "position", default: 0
+    t.bigint "chat_conversation_id"
+    t.boolean "conversation_folder", default: false
     t.index ["ancestry"], name: "index_user_folders_on_ancestry"
     t.index ["user_id"], name: "index_user_folders_on_user_id"
   end
