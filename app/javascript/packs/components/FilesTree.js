@@ -1,5 +1,6 @@
 import React from 'react'
 import { client } from './Client'
+import Loader from './../helpers/Loader'
 import ModalBody from 'react-bootstrap/ModalBody'
 import ModalFooter from 'react-bootstrap/ModalFooter'
 import ModalHeader from 'react-bootstrap/ModalHeader'
@@ -13,75 +14,73 @@ import 'react-checkbox-tree/lib/react-checkbox-tree.css'
 class FilesTree extends React.Component {
   
   state = {
-    modalOpen: false,
+    open: false,
     checked: [],
     expanded: [],
-    nodes: []
+    nodes: [],
+    isLoading: true
   }
   
   componentDidMount() {
     client.getFileStructure().
     then((response) => {
-      console.log(response)
-      this.setState({ nodes: JSON.parse(response.file_structure) })
+      this.setState({ nodes: JSON.parse(response.file_structure), isLoading: false })
     })
   }
 
   handleOpen = () => {
-    this.setState({ modalOpen: true, checked: [] }) 
+    this.setState({ open: true, checked: [] }) 
   }
 
   handleClose = () => {
-    this.setState({ modalOpen: false }) 
+    this.setState({ open: false }) 
   }
   
   onCheck = (checked) => {
-    this.setState({ checked });
+    this.setState({ checked })
   }
 
   onExpand = (expanded) => {
-    this.setState({ expanded });
+    this.setState({ expanded })
   }
   
-  getChecked = () => {
-    console.log(this.state.checked)
-    this.props.subscription.perform('create_conversation_message', { message: "", attachments: this.state.checked });
+  sendFiles = () => {
+    this.props.subscription.perform('create_conversation_message', 
+                                     { message: "", 
+                                       attachments: this.state.checked });
     this.handleClose()
   }
   
   render () {
-    const { checked, expanded, nodes } = this.state
-    
-    console.log(nodes)
+    const { checked, expanded, nodes, isLoading } = this.state
     
     return (
-      <>
-        <a href="#" onClick={this.handleOpen} data-toggle="tooltip" title={ window.t("chat.conversation.add_file") } className="chat-plus">
-          <i data-feather="plus"></i>
-        </a>
-
-        <Modal show={this.state.modalOpen} onHide={this.handleClose}>
+      <>        
+        <Modal show={this.state.open} onHide={this.handleClose}>
           <Modal.Header closeButton>
-            <Modal.Title>Modal heading</Modal.Title>
+            <Modal.Title>{ window.t('chat.conversation.choose_files') }</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            <CheckboxTree
-                checked={checked}
-                expanded={expanded}
-                iconsClass="fa5"
-                noCascade
-                nodes={nodes}
-                onCheck={this.onCheck}
-                onExpand={this.onExpand}
-                onlyLeafCheckboxes={true}
-            />
+            { this.state.isLoading && 
+              <Loader />
+            }
+            { !this.state.isLoading && 
+              <CheckboxTree
+                  checked={checked}
+                  expanded={expanded}
+                  iconsClass="fa5"
+                  noCascade
+                  nodes={nodes}
+                  onCheck={this.onCheck}
+                  onExpand={this.onExpand}
+                  onlyLeafCheckboxes={true}
+              />
+            }  
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" onClick={this.handleClose}>
-              Close
-            </Button>
-            <Button variant="primary" onClick={this.getChecked}>
-              Save Changes
+            <a href="#" className="btn btn-link" onClick={() => this.handleClose()}>{ window.t('cancel') }</a>
+            <Button className="btn btn-primary ml-auto" onClick={this.sendFiles}>
+              { window.t('add') }
             </Button>
           </Modal.Footer>
         </Modal>

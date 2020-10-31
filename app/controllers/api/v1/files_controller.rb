@@ -11,7 +11,9 @@ module Api
       end
       
       def create
-        render json: { success: create_file.present? }
+        file = create_file
+        render json: { success: file.present?, 
+                       file_id: file&.id  }
       end
       
       def destroy_file

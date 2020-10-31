@@ -15,6 +15,8 @@
         window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
       <% end %>
       window.current_user_id = <%= current_user.id %>
+      window.current_user_tutor = <%= current_user.tutor? %>
+      window.locale = "<%= I18n.locale %>"
     <% end %>
     <%= yield :javascripts %>    
   </head>

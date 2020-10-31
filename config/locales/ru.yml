@@ -323,6 +323,8 @@ ru:
     delete: Удалить
     search: Поиск
     add_files: Добавить файлы
+    add: Добавить
+    cancel: Отмена
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -356,6 +358,9 @@ ru:
         send: Отправить
         write_message: Сообщение
         attachment_deleted: Вложение удалено
+        choose_files: Выберите файлы  
+        choose_existing_files: Выбрать существующие
+        upload_new_files: Загрузить файлы
     file:
       storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
   landing:

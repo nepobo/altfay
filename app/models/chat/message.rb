@@ -6,7 +6,8 @@ module Chat
                               foreign_key: :chat_conversation_id
     belongs_to :user
     has_many :attachments, class_name: "Chat::MessageAttachment", 
-                           foreign_key: :chat_message_id
+                           foreign_key: :chat_message_id,
+                           dependent: :destroy
     
     after_create :update_unread_messages_counter
     

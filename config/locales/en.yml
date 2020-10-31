@@ -317,6 +317,8 @@ en:
     delete: Delete
     search: Search
     add_files: Upload Files
+    add: Add
+    cancel: Cancel
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -350,6 +352,9 @@ en:
         send: Send
         write_message: Write message
         attachment_deleted: attachment is deleted
+        choose_files: Choose files 
+        choose_existing_files: Choose existing files
+        upload_new_files: Upload new files
     file:
       storage_limit_is_exceeded: You don't have free space in your files storage   
   landing:

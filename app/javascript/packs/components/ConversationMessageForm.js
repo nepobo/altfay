@@ -1,16 +1,36 @@
 import React, { Component } from 'react'
 import { client } from './Client'
 import FilesTree from './FilesTree'
+import ChatFileUploader from './ChatFileUploader'
+import Dropdown from 'react-bootstrap/Dropdown'
+import DropdownToggle from 'react-bootstrap/DropdownToggle'
+import DropdownItem from 'react-bootstrap/DropdownItem'
+import DropdownMenu from 'react-bootstrap/DropdownMenu'
 import mediumEditor from 'medium-editor/dist/js/medium-editor'
 import 'medium-editor/dist/css/medium-editor.min.css'
 import 'medium-editor/dist/css/themes/default.min.css'
+
+const CustomToggle = React.forwardRef(({ children, onClick }, ref) => (
+  <a
+    href=""
+    ref={ref} 
+    className="chat-plus"
+    onClick={(e) => {
+      e.preventDefault();
+      onClick(e);
+    }}
+  >
+    {children}
+  </a>
+))
 
 class ConversationMessageForm extends Component {  
   
   state = {
     minTextLength: 0,
     editor: Object,
-    editableContent: null
+    editableContent: null,
+    fileUploaderIsOpen: false
   }
   
   componentDidMount = () => {
@@ -77,12 +97,42 @@ class ConversationMessageForm extends Component {
       return false
     }
   }
+  
+  openFilesSelector = () => {
+    this.refs.existingFilesSelector.handleOpen()
+  }
+  
+  openFilesUploader = () => {
+    console.log("opened")
+    this.setState({ fileUploaderIsOpen: true })
+  }
+  
+  closeFilesUploader = () => {
+    console.log("closed")
+    this.setState({ fileUploaderIsOpen: false })
+  }
 
   render() {
     
     return (
       <>
-        <FilesTree subscription={this.props.subscription} />
+        <Dropdown className="d-flex">
+          <Dropdown.Toggle as={CustomToggle} id="dropdown-custom-components">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </Dropdown.Toggle>
+
+          <Dropdown.Menu>
+            { window.current_user_tutor &&
+              <Dropdown.Item eventKey="1" onClick={() => this.openFilesSelector()}>
+                {window.t('chat.conversation.choose_existing_files')}
+              </Dropdown.Item>
+            }  
+            <Dropdown.Item eventKey="2" onClick={() => this.openFilesUploader()}>
+              {window.t('chat.conversation.upload_new_files')}
+            </Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
+        
         <div
           id="conversation-text-editor"
           className="conversation-text-editor form-control align-self-center bd-0"
@@ -90,9 +140,20 @@ class ConversationMessageForm extends Component {
         />
         <nav>
           <a href="" onClick={(ev) => this.sendMessage(ev)} data-toggle="tooltip" title={ window.t("chat.conversation.send") } >
-            <i data-feather="send"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </a>
         </nav> 
+        
+        <FilesTree ref="existingFilesSelector" subscription={this.props.subscription} />
+        
+        { this.state.fileUploaderIsOpen && 
+          <ChatFileUploader 
+            ref="filesUploader" 
+            open={true} 
+            subscription={this.props.subscription}
+            handleFileUploaderClose={this.closeFilesUploader}
+          />
+        }  
       </>
     )
   }
