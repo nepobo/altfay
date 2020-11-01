@@ -12,7 +12,8 @@ namespace :videos_and_documents do
       file.folder_id = folder.id if folder
       if file.save
         puts "File #{video.title} - OK"
-      else 
+      else
+        puts file.errors.full_messages 
         puts "File #{video.title} - FAILED"
       end                                 
     end

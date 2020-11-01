@@ -13,7 +13,8 @@ class User::File < ApplicationRecord
   belongs_to :owner, class_name: "User", 
                      foreign_key: :user_id
   belongs_to :creator, class_name: "User", 
-                       foreign_key: :creator_id                   
+                       foreign_key: :creator_id,
+                       required: false                      
   belongs_to :content, polymorphic: true
   belongs_to :folder, class_name: "User::FileFolder", 
                       foreign_key: :folder_id,
