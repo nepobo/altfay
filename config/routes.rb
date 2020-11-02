@@ -328,6 +328,7 @@ Rails.application.routes.draw do
          post :create_conversation_file, on: :collection
          get :get_file_structure, on: :collection
        end 
+       resources :group_files, only: [:index, :create]
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages

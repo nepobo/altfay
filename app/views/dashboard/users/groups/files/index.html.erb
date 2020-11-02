@@ -1,3 +1,10 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'files_tree_container' %>
+  <%= javascript_tag do %>
+    window.group_id = "<%= @group&.id %>" 
+  <% end %>  
+<% end %>
+
 <% content_for :body_class, "app-contact no-right-sidebar" %> 
 
 <% content_for :stylesheets do %>

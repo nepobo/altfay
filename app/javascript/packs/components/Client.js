@@ -66,6 +66,14 @@ class Client {
       });            
   }
   
+  createGroupFiles(filesFolders, groupId) {
+    return this.callApi('/api/v1/group_files.json', {}, 'POST', {files_folders: filesFolders, group_id: groupId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,

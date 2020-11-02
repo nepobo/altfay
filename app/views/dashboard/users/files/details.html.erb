@@ -5,21 +5,15 @@
 <div class="card-body">
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.filename") %>:</div>
-    <div class="col-8"><%= file.name %></div>
+    <div class="col-8"><%= @file.name %></div>
   </div>
-  <!-- 
-  <div class="row mg-b-10">
-    <div class="col-4"><%#= t("file.filetype") %>:</div>
-    <div class="col-8"><%#= Mime::Type.lookup(content.file_type) %></div>
-  </div>
-  -->
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.filesize") %>:</div>
     <div class="col-8"><%= Filesize.from([content.file_size, "B"].join(" ")).pretty if content.file_size %></div>
   </div>
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.created") %>:</div>
-    <div class="col-8"><%= content.created_at.strftime("%d.%m.%Y %H:%M") %></div>
+    <div class="col-8"><%= @file.created_at.strftime("%d.%m.%Y %H:%M") %></div>
   </div>
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.shared_with_groups") %>:</div>

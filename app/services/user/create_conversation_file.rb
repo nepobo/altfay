@@ -50,7 +50,7 @@ class User::CreateConversationFile
     
     root_folder = find_or_create_root_chat_folder(owner)
     
-    folder = owner.file_folders.new({name: conversation.name,
+    folder = owner.file_folders.new({name: conversation.name_for(owner),
                                      conversation_folder: true,
                                      parent_id: root_folder.id,
                                      chat_conversation_id: conversation.id})
