@@ -152,6 +152,7 @@ class ConversationMessageForm extends Component {
             open={true} 
             subscription={this.props.subscription}
             handleFileUploaderClose={this.closeFilesUploader}
+            conversation={this.props.conversation}
           />
         }  
       </>

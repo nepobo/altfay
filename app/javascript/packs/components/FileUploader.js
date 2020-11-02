@@ -27,7 +27,7 @@ class FileUploader extends React.Component {
       restrictions: { maxNumberOfFiles: 10 },
       autoProceed: true,
       locale: locale
-    }).use(Tus, { endpoint: 'http://localhost:4000/files' })
+    }).use(Tus, { endpoint: window.upload_endpoint })
     
     this.uppy.on('upload-success', (file, response) => {
       let fileData = {title: file.name,

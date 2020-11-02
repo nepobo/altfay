@@ -11,7 +11,18 @@ module Api
       end
       
       def create
-        file = create_file
+        file = User::CreateFile.new(current_user, file_params).perform
+        render json: { success: file.present?, 
+                       file_id: file&.id  }
+      end
+      
+      def create_conversation_file
+        conversation = Chat::Conversation.available_for(current_user)
+                                         .find params[:conversation_id]                                   
+        file = User::CreateConversationFile.new(current_user, 
+                                                conversation,
+                                                file_params)
+                                           .perform
         render json: { success: file.present?, 
                        file_id: file&.id  }
       end
@@ -34,28 +45,6 @@ module Api
         params.require(:file).permit(:title, :file_orig_name, :file_url, 
                                      :file_type, :file_size, :folder_id)
       end
-      
-      def create_file
-        ActiveRecord::Base.transaction do
-          content = if file_params[:file_type].include?("video") 
-            current_user.videos.new(file_params.except(:folder_id))
-          else 
-            current_user.documents.new(file_params.except(:folder_id))
-          end
-          content.save!
-          file = current_user.files.new({content_id: content.id,
-                                         content_type: content.class.name,
-                                         name: content.file_orig_name})
-          if file_params[:folder_id]
-            folder = current_user.file_folders
-                                 .where(id: file_params[:folder_id])
-                                 .first
-            file.folder_id = folder.id unless folder.blank?
-          end
-          file.save!
-          file
-        end
-      end  
        
     end
   end

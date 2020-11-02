@@ -72,6 +72,10 @@ class User::FileFolder < ApplicationRecord
     share_with_groups.each { |group| groups << group }  
   end
   
+  def total_files_size
+    descendants.map { |d| d.files.count }.sum + files.count  
+  end  
+  
   private 
   
   def destroy_descendants

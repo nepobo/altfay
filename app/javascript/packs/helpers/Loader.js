@@ -4,8 +4,8 @@ const Loader = (props) => {
   return (
       <div className="row">
         <div className="col-12 text-center pt-5 pb-5">
-          <div class="spinner-border text-primary" role="status">
-            <span class="sr-only">Loading...</span>
+          <div className="spinner-border text-primary" role="status">
+            <span className="sr-only">Loading...</span>
           </div>
         </div>
       </div>

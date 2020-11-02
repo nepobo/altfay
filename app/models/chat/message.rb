@@ -17,7 +17,7 @@ module Chat
       
     def add_attachments(file_ids:)
       return unless file_ids
-      files = user.files.where(id: file_ids)
+      files = User::File.where(id: file_ids)
       files.each do |file|
         attachments.create(attachment_id: file.id, 
                            attachment_type: file.class.name)

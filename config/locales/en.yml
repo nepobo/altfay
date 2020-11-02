@@ -808,6 +808,7 @@ en:
     shared: Folder was successfully shared
     not_shared: Unable to share the folder
     shared_with_groups: Shared with groups
+    chat_files: Chat files
   document_category:
     document_categories: Document categories
     add_new_category: Add new category

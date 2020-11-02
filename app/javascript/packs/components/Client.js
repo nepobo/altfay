@@ -42,6 +42,14 @@ class Client {
       });        
   }
   
+  createConversationFile(fileData, conversationId) {
+    return this.callApi('/api/v1/files/create_conversation_file.json', {}, 'POST', {file: fileData, conversation_id: conversationId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   deleteFile(fileUrl) {
     return this.callApi('/api/v1/files/destroy_file.json', {}, 'POST', {file_url: fileUrl})
       .catch((error) => {
@@ -59,7 +67,7 @@ class Client {
   }
   
   callApi(url, headers = {}, method = 'get', body = null) {
-    return fetch(url, {
+    return fetch(window.base_url + url, {
       method: method,
       headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json' }, headers),
       body: (body ? JSON.stringify(body): null)

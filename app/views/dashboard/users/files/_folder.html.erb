@@ -5,7 +5,7 @@
       <h6> 
         <%= link_to folder.name, dashboard_folder_path(folder), class: "link-02" %>
       </h6>
-      <span><%= t('file', count: folder.files.size) %></span>
+      <span><%= t('file', count: folder.total_files_size) %></span>
     </div>
     <div class="dropdown-file">
       <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>

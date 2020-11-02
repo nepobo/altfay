@@ -26,7 +26,7 @@ class ChatFileUploader extends React.Component {
       restrictions: { maxNumberOfFiles: 10 },
       autoProceed: true,
       locale: locale
-    }).use(Tus, { endpoint: 'http://localhost:4000/files' })
+    }).use(Tus, { endpoint: window.upload_endpoint })
     
     this.uppy.on('upload-success', (file, response) => {
       let fileData = {title: file.name,
@@ -34,20 +34,17 @@ class ChatFileUploader extends React.Component {
                       file_url: response.uploadURL,
                       file_size: file.size,
                       file_type: file.type}
-      if ( this.props.folderId ) {
-        fileData.folder_id = this.props.folderId
-      }
-      this.createFile(fileData)
+      this.createConversationFile(fileData)
       const newUsedSpace = this.state.usedSpace + file.size
       this.setState(Object.assign({}, this.state, { usedSpace: newUsedSpace }))
     })
     
     this.uppy.on('file-added', (file) => {
       const afterUploadUsedSpace = this.state.usedSpace + file.size
-      if (afterUploadUsedSpace > this.state.storageLimit) {
-        this.uppy.removeFile(file.id)
-        toastr.error(window.t('file.storage_limit_is_exceeded'))
-      }
+      //if (afterUploadUsedSpace > this.state.storageLimit) {
+      //  this.uppy.removeFile(file.id)
+      //  toastr.error(window.t('file.storage_limit_is_exceeded'))
+      //}
     })
     
     this.uppy.on('file-removed', (file, reason) => {
@@ -58,17 +55,12 @@ class ChatFileUploader extends React.Component {
     })
     
     this.uppy.on('dashboard:modal-closed', () => {
-      console.log('Modal is closed')
       this.props.handleFileUploaderClose()
-    })
-    
-    this.uppy.on('dashboard:modal-open', () => {
-      console.log('Modal is open')
     })
   }
   
   componentDidMount() {
-    this.getUserFileStorageLimit()
+    //this.getUserFileStorageLimit()
   }
   
   getUserFileStorageLimit() {
@@ -80,8 +72,8 @@ class ChatFileUploader extends React.Component {
     })
   }
   
-  createFile(fileData) {
-    client.createFile(fileData)
+  createConversationFile(fileData) {
+    client.createConversationFile(fileData, this.props.conversation.id)
     .then((response) => {
       if (response.file_id) {
         this.setState({ uploadedFiles: this.state.uploadedFiles + 1 })
