@@ -79,6 +79,7 @@ class Dashboard::Users::ConversationsController < DashboardController
                                         .ordered
     @direct_conversations = conversations.mode_direct
                                          .joins(:messages)
+                                         .distinct
                                          .ordered
   end
   
