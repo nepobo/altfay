@@ -81,7 +81,9 @@ class ConversationMessageForm extends Component {
     
     return (
       <>
-        <a href={ Routes.documents_dashboard_conversation_message_attachments_path(this.props.conversation.id) } data-toggle="tooltip" data-modal="true" title={ window.t("chat.conversation.add_file") } className="chat-plus"><i data-feather="plus"></i></a>
+        <a href={ Routes.documents_dashboard_conversation_message_attachments_path(this.props.conversation.id) } data-toggle="tooltip" data-modal="true" title={ window.t("chat.conversation.add_file") } className="chat-plus">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </a>
         <div
           id="conversation-text-editor"
           className="conversation-text-editor form-control align-self-center bd-0"
@@ -89,7 +91,7 @@ class ConversationMessageForm extends Component {
         />
         <nav>
           <a href="" onClick={(ev) => this.sendMessage(ev)} data-toggle="tooltip" title={ window.t("chat.conversation.send") } >
-            <i data-feather="send"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </a>
         </nav> 
       </>

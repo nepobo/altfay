@@ -109,10 +109,12 @@ module Chat
       group_ids.each do |group_id|
         group = User::Group.find group_id
         
-        conversation.groups << group
+        conversation.groups << group unless conversation.groups.include?(group)
         
         group.users.each do |user|
-          conversation.participants << user
+          unless conversation.participants.include?(user)
+            conversation.participants << user 
+          end  
         end 
       end  
 

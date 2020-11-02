@@ -13,7 +13,7 @@ class Dashboard::Users::Groups::MembersController < DashboardController
   end
   
   def destroy
-    @member.destroy
+    @group.delete_members([@member.user.id])
     redirect_to dashboard_group_members_path(@group) 
   end  
     

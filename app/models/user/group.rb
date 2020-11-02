@@ -4,21 +4,32 @@ class User::Group < ApplicationRecord
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   belongs_to :company_group, class_name: 'Company::Group', required: false
   has_one  :meeting, dependent: :destroy
-  has_many :members, class_name: 'User::Group::Member'
+  has_many :members, class_name: 'User::Group::Member',
+                     dependent: :destroy  
   has_many :users, through: :members
   has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
-  has_many :documents, through: :contents, source: :contentable,
-           source_type: 'User::Document'
-  has_many :document_categories, through: :contents, source: :contentable,
-           source_type: 'User::DocumentCategory'         
-  has_many :videos, through: :contents, source: :contentable,
-           source_type: 'User::Video'
-  has_many :video_categories, through: :contents, source: :contentable,
-           source_type: 'User::VideoCategory'
-  has_many :members_imports, class_name: 'User::Group::MembersImport', foreign_key: :group_id
-  has_many :conversation_groups, class_name: 'Chat::ConversationGroup', foreign_key: :user_group_id
-  has_many :conversations, through: :conversation_groups, class_name: 'Chat::Conversation'
-  has_many :homework_groups, class_name: 'User::HomeworkGroup'
+  has_many :documents, through: :contents, 
+                       source: :contentable,
+                       source_type: 'User::Document'
+  has_many :document_categories, through: :contents, 
+                                 source: :contentable,
+                                 source_type: 'User::DocumentCategory'         
+  has_many :videos, through: :contents, 
+                    source: :contentable,
+                    source_type: 'User::Video'
+  has_many :video_categories, through: :contents, 
+                              source: :contentable,
+                              source_type: 'User::VideoCategory'
+  has_many :members_imports, class_name: 'User::Group::MembersImport', 
+                             foreign_key: :group_id,
+                             dependent: :destroy  
+  has_many :conversation_groups, class_name: 'Chat::ConversationGroup', 
+                                 foreign_key: :user_group_id,
+                                 dependent: :destroy
+  has_many :conversations, through: :conversation_groups, 
+                           class_name: 'Chat::Conversation'
+  has_many :homework_groups, class_name: 'User::HomeworkGroup',
+                             dependent: :destroy  
   has_many :homeworks, through: :homework_groups  
 
   validates :name, presence: true
@@ -69,18 +80,20 @@ class User::Group < ApplicationRecord
       members.create(user_id: u_id) unless existing_user_ids.include?(u_id)
       # add to conversation
       conversations.each do |conversation|
-        conversation.participants << User.find(u_id)
+        user = User.find(u_id)
+        next if conversation.participants.include?(user)
+        conversation.participants << user
       end  
     end  
   end
   
   def delete_members(user_ids)
-    members.where(id: params[:member_ids]).destroy_all
-    return conversations.blank?
+    members.where(user_id: user_ids).destroy_all
+    return if conversations.blank?
     # remove from conversation
     convo_participants = Chat::ConversationParticipant.where("chat_conversation_id IN (?) 
                                                               AND user_id IN (?)", 
-                                                              conversations.pluck(:id), 
+                                                              conversation_ids, 
                                                               user_ids)
     convo_participants.destroy_all                                                           
   end  
