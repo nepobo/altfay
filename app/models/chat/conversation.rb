@@ -33,7 +33,8 @@ module Chat
         
     def self.available_for(user)
       #return user.conversations if user.tutor?
-      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id).pluck(:chat_conversation_id)
+      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id)
+                                                      .pluck(:chat_conversation_id)
       Chat::Conversation.where(id: conversation_ids) 
     end  
     

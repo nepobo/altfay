@@ -75,8 +75,12 @@ class Dashboard::Users::ConversationsController < DashboardController
     
   def init_conversations
     conversations = Chat::Conversation.available_for(current_user)
-    @group_conversations = conversations.mode_group.ordered
-    @direct_conversations = conversations.mode_direct.ordered
+    @group_conversations = conversations.mode_group
+                                        .ordered
+    @direct_conversations = conversations.mode_direct
+                                         .joins(:messages)
+                                         .distinct
+                                         .ordered
   end
   
   def default_conversation
