@@ -176,7 +176,8 @@ Rails.application.routes.draw do
           get 'join_meeting', on: :member
           post 'join_meeting', on: :member
           scope module: 'pupil_groups' do
-            resources :files
+            resources :files, only: :index
+            resources :folders, only: :show
           end  
         end  
         resources :groups do 
@@ -281,17 +282,6 @@ Rails.application.routes.draw do
       end
       
       resources :potential_tutors, only: :create
-
-      # Room resources.
-      resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
-        member do
-          post '/', to: 'rooms#join', as: :join
-          patch '/', to: 'rooms#update', as: :update
-          post 'update_settings'
-          post 'start'
-          get 'logout'
-        end
-      end  
       
       resources :meetings, param: :meeting_uid do
         member do
@@ -309,9 +299,7 @@ Rails.application.routes.draw do
         
       post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
           
-      # Recording operations routes
       scope '/:meetingID' do
-        # Manage recordings
         scope '/:record_id' do
           get '/', to: 'recordings#edit', as: :edit_recording
           post '/', to: 'recordings#update_recording', as: :update_recording
@@ -358,8 +346,6 @@ Rails.application.routes.draw do
   Refinery::Core::Engine.routes.draw do
     get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
     get "tutors", to: "tutors#index", as: "refinery_tutors"
-    
-    #get "test_meeting_url", to: "meetings#index"
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 

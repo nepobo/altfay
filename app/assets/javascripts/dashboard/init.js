@@ -1,6 +1,8 @@
 $(document).on('turbolinks:load', function(){ 
   'use strict' 
   
+  feather.replace();
+  
   var controller = $("body").data('controller');
   var action = $("body").data('action');
   var showSidebar = $("body").data('sidebar');
@@ -38,17 +40,12 @@ $(document).on('turbolinks:load', function(){
   
   if (controller == "dashboard/users/groups" && action == "show" || 
       controller == "dashboard/users/groups/members" && action == "index" || 
-      controller == "dashboard/users/groups/documents" && action == "index" ||
-      controller == "dashboard/users/groups/videos" && action == "index" ||
       controller == "dashboard/users/pupil_groups" && action == "show" || 
       controller == "dashboard/users/pupil_groups/files" && action == "index" || 
+      controller == "dashboard/users/pupil_groups/folders" && action == "show" || 
       controller == "dashboard/meetings" && action == "show" ||
-      controller == "dashboard/users/documents" && action == "index" ||
       controller == "dashboard/recordings" && action == "index" ||
-      controller == "dashboard/users/pupil_documents" && action == "index" ||
       controller == "dashboard/users" && action == "edit" || 
-      controller == "dashboard/users/videos" && action == "index" && !showSidebar || 
-      controller == "dashboard/users/pupil_videos" && action == "index" && !showSidebar ||
       controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ||
       controller == "dashboard/users/files" && action == "index" && !showSidebar || 
       controller == "dashboard/users/folders" && action == "show" && !showSidebar ||

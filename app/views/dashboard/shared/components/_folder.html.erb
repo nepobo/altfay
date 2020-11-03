@@ -3,7 +3,7 @@
     <i data-feather="folder"></i>
     <div class="media-body">
       <h6> 
-        <%= link_to folder.name, dashboard_shared_folder_path(folder), class: "link-02" %>
+        <%= yield %>
       </h6>
       <span><%= t('file', count: folder.total_files_size) %></span>
     </div>

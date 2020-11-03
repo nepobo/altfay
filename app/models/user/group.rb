@@ -157,8 +157,8 @@ class User::Group < ApplicationRecord
     end  
   end
   
-  def add_folders(folder_ids)
-    (folder_ids - folders.pluck(:id)).each do |folder_id|
+  def add_folders(new_folder_ids)
+    (new_folder_ids - folder_ids).each do |folder_id|
       contents.create(contentable_id: folder_id, 
                       contentable_type: "User::FileFolder")
     end  

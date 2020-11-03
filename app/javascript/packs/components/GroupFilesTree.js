@@ -18,7 +18,8 @@ class GroupFilesTree extends React.Component {
     checked: [],
     expanded: [],
     nodes: [],
-    isLoading: true
+    isLoading: true,
+    buttonDisabled: false
   }
   
   componentDidMount() {
@@ -45,16 +46,15 @@ class GroupFilesTree extends React.Component {
   }
   
   sendFiles = () => {
+    this.setState({ buttonDisabled: true })
     client.createGroupFiles(this.state.checked, window.group_id).
     then((response) => {
-      console.log(response)
-      window.location.reload
+      document.location.reload()
     })
-    //this.handleClose()
   }
   
   render () {
-    const { checked, expanded, nodes, isLoading } = this.state
+    const { checked, expanded, nodes, isLoading, buttonDisabled } = this.state
     
     return (
       <>
@@ -87,8 +87,11 @@ class GroupFilesTree extends React.Component {
           </Modal.Body>
           <Modal.Footer>
             <a href="#" className="btn btn-link" onClick={() => this.handleClose()}>{ window.t('cancel') }</a>
-            <Button className="btn btn-primary ml-auto" onClick={this.sendFiles}>
-              { window.t('add') }
+            <Button className="btn btn-primary ml-auto" disabled={buttonDisabled} onClick={this.sendFiles}>
+              { buttonDisabled &&
+                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              }
+              &#160;{ window.t('add') }
             </Button>
           </Modal.Footer>
         </Modal>
