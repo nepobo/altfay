@@ -29,7 +29,7 @@ class User::FileFolder < ApplicationRecord
     where("name ILIKE ?", "%#{folder_name}%")
   end
   
-  def self.accessible_for(user, tutor_id=nil)
+  def self.accessible_for(user, tutor_id=nil, search=nil)
     groups_list = if tutor_id.present? 
       user.tutor_groups.where(user_id: tutor_id)
     else 
@@ -43,7 +43,8 @@ class User::FileFolder < ApplicationRecord
                           map(&:contentable).compact                          
     folder_ids = folders.map(&:id)
     folders.map { |folder| folder_ids << folder.descendant_ids }
-    where(id: folder_ids.flatten.uniq)                      
+    base_scope = where(id: folder_ids.flatten.uniq)
+    search.present? ? base_scope.with_name(search) : base_scope                     
   end
   
   def full_name

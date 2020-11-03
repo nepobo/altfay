@@ -1,0 +1,28 @@
+<% if files.empty? && folders.empty? %>
+  <div class="text-center h4 p-6 font-weight-normal">
+    <%= t("file.no_user_files") %> 
+  </div>
+<% else %>
+  <% if folders.any? %>
+    <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("folder.folders") %></label>
+    <div class="row">
+      <% folders.each do |folder| %>
+        <%= render "dashboard/users/shared_files/folder", folder: folder %>
+      <% end %>
+    </div>
+  <% end %> 
+  <% if files.any? %>
+    <hr class="mg-y-40 bd-0">
+    <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("file.files") %></label>
+    <div class="row">
+      <br/>
+      <% files.each do |file| %>
+        <% if file.video? %>
+          <%= render "dashboard/users/shared_files/video", file: file %>
+        <% else %>
+          <%= render "dashboard/users/shared_files/document", file: file %>
+        <% end %>
+      <% end %>  
+    </div>
+  <% end %>   
+<% end %>

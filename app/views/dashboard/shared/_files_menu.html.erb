@@ -3,10 +3,15 @@
     <%= active_link_to dashboard_files_path, class: "nav-link", active: [['dashboard/users/files', 'dashboard/users/folders'], []] do %>
       <i data-feather="folder"></i> <span><%= t("my_files") %></span>
     <% end %>
+    <%= active_link_to dashboard_shared_files_path, class: "nav-link", active: [['dashboard/users/shared_files', 'dashboard/users/shared_folders'], []] do %>
+      <i data-feather="users"></i> <span><%= t("shared_files") %></span>
+    <% end %>
+  <% else %>
+    <%= active_link_to dashboard_shared_files_path, class: "nav-link", active: [['dashboard/users/shared_files', 'dashboard/users/shared_folders'], []] do %>
+      <i data-feather="folder"></i> <span><%= t("file.all_files") %></span>
+    <% end %>
   <% end %>
-  <%= active_link_to dashboard_shared_files_path, class: "nav-link", active: [['dashboard/users/shared_files', 'dashboard/users/shared_folders'], []] do %>
-    <i data-feather="users"></i> <span><%= t("shared_files") %></span>
-  <% end %>
+  
   <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
     <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
   <% end %>

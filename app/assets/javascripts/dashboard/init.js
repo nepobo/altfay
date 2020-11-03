@@ -52,6 +52,9 @@ $(document).on('turbolinks:load', function(){
       controller == "dashboard/users/personal_pages" && action == "edit" && !showSidebar ||
       controller == "dashboard/users/files" && action == "index" && !showSidebar || 
       controller == "dashboard/users/folders" && action == "show" && !showSidebar ||
+      controller == "dashboard/users/shared_files" && action == "index" && !showSidebar || 
+      controller == "dashboard/users/shared_files" && action == "tutor_files" && !showSidebar ||
+      controller == "dashboard/users/shared_folders" && action == "show" && !showSidebar ||
       controller == "dashboard/meetings" && action == "join" || 
       controller == "dashboard/meetings" && action == "index" && !showSidebar || 
       controller == "dashboard/users/homeworks" && action == "show" || 

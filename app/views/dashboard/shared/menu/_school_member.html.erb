@@ -15,7 +15,7 @@
   <div><%= t("contact.contacts") %></div>
 <% end %>
 <%= active_link_to dashboard_conversations_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("chat.chat")} do %>
-  <i data-feather="message-square"></i>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
   <div><%= t("chat.chat") %></div>
 <% end %>
 <% if policy(User::Homework).index? %>
@@ -37,12 +37,6 @@
 <%= active_link_to (current_user.tutor? ? dashboard_videos_path(sidebar: true) : dashboard_pupil_videos_path(sidebar: true)), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("files")}, active: [['dashboard/users/videos', 'dashboard/users/documents', 'dashboard/recordings', 'dashboard/users/pupil_videos', 'dashboard/users/pupil_documents'], []] do %>
   <i data-feather="film"></i>
   <div><%= t("files") %></div>
-<% end %>
-<% if current_user.company.present? && current_user.company.school? %>
-  <%= active_link_to dashboard_school_schedule_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("schedule.schedule")} do %> 
-    <i data-feather="calendar"></i>
-    <div><%= t("schedule.schedule") %></div>
-  <% end %>
 <% end %>
 <% if current_user.tutor? %>
   <%= active_link_to dashboard_edit_personal_page_path(sidebar: true), data: {toggle: "tooltip", placement: "right", "original-title" => t("header.dropdown.settings")}, class: "nav-link", active: [['dashboard/users/personal_pages', 'dashboard/users'], []] do %>

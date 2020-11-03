@@ -1,0 +1,11 @@
+<div class="col-sm-6 col-lg-4 col-xl-3" id="folder_<%= folder.id %>">
+  <div class="media media-folder group-media-folder">
+    <i data-feather="folder"></i>
+    <div class="media-body">
+      <h6> 
+        <%= link_to folder.name, dashboard_shared_folder_path(folder), class: "link-02" %>
+      </h6>
+      <span><%= t('file', count: folder.total_files_size) %></span>
+    </div>
+  </div>
+</div>

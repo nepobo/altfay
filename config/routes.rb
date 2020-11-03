@@ -59,11 +59,15 @@ Rails.application.routes.draw do
         get '/:user_uid/edit', to: 'users#edit', as: :edit_user
         patch '/:user_uid/edit', to: 'users#update', as: :update_user
         delete '/:user_uid', to: 'users#destroy', as: :delete_user
-        patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', as: :update_user_time_zone
-        patch '/:user_uid/change_interface', to: 'users#change_interface', as: :change_user_interface
-        patch '/update_language', to: 'users#update_language', as: :update_user_language
+        patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', 
+                                             as: :update_user_time_zone
+        patch '/:user_uid/change_interface', to: 'users#change_interface', 
+                                             as: :change_user_interface
+        patch '/update_language', to: 'users#update_language', 
+                                  as: :update_user_language
               
-        get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
+        get '/:user_uid/account_activations', to: 'account_activations#new', 
+                                              as: :account_activation
         post '/:user_uid/account_activations', to: 'account_activations#request_code', 
                                                as: :account_activation_request_code
         match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code',
@@ -72,14 +76,18 @@ Rails.application.routes.draw do
       end
       
       scope module: 'users' do
-        get '/personal_page', to: 'personal_pages#edit', as: :edit_personal_page
-        put '/personal_page', to: 'personal_pages#update', as: :update_personal_page 
+        get '/personal_page', to: 'personal_pages#edit', 
+                              as: :edit_personal_page
+        put '/personal_page', to: 'personal_pages#update', 
+                              as: :update_personal_page 
         
         get '/schedule', to: 'schedule_items#index', as: :user_schedule
         post '/schedule', to: 'schedule_items#create'
         delete '/schedule', to: 'schedule_items#destroy'
-        post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
-        get '/school_schedule', to: 'schedule_items#school_schedule', as: :school_schedule
+        post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', 
+                                              as: :set_user_lesson_duration
+        get '/school_schedule', to: 'schedule_items#school_schedule', 
+                                as: :school_schedule
         
         resources :documents, only: [:index, :edit, :update]
         resources :videos, only: [:index, :show, :edit, :update] do 
@@ -102,7 +110,12 @@ Rails.application.routes.draw do
             post :share
           end 
         end
-        resources :shared_files, only: :index
+        resources :shared_files, only: :index do 
+          get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
+                                       as: :tutor_files,
+                                       on: :collection 
+        end
+        resources :shared_folders, only: :show
         resources :folders do 
           collection do 
             patch :sort

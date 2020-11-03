@@ -34,7 +34,7 @@ class User::File < ApplicationRecord
   
   validates :name, presence: true
     
-  scope :ordered, -> { order(:position) }
+  scope :ordered, -> { order(:position, :name) }
   scope :ordered_by_content, -> { order(:folder_id, :position, :name) }
   scope :roots, -> { where(folder_id: nil) }  
   
@@ -42,13 +42,29 @@ class User::File < ApplicationRecord
   
   def self.with_name(name)
     return none unless name
-    .where("name ILIKE ?", "%#{name}%")       
+    where("name ILIKE ?", "%#{name}%")       
   end
   
   def self.with_file_url(url)
     return nil unless url
     joins(JOIN_SQL)
     .where("user_videos.file_url = ? OR user_documents.file_url = ?", url, url) 
+  end
+  
+  def self.accessible_for(user, tutor_id=nil, search=nil)
+    groups_list = if tutor_id.present? 
+      user.tutor_groups.where(user_id: tutor_id)
+    else 
+      user.tutor_groups
+    end  
+    groups_file_ids = User::Group::Content.
+                         joins(:group).
+                         where(contentable_type: "User::File",
+                               user_groups: {id: groups_list.pluck(:id)}
+                               ).
+                         map(&:contentable).compact.map(&:id)
+    base_scope = where(id: groups_file_ids)
+    search.present? ? base_scope.with_name(search) : base_scope
   end
     
   def video?
