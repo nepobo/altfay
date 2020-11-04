@@ -6,6 +6,7 @@
 
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_packs_with_chunks_tag 'uploader_container', 'files_tree_container' %>
 <% end %>
 
 <% content_for :body_class, "app-filemgr no-right-sidebar" %>  
