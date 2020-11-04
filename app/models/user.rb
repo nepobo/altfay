@@ -449,7 +449,7 @@ class User < ApplicationRecord
   end  
   
   def used_storage_space
-    used_space = videos.sum(:file_size) + documents.sum(:file_size) 
+    used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 
     return file_storage_limit_in_bytes if used_space > file_storage_limit_in_bytes
     used_space    
   end
