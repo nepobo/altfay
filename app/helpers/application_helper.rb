@@ -73,4 +73,9 @@ module ApplicationHelper
     return false unless current_user
     current_user.company_admin? && current_user.interface_admin?
   end
+  
+  def video_path_for(user:, video:)
+    return dashboard_video_path(video) if video.user == user
+    dashboard_pupil_video_path(video)
+  end
 end

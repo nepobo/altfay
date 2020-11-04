@@ -28,8 +28,8 @@
   <i data-feather="video"></i>
   <div><%= t("meeting.meetings_brief") %></div>
 <% end %>
-<%= active_link_to (current_user.tutor? ? dashboard_videos_path(sidebar: true) : dashboard_pupil_videos_path(sidebar: true)), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("files")}, active: [['dashboard/users/videos', 'dashboard/users/documents', 'dashboard/recordings', 'dashboard/users/pupil_videos', 'dashboard/users/pupil_documents'], []] do %>
-  <i data-feather="film"></i>
+<%= active_link_to (current_user.tutor? ? dashboard_files_path(sidebar: true) : dashboard_shared_files_path(sidebar: true)), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("files")}, active: [['dashboard/users/videos', 'dashboard/users/documents', 'dashboard/recordings', 'dashboard/users/pupil_videos', 'dashboard/users/pupil_documents'], []] do %>
+  <i data-feather="file"></i>
   <div><%= t("files") %></div>
 <% end %>
 <% if current_user.tutor? %>
