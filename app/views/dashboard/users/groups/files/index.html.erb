@@ -9,6 +9,7 @@
 
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_packs_with_chunks_tag 'files_tree_container' %>
 <% end %>
 
 <% content_for :left_sidebar_header do %>

@@ -16,7 +16,7 @@ class User::FileFolder < ApplicationRecord
                             dependent: :destroy
   has_many :groups, through: :group_contents 
   
-  #before_destroy :destroy_descendants
+  before_destroy :destroy_descendants
   
   validates :name, presence: true
   

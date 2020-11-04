@@ -30,7 +30,7 @@ class User::File < ApplicationRecord
                                        class_name: "User::Homework::Attachment",
                                        dependent: :nullify 
   
-  #before_destroy :destroy_content
+  before_destroy :destroy_content
   
   validates :name, presence: true
     
@@ -109,10 +109,10 @@ class User::File < ApplicationRecord
   end 
   
   def destroy_content
-    #copies = owner.files.where(content_id: self.content_id,
-    #                           content_type: self.content_type)
-    #                    .where.not(id: self.id)                                  
-    #content.discard unless copies.any?                           
+    copies = owner.files.where(content_id: self.content_id,
+                               content_type: self.content_type)
+                        .where.not(id: self.id)                                  
+    content.discard unless copies.any?                           
   end   
   
 end  

@@ -42,5 +42,14 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
   attributes :deleted
   def deleted
     object.attachment.blank?
+  end
+  
+  attributes :content_id
+  def content_id
+    if object.attachment_type == "User::File"
+      object.attachment&.content_id
+    else   
+      object.attachment_id
+    end
   end  
 end
