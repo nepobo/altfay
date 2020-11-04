@@ -3,7 +3,9 @@ class Dashboard::Users::PupilGroups::FoldersController < DashboardController
   before_action :find_group
        
   def show
-    @folder = @group.folders.find params[:id]
+    @avialable_folders = User::FileFolder.accessible_for(current_user, 
+                                                         @group.owner.id)
+    @folder = @avialable_folders.find params[:id]
     @folders = @folder.children.ordered
     @files = @folder.files.ordered 
   end

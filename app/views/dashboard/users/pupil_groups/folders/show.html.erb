@@ -32,7 +32,9 @@
         <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
           <li class="breadcrumb-item"><%= link_to t("file.files"), dashboard_pupil_group_files_path(@group) %></li>
           <% @folder.ancestors.each do |ancestor| %>
-            <li class="breadcrumb-item"><%= link_to ancestor.name, dashboard_pupil_group_folder_path(@group, ancestor) %></li>
+            <% if @avialable_folders.include?(ancestor) %>
+              <li class="breadcrumb-item"><%= link_to ancestor.name, dashboard_pupil_group_folder_path(@group, ancestor) %></li>
+            <% end %>  
           <% end %>
           <li class="breadcrumb-item active" aria-current="page"><%= @folder.name %></li>
         </ol>

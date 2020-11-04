@@ -4,7 +4,7 @@ class Dashboard::Users::PupilGroups::FilesController < DashboardController
        
   def index
     @files = @group.files.distinct.ordered
-    @folders = @group.folders.distinct.roots 
+    @folders = @group.folders.distinct.ordered
   end
     
   private

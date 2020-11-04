@@ -37,7 +37,7 @@
         <div class="row">
           <% @folders.each do |folder| %>
             <%= render "dashboard/shared/components/folder", folder: folder do %>
-              <%= link_to folder.name, dashboard_pupil_group_folder_path(@group, folder), class: "link-02" %>
+              <%= link_to folder.full_name, dashboard_pupil_group_folder_path(@group, folder), class: "link-02" %>
             <% end %>  
           <% end %>
         </div>
