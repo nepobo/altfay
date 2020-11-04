@@ -59,11 +59,15 @@ Rails.application.routes.draw do
         get '/:user_uid/edit', to: 'users#edit', as: :edit_user
         patch '/:user_uid/edit', to: 'users#update', as: :update_user
         delete '/:user_uid', to: 'users#destroy', as: :delete_user
-        patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', as: :update_user_time_zone
-        patch '/:user_uid/change_interface', to: 'users#change_interface', as: :change_user_interface
-        patch '/update_language', to: 'users#update_language', as: :update_user_language
+        patch '/:user_uid/update_time_zone', to: 'users#update_time_zone', 
+                                             as: :update_user_time_zone
+        patch '/:user_uid/change_interface', to: 'users#change_interface', 
+                                             as: :change_user_interface
+        patch '/update_language', to: 'users#update_language', 
+                                  as: :update_user_language
               
-        get '/:user_uid/account_activations', to: 'account_activations#new', as: :account_activation
+        get '/:user_uid/account_activations', to: 'account_activations#new', 
+                                              as: :account_activation
         post '/:user_uid/account_activations', to: 'account_activations#request_code', 
                                                as: :account_activation_request_code
         match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code',
@@ -72,22 +76,59 @@ Rails.application.routes.draw do
       end
       
       scope module: 'users' do
-        get '/personal_page', to: 'personal_pages#edit', as: :edit_personal_page
-        put '/personal_page', to: 'personal_pages#update', as: :update_personal_page 
+        get '/personal_page', to: 'personal_pages#edit', 
+                              as: :edit_personal_page
+        put '/personal_page', to: 'personal_pages#update', 
+                              as: :update_personal_page 
         
         get '/schedule', to: 'schedule_items#index', as: :user_schedule
         post '/schedule', to: 'schedule_items#create'
         delete '/schedule', to: 'schedule_items#destroy'
-        post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', as: :set_user_lesson_duration
-        get '/school_schedule', to: 'schedule_items#school_schedule', as: :school_schedule
+        post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', 
+                                              as: :set_user_lesson_duration
+        get '/school_schedule', to: 'schedule_items#school_schedule', 
+                                as: :school_schedule
         
-        resources :documents
-        resources :videos do 
+        resources :documents, only: [:index, :edit, :update]
+        resources :videos, only: [:index, :show, :edit, :update] do 
           resources :time_stamps
           collection do 
             patch :sort
           end  
         end
+        resources :files, only: [:index, :destroy] do 
+          collection do 
+            patch :sort
+          end
+          member do 
+            get :show_copy_dialog
+            post :copy
+            get :show_move_dialog
+            post :move
+            get :details
+            get :show_share_dialog
+            post :share
+          end 
+        end
+        resources :shared_files, only: :index do 
+          get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
+                                       as: :tutor_files,
+                                       on: :collection 
+        end
+        resources :shared_folders, only: :show
+        resources :folders do 
+          collection do 
+            patch :sort
+          end
+          member do 
+            get :show_copy_dialog
+            post :copy
+            get :show_move_dialog
+            post :move
+            get :show_share_dialog
+            post :share
+          end
+        end 
         resources :video_categories
         resources :document_categories
         resources :pupil_videos, only: [:index, :show]
@@ -125,10 +166,8 @@ Rails.application.routes.draw do
             end
             resources :message_attachments do 
               collection do 
-                get :videos
-                get :documents
-                post :add_documents
-                post :add_videos
+                get :files
+                post :add_files
               end  
             end  
           end  
@@ -137,7 +176,8 @@ Rails.application.routes.draw do
           get 'join_meeting', on: :member
           post 'join_meeting', on: :member
           scope module: 'pupil_groups' do
-            resources :files
+            resources :files, only: :index
+            resources :folders, only: :show
           end  
         end  
         resources :groups do 
@@ -148,6 +188,18 @@ Rails.application.routes.draw do
                 post :bulk_destroy
                 match :import, via: [:get, :post]
                 get :export
+              end  
+            end
+            resources :files, only: :index do 
+              collection do
+                get  :show_files_list
+                get  :show_folders_list
+                post :bulk_create
+                post :bulk_destroy
+              end
+              member do 
+                delete :destroy_file
+                delete :destroy_folder
               end  
             end
             resources :documents, only: :index do 
@@ -230,17 +282,6 @@ Rails.application.routes.draw do
       end
       
       resources :potential_tutors, only: :create
-
-      # Room resources.
-      resources :rooms, only: [:index, :create, :show, :destroy, :new], param: :room_uid do
-        member do
-          post '/', to: 'rooms#join', as: :join
-          patch '/', to: 'rooms#update', as: :update
-          post 'update_settings'
-          post 'start'
-          get 'logout'
-        end
-      end  
       
       resources :meetings, param: :meeting_uid do
         member do
@@ -258,9 +299,7 @@ Rails.application.routes.draw do
         
       post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
           
-      # Recording operations routes
       scope '/:meetingID' do
-        # Manage recordings
         scope '/:record_id' do
           get '/', to: 'recordings#edit', as: :edit_recording
           post '/', to: 'recordings#update_recording', as: :update_recording
@@ -285,11 +324,20 @@ Rails.application.routes.draw do
          end 
        end
        resources :notifications
+       resources :files, only: [:index, :create] do 
+         post :destroy_file, on: :collection
+         post :create_conversation_file, on: :collection
+         get :get_file_structure, on: :collection
+       end 
+       resources :group_files, only: [:index, :create]
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages
          end 
        end
+       resources :settings do
+         get :get_storage_limit, on: :collection
+       end 
      end
   end
   
@@ -298,8 +346,6 @@ Rails.application.routes.draw do
   Refinery::Core::Engine.routes.draw do
     get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
     get "tutors", to: "tutors#index", as: "refinery_tutors"
-    
-    #get "test_meeting_url", to: "meetings#index"
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 

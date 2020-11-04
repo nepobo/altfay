@@ -41,7 +41,7 @@
                   <%= check_box_tag "document_ids[]", document.id, false, class: "custom-control-input" %>
                   <span class="custom-control-label">
                     <text>
-                      <%= [image_tag(FileTypeIcon.for_file_type(document.file_type), width: "25px"), document.title].join(" ").html_safe %>
+                      <%= [content_tag(:i, "", class: FileTypeIcon.for_file_type(document.file_type)), document.title].join(" ").html_safe %>
                       <% if document.category %>
                         <small>/ <%= document.category.full_title %></small>
                       <% end %>

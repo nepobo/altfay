@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201010133951) do
+ActiveRecord::Schema.define(version: 20201031161253) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -660,6 +660,7 @@ ActiveRecord::Schema.define(version: 20201010133951) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.float "document_size_limit", default: 0.2
+    t.float "file_storage_limit", default: 30.0
     t.index ["user_id"], name: "index_tutor_profiles_on_user_id"
   end
 
@@ -698,13 +699,54 @@ ActiveRecord::Schema.define(version: 20201010133951) do
     t.boolean "is_free", default: false
     t.string "file_orig_name"
     t.string "file_url"
-    t.integer "file_size"
+    t.bigint "file_size"
     t.string "file_type", limit: 255
     t.string "file_uid"
     t.integer "status"
     t.integer "document_category_id"
+    t.datetime "discarded_at"
+    t.index ["discarded_at"], name: "index_user_documents_on_discarded_at"
     t.index ["document_category_id"], name: "index_user_documents_on_document_category_id"
     t.index ["user_id"], name: "index_user_documents_on_user_id"
+  end
+
+  create_table "user_files", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "folder_id"
+    t.bigint "content_id", null: false
+    t.string "content_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "position", default: 0
+    t.datetime "discarded_at"
+    t.string "name"
+    t.bigint "creator_id"
+    t.index ["content_id", "content_type"], name: "index_user_files_on_content_id_and_content_type"
+    t.index ["discarded_at"], name: "index_user_files_on_discarded_at"
+    t.index ["folder_id"], name: "index_user_files_on_folder_id"
+    t.index ["user_id"], name: "index_user_files_on_user_id"
+  end
+
+  create_table "user_folder_files", force: :cascade do |t|
+    t.bigint "file_id", null: false
+    t.bigint "folder_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["file_id"], name: "index_user_folder_files_on_file_id"
+    t.index ["folder_id"], name: "index_user_folder_files_on_folder_id"
+  end
+
+  create_table "user_folders", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name"
+    t.string "ancestry"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "position", default: 0
+    t.bigint "chat_conversation_id"
+    t.boolean "conversation_folder", default: false
+    t.index ["ancestry"], name: "index_user_folders_on_ancestry"
+    t.index ["user_id"], name: "index_user_folders_on_user_id"
   end
 
   create_table "user_group_contents", force: :cascade do |t|
@@ -827,7 +869,7 @@ ActiveRecord::Schema.define(version: 20201010133951) do
     t.integer "access_level", default: 0
     t.string "file_orig_name"
     t.string "file_url"
-    t.integer "file_size"
+    t.bigint "file_size"
     t.string "file_type", limit: 32
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -836,6 +878,8 @@ ActiveRecord::Schema.define(version: 20201010133951) do
     t.integer "video_category_id"
     t.integer "position", default: 0
     t.boolean "is_free", default: false
+    t.datetime "discarded_at"
+    t.index ["discarded_at"], name: "index_user_videos_on_discarded_at"
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 

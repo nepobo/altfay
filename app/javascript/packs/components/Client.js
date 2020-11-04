@@ -26,8 +26,56 @@ class Client {
       });            
   }
   
+  getTutorFileStorageLimit() {
+    return this.callApi("/api/v1/settings/get_storage_limit.json")
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
+  createFile(fileData) {
+    return this.callApi('/api/v1/files.json', {}, 'POST', {file: fileData})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  createConversationFile(fileData, conversationId) {
+    return this.callApi('/api/v1/files/create_conversation_file.json', {}, 'POST', {file: fileData, conversation_id: conversationId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  deleteFile(fileUrl) {
+    return this.callApi('/api/v1/files/destroy_file.json', {}, 'POST', {file_url: fileUrl})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  getFileStructure() {
+    return this.callApi("/api/v1/files/get_file_structure.json")
+      .catch((error) => {
+        this.handleApiError(error);
+        return [];
+      });            
+  }
+  
+  createGroupFiles(filesFolders, groupId) {
+    return this.callApi('/api/v1/group_files.json', {}, 'POST', {files_folders: filesFolders, group_id: groupId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
-    return fetch(url, {
+    return fetch(window.base_url + url, {
       method: method,
       headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json' }, headers),
       body: (body ? JSON.stringify(body): null)

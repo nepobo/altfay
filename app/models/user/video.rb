@@ -1,5 +1,9 @@
 class User::Video < ApplicationRecord
+  include Discard::Model
+  
   self.table_name = "user_videos"
+  
+  #default_scope -> { kept }
   
   attr_accessor :file
   
@@ -10,8 +14,11 @@ class User::Video < ApplicationRecord
                         foreign_key: :video_category_id,
                         required: false
   has_many :time_stamps, class_name: "User::Video::TimeStamp", 
-                         foreign_key: :video_id
-  has_many :group_contents, as: :contentable, class_name: "User::Group::Content"
+                         foreign_key: :video_id,
+                         dependent: :destroy
+  has_many :group_contents, as: :contentable, 
+                            class_name: "User::Group::Content",
+                            dependent: :destroy
   has_many :groups, through: :group_contents                       
   
   before_save :set_file_uid, if: :file_url_change_to_be_saved
@@ -27,10 +34,9 @@ class User::Video < ApplicationRecord
   validate :file_presence
   
   scope :ordered, -> { order(:position, :title) }
-  scope :find_by_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
+  scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
   scope :find_by_category, -> (category_id) { where(video_category_id: category_id) }
-  scope :find_by_access_level, -> (access_level) { where(access_level: access_level) } 
   scope :free, -> { where(access_level: 0) }
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
@@ -96,12 +102,20 @@ class User::Video < ApplicationRecord
   end   
   
   def image_url
+    return dev_image_url if Rails.env.development?
     [app_config.media_server_url, 
      "video_images/", 
      "#{self.user_id}/",
      self.file_uid,
      ".jpg?t=#{self.updated_at.to_i}"].join
   end
+  
+  def dev_image_url
+    [app_config.media_server_url, 
+     "videos/", 
+     self.file_uid, 
+     "/get_image"].join
+  end  
   
   def ready?
     status == "ready"

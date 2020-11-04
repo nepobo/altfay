@@ -1,19 +1,9 @@
-toggleDeleteGroupContentBtn = function() {
-  if ( $("#groupVideos input[name='video_category_ids[]']:checked").length == 0 && 
-       $("#groupVideos input[name='video_ids[]']:checked").length == 0 ) {
-    $("#deleteGroupContentBtn").attr("disabled", true);     
-  } else {
-    $("#deleteGroupContentBtn").attr("disabled", false);  
-  }      
-};
-
 $(document).on('turbolinks:load', function(){
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
   if (controller == "dashboard/users/groups/members" || 
-      controller == "dashboard/users/groups/documents" || 
-      controller == "dashboard/users/groups/videos") {
+      controller == "dashboard/users/groups/files") {
     $("#deleteGroupContentBtn").on("click", function(e){
       e.preventDefault();
       if ( $("#groupContentList input:checkbox:checked").length == 0 ) {
@@ -24,27 +14,13 @@ $(document).on('turbolinks:load', function(){
     });
   }
   
-  if ( controller == "dashboard/users/groups/videos" || 
-       controller == "dashboard/users/groups/documents" ) {
+  if ( controller == "dashboard/users/groups/files" ) {
     
-    
-    $("input[name='video_category_ids[]']").on("change", function(){
+    $("input[name='folder_ids[]']").on("change", function(){
       var id = $(this).data("id");
       var isChecked = $(this).is(":checked");
       $(`input[data-parent='${id}']`).each(function(index) {
         if ( !$(this).data("added") == true ) { 
-          $(this).prop('checked', isChecked);
-          $(this).prop('disabled', isChecked);
-          $(this).trigger("change");
-        }  
-      });
-    });
-    
-    $("input[name='document_category_ids[]']").on("change", function(){
-      var id = $(this).data("id");
-      var isChecked = $(this).is(":checked");
-      $(`input[data-parent='${id}']`).each(function(index) {
-        if ( !$(this).data("added") == true  ) {
           $(this).prop('checked', isChecked);
           $(this).prop('disabled', isChecked);
           $(this).trigger("change");

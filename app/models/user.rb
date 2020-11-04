@@ -35,6 +35,10 @@ class User < ApplicationRecord
            dependent: :destroy
   has_many :documents, class_name: "User::Document", dependent: :destroy
   has_many :videos, class_name: "User::Video", dependent: :destroy
+  has_many :files, class_name: "User::File", dependent: :destroy
+  has_many :created_files, class_name: "User::File", 
+                           foreign_key: :creator_id,
+                           dependent: :nullify
   has_many :articles, class_name: "User::Article", dependent: :destroy
   has_many :pupil_subscriptions, class_name: "Subscription",
                                  foreign_key: :tutor_id,
@@ -49,6 +53,9 @@ class User < ApplicationRecord
                          foreign_key: :tutor_id,
                          dependent: :destroy
   has_many :incoming_invitations, class_name: "Invitation", dependent: :destroy
+  has_many :file_folders, 
+           class_name: "User::FileFolder", 
+           dependent: :destroy
   has_many :video_categories, 
            class_name: "User::VideoCategory", 
            dependent: :destroy
@@ -112,6 +119,8 @@ class User < ApplicationRecord
   has_secure_password(validations: false)
   
   alias_method :user_videos, :videos
+  
+  delegate :file_storage_limit, to: :profile, allow_nil: true
 
   class << self
     def find_by_phone_number(phone_number)
@@ -433,7 +442,17 @@ class User < ApplicationRecord
   
   def offline!
     update_attributes(online: false)
+  end
+  
+  def file_storage_limit_in_bytes
+    file_storage_limit * 1024 * 1024 * 1024
   end  
+  
+  def used_storage_space
+    used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 
+    return file_storage_limit_in_bytes if used_space > file_storage_limit_in_bytes
+    used_space    
+  end
    
   private
 

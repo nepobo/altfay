@@ -145,36 +145,23 @@ module Chat
       conversation.messages.create! body: text, user: user
     end
     
-    def add_documents_to_conversation(id:, document_ids:)
+    def add_files_to_conversation(id:, file_ids:)
       conversation = find_conversation(id: id)
       
       return unless conversation
       
       message = conversation.messages.new(user: user)
       
-      if message.save 
-        document_ids.each do |document_id|
-          message.attachments.create(attachment_id: document_id, 
-                                     attachment_type: "User::Document")
-        end
-      end    
-    end
-      
-    def add_videos_to_conversation(id:, video_ids:)
-      conversation = find_conversation(id: id)
-      
-      return unless conversation
-      
-      message = conversation.messages.new(user: user)
+      files = user.files.find_by_id file_ids
       
       if message.save 
-        video_ids.each do |video_id|
-          message.attachments.create(attachment_id: video_id, 
-                                     attachment_type: "User::Video")
+        files.each do |file|
+          message.attachments.create(attachment_id: file.content.id, 
+                                     attachment_type: file.content.class.name)
         end
-      end    
+      end 
     end
-
+      
     def remove_message(id:)
       Message.find(id).destroy!
     end

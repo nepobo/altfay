@@ -190,10 +190,6 @@ form {
     font-size: 12px;
     color: #8392a5;
   }
-  .card-footer {
-    height: 15px;
-    padding: 5px 0 !important;
-  }
 }
 
 .file-recording {
@@ -311,11 +307,10 @@ form {
     width: 250px;
   }
   .document-attachment {
-    text-align: center;
-    .card-body {
-      text-align: left;
+    text-align: left;
+    i {
+      font-size: 24px;
     }
-    width: 250px;
   }
   p {
     margin-bottom: 5px;
@@ -342,6 +337,12 @@ form {
   }
 }
 
+.card-file-thumb {
+  a {
+    color: inherit;
+  }
+}
+
 #search_bar {
   input {
     @media (min-width: 576px) and (max-width: 620px){
@@ -363,6 +364,11 @@ form {
       overflow-y: auto;
     }
   }
+}
+
+#modalFoldersList {
+  max-height: 250px;
+  overflow-y: auto;
 }
 
 @media (min-width: 1200px) {

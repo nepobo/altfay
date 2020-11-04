@@ -4,6 +4,11 @@ module Chat
   class Conversation < ApplicationRecord
     enum convo_mode: [:group, :direct], _prefix: :mode
     
+    has_one :folder,
+      class_name: 'User::FileFolder',
+      foreign_key: :chat_conversation_id,
+      dependent: :nullify 
+    
     has_many :conversation_participants,
       class_name: 'Chat::ConversationParticipant',
       dependent: :destroy,

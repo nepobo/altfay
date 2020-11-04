@@ -1,5 +1,3 @@
-require "file_type_icon"
-
 class Dashboard::Users::DocumentsController < DashboardController
   before_action :find_document, only: [:edit, :update, :destroy]
   
@@ -20,54 +18,20 @@ class Dashboard::Users::DocumentsController < DashboardController
     end  
   end
   
-  def new
-    @document = current_user.documents.new
-    @file_size_limit = current_user.document_file_size_limit
-    #authorize @document
-    session[:document_category_id] = params[:document_category_id]
-    respond_modal_with @document
-  end
-  
   def edit
-    @file_size_limit = current_user.profile.document_size_limit
-    session[:document_category_id] = params[:document_category_id]
     respond_modal_with @document
-  end
-  
-  def create
-    @document = current_user.documents.new(document_params)
-    @file_size_limit = current_user.document_file_size_limit
-    #authorize @document
-    if @document.save
-      flash[:success] = I18n.t("document.create_document_success")
-    else
-      flash[:alert] = I18n.t("document.create_document_error")
-    end
-    if request.referer && request.referer.include?("dashboard/documents")
-      respond_modal_with @document, location: dashboard_documents_path(document_category_id: session[:document_category_id])
-      session.delete(:document_category_id)
-      return
-    end
-    @open_conv_attachments_popup = request.referer && request.referer.include?("dashboard/users/conversations") 
-    @open_homework_attachments_popup = request.referer && request.referer.include?("dashboard/users/homeworks") 
   end
   
   def update
     authorize @document
-    @file_size_limit = current_user.profile.document_size_limit
     if @document.update_attributes(document_params)
-      flash[:success] = I18n.t("document.update_document_success")
+      flash[:success] = I18n.t("file.updated")
     else
-      flash[:alert] = I18n.t("document.update_document_error")
+      flash[:alert] = I18n.t("file.not_updated")
     end
-    respond_modal_with @document, location: dashboard_documents_path(document_category_id: session[:document_category_id])
+    respond_modal_with @document, location: redirect_back_url(fallback_url: dashboard_files_path)
   end  
-  
-  def destroy
-    authorize @document
-    @document.destroy
-    redirect_to dashboard_documents_path
-  end          
+      
 
   private
     def find_document
@@ -75,10 +39,7 @@ class Dashboard::Users::DocumentsController < DashboardController
     end  
 
     def document_params
-      params.require(:document).permit(:title, :attachment, :is_free, 
-                                       :document_category_id, :description,
-                                       :attachment_cache, :file_orig_name, :file_url, 
-                                       :file_type, :file_size)
+      params.require(:document).permit(:title, :description)
     end
 
 end

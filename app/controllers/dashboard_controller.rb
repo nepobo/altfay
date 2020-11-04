@@ -1,4 +1,5 @@
 require 'bigbluebutton_api'
+require 'file_type_icon'
 
 class DashboardController < ApplicationController
   include Pundit

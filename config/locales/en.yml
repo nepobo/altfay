@@ -45,7 +45,9 @@ en:
         description: Description
         attachments: Attachments
       password_reset:
-        phone: Phone number  
+        phone: Phone number
+      folder:
+        name: Name  
     label:
       document:
         title: Title
@@ -95,6 +97,8 @@ en:
         description: Description
         attachments: Attachments   
       conversation:
+        name: Name
+      folder:
         name: Name  
   activemodel:
     attributes:
@@ -163,7 +167,9 @@ en:
         description: Description
         attachments: Attachments    
       conversation:
-        name: Name  
+        name: Name
+      folder:
+        name: Name   
   views:
     pagination:
       first: "&laquo; First"
@@ -310,6 +316,9 @@ en:
     edit: Edit
     delete: Delete
     search: Search
+    add_files: Upload Files
+    add: Add
+    cancel: Cancel
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -342,7 +351,13 @@ en:
         add_file: Add File
         send: Send
         write_message: Write message
-        attachment_deleted: attachment is deleted 
+        attachment_deleted: attachment is deleted
+        choose_files: Choose files 
+        choose_existing_files: Choose existing files
+        upload_new_files: Upload new files
+    file:
+      storage_limit_is_exceeded: You don't have free space in your files storage
+      add_files: Add files   
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -575,7 +590,13 @@ en:
   refuse: Refuse
   change: Change
   show_by: Show by
+  view_details: View details
   unsubscribe: Unsubscribe
+  copy: Copy to
+  move: Move to
+  close: Close
+  share: Share
+  copy_of: Copy of
   time_zone: Time zone
   verify:
     accept: Verify
@@ -729,6 +750,66 @@ en:
     destroy_error: Unable to delete category
     destroy_confirm_text: Are you sure?
     all_categories: All categories
+  file:
+    zero: no files
+    one: 1 file
+    few: "%{count} files"
+    many: "%{count} files"
+    other: "%{count} files"
+    filename: Filename
+    description: Description
+    filetype: File type
+    filesize: File size
+    created: Created
+    folders: Folders
+    all_files: All files
+    files: Files
+    no_user_files: There are no files
+    destroy_confirm: Are you sure?
+    add_file: Add file
+    storage_status: Storage status
+    used_space: "%{used} used of %{limit}"
+    destroyed: File was successfully destroyed
+    updated: File was successfully updated
+    not_updated: Unable to update the file
+    copy_file: Copy file to
+    copy_file_hint: Choose the folders to copy file to
+    copied: File was successfully copied
+    not_copied: Unable to copy the file
+    move_file: Move file to
+    move_file_hint: Choose the folder to move file to
+    moved: File was successfully moved
+    not_moved: Unable to move the file
+    share_file: Share file
+    share_file_hint: This file will be accessible to members of groups you select
+    shared: File was successfully shared
+    not_shared: Unable to share the file
+  folder:
+    folders: Folders
+    new: New folder
+    edit: Edit folder
+    add_folder: Add folder
+    created: Folder has been successfully created
+    not_created: Unable to create Folder
+    updated: Folder has been successfully updated
+    not_updated: Unable to update Folder
+    destroyed: Folder has been successfully deleted
+    not_destroyed: Unable to delete Folder
+    destroy_confirm: Are you sure you want to delete this folder and all children folders and files inside it?
+    copy_folder: Copy folder to
+    copy_folder_hint: Choose the folders to copy this folder in
+    copied: Folder was successfully copied
+    not_copied: Unable to copy the folder
+    move_folder: Move folder to
+    move_folder_hint: Choose the folder to move this folder to
+    moved: Folder was successfully moved
+    not_moved: Unable to move the folder
+    share_folder: Share folder
+    share_folder_hint: This folder and all children folders will be accessible to members of groups you select
+    shared: Folder was successfully shared
+    not_shared: Unable to share the folder
+    shared_with_groups: Shared with groups
+    chat_files: Chat files
   document_category:
     document_categories: Document categories
     add_new_category: Add new category
@@ -971,9 +1052,14 @@ en:
     videos: Video
     add_videos: Add video
     delete_videos: Delete video
+    files: Files
+    add_files: Add files
+    delete_files: Delete files
     no_videos: There are no videos
+    no_content: There are no files or folders shared to this group
     categories: Categories
     video_files: Video files
+    folders: Folders
     find_by_video_title_or_category: Find by video title or category name
     find_by_document_title_or_category: Find by document title or category name
     find_by_category_name: Find by category name

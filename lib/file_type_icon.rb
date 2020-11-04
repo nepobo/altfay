@@ -1,31 +1,76 @@
 module FileTypeIcon
+  
+  def self.for_file_type mime
+    mimes = {
+      'image': 'fa-file-image-o',
+      'audio': 'fa-file-audio-o',
+      'video': 'fa-file-video-o',
+      # Documents
+      'application/pdf': 'fa-file-pdf-o',
+      'application/msword': 'fa-file-word-o',
+      'application/vnd.ms-word': 'fa-file-word-o',
+      'application/vnd.oasis.opendocument.text': 'fa-file-word-o',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml': 'fa-file-word-o',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'fa-file-word-o',
+      'application/vnd.ms-excel': 'fa-file-excel',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml': 'fa-file-excel',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'fa-file-excel',
+      'application/vnd.oasis.opendocument.spreadsheet': 'fa-file-excel',
+      'application/vnd.ms-powerpoint': 'fa-file-powerpoint',
+      'application/vnd.openxmlformats-officedocument.presentationml': 'fa-file-powerpoint',
+      'application/vnd.oasis.opendocument.presentation': 'fa-file-powerpoint',
+      'text/plain': 'fa-file-text-o',
+      'text/html': 'fa-file-code-o',
+      'application/json': 'fa-file-code-o',
+      # Archives
+      'application/gzip': 'fa-file-archive-o',
+      'application/zip': 'fa-file-archive-o',
+    }.with_indifferent_access
 
-  KNOWN_EXTENSIONS = %w{
-    3gp 7z ace ai aif aiff amr asf asx bat bin bmp bup cab cbr cda cdl cdr chm
-    dat divx dll dmg doc dss dvf dwg eml eps exe fla flv gif gz hqx htm html
-    ifo indd iso jar jpeg jpg lnk log m4a m4b m4p m4v mcd mdb mid mov mp2 mp4
-    mpeg mpg msi mswmm ogg pdf png pps ps psd pst ptb pub qbb qbw qxd ram
-    rar rm rmvb rtf sea ses sit sitx ss swf tgz thm tif tmp torrent ttf txt
-    vcd vob wav wma wmv wps xls xpi zip
-    }.inject({}) do |known_extensions, ext|
-      known_extensions[ext] = "dashboard/fileicons/file_extension_#{ext}.png"
-      known_extensions
+    if mime
+      m = mimes[mime.split('/').first]
+      m ||= mimes[mime]
     end
 
-  MSOFFICE_X_EXTENSIONS = %w{ docx xlsx pptx }
+    m ||= 'fa-file-o'
 
-  def self.for_filename filename
-    for_ext File.extname(filename)
+    "fa #{m}"    
   end
   
-  def self.for_file_type file_type
-    for_ext file_type&.match(/\/[a-zA-Z]{1,20}/)&.to_s&.gsub("/", "") 
-  end  
+  def self.color mime
+    mimes = {
+      'image': 'tx-indigo',
+      'audio': 'tx-info',
+      'video': 'fa-file-video',
+      # Documents
+      'application/pdf': 'tx-danger',
+      'application/msword': 'tx-primary',
+      'application/vnd.ms-word': 'tx-primary',
+      'application/vnd.oasis.opendocument.text': 'tx-primary',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml': 'tx-primary',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'tx-primary',
+      'application/vnd.ms-excel': 'tx-success',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml': 'tx-success',
+      'application/vnd.oasis.opendocument.spreadsheet': 'tx-success',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'tx-success',
+      'application/vnd.ms-powerpoint': 'tx-orange',
+      'application/vnd.openxmlformats-officedocument.presentationml': 'tx-orange',
+      'application/vnd.oasis.opendocument.presentation': 'tx-orange',
+      'text/plain': 'tx-gray-600',
+      'text/html': 'tx-orange',
+      'application/json': 'tx-purple',
+      # Archives
+      'application/gzip': 'tx-primary',
+      'application/zip': 'tx-primary',
+    }.with_indifferent_access
 
-  def self.for_ext file_extension
-    return 'dashboard/fileicons/file_extension_unknown.png' unless file_extension
-    ext = file_extension.start_with?('.') ? file_extension[1..-1] : file_extension
-    ext = ext[0..-2] if MSOFFICE_X_EXTENSIONS.include?(ext)
-    KNOWN_EXTENSIONS[ext.downcase] || 'dashboard/fileicons/file_extension_unknown.png'
+    if mime
+      m = mimes[mime.split('/').first]
+      m ||= mimes[mime]
+    end
+
+    m ||= 'tx-gray-600'
+
+    "#{m}"    
   end
 end

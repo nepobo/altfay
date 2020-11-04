@@ -8,7 +8,11 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
   
   attributes :name
   def name
-    object.attachment&.title
+    if object.attachment_type == "User::File"
+      object.attachment&.name
+    else
+      object.attachment&.title
+    end  
   end
   
   attributes :image_url
@@ -16,9 +20,23 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
     object.attachment&.image_url
   end
   
+  attributes :icon
+  def icon
+    FileTypeIcon.for_file_type(object.attachment&.file_type)
+  end
+  
+  attributes :icon_color
+  def icon_color
+    FileTypeIcon.color(object.attachment&.file_type)
+  end
+  
   attributes :is_video
   def is_video
-    object.attachment_type == "User::Video"
+    if object.attachment_type == "User::File"
+      object.attachment&.content_type == "User::Video"
+    else   
+      object.attachment_type == "User::Video"
+    end   
   end
   
   attributes :deleted

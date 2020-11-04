@@ -1,0 +1,42 @@
+<div class="col-6 col-sm-4 col-md-3 col-lg-3 <%= file.video? ? 'file-video' : 'file-document' %> group-file-document" id="file_<%= file.id %>">
+  <div class="card card-file">
+    <div class="dropdown-file-checkbox">
+      <%= check_box_tag "file_ids[]", file.id, false, id: "added_file_ids_#{file.id}" %>
+    </div>  
+    <div class="dropdown-file">
+      <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <%= link_to destroy_file_dashboard_group_file_path(group, file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+          <i data-feather="trash"></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div>
+    <% if file.video? %>
+      <% video = file.content %>
+      <div class="card-file-thumb tx-danger" >
+        <%= link_to dashboard_pupil_video_path(video), data: { modal: true } do %>
+          <%= image_tag video.image_url %>
+        <% end %>
+      </div>
+      <div class="card-body">
+        <h6><%= link_to video.title, dashboard_pupil_video_path(video), class: "link-02", data: { modal: true } %></h6>
+      </div>
+      <div class="card-footer"><span class="d-none d-sm-inline">
+        <%= Filesize.from([video.file_size, "B"].join(" ")).pretty if video.file_size %>
+      </div>
+    <% else %>
+      <% document = file.content %>
+      <div class="card-file-thumb <%= FileTypeIcon.color(document.file_type) %>" >
+        <%= link_to document.url, target: "_blank"  do %>
+          <i class="<%= FileTypeIcon.for_file_type(document.file_type) %>"></i>
+        <% end %>
+      </div>
+      <div class="card-body">
+        <h6><%= link_to document.title, document.url, class: "link-02", target: "_blank" %></h6>
+      </div>
+      <div class="card-footer"><span class="d-none d-sm-inline">
+        <%= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>
+      </div>
+    <% end %>
+  </div>
+</div>

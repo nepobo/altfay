@@ -111,6 +111,9 @@ gem 'caxlsx_rails'
 #background jobs
 gem 'sucker_punch'
 
+# A simple ActiveRecord mixin to add conventions for flagging records as discarded
+gem 'discard', '~> 1.2'
+
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'

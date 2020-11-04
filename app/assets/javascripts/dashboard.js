@@ -14,6 +14,7 @@
 //= require rails-ujs
 //= require jquery
 // require jquery_ujs
+//= require jquery.ba-throttle-debounce
 //= require lib/bootstrap.bundle.min
 //= require lib/feather.min
 //= require lib/perfect-scrollbar.min

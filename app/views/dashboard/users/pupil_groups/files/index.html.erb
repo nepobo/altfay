@@ -26,58 +26,37 @@
 <% end %>
 
 <% content_for :content_body do %>
-  <% if @group.present? %>
-    
-    <% if @video_category.present? || @document_category.present? %>
-      <div class="row">
-        <div class="col-md-12 mb-3">
-          <%= link_to pupil_group_files_return_url(group: @group,
-                                                   video_category: @video_category,
-                                                   document_category: @document_category) do %>
-            <i class="fa fa-arrow-left" aria-hidden="true"></i> <%= t("back") %>
+  <% if @files.empty? && @folders.empty? %>
+    <div class="text-center h4 p-6 font-weight-normal">
+      <%= t("file.no_user_files") %> 
+    </div>
+  <% else %>
+    <% if @group.present? %>
+      <% if @folders.any? %>
+        <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("folder.folders") %></label>
+        <div class="row">
+          <% @folders.each do |folder| %>
+            <%= render "dashboard/shared/components/folder", folder: folder do %>
+              <%= link_to folder.name, dashboard_pupil_group_folder_path(@group, folder), class: "link-02" %>
+            <% end %>  
           <% end %>
         </div>
-      </div>
-      <div class="d-flex align-items-center justify-content-between mg-b-25">
-        <h6 class="mg-b-0"><%= @video_category&.title || @document_category&.title %></h6>
-      </div>
-    <% end %>
-  
-    <% if @categories.any? %>
-      <div class="row">
-        <% @categories.each do |category_group|  %>
-          <% category_group.each do |category, sub_categories| %>
-            <%= render "category", group: @group, category: category %>
+      <% end %> 
+      <% if @files.any? %>
+        <hr class="mg-y-40 bd-0">
+        <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("file.files") %></label>
+        <div class="row">
+          <br/>
+          <% @files.each do |file| %>
+            <% if file.video? %>
+              <%= render "dashboard/shared/components/video", file: file %>
+            <% else %>
+              <%= render "dashboard/shared/components/document", file: file %>
+            <% end %>
           <% end %>  
-        <% end %>
-      </div>
+        </div>
+      <% end %>  
     <% end %>
-    
-    <% if @videos.any? %>
-      <div class="row">
-        <% @videos.each do |video| %>
-            <%= render "dashboard/users/pupil_videos/video", video: video, hide_category: false %>
-        <% end %>
-      </div>
-    <% end %>
-    
-    <% if @documents.any? %>
-      <div class="row">
-        <% @documents.each do |document| %>
-          <%= render "dashboard/users/pupil_documents/document", document: document %>
-        <% end %>
-      </div>
-    <% end %>
-
-    <% if @recordings.present? && 
-      params[:video_category_id].blank? && 
-      params[:document_category_id].blank?
-    %>
-      <div class="row">
-        <% @recordings.each do |recording| %>
-          <%= render "dashboard/shared/components/recording_row", recording: recording %>
-        <% end %>
-      </div>
-    <% end %>
-  <% end %>
+  <% end %>  
 <% end %>
+
