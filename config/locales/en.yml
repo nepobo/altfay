@@ -752,7 +752,7 @@ en:
     all_categories: All categories
   file:
     zero: no files
-    one: 1 file
+    one: "%{count} files"
     few: "%{count} files"
     many: "%{count} files"
     other: "%{count} files"

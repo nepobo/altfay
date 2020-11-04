@@ -759,7 +759,7 @@ ru:
     all_categories: Все категории
   file:
     zero: нет файлов
-    one: 1 файл
+    one: "%{count} файл"
     few: "%{count} файлов"
     many: "%{count} файлов"
     other: "%{count} файлов"
