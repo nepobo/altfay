@@ -1,32 +1,33 @@
 namespace :categories do
   desc "Migrate categories to folders"
   task migrate: :environment do
-    User::VideoCategory.roots.each do |category|
-      folder = create_folder(category)
-      category.children.each do |sub_cat|
-        sub_folder = create_folder(sub_cat, folder)
-        sub_cat.children.each do |sub_sub_cat|
-          create_folder(sub_sub_cat, sub_folder)
-        end
-      end  
-    end
-    
-    User::DocumentCategory.roots.each do |category|
-      folder = create_folder(category)
-      category.children.each do |sub_cat|
-        sub_folder = create_folder(sub_cat, folder)
-        sub_cat.children.each do |sub_sub_cat|
-          create_folder(sub_sub_cat, sub_folder)
-        end
-      end  
-    end 
+    User.with_role(:tutor).each do |user|
+      user.video_categories.roots.each do |category|
+        folder = create_folder(category)
+        category.children.each do |sub_cat|
+          sub_folder = create_folder(sub_cat, folder)
+          sub_cat.children.each do |sub_sub_cat|
+            create_folder(sub_sub_cat, sub_folder)
+          end
+        end  
+      end
+      user.document_categories.roots.each do |category|
+        folder = create_folder(category)
+        category.children.each do |sub_cat|
+          sub_folder = create_folder(sub_cat, folder)
+          sub_cat.children.each do |sub_sub_cat|
+            create_folder(sub_sub_cat, sub_folder)
+          end
+        end  
+      end
+    end   
   end
 end
 
 def create_folder(source, parent=nil)
   folder = User::FileFolder.new({name: source.title,
                                  user_id: source.user_id,
-                                 ancestry: parent&.id,
+                                 parent_id: parent&.id,
                                  category_id: source.id,
                                  category_type: source.class.name})
   if folder.save
