@@ -125,11 +125,11 @@ class ConversationMessages extends Component {
                     }
                     { attachment.is_video && !attachment.deleted &&
                       <div className="card">
-                        <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } data-modal="true" >
+                        <a href={ Routes.dashboard_pupil_video_path(attachment.content_id) } data-modal="true" >
                           <img src={ attachment.image_url } className="card-img-top" alt={ attachment.name} />
                         </a>
                         <div className="card-body">
-                          <a href={ Routes.dashboard_pupil_video_path(attachment.attachment_id) } className="card-link" data-modal="true" >
+                          <a href={ Routes.dashboard_pupil_video_path(attachment.content_id) } className="card-link" data-modal="true" >
                             { attachment.name }
                           </a>
                         </div>
