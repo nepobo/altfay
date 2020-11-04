@@ -7,8 +7,9 @@
     <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("folder.folders") %></label>
     <div class="row">
       <% folders.each do |folder| %>
+        <% folder_name = show_folder_full_name ? folder.full_name : folder.name %> 
         <%= render "dashboard/shared/components/folder", folder: folder do %>
-          <%= link_to folder.name, dashboard_shared_folder_path(folder), class: "link-02" %>
+          <%= link_to folder_name, dashboard_shared_folder_path(folder), class: "link-02" %>
         <% end %>  
       <% end %>
     </div>

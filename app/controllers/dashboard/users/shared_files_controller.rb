@@ -26,11 +26,11 @@ class Dashboard::Users::SharedFilesController < DashboardController
                                             @tutor.id, 
                                             params[:search])
     folders_scope = User::FileFolder.accessible_for(current_user, 
-                                                    @tutor.id,
-                                                    params[:search])
-    #folders_scope = folders_scope.roots unless params[:search].present?
+                                                     @tutor.id,
+                                                     params[:search])
     @files = files_scope.ordered 
     @folders = folders_scope.ordered
+    @folders = @folders.arrange.keys unless params[:search].present?
   end  
   
 end
