@@ -26,7 +26,7 @@ class ChatFileUploader extends React.Component {
       restrictions: { maxNumberOfFiles: 10 },
       autoProceed: true,
       locale: locale
-    }).use(Tus, { endpoint: window.upload_endpoint })
+    }).use(Tus, { endpoint: window.upload_endpoint, chunkSize: 5*1024*1024 })
     
     this.uppy.on('upload-success', (file, response) => {
       let fileData = {title: file.name,
