@@ -112,7 +112,7 @@ class User::File < ApplicationRecord
     copies = owner.files.where(content_id: self.content_id,
                                content_type: self.content_type)
                         .where.not(id: self.id)                                  
-    content.destroy unless copies.any?                           
+    content.discard unless copies.any?                           
   end   
   
 end  
