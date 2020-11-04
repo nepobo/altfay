@@ -3,13 +3,16 @@ namespace :videos_and_documents do
   task migrate: :environment do
     User::Video.all.each do |video|
       user = video.owner
-      folder = user.file_folders.find_by_name video.category&.title
       file = user.files.new({user_id: user.id,
                              content_id: video.id,
                              content_type: "User::Video",
                              position: video.position,
                              name: video.title})
-      file.folder_id = folder.id if folder
+      if video.category.present?
+        folder = user.file_folders.where(category_id: video.category.id,
+                                         category_type: video.category.class.name).first  
+        file.folder_id = folder.id if folder
+      end
       if file.save
         puts "File #{video.title} - OK"
       else
@@ -19,12 +22,15 @@ namespace :videos_and_documents do
     end
     User::Document.all.each do |document|
       user = document.owner
-      folder = user.file_folders.find_by_name document.category&.title
       file = user.files.new({user_id: user.id,
                              content_id: document.id,
                              content_type: "User::Document",
                              name: document.title})
-      file.folder_id = folder.id if folder
+      if document.category.present?                       
+        folder = user.file_folders.where(category_id: document.category.id,
+                                         category_type: document.category.class.name).first 
+        file.folder_id = folder.id if folder
+      end
       if file.save
         puts "File #{document.title} - OK"
       else 

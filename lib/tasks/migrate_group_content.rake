@@ -2,10 +2,12 @@ namespace :group_content do
   desc "Migrate group content"
   task migrate: :environment do
     User::Group::Content.all.each do |content|
+      next unless content.contentable.present?
       new_content = User::Group::Content.new(group_id: content.group_id)
-      if content.contentable_type == "User::VideoCategory"
+      if ["User::VideoCategory", "User::DocumentCategory"].include?(content.contentable_type)
         owner = content.group.owner
-        folder = owner.file_folders.find_by_name content.contentable.title
+        folder = owner.file_folders.where(category_id: content.contentable.id,
+                                          category_type: content.contentable_type).first 
         unless folder
           puts "unable to find folder: #{content.contentable.title} - #{owner.id}"
           next

@@ -26,7 +26,9 @@ end
 def create_folder(source, parent=nil)
   folder = User::FileFolder.new({name: source.title,
                                  user_id: source.user_id,
-                                 ancestry: parent&.id})
+                                 ancestry: parent&.id,
+                                 category_id: source.id,
+                                 category_type: source.class.name})
   if folder.save
     puts "#{source.class.name} #{source.title}, #{source.id} - OK"
   else 

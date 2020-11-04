@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201031161253) do
+ActiveRecord::Schema.define(version: 20201104063432) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -745,6 +745,8 @@ ActiveRecord::Schema.define(version: 20201031161253) do
     t.integer "position", default: 0
     t.bigint "chat_conversation_id"
     t.boolean "conversation_folder", default: false
+    t.integer "category_id"
+    t.string "category_type"
     t.index ["ancestry"], name: "index_user_folders_on_ancestry"
     t.index ["user_id"], name: "index_user_folders_on_user_id"
   end
