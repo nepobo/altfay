@@ -47,7 +47,10 @@ en:
       password_reset:
         phone: Phone number
       folder:
-        name: Name  
+        name: Name 
+      file:
+        name: Name
+        description: Description   
     label:
       document:
         title: Title
@@ -99,7 +102,10 @@ en:
       conversation:
         name: Name
       folder:
-        name: Name  
+        name: Name
+      file:
+        name: Name
+        description: Description   
   activemodel:
     attributes:
       registration:
@@ -169,7 +175,10 @@ en:
       conversation:
         name: Name
       folder:
-        name: Name   
+        name: Name
+      file:
+        name: Name
+        description: Description    
   views:
     pagination:
       first: "&laquo; First"

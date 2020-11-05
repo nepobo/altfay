@@ -23,7 +23,7 @@
             <%= link_to details_dashboard_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="info"></i> <%= t("view_details") %>
             <% end %>
-            <%= link_to edit_dashboard_video_path(video), class: "dropdown-item rename", data: { modal: true } do %>
+            <%= link_to edit_dashboard_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
             <%= link_to show_share_dialog_dashboard_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
@@ -48,7 +48,7 @@
             <%= link_to details_dashboard_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="info"></i> <%= t("view_details") %>
             <% end %>
-            <%= link_to edit_dashboard_document_path(document), class: "dropdown-item rename", data: { modal: true } do %>
+            <%= link_to edit_dashboard_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
             <%= link_to show_share_dialog_dashboard_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>

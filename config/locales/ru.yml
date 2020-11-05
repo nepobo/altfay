@@ -49,7 +49,10 @@ ru:
       conversation:
         name: Название
       folder:
-        name: Название      
+        name: Название 
+      file:
+        name: Имя
+        description: Описание       
     label:
       document:
         title: Название
@@ -101,7 +104,10 @@ ru:
       conversation:
         name: Название
       folder:
-        name: Название     
+        name: Название
+      file:
+        name: Имя
+        description: Описание        
   activemodel:
     attributes:
       registration:
@@ -171,7 +177,10 @@ ru:
       conversation:
         name: Название
       folder:
-        name: Название     
+        name: Название
+      file:
+        name: Имя
+        description: Описание        
   views:
     pagination:
       first: "&laquo; First"

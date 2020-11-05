@@ -19,13 +19,22 @@ class Dashboard::Users::FilesController < DashboardController
     @folders = base_folders_scope.ordered
   end
   
+  def edit
+    respond_modal_with @file
+  end
+  
+  def update
+    authorize @file
+    if @file.update_attributes(file_params)
+      flash[:success] = I18n.t("file.updated")
+    else
+      flash[:alert] = I18n.t("file.not_updated")
+    end
+    respond_modal_with @file, location: redirect_back_url(fallback_url: dashboard_files_path)
+  end
+  
   def destroy
     authorize @file
-    #if #@file.discard
-    #  flash[:success] = I18n.t("file.destroyed")
-    #else
-    #  flash[:alert] = I18n.t("file.not_destroyed")
-    #end
     @file.destroy
     redirect_back(fallback_location: dashboard_files_path)
   end
@@ -96,9 +105,7 @@ class Dashboard::Users::FilesController < DashboardController
     end  
 
     def file_params
-      params.require(:file).permit(:title, :file_orig_name, :is_free, 
-                                    :description, :file_url, :file_type, 
-                                    :position, :video_category_id)
+      params.require(:file).permit(:name, :description)
     end
 
 end
