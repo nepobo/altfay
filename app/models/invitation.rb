@@ -29,6 +29,10 @@ class Invitation < ApplicationRecord
                          update_attributes(sent_times: self.sent_times + 1)
   end
   
+  def self.prune_old_records
+    where("created_at <= ?", Time.zone.now - 2.weeks).destroy_all
+  end  
+  
   private
   
     def init_fields

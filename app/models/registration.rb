@@ -31,6 +31,7 @@ class Registration
       @user.add_role :pupil
       subscribe_user
       subscribe_user_to_company
+      check_invitations
     end
     SmsService.new({ user: @user, action_type: "activate_account" }).perform
     true
@@ -98,5 +99,12 @@ class Registration
     company = Company.find_by_id company_id
     return unless company
     company.add_subscriber(@user)
-  end 
+  end
+  
+  def check_invitations
+    invitations = Invitations.where(phone_e164: @user.phone_e164)
+    invitations.each do |invitation|
+      @user.approve_invitation(invitation)
+    end  
+  end   
 end  
