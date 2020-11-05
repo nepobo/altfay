@@ -36,7 +36,6 @@ class Dashboard::AccountActivationsController < DashboardController
 
     if v.perform
       current_user.activate
-      send_registration_email
       approve_invitation if session[:invitation_key].present?
       flash[:success] = I18n.t("verify.activated")
       redirect_to return_to_url(current_user)
@@ -50,13 +49,6 @@ class Dashboard::AccountActivationsController < DashboardController
   
   def ensure_unauthenticated
     redirect_to(dashboard_contacts_path) && return if current_user && current_user.activated?
-  end
-  
-  def send_registration_email
-    return unless current_user.email.present?
-    UserMailer.wellcome_email(current_user).deliver_now
-  rescue => e
-    logger.error "Error in email delivery: #{e}"
   end
   
   def approve_invitation

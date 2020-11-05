@@ -32,8 +32,11 @@ class Registration
       subscribe_user
       subscribe_user_to_company
       check_invitations
+      send_registration_email
     end
-    SmsService.new({ user: @user, action_type: "activate_account" }).perform
+    SmsService.new({ user: @user, 
+                     action_type: "activate_account" })
+              .perform unless @user.skip_phone_verification?
     true
   rescue ActiveRecord::StatementInvalid => e
     errors.add(:base, e.message)

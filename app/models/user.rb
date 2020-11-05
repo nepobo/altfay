@@ -453,6 +453,13 @@ class User < ApplicationRecord
     return file_storage_limit_in_bytes if used_space > file_storage_limit_in_bytes
     used_space    
   end
+  
+  def skip_phone_verification?
+    return true unless self.phone_e164.present?
+    country = Phonelib.parse(self.phone_e164).country
+    return true if ["BY", "KZ"].include?(country)
+    false
+  end  
    
   private
 
@@ -463,8 +470,12 @@ class User < ApplicationRecord
 
     def set_phone_e164
       cphone = Phonelib.parse(self.phone)
-      update_attributes(phone_e164: cphone.e164, phone_verified: false)
-      SmsService.new({ user: self, action_type: "activate_account" }).perform
+      update_attributes(phone_e164: cphone.e164, 
+                        phone_verified: skip_phone_verification?)
+                        
+      SmsService.new({ user: self, 
+                       action_type: "activate_account" })
+                .perform unless skip_phone_verification?
     end
 
     def create_reset_activation_digest(token)
