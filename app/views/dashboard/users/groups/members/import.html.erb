@@ -11,7 +11,11 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <%= render "dashboard/users/groups/list", groups: @groups %>
+  <% @groups.each do |group| %>
+    <%= render "dashboard/users/groups/left_sidebar_group", group: group, current_group: @group do %>
+      <%= link_to group.name, dashboard_group_members_path(group) %>
+    <% end %>  
+  <% end %>
 <% end %>  
 
 <% content_for :content_header do %>
