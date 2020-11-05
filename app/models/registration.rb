@@ -105,7 +105,7 @@ class Registration
   end
   
   def check_invitations
-    invitations = Invitations.where(phone_e164: @user.phone_e164)
+    invitations = Invitation.where(phone_e164: @user.phone_e164)
     invitations.each do |invitation|
       @user.approve_invitation(invitation)
     end  
