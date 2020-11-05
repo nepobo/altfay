@@ -32,8 +32,8 @@ class Registration
       subscribe_user
       subscribe_user_to_company
       check_invitations
-      send_registration_email
     end
+    send_registration_email
     SmsService.new({ user: @user, 
                      action_type: "activate_account" })
               .perform unless @user.skip_phone_verification?
@@ -109,5 +109,11 @@ class Registration
     invitations.each do |invitation|
       @user.approve_invitation(invitation)
     end  
-  end   
+  end
+  
+  def send_registration_email
+    UserMailer.wellcome_email(@user).deliver_now
+  rescue => e
+    logger.error "Error in email delivery: #{e}"
+  end
 end  
