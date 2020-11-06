@@ -34,7 +34,7 @@ class FileUploader extends React.Component {
                       file_orig_name: file.name,
                       file_url: response.uploadURL,
                       file_size: file.size,
-                      file_type: file.type}
+                      file_type: file.meta.type}
       if ( this.props.folderId ) {
         fileData.folder_id = this.props.folderId
       }

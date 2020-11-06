@@ -33,7 +33,7 @@ class ChatFileUploader extends React.Component {
                       file_orig_name: file.name,
                       file_url: response.uploadURL,
                       file_size: file.size,
-                      file_type: file.type}
+                      file_type: file.meta.type}
       this.createConversationFile(fileData)
       const newUsedSpace = this.state.usedSpace + file.size
       this.setState(Object.assign({}, this.state, { usedSpace: newUsedSpace }))
