@@ -1044,6 +1044,10 @@ en:
     import_step_3_text: Add members' phone number following the sample file
     import_step_4_text: Save your file in `.csv` format and add in a form bellow
     send_invitation: Send invitations to not registered users
+    add_from_contacts: Add from contacts
+    import_from_file: Import from a file
+    invite_by_phone: Invite by phone number
+    invite_by_link: Invite by link
     import:
       page_title: Import members into group %{group}
       incorrect_phone_number: Incorrect phone number
@@ -1155,6 +1159,8 @@ en:
     user_is_already_subscribed: This user is already subscribed to you
     notification_text: "%{tutor_name} invited you to start collaboration."
     notification_text_with_group: "%{tutor_name} invited you to join %{group_name} group."
+    invitation_by_link: Invitation by link
+    invitation_by_link_text: Copy this link and send it to people you want to add in this group. The link will be expired in two weeks.
     show:
       title: There is a new invitation from %{tutor_name}
       approve_title_html: To accept the invitation please %{login_url} or %{registration_url}

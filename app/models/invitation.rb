@@ -1,19 +1,22 @@
 class Invitation < ApplicationRecord
   SMS_SENDING_LIMIT = 2
   
+  enum mode: { by_phone: 0, 
+               by_link: 1 }, _prefix: :invite
+  
   belongs_to :tutor, class_name: User, foreign_key: :tutor_id
   belongs_to :user, required: false
   belongs_to :group, class_name: "User::Group", foreign_key: :group_id, required: false
   has_one :notification, as: :notificatable
   
   before_create :init_fields
-  after_create :set_phone_e164
-  after_create :check_if_user_is_registered
-  after_create :notify_user
+  after_create :set_phone_e164, if: :invite_by_phone?
+  after_create :check_if_user_is_registered, if: :invite_by_phone?
+  after_create :notify_user, if: :invite_by_phone?
   
-  validates :phone, presence: true
-  validates :phone, phone: { possible: true, types: :mobile }
-  #validates :user, uniqueness: { scope: :group }
+  validates :phone, presence: true, if: :invite_by_phone?
+  validates :phone, phone: { possible: true, types: :mobile },
+                    if: :invite_by_phone?
   
   def url
     routes = Rails.application.routes.url_helpers
@@ -36,7 +39,7 @@ class Invitation < ApplicationRecord
   private
   
     def init_fields
-      self.phone.gsub!(/\s+/, "")
+      self.phone.gsub!(/\s+/, "") if self.phone
       self.key = SecureRandom.hex(16)
     end
     

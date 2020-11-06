@@ -275,6 +275,7 @@ Rails.application.routes.draw do
       end  
       
       resources :invitations, only: [:show, :create] do 
+        get :get_group_invitation_link, on: :collection
         member do 
           post :approve
           post :refuse

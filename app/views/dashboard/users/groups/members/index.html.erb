@@ -33,12 +33,25 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
     </div>
     <div class="d-flex">
-      <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: {toggle: "modal", target: "#addMembersModal"} do %>
-        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
-      <% end %>
-      <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: {toggle: "modal", target: "#importMembersModal"} do %>
-        <i data-feather="upload"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("import") %></span>
-      <% end %>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-white d-flex align-items-center mg-r-5 dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
+        </button>
+        <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
+          <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#addMembersModal"} do %>
+            <%= t("group_member.add_from_contacts") %>
+          <% end %>
+          <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
+            <%= t("group_member.import_from_file") %>
+          <% end %>
+          <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
+            <%= t("group_member.invite_by_phone") %>
+          <% end %>
+          <%= link_to get_group_invitation_link_dashboard_invitations_path(group_id: @group.id), class: "dropdown-item", data: { modal: true } do %>
+            <%= t("group_member.invite_by_link") %>
+          <% end %>
+        </div>
+      </div>
       <%= link_to export_dashboard_group_members_path(@group, format: :xlsx), class: "btn btn-sm btn-white d-flex align-items-center" do %>
         <i data-feather="download"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("export") %></span>
       <% end %>
@@ -56,4 +69,5 @@
 <% content_for :modals do %>
   <%= render "add_members_modal" %>
   <%= render "import_members_modal" %>
+  <%= render "invite_by_phone_modal" %>
 <% end %>  

@@ -1,6 +1,6 @@
 $(document).on('turbolinks:load', function(){ 
 
-  $('#inviteModal').on('shown.bs.modal', function (e) { 
+  var initPhoneInput = function() {
     var phoneInput = document.querySelector('.phone-input');
     if (phoneInput) {
       var curCountry = $(".phone-input").data('country');
@@ -26,6 +26,14 @@ $(document).on('turbolinks:load', function(){
         utilsScript: "<%= asset_url 'libphonenumber/utils.js' %>"
       });
     };
+  };
+
+  $('#inviteModal').on('shown.bs.modal', function(e) { 
+    initPhoneInput();
+  });
+  
+  $('#inviteByPhoneModal').on('shown.bs.modal', function(e) { 
+    initPhoneInput();
   });
 
 })  

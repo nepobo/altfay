@@ -395,7 +395,7 @@ class User < ApplicationRecord
     invitation.tutor.add_subscriber(self)
     invitation.group.add_members([self.id]) if invitation.group.present?
     invitation.notification&.destroy
-    invitation.destroy
+    invitation.destroy unless invitation.invite_by_link?
   end
 
   def chat
