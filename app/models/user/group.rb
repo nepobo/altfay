@@ -40,6 +40,8 @@ class User::Group < ApplicationRecord
 
   validates :name, presence: true
   
+  after_create :create_default_meeting
+  
   scope :ordered, -> { order(:name) }
   scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   
@@ -189,6 +191,7 @@ class User::Group < ApplicationRecord
   end
   
   def create_default_meeting
+    return unless owner.school_tutor?
     group_meeting = Meeting.new(group_id: self.id,
                                 name: self.name, 
                                 user_id: owner.id,

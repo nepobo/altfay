@@ -235,7 +235,7 @@ class User < ApplicationRecord
   end
   
   def school_tutor?
-    tutor? && company&.school? && has_role?(:tutor, company) 
+    tutor? && company&.school? && has_role?(:tutor, company)  
   end
   
   def school_admin?
