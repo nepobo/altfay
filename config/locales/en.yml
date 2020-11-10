@@ -1027,6 +1027,11 @@ en:
     view_all_notifications: View all notifications
     no_notification: There are no notifications    
   group_member:
+    zero: no members
+    one: 1 member
+    few: "%{count} members"
+    many: "%{count} members"
+    other: "%{count} members"
     members: Members
     name: Name
     create_success: Members have been successfully added
@@ -1093,7 +1098,8 @@ en:
     name: Name
     occupations: Occupations
     you_dont_have_tutors: You don't have subscriptions yet
-    no_tutors_found: Trainers with name matching `%{search}` haven't been found
+    no_tutors_found: Trainers with name or occupation matching `%{search}` haven't been found
+    search_by_name_or_occupation: Search by name or occupation
     no_tutors:
       title: Oops..There are no available trainers for now. 
       subtitle: Please, come back soon.
@@ -1101,8 +1107,8 @@ en:
   contact: 
     you_dont_have_any_contacts_yet: You don't have any contacts yet
     there_are_no_contacts: There are no contacts
-    find_contacts_pupil_text: To add a tutor in the contacts list please go on the tutor page and click on the 'Subscribe' button
-    find_contacts_tutor_text: To add new contact click in the 'Invite user' button and put his phone number there 
+    find_contacts_pupil_text: To add a trainer in the contacts list please click on the 'Find trainer' button
+    find_contacts_tutor_text: To add new contact click on the 'Invite user' button and put his phone number there. To subscribe on trainer click on 'Find trainer' button.
     contacts: Contacts
     firstname: Firstname
     middlename: Middlename

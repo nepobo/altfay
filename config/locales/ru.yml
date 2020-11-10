@@ -1035,6 +1035,11 @@ ru:
     view_all_notifications: Смотреть все уведомления
     no_notification: Нет новых уведомлений
   group_member:
+    zero: нет участников
+    one: 1 участник
+    few: "%{count} участника"
+    many: "%{count} участников"
+    other: "%{count} участников"
     members: Участники
     name: Имя
     create_success: Участники успешно добавлены
@@ -1100,7 +1105,8 @@ ru:
     name: Имя
     occupations: Направления
     you_dont_have_tutors: Подписки не найдены
-    no_tutors_found: Тренеры с именем `%{search}` не найдены
+    no_tutors_found: Тренеры по запросу `%{search}` не найдены
+    search_by_name_or_occupation: Поиск по имени или виду деятельности
     no_tutors:
       title: К сожалению, тренеры не найдены 
       subtitle: ""
@@ -1108,8 +1114,8 @@ ru:
   contact: 
     you_dont_have_any_contacts_yet: У вас ещё нет контактов
     there_are_no_contacts: Контакты не найдены
-    find_contacts_pupil_text: Для добавления тренера в контакты перейдите на страницу нужного вам тренера и нажмите на кнопку 'Подписаться'
-    find_contacts_tutor_text: Чтобы добавить новый контакт нажмите на кнопку 'Пригласить пользователя' и введите его номер телефона   
+    find_contacts_pupil_text: Для добавления тренера в контакты нажмите на кнопку 'Найти тренера'
+    find_contacts_tutor_text: Чтобы добавить новый контакт нажмите на кнопку 'Пригласить пользователя' и введите его номер телефона. Чтобы подписаться на тренера, нажмите на кнопку 'Найти тренера'  
     contacts: Контакты
     firstname: Имя
     middlename: Отчество

@@ -9,11 +9,7 @@ class User::DeleteContact
   
   def perform
     return false unless user && contact
-    result = if user.pupil? && 
-       (subscription = user.tutor_subscriptions.where(tutor_id: contact.id).first)
-       subscription.destroy
-       subscription.destroyed?
-    elsif user.tutor? && (subscription = find_correct_subscription)
+    result = if (subscription = find_correct_subscription)
        subscription.destroy
        subscription.destroyed?    
     else 

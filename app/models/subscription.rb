@@ -1,6 +1,6 @@
 class Subscription < ApplicationRecord  
-  belongs_to :pupil, class_name: "User", foreign_key: :user_id, required: false
-  belongs_to :tutor, class_name: "User", foreign_key: :tutor_id
+  belongs_to :pupil, class_name: 'User', foreign_key: :user_id, required: false
+  belongs_to :tutor, class_name: 'User', foreign_key: :tutor_id
   
   before_destroy :remove_pupil_from_groups
   
@@ -21,7 +21,7 @@ class Subscription < ApplicationRecord
   
   private 
   
-    def remove_pupil_from_groups
-      pupil.group_memberships.destroy_all
-    end  
+  def remove_pupil_from_groups
+    pupil.group_memberships.destroy_all
+  end  
 end

@@ -140,9 +140,8 @@ Rails.application.routes.draw do
           end  
         end
         resources :tutors, only: :index do 
-          member do
-            post :subscribe
-          end
+          get :search, on: :collection
+          post :subscribe, on: :member
         end
         resources :contacts
         resources :files, only: :index 

@@ -143,6 +143,25 @@ class User < ApplicationRecord
              "%#{query.try(:downcase)}%")    
     end
     
+    def with_name_or_occupation(query)
+      joins(:page)
+      .joins(:occupations)
+      .joins("JOIN occupation_translations ot ON ot.occupation_id = occupations.id")
+      .where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ? OR 
+              lower(ot.title) LIKE ?",
+             "%#{query.try(:downcase)}%",
+             "%#{query.try(:downcase)}%"
+            )
+      .where("personal_pages.show_ru_version IS TRUE OR
+              personal_pages.show_en_version IS TRUE")      
+      .distinct      
+    end
+    
+    def with_published_page_for_locale(locale)
+      joins(:page)
+      .where("personal_pages.show_#{locale.to_s}_version IS TRUE")   
+    end 
+    
     def with_name_or_phone_number(query) 
       where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ? OR 
              phone_number_e164 LIKE ?",

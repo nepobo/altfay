@@ -1,7 +1,4 @@
-$(document).on('turbolinks:load', function(){
-  var controller = $("body").data('controller');
-  var action = $("body").data('action');
-  
+$(document).on('turbolinks:load', function() {
   var search_input = $('[data-target~="search"]');
   
   function search(element) { 
