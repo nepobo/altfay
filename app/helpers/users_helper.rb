@@ -21,8 +21,8 @@ module UsersHelper
   end
   
   def user_avatar(user:, size:, show_online_status: true)
-    avatar = if user.tutor? && user.page&.user_avatar.present?
-      user.page.user_avatar
+    avatar = if user.tutor?
+      user.avatar.present? ? user.avatar : user.page&.user_avatar
     else
       user.avatar
     end    
