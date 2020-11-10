@@ -241,7 +241,7 @@
       transition: none; } }
   .media-folder:hover, .media-folder:focus {
     border-color: #c0ccda; }
-  .media-folder > svg {
+  .media-folder > svg, .media-folder > a > svg {
     width: 42px;
     height: 42px;
     stroke-width: 1.5px;

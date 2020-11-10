@@ -8,9 +8,19 @@
     <div class="row">
       <% folders.each do |folder| %>
         <% folder_name = show_folder_full_name ? folder.full_name : folder.name %> 
-        <%= render "dashboard/shared/components/folder", folder: folder do %>
-          <%= link_to folder_name, dashboard_shared_folder_path(folder), class: "link-02" %>
-        <% end %>  
+        <div class="col-sm-6 col-lg-4 col-xl-3" id="folder_<%= folder.id %>">
+          <div class="media media-folder group-media-folder">
+            <%= link_to dashboard_shared_folder_path(folder) do %>
+              <i data-feather="folder"></i>
+            <% end %>  
+            <div class="media-body">
+              <h6> 
+                <%= link_to folder_name, dashboard_shared_folder_path(folder), class: "link-02" %>
+              </h6>
+              <span><%= t('file', count: folder.total_files_size) %></span>
+            </div>
+          </div>
+        </div>
       <% end %>
     </div>
   <% end %> 
