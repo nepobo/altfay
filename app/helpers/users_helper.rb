@@ -21,9 +21,14 @@ module UsersHelper
   end
   
   def user_avatar(user:, size:, show_online_status: true)
+    avatar = if user.tutor? && user.page&.user_avatar.present?
+      user.page.user_avatar
+    else
+      user.avatar
+    end    
     content_tag(:div, class: "avatar avatar-#{size} #{user.online? && show_online_status ? 'avatar-online' : ''}") do
-      if user.avatar.present? 
-        content_tag(:img, nil, src: user.avatar.url, 
+      if avatar.present? 
+        content_tag(:img, nil, src: avatar.url, 
                     class: "rounded-circle"
                     )  
       else 
