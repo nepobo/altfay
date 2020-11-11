@@ -7,10 +7,18 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
       <span class="d-none d-sm-inline mg-l-5"><%= t("chat.conversation.write_message") %></span>
     <% end %> 
+    <% if current_user.tutor? %>
+      <%= link_to groups_list_dashboard_contact_path(contact), 
+          data: { modal: true }, 
+          class: "btn btn-sm btn-white d-flex align-items-center" do 
+      %>
+        <i data-feather="users"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group.manage_groups") %></span>
+      <% end %>
+    <% end %>
     <%= link_to dashboard_contact_path(contact), 
         method: :delete, 
         data: { confirm: t("contact.destroy_confirm_text", name: contact.full_name) }, 
-        class: "btn btn-sm btn-white d-flex align-items-center" do 
+        class: "btn btn-sm btn-white d-flex mg-l-5 align-items-center" do 
     %>
       <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
     <% end %>
@@ -41,7 +49,7 @@
   <% if current_user.tutor? %>
     <div class="col-12 mg-t-20 mg-sm-t-30">
       <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
-      <p class="mg-b-0"><%= groups_list_for(contact, current_user) %></p>
+      <p class="mg-b-0" id="contactGroupsList"><%= groups_list_for(contact, current_user) %></p>
     </div><!-- col -->
   <% end %>
   

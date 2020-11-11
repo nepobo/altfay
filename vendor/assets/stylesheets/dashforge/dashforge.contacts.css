@@ -407,7 +407,9 @@
   width: 18px;
   margin-right: 12px; }
   
-.contact-sidebar-header .feather-search, #tutorsModalList .feather-search {
+.contact-sidebar-header .feather-search, 
+#tutorsModalList .feather-search,
+#groupsModalList .feather-search {
   color: #8392a5;
   align-self: center;
   width: 18px;

@@ -371,9 +371,10 @@ form {
   overflow-y: auto;
 }
 
-#tutorsModalList {
-  max-height: 250px;
+#tutorsModalList, #groupsModalList {
+  max-height: 300px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 @media (min-width: 1200px) {

@@ -20,7 +20,11 @@
 <% else %>
   <div class="row">
     <div class="col-md-12 text-center pt-5 pb-5">
-      <%= t("tutor.no_tutors_found", search: @search) %>
+      <% if @search %>
+        <%= t("tutor.no_tutors_found", search: @search) %>
+      <% else %>
+        <%= t("tutor.there_are_no_trainers") %>
+      <% end %>  
     </div>
   </div>
 <% end %>  

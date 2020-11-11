@@ -143,7 +143,14 @@ Rails.application.routes.draw do
           get :search, on: :collection
           post :subscribe, on: :member
         end
-        resources :contacts
+        resources :contacts do 
+          member do 
+            get :groups_list
+            get :search_groups
+            post :add_to_group
+            post :delete_from_group
+          end
+        end  
         resources :files, only: :index 
         resources :conversations do
           collection do 

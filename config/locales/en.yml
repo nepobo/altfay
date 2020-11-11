@@ -1004,6 +1004,7 @@ en:
     main_settings: Settings
     info: Info
     files: Files
+    manage_groups: Manage groups
   chat:
     chat: Chat
     direct_messages: Direct messages
@@ -1099,6 +1100,7 @@ en:
     occupations: Occupations
     you_dont_have_tutors: You don't have subscriptions yet
     no_tutors_found: Trainers with name or occupation matching `%{search}` haven't been found
+    there_are_no_trainers: There are no available trainers
     search_by_name_or_occupation: Search by name or occupation
     no_tutors:
       title: Oops..There are no available trainers for now. 

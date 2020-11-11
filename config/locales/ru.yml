@@ -1012,6 +1012,7 @@ ru:
     main_settings: Параметры
     info: Информация
     files: Материалы
+    manage_groups: Управление группами
   chat:
     chat: Чат
     direct_messages: Прямые сообщения
@@ -1106,6 +1107,7 @@ ru:
     occupations: Направления
     you_dont_have_tutors: Подписки не найдены
     no_tutors_found: Тренеры по запросу `%{search}` не найдены
+    there_are_no_trainers: К сожалению доступные тренера не найдены
     search_by_name_or_occupation: Поиск по имени или виду деятельности
     no_tutors:
       title: К сожалению, тренеры не найдены 

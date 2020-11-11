@@ -1,0 +1,21 @@
+<%= user_avatar(user: contact, size: "sm", show_online_status: true) if group.users.include?(contact) %>
+<div class="media-body mg-l-15 mg-t-7">
+  <h6 class="tx-13 mg-b-2"><%= group.name %></h6>
+</div>
+<% if group.users.include?(contact) %>
+  <%= link_to delete_from_group_dashboard_contact_path(contact, group_id: group.id), 
+              method: :post, 
+              remote: :true, 
+              class: "btn btn-danger rounded-circle btn-icon mg-l-15",
+              data: {disable_with: "<div class='spinner-border spinner-border-sm' role='status'></div>".html_safe} do %>
+    <i data-feather="delete"></i>
+  <% end %>
+<% else %>  
+  <%= link_to add_to_group_dashboard_contact_path(contact, group_id: group.id), 
+              method: :post, 
+              remote: :true, 
+              class: "btn btn-white rounded-circle btn-icon mg-l-15",
+              data: {disable_with: "<div class='spinner-border spinner-border-sm' role='status'></div>".html_safe} do %>
+    <i data-feather="plus"></i>
+  <% end %>
+<% end %> 

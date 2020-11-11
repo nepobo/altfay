@@ -1,5 +1,7 @@
 class Dashboard::Users::ContactsController < DashboardController
-  before_action :find_contact, only: [:show, :destroy]
+  before_action :find_contact, except: :index
+  
+  respond_to :html, :json
     
   def index
     base_scope = current_user.contacts
@@ -18,7 +20,28 @@ class Dashboard::Users::ContactsController < DashboardController
   def destroy
     User::DeleteContact.new(current_user, @contact).perform
     redirect_to dashboard_contacts_path
-  end  
+  end
+  
+  def groups_list
+    @groups = current_user.groups.ordered
+    respond_modal_with @groups
+  end
+  
+  def search_groups
+    @groups = current_user.groups.ordered
+    @search = params[:search]
+    @groups = @groups.with_name(@search) if @search.present?
+  end
+  
+  def add_to_group
+    @group = current_user.groups.find params[:group_id]
+    @group.add_members([@contact.id])
+  end
+  
+  def delete_from_group
+    @group = current_user.groups.find params[:group_id]
+    @group.delete_members([@contact.id])
+  end    
   
   private 
   

@@ -40,6 +40,7 @@ $(document).on('turbolinks:load', function(){
   
   if (controller == "dashboard/users/groups" && action == "show" || 
       controller == "dashboard/users/groups/members" && action == "index" || 
+      controller ==  "dashboard/users/groups/files" && action == "index" ||
       controller == "dashboard/users/pupil_groups" && action == "show" || 
       controller == "dashboard/users/pupil_groups/files" && action == "index" || 
       controller == "dashboard/users/pupil_groups/folders" && action == "show" || 
