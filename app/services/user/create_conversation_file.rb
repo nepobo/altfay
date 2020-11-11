@@ -41,7 +41,7 @@ class User::CreateConversationFile
     admin = conversation.admin
     return admin if conversation.mode_group?
     return admin if conversation.mode_direct? && admin.tutor?                            
-    conversation.participants.select {|p| p.admin? }.first
+    conversation.participants.select {|p| p.tutor? }.first
   end
   
   def find_or_create_folder(owner)

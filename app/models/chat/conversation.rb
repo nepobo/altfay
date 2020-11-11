@@ -7,7 +7,11 @@ module Chat
     has_one :folder,
       class_name: 'User::FileFolder',
       foreign_key: :chat_conversation_id,
-      dependent: :nullify 
+      dependent: :nullify
+      
+    has_one :meeting, 
+            foreign_key: :chat_conversation_id,
+            dependent: :destroy  
     
     has_many :conversation_participants,
       class_name: 'Chat::ConversationParticipant',

@@ -81,12 +81,12 @@ class Conversation extends Component {
                     { conversation.participants_size }
                   </span>
                 </a>
-                <a  href={ Routes.edit_dashboard_conversation_path(conversation.id) } data-modal="true" >
+                <a href={ Routes.edit_dashboard_conversation_path(conversation.id) } data-modal="true" >
                   <span data-toggle="tooltip" title={ window.t("edit") }>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
                   </span>
                 </a>
-                <a  href={ Routes.dashboard_conversation_path(conversation.id) } data-method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
+                <a href={ Routes.dashboard_conversation_path(conversation.id) } data-method="delete" data-confirm={ window.t("chat.conversation.destroy_confirm_text") } >
                   <span data-toggle="tooltip" title={ window.t("delete") }>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                   </span>
