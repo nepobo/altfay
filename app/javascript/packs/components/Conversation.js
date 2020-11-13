@@ -3,7 +3,7 @@ import ActionCable  from 'actioncable'
 import { client } from './Client'
 import ConversationMessages from './ConversationMessages'
 import ConversationMessageForm from './ConversationMessageForm'
-import { toastrNotification } from './../helpers/Toastr';
+import { toastrNotification } from './../helpers/Toastr'
 
 class Conversation extends Component {  
   
@@ -109,15 +109,13 @@ class Conversation extends Component {
           </div>
         </div>
 
-        <div className="chat-content-body" id="chat">
-          <ConversationMessages 
-            subscription={ this.subscription }  
-            conversation={ this.props.conversation }
-            current_user_id={ this.props.current_user_id }
-            search={ this.state.search }
-            ref="messagesList" 
-          />
-        </div>
+        <ConversationMessages 
+          subscription={ this.subscription }  
+          conversation={ this.props.conversation }
+          current_user_id={ this.props.current_user_id }
+          search={ this.state.search }
+          ref="messagesList" 
+        />
 
         <div className="chat-sidebar-right">
           <div className="pd-y-20 pd-x-10">

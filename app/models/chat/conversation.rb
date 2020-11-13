@@ -90,5 +90,14 @@ module Chat
       participant = conversation_participants.where(user_id: user.id).first
       participant.update_attributes(last_visited_at: Time.current)
     end
+    
+    def add_meeting(user:)
+      return unless user.tutor?
+      Meeting.create({chat_conversation_id: self.id,
+                      name: self.name, 
+                      user_id: user.id,
+                      time_zone: user.time_zone,
+                      access_mode: Meeting.access_modes[:public]})                    
+    end 
   end
 end
