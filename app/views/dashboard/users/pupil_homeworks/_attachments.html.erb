@@ -1,11 +1,11 @@
 <% attachments.each do |attachment| %>
-  <% if attachment.video? %>
-    <%= render "dashboard/users/videos/video", video: attachment.attachable do %>
-      <%= link_to t("view"), dashboard_pupil_video_path(attachment.attachable), class: "dropdown-item", data: { modal: true } %>
+  <% if attachment.attachable.video? %>
+    <%= render "dashboard/users/files/video", file: attachment.attachable, video: attachment.attachable&.content do %>
+      <%= link_to t("view"), dashboard_pupil_video_path(attachment.attachable&.content), class: "dropdown-item", data: { modal: true } %>
     <% end %>
   <% else %>
-    <%= render "dashboard/users/documents/document", document: attachment.attachable do %>
-      <% link_to t("view"), attachment.attachable.url, target: "_blank", class: "dropdown-item" %>
+    <%= render "dashboard/users/files/document", file: attachment.attachable, document: attachment.attachable&.content do %>
+      <% link_to t("view"), attachment.attachable.content&.url, target: "_blank", class: "dropdown-item" %>
     <% end %>
   <% end %>
 <% end %>

@@ -1,7 +1,6 @@
 class User::HomeworkPolicy < ApplicationPolicy
   def index?
-    false
-    #user.tutor?
+    user.tutor?
   end
   
   def create?

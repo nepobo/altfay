@@ -248,14 +248,7 @@ Rails.application.routes.draw do
                 post :reject
               end
             end  
-            resources :attachments do 
-              collection do 
-                get :videos
-                get :documents
-                post :add_documents
-                post :add_videos
-              end  
-            end 
+            resources :attachments, only: :destroy 
           end  
         end
         resources :notifications, only: :show  
@@ -337,6 +330,7 @@ Rails.application.routes.draw do
          get :get_file_structure, on: :collection
        end 
        resources :group_files, only: [:index, :create]
+       resources :homework_files, only: [:index, :create]
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages

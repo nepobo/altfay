@@ -5,7 +5,7 @@ import GroupFilesTree from './components/GroupFilesTree'
 
 document.addEventListener('DOMContentLoaded', () => {
   ReactDOM.render(
-    <GroupFilesTree />,
+    <GroupFilesTree target="group" />,
     document.getElementById('filesTreeBtn'),
   )
 })

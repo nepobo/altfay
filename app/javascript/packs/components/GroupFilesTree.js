@@ -47,10 +47,19 @@ class GroupFilesTree extends React.Component {
   
   sendFiles = () => {
     this.setState({ buttonDisabled: true })
-    client.createGroupFiles(this.state.checked, window.group_id).
-    then((response) => {
-      document.location.reload()
-    })
+    if ( this.props.target === "group") { 
+      client.createGroupFiles(this.state.checked, window.group_id).
+      then((response) => {
+        document.location.reload()
+      })
+    } else if ( this.props.target === "homework" ) {
+      client.createHomeworkFiles(this.state.checked, window.homework_id).
+      then((response) => {
+        document.location.reload()
+      })
+    } else {
+      return false
+    } 
   }
   
   render () {
@@ -59,7 +68,7 @@ class GroupFilesTree extends React.Component {
     return (
       <>
         <a className="btn btn-sm btn-white d-flex align-items-center mg-r-5" href="#" onClick={() => this.handleOpen()}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> 
+          <i data-feather="paperclip"></i>
           <span className="d-none d-sm-inline mg-l-5">
             { window.t("file.add_files") }
           </span>
@@ -81,7 +90,7 @@ class GroupFilesTree extends React.Component {
                   nodes={nodes}
                   onCheck={this.onCheck}
                   onExpand={this.onExpand}
-                  onlyLeafCheckboxes={false}
+                  onlyLeafCheckboxes={this.props.target === "homework"}
               />
             }  
           </Modal.Body>

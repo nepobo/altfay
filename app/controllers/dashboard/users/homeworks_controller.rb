@@ -5,6 +5,7 @@ class Dashboard::Users::HomeworksController < DashboardController
   respond_to :html, :json
   
   def index
+    authorize User::Homework, :index?
     @homeworks = @homeworks.for_group(params[:group_id]) if params[:group_id].present?
     @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
     @homework = @homeworks.first
@@ -32,7 +33,7 @@ class Dashboard::Users::HomeworksController < DashboardController
     else
       flash.now[:alert] = I18n.t("homework.create_homework_error")
     end
-    respond_modal_with @homework, location: dashboard_homework_path(@homework)    
+    respond_modal_with @homework, location: dashboard_homework_path(@homework)
   end
   
   def update

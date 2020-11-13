@@ -18,8 +18,13 @@
   <i data-feather="message-square"></i>
   <div><%= t("chat.chat") %></div>
 <% end %>
-<% if policy(User::Homework).index? %>
+<% if current_user.tutor? && policy(User::Homework).index? %>
   <%= active_link_to dashboard_homeworks_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("homework.homeworks")} do %>
+    <i data-feather="book-open"></i>
+    <div><%= t("homework.homeworks") %></div>
+  <% end %>
+<% else %>
+  <%= active_link_to dashboard_pupil_homeworks_path, class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("homework.homeworks")} do %>
     <i data-feather="book-open"></i>
     <div><%= t("homework.homeworks") %></div>
   <% end %>

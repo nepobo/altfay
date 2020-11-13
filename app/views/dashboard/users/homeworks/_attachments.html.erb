@@ -1,12 +1,12 @@
 <% attachments.each do |attachment| %>
-  <% if attachment.video? %>
-    <%= render "dashboard/users/videos/video", video: attachment.attachable do %>
+  <% if attachment.attachable.video? %>
+    <%= render "dashboard/users/files/video", file: attachment.attachable, video: attachment.attachable&.content do %>
       <%= link_to dashboard_homework_attachment_path(homework, attachment), method: :delete, class: "dropdown-item delete" do %>
         <i data-feather="trash"></i> <%= t("destroy") %>
       <% end %>
     <% end %>
   <% else %>
-    <%= render "dashboard/users/documents/document", document: attachment.attachable do %>
+    <%= render "dashboard/users/files/document", file: attachment.attachable, document: attachment.attachable&.content do %>
       <%= link_to dashboard_homework_attachment_path(homework, attachment), method: :delete, class: "dropdown-item delete" do %>
         <i data-feather="trash"></i> <%= t("destroy") %>
       <% end %>

@@ -23,7 +23,7 @@
       <div class="row">
         <div class="col-md-12">
           <%= f.label :group_ids, t("homework.groups"), class: "form-label" %>
-          <%= f.select :group_ids, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, @homework.group_ids), {include_blank: true}, {class: "form-control multiselect", multiple: "multiple", "data-live-search": "true"} %>
+          <%= f.select :group_ids, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, @homework.group_ids), {include_blank: false}, {required: true, class: "form-control multiselect #{form_is_invalid?(@homework, :group_ids)}", multiple: "multiple", "data-live-search": "true"} %>
           <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:group_ids).first %></div>
         </div>
       </div>
