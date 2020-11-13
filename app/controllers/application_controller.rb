@@ -29,7 +29,8 @@ class ApplicationController < ActionController::Base
   protected
   
   def check_subdomain
-    unless (params[:controller] == "refinery/personal_pages" || personal_page_company.present?)
+    unless (params[:controller] == "refinery/personal_pages" || 
+            (params[:controller] == "refinery/pages" && personal_page_company.present?))
       return if request.subdomain.blank?
       if params[:controller].include?('refinery')
         redirect_to refinery.url_for(subdomain: nil)
