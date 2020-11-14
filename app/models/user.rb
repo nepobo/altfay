@@ -77,6 +77,12 @@ class User < ApplicationRecord
            foreign_key: :user_id,
            dependent: :destroy
   has_many :tutor_groups, through: :group_memberships, source: :group
+  
+  has_many :company_group_memberships, 
+           class_name: "Company::Group::Member", 
+           foreign_key: :user_id,
+           dependent: :destroy
+  has_many :company_groups, through: :group_memberships, source: :group
 
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
@@ -94,7 +100,7 @@ class User < ApplicationRecord
     after_create :set_phone_e164
     before_save { email.try(:downcase!) }
     before_save :sanitize_phone
-    after_save :set_phone_e164
+    after_save :set_phone_e164, if: :saved_change_to_phone?
   end   
 
   with_options presence: true do
@@ -486,6 +492,7 @@ class User < ApplicationRecord
   end
   
   def skip_phone_verification?
+    return true if self.simple_user?
     return true unless self.phone_e164.present?
     country = Phonelib.parse(self.phone_e164).country
     return true if ["BY", "KZ"].include?(country)
