@@ -87,22 +87,31 @@ class User < ApplicationRecord
   has_and_belongs_to_many :occupations
   
   before_create { generate_token(:remember_token) }
-  after_create :set_phone_e164
-  before_save { email.try(:downcase!) }
-  before_save :sanitize_phone
-  after_save :set_phone_e164, if: :saved_change_to_phone?
 
-  validates :first_name, length: { maximum: 256 }, presence: true
-  validates :last_name, length: { maximum: 256 }, presence: true
-  validates :time_zone, presence: true
-  validates :phone, presence: true
-  validates :email, length: { maximum: 256 },
-                    uniqueness: { case_sensitive: false },
-                    format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
-                    presence: true
-  validates :phone, phone: { possible: true, types: :mobile } #countries: [:us, :ru]
-  validate :phone_uniqueness
+  with_options if: :not_simple_user do
+    after_create :set_phone_e164
+    before_save { email.try(:downcase!) }
+    before_save :sanitize_phone
+    after_save :set_phone_e164
+  end   
 
+  with_options presence: true do
+    validates :first_name, length: { maximum: 256 }
+    validates :last_name, length: { maximum: 256 }
+    validates :time_zone
+    validates :phone, if: :not_simple_user
+    validates :email, length: { maximum: 256 },
+                      uniqueness: { case_sensitive: false },
+                      format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
+                      if: :not_simple_user
+    validates :username, if: -> { simple_user? }                    
+  end
+  
+  with_options if: :not_simple_user do
+    validates :phone, phone: { possible: true, types: :mobile }
+    validate :phone_uniqueness
+  end   
+  
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
@@ -481,6 +490,10 @@ class User < ApplicationRecord
   end  
    
   private
+  
+    def not_simple_user
+      !self.simple_user
+    end  
 
     def sanitize_phone
       return unless phone
