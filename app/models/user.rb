@@ -85,7 +85,9 @@ class User < ApplicationRecord
            class_name: "User::Homework::Submission", 
            dependent: :destroy
   has_and_belongs_to_many :occupations
-  
+  has_and_belongs_to_many :company_subjects, class_name: "Company::Subject",
+                                          association_foreign_key: :subject_id
+                                              
   before_create { generate_token(:remember_token) }
 
   with_options if: :not_simple_user do
@@ -104,7 +106,7 @@ class User < ApplicationRecord
                       uniqueness: { case_sensitive: false },
                       format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
                       if: :not_simple_user
-    validates :username, if: -> { simple_user? }                    
+    validates :username, uniqueness: true, if: -> { simple_user? }                    
   end
   
   with_options if: :not_simple_user do
@@ -324,6 +326,7 @@ class User < ApplicationRecord
 
   def activated?
     return true unless Rails.configuration.enable_sms_verification
+    return true if self.simple_user?
     phone_verified
   end
 

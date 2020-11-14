@@ -8,8 +8,10 @@ $(document).on('turbolinks:load', function() {
 
       if ( role === 'pupil' ) {
         $("#schoolGroupSelector").removeClass('d-none');
+        $("#schoolSubjectsSelector").addClass('d-none');
       } else {
         $("#schoolGroupSelector").addClass('d-none');
+        $("#schoolSubjectsSelector").removeClass('d-none');
       };
     });
   }
