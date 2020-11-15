@@ -82,7 +82,7 @@ class User < ApplicationRecord
            class_name: "Company::Group::Member", 
            foreign_key: :user_id,
            dependent: :destroy
-  has_many :company_groups, through: :group_memberships, source: :group
+  has_many :company_groups, through: :company_group_memberships, source: :group
 
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
