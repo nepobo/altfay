@@ -42,6 +42,7 @@ class Meeting < ApplicationRecord
   before_destroy :delete_all_recordings
 
   validates :name, presence: true
+  validates :bbb_id, uniqueness: true
   validates :participant_ids, presence: true, if: :need_participants_validation
   validates :group_ids, presence: true, if: :need_groups_validation
   
