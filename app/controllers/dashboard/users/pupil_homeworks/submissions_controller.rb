@@ -22,7 +22,6 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
   end  
   
   def create
-    puts params
     @submission= @homework.submissions
                           .new(submission_params.merge(user: current_user))
     #authorize @submission

@@ -23,6 +23,18 @@
       </div>
     </div>
     <br>
+    <% if @user.simple_user? %>
+      <div class="row">
+        <div class="col-12">
+          <%= f.label t("settings.account.username"), class: "form-label" %>
+          <div class="input-icon">
+            <%= f.text_field :username, class: "form-control #{form_is_invalid?(@user, :username)}", placeholder: t("settings.account.username"), required: true %>
+          </div>
+          <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:username).first %></div>
+        </div>
+      </div>
+      <br/>
+    <% end %>
     <div class="row">
       <div class="col-12">
         <%= f.label t("phone"), class: "form-label" %>

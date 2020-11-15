@@ -22,7 +22,6 @@ class Dashboard::UsersController < DashboardController
 
   # PATCH /u/:user_uid/edit
   def update
-    puts params
     if params[:setting] == "password"
       # Update the users password.
       errors = {}
@@ -108,7 +107,9 @@ class Dashboard::UsersController < DashboardController
   end
 
   def user_params
-    params.require(:user).permit(:first_name, :last_name, :email, :phone, :image, :password, :password_confirmation,
-      :new_password, :provider, :accepted_terms, :language, :avatar, :time_zone)
+    params.require(:user)
+          .permit(:first_name, :last_name, :email, :phone, :image, :password, 
+                  :password_confirmation, :new_password, :provider, 
+                  :accepted_terms, :language, :avatar, :time_zone, :username)
   end
 end

@@ -11,15 +11,24 @@ class Dashboard::SessionsController < DashboardController
   def new
   end  
   
-  # GET /users/logout
   def destroy
+    if current_user.company && current_user.company.school?
+      session[:school_subdomain] = current_user.company.page&.subdomain
+    end  
     logout
     redirect_to dashboard_logout_all_path
   end
   
   def destroy_all
+    redirect_url = if session[:school_subdomain].present?
+      subdomain = session[:school_subdomain]
+      session.delete(:school_subdomain)
+      redirect_url = refinery.root_url(subdomain: subdomain)
+    else
+      refinery.root_url    
+    end  
     logout_all
-    redirect_to refinery.root_url
+    redirect_to redirect_url
   end  
 
   # POST /users/login

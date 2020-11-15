@@ -34,11 +34,7 @@
            
            <p class="text-center mt-4">
               <%= t("modal.login.dont_have_an_account_yet") %>
-              <% if personal_page_company && personal_page_company.school? %>
-                <%= link_to t("modal.login.sign_up"), main_app.dashboard_school_signup_url(personal_page_company) %>
-              <% else %>
-                <%= link_to t("modal.login.sign_up"), dashboard_signup_path %>
-              <% end %>  
+              <%= link_to t("modal.login.sign_up"), dashboard_signup_path %>
            </p>
 
        </div>
