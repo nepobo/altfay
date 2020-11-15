@@ -11,8 +11,6 @@ class Dashboard::SchoolRegistrationsController < DashboardController
   
   def create
     @registration = SchoolRegistration.new(registration_params)
-    puts registration_params.inspect
-    puts @registration.inspect
 	  if @registration.register
        login(@registration.user)
     else 
