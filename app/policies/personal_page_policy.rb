@@ -1,5 +1,6 @@
 class PersonalPagePolicy < ApplicationPolicy
   def update? 
+    return false if user.school_tutor?
     user.tutor?
   end  
   

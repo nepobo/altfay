@@ -12,27 +12,21 @@ class Dashboard::Companies::Contacts::SubjectsController < DashboardController
   
   def new
     @subject = Company::Group::Subject.new(user_id: @contact.id)
-    @tutors = @company.tutors.ordered
-    @subjects = @contact.company_subjects #@company.subjects
+    @subjects = @company.subjects #@contact.company_subjects 
+    @groups = @company.groups.ordered
     #authorize @subject
     respond_modal_with @subject
   end
   
   def create
-    @subject = @group.subjects.new(subject_params)
-    #authorize @subject
-    if @subject.save
-      flash[:success] = I18n.t("subject.create_subject_success")
-    else
-      flash[:alert] = I18n.t("subject.create_subject_error")
-    end
-    respond_modal_with @subject, location: dashboard_company_group_subjects_path(@company, @group)
+    School::AssignSchoolTutor.new(@company, @contact, subject_params).perform
+    respond_modal_with @contact, 
+     location: dashboard_company_contact_subjects_path(@company, @contact)
   end
   
   def destroy
-    #authorize @subject
     @subject.destroy
-    redirect_to dashboard_company_group_subjects_path(@company, @group)
+    redirect_to dashboard_company_contact_subjects_path(@company, @contact)
   end  
     
   private
@@ -56,6 +50,6 @@ class Dashboard::Companies::Contacts::SubjectsController < DashboardController
   end  
 
   def subject_params
-    params.require(:subject).permit(:company_subject_id, group_ids: [])
+    params.require(:subject).permit(subject_ids: [], group_ids: [])
   end
 end
