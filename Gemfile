@@ -102,11 +102,12 @@ gem 'rollbar'
 
 gem 'browser'
 
-gem "letter_opener"
+gem 'letter_opener'
 
 #working with excel 
-gem "axlsx"
+gem 'axlsx'
 gem 'caxlsx_rails'
+gem 'rubyXL'
 
 #background jobs
 gem 'sucker_punch'

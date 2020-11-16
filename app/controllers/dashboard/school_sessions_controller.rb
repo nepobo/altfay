@@ -12,7 +12,7 @@ class Dashboard::SchoolSessionsController < DashboardController
   end  
   
   def create
-    user = User.find_by_username(session_params[:username])
+    user = User.find_by_username(session_params[:username].strip)
     redirect_to(dashboard_school_login_path(@school), 
                 alert: I18n.t("invalid_username")) && return unless user
     redirect_to(dashboard_school_login_path(@school), 
