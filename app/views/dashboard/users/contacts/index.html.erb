@@ -30,7 +30,7 @@
   <% else %>
     <div class="d-lg-none">
       <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("contact.there_are_no_contacts") %></label>
-      <% unless current_user.school_pupil? %>
+      <% if policy(User).add_to_contacts? %>
         <% if current_user.tutor? %>
           <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
             <%= t("contact.find_contacts_tutor_text") %>
@@ -58,7 +58,7 @@
     <div class="row">
       <div class="col-md-12 text-center">
         <h2 class="mt-5"><%= t("contact.you_dont_have_any_contacts_yet") %></h2>
-        <% unless current_user.school_pupil? %>
+        <% if policy(User).add_to_contacts? %>
           <div class="mt-3">
             <%= current_user.pupil? ? t("contact.find_contacts_pupil_text") : t("contact.find_contacts_tutor_text") %>
           </div>

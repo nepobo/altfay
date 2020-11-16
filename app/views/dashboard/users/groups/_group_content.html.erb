@@ -36,7 +36,7 @@
         <div class="mt-3">
           <%= link_to new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
             <i data-feather="plus"></i> <%= t("group.new_group_title") %>
-          <% end %>
+          <% end if policy(User::Group).create? %>
         </div>
       </div>
     </div>
