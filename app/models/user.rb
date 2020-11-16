@@ -250,9 +250,16 @@ class User < ApplicationRecord
   end
   
   def contacts
-    contact_ids = [tutors.pluck(:id) + pupils.pluck(:id)].flatten.uniq
+    contact_ids = [tutors.pluck(:id) + 
+                   pupils.pluck(:id) + 
+                   colleagues.pluck(:id)].flatten.uniq
     User.where(id: contact_ids).ordered
   end
+  
+  def colleagues
+    return none if company.blank?
+    company.users.with_role(:tutor)
+  end  
     
   def admin? 
     has_role? :admin
