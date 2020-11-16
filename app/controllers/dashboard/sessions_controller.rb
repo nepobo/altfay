@@ -12,7 +12,7 @@ class Dashboard::SessionsController < DashboardController
   end  
   
   def destroy
-    if current_user.company && current_user.company.school?
+    if current_user && current_user.company&.school?
       session[:school_subdomain] = current_user.company.page&.subdomain
     end  
     logout
