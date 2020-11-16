@@ -281,7 +281,9 @@ class Meeting < ApplicationRecord
   # Generates a uid for the meeting and BigBlueButton.  
   def setup
     self.uid = random_uid
-    self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + Time.now.to_i.to_s).to_s
+    self.bbb_id = Digest::SHA1.hexdigest(Rails.application.secrets[:secret_key_base] + 
+                                         Time.now.to_i.to_s + 
+                                         rand(100000).to_s).to_s
     self.moderator_pw = RandomPassword.generate(length: 12)
     self.attendee_pw = RandomPassword.generate(length: 12)
   end
