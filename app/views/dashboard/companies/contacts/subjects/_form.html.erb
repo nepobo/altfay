@@ -9,11 +9,11 @@
       <div class="row">
         <div class="col-md-12">
           <div class="form-group">
-            <%= f.label :company_subject_id, class: "form-label" do %>
+            <%= f.label :subject_ids, class: "form-label" do %>
               <%= t("subject.subject") %>
               <span class="form-required">*</span>
             <% end %>
-            <%= f.select :company_subject_id, options_for_select(subjects.collect {|s| [ s.title, s.id ] }, subject.company_subject_id), {include_blank: false}, {class: "form-control"} %>
+            <%= f.select :subject_ids, options_for_select(subjects.collect {|s| [ s.title, s.id ] }), {include_blank: false}, {class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
             <div class="invalid-feedback d-block"><%= subject.errors.full_messages_for(:company_subject_id).first %></div>
           </div>
         </div>

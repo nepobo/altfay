@@ -1,6 +1,8 @@
 class Company::Group::Subject < ApplicationRecord
   self.table_name = "company_group_subjects"
-
+  
+  attr_accessor :group_ids, :subject_ids
+  
   belongs_to :tutor, class_name: "User", foreign_key: :user_id
   belongs_to :group, class_name: "Company::Group"
   belongs_to :company_subject, class_name: "Company::Subject"
