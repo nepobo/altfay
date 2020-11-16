@@ -1,12 +1,5 @@
 <div class="d-flex align-items-center justify-content-between mg-b-25">
   <h6 class="mg-b-0"><%= group.name %></h6>
-  <div class="d-flex">
-    <% if group.owner.school_tutor? && group.meeting.present? %>
-      <%= link_to join_meeting_dashboard_pupil_group_path(group), class: "btn btn-sm btn-primary d-flex align-items-center mg-r-5" do %>
-        <i data-feather="log-in"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("join_lesson") %></span>
-      <% end %> 
-    <% end %>
-  </div>
 </div>
 
 <div class="row">

@@ -4,6 +4,9 @@
     <div class="media-body mg-l-10">
       <h6 class="tx-13 mg-b-3">
         <%= link_to group.name, dashboard_pupil_group_path(group) %>
+        <% if group.owner.school_tutor? && group.meeting.present? && group.meeting.running? %>
+          <%= t("school.lesson_is_started") %>
+        <% end %>
       </h6>
       <span class="tx-12"><%= group.owner&.full_name %></span> 
     </div>

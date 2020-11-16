@@ -391,6 +391,8 @@ en:
     tutors: Tutors
     pupils: Pupils
     lessons: Lessons
+    teacher: Teacher
+    lesson_is_started: Lesson is started 
   mailer:
     user:
       password_reset:

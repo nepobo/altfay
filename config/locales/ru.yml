@@ -396,6 +396,8 @@ ru:
     tutors: Учителя
     pupils: Ученики
     lessons: Уроки 
+    teacher: Учитель
+    lesson_is_started: Урок уже идет
   mailer:
     user:
       password_reset:
