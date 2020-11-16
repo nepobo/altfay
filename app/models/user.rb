@@ -257,7 +257,7 @@ class User < ApplicationRecord
   end
   
   def colleagues
-    return none if company.blank?
+    return User.none if company.blank?
     company.users.with_role(:tutor)
   end  
     
