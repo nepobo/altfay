@@ -29,6 +29,9 @@
 <%= content_for :content_header do %>
   <nav class="nav">
     <a href="#contactInformation" class="nav-link active" data-toggle="tab"><%= t("contact.contact_information") %></a>
+    <%= active_link_to dashboard_company_contact_subjects_path(@company, @contact), class: "nav-link", data: {turbolinks: false} do %>
+      <%= t("subject.subjects") %>
+    <% end if @contact.tutor? %>
   </nav>
 <% end %>
 

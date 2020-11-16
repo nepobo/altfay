@@ -1,0 +1,16 @@
+<div class="col-lg-3 col-md-4 col-sm-4 col-6">
+  <div class="card group-member-card mb-2">
+    <div class="card-body text-center">
+      <%= link_to dashboard_company_contact_subject_path(company, contact, subject), method: :delete, class: "close" do %>
+        <span aria-hidden="true">&times;</span>
+      <% end %>
+      <div class="d-flex justify-content-center mb-2">
+        <%= user_avatar(user: subject.tutor, size: "md") %>
+      </div>
+      <div class="member-name">
+        <text><%= subject.tutor.full_name %></text>
+      </div>
+      <h4><%= subject.title %></h4>
+    </div>
+  </div>
+</div>
