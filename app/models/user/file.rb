@@ -28,7 +28,7 @@ class User::File < ApplicationRecord
                                       dependent: :nullify
   has_many :user_homework_attachments, as: :attachable,
                                        class_name: "User::Homework::Attachment",
-                                       dependent: :nullify 
+                                       dependent: :destroy 
   
   before_destroy :destroy_content
   
