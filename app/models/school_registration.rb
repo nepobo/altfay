@@ -5,7 +5,7 @@ class SchoolRegistration
   attr_accessor(
     :first_name, :last_name, :time_zone, :language, :company_id, :accepted_terms, 
     :password, :password_confirmation, :company_group_id, :company_subject_ids, 
-    :company_role, :username
+    :company_role, :username, :name
   )
   
   attr_reader :user
@@ -58,6 +58,7 @@ class SchoolRegistration
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     hash[:simple_user] = true
+    hash[:name] = name
 		@user ||= User.new(hash)
 		@user.save!
   end

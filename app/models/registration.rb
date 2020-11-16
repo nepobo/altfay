@@ -114,6 +114,6 @@ class Registration
   def send_registration_email
     UserMailer.wellcome_email(@user).deliver_now
   rescue => e
-    logger.error "Error in email delivery: #{e}"
+    Rails.logger.error "Error in email delivery: #{e}"
   end
 end  

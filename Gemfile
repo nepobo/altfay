@@ -107,7 +107,7 @@ gem 'letter_opener'
 #working with excel 
 gem 'axlsx'
 gem 'caxlsx_rails'
-gem 'rubyXL'
+gem 'roo', '~> 2.8.0'
 
 #background jobs
 gem 'sucker_punch'
