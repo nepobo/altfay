@@ -5,7 +5,7 @@
   </div>
   <%= link_to  new_dashboard_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
     <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
-  <% end if policy(User::Group).create? %>
+  <% end %>
 <% end %>
 
 <% content_for :left_sidebar do %>

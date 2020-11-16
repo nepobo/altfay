@@ -1011,8 +1011,6 @@ en:
     info: Info
     files: Files
     manage_groups: Manage groups
-  school:
-    lessons: Lessons  
   chat:
     chat: Chat
     direct_messages: Direct messages

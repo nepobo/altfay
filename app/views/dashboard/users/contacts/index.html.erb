@@ -5,8 +5,8 @@
   <div class="search-form" data-target="search">
     <input type="search" class="form-control" placeholder="<%= t("contact.search_contacts") %>">
   </div>
-  <% if policy(User).add_to_contacts? %>
-    <% if user.tutor? %>
+  <% unless current_user.school_pupil? %>
+    <% if current_user.tutor? %>
       <div class="dropdown dropdown-icon mg-l-10">
         <button class="btn btn-xs btn-icon btn-primary" data-toggle="dropdown" aria-expanded="false">
           <i data-feather="user-plus"></i>
