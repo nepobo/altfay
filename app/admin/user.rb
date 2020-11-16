@@ -34,6 +34,7 @@ ActiveAdmin.register User do
         user.phone_e164
       end  
       row :email
+      row :username
       row :company
       row :roles do |user|
       	user.roles.collect {|r| r.name.capitalize }.to_sentence
