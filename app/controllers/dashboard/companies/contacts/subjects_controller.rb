@@ -12,9 +12,8 @@ class Dashboard::Companies::Contacts::SubjectsController < DashboardController
   
   def new
     @subject = Company::Group::Subject.new(user_id: @contact.id)
-    @subjects = @company.subjects #@contact.company_subjects 
+    @subjects = @company.subjects 
     @groups = @company.groups.ordered
-    #authorize @subject
     respond_modal_with @subject
   end
   
@@ -36,12 +35,18 @@ class Dashboard::Companies::Contacts::SubjectsController < DashboardController
   end  
   
   def find_contacts
-    @contacts = @company.users.ordered 
-    @grouped_contacts = @contacts.group_by { |c| c.first_name.first }  
+    @base_scope = if params[:role] == "tutor" 
+      @company.tutors.ordered
+    elsif params[:role] == "pupil"
+      @company.pupils.ordered
+    else
+      @company.users.ordered
+    end      
+    @grouped_contacts = @base_scope.group_by { |c| c.first_name.first } 
   end   
   
   def find_contact
-    @contact = @contacts.find_by_uid params[:contact_id]
+    @contact = @company.users.find_by_uid params[:contact_id]
   end
     
   def find_subject
