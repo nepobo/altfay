@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201111062721) do
+ActiveRecord::Schema.define(version: 20201114092459) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -137,6 +137,11 @@ ActiveRecord::Schema.define(version: 20201111062721) do
   create_table "company_subjects", force: :cascade do |t|
     t.integer "company_id", null: false
     t.string "title"
+  end
+
+  create_table "company_subjects_users", id: false, force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "subject_id", null: false
   end
 
   create_table "company_subscriptions", force: :cascade do |t|
@@ -922,6 +927,7 @@ ActiveRecord::Schema.define(version: 20201111062721) do
     t.integer "interface", default: 0
     t.boolean "online", default: false
     t.string "remember_token"
+    t.boolean "simple_user", default: false
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true

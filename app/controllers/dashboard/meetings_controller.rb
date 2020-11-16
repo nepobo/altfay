@@ -106,9 +106,7 @@ class Dashboard::MeetingsController < DashboardController
       # Check if the user has specified which client to use
       settings = JSON.parse(@meeting[:settings])
       opts[:join_via_html5] = true
-      
-      #send_by_email_browser_information
-      
+            
       @meeting.add_attendee(current_user) if current_user
 
       redirect_to @meeting.join_path(@join_name, opts, current_user&.uid)

@@ -6,7 +6,7 @@ class Dashboard::SchoolRegistrationsController < DashboardController
   layout "login"
   
   def new
-    @registration = SchoolRegistration.new
+    @registration = SchoolRegistration.new(company_role: 'pupil')
   end
   
   def create
@@ -29,11 +29,10 @@ class Dashboard::SchoolRegistrationsController < DashboardController
   end
 
   def registration_params
-    params.require(:school_registration).permit(:first_name, :last_name, :email, 
-                                         :phone, :password, :password_confirmation,
-                                         :accepted_terms, :time_zone, :tutor_id,
-                                         :language, :company_id, :company_group_id,
-                                         :company_subject_ids, :company_role)
+    params.require(:school_registration)
+          .permit(:first_name, :last_name, :password, :password_confirmation,
+                  :time_zone, :username, :language, :company_id, :company_group_id,
+                  :company_role, :accepted_terms, company_subject_ids: [])
   end
 end
    

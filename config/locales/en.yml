@@ -116,6 +116,7 @@ en:
         password: Password
         password_confirmation: Password confirmation
         occupation_ids: Occupations
+        username: Login
   activerecord:
     attributes:
       user:
@@ -128,6 +129,7 @@ en:
         occupation_ids: Occupations
         phone_verified: Phone number has been verified
         time_zone: Time zone
+        username: Login
       personal_page:
         subdomain: Subdomain
         user_avatar: Avatar
@@ -229,6 +231,7 @@ en:
   email: Email
   email_sent: Email Sent! (Please check your Spam folder if you haven't received it)
   phone: Phone
+  username: Login
   enter_your_name: Enter your name!
   code: Code
   my_files: My files
@@ -318,6 +321,7 @@ en:
   default_meeting: "Meeting %{name}"
   info_update_success: Information successfully updated.
   invalid_user: Login failed due to user not found. Are you sure the phone number is correct?
+  invalid_username: Login failed due to user not found. Are you sure the username is correct?
   invalid_credentials: Login failed due to invalid credentials. Are you sure you entered them correctly?
   invalid_login_method: Login failed due to account mismatch. You need to log in with omniauth.
   invite_message: "To invite someone to the meeting, send them this link:"
@@ -370,6 +374,7 @@ en:
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
+    welcome_school: Welcome to %{school_name}.
     video: Watch our tutorial on using Greenlight
     upgrade: Show me how to upgrade to 2.0!
     version: We've released a new version of Greenlight, but your database isn't compatible.
@@ -557,6 +562,7 @@ en:
       subtitle: Update your Account Info
       title: Account Info
       schedule: Schedule
+      username: Login
     delete:
       button: Yes, I would like to delete my account.
       disclaimer: If you choose to delete your account, it will <b>NOT</b> be recoverable. All information regarding your account, including settings, rooms, and recording will be removed.

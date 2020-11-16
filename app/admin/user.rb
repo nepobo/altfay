@@ -1,7 +1,8 @@
 ActiveAdmin.register User do
   permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
-                :accepted_terms, :phone_verified, :company_id, role_ids: [], 
-                occupation_ids: [], 
+                :accepted_terms, :phone_verified, :company_id, :simple_user,
+                :language, :time_zone, :username, 
+                role_ids: [], occupation_ids: [], company_subject_ids: [],
                 profile_attributes: [:id, :file_storage_limit]
   
   scope :all, default: true
@@ -69,13 +70,19 @@ ActiveAdmin.register User do
       f.input :last_name
       f.input :phone
       f.input :email
-      f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
+      f.input :username
+      f.input :simple_user
       f.input :accepted_terms
       f.input :phone_verified
+      f.input :language
+      f.input :time_zone
       f.input :company
       f.has_many :profile, heading: 'Settings', allow_destroy: false, new_record: false do |p|
         p.input :file_storage_limit
       end
+      f.input :occupation_ids, as: :check_boxes, collection: Occupation.all
+      f.input :company_subject_ids, as: :check_boxes, 
+              collection: Company::Subject.where(company_id: object.company_id)
     end
     f.actions
   end
