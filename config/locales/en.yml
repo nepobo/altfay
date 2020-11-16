@@ -390,6 +390,7 @@ en:
     all_contacts: All
     tutors: Tutors
     pupils: Pupils
+    lessons: Lessons
   mailer:
     user:
       password_reset:
@@ -1010,9 +1011,7 @@ en:
     main_settings: Settings
     info: Info
     files: Files
-    manage_groups: Manage groups
-  school:
-    lessons: Lessons  
+    manage_groups: Manage groups  
   chat:
     chat: Chat
     direct_messages: Direct messages

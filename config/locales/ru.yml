@@ -394,7 +394,8 @@ ru:
   school:
     all_contacts: Все
     tutors: Учителя
-    pupils: Ученики 
+    pupils: Ученики
+    lessons: Уроки 
   mailer:
     user:
       password_reset:
@@ -1018,8 +1019,6 @@ ru:
     info: Информация
     files: Материалы
     manage_groups: Управление группами
-  school:
-    lessons: Уроки
   chat:
     chat: Чат
     direct_messages: Прямые сообщения
