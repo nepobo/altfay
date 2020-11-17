@@ -10,11 +10,13 @@
         <%= t('frontend.header.login') %>
       <% end %>
     </li>
+    <!--
     <li>
-      <%= link_to main_app.dashboard_school_signup_url(personal_page_company), class: "sf-with-ul"  do %>
-        <%= t('frontend.header.registration') %>
-      <% end %>
-    </li>  
+      <%#= link_to main_app.dashboard_school_signup_url(personal_page_company), class: "sf-with-ul"  do %>
+        <%#= t('frontend.header.registration') %>
+      <%# end %>
+    </li>
+    -->  
   <% else %>
     <li>
       <%= link_to main_app.dashboard_login_url, class: "sf-with-ul" do %>
