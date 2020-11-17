@@ -40,7 +40,12 @@ class Dashboard::Users::ScheduleItemsController < DashboardController
   end
   
   def school_schedule
-    render layout: "dashboard/application_nosidebar"
+    send_file(
+      "#{Rails.root.to_s}/public/perm81_schedule.xls",
+      filename: "Расписание школа 81",
+      disposition: "inline",
+      type: 'application/vnd.ms-excel'
+    )
   end
 
   private
