@@ -4,7 +4,9 @@ class Company::Group < ApplicationRecord
   belongs_to :company
   has_many :members, class_name: "Company::Group::Member", dependent: :destroy
   has_many :users, through: :members
-  has_many :subjects, class_name: "Company::Group::Subject", dependent: :destroy
+  #has_many :subjects, class_name: "Company::Group::Subject", dependent: :destroy
+  has_many :assignments, class_name: "Company::Assignment",
+                         dependent: :destroy
   has_many :user_groups, class_name: "User::Group", 
                          foreign_key: :company_group_id, 
                          dependent: :destroy

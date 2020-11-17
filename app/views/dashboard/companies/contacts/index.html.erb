@@ -29,14 +29,22 @@
 <%= content_for :content_header do %>
   <nav class="nav">
     <%= link_to t("contact.contact_information"), dashboard_company_contact_path(@company, @contact), class: "nav-link active", data: {toggle: "tab"} %>
-    <%= active_link_to dashboard_company_contact_subjects_path(@company, @contact), class: "nav-link", data: {turbolinks: false} do %>
-      <%= t("subject.subjects") %>
-    <% end if @contact.tutor? %>
   </nav>
 <% end %>
 
 <% content_for :content_body do %>
   <% if @contact %>
+    <div class="d-flex align-items-center justify-content-between mg-b-25">
+      <h6 class="mg-b-15"><%= @contact.full_name %> </h6>
+      <div class="d-flex">
+        <%= link_to new_dashboard_company_contact_subject_path(@company, @contact), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+          <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("subject.new_subject_title") %></span>
+        <% end if @contact.tutor? %>
+        <%= link_to new_dashboard_company_contact_assignment_path(@company, @contact), class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
+          <i data-feather="users"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group.appoint_to_group") %></span>
+        <% end if @contact.tutor? %>
+      </div>
+    </div>
     <%= render "contact_information", contact: @contact %>
   <% else %>
     <div class="row">

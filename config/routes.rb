@@ -266,6 +266,7 @@ Rails.application.routes.draw do
           resources :contacts do 
             scope module: 'contacts' do 
               resources :subjects
+              resources :assignments
             end   
           end  
           resources :groups do 
@@ -276,7 +277,6 @@ Rails.application.routes.draw do
                   post :bulk_destroy
                 end  
               end
-              resources :subjects
             end
           end
         end  

@@ -1,0 +1,5 @@
+<div class="row">
+  <% contact.company_assignments.each do |assignment| %>
+    <%= render "dashboard/companies/contacts/assignments/assignment", assignment: assignment, contact: contact %>
+  <% end %>
+</div>

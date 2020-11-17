@@ -392,7 +392,7 @@ en:
     pupils: Pupils
     lessons: Lessons
     teacher: Teacher
-    lesson_is_started: Lesson is started 
+    lesson_is_started: Lesson is started
   mailer:
     user:
       password_reset:
@@ -1013,7 +1013,8 @@ en:
     main_settings: Settings
     info: Info
     files: Files
-    manage_groups: Manage groups  
+    manage_groups: Manage groups
+    appoint_to_group: Appoint to group
   chat:
     chat: Chat
     direct_messages: Direct messages

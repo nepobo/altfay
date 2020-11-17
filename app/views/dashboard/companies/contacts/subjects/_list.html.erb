@@ -1,13 +1,5 @@
-<% if subjects.empty? %>
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <%= t("subject.there_are_no_subjects") %>
-    </div>
-  </div>
-<% else %>
-  <div class="row">
-    <% subjects.each do |subject| %>
-      <%= render "subject", subject: subject, contact: contact, company: company %>
-    <% end %>
-  </div>
-<% end %>
+<div class="row">
+  <% contact.company_subjects.each do |subject| %>
+    <%= render "dashboard/companies/contacts/subjects/subject", subject: subject, contact: contact %>
+  <% end %>
+</div>

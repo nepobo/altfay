@@ -1,0 +1,10 @@
+<div class="col-lg-3 col-md-4 col-sm-4 col-6">
+  <div class="card group-member-card mb-2">
+    <div class="card-body text-center">
+      <%= link_to dashboard_company_contact_assignment_path(contact.company, contact, assignment), method: :delete, class: "close" do %>
+        <span aria-hidden="true">&times;</span>
+      <% end %>
+      <h4><%= assignment.company_group.name %></h4>
+    </div>
+  </div>
+</div>
