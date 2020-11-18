@@ -26,6 +26,8 @@
   </div>
   <div id="chatDirectMsg" class="chat-msg-list">
     <% @direct_conversations.each do |conversation| %>
+      <%# TODO it's quick fix, need to delete conversation if interlocutor was deleted %>
+      <% next if conversation.interlocutor_for(current_user).blank? %>
       <% dlink_class = @conversation && @conversation == conversation ? "media active" : "media" %>
       <%= link_to dashboard_conversation_path(conversation), class: dlink_class do %>
         <%= user_avatar(user: conversation.interlocutor_for(current_user), size: "sm") %>
