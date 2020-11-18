@@ -13,7 +13,8 @@ class Company < ApplicationRecord
   has_many :groups, class_name: "Company::Group",
                     foreign_key: :company_id,
                     dependent: :destroy
-  has_many :subjects, dependent: :destroy                  
+  has_many :subjects, dependent: :destroy
+  has_many :meetings                  
                     
   after_create :create_personal_page                  
   

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201114092459) do
+ActiveRecord::Schema.define(version: 20201118074942) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -100,6 +100,17 @@ ActiveRecord::Schema.define(version: 20201114092459) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_type", default: 0
+  end
+
+  create_table "company_assignments", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "company_group_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_group_id"], name: "index_company_assignments_on_company_group_id"
+    t.index ["company_id"], name: "index_company_assignments_on_company_id"
+    t.index ["user_id"], name: "index_company_assignments_on_user_id"
   end
 
   create_table "company_group_members", force: :cascade do |t|
@@ -230,6 +241,7 @@ ActiveRecord::Schema.define(version: 20201114092459) do
     t.integer "access_mode", default: 0
     t.bigint "group_id"
     t.integer "chat_conversation_id"
+    t.integer "company_id"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
@@ -794,6 +806,7 @@ ActiveRecord::Schema.define(version: 20201114092459) do
     t.datetime "updated_at", null: false
     t.integer "company_group_id"
     t.bigint "company_group_subject_id"
+    t.bigint "company_assignment_id"
     t.index ["user_id"], name: "index_user_groups_on_user_id"
   end
 

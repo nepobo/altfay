@@ -1,0 +1,35 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %>  
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= dashboard_company_groups_path(@company) %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% @groups.each do |group| %>
+    <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
+    <div class="<%= container_class %>" data-groupid="<%= group.id %>">
+      <div class="media-body mg-l-10">
+        <h6 class="tx-13 mg-b-3">
+          <%= link_to group.name, dashboard_company_group_meetings_path(@company, group) %>
+        </h6>
+      </div>
+    </div>
+  <% end %>
+<% end %>  
+
+<% content_for :content_header do %>
+<% end %>
+
+<% content_for :content_body do %>
+  <div id="timetable">
+    <%= render "timetable", group: @group %>
+  </div>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "meeting_options", company: @company, group: @group, tutors: @tutors, subjects: @subjects %>
+<% end %>
+
