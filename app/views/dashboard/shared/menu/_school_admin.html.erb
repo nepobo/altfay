@@ -5,10 +5,4 @@
 <%= active_link_to dashboard_company_groups_path(current_company), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("group.groups")} do %>
   <i data-feather="users"></i>
   <div><%= t("group.groups") %></div>
-<% end %>
-<% if (group = current_company.groups.ordered.first).present? %>
-  <%= active_link_to dashboard_company_group_meetings_path(current_company, group), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("schedule.schedule")} do %>
-    <i data-feather="calendar"></i>
-    <div><%= t("schedule.schedule") %></div>
-  <% end %>
-<% end %>  
+<% end %> 

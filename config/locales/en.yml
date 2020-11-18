@@ -951,6 +951,8 @@ en:
     company_meetings_time_zone: Meetings time is set for time zone %{zone} 
     export_to_excel: Export to Excel
     attendees: Attendees
+    add_meeting: Add meeting
+    repeat_every_week: Repeat every week
     access_mode:
       title: Access level
       public: Accessible to all participants

@@ -958,6 +958,8 @@ ru:
     company_meetings_time_zone: Время мероприятий указано для часового пояса %{zone} 
     export_to_excel: Выгрузить участников в Excel
     attendees: Участники мероприятия
+    add_meeting: Добавить конференцию
+    repeat_every_week: Повторять каждую неделю
     access_mode:
       title: Уровень доступа
       public: Доступно всем подписчикам

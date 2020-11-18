@@ -241,7 +241,7 @@ ActiveRecord::Schema.define(version: 20201118074942) do
     t.integer "access_mode", default: 0
     t.bigint "group_id"
     t.integer "chat_conversation_id"
-    t.integer "company_id"
+    t.integer "company_group_id"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"

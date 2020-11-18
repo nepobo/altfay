@@ -24,7 +24,7 @@ class SimpleCalendar::SchoolTimetableCalendar < SimpleCalendar::Calendar
     td_class = ['day']
     td_class << "wday-#{day.wday.to_s}"
     event = sorted_events.fetch(day, [])
-                         .select { |ev| ev.include_time?(time) }
+                         .select { |ev| ev.start_time == time }
                          .try(:first)
     td_class << 'selected' if event
     td_class << 'first' if event && event.start_time == time

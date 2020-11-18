@@ -6,8 +6,8 @@
 
 <div class="row">
   <div class="col-md-12">
-    <%= SimpleCalendar::SchoolTimetableCalendar.new(self, {events: []}).render do |date| %>
+    <%= SimpleCalendar::SchoolTimetableCalendar.new(self, {events: meetings}).render do |date| %>
       <%= date %>
     <% end %>
   </div>
-</div>
+</div> 

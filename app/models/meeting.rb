@@ -22,9 +22,9 @@ class Meeting < ApplicationRecord
   belongs_to :conversation, class_name: "Chat::Conversation", 
                             foreign_key: :chat_conversation_id,
                             required: false
-  belongs_to :company, class_name: "User::Company",
-                       foreign_key: :company_id,
-                       required: :false
+  belongs_to :company_group, class_name: "Company::Group", 
+                             foreign_key: :company_group_id,
+                             required: false
   has_many :meeting_participants, 
            class_name: "Meeting::Participant", 
            dependent: :destroy
@@ -259,7 +259,7 @@ class Meeting < ApplicationRecord
   
   def grouped_attendees
     attendees.group_by { |a| a.created_at.to_date.to_s }       
-  end  
+  end
     
   private
   

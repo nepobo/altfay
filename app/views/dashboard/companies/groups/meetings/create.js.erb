@@ -1,0 +1,7 @@
+$('#newCompanyMeetingModal').modal('hide');
+
+<% if @meeting.persisted? %>
+  $("#timetable").html("<%= escape_javascript render(partial: 'timetable', locals: {meetings: @meetings, group: @group}) %>");
+<% else %>
+  swal("<%= t("meeting.create_meeting_error") %>", "", "error");
+<% end %>

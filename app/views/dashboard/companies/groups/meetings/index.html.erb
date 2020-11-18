@@ -21,11 +21,12 @@
 <% end %>  
 
 <% content_for :content_header do %>
+  <%= render "dashboard/companies/groups/menu", group: @group %>
 <% end %>
 
 <% content_for :content_body do %>
-  <div id="timetable">
-    <%= render "timetable", group: @group %>
+  <div id="timetable" data-group="<%= @group.id %>" data-company="<%= @company.id %>">
+    <%= render "timetable", group: @group, meetings: @meetings %>
   </div>
 <% end %>
 

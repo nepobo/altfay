@@ -10,16 +10,38 @@
   </div>
 </div>
 
-<div class="row">
-  <div class="col-12 col-sm">
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.name") %></label>
-    <p class="mg-b-0"><%= group.name %></p>
-  </div><!-- col -->
-</div><!-- row -->
+<% if group.description.present? %>
+  <div class="row mt-3">
+    <div class="col-sm mg-t-20 mg-sm-t-0">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.description") %></label>
+      <p class="mg-b-0"><%= group.description %></p>
+    </div><!-- col -->
+  </div>
+<% end %>
 
-<div class="row mt-3">
-  <div class="col-sm mg-t-20 mg-sm-t-0">
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.description") %></label>
-    <p class="mg-b-0"><%= group.description %></p>
-  </div><!-- col -->
-</div>
+<% if group.assignments.any? %>
+  <div class="row">
+    <div class="col-12 mg-t-20 mg-sm-t-30">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("tutor.tutors") %></label>
+      <p class="mg-b-0">
+        <div class="row">
+          <% group.assignments.each do |assignment| %>
+            <div class="col-lg-3 col-md-4 col-sm-4 col-6">
+              <div class="card group-member-card mb-2">
+                <div class="card-body text-center">
+                  <%#= link_to dashboard_company_contact_assignment_path(contact.company, contact, assignment), method: :delete, class: "close" do %>
+                    <!-- <span aria-hidden="true">&times;</span> -->
+                  <%# end %>
+                  <div class="d-flex justify-content-center mb-2">
+                    <%= user_avatar(user: assignment.tutor, size: "md") %>
+                  </div>
+                  <h4><%= assignment.tutor.full_name %></h4>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </p>
+    </div>
+  </div>
+<% end %>  

@@ -4,3 +4,6 @@
 <%= active_link_to dashboard_company_group_members_path(@company, @group), class: "nav-link",  data: {turbolinks: false} do %>
   <%= t("group_member.members") %>
 <% end %>
+<%= active_link_to dashboard_company_group_meetings_path(@company, @group), class: "nav-link" do %>
+  <%= t("schedule.schedule") %>
+<% end %>
