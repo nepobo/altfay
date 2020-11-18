@@ -1,0 +1,13 @@
+<div class="row">
+  <div class="col-md-12">
+    <h6 class="mg-b-15"><%= group.name %></h6>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <%= SimpleCalendar::SchoolTimetableCalendar.new(self, {events: []}).render do |date| %>
+      <%= date %>
+    <% end %>
+  </div>
+</div>

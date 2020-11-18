@@ -1,0 +1,102 @@
+.simple-calendar.school-group-timetable {
+  table {
+    border-collapse: collapse;
+  };
+  tr {
+    line-height: 10px;
+  }
+  td {
+    border-bottom: 1px dashed #dddddd;
+    border-top: 1px dashed #dddddd;
+    border-left: 1px solid #dddddd;
+    border-right: 1px solid #dddddd;
+    width: 13%;
+    button.close {
+     line-height: 0.5;
+     color: #fff;
+     text-shadow: none;
+    };
+    &.day {
+      height: 10px;
+      line-height: 10px;
+      &.hour-end {
+        border-bottom: 1px solid #dddddd;
+      }
+    }
+    &.minutes {
+      width: 5%;
+      border-bottom: 1px solid #dddddd;
+      &.hour-end {
+        border-bottom: 1px solid #dddddd;
+      }
+    }
+    &.hour {
+      vertical-align: middle;
+      font-size: 24px;
+      width: 5%;
+      border-bottom: 1px solid #dddddd;
+    }
+    &.selected {
+      color: #fff;
+      background-color: #467fcf;
+      border-top: 1px solid #467fcf;
+      &.hour-end {
+        border-bottom: none;
+      };
+      &.first {
+        border-top: 1px solid #dddddd;
+      };
+      &:hover {
+        cursor: default;
+      };
+    }
+    &.disabled {
+      &:hover {
+        cursor: default;
+      }
+      background-color: #EFEFEF;
+      &.selected {
+        background-color: #84B3F6;
+        border-top: 1px solid #84B3F6;
+      }
+      button {
+        display: none;
+      }
+    }
+  }
+  td:not(.hour):not(.minutes):not(.selected):not(.disabled):hover {
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 430px) {
+  .simple-calendar.user-schedule {
+     td {
+       padding: 4px 1px;  
+       &.hour {
+         font-size: 14px;
+       }
+       &.selected {
+         button {
+           font-size: 21px;
+           margin-right: 5px;
+         }
+       }
+     }
+  }
+} 
+
+@media (max-width: 991px) {
+  .simple-calendar.user-schedule {
+     td {
+       &.selected {
+         button {
+           font-size: 18px;
+         }
+       }
+       span.lesson-duration {
+         font-size: 12px;
+       }
+     }
+  }
+} 

@@ -16,6 +16,7 @@ class Company < ApplicationRecord
   has_many :subjects, dependent: :destroy
   has_many :assignments, class_name: "Company::Assignment",
                          dependent: :destroy
+  has_many :meetings
                     
   after_create :create_personal_page                  
   

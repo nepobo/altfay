@@ -1,0 +1,31 @@
+<div class="modal fade" id="newCompanyMeetingModal" tabindex="-1" role="dialog" aria-labelledby="newCompanyMeetingModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newCompanyMeetingModalLabel"><%= t("group_member.add_members") %></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <%= form_tag dashboard_company_group_meetings_path(company, group), 
+          method: :post,
+          remote: true,
+          id: "newMeetingForm" do 
+      %>
+        <%= hidden_field_tag :day %>
+        <%= hidden_field_tag :hour %>
+        <%= hidden_field_tag :minutes %>
+         <div class="modal-body">
+          <div class="row">
+            <div class="col-md-12">
+            </div>  
+          </div>   
+        </div>
+        <div class="modal-footer d-flex">
+          <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+          <button type="submit" class="btn btn-primary ml-auto"><%= t("add") %></button>
+        </div>
+      <% end %>  
+    </div>
+  </div>
+</div>

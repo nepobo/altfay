@@ -277,6 +277,8 @@ Rails.application.routes.draw do
                   post :bulk_destroy
                 end  
               end
+              resources :subjects
+              resources :meetings
             end
           end
         end  
