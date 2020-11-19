@@ -240,13 +240,17 @@ Rails.application.routes.draw do
           end  
         end
         resources :pupil_homeworks, only: [:index, :show] do
+          put :change_displaying_status, on: :collection
           scope module: "pupil_homeworks" do 
-            resources :submissions
+            resources :submissions do 
+              get :show_tutor_comment, on: :member
+            end  
           end   
         end
         resources :homeworks do
           scope module: "homeworks" do
             resources :submissions do
+              get :show_tutor_comment, on: :member
               member do
                 get :open_reject_modal  
                 post :accept

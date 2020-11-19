@@ -1,0 +1,16 @@
+<%= content_for :title, @submission.user.full_name %>
+
+<% content_for :modal_size, "modal-xl" %>
+
+<div class="card-body">
+  <div class="form-group">
+    <div class="row">
+      <div class="col-md-12">
+        <%= raw @submission.description %>
+      </div>
+    </div>
+  </div>
+</div>  
+<div class="card-footer text-right">
+    <%= link_to t("close"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+</div>

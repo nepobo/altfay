@@ -1,7 +1,8 @@
 class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardController
   before_action :find_homework
   before_action :find_submissions
-  before_action :find_submission, only: [:show, :edit, :update, :destroy]
+  before_action :find_submission, only: [:show, :edit, :update, 
+                                         :show_tutor_comment, :destroy]
     
   respond_to :html, :json
   
@@ -19,6 +20,11 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
   end
   
   def show
+    respond_modal_with @submission
+  end
+  
+  def show_tutor_comment
+    respond_modal_with @submission
   end  
   
   def create
@@ -55,8 +61,18 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
   private
   
     def find_homework
-      @homeworks = User::Homework.assigned_to(current_user)
-      @homework = @homeworks.find params[:pupil_homework_id]
+      @base_scope = User::Homework.assigned_to(current_user)
+      @homework = @base_scope.find params[:pupil_homework_id]
+      
+      @show_accepted ||= session[:homeworks_status] == "accepted" 
+      
+      @homeworks = if @show_accepted
+        @base_scope.accepted
+      else
+        @base_scope.not_accepted
+      end    
+      @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
+      @homeworks = @homeworks.ordered
     end  
     
     def find_submissions

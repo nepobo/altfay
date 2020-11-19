@@ -878,6 +878,12 @@ ru:
     added: Добавлено %{date}
     add_attachments: Добавить вложения
     attachments: Вложения
+    status:
+      active: Активные
+      new: Новое
+      processing: Проверяется
+      accepted: Проверено
+      rejected: На доработку
   submission:
     submissions: Решения
     submission: Решение  
@@ -903,7 +909,7 @@ ru:
     comment: Комментарий
     all: Все
     active: На проверку
-    accepted: Одобрено
+    accepted: Проверено
     rejected: Отклонено
     status:
       active: На проверке

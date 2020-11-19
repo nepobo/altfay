@@ -377,6 +377,10 @@ form {
   overflow-x: hidden;
 }
 
+.contact-list .media-body span.badge {
+  color: #fff;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

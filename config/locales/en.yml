@@ -871,6 +871,12 @@ en:
     added: Added %{date}
     add_attachments: Add attachments
     attachments: Attachments
+    status:
+      active: Active
+      new: New
+      processing: Being checked
+      accepted: Accepted
+      rejected: Rejected
   submission:
     submissions: Submissions
     submission: Submission  

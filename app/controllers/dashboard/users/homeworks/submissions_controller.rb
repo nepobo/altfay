@@ -1,7 +1,8 @@
 class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   before_action :find_homework
   before_action :find_submissions
-  before_action :find_submission, only: [:accept, :reject, :open_reject_modal]
+  before_action :find_submission, only: [:show, :accept, :reject, 
+                                         :open_reject_modal, :show_tutor_comment]
     
   respond_to :html, :json
   
@@ -21,7 +22,15 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.rejected!
     redirect_to dashboard_homework_submissions_path(@homework)
-  end    
+  end
+  
+  def show
+    respond_modal_with @submission
+  end
+  
+  def show_tutor_comment
+    respond_modal_with @submission
+  end  
          
   private
   

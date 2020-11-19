@@ -7,7 +7,7 @@ module SubmissionsHelper
   end
   
   def submission_status_class(submission)
-    return "badge-primary" if submission.active?
+    return "badge-info" if submission.active?
     return "badge-success" if submission.accepted?
     "badge-danger"
   end  

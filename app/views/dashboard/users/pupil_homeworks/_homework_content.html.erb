@@ -6,15 +6,14 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <!--
-  <div class="row mb-3">
-    <div class="col-md-12">
-      <%#= form_tag dashboard_homeworks_path, remote: true, method: :get do %>
-        <%#= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group_id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
-      <%# end %>
+  <div class="row">
+    <div class="col-md-12 mb-3">
+      <div class="btn-group" role="group" aria-label="contact roles">
+        <%= link_to t("homework.status.active"), change_displaying_status_dashboard_pupil_homeworks_path(status: "not_accepted"), method: :put, class: "btn btn-white #{!@show_accepted ? 'active' : ''}", aria: { pressed: !@show_accepted } %>
+        <%= link_to t("homework.status.accepted"), change_displaying_status_dashboard_pupil_homeworks_path(status: "accepted"), method: :put, class: "btn btn-white #{@show_accepted ? 'active' : ''}", aria: { pressed: @show_accepted }  %>
+      </div>
     </div>
   </div>
-  -->
   <div id="homeworksList">
     <% if homeworks.any? %>
       <%= render "list", homeworks: homeworks %>
