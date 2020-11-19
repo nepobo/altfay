@@ -17,7 +17,12 @@ class User::Group::MemberPolicy < ApplicationPolicy
   
   def export?
     user.tutor?
-  end     
+  end
+  
+  def invite?
+    return false if user.school_tutor?
+    user.tutor?
+  end       
   
   class Scope < Scope
     def resolve
