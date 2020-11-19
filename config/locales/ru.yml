@@ -397,7 +397,8 @@ ru:
     pupils: Ученики
     lessons: Уроки 
     teacher: Учитель
-    lesson_is_started: Урок уже идет
+    no_upcoming_lessons: Нет предстоящих уроков
+    upcoming_lessons: Предстоящие уроки
   mailer:
     user:
       password_reset:
