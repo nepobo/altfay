@@ -24,7 +24,7 @@ class Meeting < ApplicationRecord
                             required: false
   belongs_to :company, class_name: "User::Company",
                        foreign_key: :company_id,
-                       required: :false
+                       required: false
   has_many :meeting_participants, 
            class_name: "Meeting::Participant", 
            dependent: :destroy

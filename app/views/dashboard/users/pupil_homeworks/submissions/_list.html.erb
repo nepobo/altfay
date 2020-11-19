@@ -6,7 +6,7 @@
         <h6 class="tx-13 mg-b-3">
           <%= link_to homework.title, dashboard_pupil_homework_submissions_path(homework) %>
         </h6>
-        <span class="badge ml-2 <%= homework_status_badge_class(homework) %>"><%= t("homework.status.#{homework.status}") %></span>
+        <span class="badge ml-2 <%= homework_status_badge_class(homework, current_user) %>"><%= t("homework.status.#{homework.status_for(current_user)}") %></span>
       </div>
       <span class="tx-12"><%= homework.user.full_name %></span>
     </div>

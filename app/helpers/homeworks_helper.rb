@@ -22,10 +22,10 @@ module HomeworksHelper
     homework.created_at.strftime("%d.%m.%Y")
   end 
   
-  def homework_status_badge_class(homework)
-    return "badge-info" if homework.status == "processing"
-    return "badge-success" if homework.status == "accepted"
-    return "badge-danger" if homework.status == "rejected"
+  def homework_status_badge_class(homework, user)
+    return "badge-info" if homework.status_for(user) == "processing"
+    return "badge-success" if homework.status_for(user) == "accepted"
+    return "badge-danger" if homework.status_for(user) == "rejected"
     "badge-primary"
   end 
   

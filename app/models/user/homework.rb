@@ -35,10 +35,11 @@ class User::Homework < ApplicationRecord
     end                     
   end
   
-  def status
-    return "new" if submissions.blank?
-    return "accepted" if submissions.with_status("accepted").any?
-    return "processing" if submissions.last.active?
+  def status_for(pupil)
+    pupil_submissions = submissions.where(user_id: pupil.id)
+    return "new" if pupil_submissions.blank?
+    return "accepted" if pupil_submissions.with_status("accepted").any?
+    return "processing" if pupil_submissions.last.active?
     "rejected"
   end   
 end  
