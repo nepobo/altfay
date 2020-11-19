@@ -26,6 +26,19 @@ class User::Homework < ApplicationRecord
     .where(user_homework_groups: { group_id: pupil.tutor_groups.ids })
   end  
   
+  def self.accepted_for_pupil(pupil:)
+    return none unless pupil 
+    left_joins(:submissions)
+    .where("user_homework_submissions.status = ? AND 
+            user_homework_submissions.user_id = ?",
+           User::Homework::Submission.statuses[:accepted], pupil.id) 
+  end
+  
+  def self.not_accepted_for_pupil(pupil:)
+    return none unless pupil
+    where.not(id: accepted_for_pupil(pupil: pupil))
+  end   
+  
   def add_files(file_ids)
     return unless file_ids.any?
     files = user.files.where(id: file_ids)

@@ -67,9 +67,9 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
       @show_accepted ||= session[:homeworks_status] == "accepted" 
       
       @homeworks = if @show_accepted
-        @base_scope.accepted
+        @base_scope.accepted_for_pupil(pupil: current_user)
       else
-        @base_scope.not_accepted
+        @base_scope.not_accepted_for_pupil(pupil: current_user)
       end    
       @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
       @homeworks = @homeworks.ordered
