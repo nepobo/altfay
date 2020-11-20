@@ -1,6 +1,6 @@
 <% url = @submission.new_record? ? dashboard_pupil_homework_submissions_path(homework) : dashboard_pupil_homework_submission_path(homework, submission) %>
 
-<%= form_for submission, as: :submission, url: url, method: submission.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+<%= form_for submission, as: :submission, url: url, remote: request.xhr?, method: submission.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <div class="row">

@@ -38,7 +38,7 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
       flash.now[:alert] = I18n.t("submission.not_created")
     end
     respond_modal_with @submission, 
-      location: dashboard_pupil_homework_submissions_path(@homework)    
+      location: dashboard_pupil_homework_submissions_path(@homework)   
   end
   
   def update
