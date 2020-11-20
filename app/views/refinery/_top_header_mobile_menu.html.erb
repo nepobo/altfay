@@ -2,7 +2,12 @@
   <% if personal_page && personal_page.owner == current_user %>
     <li><%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(subdomain: false), class: "sf-with-ul" %></li>
   <% end %>
-  <li><%= link_to t("dashboard.dashboard"), main_app.dashboard_root_url(subdomain: false), class: "sf-with-ul" %></li>
+  <li>
+    <%= link_to main_app.dashboard_root_url(subdomain: false), class: "sf-with-ul" do %>
+      <%= current_user.first_name %>
+      <%= image_tag current_user.avatar.url, class: "img-circle", height: "25px", width: "25px" %>
+    <% end %>
+  </li>
 <% else %>
   <% if personal_page_company && personal_page_company.school? %>
     <li>
