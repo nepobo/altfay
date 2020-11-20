@@ -1,6 +1,4 @@
-class Api::V1::GroupFilesController < ApplicationController
-  skip_before_action :verify_authenticity_token
-  
+class Api::V1::GroupFilesController < ApplicationController  
   respond_to :json
   
   def index
