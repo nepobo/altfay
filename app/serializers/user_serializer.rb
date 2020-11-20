@@ -1,6 +1,6 @@
 class UserSerializer < ActiveModel::Serializer
   attributes :id, :uid, :first_name, :last_name, :avatar_url, 
-             :avatar_present, :full_name
+             :avatar_present, :full_name, :school_member
   
   def avatar_url
     object.avatar&.url
@@ -12,5 +12,9 @@ class UserSerializer < ActiveModel::Serializer
   
   def full_name
     object.full_name
-  end      
+  end
+  
+  def school_member
+    object.school_pupil?
+  end       
 end
