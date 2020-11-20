@@ -12,12 +12,18 @@
   </div>
 </div>
 
-<div class="row mt-3">
-  <div class="col-sm mg-sm-t-0">
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.description") %></label>
-    <p class="mg-b-0"><%= raw homework.description %></p>
-  </div><!-- col -->
-</div>
+<% if homework.description.present? %>
+  <div class="row mt-3">
+    <div class="col-sm mg-sm-t-0">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.description") %></label>
+      <div class="card">
+        <div class="card-body">
+          <%= raw homework.description %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %> 
 
 <% if homework.attachments.not_deleted.any? %>
   <div class="row mt-3">

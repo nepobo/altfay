@@ -33,10 +33,12 @@
     <div><%= t("homework.homeworks") %></div>
   <% end %>
 <% end %>
-<%= active_link_to dashboard_school_schedule_path, class: "nav-link" do %>
+<!-- 
+<%#= active_link_to dashboard_school_schedule_path, class: "nav-link" do %>
   <i data-feather="calendar"></i>
-  <div><%= t("schedule.schedule") %></div>
-<% end %>
+  <div><%#= t("schedule.schedule") %></div>
+<%# end %>
+-->
 <%= active_link_to (current_user.tutor? ? dashboard_files_path(sidebar: true) : dashboard_shared_files_path(sidebar: true)), class: "nav-link", active: [['dashboard/users/files', 'dashboard/users/folders', 'dashboard/recordings', 'dashboard/users/shared_files'], []] do %>
   <i data-feather="file"></i>
   <div><%= t("files") %></div>
