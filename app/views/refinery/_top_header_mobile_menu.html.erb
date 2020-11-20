@@ -5,7 +5,7 @@
   <li>
     <%= link_to main_app.dashboard_root_url(subdomain: false), class: "sf-with-ul" do %>
       <%= current_user.first_name %>
-      <%= image_tag current_user.avatar.url, class: "img-circle", height: "25px", width: "25px" %>
+      <%= image_tag current_user.avatar.url, class: "img-circle", height: "25px", width: "25px", style: "object-fit: cover;" %>
     <% end %>
   </li>
 <% else %>
