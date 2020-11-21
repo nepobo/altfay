@@ -15,6 +15,7 @@ $(document).ready(function() {
         }
       }
     });
+    console.log(App.waiting);
   }
   
   if (controller == "dashboard/meetings" && action == "show"){
@@ -30,6 +31,7 @@ $(document).ready(function() {
         }
       }
     });
+    console.log(App.waiting);
   }
 });
 
@@ -49,4 +51,4 @@ var request_to_join_meeting = function(){
       join_attempts++;
     }
   });
-}
+};
