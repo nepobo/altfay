@@ -41,6 +41,7 @@ var request_to_join_meeting = function(){
   $.ajax({
     url: window.location.pathname,
     type: 'POST',
+    dataType: 'script',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')

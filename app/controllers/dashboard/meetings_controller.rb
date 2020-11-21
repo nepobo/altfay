@@ -109,7 +109,12 @@ class Dashboard::MeetingsController < DashboardController
             
       @meeting.add_attendee(current_user) if current_user
 
-      redirect_to @meeting.join_path(@join_name, opts, current_user&.uid)
+      @meeting_join_url = @meeting.join_path(@join_name, opts, current_user&.uid)
+      
+      respond_to do |format|
+        format.html { redirect_to @meeting_join_url }
+        format.js
+      end
     else
       # They need to wait until the meeting begins.
       render :wait

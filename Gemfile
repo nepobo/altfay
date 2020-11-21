@@ -34,7 +34,7 @@ gem 'mini_racer', platforms: :ruby
 gem 'jquery-rails'
 gem 'jquery-ui-rails'
 
-# gem 'turbolinks', '~> 5'
+#gem 'turbolinks', '~> 5'
 
 # Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
 # to manage application-like JavaScript in Rails.
