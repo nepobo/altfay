@@ -10,13 +10,13 @@ $(document).ready(function() {
         var timeInterval = $("#timer").data("delay");
         $("#resend-code").hide();
         var counter = timeInterval;
-        var interval = setTimerInterval(function() {
+        var interval = setInterval(function() {
           counter = counter - 1;
           if (counter === 0) {
             $('#timer-container').hide();
             $("#resend-code").fadeIn();
             clearInterval(interval);
-          }
+          };
           $('#timer').text(counter);
         }, 1000);
       };

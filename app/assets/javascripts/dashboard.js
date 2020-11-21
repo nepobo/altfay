@@ -38,18 +38,6 @@
 //= require helpers
 //= require_tree ./dashboard
 
-//$(document).ready(function() {
-//   $.rails.refreshCSRFTokens();
-//});
-
-function setTimerInterval(intervalFunction, milliseconds) {
-  var interval = setInterval(intervalFunction, milliseconds);
-  $(document).ready(function() {
-    clearTimeout(interval)
-  });
-  return interval;
-};
-
 $(function() {
   const modal_holder_selector = '#modal-holder';
   const modal_selector = '.modal';
@@ -57,6 +45,7 @@ $(function() {
   $(document).on('click', 'a[data-modal]', function() {
     const location = $(this).attr('href');
     $('.modal-backdrop').remove();
+    $(this).disabled = true;
     // Load modal dialog from server
     $.get(
       location,

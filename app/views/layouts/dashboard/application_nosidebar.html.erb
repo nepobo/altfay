@@ -5,13 +5,13 @@
     <%= render "dashboard/shared/head" %>
     <%= stylesheet_link_tag 'dashboard', media: 'all'  %>
     <%= stylesheet_link_tag 'dashforge/dashforge.contacts', media: 'all'  %>
-    <%= stylesheet_packs_with_chunks_tag 'uploader_container', 'files_tree_container' %>
+    <%#= stylesheet_packs_with_chunks_tag 'uploader_container', 'files_tree_container' %>
     <%= yield :stylesheets %>
     <%= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'dashboard' , 'defer': true %>
     <%#= javascript_include_tag 'dashforge/dashforge.contacts' , 'defer': true %>
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
-    <%= javascript_packs_with_chunks_tag 'uploader_container' %>
+    <%#= javascript_packs_with_chunks_tag 'uploader_container' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
