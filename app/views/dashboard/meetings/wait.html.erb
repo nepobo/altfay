@@ -3,8 +3,8 @@
 <% Time.zone = time_zone %>
 
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all', 'data-turbolinks-track': 'reload' %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
 <% end %>
 
 <% content_for :body_class, "app-calendar no-right-sidebar" %>

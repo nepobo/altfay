@@ -1,7 +1,7 @@
 <%= active_link_to dashboard_homework_path(homework), class: "nav-link", active: [['dashboard/users/homeworks'], ['show', 'index']] do %>
   <%= t("homework.details") %>
 <% end %>
-<%= active_link_to dashboard_homework_submissions_path(homework), class: "nav-link",  data: {turbolinks: false} do %>
+<%= active_link_to dashboard_homework_submissions_path(homework), class: "nav-link" do %>
   <%= t("submission.submissions") %>
 <% end %>
 

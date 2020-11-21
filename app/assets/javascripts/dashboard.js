@@ -10,7 +10,6 @@
 // Read Sprockets README (https://github.com/rails/sprockets#sprockets-directives) for details
 // about supported directives.
 //
-//= require turbolinks
 //= require rails-ujs
 //= require jquery
 // require jquery_ujs
@@ -39,13 +38,13 @@
 //= require helpers
 //= require_tree ./dashboard
 
-//$(document).on('turbolinks:load', function(){
+//$(document).ready(function() {
 //   $.rails.refreshCSRFTokens();
 //});
 
-function setIntervalWithTurbolinks(intervalFunction, milliseconds) {
+function setTimerInterval(intervalFunction, milliseconds) {
   var interval = setInterval(intervalFunction, milliseconds);
-  $(document).on('turbolinks:before-cache turbolinks:before-render', function() {
+  $(document).ready(function() {
     clearTimeout(interval)
   });
   return interval;
@@ -80,7 +79,6 @@ $(function() {
     if (url) {
       // Redirect to url
       window.location = url;
-      //Turbolinks.visit(url);
     } else {
       // Remove old modal backdrop
       $('.modal-backdrop').remove();

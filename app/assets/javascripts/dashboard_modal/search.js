@@ -23,4 +23,4 @@ if (controller == "dashboard/users/conversations" && action == "show" ||
       }
     });
   });
-}
+};

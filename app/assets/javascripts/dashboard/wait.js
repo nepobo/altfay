@@ -1,5 +1,5 @@
 // Handle client request to join when meeting starts.
-$(document).on("turbolinks:load", function(){
+$(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
@@ -10,13 +10,11 @@ $(document).on("turbolinks:load", function(){
       uid: $("#meetingEvent").attr("meeting")
     }, {
       received: function(data){
-        console.log(data)
         if (data.action = "started") {
           request_to_join_meeting();
         }
       }
     });
-    console.log(App.waiting);
   }
   
   if (controller == "dashboard/meetings" && action == "show"){
@@ -32,7 +30,6 @@ $(document).on("turbolinks:load", function(){
         }
       }
     });
-    console.log(App.waiting);
   }
 });
 

@@ -1,4 +1,4 @@
-$(document).on('turbolinks:load', function(){
+$(document).ready(function() {
   $("#cookies-agree-button").click(function() {
     //create a cookie that lasts 1 year
     var cookieDate = new Date();

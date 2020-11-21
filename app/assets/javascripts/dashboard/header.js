@@ -1,4 +1,4 @@
-$(document).on('turbolinks:load', function(){
+$(document).ready(function() {
   // Stores the current url when the user clicks the sign in button
   //$(".sign-in-button").click(function(){
   //  document.cookie ="return_to=" + window.location.href
