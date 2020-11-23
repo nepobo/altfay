@@ -1,4 +1,7 @@
 class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardController
+  #TODO figure out often wrong token cases for these actions and remove it later
+  skip_before_action :verify_authenticity_token, only: [:create, :update, :destroy]
+  
   before_action :find_homework
   before_action :find_submissions
   before_action :find_submission, only: [:show, :edit, :update, 
