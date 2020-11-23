@@ -1,10 +1,14 @@
 class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   before_action :find_homework
   before_action :find_submissions
-  before_action :find_submission, only: [:show, :accept, :reject, 
+  before_action :find_submission, only: [:show, 
+                                         :accept, 
+                                         :reject, 
                                          :open_reject_modal,
                                          :open_accept_modal,
-                                         :show_tutor_comment]
+                                         :show_tutor_comment,
+                                         :open_comment_modal,
+                                         :update_comment]
     
   respond_to :html, :json
   
@@ -38,6 +42,15 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   
   def show_tutor_comment
     respond_modal_with @submission
+  end
+  
+  def open_comment_modal
+    respond_modal_with @submission  
+  end
+  
+  def update_comment
+    @submission.update_attributes(comment: params[:comment]) if params[:comment]
+    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
   end  
          
   private

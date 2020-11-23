@@ -253,9 +253,11 @@ Rails.application.routes.draw do
               get :show_tutor_comment, on: :member
               member do
                 get :open_accept_modal
-                get :open_reject_modal  
+                get :open_reject_modal
+                get :open_comment_modal 
                 post :accept
                 post :reject
+                put :update_comment
               end
             end  
             resources :attachments, only: :destroy 

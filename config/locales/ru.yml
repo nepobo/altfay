@@ -898,6 +898,7 @@ ru:
     not_updated: При изменении решения произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить решение?
     comment: Комментарий
+    add_comment: Добавить комментарий
     description: Описание
     groups: Группы
     added_at: Добавлено %{date}

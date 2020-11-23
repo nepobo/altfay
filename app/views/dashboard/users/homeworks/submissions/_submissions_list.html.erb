@@ -30,11 +30,11 @@
               </div>
             </p>
           <% end %>
-          <% if submission.comment.present? %>
-            <p class="card-text">
-              <%= link_to t("submission.tutor_comment"), show_tutor_comment_dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true}  %>
-            </p>
-          <% end %>
+          <p class="card-text">
+            <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true} do %>
+              <%= submission.comment.present? ? t("submission.tutor_comment") : t("submission.add_comment") %>
+            <% end %>
+          </p>
           <% if submission.active? %>
             <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm btn-white" do %>
               <i data-feather="check"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.accept") %></span>
