@@ -1235,6 +1235,7 @@ en:
     main_page_title: Home
     contact:
       send_email: Send Us an Email
+      company_details: Company details
     slider:
       interactive: Interactive
       online: Online
