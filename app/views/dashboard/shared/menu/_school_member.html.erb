@@ -43,3 +43,7 @@
   <i data-feather="file"></i>
   <div><%= t("files") %></div>
 <% end %>
+<%= active_link_to create_support_conversation_dashboard_conversations_path, method: :post, class: "nav-link support-menu-link" do %>
+  <i data-feather="help-circle"></i>
+  <div><%= t("support") %></div>
+<% end %>

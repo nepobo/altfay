@@ -238,6 +238,8 @@ en:
   shared_files: Shared files
   occupations: Occupations
   warn_session_reset: We had to block your request because your session has expired. Please try again.
+  support: Support
+  tech_support: Support
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.
@@ -1043,7 +1045,8 @@ en:
       destroy_confirm_text: Are you sure you want to delete the conversation?
       write_message: Write message
       select_contact: Select contact
-      unable_to_create_message: Unable to create message 
+      unable_to_create_message: Unable to create message
+      default_support_convo_message: Hello! How we can help you? Describe your problem in details please 
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications

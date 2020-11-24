@@ -381,6 +381,11 @@ form {
   color: #fff;
 }
 
+.nav-link.support-menu-link {
+  position: absolute;
+  bottom: 10px;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

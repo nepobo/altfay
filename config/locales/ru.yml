@@ -241,6 +241,8 @@ ru:
   shared_files: Со мной поделились
   occupations: Направления
   warn_session_reset: Ваша сессия истекла. Пожалуйста, попробуйте снова.
+  support: Помощь
+  tech_support: Тех. поддержка
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.
@@ -1051,6 +1053,7 @@ ru:
       write_message: Написать сообщение
       select_contact: Выберите контакт
       unable_to_create_message: Невозможно создать сообщение
+      default_support_convo_message: Здравствуйте! Опишите вашу проблему как можно подробнее, пожалуйста.
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления

@@ -41,7 +41,7 @@ class Dashboard::Users::ConversationsController < DashboardController
   def create_direct_conversation
     @conversation = current_user.chat.find_or_create_direct_conversation(user_id: params[:user_id])
     respond_modal_with @conversation, location: dashboard_conversation_path(@conversation)
-  end  
+  end
   
   def update
     if @conversation.update_attributes(conversation_params)
@@ -60,7 +60,16 @@ class Dashboard::Users::ConversationsController < DashboardController
   def select_contact
     @contacts = current_user.contacts
     respond_modal_with @contacts
-  end  
+  end
+  
+  def create_support_conversation
+    @conversation = current_user.chat.find_or_create_support_conversation
+    unless @conversation
+      flash[:alert] = I18n.t("chat.conversation.create_conversation_error")
+      redirect_back(fallback_location: dashboard_root_path) && return
+    end
+    redirect_to dashboard_conversation_path(@conversation)
+  end
   
   private 
 

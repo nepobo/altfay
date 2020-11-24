@@ -163,6 +163,7 @@ Rails.application.routes.draw do
           collection do 
             get :select_contact
             post :create_direct_conversation
+            post :create_support_conversation
           end   
           scope module: 'conversations' do 
             resources :participants, only: :destroy do 

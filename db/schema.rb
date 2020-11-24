@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201118074942) do
+ActiveRecord::Schema.define(version: 20201124073453) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -58,6 +58,7 @@ ActiveRecord::Schema.define(version: 20201118074942) do
     t.datetime "updated_at", null: false
     t.string "name"
     t.integer "convo_mode", default: 0
+    t.boolean "support", default: false
     t.index ["convo_mode"], name: "index_chat_conversations_on_convo_mode"
   end
 
@@ -241,7 +242,7 @@ ActiveRecord::Schema.define(version: 20201118074942) do
     t.integer "access_mode", default: 0
     t.bigint "group_id"
     t.integer "chat_conversation_id"
-    t.integer "company_id"
+    t.integer "company_group_id"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
