@@ -10,6 +10,7 @@
   <nav id="allChannels" class="nav flex-column nav-chat mg-b-20">
     <% @group_conversations.each do |conv| %>
       <% glink_class = @conversation && @conversation == conv ? "nav-link active" : "nav-link" %>
+      <% next if conv.support? && conv.messages.size <= 1 %>
       <%= link_to dashboard_conversation_path(conv), class: glink_class do %>
         <%= conv.name %>
         <% if conv.unread_messages_size(user: current_user) > 0 %>

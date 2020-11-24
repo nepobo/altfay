@@ -16,7 +16,8 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def new
-    @meeting = Meeting.new(access_mode: "public", send_email: true)
+    access_mode = current_user.school_tutor? ? "for_groups" : "public"
+    @meeting = Meeting.new(access_mode: access_mode, send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
     respond_modal_with @meeting

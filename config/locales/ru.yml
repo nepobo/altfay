@@ -165,6 +165,7 @@ ru:
         time_zone: Часовой пояс
         recurring: Расписание
         participant_ids: Участники
+        group_ids: Группы
       group: 
         name: Название
         description: Описание
