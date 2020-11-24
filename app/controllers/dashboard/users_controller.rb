@@ -13,11 +13,6 @@ class Dashboard::UsersController < DashboardController
 
   # GET /u/:user_uid/edit
   def edit
-    if current_user
-      redirect_to current_user.room unless @user == current_user
-    else
-      redirect_to dashboard_root_path
-    end
   end
 
   # PATCH /u/:user_uid/edit
@@ -100,6 +95,7 @@ class Dashboard::UsersController < DashboardController
 
   def find_user
     @user = User.find_by!(uid: params[:user_uid])
+    redirect_to(dashboard_root_path) && return unless @user == current_user
   end
 
   def ensure_unauthenticated
