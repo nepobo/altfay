@@ -44,7 +44,9 @@ Rails.application.routes.draw do
 
       # Redirect to terms page
       match '/terms', to: 'users#terms', via: [:get, :post]
-
+      
+      get :reload_location, to: 'main#reload_location'
+      
       # Password reset resources.
       resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
         post :verify, as: :verify, on: :member

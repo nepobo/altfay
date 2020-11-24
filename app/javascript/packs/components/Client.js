@@ -90,6 +90,7 @@ class Client {
       body: (body ? JSON.stringify(body): null)
     }).then(this.checkStatus)
     .then(this.parseJson)
+    .then(this.checkSessionExpiration)
   }
   
   checkStatus(response) {
@@ -106,6 +107,21 @@ class Client {
   
   parseJson(response) {
     return response.json();
+  }
+  
+  checkSessionExpiration(parsedResponse) {
+    if ( parsedResponse.session_expired ) {
+      swal({
+        title: window.t("session.expired"),
+        text: window.t("session.page_will_be_reloaded"),
+        type: "error",
+        showCancelButton: false,
+        showConfirmButton: true
+      });
+      window.location.reload();
+    } else {
+      return parsedResponse;
+    }  
   }
   
   handleApiError(error) {

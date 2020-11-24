@@ -237,6 +237,7 @@ en:
   my_files: My files
   shared_files: Shared files
   occupations: Occupations
+  warn_session_reset: We had to block your request because your session has expired. Please try again.
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.
@@ -332,6 +333,9 @@ en:
     add_files: Upload Files
     add: Add
     cancel: Cancel
+    session:
+      expired: Your session is expired
+      page_will_be_reloaded: This page will be reloaded 
     room:
       mailer:
         subject: 'has invited you to view a recording.'

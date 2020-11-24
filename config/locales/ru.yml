@@ -240,6 +240,7 @@ ru:
   my_files: Мои файлы
   shared_files: Со мной поделились
   occupations: Направления
+  warn_session_reset: Ваша сессия истекла. Пожалуйста, попробуйте снова.
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.
@@ -337,6 +338,9 @@ ru:
     add_files: Добавить файлы
     add: Добавить
     cancel: Отмена
+    session:
+      expired: Ваша сессия истекла
+      page_will_be_reloaded: Текущая страница будет перезагружена
     room:
       mailer:
         subject: 'has invited you to view a recording.'
