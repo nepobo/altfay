@@ -82,6 +82,22 @@ class Client {
       });        
   }
   
+  createHomeworkSubmission(homeworkId) {
+    return this.callApi('/api/v1/homework_submissions.json', {}, 'POST', {homework_id: homeworkId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  deleteHomeworkSubmission(homeworkId, submissionId) {
+    return this.callApi('/api/v1/homework_submissions/' + submissionId + '.json', {}, 'DELETE', {homework_id: homeworkId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,

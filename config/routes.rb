@@ -348,6 +348,9 @@ Rails.application.routes.draw do
        end 
        resources :group_files, only: [:index, :create]
        resources :homework_files, only: [:index, :create]
+       resources :homework_submissions, only: [:create, :destroy] do
+         #
+       end
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages

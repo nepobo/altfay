@@ -1,6 +1,7 @@
 class User::Homework::Submission < ApplicationRecord
   belongs_to :homework
   belongs_to :user
+  has_many :file_attachments, dependent: :destroy
   
   mount_uploaders :attachments, HomeworkSubmissionAttachmentUploader 
   
@@ -16,5 +17,14 @@ class User::Homework::Submission < ApplicationRecord
   def self.with_status(status_code)
     return none unless statuses.keys.include?(status_code)
     where(status: status_code)
+  end
+  
+  def add_files(file_ids)
+    return unless file_ids.any?
+    files = homework.user.files.where(id: file_ids)
+    files.each do |file|
+      file_attachments.create(attachable_id: file.id, 
+                              attachable_type: "User::File")
+    end
   end  
 end  
