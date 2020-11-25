@@ -838,6 +838,7 @@ ru:
     not_shared: Произошла проблема при раздаче папки
     shared_with_groups: Добавлен в группы
     chat_files: Файлы чата
+    homework_files: Домашние задания
   document_category:
     document_categories: Категории
     add_new_category: Добавить категорию

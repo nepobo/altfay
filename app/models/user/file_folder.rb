@@ -7,7 +7,9 @@ class User::FileFolder < ApplicationRecord
                      foreign_key: :user_id
   belongs_to :conversation, class_name: "Chat::Conversation",
                             foreign_key: :chat_conversation_id,
-                            required: false                    
+                            required: false
+  belongs_to :belongable, polymorphic: true, required: false                          
+                                                      
   has_many :files, class_name: "User::File",
                    foreign_key: :folder_id,
                    dependent: :destroy  

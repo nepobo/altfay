@@ -349,7 +349,7 @@ Rails.application.routes.draw do
        resources :group_files, only: [:index, :create]
        resources :homework_files, only: [:index, :create]
        resources :homework_submissions, only: [:create, :destroy] do
-         #
+         post :add_attachment, on: :member
        end
        resources :conversation_messages, only: :index do
          collection do

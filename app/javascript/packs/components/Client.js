@@ -98,6 +98,14 @@ class Client {
       });        
   }
   
+  createHomeworkSubmissionAttachment(fileData, submissionId) {
+    return this.callApi('/api/v1/homework_submissions/' + submissionId + '/add_attachment.json', {}, 'POST', {file: fileData})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,

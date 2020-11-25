@@ -16,7 +16,7 @@
               <%= link_to t("submission.description"), dashboard_pupil_homework_submission_path(homework, submission), class: "card-link", data: {modal: true}  %>
             </p>  
           <% end %>
-          <% if submission.attachments.any? %>
+          <% if submission.attachments.any? || submission.submission_attachments.any? %>
             <p class="card-text">
               <div>
                 <a class="card-link" data-toggle="collapse" href="#submissionFiles" aria-expanded="false" aria-controls="submissionFiles">
@@ -25,7 +25,10 @@
               </div>
               <div class="collapse" id="submissionFiles">
                 <% submission.attachments.each do |attachment| %>
-                  <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+                  <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %><br/>
+                <% end %>
+                <% submission.submission_attachments.each do |attachment| %>
+                  <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
                 <% end %>
               </div>
             </p>

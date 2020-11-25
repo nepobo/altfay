@@ -1,7 +1,16 @@
 class User::Homework::Submission < ApplicationRecord
   belongs_to :homework
   belongs_to :user
-  has_many :file_attachments, dependent: :destroy
+  
+  has_many :submission_attachments, 
+      class_name: "User::Homework::SubmissionAttachment",
+      foreign_key: :submission_id,  
+      dependent: :destroy
+  
+  has_many :folders, 
+      as: :belongable,
+      class_name: "User::FileFolder",
+      dependent: :destroy     
   
   mount_uploaders :attachments, HomeworkSubmissionAttachmentUploader 
   

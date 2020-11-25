@@ -35,7 +35,7 @@ class SubmissionFilesUploader extends React.Component {
                       file_url: response.uploadURL,
                       file_size: file.size,
                       file_type: file.meta.type}
-      this.createHomeworkSubmissionAttachment(fileData)
+      this.createSubmissionAttachment(fileData)
     })
     
     this.uppy.on('file-added', (file) => {
@@ -100,14 +100,11 @@ class SubmissionFilesUploader extends React.Component {
     })
   }
   
-  createConversationFile(fileData) {
-    client.createConversationFile(fileData, this.props.conversation.id)
+  createSubmissionAttachment(fileData) {
+    client.createHomeworkSubmissionAttachment(fileData, this.state.submissionId)
     .then((response) => {
       if (response.file_id) {
         this.setState({ uploadedFiles: this.state.uploadedFiles + 1 })
-        this.props.subscription.perform('create_conversation_message', 
-                                         { message: "", 
-                                           attachments: [response.file_id] })
       }
     })
   }
