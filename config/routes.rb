@@ -365,8 +365,9 @@ Rails.application.routes.draw do
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
   Refinery::Core::Engine.routes.draw do
-    get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
-    get "tutors", to: "tutors#index", as: "refinery_tutors"
+    get 'occupations/:slug', to: 'occupations#show', as: 'refinery_occupation'
+    get :tutors, to: 'tutors#index', as: 'refinery_tutors'
+    get :agreement, to: 'static#agreement'
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 
