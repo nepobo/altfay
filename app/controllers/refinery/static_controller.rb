@@ -7,6 +7,14 @@ class Refinery::StaticController < ApplicationController
       disposition: 'inline',
       type: 'application/pdf'
     )
-  end  
+  end
+  
+  def android_app
+    send_file(
+      'public/altfay.apk',
+      filename: 'altfay.apk',
+      disposition: 'attachment'
+    )
+  end 
 
 end
