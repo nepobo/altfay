@@ -905,6 +905,7 @@ en:
     reject: Reject
     comment: Comment
     add_comment: Add comment
+    add_description: Add description
     all: All
     active: Active
     accepted: Accepted

@@ -1,5 +1,6 @@
 <div class="row">
   <% submissions.each do |submission| %>
+    <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
     <div class="col-md-4 mb-3 <%= submission_card_border_class(submission) %>">
       <div class="card">
         <div class="card-body">
@@ -16,16 +17,19 @@
               <%= link_to t("submission.description"), dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true}  %>
             </p>  
           <% end %>
-          <% if submission.attachments.any? %>
+          <% if submission.attachments.any? || submission.submission_attachments.any? %>
             <p class="card-text">
               <div>
-                <a class="card-link" data-toggle="collapse" href="#submissionFiles" aria-expanded="false" aria-controls="submissionFiles">
+                <a class="card-link" data-toggle="collapse" href="#submissionFiles<%= submission.id %>" aria-expanded="false" aria-controls="submissionFiles<%= submission.id %>">
                   <%= t("file.files") %>
                 </a>
               </div>
-              <div class="collapse" id="submissionFiles">
+              <div class="collapse" id="submissionFiles<%= submission.id %>">
                 <% submission.attachments.each do |attachment| %>
                   <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+                <% end %>
+                <% submission.submission_attachments.each do |attachment| %>
+                  <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
                 <% end %>
               </div>
             </p>

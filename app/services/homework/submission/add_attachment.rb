@@ -40,6 +40,7 @@ class Homework::Submission::AddAttachment
   private 
   
   def find_or_create_folder
+    submission.reload
     folder = submission.folders.first
     return folder if folder 
     

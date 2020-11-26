@@ -21,7 +21,7 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
     def find_homeworks
       @show_accepted ||= session[:homeworks_status] == "accepted" 
       
-      @base_scope = User::Homework.assigned_to(current_user)
+      @base_scope = User::Homework.assigned_to(current_user).distinct
       @homeworks = if @show_accepted
         @base_scope.accepted_for_pupil(pupil: current_user)
       else

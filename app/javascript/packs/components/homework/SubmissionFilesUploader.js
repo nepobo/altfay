@@ -37,15 +37,7 @@ class SubmissionFilesUploader extends React.Component {
                       file_type: file.meta.type}
       this.createSubmissionAttachment(fileData)
     })
-    
-    this.uppy.on('file-added', (file) => {
-      //const afterUploadUsedSpace = this.state.usedSpace + file.size
-      //if (afterUploadUsedSpace > this.state.storageLimit) {
-      //  this.uppy.removeFile(file.id)
-      //  toastr.error(window.t('file.storage_limit_is_exceeded'))
-      //}
-    })
-    
+        
     this.uppy.on('file-removed', (file, reason) => {
       console.log('Removed file', file)
       if (file.uploadURL) {
@@ -57,11 +49,13 @@ class SubmissionFilesUploader extends React.Component {
     this.handleClose = this.handleClose.bind(this)
   }
   
-  componentDidMount() {
-    //this.createEmptySubmission()
-  }
-  
   componentWillUnmount() {
+    const { uploadedFiles, submissionId } = this.state
+    
+    if ( uploadedFiles == 0 && submissionId ) {
+      client.deleteHomeworkSubmission(window.homework_id, submissionId)
+    }
+    
     this.uppy.close()
   }
   
@@ -79,7 +73,10 @@ class SubmissionFilesUploader extends React.Component {
     this.setState({
       modalOpen: false
     }, () => {
-      if (this.state.uploadedFiles > 0) { window.location.reload() }
+      if (this.state.uploadedFiles > 0) { 
+        //window.location.reload() 
+        window.location = Routes.dashboard_pupil_homework_submissions_path(window.homework_id)
+      }
     })
   }
   
@@ -87,7 +84,6 @@ class SubmissionFilesUploader extends React.Component {
     this.setState({ isLoading: true })
     client.createHomeworkSubmission(window.homework_id) 
     .then((response) => {
-      console.log(response)
       if ( response.submission_id ) {
         this.setState({ submissionId: response.submission_id, 
                         modalOpen: true, 
@@ -112,15 +108,13 @@ class SubmissionFilesUploader extends React.Component {
   render () {
     const { isLoading, modalOpen } = this.state
     
-    console.log(modalOpen)
-    
     return (
       <div>
         <button className="btn btn-sm btn-white d-flex align-items-center mg-r-5" onClick={this.handleOpen} disabled={isLoading}>
           { isLoading &&
             <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
           }
-          <span className="d-none d-sm-inline mg-l-5">{ window.t("submission.new") }</span>
+          <span className="mg-l-5">{ window.t("submission.new") }</span>
         </button>
         <DashboardModal
           uppy={this.uppy}
