@@ -2,10 +2,14 @@ class User::Homework < ApplicationRecord
   self.table_name = "user_homeworks"
   
   belongs_to :user
-  has_many :homework_groups
+    
+  has_many :homework_groups, dependent: :destroy
   has_many :groups, through: :homework_groups
-  has_many :attachments
-  has_many :submissions
+  has_many :attachments, dependent: :destroy
+  has_many :submissions, dependent: :destroy
+  has_many :folders, as: :belongable,
+                     class_name: "User::FileFolder",
+                     dependent: :destroy 
   
   validates :title, presence: true
   #validates :groups, presence: true

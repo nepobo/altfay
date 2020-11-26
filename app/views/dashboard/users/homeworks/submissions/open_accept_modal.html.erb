@@ -6,7 +6,7 @@
       <div class="row">
         <div class="col-md-12">
           <%= label_tag :comment, t("submission.comment"), class: "form-label" %>
-          <%= text_area_tag :comment, nil, class: "form-control" %>
+          <%= text_area_tag :comment, @submission.comment, class: "form-control" %>
         </div>
       </div>
     </div>

@@ -1,31 +1,31 @@
 <div class="row">
   <% submissions.each do |submission| %>
+    <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
     <div class="col-md-4 mb-3 <%= submission_card_border_class(submission) %>">
       <div class="card">
         <div class="card-body">
           <div class="d-flex align-items-center justify-content-between mb-1" > 
-            <%= user_avatar(user: submission.user, size: "sm") %>
-            <div class="text-right">
-              <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
-              <small class="text-muted"><%= t("submission.added_at", date: submission.created_at.strftime("%d.%m.%Y %H:%M")) %></small>
-            </div>
+            <small class="text-muted"><%= t("submission.added_at", date: submission.created_at.strftime("%d.%m.%Y %H:%M")) %></small>
+            <div class="ml-1"><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
           </div>
-          <div><%= submission.user.full_name %></div>
-          <% if submission.description.present? %>
-            <p class="card-text mt-1">
-              <%= link_to t("submission.description"), dashboard_pupil_homework_submission_path(homework, submission), class: "card-link", data: {modal: true}  %>
-            </p>  
-          <% end %>
-          <% if submission.attachments.any? %>
+          <p class="card-text mt-1">
+            <%= link_to open_description_modal_dashboard_pupil_homework_submission_path(homework, submission), class: "card-link", data: {modal: true} do %>
+              <%= submission.description.present? ? t("submission.description") : t("submission.add_description") %>
+            <% end %>
+          </p>  
+          <% if submission.attachments.any? || submission.submission_attachments.any? %>
             <p class="card-text">
               <div>
-                <a class="card-link" data-toggle="collapse" href="#submissionFiles" aria-expanded="false" aria-controls="submissionFiles">
+                <a class="card-link" data-toggle="collapse" href="#submissionFiles<%= submission.id %>" aria-expanded="false" aria-controls="submissionFiles<%= submission.id %>">
                   <%= t("file.files") %>
                 </a>
               </div>
-              <div class="collapse" id="submissionFiles">
+              <div class="collapse" id="submissionFiles<%= submission.id %>">
                 <% submission.attachments.each do |attachment| %>
-                  <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+                  <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %><br/>
+                <% end %>
+                <% submission.submission_attachments.each do |attachment| %>
+                  <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
                 <% end %>
               </div>
             </p>

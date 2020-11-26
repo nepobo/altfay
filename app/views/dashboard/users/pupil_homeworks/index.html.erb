@@ -1,7 +1,15 @@
 <% content_for :body_class, "app-contact no-right-sidebar" %> 
 
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'homework_submission_container' %> 
+  <%= javascript_tag do %>
+    window.homework_id = "<%= @homework&.id %>" 
+  <% end %>
+<% end %>
+
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
+  <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
 <% end %>
 
 <%= render "homework_content", homework: @homework, homeworks: @homeworks %>

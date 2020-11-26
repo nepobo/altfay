@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201124073453) do
+ActiveRecord::Schema.define(version: 20201125120801) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -767,8 +767,9 @@ ActiveRecord::Schema.define(version: 20201124073453) do
     t.integer "position", default: 0
     t.bigint "chat_conversation_id"
     t.boolean "conversation_folder", default: false
-    t.integer "category_id"
-    t.string "category_type"
+    t.bigint "belongable_id"
+    t.string "belongable_type"
+    t.boolean "homeworks_folder", default: false
     t.index ["ancestry"], name: "index_user_folders_on_ancestry"
     t.index ["user_id"], name: "index_user_folders_on_user_id"
   end
@@ -824,6 +825,16 @@ ActiveRecord::Schema.define(version: 20201124073453) do
   create_table "user_homework_groups", force: :cascade do |t|
     t.bigint "group_id", null: false
     t.bigint "homework_id", null: false
+  end
+
+  create_table "user_homework_submission_attachments", force: :cascade do |t|
+    t.bigint "submission_id", null: false
+    t.bigint "attachable_id", null: false
+    t.string "attachable_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachable_id", "attachable_type"], name: "index_user_hsw_att_on_attachable_id_and_attachable_type"
+    t.index ["submission_id"], name: "index_user_homework_submission_attachments_on_submission_id"
   end
 
   create_table "user_homework_submissions", force: :cascade do |t|

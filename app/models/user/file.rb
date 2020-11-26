@@ -23,12 +23,18 @@ class User::File < ApplicationRecord
                             class_name: "User::Group::Content",
                             dependent: :destroy
   has_many :groups, through: :group_contents
-  has_many :chat_message_attachments, as: :attachment,
-                                      class_name: "Chat::MessageAttachment",
-                                      dependent: :nullify
-  has_many :user_homework_attachments, as: :attachable,
-                                       class_name: "User::Homework::Attachment",
-                                       dependent: :destroy 
+  has_many :chat_message_attachments, 
+           as: :attachment,
+           class_name: "Chat::MessageAttachment",
+           dependent: :nullify
+  has_many :user_homework_attachments, 
+           as: :attachable,
+           class_name: "User::Homework::Attachment",
+           dependent: :destroy
+  has_many :user_homework_submission_attachments, 
+           as: :attachable,
+           class_name: "User::Homework::SubmissionAttachment",
+           dependent: :destroy                                     
   
   before_destroy :destroy_content
   

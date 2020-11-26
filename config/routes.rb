@@ -245,8 +245,12 @@ Rails.application.routes.draw do
         resources :pupil_homeworks, only: [:index, :show] do
           put :change_displaying_status, on: :collection
           scope module: "pupil_homeworks" do 
-            resources :submissions do 
-              get :show_tutor_comment, on: :member
+            resources :submissions do
+              member do  
+                get :show_tutor_comment
+                get :open_description_modal
+                put :update_description
+              end  
             end  
           end   
         end
@@ -351,6 +355,9 @@ Rails.application.routes.draw do
        end 
        resources :group_files, only: [:index, :create]
        resources :homework_files, only: [:index, :create]
+       resources :homework_submissions, only: [:create, :destroy] do
+         post :add_attachment, on: :member
+       end
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages
