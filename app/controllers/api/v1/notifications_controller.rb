@@ -1,4 +1,4 @@
-class Api::V1::NotificationsController < ApplicationController
+class Api::V1::NotificationsController < DashboardApiController
   respond_to :json
   
   def index

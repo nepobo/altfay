@@ -277,7 +277,11 @@ Rails.application.routes.draw do
         scope module: 'companies' do
           resources :subscriptions, only: [:index, :destroy, :create, :show]
           resources :employees, only: [:index, :show]
-          resources :contacts do 
+          resources :contacts do
+            collection do 
+              get :tutors
+              get :pupils
+            end   
             scope module: 'contacts' do 
               resources :subjects
             end   

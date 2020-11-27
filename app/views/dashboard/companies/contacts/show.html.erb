@@ -9,15 +9,6 @@
 
 <% content_for :left_sidebar do %>
   <% if @grouped_contacts.any? %>
-     <div class="row">
-       <div class="col-md-12">
-         <div class="btn-group" role="group" aria-label="contact roles">
-           <%= link_to t("school.all_contacts"), dashboard_company_contacts_path(current_company), class: "btn btn-white #{params[:role].blank? ? 'active' : ''}", aria: { pressed: params[:role].blank? } %>
-           <%= link_to t("school.tutors"), dashboard_company_contacts_path(current_company, role: "tutor"), class: "btn btn-white #{params[:role] == 'tutor' ? 'active' : ''}", aria: { pressed: params[:role] == "tutor" }  %>
-           <%= link_to t("school.pupils"), dashboard_company_contacts_path(current_company, role: "pupil"), class: "btn btn-white #{params[:role] == 'pupil' ? 'active' : ''}", aria: { pressed: params[:role] == "pupil" }  %>
-         </div>
-       </div>
-     </div>
     <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
   <% else %>
     <div class="d-lg-none">
@@ -28,7 +19,7 @@
 
 <%= content_for :content_header do %>
   <nav class="nav">
-    <%= link_to t("contact.contact_information"), dashboard_company_contact_path(@company, @contact), class: "nav-link active", data: {toggle: "tab"} %>
+    <%= active_link_to t("contact.contact_information"), dashboard_company_contact_path(@company, @contact), class: "nav-link" %>
     <%= active_link_to dashboard_company_contact_subjects_path(@company, @contact, role: params[:role]), class: "nav-link" do %>
       <%= t("subject.subjects") %>
     <% end if @contact.tutor? %>

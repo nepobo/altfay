@@ -1,4 +1,5 @@
 class Dashboard::Companies::EmployeesController < DashboardController
+  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_company
     
   def index

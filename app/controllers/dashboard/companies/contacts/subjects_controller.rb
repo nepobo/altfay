@@ -1,4 +1,5 @@
 class Dashboard::Companies::Contacts::SubjectsController < DashboardController
+  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_company
   before_action :find_contacts
   before_action :find_contact
@@ -35,13 +36,7 @@ class Dashboard::Companies::Contacts::SubjectsController < DashboardController
   end  
   
   def find_contacts
-    @base_scope = if params[:role] == "tutor" 
-      @company.tutors.ordered
-    elsif params[:role] == "pupil"
-      @company.pupils.ordered
-    else
-      @company.users.ordered
-    end      
+    @base_scope = @company.tutors.ordered
     @grouped_contacts = @base_scope.group_by { |c| c.first_name.first } 
   end   
   

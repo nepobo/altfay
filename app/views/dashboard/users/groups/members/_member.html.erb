@@ -4,9 +4,8 @@
       <%#= check_box_tag "member_ids[]", member.id, false, class: ""  %>
       <%= link_to dashboard_group_member_path(group, member), method: :delete, class: "close" do %>
         <span aria-hidden="true">&times;</span>
-      <% end if policy(User::Group::Member).destroy? %>
+      <% end if policy(member).destroy? %>
       <div class="d-flex justify-content-center mb-2">
-        <%#= image_tag(member.user.avatar.thumb.url, id: "user-image", class: "rounded-circle") %>
         <%= user_avatar(user: member.user, size: "md") %>
       </div>
       <div class="member-name">

@@ -1,11 +1,7 @@
 <div class="row">
-  <div class="col-6 col-sm-6">
+  <div class="col-12">
     <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.firstname") %></label>
-    <p class="mg-b-0"><%= contact.first_name %></p>
-  </div>
-  <div class="col-6 col-sm-6">
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.lastname") %></label>
-    <p class="mg-b-0"><%= contact.last_name %></p>
+    <p class="mg-b-0"><%= contact.full_name %></p>
   </div>
   <% if contact.phone_e164.present? %>
     <div class="col-6 col-sm-6 mg-t-20 mg-sm-t-30">
@@ -23,8 +19,10 @@
     <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
     <p class="mg-b-0" id="contactGroupsList"><%= contact.company_groups.map(&:name).join(", ") %></p>
   </div>
-  <div class="col-12 mg-t-20 mg-sm-t-30">
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("subject.subjects") %></label>
-    <p class="mg-b-0" id="contactGroupsList"><%= contact.company_subjects.map(&:title).join(", ") %></p>
-  </div>
+  <% unless contact.school_pupil? %>
+    <div class="col-12 mg-t-20 mg-sm-t-30">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("subject.subjects") %></label>
+      <p class="mg-b-0" id="contactGroupsList"><%= contact.company_subjects.map(&:title).join(", ") %></p>
+    </div>
+  <% end %>  
 </div>

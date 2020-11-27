@@ -1,4 +1,4 @@
-class Api::V1::ConversationMessagesController < ApplicationController
+class Api::V1::ConversationMessagesController < DashboardApiController
   respond_to :json
   
   def index

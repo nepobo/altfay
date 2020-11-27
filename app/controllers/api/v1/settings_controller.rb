@@ -1,4 +1,4 @@
-class Api::V1::SettingsController < ApplicationController
+class Api::V1::SettingsController < DashboardApiController
   respond_to :json
   
   def get_storage_limit

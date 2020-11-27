@@ -1,4 +1,4 @@
-class Api::V1::HomeworkSubmissionsController < ApplicationController
+class Api::V1::HomeworkSubmissionsController < DashboardApiController
   respond_to :json
   
   def index

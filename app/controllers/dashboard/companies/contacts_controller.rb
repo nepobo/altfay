@@ -1,13 +1,33 @@
 class Dashboard::Companies::ContactsController < DashboardController
+  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_company
-  before_action :find_contacts
     
   def index
-    @contact = @base_scope.first                                       
+    @contact = @company.users.ordered.first                                      
   end
+  
+  def tutors
+    tutors = @company.tutors.ordered
+    tutors = tutors.search_by_full_name(params[:search]) if params[:search]
+    @contact = tutors.first  
+    @grouped_contacts = tutors.group_by { |c| c.first_name.first } 
+  end
+  
+  def pupils
+    pupils = @company.pupils.ordered
+    pupils = pupils.search_by_full_name(params[:search]) if params[:search]
+    @contact = pupils.first  
+    @grouped_contacts = pupils.group_by { |c| c.first_name.first } 
+  end    
   
   def show
     @contact = @company.users.find_by_uid params[:id]
+    base_scope = if @contact.school_pupil? 
+      @company.pupils.ordered
+    else
+      @company.tutors.ordered
+    end
+    @grouped_contacts = base_scope.group_by { |c| c.first_name.first }
   end
   
   private 
@@ -15,17 +35,5 @@ class Dashboard::Companies::ContactsController < DashboardController
   def find_company
     @company = Company.find_by_id params[:company_id] 
   end
-  
-  def find_contacts
-    @base_scope = if params[:role] == "tutor" 
-      @company.tutors.ordered
-    elsif params[:role] == "pupil"
-      @company.pupils.ordered
-    else
-      @company.users.ordered
-    end      
-    @base_scope = @base_scope.search_by_full_name(params[:search]) if params[:search]
-    @grouped_contacts = @base_scope.group_by { |c| c.first_name.first } 
-  end    
 
 end  

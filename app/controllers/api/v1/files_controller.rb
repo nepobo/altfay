@@ -1,4 +1,4 @@
-class Api::V1::FilesController < ApplicationController
+class Api::V1::FilesController < DashboardApiController
   include FoldersHelper
     
   respond_to :json

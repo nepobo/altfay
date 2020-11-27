@@ -12,7 +12,7 @@ class User::Group::MemberPolicy < ApplicationPolicy
   end
   
   def destroy?
-    user.tutor?
+    user.tutor? && !record.group.company_group?
   end 
   
   def export?

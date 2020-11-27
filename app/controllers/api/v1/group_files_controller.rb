@@ -1,4 +1,4 @@
-class Api::V1::GroupFilesController < ApplicationController  
+class Api::V1::GroupFilesController < DashboardApiController  
   respond_to :json
   
   def index

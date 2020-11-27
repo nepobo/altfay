@@ -1,4 +1,5 @@
 class Dashboard::Companies::Groups::MembersController < DashboardController
+  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_company
   before_action :find_groups
   before_action :find_group
