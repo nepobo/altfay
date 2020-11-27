@@ -1,5 +1,4 @@
 class Dashboard::Companies::ContactsController < DashboardController
-  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_company
     
   def index
@@ -39,6 +38,7 @@ class Dashboard::Companies::ContactsController < DashboardController
   
   def find_company
     @company = Company.find_by_id params[:company_id] 
+    authorize @company, :manage?
   end
 
 end  

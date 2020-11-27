@@ -1,5 +1,4 @@
 class Dashboard::Companies::Groups::MeetingsController < DashboardController
-  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_company
   before_action :find_groups
   before_action :find_group
@@ -36,6 +35,7 @@ class Dashboard::Companies::Groups::MeetingsController < DashboardController
   
   def find_company
     @company = Company.find params[:company_id]
+    authorize @company, :manage?
   end  
   
   def find_groups

@@ -1,5 +1,4 @@
 class Dashboard::Companies::GroupsController < DashboardController
-  before_action -> { authorize(:company_dashboard, :manage?) }
   before_action :find_groups
   before_action :find_group, only: [:show, :edit, :update, :destroy]
     
@@ -58,7 +57,8 @@ class Dashboard::Companies::GroupsController < DashboardController
   private
     
     def find_groups
-      @company = Company.find_by_id params[:company_id]   
+      @company = Company.find_by_id params[:company_id]
+      authorize @company, :manage? 
       @groups = @company.groups.ordered 
     end  
   
