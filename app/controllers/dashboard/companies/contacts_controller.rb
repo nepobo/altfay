@@ -3,7 +3,12 @@ class Dashboard::Companies::ContactsController < DashboardController
   before_action :find_company
     
   def index
-    @contact = @company.users.ordered.first                                      
+    if current_user.school_admin? 
+      redirect_to tutors_dashboard_company_contacts_path(@company)
+    else
+      redirect_to dashboard_company_employees_path(@company)
+    end    
+    #@contact = @company.users.ordered.first                                      
   end
   
   def tutors
