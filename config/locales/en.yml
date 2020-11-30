@@ -882,6 +882,7 @@ en:
     add_attachments: Add attachments
     attachments: Attachments
     status:
+      all: All
       active: Active
       new: New
       processing: Being checked

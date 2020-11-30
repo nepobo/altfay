@@ -19,13 +19,15 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
   private
     
     def find_homeworks
-      @show_accepted ||= session[:homeworks_status] == "accepted" 
+      @status = session[:homeworks_status] 
       
       @base_scope = User::Homework.assigned_to(current_user).distinct
-      @homeworks = if @show_accepted
+      @homeworks = if (@status == 'accepted')
         @base_scope.accepted_for_pupil(pupil: current_user)
-      else
+      elsif @status == 'not_accepted'
         @base_scope.not_accepted_for_pupil(pupil: current_user)
+      else
+        @base_scope
       end    
       @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
       @homeworks = @homeworks.ordered
