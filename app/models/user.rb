@@ -269,6 +269,11 @@ class User < ApplicationRecord
     has_role? :tutor
   end
   
+  def teacher?
+    #teacher has access to homeworks engine
+    tutor? && has_role?(:teacher)
+  end  
+  
   def pupil?
     has_role? :pupil
   end
