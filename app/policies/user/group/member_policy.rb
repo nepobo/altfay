@@ -4,24 +4,25 @@ class User::Group::MemberPolicy < ApplicationPolicy
   end
   
   def create?
-    return false if user.school_tutor?
     user.tutor?
   end
   
   def update?
-    return false if user.school_tutor?
     user.tutor?
   end
   
   def destroy?
-    return false if user.school_tutor?
-    user.tutor?
+    user.tutor? && !record.group.company_group?
   end 
   
   def export?
+    user.tutor?
+  end
+  
+  def invite?
     return false if user.school_tutor?
     user.tutor?
-  end     
+  end       
   
   class Scope < Scope
     def resolve

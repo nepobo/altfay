@@ -31,7 +31,31 @@ module Chat
         conversation.conversation_participants.create!(user_id: participant.id)
         conversation
       end
-    end  
+    end
+    
+    def find_or_create_support_conversation
+      conversation = user.conversations
+                         .mode_group
+                         .where(support: true)
+                         .first        
+      return conversation if conversation                                           
+      
+      ActiveRecord::Base.transaction do
+        admins = User.with_role(:admin)
+        default_admin = admins.first
+        convo_name = [I18n.t("tech_support"), user.full_name].join(" - ")
+        conversation = Chat::Conversation.create!(name: convo_name,
+                                                  convo_mode: 'group',
+                                                  support: true)
+        conversation.conversation_participants.create!(user_id: user.id, is_owner: true)
+        admins.each do |admin|
+          conversation.conversation_participants.create!(user_id: admin.id)
+        end
+        default_admin.chat.write_message(id: conversation.id, 
+                                         text: I18n.t("chat.conversation.default_support_convo_message"))  
+        conversation
+      end
+    end
 
     def find_conversation(id:)
       Chat::Conversation.available_for(user).find_by_id id

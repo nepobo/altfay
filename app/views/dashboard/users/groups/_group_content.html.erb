@@ -28,11 +28,7 @@
 
 <% content_for :content_body do %>
   <% if group.present? %>
-    <% if current_user.school_tutor? && group.meeting.present? %>
-      <%= render "school_group_details", group: group %>
-    <% else %>
-      <%= render "group_details", group: group %>
-    <% end %>  
+    <%= render "group_details", group: group %>
   <% else %>
     <div class="row">
       <div class="col-md-12 text-center">

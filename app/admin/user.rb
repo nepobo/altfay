@@ -78,6 +78,7 @@ ActiveAdmin.register User do
       f.input :language
       f.input :time_zone
       f.input :company
+      f.input :role_ids, as: :check_boxes, collection: Role.all
       f.has_many :profile, heading: 'Settings', allow_destroy: false, new_record: false do |p|
         p.input :file_storage_limit
       end

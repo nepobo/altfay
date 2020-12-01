@@ -1,16 +1,29 @@
 class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   before_action :find_homework
   before_action :find_submissions
-  before_action :find_submission, only: [:accept, :reject, :open_reject_modal]
+  before_action :find_submission, only: [:show, 
+                                         :accept, 
+                                         :reject, 
+                                         :open_reject_modal,
+                                         :open_accept_modal,
+                                         :show_tutor_comment,
+                                         :open_comment_modal,
+                                         :update_comment]
     
   respond_to :html, :json
   
   def index
+    session[:submission_status] = params[:status] || ""
+  end
+  
+  def open_accept_modal
+    respond_modal_with @submission  
   end
   
   def accept
+    @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.accepted!
-    redirect_to dashboard_homework_submissions_path(@homework)
+    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
   end
   
   def open_reject_modal
@@ -20,8 +33,25 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   def reject
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.rejected!
-    redirect_to dashboard_homework_submissions_path(@homework)
-  end    
+    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
+  end
+  
+  def show
+    respond_modal_with @submission
+  end
+  
+  def show_tutor_comment
+    respond_modal_with @submission
+  end
+  
+  def open_comment_modal
+    respond_modal_with @submission  
+  end
+  
+  def update_comment
+    @submission.update_attributes(comment: params[:comment]) if params[:comment]
+    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
+  end  
          
   private
   
@@ -34,7 +64,7 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
       base_scope = @homework.submissions
       base_scope = base_scope.with_status(params[:status]) if params[:status].present?
       @submissions = base_scope.ordered
-      @status = params[:status] || ""
+      @status = session[:submission_status] || ""
     end  
   
     def find_submission

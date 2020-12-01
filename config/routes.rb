@@ -44,7 +44,9 @@ Rails.application.routes.draw do
 
       # Redirect to terms page
       match '/terms', to: 'users#terms', via: [:get, :post]
-
+      
+      get :reload_location, to: 'main#reload_location'
+      
       # Password reset resources.
       resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
         post :verify, as: :verify, on: :member
@@ -161,6 +163,7 @@ Rails.application.routes.draw do
           collection do 
             get :select_contact
             post :create_direct_conversation
+            post :create_support_conversation
           end   
           scope module: 'conversations' do 
             resources :participants, only: :destroy do 
@@ -240,17 +243,28 @@ Rails.application.routes.draw do
           end  
         end
         resources :pupil_homeworks, only: [:index, :show] do
+          put :change_displaying_status, on: :collection
           scope module: "pupil_homeworks" do 
-            resources :submissions
+            resources :submissions do
+              member do  
+                get :show_tutor_comment
+                get :open_description_modal
+                put :update_description
+              end  
+            end  
           end   
         end
         resources :homeworks do
           scope module: "homeworks" do
             resources :submissions do
+              get :show_tutor_comment, on: :member
               member do
-                get :open_reject_modal  
+                get :open_accept_modal
+                get :open_reject_modal
+                get :open_comment_modal 
                 post :accept
                 post :reject
+                put :update_comment
               end
             end  
             resources :attachments, only: :destroy 
@@ -263,7 +277,11 @@ Rails.application.routes.draw do
         scope module: 'companies' do
           resources :subscriptions, only: [:index, :destroy, :create, :show]
           resources :employees, only: [:index, :show]
-          resources :contacts do 
+          resources :contacts do
+            collection do 
+              get :tutors
+              get :pupils
+            end   
             scope module: 'contacts' do 
               resources :subjects
               resources :assignments
@@ -342,6 +360,9 @@ Rails.application.routes.draw do
        end 
        resources :group_files, only: [:index, :create]
        resources :homework_files, only: [:index, :create]
+       resources :homework_submissions, only: [:create, :destroy] do
+         post :add_attachment, on: :member
+       end
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages
@@ -356,8 +377,10 @@ Rails.application.routes.draw do
   mount Refinery::Core::Engine, at: Refinery::Core.mounted_path
   
   Refinery::Core::Engine.routes.draw do
-    get "occupations/:slug", to: "occupations#show", as: "refinery_occupation"
-    get "tutors", to: "tutors#index", as: "refinery_tutors"
+    get 'occupations/:slug', to: 'occupations#show', as: 'refinery_occupation'
+    get :tutors, to: 'tutors#index', as: 'refinery_tutors'
+    get :agreement, to: 'static#agreement'
+    get 'android-app', to: 'static#android_app'
     
     constraints(SubdomainRoute) do
       root to: 'personal_pages#index', as: "refinery_personal_page" 

@@ -16,7 +16,8 @@ class Dashboard::MeetingsController < DashboardController
   end
   
   def new
-    @meeting = Meeting.new(access_mode: "public", send_email: true)
+    access_mode = current_user.school_tutor? ? "for_groups" : "public"
+    @meeting = Meeting.new(access_mode: access_mode, send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
     respond_modal_with @meeting
@@ -109,7 +110,12 @@ class Dashboard::MeetingsController < DashboardController
             
       @meeting.add_attendee(current_user) if current_user
 
-      redirect_to @meeting.join_path(@join_name, opts, current_user&.uid)
+      @meeting_join_url = @meeting.join_path(@join_name, opts, current_user&.uid)
+      
+      respond_to do |format|
+        format.html { redirect_to @meeting_join_url }
+        format.js
+      end
     else
       # They need to wait until the meeting begins.
       render :wait

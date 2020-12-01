@@ -143,7 +143,7 @@ class ConversationMessages extends Component {
                   </div>
                 }
                 <div className="media-body">
-                  <h6>{ message.user.first_name } <small>{ message.created_date }</small></h6>
+                  <h6>{ message.user.school_member ? message.user.full_name : message.user.first_name } <small>{ message.created_date }</small></h6>
                   <div dangerouslySetInnerHTML={{__html: message.body}} />
                   { message.attachments.map(attachment => (
                     <div className={"mb-3 " + (attachment.is_video ? "video-attachment" : "document-attachment") } key={ "attachment" + attachment.id } >

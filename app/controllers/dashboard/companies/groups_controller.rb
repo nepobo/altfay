@@ -57,7 +57,8 @@ class Dashboard::Companies::GroupsController < DashboardController
   private
     
     def find_groups
-      @company = Company.find_by_id params[:company_id]   
+      @company = Company.find_by_id params[:company_id]
+      authorize @company, :manage? 
       @groups = @company.groups.ordered 
     end  
   

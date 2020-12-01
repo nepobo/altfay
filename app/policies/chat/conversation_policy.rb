@@ -11,6 +11,8 @@ class Chat::ConversationPolicy < ApplicationPolicy
   end
   
   def update?
+    #allow all participants to delete support conversation
+    return true if conversation.support?
     conversation.admin == user
   end
   

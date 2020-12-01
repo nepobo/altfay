@@ -1,6 +1,6 @@
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all', 'data-turbolinks-track': 'reload' %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
 <% end %>
 
 <% content_for :body_class, "app-calendar no-right-sidebar" %>
@@ -29,7 +29,11 @@
 <% end %>  
 
 <% content_for :content_body do %>
-  <%= render "month_calendar", events: @events %>
+  <% if current_user.school_pupil? || current_user.school_tutor? %>
+    <%= render "week_calendar", events: @events %>
+  <% else %>
+    <%= render "month_calendar", events: @events %>
+  <% end %>    
 <% end %>
 
 <% content_for :modals do %>

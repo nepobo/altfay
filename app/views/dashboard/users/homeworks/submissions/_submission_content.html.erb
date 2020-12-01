@@ -3,6 +3,9 @@
   <div class="search-form" data-target="search" data-url="<%= dashboard_homeworks_path %>">
     <input type="search" class="form-control" placeholder="<%= t("search") %>">
   </div>
+  <%= link_to  new_dashboard_homework_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("homework.new_homework_title") %>"><i data-feather="plus"></i></span>
+  <% end %>
 <% end %>
 
 <% content_for :left_sidebar do %>

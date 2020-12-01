@@ -237,6 +237,9 @@ en:
   my_files: My files
   shared_files: Shared files
   occupations: Occupations
+  warn_session_reset: We had to block your request because your session has expired. Please try again.
+  support: Support
+  tech_support: Support
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.
@@ -332,6 +335,9 @@ en:
     add_files: Upload Files
     add: Add
     cancel: Cancel
+    session:
+      expired: Your session is expired
+      page_will_be_reloaded: This page will be reloaded 
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -370,7 +376,9 @@ en:
         upload_new_files: Upload new files
     file:
       storage_limit_is_exceeded: You don't have free space in your files storage
-      add_files: Add files   
+      add_files: Add files
+    submission:
+      new: Add submission 
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -393,6 +401,8 @@ en:
     lessons: Lessons
     teacher: Teacher
     lesson_is_started: Lesson is started
+    no_upcoming_lessons: There no upcoming lessons
+    upcoming_lessons: Upcoming lessons
   mailer:
     user:
       password_reset:
@@ -828,6 +838,7 @@ en:
     not_shared: Unable to share the folder
     shared_with_groups: Shared with groups
     chat_files: Chat files
+    homeworks_files: Homework files
   document_category:
     document_categories: Document categories
     add_new_category: Add new category
@@ -871,6 +882,13 @@ en:
     added: Added %{date}
     add_attachments: Add attachments
     attachments: Attachments
+    status:
+      all: All
+      active: Active
+      new: New
+      processing: Being checked
+      accepted: Accepted
+      rejected: Rejected
   submission:
     submissions: Submissions
     submission: Submission  
@@ -894,6 +912,8 @@ en:
     accept: Accept
     reject: Reject
     comment: Comment
+    add_comment: Add comment
+    add_description: Add description
     all: All
     active: Active
     accepted: Accepted
@@ -1034,7 +1054,8 @@ en:
       destroy_confirm_text: Are you sure you want to delete the conversation?
       write_message: Write message
       select_contact: Select contact
-      unable_to_create_message: Unable to create message 
+      unable_to_create_message: Unable to create message
+      default_support_convo_message: Hello! How we can help you? Describe your problem in details please 
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications
@@ -1230,6 +1251,7 @@ en:
     main_page_title: Home
     contact:
       send_email: Send Us an Email
+      company_details: Company details
     slider:
       interactive: Interactive
       online: Online

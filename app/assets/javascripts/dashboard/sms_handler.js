@@ -1,4 +1,4 @@
-$(document).on('turbolinks:load', function(){
+$(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
@@ -10,13 +10,13 @@ $(document).on('turbolinks:load', function(){
         var timeInterval = $("#timer").data("delay");
         $("#resend-code").hide();
         var counter = timeInterval;
-        var interval = setIntervalWithTurbolinks(function() {
+        var interval = setInterval(function() {
           counter = counter - 1;
           if (counter === 0) {
             $('#timer-container').hide();
             $("#resend-code").fadeIn();
             clearInterval(interval);
-          }
+          };
           $('#timer').text(counter);
         }, 1000);
       };

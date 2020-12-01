@@ -14,17 +14,17 @@
       <br/>
       <div class="row">
         <div class="col-md-12">
-          <%= f.label :description, class: "form-label" %>
-          <%= f.text_area :description, class: "form-control #{form_is_invalid?(@homework, :description)}",  placeholder: true %>
-          <div class="invalid-feedback d-block"><%= @homework.errors.full_messages_for(:description).first %></div>
+          <%= f.label :group_ids, t("homework.groups"), class: "form-label" %>
+          <%= f.select :group_ids, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, @homework.group_ids), {include_blank: false}, {required: true, class: "form-control multiselect #{form_is_invalid?(@homework, :group_ids)}", multiple: "multiple", "data-live-search": "true"} %>
+          <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:group_ids).first %></div>
         </div>
       </div>
       <br/>
       <div class="row">
         <div class="col-md-12">
-          <%= f.label :group_ids, t("homework.groups"), class: "form-label" %>
-          <%= f.select :group_ids, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, @homework.group_ids), {include_blank: false}, {required: true, class: "form-control multiselect #{form_is_invalid?(@homework, :group_ids)}", multiple: "multiple", "data-live-search": "true"} %>
-          <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:group_ids).first %></div>
+          <%= f.label :description, class: "form-label" %>
+          <%= f.cktext_area :description, class: "form-control ckeditor #{form_is_invalid?(@homework, :description)}", placeholder: true, ckeditor: { language: I18n.locale} %>
+          <div class="invalid-feedback d-block"><%= @homework.errors.full_messages_for(:description).first %></div>
         </div>
       </div>
     </div>

@@ -10,6 +10,7 @@
   <nav id="allChannels" class="nav flex-column nav-chat mg-b-20">
     <% @group_conversations.each do |conv| %>
       <% glink_class = @conversation && @conversation == conv ? "nav-link active" : "nav-link" %>
+      <% next if conv.support? && conv.messages.size <= 1 %>
       <%= link_to dashboard_conversation_path(conv), class: glink_class do %>
         <%= conv.name %>
         <% if conv.unread_messages_size(user: current_user) > 0 %>
@@ -26,6 +27,8 @@
   </div>
   <div id="chatDirectMsg" class="chat-msg-list">
     <% @direct_conversations.each do |conversation| %>
+      <%# TODO it's quick fix, need to delete conversation if interlocutor was deleted %>
+      <% next if conversation.interlocutor_for(current_user).blank? %>
       <% dlink_class = @conversation && @conversation == conversation ? "media active" : "media" %>
       <%= link_to dashboard_conversation_path(conversation), class: dlink_class do %>
         <%= user_avatar(user: conversation.interlocutor_for(current_user), size: "sm") %>

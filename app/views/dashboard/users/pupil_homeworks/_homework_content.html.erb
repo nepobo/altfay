@@ -6,20 +6,20 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <!--
-  <div class="row mb-3">
-    <div class="col-md-12">
-      <%#= form_tag dashboard_homeworks_path, remote: true, method: :get do %>
-        <%#= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group_id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
-      <%# end %>
+  <div class="row">
+    <div class="col-md-12 mb-3">
+      <div class="btn-group" role="group" aria-label="contact roles">
+        <%= link_to t("homework.status.all"), change_displaying_status_dashboard_pupil_homeworks_path(status: "all"), method: :put, class: "btn btn-white btn-sm #{@status == 'all' ? 'active' : ''}", aria: { pressed: @status == 'all' } %>
+        <%= link_to t("homework.status.active"), change_displaying_status_dashboard_pupil_homeworks_path(status: "not_accepted"), method: :put, class: "btn btn-white btn-sm #{@status == 'not_accepted' ? 'active' : ''}", aria: { pressed: (@status == 'not_accepted') } %>
+        <%= link_to t("homework.status.accepted"), change_displaying_status_dashboard_pupil_homeworks_path(status: "accepted"), method: :put, class: "btn btn-white btn-sm #{@status == 'accepted' ? 'active' : ''}", aria: { pressed: (@status == 'accepted') }  %>
+      </div>
     </div>
   </div>
-  -->
   <div id="homeworksList">
     <% if homeworks.any? %>
       <%= render "list", homeworks: homeworks %>
     <% else %>
-      <div class="d-lg-none">
+      <div>
         <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("homework.there_are_no_homeworks") %></label>
       </div>
     <% end %>

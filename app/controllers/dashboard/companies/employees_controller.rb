@@ -19,7 +19,8 @@ class Dashboard::Companies::EmployeesController < DashboardController
   private 
   
     def find_company
-      @company = Company.find_by_id params[:company_id] 
+      @company = Company.find_by_id params[:company_id]
+      authorize @company, :manage?
     end  
 
 end  

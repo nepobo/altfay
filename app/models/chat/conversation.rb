@@ -33,10 +33,13 @@ module Chat
     
     validates :name, presence: true
     
-    scope :ordered, -> { order(:name) }
+    scope :ordered, -> { includes(:messages)
+                         .order("chat_messages.created_at DESC,
+                                 chat_conversations.name") }
         
     def self.available_for(user)
       #return user.conversations if user.tutor?
+      return none unless user
       conversation_ids = Chat::ConversationParticipant.where(user_id: user.id)
                                                       .pluck(:chat_conversation_id)
       Chat::Conversation.where(id: conversation_ids) 

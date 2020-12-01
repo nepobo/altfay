@@ -32,6 +32,7 @@ class Dashboard::Companies::Groups::MembersController < DashboardController
   
   def find_company
     @company = Company.find params[:company_id]
+    authorize @company, :manage?
   end  
   
   def find_groups

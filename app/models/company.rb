@@ -14,10 +14,11 @@ class Company < ApplicationRecord
                     foreign_key: :company_id,
                     dependent: :destroy
   has_many :subjects, dependent: :destroy
+
   has_many :assignments, class_name: "Company::Assignment",
                          dependent: :destroy
   has_many :meetings, through: :groups
-                    
+    
   after_create :create_personal_page                  
   
   validates :name, presence: true

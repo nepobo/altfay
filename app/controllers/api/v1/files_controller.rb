@@ -1,8 +1,6 @@
-class Api::V1::FilesController < ApplicationController
+class Api::V1::FilesController < DashboardApiController
   include FoldersHelper
-  
-  skip_before_action :verify_authenticity_token
-  
+    
   respond_to :json
   
   def index

@@ -2,7 +2,10 @@
   <% if personal_page && personal_page.owner == current_user %>
     <%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(subdomain: false) %>
   <% end %>
-  <%= link_to t("dashboard.dashboard"), main_app.dashboard_root_url(subdomain: false) %>
+  <%= link_to main_app.dashboard_root_url(subdomain: false) do %>
+    <%= current_user.first_name %>
+    <%= image_tag current_user.avatar.url, class: "img-circle", height: "25px", width: "25px", style: "object-fit: cover;" %>
+  <% end %>
 <% else %>
   
   <% if personal_page_company && personal_page_company.school? %>

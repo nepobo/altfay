@@ -7,5 +7,6 @@ json.user do
 end
 
 json.attachments message.attachments do |attachment|
+  next if attachment.attachment.blank?
   json.partial! 'api/v1/conversation_messages/attachment', attachment: attachment
 end

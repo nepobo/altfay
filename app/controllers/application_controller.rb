@@ -15,6 +15,8 @@ class ApplicationController < ActionController::Base
   helper_method :redirect_back_url
   
   protect_from_forgery with: :exception, prepend: true
+  #protect_from_forgery with: :null_session, prepend: true
+  rescue_from ActionController::InvalidAuthenticityToken, with: :warn_session_reset
   
   def respond_modal_with(*args, &blk)
     options = args.extract_options!
@@ -96,5 +98,16 @@ class ApplicationController < ActionController::Base
     
   def extract_locale(parsed_locale)
     ::I18n.available_locales.map(&:to_s).include?(parsed_locale) ? parsed_locale : nil
+  end
+  
+  def warn_session_reset
+    if request.format == "application/json"
+      render json: {session_expired: true}
+    elsif request.format == "text/javascript"
+      redirect_to dashboard_reload_location_path
+    else
+      flash[:alert] = ::I18n.t("warn_session_reset")
+      redirect_to dashboard_root_path
+    end  
   end
 end

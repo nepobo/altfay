@@ -45,15 +45,17 @@
             <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#addMembersModal"} do %>
               <%= t("group_member.add_from_contacts") %>
             <% end %>
-            <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
-              <%= t("group_member.import_from_file") %>
-            <% end %>
-            <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
-              <%= t("group_member.invite_by_phone") %>
-            <% end %>
-            <%= link_to get_group_invitation_link_dashboard_invitations_path(group_id: @group.id), class: "dropdown-item", data: { modal: true } do %>
-              <%= t("group_member.invite_by_link") %>
-            <% end %>
+            <% if policy(User::Group::Member).invite? %>
+              <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
+                <%= t("group_member.import_from_file") %>
+              <% end %>
+              <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
+                <%= t("group_member.invite_by_phone") %>
+              <% end %>
+              <%= link_to get_group_invitation_link_dashboard_invitations_path(group_id: @group.id), class: "dropdown-item", data: { modal: true } do %>
+                <%= t("group_member.invite_by_link") %>
+              <% end %>
+            <% end %>  
           </div>
         </div>
       <% end %>  

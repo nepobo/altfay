@@ -29,6 +29,7 @@ class Dashboard::Companies::Contacts::SubjectsController < DashboardController
   
   def find_company
     @company = Company.find params[:company_id]
+    authorize @company, :manage?
   end  
   
   def find_contact

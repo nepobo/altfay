@@ -1,5 +1,5 @@
 // Handle changing of settings tabs.
-$(document).on('turbolinks:load', function(){
+$(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 

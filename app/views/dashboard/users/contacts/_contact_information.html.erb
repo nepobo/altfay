@@ -26,43 +26,50 @@
 </div>
 
 <div class="row">
-  <div class="col-6 col-sm-6">
+  <div class="col-12">
     <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.firstname") %></label>
-    <p class="mg-b-0"><%= contact.first_name %></p>
-  </div><!-- col -->
-  <div class="col-6 col-sm-6">
-    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.lastname") %></label>
-    <p class="mg-b-0"><%= contact.last_name %></p>
+    <p class="mg-b-0"><%= contact.full_name %></p>
   </div><!-- col -->
   
   <% unless contact.tutor? %>
-    <div class="col-6 col-sm-6 mg-t-20 mg-sm-t-30">
-      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.mobile_phone") %></label>
-      <p class="mg-b-0"><%= contact.phone_e164 %></p>
-    </div><!-- col -->
-    <div class="col-6 col-sm-6 mg-t-20 mg-sm-t-30">
-      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.email") %></label>
-      <p class="mg-b-0"><%= contact.email %></p>
-    </div><!-- col -->
+    <% if contact.phone_e164.present? %>
+      <div class="col-6 col-sm-6 mg-t-20 mg-sm-t-30">
+        <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.mobile_phone") %></label>
+        <p class="mg-b-0"><%= contact.phone_e164 %></p>
+      </div><!-- col -->
+    <% end %>
+    <% if contact.email.present? %>
+      <div class="col-6 col-sm-6 mg-t-20 mg-sm-t-30">
+        <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.email") %></label>
+        <p class="mg-b-0"><%= contact.email %></p>
+      </div><!-- col -->
+    <% end %>  
   <% end %>
   
-  <% if current_user.tutor? %>
+  <% if current_user.tutor? && (groups_list = groups_list_for(contact, current_user)).present? %>
     <div class="col-12 mg-t-20 mg-sm-t-30">
       <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
-      <p class="mg-b-0" id="contactGroupsList"><%= groups_list_for(contact, current_user) %></p>
+      <p class="mg-b-0" id="contactGroupsList"><%= groups_list %></p>
     </div><!-- col -->
   <% end %>
   
   <% if contact.tutor? %>
-    <div class="col-12 mg-t-20 mg-sm-t-30">
-      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("frontend.personal_page.occupations_title") %></label>
-      <p class="mg-b-0"><%= occupations(contact) %></p>
-    </div><!-- col -->
+    <% if contact.occupations.any? %>
+      <div class="col-12 mg-t-20 mg-sm-t-30">
+        <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("frontend.personal_page.occupations_title") %></label>
+        <p class="mg-b-0"><%= occupations(contact) %></p>
+      </div><!-- col -->
+    <% end %>
     
-    <div class="col-12 mg-t-20 mg-sm-t-30">
-      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("personal_page.description.title") %></label>
-      <p class="mg-b-0"><%= raw contact&.page&.short_description  %></p>
-      <p class="mg-b-0 mg-t-10"><%= raw contact&.page&.description  %></p>
-    </div><!-- col -->
+    <% if contact.page.present? && 
+          (contact.page.short_description.present? || 
+           contact.page.description.present?)
+    %>         
+      <div class="col-12 mg-t-20 mg-sm-t-30">
+        <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("personal_page.description.title") %></label>
+        <p class="mg-b-0"><%= raw contact.page.short_description  %></p>
+        <p class="mg-b-0 mg-t-10"><%= raw contact.page.description  %></p>
+      </div><!-- col -->
+    <% end %>  
   <% end %>
 </div><!-- row -->

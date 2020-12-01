@@ -1,38 +1,54 @@
-<% submissions.each do |submission| %>
-  <div class="row mb-3">
-    <div class="col-md-12 card <%= submission_card_border_class(submission) %>">
-      <div class="card-body">
-        <div class="d-flex align-items-center justify-content-between mb-3" > 
-          <div class="d-flex">
+<div class="row">
+  <% submissions.each do |submission| %>
+    <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
+    <div class="col-md-4 mb-3 <%= submission_card_border_class(submission) %>">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-1" > 
             <%= user_avatar(user: submission.user, size: "sm") %>
-            <div class="ml-2">
-              <div><%= submission.user.full_name %></div>
+            <div class="text-right">
+              <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
               <small class="text-muted"><%= t("submission.added_at", date: submission.created_at.strftime("%d.%m.%Y %H:%M")) %></small>
             </div>
           </div>
-          <span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span>
-        </div>
-        <p class="card-text"><%= submission.description %></p>
-        <% if submission.attachments.any? %>
+          <div><%= submission.user.full_name %></div>
+          <% if submission.description.present? %>
+            <p class="card-text mt-1">
+              <%= link_to t("submission.description"), dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true}  %>
+            </p>  
+          <% end %>
+          <% if submission.attachments.any? || submission.submission_attachments.any? %>
+            <p class="card-text">
+              <div>
+                <a class="card-link" data-toggle="collapse" href="#submissionFiles<%= submission.id %>" aria-expanded="false" aria-controls="submissionFiles<%= submission.id %>">
+                  <%= t("file.files") %>
+                </a>
+              </div>
+              <div class="collapse" id="submissionFiles<%= submission.id %>">
+                <% submission.attachments.each do |attachment| %>
+                  <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+                <% end %>
+                <% submission.submission_attachments.each do |attachment| %>
+                  <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
+                <% end %>
+              </div>
+            </p>
+          <% end %>
           <p class="card-text">
-            <% submission.attachments.each do |attachment| %>
-              <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+            <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true} do %>
+              <%= submission.comment.present? ? t("submission.tutor_comment") : t("submission.add_comment") %>
             <% end %>
           </p>
-        <% end %>
-        <% if submission.comment.present? %>
-          <p><%= t("submission.tutor_comment") %></p>
-          <p class="card-text"><%= submission.comment %></p>
-        <% end %>
-        <% if submission.active? %>
-          <%= link_to accept_dashboard_homework_submission_path(homework, submission), method: :post, class: "btn btn-sm btn-white" do %>
-            <i data-feather="check"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.accept") %></span>
-          <% end %>
-          <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm btn-white" do %>
-            <i data-feather="x-circle"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.reject") %></span>
-          <% end %>
-        <% end %>  
+          <% if submission.active? %>
+            <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm btn-white" do %>
+              <i data-feather="check"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.accept") %></span>
+            <% end %>
+            <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm btn-white" do %>
+              <i data-feather="x-circle"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.reject") %></span>
+            <% end %>
+          <% end %>  
+        </div>
       </div>
     </div>
-  </div>
-<% end %>
+  <% end %>
+</div>

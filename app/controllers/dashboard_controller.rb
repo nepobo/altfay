@@ -84,9 +84,9 @@ class DashboardController < ApplicationController
   private 
   
   def user_not_authorized(exception)
-   policy_name = exception.policy.class.to_s.underscore
+    policy_name = exception.policy.class.to_s.underscore
 
-   flash[:alert] = I18n.t("not_authorized")
-   redirect_to(request.referrer || dashboard_root_path)
- end
+    flash[:alert] = I18n.t("not_authorized")
+    redirect_to(request.referrer || dashboard_root_path)
+  end
 end

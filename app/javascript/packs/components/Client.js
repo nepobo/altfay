@@ -82,13 +82,39 @@ class Client {
       });        
   }
   
+  createHomeworkSubmission(homeworkId) {
+    return this.callApi('/api/v1/homework_submissions.json', {}, 'POST', {homework_id: homeworkId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  deleteHomeworkSubmission(homeworkId, submissionId) {
+    return this.callApi('/api/v1/homework_submissions/' + submissionId + '.json', {}, 'DELETE', {homework_id: homeworkId})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
+  createHomeworkSubmissionAttachment(fileData, submissionId) {
+    return this.callApi('/api/v1/homework_submissions/' + submissionId + '/add_attachment.json', {}, 'POST', {file: fileData})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,
-      headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json' }, headers),
+      headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json', 
+                              'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') }, headers),
       body: (body ? JSON.stringify(body): null)
     }).then(this.checkStatus)
     .then(this.parseJson)
+    .then(this.checkSessionExpiration)
   }
   
   checkStatus(response) {
@@ -105,6 +131,21 @@ class Client {
   
   parseJson(response) {
     return response.json();
+  }
+  
+  checkSessionExpiration(parsedResponse) {
+    if ( parsedResponse.session_expired ) {
+      swal({
+        title: window.t("session.expired"),
+        text: window.t("session.page_will_be_reloaded"),
+        type: "error",
+        showCancelButton: false,
+        showConfirmButton: true
+      });
+      window.location.reload();
+    } else {
+      return parsedResponse;
+    }  
   }
   
   handleApiError(error) {

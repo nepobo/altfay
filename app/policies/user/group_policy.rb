@@ -4,17 +4,14 @@ class User::GroupPolicy < ApplicationPolicy
   end
   
   def create?
-    return false if user.school_tutor?
     user.tutor?
   end
   
   def update?
-    #return false if user.school_tutor?
     user.tutor?
   end
   
   def destroy?
-    return false if user.school_tutor?
     user.tutor?
   end      
   

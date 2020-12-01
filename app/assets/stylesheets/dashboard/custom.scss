@@ -377,6 +377,15 @@ form {
   overflow-x: hidden;
 }
 
+.contact-list .media-body span.badge {
+  color: #fff;
+}
+
+.nav-link.support-menu-link {
+  position: absolute;
+  bottom: 10px;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

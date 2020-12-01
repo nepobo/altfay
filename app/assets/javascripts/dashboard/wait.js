@@ -1,5 +1,5 @@
 // Handle client request to join when meeting starts.
-$(document).on("turbolinks:load", function(){
+$(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
@@ -10,7 +10,6 @@ $(document).on("turbolinks:load", function(){
       uid: $("#meetingEvent").attr("meeting")
     }, {
       received: function(data){
-        console.log(data)
         if (data.action = "started") {
           request_to_join_meeting();
         }
@@ -42,6 +41,7 @@ var request_to_join_meeting = function(){
   $.ajax({
     url: window.location.pathname,
     type: 'POST',
+    dataType: 'script',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
@@ -52,4 +52,4 @@ var request_to_join_meeting = function(){
       join_attempts++;
     }
   });
-}
+};

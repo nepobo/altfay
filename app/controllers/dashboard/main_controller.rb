@@ -9,4 +9,8 @@ class Dashboard::MainController < DashboardController
     redirect_to(dashboard_login_path) && return unless current_user
     redirect_to current_user_default_url
   end
+  
+  def reload_location
+    @alert = I18n.t("warn_session_reset")
+  end  
 end

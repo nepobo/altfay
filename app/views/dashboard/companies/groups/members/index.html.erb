@@ -11,7 +11,16 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <%= render "dashboard/companies/groups/list", groups: @groups %>
+  <%  @groups.each do |group| %>
+    <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
+    <div class="<%= container_class %>" data-groupid="<%= group.id %>">
+      <div class="media-body mg-l-10">
+        <h6 class="tx-13 mg-b-3">
+          <%= link_to group.name, dashboard_company_group_members_path(@company, group) %>
+        </h6>
+      </div>
+    </div>
+  <% end %>
 <% end %>  
 
 <% content_for :content_header do %>

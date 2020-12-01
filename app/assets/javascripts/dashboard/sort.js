@@ -1,4 +1,4 @@
-$(document).on('turbolinks:load', function(){
+$(document).ready(function() {
   // Check if there is a table on this page
   if ($("table").length) {
 

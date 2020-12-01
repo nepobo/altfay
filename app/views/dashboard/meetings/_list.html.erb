@@ -1,5 +1,7 @@
 <div class="pd-20 mg-b-20">
-  <label class="tx-uppercase tx-sans tx-10 tx-medium tx-spacing-1 tx-color-03 mg-b-15"><%= t("meeting.upcoming") %></label>
+  <label class="tx-uppercase tx-sans tx-10 tx-medium tx-spacing-1 tx-color-03 mg-b-15">
+    <%= current_user.school_pupil? ? t("school.upcoming_lessons") : t("meeting.upcoming") %>
+  </label>
   <div class="schedule-group">
     <% if events.any? %>
       <% events.each do |event| %>
@@ -13,7 +15,7 @@
       <% end %>
     <% else %>
       <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
-        <%= t("meeting.no_upcoming_meetings") %>
+        <%= current_user.school_pupil? ? t("school.no_upcoming_lessons") : t("meeting.no_upcoming_meetings") %>
       </div>
     <% end %>  
   </div>

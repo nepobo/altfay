@@ -199,7 +199,11 @@ class User::Group < ApplicationRecord
                                 access_mode: Meeting.access_modes[:for_groups],
                                 group_ids: [self.id])
     throw(:abort) unless group_meeting.save                       
-  end  
+  end 
+  
+  def company_group?
+    self.company_group_id.present?
+  end   
       
   private 
   

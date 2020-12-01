@@ -10,7 +10,9 @@
       <% else %>
         <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
         <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">
-        <!-- <source src="<%#= url %>" type="video/mp4"> -->
+        <% if current_user&.id == 38 %>
+          <source src="<%= video.url %>" type="video/mp4">
+        <% end %>    
       <% end %>
       <p class='vjs-no-js'>
         To view this video please enable JavaScript, and consider upgrading to a web browser that

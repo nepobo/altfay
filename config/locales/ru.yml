@@ -165,6 +165,7 @@ ru:
         time_zone: Часовой пояс
         recurring: Расписание
         participant_ids: Участники
+        group_ids: Группы
       group: 
         name: Название
         description: Описание
@@ -240,6 +241,9 @@ ru:
   my_files: Мои файлы
   shared_files: Со мной поделились
   occupations: Направления
+  warn_session_reset: Ваша сессия истекла. Пожалуйста, попробуйте снова.
+  support: Помощь
+  tech_support: Тех. поддержка
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.
@@ -337,6 +341,9 @@ ru:
     add_files: Добавить файлы
     add: Добавить
     cancel: Отмена
+    session:
+      expired: Ваша сессия истекла
+      page_will_be_reloaded: Текущая страница будет перезагружена
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -376,6 +383,8 @@ ru:
     file:
       storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
       add_files: Добавить файлы
+    submission:
+      new: Добавить решение  
   landing:
     about: "%{href} это простой внешний интерфейс для Вашего сервера вебконференций с открытым кодом BigBlueButton. Вы можете создавать собственные комнаты для встреч или присоединяться к комнатам созданным другими пользователями используя короткую и удобную ссылку."
     welcome: Добро пожаловать в Altfay
@@ -397,7 +406,8 @@ ru:
     pupils: Ученики
     lessons: Уроки 
     teacher: Учитель
-    lesson_is_started: Урок уже идет
+    no_upcoming_lessons: Нет предстоящих уроков
+    upcoming_lessons: Предстоящие уроки
   mailer:
     user:
       password_reset:
@@ -835,6 +845,7 @@ ru:
     not_shared: Произошла проблема при раздаче папки
     shared_with_groups: Добавлен в группы
     chat_files: Файлы чата
+    homework_files: Домашние задания
   document_category:
     document_categories: Категории
     add_new_category: Добавить категорию
@@ -878,6 +889,13 @@ ru:
     added: Добавлено %{date}
     add_attachments: Добавить вложения
     attachments: Вложения
+    status:
+      all: Все
+      active: Активные
+      new: Новое
+      processing: Проверяется
+      accepted: Проверено
+      rejected: На доработку
   submission:
     submissions: Решения
     submission: Решение  
@@ -891,6 +909,8 @@ ru:
     not_updated: При изменении решения произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить решение?
     comment: Комментарий
+    add_comment: Добавить комментарий
+    add_description: Добавить описание
     description: Описание
     groups: Группы
     added_at: Добавлено %{date}
@@ -903,7 +923,7 @@ ru:
     comment: Комментарий
     all: Все
     active: На проверку
-    accepted: Одобрено
+    accepted: Проверено
     rejected: Отклонено
     status:
       active: На проверке
@@ -947,7 +967,7 @@ ru:
     time_zone: Часовой пояс
     default_meeting: Быстрая конференция
     public_title: Доступна для всех подписчиков
-    all_pupils: Доступно всем подписчикам
+    all_pupils: Доступно всем из списка контактов
     tutor: Тренер
     started_message: Конференция уже началась
     recurring: Расписание
@@ -962,9 +982,9 @@ ru:
     repeat_every_week: Повторять каждую неделю
     access_mode:
       title: Уровень доступа
-      public: Доступно всем подписчикам
+      public: Доступно всем из списка контактов
       by_password: Доступно по ссылке с паролем
-      for_pupils: Для указанных подписчиков 
+      for_pupils: Для указанных участников
       for_groups: Для указанных групп
     wait:
       message: Конференция ещё не началась
@@ -1042,6 +1062,7 @@ ru:
       write_message: Написать сообщение
       select_contact: Выберите контакт
       unable_to_create_message: Невозможно создать сообщение
+      default_support_convo_message: Здравствуйте! Опишите вашу проблему как можно подробнее, пожалуйста.
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления
@@ -1237,6 +1258,7 @@ ru:
     main_page_title: Главная
     contact:
       send_email: Отправить сообщение
+      company_details: О компании
     slider:
       interactive:  Интерактивная
       online: Онлайн
