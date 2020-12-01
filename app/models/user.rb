@@ -247,7 +247,16 @@ class User < ApplicationRecord
                 .where(access_mode: Meeting.access_modes[:public]))          
      .ordered
      .distinct
-  end  
+  end
+  
+  def school_meetings
+    return Meeting.none unless school_admin?
+    tutor_ids = curated_company.tutors.pluck(:id)
+    Meeting.left_outer_joins(:meeting_participants)
+           .owned_by(tutor_ids)         
+           .ordered
+           .distinct
+  end
   
   def accessible_meetings
     return company_meetings if company_admin? && interface_admin?

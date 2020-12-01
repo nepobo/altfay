@@ -278,6 +278,7 @@ Rails.application.routes.draw do
           resources :subscriptions, only: [:index, :destroy, :create, :show]
           resources :employees, only: [:index, :show]
           resources :subjects
+          resources :meetings
           resources :contacts do
             collection do 
               get :tutors

@@ -1,0 +1,23 @@
+<%#= content_for :page_title, t('school.lessons') %>
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
+<% end %>
+
+<% content_for :body_class, "app-calendar no-right-sidebar" %>
+
+<% content_for :content_body_class, "calendar-content-body" %>
+
+<%= week_calendar events: @meetings do |day, events| %>
+  <div><%= l(day, format: :short) %></div>
+  <% events = events.sort_by{ |e| e.start_time } %>
+  <% events.each do |event| %>
+    <%= link_to main_app.details_dashboard_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
+      <div class="fc-content">
+        <span class="fc-time"><%= event_time(event) %></span> 
+        <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
+      </div>
+    <% end %>
+  <% end %>
+<% end %> 

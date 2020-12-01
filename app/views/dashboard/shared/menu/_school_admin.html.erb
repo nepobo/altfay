@@ -18,3 +18,7 @@
   <i data-feather="list"></i>
   <div><%= t("subject.subjects") %></div>
 <% end %>
+<%= active_link_to dashboard_company_meetings_path(current_company), class: "nav-link" do %>
+  <i data-feather="video"></i>
+  <div><%= t("school.lessons") %></div>
+<% end %>
