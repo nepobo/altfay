@@ -11,7 +11,7 @@
   </nav>
 <% end %>
 
-<% if @items.any? %>
+<% if @meetings.any? %>
   <div class="row">
     <div class="col-md-12">
       <div class="table-responsive">
@@ -24,15 +24,15 @@
             </tr>
           </thead>
           <tbody>
-            <% @items.each do |item| %>
+            <% @meetings.each do |meeting| %>
               <tr>
-                <th scope="row"><%= l(item.created_at, format: :long) %></th>
-                <td><%= item.meeting.name %></td>
+                <th scope="row"><%= l(meeting.last_session, format: :long) %></th>
+                <td><%= meeting.name %></td>
                 <td>
-                  <% if item.meeting.access_for_groups? %>
-                    <%= item.meeting.groups.map(&:name).join(', ') %>
+                  <% if meeting.access_for_groups? %>
+                    <%= meeting.groups.map(&:name).join(', ') %>
                   <% else %>
-                    <%= item.meeting.participants.map(&:full_name).join(', ') %>
+                    <%= meeting.participants.map(&:full_name).join(', ') %>
                   <% end %>
                 </td>  
               </tr>  
