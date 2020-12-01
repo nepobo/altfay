@@ -14,3 +14,7 @@
   <i data-feather="users"></i>
   <div><%= t("group.groups") %></div>
 <% end %>
+<%= active_link_to dashboard_company_subjects_path(current_company), class: "nav-link" do %>
+  <i data-feather="list"></i>
+  <div><%= t("subject.subjects") %></div>
+<% end %>

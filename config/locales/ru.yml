@@ -52,7 +52,9 @@ ru:
         name: Название 
       file:
         name: Имя
-        description: Описание       
+        description: Описание
+      subject:
+        title: Название        
     label:
       document:
         title: Название
@@ -107,7 +109,9 @@ ru:
         name: Название
       file:
         name: Имя
-        description: Описание        
+        description: Описание
+      subject:
+        title: Название         
   activemodel:
     attributes:
       registration:

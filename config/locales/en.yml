@@ -50,7 +50,9 @@ en:
         name: Name 
       file:
         name: Name
-        description: Description   
+        description: Description
+      subject:
+        title: Title    
     label:
       document:
         title: Title
@@ -105,7 +107,9 @@ en:
         name: Name
       file:
         name: Name
-        description: Description   
+        description: Description
+      subject:
+        title: Title     
   activemodel:
     attributes:
       registration:

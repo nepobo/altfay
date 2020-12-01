@@ -20,9 +20,6 @@
 <%= content_for :content_header do %>
   <nav class="nav">
     <%= active_link_to t("contact.contact_information"), dashboard_company_contact_path(@company, @contact), class: "nav-link" %>
-    <%= active_link_to dashboard_company_contact_subjects_path(@company, @contact), class: "nav-link" do %>
-      <%= t("subject.subjects") %>
-    <% end if @contact.tutor? %>
   </nav>
 <% end %>
 
