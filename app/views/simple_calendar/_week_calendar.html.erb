@@ -13,11 +13,11 @@
   </div>
   <div class="fc-center">
       <h2>
-        <% if calendar.number_of_weeks == 1 %>
-          <span class="calendar-title"><%= t("week") %> <%= calendar.week_number %></span>
+        <% if start_date.present? %>
+          <%= [l(start_date.beginning_of_week), l(start_date.end_of_week)].join(" - ")  %>
         <% else %>
-          <span class="calendar-title"><%= t("week") %> <%= calendar.week_number %> - <%= calendar.end_week %></span>
-        <% end %>
+          <span class="calendar-title"><%= t("week") %> <%= calendar.week_number %></span>
+        <% end %>  
       </h2>
   </div>
   <div class="fc-clear"></div>

@@ -22,3 +22,7 @@
   <i data-feather="video"></i>
   <div><%= t("school.lessons") %></div>
 <% end %>
+<%= active_link_to dashboard_company_reports_path(current_company), class: "nav-link" do %>
+  <i data-feather="bar-chart-2"></i>
+  <div><%= t("school.report") %></div>
+<% end %>

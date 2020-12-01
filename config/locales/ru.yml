@@ -222,7 +222,10 @@ ru:
   send: Отправить
   import: Импорт
   export: Экспорт
+  generate: Сформировать
   downloaded_at: Дата выгрузки
+  date_from: Дата начала периода
+  date_to: Дата окончания периода
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -413,6 +416,7 @@ ru:
     all_teachers: Все учителя
     no_upcoming_lessons: Нет предстоящих уроков
     upcoming_lessons: Предстоящие уроки
+    report: Отчет
   mailer:
     user:
       password_reset:

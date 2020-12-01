@@ -220,7 +220,10 @@ en:
   send: Send
   import: Import
   export: Export
+  generate: Generate
   downloaded_at: Downloaded at
+  date_from: Date from
+  date_to: Date to
   cookies:
     cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
     cookie_button: I Agree
@@ -408,6 +411,7 @@ en:
     lesson_is_started: Lesson is started
     no_upcoming_lessons: There no upcoming lessons
     upcoming_lessons: Upcoming lessons
+    report: Report
   mailer:
     user:
       password_reset:

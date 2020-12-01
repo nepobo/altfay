@@ -1,0 +1,33 @@
+<div class="row">
+  <div class="col-lg-6 offset-lg-3 col-md-8 offset-md-2 col-12 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <%= form_tag dashboard_company_reports_path(@company), method: :post do %>
+          <div class="form-group">
+            <%= label_tag :tutor_id, class: "form-label" do %>
+              <%= t("school.teacher") %>
+            <% end %>
+            <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), class: "form-control custom-select multiselect", "data-live-search": "true" %>
+          </div>
+          <div class="form-group">
+            <%= label_tag :date_from, class: "form-label d-block" do %>
+              <%= t("date_from") %>
+            <% end %>
+            <%= date_select :date_from, nil, {end_year: Date.current.year}, {class: "form-control date-time-input"} %>
+          </div>
+          <div class="form-group">
+            <%= label_tag :date_to, class: "form-label d-block" do %>
+              <%= t("date_to") %>
+            <% end %>
+            <%= date_select :date_to, nil, {end_year: Date.current.year}, {class: "form-control date-time-input"} %>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mt-3">
+              <button type="submit" class="btn btn-primary btn-block"><%= t('generate') %></button>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

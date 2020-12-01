@@ -10,7 +10,7 @@
 <div class="row">
   <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
     <%= form_tag dashboard_company_meetings_path(@company), method: :get, id: 'companyMeetingsFilter' do %>
-      <%= hidden_field_tag :start_date, params[:start_date] %>
+      <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
       <div class="form-group">
         <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("school.all_teachers"), class: "form-control custom-select multiselect", "data-live-search": "true" %>
       </div>   

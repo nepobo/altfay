@@ -1,0 +1,45 @@
+<% content_for :page_title do %>
+  <%= [l(@date_from), l(@date_to)].join(' - ') %>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t("school.report"), dashboard_company_reports_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @tutor.full_name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% if @items.any? %>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Lesson</th>
+              <th scope="col">Group</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @items.each do |item| %>
+              <tr>
+                <th scope="row"><%= l(item.created_at, format: :long) %></th>
+                <td><%= item.meeting.name %></td>
+                <td>
+                  <% if item.meeting.access_for_groups? %>
+                    <%= item.meeting.groups.map(&:name).join(', ') %>
+                  <% else %>
+                    <%= item.meeting.participants.map(&:full_name).join(', ') %>
+                  <% end %>
+                </td>  
+              </tr>  
+            <% end %>
+          </tbody>  
+        </table>
+      </div>
+    </div>
+  </div>
+<% end %>

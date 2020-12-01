@@ -139,6 +139,8 @@ class Dashboard::MeetingsController < DashboardController
     settings = JSON.parse(@meeting[:settings])
     opts[:mute_on_start] = settings["muteOnStart"] if settings["muteOnStart"]
     
+    @meeting.add_attendee(current_user)
+    
     begin
       redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
     rescue BigBlueButton::BigBlueButtonException => exc

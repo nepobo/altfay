@@ -237,7 +237,7 @@ class Meeting < ApplicationRecord
   end  
     
   def add_attendee(user)
-    return false if user == owner
+    #return false if user == owner
     attendees.create(user_id: user.id)
   end
   
