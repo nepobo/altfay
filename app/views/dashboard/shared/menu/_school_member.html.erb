@@ -22,10 +22,6 @@
   <i data-feather="message-square"></i>
   <div><%= t("chat.chat") %></div>
 <% end %>
-<%= active_link_to dashboard_meetings_path(sidebar: true), class: "nav-link", data: {toggle: "tooltip", placement: "right", "original-title" => t("meeting.meetings")} do %>
-  <i data-feather="video"></i>
-  <div><%= t("meeting.meetings_brief") %></div>
-<% end %>
 <% if current_user.tutor? && policy(User::Homework).index? %>
   <%= active_link_to dashboard_homeworks_path, class: "nav-link" do %>
     <i data-feather="book-open"></i>
