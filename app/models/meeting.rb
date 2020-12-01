@@ -146,6 +146,7 @@ class Meeting < ApplicationRecord
       moderatorOnlyMessage: options[:moderator_message],
       muteOnStart: options[:mute_on_start] || false,
       welcome: I18n.t("meeting.wellcome_text", meeting_name: self.name),
+      autoStartRecording: owner.school_tutor?,
       "meta_#{META_LISTED}": false, #by default visible only for author and participants
     }
 

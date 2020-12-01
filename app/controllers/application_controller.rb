@@ -101,6 +101,7 @@ class ApplicationController < ActionController::Base
   end
   
   def warn_session_reset
+    Rollbar.error("InvalidAuthenticityToken")
     if request.format == "application/json"
       render json: {session_expired: true}
     elsif request.format == "text/javascript"
