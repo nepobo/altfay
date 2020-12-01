@@ -24,6 +24,7 @@ class Dashboard::Companies::ReportsController < DashboardController
     @meetings = Meeting.owned_by(@tutor)
                  .where("last_session >= ? AND last_session <= ?",
                         @date_from, @date_to)
+                 .order(:last_session)        
   end
   
   private
