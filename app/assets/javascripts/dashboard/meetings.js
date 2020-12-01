@@ -1,4 +1,10 @@
 $(document).ready(function() {
   var controller = $("body").data('controller');
-  var action = $("body").data('action');
+  var action = $("body").data('action'); 
+  
+  if (controller == "dashboard/companies/meetings" && action == "index") {
+    $("form#companyMeetingsFilter select").on("change", function() {
+      $("form#companyMeetingsFilter").submit();
+    });
+  }  
 });

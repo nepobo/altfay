@@ -8,6 +8,13 @@ class Dashboard::Companies::MeetingsController < DashboardController
   
   def index
   end
+  
+  def show
+    @date = params[:date]
+    @meeting = current_user.school_meetings.find_by_uid params[:id]
+    @recordings = @meeting.recordings
+    respond_modal_with @meeting
+  end  
          
   private
     
@@ -16,6 +23,7 @@ class Dashboard::Companies::MeetingsController < DashboardController
       authorize @company, :manage? 
       
       base_scope = current_user.school_meetings
+      base_scope = base_scope.owned_by([params[:tutor_id]]) if params[:tutor_id].present?
       start = params.fetch(:start_date, Time.zone.now).to_date
       @meetings = base_scope.flat_map{ |m| m.calendar_events(start, start + 2.weeks) }   
     end

@@ -410,6 +410,7 @@ ru:
     pupils: Ученики
     lessons: Уроки 
     teacher: Учитель
+    all_teachers: Все учителя
     no_upcoming_lessons: Нет предстоящих уроков
     upcoming_lessons: Предстоящие уроки
   mailer:

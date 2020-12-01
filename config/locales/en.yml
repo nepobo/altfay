@@ -404,6 +404,7 @@ en:
     pupils: Pupils
     lessons: Lessons
     teacher: Teacher
+    all_teachers: All teachers
     lesson_is_started: Lesson is started
     no_upcoming_lessons: There no upcoming lessons
     upcoming_lessons: Upcoming lessons
