@@ -9,7 +9,7 @@ class Company::Assignment < ApplicationRecord
                         foreign_key: :company_assignment_id,
                         dependent: :destroy
   
-  #after_create :create_tutor_group
+  after_create :create_tutor_group
   
   private 
   
