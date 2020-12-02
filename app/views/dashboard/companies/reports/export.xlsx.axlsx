@@ -1,0 +1,21 @@
+wb = xlsx_package.workbook
+
+wb.styles do |style|
+  project_heading = style.add_style(b: true, sz: 14)
+  heading = style.add_style(b: true)
+
+  wb.add_worksheet(name: truncate(@tutor.last_name, length: 15)) do |sheet|
+    sheet.add_row [t("downloaded_at"), Time.now.strftime("%b %-d, %Y")]
+    sheet.add_row [[l(@date_from), l(@date_to)].join(' - ')]
+    sheet.add_row [t('school.lesson_date'), t('school.lesson'), t('meeting.participants')], style: heading
+    @meetings.each do |meeting|
+      lesson_date = l(meeting.last_session, format: :long)
+      participants = if meeting.access_for_groups?
+        meeting.groups.map(&:name).join(', ')
+      else
+        meeting.participants.map(&:full_name).join(', ')
+      end
+      sheet.add_row [lesson_date, meeting.name, participants] 
+    end
+  end
+end

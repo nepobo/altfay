@@ -211,7 +211,7 @@ class Dashboard::MeetingsController < DashboardController
     
     def init_possible_participants
       @possible_participants = if company_admin_interface?
-        current_user.curated_company.contacts
+        current_user.company.contacts
       else 
         current_user.pupils.ordered
       end  
@@ -219,7 +219,7 @@ class Dashboard::MeetingsController < DashboardController
     
     def init_company_employees
       @employees = if company_admin_interface?
-        current_user.curated_company.users.ordered
+        current_user.company.users.ordered
       else 
         User.none
       end    

@@ -279,7 +279,9 @@ Rails.application.routes.draw do
           resources :employees, only: [:index, :show]
           resources :subjects
           resources :meetings, only: [:index, :show]
-          resources :reports, only: [:index, :create]
+          resources :reports, only: [:index, :create] do
+            post :export, on: :collection
+          end  
           resources :contacts do
             collection do 
               get :tutors

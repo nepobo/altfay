@@ -33,7 +33,7 @@
       <% interface_for_change = current_user.interface_default? ? "admin" : "default" %>
       <%= form_for current_user, url: dashboard_change_user_interface_path(current_user) do |f| %>
         <button type="submit" class="btn btn-sm">
-          <span class="d-none d-sm-block"><%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}", company_name: current_user.curated_company&.name)) %></span>
+          <span class="d-none d-sm-block"><%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}", company_name: current_user.company&.name)) %></span>
           <span class="d-visible d-sm-none"><i data-feather="toggle-right"></i></span>
         </button>
       <% end %>

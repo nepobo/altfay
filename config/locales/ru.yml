@@ -226,6 +226,7 @@ ru:
   downloaded_at: Дата выгрузки
   date_from: Дата начала периода
   date_to: Дата окончания периода
+  export_to_excel: Выгрузить в Excel
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:
@@ -411,8 +412,10 @@ ru:
     all_contacts: Все
     tutors: Учителя
     pupils: Ученики
-    lessons: Уроки 
+    lessons: Уроки
+    lesson: Урок
     teacher: Учитель
+    lesson_date: Дата урока
     all_teachers: Все учителя
     no_upcoming_lessons: Нет предстоящих уроков
     upcoming_lessons: Предстоящие уроки

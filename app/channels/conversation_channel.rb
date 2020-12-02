@@ -26,6 +26,7 @@ class ConversationChannel < ApplicationCable::Channel
       ActionCable.server.broadcast(channel,
         success: true,
         action: 'create_message',
+        author_id: current_user.id,
         message: Chat::MessageSerializer.new(message).to_json
       )
     else

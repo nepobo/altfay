@@ -44,7 +44,7 @@
     <% end %> 
   </p>
 
-  <% if meeting.description %>
+  <% if false # meeting.description %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.description") %></label>
     <p class="event-desc tx-gray-900 mg-b-40">
       <%= truncate(strip_tags(meeting.description), length: 200) %>

@@ -1,7 +1,7 @@
 class CompanyPolicy < ApplicationPolicy
   
   def manage?
-    user.curated_company == record
+    user.company == record
   end
   
   class Scope < Scope

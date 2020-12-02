@@ -49,17 +49,11 @@ class Company < ApplicationRecord
   end
   
   def tutors
-    User.joins(:roles)
-        .where("roles.resource_id = ? AND 
-                roles.resource_type = ? 
-                AND roles.name = ?", self.id, "Company", "tutor")
+    User.with_role(:tutor).where(company_id: self.id)
   end
   
   def pupils
-    User.joins(:roles)
-        .where("roles.resource_id = ? AND 
-                roles.resource_type = ? 
-                AND roles.name = ?", self.id, "Company", "pupil")
+    User.with_role(:pupil).where(company_id: self.id)
   end  
 
   private 

@@ -224,6 +224,7 @@ en:
   downloaded_at: Downloaded at
   date_from: Date from
   date_to: Date to
+  export_to_excel: Export to Excel
   cookies:
     cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
     cookie_button: I Agree
@@ -406,7 +407,9 @@ en:
     tutors: Tutors
     pupils: Pupils
     lessons: Lessons
+    lesson: Lesson
     teacher: Teacher
+    lesson_date: Lesson date
     all_teachers: All teachers
     lesson_is_started: Lesson is started
     no_upcoming_lessons: There no upcoming lessons

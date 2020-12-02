@@ -149,6 +149,8 @@ class Meeting < ApplicationRecord
       autoStartRecording: owner.school_tutor?,
       "meta_#{META_LISTED}": false, #by default visible only for author and participants
     }
+    
+    #create_options[:allowStartStopRecording] = false if owner.school_tutor?
 
     # Send the create request.
     begin
@@ -245,7 +247,7 @@ class Meeting < ApplicationRecord
     return true if user == owner
     return true if access_public?
     return true if user.company_admin? && 
-                     user.curated_company_employees.include?(owner)
+                   user.curated_company_employees.include?(owner)
     return participants.where(id: user.id).present? if access_for_pupils?
     User.members_of_groups(groups.pluck(:id)).include?(user)
   end

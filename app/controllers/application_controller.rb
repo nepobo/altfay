@@ -72,9 +72,9 @@ class ApplicationController < ActionController::Base
     return dashboard_path unless current_user
     user = current_user 
     if user.default_company_admin? && user.interface_admin? 
-      dashboard_company_subscriptions_path(user.curated_company)
+      dashboard_company_subscriptions_path(user.company)
     elsif user.school_admin? && user.interface_admin? 
-      dashboard_company_contacts_path(user.curated_company)
+      dashboard_company_contacts_path(user.company)
     elsif user.school_tutor?
       dashboard_groups_path
     elsif user.school_pupil?

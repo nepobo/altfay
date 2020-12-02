@@ -45,7 +45,9 @@ class Conversation extends Component {
     if (data.success == true) {
       const messageData = JSON.parse(data.message)
       this.refs.messagesList.addMessage(messageData)
-      if (this.refs.messageForm !== undefined) { this.refs.messageForm.reset() }
+      if (this.refs.messageForm !== undefined && data.author_id === this.props.current_user_id ) { 
+        this.refs.messageForm.reset() 
+      }
     } else {
       if ( data.author_id === this.props.current_user_id ) {
         toastrNotification({ success: false, message: data.errors })

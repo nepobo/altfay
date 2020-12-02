@@ -234,9 +234,9 @@ class User < ApplicationRecord
   end
   
   def company_meetings
-    return Meeting.none unless curated_company.present?
-    tutor_ids = curated_company.users.pluck(:id)
-    company_pupil_ids = curated_company.pupils.pluck(:id)
+    return Meeting.none unless company_admin?
+    tutor_ids = company.users.pluck(:id)
+    company_pupil_ids = company.pupils.pluck(:id)
     pupils_and_tutors = tutor_ids + company_pupil_ids
     Meeting.left_outer_joins(:meeting_participants)
      .owned_by(tutor_ids)
@@ -251,7 +251,7 @@ class User < ApplicationRecord
   
   def school_meetings
     return Meeting.none unless school_admin?
-    tutor_ids = curated_company.tutors.pluck(:id)
+    tutor_ids = company.tutors.pluck(:id)
     Meeting.left_outer_joins(:meeting_participants)
            .owned_by(tutor_ids)         
            .ordered
@@ -275,6 +275,7 @@ class User < ApplicationRecord
     company.users.with_role(:tutor)
   end  
     
+  # this is global admin role  
   def admin? 
     has_role? :admin
   end
@@ -293,28 +294,28 @@ class User < ApplicationRecord
   end
   
   def school_pupil?
-    pupil? && company&.school? && has_role?(:pupil, company) 
+    pupil? && company&.school? 
   end
   
   def school_tutor?
-    tutor? && company&.school? && has_role?(:tutor, company)  
+    tutor? && company&.school?  
   end
   
   def school_admin?
-    curated_company.present? && curated_company.school?
+    has_role?(:company_admin) && company&.school?
   end
   
   def default_company_admin?
-    curated_company.present? && curated_company.default?
+    has_role?(:company_admin) && company&.default?
   end
   
   def company_admin?
-    curated_company.present?
+    has_role?(:company_admin) && company.present?
   end
   
   def curated_company_employees
-    return User.none unless curated_company
-    curated_company.users.ordered 
+    return User.none unless company.present?
+    company.users.ordered 
   end  
   
   def name
