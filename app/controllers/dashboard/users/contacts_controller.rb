@@ -4,7 +4,7 @@ class Dashboard::Users::ContactsController < DashboardController
   respond_to :html, :json
     
   def index
-    base_scope = current_user.contacts
+    base_scope = current_user.contacts.includes(:company, :page)
     base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]  
     @contact = base_scope.first
     @grouped_contacts = base_scope.group_by { |c| c.full_name.first }

@@ -7,10 +7,13 @@ class Dashboard::Companies::Groups::MembersController < DashboardController
   #respond_to :html, :json
        
   def index
-    @members = @group.members
+    @members = @group.members.includes(user: :company)
     @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
     @members = @members.ordered
     @applicants = @group.applicants
+                        .includes(:company_group_memberships, 
+                                  :company_groups,
+                                  :company)
   end
   
   def destroy

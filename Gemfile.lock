@@ -188,6 +188,9 @@ GEM
       js_cookie_rails
       rails (>= 3.1)
     builder (3.2.3)
+    bullet (6.1.0)
+      activesupport (>= 3.0.0)
+      uniform_notifier (~> 1.11)
     byebug (11.0.1)
     capistrano (3.11.0)
       airbrussh (>= 1.0.0)
@@ -662,6 +665,7 @@ GEM
     uglifier (4.1.20)
       execjs (>= 0.3.0, < 3)
     unicode-display_width (1.6.0)
+    uniform_notifier (1.13.0)
     warden (1.2.8)
       rack (>= 2.0.6)
     web-console (3.7.0)
@@ -708,6 +712,7 @@ DEPENDENCIES
   bootstrap4-datetime-picker-rails
   browser
   browser-timezone-rails
+  bullet
   byebug
   capistrano (~> 3.11)
   capistrano-bundler

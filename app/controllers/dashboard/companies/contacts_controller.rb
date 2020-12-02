@@ -11,14 +11,14 @@ class Dashboard::Companies::ContactsController < DashboardController
   end
   
   def tutors
-    tutors = @company.tutors.ordered
+    tutors = @company.tutors.includes(:company, :page).ordered
     tutors = tutors.search_by_full_name(params[:search]) if params[:search]
     @contact = tutors.first  
     @grouped_contacts = tutors.group_by { |c| c.first_name.first } 
   end
   
   def pupils
-    pupils = @company.pupils.ordered
+    pupils = @company.pupils.includes(:company, :page).ordered
     pupils = pupils.search_by_full_name(params[:search]) if params[:search]
     @contact = pupils.first  
     @grouped_contacts = pupils.group_by { |c| c.first_name.first } 
@@ -27,9 +27,9 @@ class Dashboard::Companies::ContactsController < DashboardController
   def show
     @contact = @company.users.find_by_uid params[:id]
     base_scope = if @contact.school_pupil? 
-      @company.pupils.ordered
+      @company.pupils.includes(:company, :page).ordered
     else
-      @company.tutors.ordered
+      @company.tutors.includes(:company, :page).ordered
     end
     base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]
     @grouped_contacts = base_scope.group_by { |c| c.first_name.first }
