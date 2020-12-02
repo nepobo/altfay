@@ -36,18 +36,20 @@
               </div>
             </div>
           </div>
+          <!--
           <div class="row">
             <div class="col-md-12">
               <div class="form-group">
                 <label class="custom-control custom-checkbox">
-                  <%= check_box_tag :recurring, true, true, disabled: false, class: "custom-control-input" %>
+                  <%#= check_box_tag :recurring, false, false, disabled: false, class: "custom-control-input" %>
                   <span class="custom-control-label">
-                    <%= t("meeting.repeat_every_week") %>
+                    <%#= t("meeting.repeat_every_week") %>
                   </span>
                 </label> 
               </div> 
             </div>
           </div>
+          -->
         </div>
         <div class="modal-footer d-flex">
           <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
