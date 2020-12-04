@@ -323,15 +323,10 @@ class User < ApplicationRecord
   end
 
   def full_name
-    return reversed_full_name if school_pupil?
-    fname = [self.first_name, self.last_name].join(' ')
+    fname = [self.last_name, self.first_name].join(' ')
     return fname unless I18n.locale == :en
     I18n.transliterate(fname)
   end
-  
-  def reversed_full_name
-    [self.last_name, self.first_name].join(' ')
-  end  
   
   def change_interface
     self.interface = interface_default? ? "admin" : "default"
