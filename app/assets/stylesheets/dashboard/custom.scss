@@ -386,6 +386,11 @@ form {
   bottom: 10px;
 }
 
+.max-height300 {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

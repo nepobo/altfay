@@ -1,7 +1,7 @@
-<div class="col-xl-2 col-lg-3 col-sm-3 col-6">
+<% groups_list = member.user.company_groups.map(&:name).join(", ") %>
+<div class="col-xl-2 col-lg-3 col-sm-3 col-6" id="memberName<%= member.id %>">
   <div class="card group-member-card mb-2">
     <div class="card-body text-center">
-      <%#= check_box_tag "member_ids[]", member.id, false, class: ""  %>
       <%= link_to dashboard_company_group_member_path(company, group, member), method: :delete, class: "close" do %>
         <span aria-hidden="true">&times;</span>
       <% end %>
@@ -9,7 +9,14 @@
         <%= user_avatar(user: member.user, size: "md") %>
       </div>
       <div class="member-name">
-        <text><%= member.user.full_name %></text>
+        <text data-toggle="popover" 
+              data-placement="bottom"
+              data-container="#memberName<%= member.id %>" 
+              data-content="<%= groups_list %>"
+              style="cursor: pointer;"
+        >
+         <%= member.user.full_name %>
+        </text>
       </div>
     </div>
   </div>

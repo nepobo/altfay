@@ -59,6 +59,8 @@ $(document).ready(function() {
       controller == "dashboard/companies/groups" && action == "show" || 
       controller == "dashboard/companies/groups/members" || 
       controller == "dashboard/companies/groups/subjects" || 
+      controller == "dashboard/companies/contacts" && action == "show" ||
+      controller == "dashboard/companies/groups/meetings" && action == "index" || 
       controller == "dashboard/users/homeworks/submissions" ||
       controller == "dashboard/users/pupil_homeworks/submissions" ||
       controller == "dashboard/users/pupil_homeworks" && action == "show" ||  

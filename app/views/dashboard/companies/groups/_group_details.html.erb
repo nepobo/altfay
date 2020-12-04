@@ -19,13 +19,14 @@
   </div>
 <% end %>
 
-<% if group.assignments.any? %>
+<% assignments = group.assignments.includes(tutor: :page) %>
+<% if assignments.any? %>
   <div class="row">
     <div class="col-12 mg-t-20 mg-sm-t-30">
       <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("school.tutors") %></label>
       <p class="mg-b-0">
         <div class="row">
-          <% group.assignments.each do |assignment| %>
+          <% assignments.each do |assignment| %>
             <div class="col-lg-3 col-md-4 col-sm-4 col-6">
               <div class="card group-member-card mb-2">
                 <div class="card-body text-center">

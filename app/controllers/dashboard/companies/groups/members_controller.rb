@@ -4,17 +4,26 @@ class Dashboard::Companies::Groups::MembersController < DashboardController
   before_action :find_group
   before_action :find_member, only: :destroy
   
-  #respond_to :html, :json
+  respond_to :html, :json
        
   def index
-    @members = @group.members.includes(user: :company)
+    @members = @group.members
+                     .includes(:group, user: [:company, 
+                                              :company_group_memberships, 
+                                              :company_groups])
     @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
     @members = @members.ordered
-    @applicants = @group.applicants
-                        .includes(:company_group_memberships, 
-                                  :company_groups,
-                                  :company)
   end
+  
+  def get_applicants
+    @applicants = @company.pupils
+                          .includes(:company_group_memberships, 
+                                    :company_groups,
+                                    :company)
+                          .ordered
+    @group_users = @group.users.includes(:company)                                
+    respond_modal_with @applicants                              
+  end  
   
   def destroy
     @member.destroy

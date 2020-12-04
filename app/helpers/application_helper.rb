@@ -78,4 +78,8 @@ module ApplicationHelper
     return dashboard_video_path(video) if video.user_id == user.id
     dashboard_pupil_video_path(video)
   end
+  
+  def button_loader
+    "<div class='spinner-border spinner-border-sm' role='status'/>".html_safe
+  end  
 end

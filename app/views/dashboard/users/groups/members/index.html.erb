@@ -42,7 +42,7 @@
             <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
           </button>
           <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
-            <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#addMembersModal"} do %>
+            <%= link_to get_applicants_dashboard_group_members_path(@group), class: "dropdown-item", data: { modal: true } do %>
               <%= t("group_member.add_from_contacts") %>
             <% end %>
             <% if policy(User::Group::Member).invite? %>
@@ -74,7 +74,6 @@
 <% end %>
 
 <% content_for :modals do %>
-  <%= render "add_members_modal" %>
   <%= render "import_members_modal" %>
   <%= render "invite_by_phone_modal" %>
 <% end %>  

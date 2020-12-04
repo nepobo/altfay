@@ -202,6 +202,7 @@ Rails.application.routes.draw do
                 post :bulk_destroy
                 match :import, via: [:get, :post]
                 get :export
+                get :get_applicants
               end  
             end
             resources :files, only: :index do 
@@ -286,7 +287,8 @@ Rails.application.routes.draw do
             collection do 
               get :tutors
               get :pupils
-            end   
+            end
+            get :show_pupil, on: :member   
             scope module: 'contacts' do 
               resources :subjects
               resources :assignments
@@ -298,6 +300,7 @@ Rails.application.routes.draw do
                 collection do 
                   post :bulk_create
                   post :bulk_destroy
+                  get  :get_applicants
                 end  
               end
               resources :subjects

@@ -131,7 +131,7 @@ class User < ApplicationRecord
 
   accepts_nested_attributes_for :profile, allow_destroy: false
 
-  scope :ordered, -> { order(:first_name, :last_name) }
+  scope :ordered, -> { order(:last_name, :first_name) }
   scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
   scope :exclude_user, -> (user) { where.not(id: user&.id) }  
                                

@@ -38,7 +38,10 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
     </div>
     <div class="d-flex">
-      <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: {toggle: "modal", target: "#addMembersModal"} do %>
+      <%= link_to get_applicants_dashboard_company_group_members_path(@company, @group), 
+          class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", 
+          data: { modal: true } do 
+      %>
         <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group_member.add_members") %></span>
       <% end %>
     </div>
@@ -47,11 +50,3 @@
     <%= render "list", members: @members, group: @group, company: @company %>
   </div>
 <% end %>
-
-<% content_for :right_sidebar do %>
-  <%#= render "actions", group: @group %>
-<% end %>
-
-<% content_for :modals do %>
-  <%= render "add_members_modal" %>
-<% end %>  

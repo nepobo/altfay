@@ -1,0 +1,35 @@
+<%= content_for :title, t("group_member.add_members") %>
+
+<%= form_tag bulk_create_dashboard_group_members_path(@group) do %>
+  <div class="card-body add-group-content-modal">
+    <div class="row">
+      <div class="col-md-12">
+        <input type="text" name="search" value="" class="form-control" placeholder="<%= t('search') %>"/>
+      </div>  
+    </div>
+    <br>
+    <div class="row max-height300">
+      <div class="col-md-12">
+        <ul>
+          <% @applicants.each do |applicant| %>
+            <li>
+              <label class="custom-control custom-checkbox">
+                <% is_added = @group_users.include?(applicant) %>
+                <%= check_box_tag "user_ids[]", applicant.id, is_added, class: "custom-control-input", id: "user_ids_#{applicant.id}", disabled: is_added %>
+                <span class="custom-control-label">
+                  <text><%= applicant.full_name %> (<%= applicant.company_groups.map(&:name).join(', ') %>)</text>
+                </span>
+              </label>               
+            </li>
+          <% end %>
+        </ul> 
+      </div>  
+    </div>   
+  </div>
+  <div class="card-footer">
+    <div class="d-flex">
+      <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+      <button type="submit" data-disable-with="<%= button_loader %>" class="btn btn-primary ml-auto"><%= t("add") %></button>
+    </div>
+  </div>
+<% end %>
