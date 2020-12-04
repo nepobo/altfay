@@ -456,7 +456,7 @@ class User < ApplicationRecord
   
   def has_subscription_for?(user:)
     pupil_subscriptions.exists?(user_id: user.id) ||
-    tutor_subscriptions.exists?(user_id: user.id)
+    tutor_subscriptions.exists?(tutor_id: user.id)
   end  
 
   def approve_invitation(invitation)

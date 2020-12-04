@@ -17,7 +17,11 @@
                 <% is_added = @group_users.include?(applicant) %>
                 <%= check_box_tag "user_ids[]", applicant.id, is_added, class: "custom-control-input", id: "user_ids_#{applicant.id}", disabled: is_added %>
                 <span class="custom-control-label">
-                  <text><%= applicant.full_name %> (<%= applicant.company_groups.map(&:name).join(', ') %>)</text>
+                  <% if current_user.school_tutor? %>
+                    <text><%= applicant.full_name %> <small>(<%= applicant.company_groups.map(&:name).join(', ') %>)</small></text>
+                  <% else %>
+                    <text><%= applicant.full_name %> <%= "( #{applicant.phone_e164} )" unless (applicant.tutor? || applicant.phone_e164.blank?) %></text>
+                  <% end %>
                 </span>
               </label>               
             </li>
