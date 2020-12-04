@@ -1,0 +1,29 @@
+<div class="modal-dialog modal-dialog-centered" role="document">
+  <div class="modal-content text-center">
+    <div class="modal-body">
+      <div class="card-body p-6">
+        <div class="card-title">
+          <h3><%= t("contact.delete_contact_modal.confirm", name: contact.full_name) %></h3>
+        </div>
+
+        <button type="button" class="btn btn-pill btn-info my-1 btn-del-room" data-dismiss="modal">
+          <%= t("contact.delete_contact_modal.keep") %>
+        </button>
+
+        <%= button_to dashboard_contact_path(contact), method: :delete, id: "delete-confirm", class: "btn btn-pill btn-danger my-1 btn-del-room" do %>
+          <%= t("contact.delete_contact_modal.delete", name: contact.full_name) %>
+        <% end %>
+
+      </div>
+      <div class="card-footer">
+        <p>
+          <% if current_user.tutor? && current_user.has_subscriber?(contact) %>
+            <%= t("contact.delete_contact_modal.warning_tutor").html_safe %>
+          <% else %>
+            <%= t("contact.delete_contact_modal.warning_pupil").html_safe %>
+          <% end %>  
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

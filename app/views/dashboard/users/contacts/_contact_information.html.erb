@@ -15,13 +15,12 @@
         <i data-feather="users"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group.manage_groups") %></span>
       <% end %>
     <% end %>
-    <%= link_to dashboard_contact_path(contact), 
-        method: :delete, 
-        data: { confirm: t("contact.destroy_confirm_text", name: contact.full_name) }, 
+    <%= link_to "", 
+        data: {toggle: "modal", target: "#deleteContactModal"},
         class: "btn btn-sm btn-white d-flex mg-l-5 align-items-center" do 
     %>
       <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
-    <% end if policy(User).delete_from_contacts? %>
+    <% end if policy(User).delete_from_contacts? && current_user.has_subscription_for?(user: contact) %>
   </div>
 </div>
 
@@ -69,7 +68,7 @@
         <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("personal_page.description.title") %></label>
         <p class="mg-b-0"><%= raw contact.page.short_description  %></p>
         <p class="mg-b-0 mg-t-10"><%= raw contact.page.description  %></p>
-      </div><!-- col -->
+      </div>
     <% end %>  
   <% end %>
-</div><!-- row -->
+</div>

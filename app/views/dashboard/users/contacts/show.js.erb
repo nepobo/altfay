@@ -1,5 +1,6 @@
 <% if @contact %>
   $("#contentBody").html("<%= j render(partial: 'contact_information', locals: {contact: @contact}) %>");
+  $("#deleteContactModal").html("<%= j render(partial: 'delete_contact_modal', locals: {contact: @contact}) %>");
   
   $('.contact-list .media').removeClass('active');
   $("*[data-contactid='<%= @contact.id %>']").addClass('active');

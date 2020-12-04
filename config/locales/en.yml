@@ -1165,6 +1165,12 @@ en:
     contact_information: Contact Information 
     search_contacts: Search contacts
     destroy_confirm_text: Are you sure you want to delete %{name}?
+    delete_contact_modal:
+      confirm: Are you sure you want to delete %{name} from your contacts list?
+      delete: I'm sure, delete this contact.
+      keep: Actually, I'll keep this.
+      warning_tutor: This decision is final. User will be <b>removed</b> from all your groups and he'll <b>loose</b> an access to all your files he has access to.
+      warning_pupil: This decision is final. You will be removed from all groups and you'll loose an access to all files of this tutor.
   subscription:
     title: Subscribers
     menu_title: Subscriptions

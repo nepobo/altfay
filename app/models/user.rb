@@ -458,6 +458,11 @@ class User < ApplicationRecord
     return false unless user.present?
     pupil_subscriptions.find_by_user_id(user.id).present?
   end
+  
+  def has_subscription_for?(user:)
+    pupil_subscriptions.exists?(user_id: user.id) ||
+    tutor_subscriptions.exists?(user_id: user.id)
+  end  
 
   def approve_invitation(invitation)
     return unless invitation
