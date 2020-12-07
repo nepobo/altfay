@@ -85,6 +85,6 @@
 <% content_for :modals do %>
   <%= render "invite_modal" %>
   <div class="modal fade" id="deleteContactModal" tabindex="-1" role="dialog">
-    <%= render "delete_contact_modal", contact: @contact %>
+    <%= render "delete_contact_modal", contact: @contact if @contact.present? %>
   </div>
 <% end %> 
