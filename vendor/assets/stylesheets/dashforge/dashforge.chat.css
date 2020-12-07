@@ -108,65 +108,34 @@
       border-right: 1px solid rgba(72, 94, 144, 0.16); } }
 
 .chat-sidebar-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55px;
   border-bottom: 1px solid rgba(72, 94, 144, 0.16);
-  height: 60px; }
-  .chat-sidebar-header .dropdown-link {
-    height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px; }
+  .chat-sidebar-header .search-form {
+    flex: 1;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 20px;
-    padding-right: 15px;
-    position: relative;
-    z-index: 5; }
-    .chat-sidebar-header .dropdown-link > span {
-      color: #8392a5; }
-      .chat-sidebar-header .dropdown-link > span svg {
-        width: 18px;
-        height: 18px; }
-    .chat-sidebar-header .dropdown-link:hover > span, .chat-sidebar-header .dropdown-link:focus > span {
+    align-items: center; }
+    .chat-sidebar-header .search-form .form-control {
+      border-width: 0;
+      background-color: transparent;
+      font-size: inherit;
+      padding: 0;
       color: #1b2e4b; }
-  .chat-sidebar-header .dropdown-menu {
-    box-shadow: none;
-    width: 100%;
-    max-width: 255px;
-    border-width: 0 0 1px 1px;
-    border-color: rgba(72, 94, 144, 0.16);
-    padding: 10px;
-    margin: 60px -5px 0 -1px;
-    border-radius: 0;
-    transform: none !important; }
-    @media (min-width: 480px) {
-      .chat-sidebar-header .dropdown-menu {
-        border-width: 0 0 1px;
-        width: 100%;
-        max-width: none;
-        margin: 60px 0 0; } }
-    .chat-sidebar-header .dropdown-menu::before {
-      content: '';
-      position: absolute;
-      top: -10px;
-      right: 15px;
-      border-bottom: 10px solid rgba(192, 204, 218, 0.53);
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent; }
-    .chat-sidebar-header .dropdown-menu::after {
-      content: '';
-      position: absolute;
-      top: -8.5px;
-      right: 16px;
-      border-bottom: 9px solid #fff;
-      border-left: 9px solid transparent;
-      border-right: 9px solid transparent; }
-  .chat-sidebar-header .dropdown-divider {
-    margin: 5px 10px; }
-  .chat-sidebar-header .dropdown-item {
-    display: flex;
-    align-items: center;
-    padding: 4px 10px; }
-    .chat-sidebar-header .dropdown-item svg {
-      width: 16px;
-      margin-right: 10px; }
+
+.chat-sidebar-header .feather-search {
+    color: #8392a5;
+    align-self: center;
+    width: 18px;
+    stroke-width: 2.8px;
+    margin-right: 10px;
+    margin-top: -2px;
+}
 
 .chat-menu {
   padding: 5px 6px;

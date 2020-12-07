@@ -43,7 +43,11 @@ module Chat
       conversation_ids = Chat::ConversationParticipant.where(user_id: user.id)
                                                       .pluck(:chat_conversation_id)
       Chat::Conversation.where(id: conversation_ids) 
-    end  
+    end
+    
+    def self.with_name(search:, user:)
+      select { |conv| conv.name_for(user).downcase.include?(search.downcase) }
+    end    
     
     def candidates
       return User.none unless admin.present?

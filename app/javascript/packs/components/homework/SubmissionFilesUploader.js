@@ -125,6 +125,7 @@ class SubmissionFilesUploader extends React.Component {
           proudlyDisplayPoweredByUppy={false}
           showLinkToFileUploadResult={false}
           showRemoveButtonAfterComplete={true}
+          doneButtonHandler={this.handleClose}
         />
       </div>
     );

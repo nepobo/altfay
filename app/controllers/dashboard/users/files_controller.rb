@@ -5,7 +5,7 @@ class Dashboard::Users::FilesController < DashboardController
   
   def index
     authorize User::File, :index?
-    base_scope = current_user.files.includes(:owner)
+    base_scope = current_user.files.includes(:content)
     base_folders_scope = current_user.file_folders
     search = params[:search]
     if search && !search.empty?

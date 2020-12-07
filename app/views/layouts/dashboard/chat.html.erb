@@ -47,27 +47,32 @@
       <div class="chat-sidebar">
 
         <div class="chat-sidebar-header">
-          <a href="#" data-toggle="dropdown" class="dropdown-link">
-            <div class="d-flex align-items-center">
-              <div class="mr-2">
-                <%= user_avatar(user: current_user, size: "sm") %>
-              </div>
-              <span class="tx-color-01 tx-semibold"><%= current_user.name %></span>
-            </div>
-            <span><i data-feather="chevron-down"></i></span>
-          </a>
-          <% if policy(Chat::Conversation).create? %>
-            <div class="dropdown-menu dropdown-menu-right">
+          <i data-feather="search"></i>
+          <div class="search-form" data-target="search" data-url="<%= search_dashboard_conversations_path %>">
+            <input type="search" class="form-control" placeholder="<%= t("search") %>">
+          </div>
+          <div class="dropdown dropdown-icon mg-l-10">
+            <button class="btn btn-xs btn-icon btn-primary" data-toggle="dropdown" aria-expanded="false">
+              <i data-feather="plus"></i>
+            </button>
+            <div class="dropdown-menu tx-13" style="">
               <%= link_to new_dashboard_conversation_path, class: "dropdown-item", data: { modal: true } do %>
                 <i data-feather="plus-square"></i> <%= t("chat.conversation.create_conversation") %>
+              <% end if policy(Chat::Conversation).create? %>
+              <%= link_to select_contact_dashboard_conversations_path, class: "dropdown-item", data: { modal: true } do %>
+                <i data-feather="message-square"></i> <%= t("chat.conversation.write_message") %>
               <% end %>
-            </div><!-- dropdown-menu -->
-          <% end %>  
-        </div><!-- chat-sidebar-header -->
+            </div>
+          </div>
+        </div>
 
         <!-- start sidebar body -->
         <div class="chat-sidebar-body">
-          <%= render "channel_list" %>
+          <div class="flex-fill pd-y-20 pd-x-10">
+            <nav id="allChannels" data-content="searchable" class="nav flex-column nav-chat mg-b-20">
+              <%= render "channel_list", conversations: @conversations, conversation: @conversation %>
+            </nav>
+          </div>    
         </div><!-- chat-sidebar-body -->
 
       </div><!-- chat-sidebar -->

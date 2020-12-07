@@ -2,13 +2,19 @@ class Dashboard::Users::ConversationsController < DashboardController
   layout "dashboard/chat"
 
   before_action :find_conversation, only: [:edit, :update, :destroy, :show]
-  before_action :init_conversations, only: [:index, :show, :destroy]
+  before_action :init_conversations, only: [:index, :show, :destroy, :search]
   
   respond_to :html, :json, :xlsx
     
   def index
     redirect_to dashboard_conversation_path(default_conversation, sidebar: params[:sidebar]) if default_conversation.present? 
   end
+  
+  def search
+    @conversations = @conversations
+                     .with_name(search: params[:search],
+                                user: current_user) if params[:search].present?
+  end  
   
   def new
     @conversation = Chat::Conversation.new
@@ -58,7 +64,7 @@ class Dashboard::Users::ConversationsController < DashboardController
   end
   
   def select_contact
-    @contacts = current_user.contacts
+    @contacts = current_user.contacts.exclude_user(current_user)
     respond_modal_with @contacts
   end
   
@@ -83,17 +89,15 @@ class Dashboard::Users::ConversationsController < DashboardController
   end
     
   def init_conversations
-    conversations = Chat::Conversation.available_for(current_user)
-    @group_conversations = conversations.mode_group
-                                        .includes(:messages)  
-                                        .ordered
-    @direct_conversations = conversations.mode_direct
-                                         .joins(:messages)
-                                         .distinct
-                                         .ordered
+    @conversations = Chat::Conversation.available_for(current_user)
+                                       .includes(:messages)
+                                       .ordered
   end
   
   def default_conversation
-    @group_conversations.first || @direct_conversations.first
+    @conversations.joins(:messages)
+                  .distinct
+                  .ordered
+                  .first
   end    
 end

@@ -56,7 +56,9 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   private
   
     def find_homework
-      @homeworks = current_user.homeworks.ordered
+      @homeworks = current_user.homeworks
+                               .includes(:homework_groups, :groups)
+                               .ordered
       @homework = @homeworks.find params[:homework_id]
     end  
     

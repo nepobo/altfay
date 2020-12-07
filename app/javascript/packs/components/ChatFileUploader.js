@@ -95,6 +95,7 @@ class ChatFileUploader extends React.Component {
           proudlyDisplayPoweredByUppy={false}
           showLinkToFileUploadResult={false}
           showRemoveButtonAfterComplete={false}
+          doneButtonHandler={this.props.handleFileUploaderClose}
         />
       </div>
     );
