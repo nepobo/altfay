@@ -391,6 +391,13 @@ form {
   overflow-y: auto;
 }
 
+.svg14 {
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

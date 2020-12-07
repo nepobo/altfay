@@ -922,7 +922,9 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить решение?
     comment: Комментарий
     add_comment: Добавить комментарий
+    edit_tutor_comment: Изменить комментарий
     add_description: Добавить описание
+    edit_description: Изменить описание
     description: Описание
     groups: Группы
     added_at: Добавлено %{date}

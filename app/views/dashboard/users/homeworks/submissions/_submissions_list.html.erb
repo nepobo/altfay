@@ -21,7 +21,7 @@
             <p class="card-text">
               <div>
                 <a class="card-link" data-toggle="collapse" href="#submissionFiles<%= submission.id %>" aria-expanded="false" aria-controls="submissionFiles<%= submission.id %>">
-                  <%= t("file.files") %>
+                  <%= t("file.files") %> <span class="svg14"><i data-feather="arrow-down"></i></span>
                 </a>
               </div>
               <div class="collapse" id="submissionFiles<%= submission.id %>">
@@ -34,18 +34,17 @@
               </div>
             </p>
           <% end %>
-          <p class="card-text">
-            <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true} do %>
-              <%= submission.comment.present? ? t("submission.tutor_comment") : t("submission.add_comment") %>
-            <% end %>
-          </p>
           <% if submission.active? %>
-            <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm btn-white" do %>
-              <i data-feather="check"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.accept") %></span>
+            <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-block mb-1 btn-white" do %>
+              <i data-feather="check"></i> <%= t("submission.accept") %>
             <% end %>
-            <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm btn-white" do %>
-              <i data-feather="x-circle"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("submission.reject") %></span>
+            <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm  btn-xs btn-block btn-white" do %>
+              <i data-feather="x-circle"></i> <%= t("submission.reject") %>
             <% end %>
+          <% else %>
+            <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "btn btn-sm  btn-xs btn-block btn-white", data: {modal: true} do %>
+              <i data-feather="edit"></i> <%= submission.comment.present? ? t("submission.edit_tutor_comment") : t("submission.add_comment") %>  
+            <% end %>  
           <% end %>  
         </div>
       </div>

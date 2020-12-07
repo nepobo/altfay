@@ -925,7 +925,9 @@ en:
     reject: Reject
     comment: Comment
     add_comment: Add comment
+    edit_tutor_comment: Edit comment
     add_description: Add description
+    edit_description: Edit description
     all: All
     active: Active
     accepted: Accepted
