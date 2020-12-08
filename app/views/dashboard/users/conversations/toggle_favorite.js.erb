@@ -1,0 +1,7 @@
+$("#favoriteLink a").tooltip('dispose');
+
+$("#favoriteLink").html("<%= j render(partial: 'favorite_link', locals: {conversation: @conversation}) %>");
+
+$("#favoriteLink a").tooltip({});
+
+$("#allChannels").html("<%= j render(partial: 'channel_list', locals: {conversations: @conversations, conversation: @conversation}) %>");

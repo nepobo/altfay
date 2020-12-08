@@ -33,21 +33,23 @@ module Chat
     
     validates :name, presence: true
     
-    scope :ordered, -> { includes(:messages)
-                         .order("chat_messages.created_at DESC,
-                                 chat_conversations.name") }
+    #scope :ordered, -> { includes(:messages)
+    #                     .order("chat_messages.created_at DESC,
+    #                             chat_conversations.name") }
         
     def self.available_for(user)
-      #return user.conversations if user.tutor?
       return none unless user
-      conversation_ids = Chat::ConversationParticipant.where(user_id: user.id)
-                                                      .pluck(:chat_conversation_id)
-      Chat::Conversation.where(id: conversation_ids) 
+      joins(:conversation_participants)
+      .includes(:conversation_participants, :messages)
+      .where(chat_conversation_participants: { user_id: user.id })
+      .order('chat_conversation_participants.favorite DESC,
+              chat_messages.created_at DESC,
+              chat_conversations.name')
     end
     
     def self.with_name(search:, user:)
       select { |conv| conv.name_for(user).downcase.include?(search.downcase) }
-    end    
+    end
     
     def candidates
       return User.none unless admin.present?
@@ -105,6 +107,10 @@ module Chat
                       user_id: user.id,
                       time_zone: user.time_zone,
                       access_mode: Meeting.access_modes[:public]})                    
-    end 
+    end
+    
+    def favorited_by?(user)
+      conversation_participants.where(user_id: user.id).first&.favorite
+    end  
   end
 end

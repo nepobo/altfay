@@ -388,6 +388,9 @@ ru:
         choose_files: Выберите файлы  
         choose_existing_files: Выбрать существующие
         upload_new_files: Загрузить файлы
+        add_to_favorites: Добавить в избранные
+        remove_from_favorites: Удалить из избранных
+        user_details: Информация о собеседнике
     file:
       storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
       add_files: Добавить файлы
@@ -1077,6 +1080,8 @@ ru:
       select_contact: Выберите контакт
       unable_to_create_message: Невозможно создать сообщение
       default_support_convo_message: Здравствуйте! Опишите вашу проблему как можно подробнее, пожалуйста.
+      remove_from_favorites: Удалить из избранных
+      add_to_favorites: Добавить в избранные
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления

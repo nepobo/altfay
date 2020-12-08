@@ -165,7 +165,8 @@ Rails.application.routes.draw do
             post :create_direct_conversation
             post :create_support_conversation
             get :search
-          end   
+          end
+          put :toggle_favorite, on: :member
           scope module: 'conversations' do 
             resources :participants, only: :destroy do 
               collection do 

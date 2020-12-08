@@ -6,5 +6,12 @@ class Chat::ConversationSerializer < ActiveModel::Serializer
   
   def participants_size
     object.all_participants.size
-  end  
+  end
+  
+  attributes :favorited_by
+  def favorited_by
+    object.conversation_participants
+          .where(favorite: true)
+          .map(&:user_id)
+  end
 end

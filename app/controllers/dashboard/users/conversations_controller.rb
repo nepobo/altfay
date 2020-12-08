@@ -1,7 +1,11 @@
 class Dashboard::Users::ConversationsController < DashboardController
   layout "dashboard/chat"
 
-  before_action :find_conversation, only: [:edit, :update, :destroy, :show]
+  before_action :find_conversation, only: [:edit, 
+                                           :update, 
+                                           :destroy, 
+                                           :show,
+                                           :toggle_favorite]
   before_action :init_conversations, only: [:index, :show, :destroy, :search]
   
   respond_to :html, :json, :xlsx
@@ -77,6 +81,14 @@ class Dashboard::Users::ConversationsController < DashboardController
     redirect_to dashboard_conversation_path(@conversation)
   end
   
+  def toggle_favorite
+    participant = @conversation.conversation_participants
+                               .where(user_id: current_user.id)
+                               .first                           
+    participant.update_attributes(favorite: !participant.favorite)
+    init_conversations
+  end  
+  
   private 
 
   def conversation_params
@@ -90,14 +102,13 @@ class Dashboard::Users::ConversationsController < DashboardController
     
   def init_conversations
     @conversations = Chat::Conversation.available_for(current_user)
-                                       .includes(:messages)
-                                       .ordered
   end
   
   def default_conversation
-    @conversations.joins(:messages)
-                  .distinct
-                  .ordered
-                  .first
+    @conversations.first
+                  #.joins(:messages)
+                  #.distinct
+                  #.ordered
+                  #.first
   end    
 end

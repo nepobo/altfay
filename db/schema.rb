@@ -1,4 +1,4 @@
-# This file is auto-generated from the current state of the database. Instead
+ # This file is auto-generated from the current state of the database. Instead
 # of editing this file, please use the migrations feature of Active Record to
 # incrementally modify your database, and then regenerate this schema definition.
 #
@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201201084211) do
+ActiveRecord::Schema.define(version: 20201208061531) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -48,6 +48,7 @@ ActiveRecord::Schema.define(version: 20201201084211) do
     t.boolean "online", default: false
     t.integer "unread_messages_size", default: 0
     t.datetime "last_visited_at"
+    t.boolean "favorite", default: false
     t.index ["chat_conversation_id"], name: "index_chat_conversation_participants_on_chat_conversation_id"
     t.index ["user_id", "chat_conversation_id"], name: "index_conversation_participants_on_user_id_and_conversation_id", unique: true
     t.index ["user_id"], name: "index_chat_conversation_participants_on_user_id"

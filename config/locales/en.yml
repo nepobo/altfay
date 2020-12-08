@@ -382,6 +382,9 @@ en:
         choose_files: Choose files 
         choose_existing_files: Choose existing files
         upload_new_files: Upload new files
+        add_to_favorites: Add to favorites
+        remove_from_favorites: Remove from favorites
+        user_details: User details
     file:
       storage_limit_is_exceeded: You don't have free space in your files storage
       add_files: Add files
@@ -1070,6 +1073,8 @@ en:
       select_contact: Select contact
       unable_to_create_message: Unable to create message
       default_support_convo_message: Hello! How we can help you? Describe your problem in details please 
+      add_to_favorites: Add to favorites
+      remove_from_favorites: Remove from favorites
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications

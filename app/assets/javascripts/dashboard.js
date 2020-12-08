@@ -53,7 +53,8 @@ $(function() {
                   var video = $(this).find('video')[0];
                   if ( video ) {
                     video.pause()
-                  }
+                  };
+                  $('.modal-backdrop').remove();
                 }) 
               }
     ).done(function() {
