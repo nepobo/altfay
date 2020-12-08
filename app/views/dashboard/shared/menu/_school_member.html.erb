@@ -41,3 +41,7 @@
   <i data-feather="help-circle"></i>
   <div><%= t("support") %></div>
 <% end unless current_user.admin? %>
+<%= active_link_to dashboard_instructions_path, class: "nav-link support-menu-link" do %>
+  <i data-feather="help-circle"></i>
+  <div><%= t("support") %></div>
+<% end if current_user.admin? %>

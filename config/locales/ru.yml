@@ -54,7 +54,12 @@ ru:
         name: Имя
         description: Описание
       subject:
-        title: Название        
+        title: Название
+      instruction:
+        title: Заголовок
+        body: Текст
+        video_uid: Ссылка на видео
+        role_ids: Роли  
     label:
       document:
         title: Название
@@ -111,7 +116,12 @@ ru:
         name: Имя
         description: Описание
       subject:
-        title: Название         
+        title: Название
+      instruction:
+        title: Заголовок
+        body: Текст
+        video_uid: Ссылка на видео
+        role_ids: Роли           
   activemodel:
     attributes:
       registration:
@@ -186,7 +196,12 @@ ru:
         name: Название
       file:
         name: Имя
-        description: Описание        
+        description: Описание
+      instruction:
+        title: Заголовок
+        body: Текст
+        video_uid: Ссылка на видео
+        role_ids: Роли           
   views:
     pagination:
       first: "&laquo; First"
@@ -1210,6 +1225,14 @@ ru:
     become_tutor: Стать тренером
     create_success_message: Заявка успешно отправлена, в ближайшее время мы с вами свяжемся
     email_subject: Новая заявка на роль тренера
+  instruction:
+    new: Новая инструкция
+    there_are_no_instructions: Инструкции не найдены
+    contact_support: Написать в тех. поддержку
+    created: Инструкция была успешно создана
+    not_created: Ошибка при создании инструкции
+    updated: Инструкция была успешно изменена
+    not_updated: Ошибка при изменении инструкции
   invitation:
     invitation: Приглашение
     created_at: Дата

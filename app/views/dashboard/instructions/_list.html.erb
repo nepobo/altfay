@@ -1,0 +1,14 @@
+<% instructions.each do |instruction| %>
+  <% container_class = (current_instruction.present? && current_instruction == instruction) ? "media active" : "media" %>
+  <div class="<%= container_class %>" data-instructionid="<%= instruction.id %>">
+    <div class="media-body mg-l-10">
+      <h6 class="tx-13 mg-b-3">
+        <%= link_to instruction.title, dashboard_instruction_path(instruction), remote: true %>
+      </h6>
+      <% if policy(Instruction).create? %>
+        <span class="tx-12"><%= instruction.roles.map(&:name).join(', ') %></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+

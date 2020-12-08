@@ -52,7 +52,12 @@ en:
         name: Name
         description: Description
       subject:
-        title: Title    
+        title: Title
+      instruction:
+        title: Title
+        body: Body
+        video_uid: Link
+        role_ids: Roles     
     label:
       document:
         title: Title
@@ -109,7 +114,12 @@ en:
         name: Name
         description: Description
       subject:
-        title: Title     
+        title: Title
+      instruction:
+        title: Title
+        body: Body
+        video_uid: Link
+        role_ids: Roles      
   activemodel:
     attributes:
       registration:
@@ -184,7 +194,12 @@ en:
         name: Name
       file:
         name: Name
-        description: Description    
+        description: Description
+      instruction:
+        title: Title
+        body: Body
+        video_uid: Link
+        role_ids: Roles      
   views:
     pagination:
       first: "&laquo; First"
@@ -1204,6 +1219,14 @@ en:
     become_tutor: Become a trainer
     create_success_message: You application has been successfully sent, we'll respond shortly
     email_subject: New trainer application
+  instruction:
+    new: New instruction
+    there_are_no_instructions: There are no instructions
+    contact_support: Contact support
+    created: Instruction has been successfully created
+    not_created: Unable to create instruction
+    updated: Instruction has been successfully updated
+    not_updated: Unable to update instruction
   invitation:
     invitation: Invitation
     created_at: Date

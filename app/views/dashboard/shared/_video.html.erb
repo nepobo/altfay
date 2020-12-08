@@ -4,7 +4,7 @@
   <h3><%= I18n.t("video.video_transcoding_in_progress") %></h3>
 <% else %>
   <div class="video-js-responsive-container vjs-hd">
-    <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{"controls": true, "preload": "auto"}'>
+    <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{ "controls": true, "preload": "auto", "playbackRates": [0.5, 1, 1.5, 2] }'>
       <% if Rails.env.development? %>
         <source src="<%= url %>" type="video/mp4">
       <% else %>
