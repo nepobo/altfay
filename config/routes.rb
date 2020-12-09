@@ -96,7 +96,6 @@ Rails.application.routes.draw do
         get '/school_schedule', to: 'schedule_items#school_schedule', 
                                 as: :school_schedule
         
-        resources :instructions
         resources :documents, only: [:index, :edit, :update]
         resources :videos, only: [:index, :show, :edit, :update] do 
           resources :time_stamps
@@ -320,6 +319,8 @@ Rails.application.routes.draw do
           post :refuse
         end  
       end
+      
+      resources :instructions
       
       resources :potential_tutors, only: :create
       
