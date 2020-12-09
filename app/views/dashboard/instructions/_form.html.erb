@@ -16,7 +16,7 @@
         <div class="col-md-12">
           <div class="form-group">
             <%= f.label :role_ids, class: "form-label" %>
-            <%= f.select :role_ids, options_for_select(Role.all.collect {|r| [ r.name, r.id ] }, @instruction.role_ids), {include_blank: false}, {class: "form-control multiselect", multiple: "multiple"} %>
+            <%= f.select :role_ids, options_for_select(Role.ordered.collect {|r| [ r.name, r.id ] }, @instruction.role_ids), {include_blank: false}, {class: "form-control multiselect", multiple: "multiple"} %>
           </div>
         </div>
       </div>

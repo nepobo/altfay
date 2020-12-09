@@ -1155,6 +1155,7 @@ en:
     employee_information: Employee information
     there_are_no_employees: There are no employees in company
   role:
+    all_roles: All roles
     school_pupil: Pupil
     school_tutor: Teacher  
   tutor:
@@ -1227,6 +1228,7 @@ en:
     not_created: Unable to create instruction
     updated: Instruction has been successfully updated
     not_updated: Unable to update instruction
+    have_questions: Still have questions?
   invitation:
     invitation: Invitation
     created_at: Date

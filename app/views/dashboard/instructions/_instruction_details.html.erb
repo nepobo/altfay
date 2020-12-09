@@ -11,6 +11,14 @@
     <%= link_to dashboard_instruction_path(instruction), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
       <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
     <% end if policy(Instruction).destroy? %>
+    <% unless policy(Instruction).edit? %>
+      <div>
+        <%= t('instruction.have_questions') %>
+        <%= link_to create_support_conversation_dashboard_conversations_path, method: :post, class: "ml-1" do %>
+          <%= t("instruction.contact_support") %>
+        <% end %>
+      </div>
+    <% end %>
   </div>
 </div>
 
@@ -20,7 +28,8 @@
   </div>
 </div>
 
-<% if video.present? %>
+
+<% if (video = User::Video.where(file_uid: instruction.video_uid).first).present? %>
   <div class="row">
     <div class="col-md-12">
       <%= render "dashboard/shared/video", video: video, url: video.url %>

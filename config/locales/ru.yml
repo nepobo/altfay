@@ -1161,6 +1161,7 @@ ru:
     employee_information: Информация о сотруднике
     there_are_no_employees: В компании ещё нет сотрудников
   role:
+    all_roles: Все роли
     school_pupil: Ученик
     school_tutor: Учитель   
   tutor:
@@ -1233,6 +1234,7 @@ ru:
     not_created: Ошибка при создании инструкции
     updated: Инструкция была успешно изменена
     not_updated: Ошибка при изменении инструкции
+    have_questions: Остались вопросы?
   invitation:
     invitation: Приглашение
     created_at: Дата

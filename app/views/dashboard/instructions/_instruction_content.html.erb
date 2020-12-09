@@ -9,13 +9,18 @@
 <% end %>
 
 <% content_for :left_sidebar do %>
-  <% if instructions.any? %>
-    <% render "list", instructions: instructions, current_instruction: instruction %>
-  <% else %>
-    <div class="d-lg-none">
-      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("instruction.there_are_no_instructions") %></label>
+  <% if policy(Instruction).create? %>
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <%= form_tag dashboard_instructions_path, method: :get do %>
+          <%= select_tag("role_id", options_for_select(Role.ordered.collect { |r| [r.name, r.id] }, @role_id), {class: "form-control", include_blank: false, prompt: t("role.all_roles")}) %>
+        <% end %>
+      </div>
     </div>
   <% end %>  
+  <div id="instructionsList">
+    <%= render "list", instructions: instructions, current_instruction: instruction %>
+  </div>  
 <% end %>  
 
 <% content_for :content_header do %>
@@ -23,7 +28,7 @@
 
 <% content_for :content_body do %>
   <% if instruction.present? %>
-    <%= render "instruction_details", instruction: instruction, video: @video %>
+    <%= render "instruction_details", instruction: instruction %>
   <% else %>
     <div class="row">
       <div class="col-md-12 text-center">

@@ -5,9 +5,8 @@ class Dashboard::InstructionsController < DashboardController
   respond_to :html, :json, :xlsx
   
   def index
-    @instructions = @instructions.with_name(params[:search]) if params.key?(:search)
+    @instructions = @instructions.with_title(params[:search]) if params.key?(:search)
     @instruction = @instructions.first
-    @video = User::Video.where(file_uid: @instruction.video_uid).first
   end
   
   def new
@@ -22,7 +21,6 @@ class Dashboard::InstructionsController < DashboardController
   end
   
   def show
-    @video = User::Video.where(file_uid: @instruction.video_uid).first
     respond_to do |format|
       format.html { redirect_to dashboard_instructions_path }
       format.js
@@ -60,7 +58,17 @@ class Dashboard::InstructionsController < DashboardController
   private
     
     def find_instructions
-      @instructions = Instruction.all.ordered 
+      base_scope = Instruction.includes(:roles)
+      @instructions = if current_user.admin? 
+        @role_id = params[:role_id]
+        if @role_id.present? 
+          base_scope.with_roles(role_ids: [@role_id]).ordered
+        else
+          base_scope.ordered
+        end    
+      else
+         base_scope.with_roles(role_ids: current_user.role_ids).ordered
+      end    
     end  
   
     def find_instruction

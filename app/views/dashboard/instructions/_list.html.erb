@@ -1,14 +1,20 @@
-<% instructions.each do |instruction| %>
-  <% container_class = (current_instruction.present? && current_instruction == instruction) ? "media active" : "media" %>
-  <div class="<%= container_class %>" data-instructionid="<%= instruction.id %>">
-    <div class="media-body mg-l-10">
-      <h6 class="tx-13 mg-b-3">
-        <%= link_to instruction.title, dashboard_instruction_path(instruction), remote: true %>
-      </h6>
-      <% if policy(Instruction).create? %>
-        <span class="tx-12"><%= instruction.roles.map(&:name).join(', ') %></span>
-      <% end %>
+<% if instructions.any? %>
+  <% instructions.each do |instruction| %>
+    <% container_class = (current_instruction && current_instruction == instruction) ? "media active" : "media" %>
+    <div class="<%= container_class %>" data-instructionid="<%= instruction.id %>">
+      <div class="media-body mg-l-10">
+        <h6 class="tx-13 mg-b-3">
+          <%= link_to instruction.title, dashboard_instruction_path(instruction), remote: true %>
+        </h6>
+        <% if policy(Instruction).create? %>
+          <span class="tx-12"><%= instruction.roles.map(&:name).join(', ') %></span>
+        <% end %>
+      </div>
     </div>
+  <% end %>
+<% else %>
+  <div>
+    <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("instruction.there_are_no_instructions") %></label>
   </div>
 <% end %>
 

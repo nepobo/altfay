@@ -12,4 +12,5 @@ class Role < ApplicationRecord
   scopify
   
   scope :basic, -> { where(resource_type: nil) }
+  scope :ordered, -> { order(:name) }
 end
