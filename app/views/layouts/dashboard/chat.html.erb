@@ -17,6 +17,7 @@
       <% end %>
       window.current_user_id = <%= current_user.id %>
       window.current_user_tutor = <%= current_user.tutor? %>
+      window.disable_upload_chat_files = <%= current_user.school_pupil? && current_user.company.disable_sending_files_in_chat_for_pupils %>
       window.locale = "<%= I18n.locale %>"
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
       window.base_url = "<%= app_config.base_url %>"

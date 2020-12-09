@@ -1,4 +1,6 @@
 class Company < ApplicationRecord
+  include Bitfields
+  
   resourcify
   
   enum company_type: [ :default, :school ]
@@ -24,6 +26,13 @@ class Company < ApplicationRecord
   validates :name, presence: true
   
   accepts_nested_attributes_for :page, allow_destroy: false
+  
+  bitfield :global_config,
+    1 => :disable_sending_files_in_chat_for_pupils
+    
+  bitfield :bbb_config,
+    1 => :record_all_meetings,
+    2 => :allow_listen_only_mode
   
   alias company_subjects subjects
   

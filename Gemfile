@@ -138,6 +138,8 @@ gem 'phonelib'
 #authorization
 gem "pundit"
 
+gem 'bitfields'
+
 #gem 'shrine', '~> 2.9'
 #gem 'shrine-tus', '~> 1.2'
 

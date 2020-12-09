@@ -87,11 +87,11 @@ class SchoolRegistration
   
   def assign_user_role
     if self.company_role == 'tutor'
-      @user.add_role(:tutor) && @user.add_role(:tutor, @company)
+      @user.add_role(:tutor) && @user.add_role(:school_tutor)
       @user.create_personal_page 
       @user.create_tutor_profile
     else 
-      @user.add_role(:pupil) && @user.add_role(:pupil, @company)
+      @user.add_role(:pupil) && @user.add_role(:school_pupil)
     end    
   end
   

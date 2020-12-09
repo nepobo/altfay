@@ -146,12 +146,10 @@ class Meeting < ApplicationRecord
       moderatorOnlyMessage: options[:moderator_message],
       muteOnStart: options[:mute_on_start] || false,
       welcome: I18n.t("meeting.wellcome_text", meeting_name: self.name),
-      autoStartRecording: owner.school_tutor?,
+      autoStartRecording: owner.school_tutor? && owner.company&.record_all_meetings,
       "meta_#{META_LISTED}": false, #by default visible only for author and participants
     }
     
-    #create_options[:allowStartStopRecording] = false if owner.school_tutor?
-
     # Send the create request.
     begin
       meeting = bbb.create_meeting(name, bbb_id, create_options)
@@ -192,6 +190,9 @@ class Meeting < ApplicationRecord
     join_opts = {}
     join_opts[:userID] = uid if uid
     join_opts[:joinViaHtml5] = true
+    if owner.school_tutor?
+      join_opts["userdata-bbb_listen_only_mode"] = owner.company.allow_listen_only_mode 
+    end                                             
 
     bbb.join_meeting_url(bbb_id, name, password, join_opts)
   end
