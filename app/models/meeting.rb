@@ -63,13 +63,18 @@ class Meeting < ApplicationRecord
   scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
   scope :ordered_by_last_session, -> { order(last_session: :desc) }
   scope :with_name, 
-        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") } 
+        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }       
   
   alias_method :meeting_attendees, :attendees
   
   def self.started
     started_today.ordered_by_last_session.take(3).select { |m| m.running? }
   end
+  
+  def self.for_groups(group_ids)
+    joins(:meeting_groups)
+    .where(meeting_groups: { user_group_id: group_ids })
+  end  
   
   def to_param
     uid

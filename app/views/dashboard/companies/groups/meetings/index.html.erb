@@ -1,4 +1,11 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %>  
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
+<% end %>
+
+<% content_for :body_class, "app-calendar no-right-sidebar" %>
+
+<% content_for :content_body_class, "calendar-content-body" %>
 
 <% content_for :left_sidebar_header do %>
   <i data-feather="search"></i>
@@ -28,12 +35,26 @@
 <% end %>
 
 <% content_for :content_body do %>
-  <div id="timetable" data-group="<%= @group.id %>" data-company="<%= @company.id %>">
-    <%= render "timetable", group: @group, meetings: @meetings %>
+  <%= week_calendar events: @meetings do |day, events| %>
+    <div><%= l(day, format: :short) %></div>
+    <% events = events.sort_by{ |e| e.start_time } %>
+    <% events.each do |event| %>
+      <%= link_to dashboard_company_meeting_path(@company, event, date: event.start_time.to_date), data: { modal: true }, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
+        <div class="fc-content">
+          <span class="fc-time"><%= event_time(event) %></span> 
+          <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+  <!--
+  <div id="timetable" data-group="<%#= @group.id %>" data-company="<%#= @company.id %>">
+    <%#= render "timetable", group: @group, meetings: @meetings %>
   </div>
+  -->
 <% end %>
 
-<% content_for :modals do %>
-  <%= render "meeting_options", company: @company, group: @group, tutors: @tutors, subjects: @subjects %>
-<% end %>
+<%# content_for :modals do %>
+  <%#= render "meeting_options", company: @company, group: @group, tutors: @tutors, subjects: @subjects %>
+<%# end %>
 
