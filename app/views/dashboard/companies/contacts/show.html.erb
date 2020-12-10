@@ -9,8 +9,6 @@
 
 <% content_for :left_sidebar do %>
   <% if @grouped_contacts.any? %>
-    <label id="contact-current" class="contact-list-divider"></label>
-    <%= render "contact", contact: @contact %>
     <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
   <% else %>
     <div class="d-lg-none">

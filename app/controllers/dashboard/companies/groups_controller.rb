@@ -6,7 +6,8 @@ class Dashboard::Companies::GroupsController < DashboardController
   
   def index
     @groups = @groups.with_name(params[:search]) if params.key?(:search)
-    @group = @groups.first
+    #don't want to show wrong group as active so for a search action there is no need to find current group
+    @group = @groups.first unless request.xhr?
   end
   
   def new

@@ -1,1 +1,4 @@
 $("#leftSidebar").html("<%= j render(partial: 'list', locals: {groups: @groups}) %>");
+
+var elemTop = $('.media').first().position().top;
+$('.contact-sidebar-body').animate({scrollTop: elemTop});

@@ -6,7 +6,7 @@ class Dashboard::Users::GroupsController < DashboardController
   
   def index
     @groups = @groups.with_name(params[:search]) if params.key?(:search)
-    @group = @groups.first
+    @group = @groups.first unless request.xhr?
   end
   
   def new
