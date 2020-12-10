@@ -14,7 +14,7 @@ $(document).ready(function() {
   };
   
   if (controller == "dashboard/users/conversations" && action == "show") {
-    var elemTop = $('.nav-link.active').position().top;
+    var elemTop = $('#allChannels .nav-link.active').position().top;
 	  $('.chat-sidebar-body').animate({scrollTop: elemTop});
   };
     

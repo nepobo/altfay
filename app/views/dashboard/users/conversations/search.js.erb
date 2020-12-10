@@ -1,4 +1,4 @@
 $("#allChannels").html("<%= j render(partial: 'channel_list', locals: {conversations: @conversations, conversation: @conversation}) %>");
 
-var elemTop = $('.nav-link').first().position().top;
+var elemTop = $('#allChannels .nav-link').first().position().top;
 $('.chat-sidebar-body').animate({scrollTop: elemTop});
