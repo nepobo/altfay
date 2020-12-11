@@ -415,6 +415,15 @@ form {
   width: 40px !important;
 }
 
+.react-checkbox-tree label {
+  @media (max-width: 400px) {
+    white-space: nowrap;
+    max-width: 250px;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+  }  
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
