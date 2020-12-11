@@ -24,6 +24,9 @@ class Conversation extends Component {
         case 'create_message':
           _this.addNewMessage(data)
           break
+        case 'delete_message':
+          _this.deleteMessage(data)
+          break  
         }
         console.log("received, channel:" + _this.channelName, data)
       }
@@ -53,6 +56,10 @@ class Conversation extends Component {
         toastrNotification({ success: false, message: data.errors })
       }
     }
+  }
+  
+  deleteMessage(data) {
+    this.refs.messagesList.deleteMessageFromList(data.message_id)
   }
   
   onSearchChange = (evt) => {

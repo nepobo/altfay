@@ -5,6 +5,25 @@ import { Waypoint } from 'react-waypoint'
 import { Element, Events, animateScroll as scroll, scroller } from 'react-scroll'
 import debounce from 'lodash/debounce'
 
+import Dropdown from 'react-bootstrap/Dropdown'
+import DropdownToggle from 'react-bootstrap/DropdownToggle'
+import DropdownItem from 'react-bootstrap/DropdownItem'
+import DropdownMenu from 'react-bootstrap/DropdownMenu'
+
+const CustomToggle = React.forwardRef(({ children, onClick }, ref) => (
+  <a
+    href=""
+    ref={ref} 
+    style={{color: "#001737"}}
+    onClick={(e) => {
+      e.preventDefault();
+      onClick(e);
+    }}
+  >
+    {children}
+  </a>
+))
+
 class ConversationMessages extends Component {  
   
   state = {
@@ -53,17 +72,7 @@ class ConversationMessages extends Component {
       })
     }
   }
-  
-  //scrollToBottom = () => {
-  //  console.log('scroll', this.state)
-  //  scroller.scrollTo('convoBottomSide', {
-  //    duration: 500,
-  //    delay: 10,
-  //    smooth: true,
-  //    containerId: 'chat'
-  //  })
-  //}
-  
+    
   scrollToBottom = () => {
     this.convoBottomSide.scrollIntoView({ behavior: "smooth" });
   }
@@ -73,6 +82,16 @@ class ConversationMessages extends Component {
     if ( newMessage.user.id === this.props.current_user_id ) {
       this.scrollToBottom()
     }
+  }
+  
+  deleteMessageFromList(messageId) {
+    const newMessages = this.state.messages.filter(m => m.id !== messageId);
+    this.setState({ messages: newMessages });
+  }
+  
+  deleteMessage(ev, message) {
+    if ( ev ) { ev.preventDefault() }
+    this.props.subscription.perform('delete_conversation_message', { message_id: message.id });
   }
   
   loadMoreMessages() {
@@ -143,7 +162,22 @@ class ConversationMessages extends Component {
                   </div>
                 }
                 <div className="media-body">
-                  <h6>{ message.user.school_member ? message.user.full_name : message.user.first_name } <small>{ message.created_date }</small></h6>
+                  <h6>
+                    { message.user.school_member ? message.user.full_name : message.user.first_name } <small>{ message.created_date }</small>
+                    { message.user.id == this.props.current_user_id &&
+                      <Dropdown className="d-inline ml-1">
+                        <Dropdown.Toggle as={CustomToggle}>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </Dropdown.Toggle>
+
+                        <Dropdown.Menu>
+                          <Dropdown.Item eventKey="1" onClick={(event) => this.deleteMessage(event, message)}>
+                            {window.t('delete')}
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                    }  
+                  </h6>
                   <div dangerouslySetInnerHTML={{__html: message.body}} />
                   { message.attachments.map(attachment => (
                     <div className={"mb-3 " + (attachment.is_video ? "video-attachment" : "document-attachment") } key={ "attachment" + attachment.id } >

@@ -38,4 +38,15 @@ class ConversationChannel < ApplicationCable::Channel
       )   
     end
   end
+  
+  def delete_conversation_message(data)
+    conversation.reload
+    message = conversation.messages.find data['message_id']
+    message.destroy
+    
+    ActionCable.server.broadcast(@channel,
+      action: 'delete_message',
+      message_id: message.id
+    )  
+  end  
 end

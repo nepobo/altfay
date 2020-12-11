@@ -141,7 +141,6 @@ class ConversationMessageForm extends Component {
   renderEmojiPicker = () => {
     const footer = document.getElementById('chatFooter')
     const pickerBottom = footer ? footer.getBoundingClientRect().height : 60
-    console.log(footer && footer.getBoundingClientRect())
     return (
       <div className="conv-chat-emoji-picker d-none d-sm-flex">
         <ClickOutsideTracker handleClickOutside={this.closeEmojiPicker}>
