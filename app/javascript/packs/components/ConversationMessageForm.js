@@ -10,6 +10,11 @@ import mediumEditor from 'medium-editor/dist/js/medium-editor'
 import 'medium-editor/dist/css/medium-editor.min.css'
 import 'medium-editor/dist/css/themes/default.min.css'
 
+import ClickOutsideTracker from '../helpers/ClickOutsideTracker'
+
+import 'emoji-mart/css/emoji-mart.css'
+import { Picker } from 'emoji-mart'
+
 const CustomToggle = React.forwardRef(({ children, onClick }, ref) => (
   <a
     href=""
@@ -30,7 +35,8 @@ class ConversationMessageForm extends Component {
     minTextLength: 0,
     editor: Object,
     editableContent: null,
-    fileUploaderIsOpen: false
+    fileUploaderIsOpen: false,
+    showEmojiPicker: false
   }
   
   componentDidMount = () => {
@@ -78,10 +84,32 @@ class ConversationMessageForm extends Component {
     return this.state.editor.setContent('', 0);
   }
   
+  addEmoji = (emoji, event) => {
+    if (!emoji) return false;
+    //const imageHtml = `<img class='emojione' alt='${emoji.colons}' title='${emoji.colons}' src='https://cdn.jsdelivr.net/emojione/assets/4.0/png/32/${emoji.unified.split('-')[0]}.png'>`
+    const imageHtml = emoji.native
+    if (this.state.selectionRange) {
+      mediumEditor.selection.selectRange(document, this.state.selectionRange)
+    } else {
+      this.state.editor.selectElement(document.getElementById("conversation-text-editor"));
+      mediumEditor.selection.clearSelection(document, false)
+    }
+    this.state.editor.pasteHTML(imageHtml, { cleanAttrs: [] });
+  }
+
+  toggleEmojiPicker = (event) => {
+    event.preventDefault()
+    this.focus()
+    this.setState({ showEmojiPicker: !this.state.showEmojiPicker })
+  }
+
+  closeEmojiPicker = () => {
+    this.setState({ showEmojiPicker: false });
+  }
+  
   //loadContent = (content) => {
   //  this.setState({ editableContent: content })
   //}
-  
   
   focus() {
     const element = document.getElementById('conversation-text-editor');
@@ -103,23 +131,44 @@ class ConversationMessageForm extends Component {
   }
   
   openFilesUploader = () => {
-    console.log("opened")
     this.setState({ fileUploaderIsOpen: true })
   }
   
   closeFilesUploader = () => {
-    console.log("closed")
     this.setState({ fileUploaderIsOpen: false })
+  }
+  
+  renderEmojiPicker = () => {
+    const footer = document.getElementById('chatFooter')
+    const pickerBottom = footer ? footer.getBoundingClientRect().height : 60
+    console.log(footer && footer.getBoundingClientRect())
+    return (
+      <div className="conv-chat-emoji-picker d-none d-sm-flex">
+        <ClickOutsideTracker handleClickOutside={this.closeEmojiPicker}>
+            <Picker
+              native={true}
+              onClick={this.addEmoji}
+              style={{ position: 'absolute', bottom: pickerBottom + 'px', zIndex: "1", display: this.state.showEmojiPicker ? "block" : "none" }}
+            />
+        </ClickOutsideTracker>
+        <a href="" onClick={(event) => this.toggleEmojiPicker(event)} >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-smile"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+        </a>
+      </div>
+    )
   }
 
   render() {
-    
+        
     return (
-      <>
+      <div className="chat-content-footer" id="chatFooter">
+        
+        { this.renderEmojiPicker() }
+        
         { !window.disable_upload_chat_files && 
         <Dropdown className="d-flex">
           <Dropdown.Toggle as={CustomToggle} id="dropdown-custom-components">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-paperclip"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
           </Dropdown.Toggle>
 
           <Dropdown.Menu>
@@ -134,7 +183,7 @@ class ConversationMessageForm extends Component {
           </Dropdown.Menu>
         </Dropdown>
        } 
-        
+         
         <div
           id="conversation-text-editor"
           className="conversation-text-editor form-control align-self-center bd-0"
@@ -157,7 +206,7 @@ class ConversationMessageForm extends Component {
             conversation={this.props.conversation}
           />
         }  
-      </>
+      </div>
     )
   }
   

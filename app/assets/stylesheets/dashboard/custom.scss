@@ -398,6 +398,23 @@ form {
   }
 }
 
+.chat-content-footer .conv-chat-emoji-picker {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  a {
+    color: #8392a5;
+    &:hover {
+      color: #1b2e4b;
+    }
+  }  
+}
+
+.chat-content-footer .chat-plus {
+  width: 40px !important;
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
