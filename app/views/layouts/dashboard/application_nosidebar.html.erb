@@ -5,13 +5,10 @@
     <%= render "dashboard/shared/head" %>
     <%= stylesheet_link_tag 'dashboard', media: 'all'  %>
     <%= stylesheet_link_tag 'dashforge/dashforge.contacts', media: 'all'  %>
-    <%#= stylesheet_packs_with_chunks_tag 'uploader_container', 'files_tree_container' %>
     <%= yield :stylesheets %>
     <%= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'dashboard' , 'defer': true %>
-    <%#= javascript_include_tag 'dashforge/dashforge.contacts' , 'defer': true %>
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
-    <%#= javascript_packs_with_chunks_tag 'uploader_container' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
@@ -41,13 +38,14 @@
       
       <div class="contact-content" style="overflow-y: auto;">
         <% if content_for(:page_title) || content_for(:page_actions) %> 
-          <div class="content content-fixed bd-b">
+          <div class="content content-fixed bd-b <%= yield :page_header_class %>">
             <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
               <div class="d-sm-flex align-items-center justify-content-between">
                 <div>
                   <%#= render "dashboard/shared/breadcrumbs" %>
                   <%= yield :breadcrumbs %>
                   <h4 class="mg-b-0"><%= yield :page_title %></h4>
+                  <%= yield :after_page_title %>
                 </div>
                 <div class="search-form mg-t-20 mg-sm-t-0">
                   <%= yield :page_actions %>
@@ -60,6 +58,7 @@
                 -->
               </div>
             </div>
+            <%= yield :after_page_header %>
           </div>
         <% end %>  
 

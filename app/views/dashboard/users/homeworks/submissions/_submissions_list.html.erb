@@ -1,53 +1,32 @@
 <div class="row">
-  <% submissions.each do |submission| %>
-    <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
-    <div class="col-md-4 mb-3 <%= submission_card_border_class(submission) %>">
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex align-items-center justify-content-between mb-1" > 
-            <%= user_avatar(user: submission.user, size: "sm") %>
-            <div class="text-right">
-              <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
-              <small class="text-muted"><%= t("submission.added_at", date: submission.created_at.strftime("%d.%m.%Y %H:%M")) %></small>
+  <div class="col-md-8 offset-md-2">
+    <div class="accordion" id="accordionSubmissions">
+      <% submissions.group_by(&:user).each do |user, submissions| %>
+        <div class="card">
+          <div class="card-header d-flex" id="user<%= user.id %>">
+            <div class="mt-2">
+              <%= user_avatar(user: user, size: "sm") %>
+            </div>
+            <h4 class="mb-0">
+              <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapse<%= user.id %>" aria-expanded="true" aria-controls="collapse<%= user.id %>">
+                <%= user.full_name %>
+              </button>
+            </h4>
+            <div class="ml-auto mt-2">
+              <span class="badge float-right <%= homework_status_badge_class(homework, user) %>"><%= t("homework.status.#{homework.status_for(user)}") %></span>
             </div>
           </div>
-          <div><%= submission.user.full_name %></div>
-          <% if submission.description.present? %>
-            <p class="card-text mt-1">
-              <%= link_to t("submission.description"), dashboard_homework_submission_path(homework, submission), class: "card-link", data: {modal: true}  %>
-            </p>  
-          <% end %>
-          <% if submission.attachments.any? || submission.submission_attachments.any? %>
-            <p class="card-text">
-              <div>
-                <a class="card-link" data-toggle="collapse" href="#submissionFiles<%= submission.id %>" aria-expanded="false" aria-controls="submissionFiles<%= submission.id %>">
-                  <%= t("file.files") %> <span class="svg14"><i data-feather="arrow-down"></i></span>
-                </a>
-              </div>
-              <div class="collapse" id="submissionFiles<%= submission.id %>">
-                <% submission.attachments.each do |attachment| %>
-                  <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
-                <% end %>
-                <% submission.submission_attachments.each do |attachment| %>
-                  <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
-                <% end %>
-              </div>
-            </p>
-          <% end %>
-          <% if submission.active? %>
-            <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-block mb-1 btn-white" do %>
-              <i data-feather="check"></i> <%= t("submission.accept") %>
-            <% end %>
-            <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-sm  btn-xs btn-block btn-white" do %>
-              <i data-feather="x-circle"></i> <%= t("submission.reject") %>
-            <% end %>
-          <% else %>
-            <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "btn btn-sm  btn-xs btn-block btn-white", data: {modal: true} do %>
-              <i data-feather="edit"></i> <%= submission.comment.present? ? t("submission.edit_tutor_comment") : t("submission.add_comment") %>  
-            <% end %>  
-          <% end %>  
+
+          <div id="collapse<%= user.id %>" class="collapse" aria-labelledby="user<%= user.id %>" data-parent="#accordionSubmissions">
+            <div class="card-body">
+               <% submissions.each do |submission| %>
+                 <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
+                 <%= render "submission", submission: submission, homework: homework %>
+               <% end %>
+            </div>
+          </div>
         </div>
-      </div>
+      <% end %>
     </div>
-  <% end %>
+  </div>
 </div>

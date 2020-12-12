@@ -9,6 +9,8 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
                                          :show_tutor_comment,
                                          :open_comment_modal,
                                          :update_comment]
+                                         
+  layout 'dashboard/application_nosidebar'
     
   respond_to :html, :json
   
@@ -56,10 +58,7 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   private
   
     def find_homework
-      @homeworks = current_user.homeworks
-                               .includes(:homework_groups, :groups)
-                               .ordered
-      @homework = @homeworks.find params[:homework_id]
+      @homework = current_user.homeworks.find params[:homework_id]
     end  
     
     def find_submissions

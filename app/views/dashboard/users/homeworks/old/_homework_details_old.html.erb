@@ -1,0 +1,48 @@
+<div class="d-flex align-items-center justify-content-between mg-b-25">
+  <div>
+    <h6 class="mg-b-0"><%= homework.title %></h6>
+    <small>
+      <%= t("homework.added", date: homework_created_date(homework)) %>
+    </small>
+  </div>
+  <div class="d-flex">
+    <%= link_to edit_dashboard_homework_path(homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+      <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("edit") %></span>
+    <% end %>
+    <div id="homeworkFilesTreeBtn"></div>
+    <%= link_to dashboard_homework_path(homework), method: :delete, data: { confirm: t("homework.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
+      <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
+    <% end %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 col-sm">
+    <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.groups") %></label>
+    <p class="mg-b-0"><%= homework_groups(homework) %></p>
+  </div>
+</div>
+
+<% if homework.description.present? %>
+  <div class="row mt-3">
+    <div class="col-sm mg-sm-t-0">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.description") %></label>
+      <div class="card">
+        <div class="card-body">
+          <%= raw homework.description %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>  
+
+<% if homework.attachments.any? %>
+  <div class="row mt-3">
+    <div class="col-sm mg-sm-t-0">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.attachments") %></label>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <%= render "attachments", homework: homework, attachments: homework.attachments %>
+  </div>
+<% end %>

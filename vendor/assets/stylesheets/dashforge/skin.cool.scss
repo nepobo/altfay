@@ -1,5 +1,12 @@
 body {
-  background-color: rgba(26, 108, 225, 0.03); }
+  background-color: rgba(26, 108, 225, 0.03); 
+  &.page-profile {
+    background-color: #fff;
+    .contact-wrapper {
+      background-color: #fff;
+    }
+  }
+}
 
 .navbar-header {
   border-bottom-color: #e5eefc;

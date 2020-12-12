@@ -1,24 +1,25 @@
 class Dashboard::Users::HomeworksController < DashboardController
   before_action :find_homeworks
   before_action :find_homework, only: [:show, :edit, :update, :destroy]
+  
+  layout "dashboard/application_nosidebar"
     
   respond_to :html, :json
   
   def index
     authorize User::Homework, :index?
-    @homeworks = @homeworks.for_group(params[:group_id]) if params[:group_id].present?
+    @group_id = params[:group_id]
+    @homeworks = @homeworks.for_group(params[:group_id]) if @group_id.present?
     @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
-    @homework = @homeworks.first
+    @homeworks = @homeworks.page(params[:page]).per(8)
   end
   
   def new
     @homework = current_user.homeworks.new
     authorize @homework
-    respond_modal_with @homework
   end
   
   def edit
-    respond_modal_with @homework
   end
   
   def show
@@ -30,20 +31,22 @@ class Dashboard::Users::HomeworksController < DashboardController
     
     if @homework.save
       flash[:success] = I18n.t("homework.create_homework_success")
+      redirect_to dashboard_homework_path(@homework)
     else
       flash.now[:alert] = I18n.t("homework.create_homework_error")
+      render :new
     end
-    respond_modal_with @homework, location: dashboard_homework_path(@homework)
   end
   
   def update
     authorize @homework
     if @homework.update_attributes(homework_params)
       flash[:success] = I18n.t("homework.update_homework_success")
+      redirect_to dashboard_homework_path(@homework)
     else
       flash.now[:alert] = I18n.t("homework.update_homework_error")
+      render :edit
     end
-    respond_modal_with @homework, location: dashboard_homework_path(@homework)
   end  
   
   def destroy

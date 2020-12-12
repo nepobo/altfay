@@ -1,5 +1,22 @@
-<%= content_for :title, t("homework.new_homework_title") %>
+<%= content_for :page_title, t('homework.new_homework_title') %>
 
-<%= content_for :modal_size, "modal-xl" %>
+<%= content_for :page_actions do %>
+  <%= link_to :back, class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+    <i data-feather="corner-down-left"></i> <%= t('back') %>
+  <% end %> 
+<% end %>
 
-<%= render 'form', homework: @homework %>
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_homeworks_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('homework.new_homework_title') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <%= render "form", homework: @homework %>
+  </div>
+</div>

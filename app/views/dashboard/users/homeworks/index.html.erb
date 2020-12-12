@@ -1,4 +1,10 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %> 
+<%= content_for :page_title, t('homework.homeworks') %>
+
+<%= content_for :page_actions do %>
+  <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+    <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
+  <% end %> 
+<% end %>
 
 <% content_for :javascripts do %>
   <%= javascript_packs_with_chunks_tag 'homework_files_container' %>
@@ -12,4 +18,31 @@
   <%= stylesheet_packs_with_chunks_tag 'homework_files_container' %>
 <% end %>
 
-<%= render "homework_content", homework: @homework, homeworks: @homeworks %>
+<% if @homeworks.any? %>
+  <div class="row mb-3">
+    <div class="col-md-8 offset-md-2">
+      <%= form_tag dashboard_homeworks_path, method: :get do %>
+        <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group_id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
+      <% end %>
+    </div>
+  </div>
+  <div class="row" id="homeworkList">
+    <%= render "list", homeworks: @homeworks %>
+  </div>
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="d-flex justify-content-center">
+        <%= paginate @homeworks %>
+      </div>
+    </div>  
+  </div> 
+<% else %>
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <h2 class="mt-5"><%= t("homework.there_are_no_homeworks") %></h2>
+      <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-primary" do %>
+        <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
+      <% end %> 
+    </div>
+  </div>
+<% end %>

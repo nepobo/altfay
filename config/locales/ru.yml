@@ -39,7 +39,7 @@ ru:
         description: Описание
       homework:
         title: Заголовок
-        description: Описание
+        description: Инструкции
       submission:
         comment: Комментарий
         description: Описание
@@ -103,7 +103,7 @@ ru:
         description: Описание
       homework:
         title: Заголовок
-        description: Описание
+        description: Инструкции
       submission:
         comment: Комментарий
         description: Описание
@@ -185,7 +185,7 @@ ru:
         description: Описание
       homework:
         title: Заголовок
-        description: Описание
+        description: Инструкции
       submission:
         comment: Комментарий
         description: Описание
@@ -912,7 +912,7 @@ ru:
     destroy_confirm_text: Вы действительно хотите удалить задание?
     details: Детали
     name: Заголовок
-    description: Описание
+    description: Инструкции
     files: Материалы
     groups: Группы
     all_groups: Все группы
