@@ -6,7 +6,10 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
   respond_to :html, :json
   
   def index
-    @subjects = @homeworks.map(&:subject).uniq
+    @subjects = @homeworks.map(&:subject)
+                          .uniq
+                          .strip
+                          .sort { |s| s.title }
     @homeworks = @homeworks.ordered.page(params[:page]).per(8)
   end
   
@@ -31,20 +34,8 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
   private
     
     def find_homeworks
-      #@status = session[:homeworks_status] 
-      
       @homeworks = User::Homework.assigned_to(current_user)
                                  .includes(:subject)
                                  .distinct
-      
-      #@base_scope = if (@status == 'accepted')
-      #  @base_scope.accepted_for_pupil(pupil: current_user)
-      #elsif @status == 'not_accepted'
-      #  @base_scope.not_accepted_for_pupil(pupil: current_user)
-      #else
-      #  @base_scope
-      #end
-      #@homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
-      #@homeworks = @homeworks.ordered
     end  
 end
