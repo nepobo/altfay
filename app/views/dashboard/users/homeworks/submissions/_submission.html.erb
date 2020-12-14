@@ -1,43 +1,41 @@
-<div class="col-md-12 mb-3 <%= submission_card_border_class(submission) %>">
-  <div class="card">
-    <div class="card-body">
-      <div class="d-flex align-items-center justify-content-between mb-1" > 
-        <small class="text-muted"><%= t("submission.added_at", date: submission.created_at.strftime("%d.%m.%Y %H:%M")) %></small>
-        <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
-      </div>
-      <% if submission.description.present? %>
-        <p class="card-text mt-1">
-          <%= raw submission.description %>
-        </p>  
+<div class="timeline-time">
+  <%= submission.created_at.strftime("%d.%m.%Y %H:%M") %>
+</div>
+<div class="timeline-body">
+  <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
+  <% if submission.description.present? %>
+    <p>
+      <%= raw submission.description %>
+    </p>  
+  <% end %>
+  <% if submission.attachments.any? || submission.submission_attachments.any? %>
+    <p class="mt-2">
+      <% submission.attachments.each do |attachment| %>
+        <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
       <% end %>
-      <% if submission.attachments.any? || submission.submission_attachments.any? %>
-        <p class="card-text">
-          <% submission.attachments.each do |attachment| %>
-            <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
-          <% end %>
-          <% submission.submission_attachments.each do |attachment| %>
-            <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
-          <% end %>
-        </p>
+      <% submission.submission_attachments.each do |attachment| %>
+        <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
       <% end %>
-      <% if submission.comment.present? %>
-        <p class="card-text">
-          <div><%= t('submission.comment') %>:</div>
-          <div><%= submission.comment %></div>
-        </p>
+    </p>
+  <% end %>
+  <% if submission.comment.present? %>
+    <p>
+      <div><strong><%= t('submission.comment') %>:</strong></div>
+      <div><%= submission.comment %></div>
+    </p>
+  <% end %>
+  <nav class="nav nav-row mg-t-15">
+    <% if submission.active? %>
+      <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-white" do %>
+        <i data-feather="check"></i> <%= t("submission.accept") %>
       <% end %>
-      <% if submission.active? %>
-        <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-white" do %>
-          <i data-feather="check"></i> <%= t("submission.accept") %>
-        <% end %>
-        <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-white" do %>
-          <i data-feather="x-circle"></i> <%= t("submission.reject") %>
-        <% end %>
-      <% else %>
-        <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
-          <i data-feather="edit"></i> <%= submission.comment.present? ? t("submission.edit_tutor_comment") : t("submission.add_comment") %>  
-        <% end %>  
+      <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-white ml-2" do %>
+        <i data-feather="x-circle"></i> <%= t("submission.reject") %>
+      <% end %>
+    <% else %>
+      <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
+        <i data-feather="edit"></i> <%= submission.comment.present? ? t("submission.edit_tutor_comment") : t("submission.add_comment") %>  
       <% end %>  
-    </div>
-  </div>
+    <% end %>
+  </nav>
 </div>

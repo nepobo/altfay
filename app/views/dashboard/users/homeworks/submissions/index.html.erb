@@ -4,6 +4,10 @@
   <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
 <% end %>
 
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.profile', media: 'all'  %>
+<% end %>
+
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
@@ -18,14 +22,14 @@
 
 <% content_for :after_page_header do %>
   <div class="row">
-    <div class="col-md-12">
+    <div class="col-md-12 mg-t-10">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
         <li class="nav-item">
           <%= active_link_to t('homework.details'), dashboard_homework_path(@homework), class: "nav-link d-flex align-items-center",  active: :exact %>
         </li>
         <li class="nav-item">
           <%= active_link_to dashboard_homework_submissions_path(@homework), class: "nav-link" do %>
-            <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.submissions.size %></span>
+            <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions.size %></span>
           <% end %>
         </li>
       </ul>
@@ -37,16 +41,16 @@
   <div class="col-md-12 text-center mb-4">
     <div class="btn-group" role="group" aria-label="contact roles">
       <%= link_to dashboard_homework_submissions_path(@homework), class: "btn btn-xs btn-white #{params[:status].blank? ? 'active' : ''}", aria: { pressed: params[:status].blank? } do %>
-        <%= t("submission.all") %> <span class="badge bg-light text-dark"><%= @homework.submissions.all.size %></span>
+        <%= t("submission.all") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions.size %></span>
       <% end %>
       <%= link_to dashboard_homework_submissions_path(@homework, status: "active"), class: "btn btn-xs btn-white #{params[:status] == "active" ? 'active' : ''}", aria: { pressed: params[:status] == "active" } do %>
-        <%= t("submission.active") %> <span class="badge bg-light text-dark"><%= @homework.submissions.with_status('active').size %></span>
+        <%= t("submission.active") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status('active').size %></span>
       <% end %>
       <%= link_to dashboard_homework_submissions_path(@homework, status: "accepted"), class: "btn btn-xs btn-white #{params[:status] == "accepted" ? 'active' : ''}", aria: { pressed: params[:status] == "accepted" } do %>
-        <%= t("submission.accepted") %> <span class="badge bg-light text-dark"><%= @homework.submissions.with_status('accepted').size %></span>
+        <%= t("submission.accepted") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status('accepted').size %></span>
       <% end %>
       <%= link_to dashboard_homework_submissions_path(@homework, status: "rejected"), class: "btn btn-xs btn-white #{params[:status] == "rejected" ? 'active' : ''}", aria: { pressed: params[:status] == "rejected" } do %>
-        <%= t("submission.rejected") %> <span class="badge bg-light text-dark"><%= @homework.submissions.with_status('rejected').size %></span>
+        <%= t("submission.rejected") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status('rejected').size %></span>
       <% end %>
     </div>
   </div>
@@ -54,8 +58,8 @@
 
 <div class="row">
   <div class="col-md-12">
-    <% if @submissions.any? %>
-      <%= render "submissions_list", submissions: @submissions, homework: @homework %>
+    <% if @users.any? %>
+      <%= render "submissions_list", users: @users, homework: @homework %>
     <% else %>
       <div class="row">
         <div class="col-md-12 text-center">

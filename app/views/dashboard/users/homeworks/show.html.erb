@@ -29,7 +29,7 @@
 
 <%= content_for :page_actions do %>
   <%= link_to edit_dashboard_homework_path(@homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
-    <i data-feather="edit"></i> <%= t('edit') %>
+    <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t('edit') %></span>
   <% end %>
   <div id="homeworkFilesTreeBtn"></div>
   <%= link_to dashboard_homework_path(@homework), method: :delete, data: { confirm: t("homework.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
@@ -37,16 +37,22 @@
   <% end %>
 <% end %>
 
+<% content_for :mobile_back_button do %>
+  <%= link_to :back, class: "burger-menu d-md-none" do %>
+    <i data-feather="arrow-left"></i>
+  <% end %>
+<% end %>
+
 <% content_for :after_page_header do %>
   <div class="row">
-    <div class="col-md-12">
+    <div class="col-md-12 mg-t-10">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
         <li class="nav-item">
           <%= active_link_to t('homework.details'), dashboard_homework_path(@homework), class: "nav-link d-flex align-items-center" %>
         </li>
         <li class="nav-item">
-          <%= active_link_to dashboard_homework_submissions_path(@homework), class: "nav-link" do %>
-            <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.submissions.size %></span>
+          <%= active_link_to dashboard_homework_submissions_path(@homework, status: 'active'), class: "nav-link" do %>
+            <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions.size %></span>
           <% end %>
         </li>
       </ul>

@@ -54,8 +54,7 @@ $(document).ready(function() {
       controller == "dashboard/users/shared_files" && action == "tutor_files" && !showSidebar ||
       controller == "dashboard/users/shared_folders" && action == "show" && !showSidebar ||
       controller == "dashboard/meetings" && action == "join" || 
-      controller == "dashboard/meetings" && action == "index" && !showSidebar || 
-      controller == "dashboard/users/homeworks" && action == "show" || 
+      controller == "dashboard/meetings" && action == "index" && !showSidebar ||
       controller == "dashboard/companies/groups" && action == "show" || 
       controller == "dashboard/companies/groups/members" || 
       controller == "dashboard/companies/groups/subjects" || 

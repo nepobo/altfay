@@ -2,9 +2,14 @@ class User::Homework < ApplicationRecord
   self.table_name = "user_homeworks"
   
   belongs_to :user
+  belongs_to :subject,
+             class_name: 'Company::Subject',
+             foreign_key: :subject_id,
+             required: false
     
   has_many :homework_groups, dependent: :destroy
   has_many :groups, through: :homework_groups
+  has_many :users, through: :groups
   has_many :attachments, dependent: :destroy
   has_many :submissions, dependent: :destroy
   has_many :folders, as: :belongable,
@@ -58,5 +63,24 @@ class User::Homework < ApplicationRecord
     return "accepted" if pupil_submissions.with_status("accepted").any?
     return "processing" if pupil_submissions.last.active?
     "rejected"
-  end   
+  end
+  
+  def users_with_submissions
+    users.joins(:homework_submissions)
+    .includes(:homework_submissions)
+    .where(user_homework_submissions: {homework_id: self.id})
+  end  
+  
+  def users_with_submission_status(status)
+    return users_with_submissions unless ['active', 
+                                          'accepted', 
+                                          'rejected'].include?(status)
+    users_with_submissions.select do |user| 
+      user.homework_submissions
+      .where(homework: self)
+      .ordered
+      .first
+      .status == status
+    end 
+  end      
 end  

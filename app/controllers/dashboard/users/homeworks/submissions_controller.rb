@@ -62,9 +62,11 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
     end  
     
     def find_submissions
-      base_scope = @homework.submissions
-      base_scope = base_scope.with_status(params[:status]) if params[:status].present?
-      @submissions = base_scope.ordered
+      #base_scope = @homework.submissions
+      #base_scope = base_scope.with_status(params[:status]) if params[:status].present?
+      @submissions = @homework.submissions
+      @users = @homework.users_with_submission_status(params[:status])
+                        .sort_by { |u| u.full_name }
       @status = session[:submission_status] || ""
     end  
   

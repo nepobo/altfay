@@ -956,7 +956,7 @@ ru:
     all: Все
     active: На проверку
     accepted: Проверено
-    rejected: Отклонено
+    rejected: На доработку
     status:
       active: На проверке
       accepted: Проверено

@@ -4,22 +4,23 @@
   <% else %>  
     <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
   <% end %>
+  <%= yield :mobile_back_button %>
   <div class="navbar-brand">
     <% logo_link = (current_user.school_pupil? || current_user.school_tutor?) ? dashboard_root_path : refinery.root_path %> 
     <%= link_to logo_link, class: "df-logo" do %>
       Alt<span>fay</span>
     <% end %>
-  </div><!-- navbar-brand -->
+  </div>
   <div id="navbarMenu" class="navbar-menu-wrapper">
     <div class="navbar-menu-header">
       <%= link_to dashboard_root_path, class: "df-logo" do %>
         Alt<span>fay</span>
       <% end %>
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
-    </div><!-- navbar-menu-header -->
+    </div>
     <ul class="nav navbar-menu">
     </ul>
-  </div><!-- navbar-menu-wrapper -->
+  </div>
   <div class="navbar-right">
     <% if current_user.show_become_tutor_link? %>
       <div>
@@ -42,7 +43,7 @@
     <div class="dropdown dropdown-profile">
       <a href="" class="dropdown-link" data-toggle="dropdown" data-display="static">
         <%= user_avatar(user: current_user, size: "sm", show_online_status: false) %>
-      </a><!-- dropdown-link -->
+      </a>
       <div class="dropdown-menu dropdown-menu-right tx-13">
         <div class="mg-b-15">
           <%= user_avatar(user: current_user, size: "lg", show_online_status: false) %>
@@ -61,7 +62,7 @@
         <%= link_to dashboard_logout_path, class: "dropdown-item" do %>
           <i data-feather="log-out"></i> <%= t("header.dropdown.signout") %>
         <% end %>
-      </div><!-- dropdown-menu -->
-    </div><!-- dropdown -->
-  </div><!-- navbar-right -->
-</header><!-- navbar -->
+      </div>
+    </div>
+  </div>
+</header>

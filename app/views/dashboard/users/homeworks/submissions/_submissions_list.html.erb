@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-md-8 offset-md-2">
     <div class="accordion" id="accordionSubmissions">
-      <% submissions.group_by(&:user).each do |user, submissions| %>
+      <% users.each do |user| %>
         <div class="card">
           <div class="card-header d-flex" id="user<%= user.id %>">
             <div class="mt-2">
@@ -19,10 +19,14 @@
 
           <div id="collapse<%= user.id %>" class="collapse" aria-labelledby="user<%= user.id %>" data-parent="#accordionSubmissions">
             <div class="card-body">
-               <% submissions.each do |submission| %>
-                 <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
-                 <%= render "submission", submission: submission, homework: homework %>
-               <% end %>
+              <div class="timeline-group tx-13">
+                <% user.homework_submissions.where(homework: @homework).ordered.each do |submission| %>
+                  <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
+                  <div class="timeline-item">
+                    <%= render "submission", submission: submission, homework: homework %>
+                  </div>  
+                <% end %>
+              </div>
             </div>
           </div>
         </div>

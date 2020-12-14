@@ -96,8 +96,9 @@ class User < ApplicationRecord
            class_name: "User::Homework::Submission", 
            dependent: :destroy
   has_and_belongs_to_many :occupations
-  has_and_belongs_to_many :company_subjects, class_name: "Company::Subject",
-                                          association_foreign_key: :subject_id
+  has_and_belongs_to_many :company_subjects, 
+                          class_name: "Company::Subject",
+                          association_foreign_key: :subject_id
                                               
   before_create { generate_token(:remember_token) }
 
