@@ -8,7 +8,7 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
   def index
     @subjects = @homeworks.map(&:subject)
                           .uniq
-                          .strip
+                          .compact
                           .sort { |s| s.title }
     @homeworks = @homeworks.ordered.page(params[:page]).per(8)
   end
