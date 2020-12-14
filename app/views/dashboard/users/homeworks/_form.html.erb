@@ -20,9 +20,9 @@
       <% if current_user.school_tutor? %>
         <div class="row">
           <div class="col-md-12">
-            <%= f.label :subject_id, t("homework.groups"), class: "form-label" %>
-            <%= f.select :subject_id, options_for_select(current_user.company_subjects.ordered.collect {|s| [ s.title, s.id ] }, @homework.subject_id), {include_blank: true}, {required: false, class: "form-control multiselect #{form_is_invalid?(@homework, :subject_id)}"} %>
-            <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:group_ids).first %></div>
+            <%= f.label :subject_id, class: "form-label" %>
+            <%= f.select :subject_id, options_for_select(current_user.company_subjects.ordered.collect {|s| [ s.title, s.id ] }, @homework.subject_id), {include_blank: true}, {required: true, class: "form-control multiselect #{form_is_invalid?(@homework, :subject_id)}"} %>
+            <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:subject_id).first %></div>
           </div>
         </div>
         <br/>

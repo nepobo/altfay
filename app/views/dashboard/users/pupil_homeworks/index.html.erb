@@ -1,15 +1,15 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %> 
+<%= content_for :page_title, t('homework.homeworks') %>
 
-<% content_for :javascripts do %>
-  <%= javascript_packs_with_chunks_tag 'homework_submission_container' %> 
-  <%= javascript_tag do %>
-    window.homework_id = "<%= @homework&.id %>" 
-  <% end %>
+<%= content_for :page_actions do %>  
 <% end %>
 
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
-  <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
-<% end %>
-
-<%= render "homework_content", homework: @homework, homeworks: @homeworks %>
+<% if current_user.school_pupil? && @subjects.any? %>
+  <div class="row">
+    <div class="col-md-8 offset-md-2 mb-2 text-center">
+      <h5><%= t('homework.select_subject') %></h5>
+    </div>
+  </div>
+  <%= render 'subjects', subjects: @subjects unless @subject.present? %>
+<% else %>
+  <%= render 'list', homeworks: @homeworks %>
+<% end %>  

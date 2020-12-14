@@ -1,4 +1,8 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %> 
+<%= content_for :page_title, @homework.title %>
+
+<%= content_for :after_page_title do %>
+  <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
+<% end %>
 
 <% content_for :javascripts do %>
   <%= javascript_packs_with_chunks_tag 'homework_submission_container' %>
@@ -8,10 +12,55 @@
 <% end %>
 
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.profile', media: 'all'  %>
   <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
 <% end %>
 
-<%= render "submission_content", homework: @homework, 
-                                 submissions: @submissions,
-                                 homeworks: @homeworks %>
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_homeworks_path %></li>
+      <% if current_user.school_pupil? && @homework.subject.present? %>
+        <li class="breadcrumb-item"><%= link_to @homework.subject.title, dashboard_pupil_homeworks_subject_path(@homework.subject) %></li>
+      <% end %>
+      <li class="breadcrumb-item active"><%= @homework.title %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_header_class, 'homeworks-page-header' %>
+
+<% content_for :after_page_header do %>
+  <div class="row">
+    <div class="col-md-12 mg-t-10">
+      <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
+        <li class="nav-item">
+          <%= active_link_to t('homework.details'), dashboard_pupil_homework_path(@homework), class: "nav-link d-flex align-items-center",  active: :exact %>
+        </li>
+        <li class="nav-item">
+          <%= active_link_to dashboard_pupil_homework_submissions_path(@homework), class: "nav-link" do %>
+            <%= t('homework.my_submissions') %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+<% end %>
+
+<%= content_for :page_actions do %>
+  <div id="submissionFilesUploaderBtn"></div>
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <% if @submissions.any? %>
+      <%= render "submissions_list", submissions: @submissions, homework: @homework %>
+    <% else %>
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <h4 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h4>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

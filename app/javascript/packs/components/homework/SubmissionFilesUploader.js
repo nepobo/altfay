@@ -110,12 +110,12 @@ class SubmissionFilesUploader extends React.Component {
     
     return (
       <div>
-        <button className="btn btn-sm btn-white d-flex align-items-center mg-r-5" onClick={this.handleOpen} disabled={isLoading}>
+        <a className="btn btn-sm btn-white d-flex align-items-center mg-r-5" style={{cursor: 'pointer'}} onClick={this.handleOpen} disabled={isLoading}>
           { isLoading &&
             <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
           }
           <span className="mg-l-5">{ window.t("submission.new") }</span>
-        </button>
+        </a>
         <DashboardModal
           uppy={this.uppy}
           closeModalOnClickOutside

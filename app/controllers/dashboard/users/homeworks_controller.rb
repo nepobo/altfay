@@ -8,8 +8,8 @@ class Dashboard::Users::HomeworksController < DashboardController
   
   def index
     authorize User::Homework, :index?
-    @group_id = params[:group_id]
-    @homeworks = @homeworks.for_group(params[:group_id]) if @group_id.present?
+    @group = current_user.groups.find_by_id params[:group_id]
+    @homeworks = @homeworks.for_group(params[:group_id]) if @group.present?
     @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
     @homeworks = @homeworks.page(params[:page]).per(8)
   end
@@ -68,7 +68,10 @@ class Dashboard::Users::HomeworksController < DashboardController
     end  
 
     def homework_params
-      params.require(:homework).permit(:title, :description, group_ids: [])
+      params.require(:homework).permit(:title, 
+                                       :description, 
+                                       :subject_id,
+                                       group_ids: [])
     end
 
 end

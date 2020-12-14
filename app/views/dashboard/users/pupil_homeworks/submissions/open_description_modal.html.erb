@@ -8,7 +8,7 @@
       <div class="row">
         <div class="col-md-12">
           <%= label_tag :description, t("submission.description"), class: "form-label" %>
-          <%= cktext_area_tag :description, @submission.description, class: "form-control ckeditor", placeholder: true, ckeditor: { language: I18n.locale} %>
+          <%= text_area_tag :description, @submission.description, class: "form-control" %>
         </div>
       </div>
     </div>

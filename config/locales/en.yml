@@ -40,6 +40,7 @@ en:
       homework:
         title: Title
         description: Description
+        subject_id: Subject
       submission:
         comment: Comment
         description: Description
@@ -102,6 +103,7 @@ en:
       homework:
         title: Title
         description: Description
+        subject_id: Subject
       submission:
         comment: Comment
         description: Description
@@ -184,6 +186,7 @@ en:
       homework:
         title: Title
         description: Description
+        subject_id: Subject
       submission:
         comment: Comment
         description: Description
@@ -891,10 +894,17 @@ en:
     many: "%{count} subcategories"
     other: "%{count} subcategories"
   homework:
+    zero: "%{count} homeworks"
+    one: "%{count} homework"
+    few: "%{count} homeworks"
+    many: "%{count} homeworks"
+    other: "%{count} homeworks"
     homeworks: Homeworks
-    homework: Homework   
+    homework: Homework
+    select_subject: Select subject   
     no_matched_homeworks: No matched homeworks
     there_are_no_homeworks: There are no homeworks
+    there_are_no_homeworks_for_group: There are no homeworks for group `%{group_name}`
     new_homework_title: Create homework
     edit_homework_title: Edit homework
     create_homework_success: Homework has been successfully created
@@ -912,6 +922,7 @@ en:
     added: Added %{date}
     add_attachments: Add attachments
     attachments: Attachments
+    my_submissions: My submissions
     status:
       all: All
       active: Active
@@ -920,10 +931,16 @@ en:
       accepted: Accepted
       rejected: Rejected
   submission:
+    zero: "%{count} homeworks"
+    one: "%{count} homework"
+    few: "%{count} homeworks"
+    many: "%{count} homeworks"
+    other: "%{count} homeworks"
     submissions: Submissions
     submission: Submission  
     no_matched_submissions: No matched submissions
     there_are_no_submissions: There are no submissions
+    there_are_no_pupil_submissions: You haven't added any submissions yet
     new: Add submission
     edit: Edit submission
     created: Submission has been successfully added

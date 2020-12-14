@@ -18,14 +18,16 @@
   <%= stylesheet_packs_with_chunks_tag 'homework_files_container' %>
 <% end %>
 
-<% if @homeworks.any? %>
-  <div class="row mb-3">
-    <div class="col-md-8 offset-md-2">
-      <%= form_tag dashboard_homeworks_path, method: :get do %>
-        <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group_id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
-      <% end %>
-    </div>
+
+<div class="row mb-3">
+  <div class="col-md-8 offset-md-2">
+    <%= form_tag dashboard_homeworks_path, method: :get do %>
+      <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group&.id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
+    <% end %>
   </div>
+</div>
+
+<% if @homeworks.any? %>
   <div class="row" id="homeworkList">
     <%= render "list", homeworks: @homeworks %>
   </div>
@@ -39,10 +41,14 @@
 <% else %>
   <div class="row">
     <div class="col-md-12 text-center">
-      <h2 class="mt-5"><%= t("homework.there_are_no_homeworks") %></h2>
-      <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-primary" do %>
-        <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
-      <% end %> 
+      <% if @group.present? %>
+        <h4 class="mt-5"><%= t("homework.there_are_no_homeworks_for_group", group_name: @group.name) %></h4>
+      <% else %>
+        <h2 class="mt-5"><%= t("homework.there_are_no_homeworks") %></h2>
+        <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-primary" do %>
+          <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
+        <% end %>
+      <% end %>   
     </div>
   </div>
 <% end %>

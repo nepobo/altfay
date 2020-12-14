@@ -11,7 +11,9 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
                                          :destroy,
                                          :open_description_modal,
                                          :update_description]
-  before_action :clean_empty_submissions, only: :index                                       
+  before_action :clean_empty_submissions, only: :index
+  
+  layout 'dashboard/application_nosidebar'                                    
     
   respond_to :html, :json
   
@@ -79,22 +81,15 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
   private
   
     def find_homework
-      @status = session[:homeworks_status]
-      @base_scope = User::Homework.assigned_to(current_user).distinct
-      @homework = @base_scope.find params[:pupil_homework_id]
-      @homeworks = if (@status == 'accepted')
-        @base_scope.accepted_for_pupil(pupil: current_user)
-      elsif @status == 'not_accepted'
-        @base_scope.not_accepted_for_pupil(pupil: current_user)
-      else
-        @base_scope
-      end    
-      @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
-      @homeworks = @homeworks.ordered
+      @homework = User::Homework.assigned_to(current_user)
+                                .find params[:pupil_homework_id]
     end  
     
     def find_submissions
-      @submissions = @homework.submissions.sent_by_user(current_user).ordered
+      @submissions = @homework.submissions
+                              .includes(submission_attachments: :attachable)
+                              .sent_by_user(current_user)
+                              .ordered
     end  
   
     def find_submission

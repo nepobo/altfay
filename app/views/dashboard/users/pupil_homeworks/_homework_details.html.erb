@@ -1,15 +1,3 @@
-<div class="d-flex align-items-center justify-content-between mg-b-25">
-  <div>
-    <h6 class="mg-b-0"><%= homework.title %></h6>
-    <small>
-      <%= t("homework.added", date: homework_created_date(homework)) %>
-    </small>
-  </div>
-  <div class="d-flex">
-    <div id="submissionFilesUploaderBtn"></div>
-  </div>
-</div>
-
 <% if homework.description.present? %>
   <div class="row mt-3">
     <div class="col-sm mg-sm-t-0">

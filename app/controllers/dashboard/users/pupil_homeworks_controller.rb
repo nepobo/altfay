@@ -1,14 +1,26 @@
 class Dashboard::Users::PupilHomeworksController < DashboardController
   before_action :find_homeworks
     
+  layout 'dashboard/application_nosidebar'  
+    
   respond_to :html, :json
   
   def index
-    @homework = @homeworks.first
+    @subjects = @homeworks.map(&:subject).uniq
+    @homeworks = @homeworks.ordered.page(params[:page]).per(8)
   end
+  
+  def subject
+    @subject = Company::Subject.find_by_id(params[:subject_id])
+    @homeworks = @homeworks.for_subject(@subject)
+                           .includes(:user)
+                           .ordered
+                           .page(params[:page])
+                           .per(8)
+  end  
     
   def show
-    @homework = @base_scope.find params[:id]
+    @homework = @homeworks.find params[:id]
   end
   
   def change_displaying_status
@@ -19,18 +31,20 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
   private
     
     def find_homeworks
-      @status = session[:homeworks_status] 
+      #@status = session[:homeworks_status] 
       
-      @base_scope = User::Homework.assigned_to(current_user).distinct
-      @homeworks = if (@status == 'accepted')
-        @base_scope.accepted_for_pupil(pupil: current_user)
-      elsif @status == 'not_accepted'
-        @base_scope.not_accepted_for_pupil(pupil: current_user)
-      else
-        @base_scope
-      end    
-      @homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
-      @homeworks = @homeworks.ordered
-      #@homeworks = @homeworks.ordered_by_status
+      @homeworks = User::Homework.assigned_to(current_user)
+                                 .includes(:subject)
+                                 .distinct
+      
+      #@base_scope = if (@status == 'accepted')
+      #  @base_scope.accepted_for_pupil(pupil: current_user)
+      #elsif @status == 'not_accepted'
+      #  @base_scope.not_accepted_for_pupil(pupil: current_user)
+      #else
+      #  @base_scope
+      #end
+      #@homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
+      #@homeworks = @homeworks.ordered
     end  
 end

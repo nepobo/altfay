@@ -257,6 +257,9 @@ Rails.application.routes.draw do
             end  
           end   
         end
+        get '/pupil_homeworks/subject/:subject_id', 
+            to: 'pupil_homeworks#subject',
+            as: :pupil_homeworks_subject
         resources :homeworks do
           scope module: "homeworks" do
             resources :submissions do

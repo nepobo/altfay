@@ -28,6 +28,7 @@ class User::Homework < ApplicationRecord
   scope :not_accepted, -> { where.not(id: accepted) }                                
   scope :ordered, -> { order(created_at: :desc) } 
   scope :ordered_by_status, -> { order("user_homework_submissions.status") }
+  scope :for_subject, -> (subject) { where(subject_id: subject.id) }
   
   def self.assigned_to(pupil, accepted=false)
     return none unless pupil
@@ -58,10 +59,10 @@ class User::Homework < ApplicationRecord
   end
   
   def status_for(pupil)
-    pupil_submissions = submissions.where(user_id: pupil.id)
-    return "new" if pupil_submissions.blank?
-    return "accepted" if pupil_submissions.with_status("accepted").any?
-    return "processing" if pupil_submissions.last.active?
+    last_submission = submissions.where(user_id: pupil.id).ordered.first
+    return "new" if last_submission.blank?
+    return "accepted" if last_submission.accepted?
+    return "processing" if last_submission.active?
     "rejected"
   end
   
