@@ -19,7 +19,7 @@
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_homeworks_path %></li>
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_pupil_homeworks_path %></li>
       <% if current_user.school_pupil? && @homework.subject.present? %>
         <li class="breadcrumb-item"><%= link_to @homework.subject.title, dashboard_pupil_homeworks_subject_path(@homework.subject) %></li>
       <% end %>

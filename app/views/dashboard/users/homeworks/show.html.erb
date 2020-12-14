@@ -51,7 +51,7 @@
           <%= active_link_to t('homework.details'), dashboard_homework_path(@homework), class: "nav-link d-flex align-items-center" %>
         </li>
         <li class="nav-item">
-          <%= active_link_to dashboard_homework_submissions_path(@homework, status: 'active'), class: "nav-link" do %>
+          <%= active_link_to dashboard_homework_submissions_path(@homework), class: "nav-link" do %>
             <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions.size %></span>
           <% end %>
         </li>
