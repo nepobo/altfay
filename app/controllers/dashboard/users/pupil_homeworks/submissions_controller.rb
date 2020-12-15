@@ -11,7 +11,6 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
                                          :destroy,
                                          :open_description_modal,
                                          :update_description]
-  before_action :clean_empty_submissions, only: :index
   
   layout 'dashboard/application_nosidebar'                                    
     
@@ -87,6 +86,7 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
     
     def find_submissions
       @submissions = @homework.submissions
+                              .not_empty
                               .includes(submission_attachments: :attachable)
                               .sent_by_user(current_user)
                               .ordered
@@ -96,15 +96,6 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
       @submission = @submissions.find params[:id]
     end  
     
-    def clean_empty_submissions
-      empty_submissions = @submissions.select do |submission|
-        submission.description.blank? && 
-        submission.submission_attachments.blank? &&
-        submission.attachments.blank?
-      end
-      empty_submissions.each { |es| es.destroy } if empty_submissions.any?
-    end  
-
     def submission_params
       params.require(:submission).permit(:description, 
                                          attachments: [])
