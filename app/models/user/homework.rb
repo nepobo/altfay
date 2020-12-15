@@ -59,12 +59,10 @@ class User::Homework < ApplicationRecord
   end
   
   def status_for(pupil)
-    pupil_submissions = submissions.where(user_id: pupil.id).ordered
-    last_submission = pupil_submissions.select do |submission|
-      submission.description.present? ||
-      (submission.submission_attachments.any? ||
-       submission.attachments.any?)
-    end.first  
+    last_submission = submissions.where(user_id: pupil.id)
+                                 .not_empty
+                                 .ordered
+                                 .first 
     return "new" if last_submission.blank?
     return "accepted" if last_submission.accepted?
     return "processing" if last_submission.active?
@@ -73,8 +71,8 @@ class User::Homework < ApplicationRecord
   
   def users_with_submissions
     users.joins(:homework_submissions)
-    .includes(:homework_submissions)
-    .where(user_homework_submissions: {homework_id: self.id})
+         .includes(:homework_submissions)
+         .where(user_homework_submissions: {homework_id: self.id})
   end  
   
   def users_with_submission_status(status)
@@ -83,10 +81,11 @@ class User::Homework < ApplicationRecord
                                           'rejected'].include?(status)
     users_with_submissions.select do |user| 
       user.homework_submissions
-      .where(homework: self)
-      .ordered
-      .first
-      .status == status
+          .not_empty
+          .where(homework: self)
+          .ordered
+          .first
+          .status == status
     end 
   end      
 end  

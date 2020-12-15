@@ -28,6 +28,17 @@ class User::Homework::Submission < ApplicationRecord
     where(status: status_code)
   end
   
+  def self.empty
+    includes(:submission_attachments)
+    .where(user_homework_submission_attachments: { submission_id: nil },
+           description: nil,
+           attachments: nil) 
+  end
+  
+  def self.not_empty
+    where.not(id: empty.ids)
+  end  
+  
   def add_files(file_ids)
     return unless file_ids.any?
     files = homework.user.files.where(id: file_ids)
@@ -35,5 +46,9 @@ class User::Homework::Submission < ApplicationRecord
       file_attachments.create(attachable_id: file.id, 
                               attachable_type: "User::File")
     end
+  end
+  
+  def self.prune_empty_records
+    empty.destroy_all
   end  
 end  

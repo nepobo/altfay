@@ -20,3 +20,7 @@
 every 2.days do 
   runner "Invitation.prune_old_records"
 end
+
+every 15.minutes do
+  runner "User::Homework::Submission.prune_empty_records"
+end  
