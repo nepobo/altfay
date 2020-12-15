@@ -84,8 +84,7 @@ class User::Homework < ApplicationRecord
           .not_empty
           .where(homework: self)
           .ordered
-          .first
-          .status == status
+          .first&.status == status
     end 
   end      
 end  
