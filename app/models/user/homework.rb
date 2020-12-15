@@ -73,6 +73,7 @@ class User::Homework < ApplicationRecord
     users.joins(:homework_submissions)
          .includes(:homework_submissions)
          .where(user_homework_submissions: {homework_id: self.id})
+         .merge(User::Homework::Submission.not_empty)
   end  
   
   def users_with_submission_status(status)
