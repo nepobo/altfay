@@ -1074,6 +1074,7 @@ ru:
     no_user_groups: Группы не найдены
     no_user_groups_found: Группы по запросу `%{search}` не найдены
     there_are_no_groups: У вас ещё нет групп
+    you_are_not_a_member_of_any_group: Вы не состоите ни в одной группе
     new_group_title: Создать группу
     edit_group_title: Изменить группу
     create_group_success: Группа успешно создана
@@ -1102,6 +1103,7 @@ ru:
       create_conversation_error: При создании беседы произошла ошибка
       update_conversation_success: Беседа была успешно изменена
       update_conversation_error: При изменении беседы произошла ошибка
+      not_found: Беседы не найдены
       participants_list: Список участников
       groups_list: Список групп
       add_participants: Добавить участников

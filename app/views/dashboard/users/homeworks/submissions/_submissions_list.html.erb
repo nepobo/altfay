@@ -20,7 +20,7 @@
           <div id="collapse<%= user.id %>" class="collapse" aria-labelledby="user<%= user.id %>" data-parent="#accordionSubmissions">
             <div class="card-body">
               <div class="timeline-group tx-13">
-                <% user.homework_submissions.where(homework: @homework).ordered.each do |submission| %>
+                <% user.homework_submissions.includes(submission_attachments: {attachable: :content}).where(homework: @homework).ordered.each do |submission| %>
                   <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
                   <div class="timeline-item">
                     <%= render "submission", submission: submission, homework: homework %>

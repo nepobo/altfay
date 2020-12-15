@@ -1068,6 +1068,7 @@ en:
     no_user_groups: Groups arent't found
     no_user_groups_found: Groups matching `%{search}` aren't found
     there_are_no_groups: There are no groups
+    you_are_not_a_member_of_any_group: You are not a member of any group yet
     new_group_title: Create group
     edit_group_title: Change group
     create_group_success: Group has been successfully created
@@ -1096,6 +1097,7 @@ en:
       create_conversation_error: Unable to create a conversation
       update_conversation_success: Conversation was successfully updated 
       update_conversation_error: Unable to update conversation
+      not_found: You don't have any conversations yet
       participants_list: Participants list
       groups_list: Groups list
       add_participants: Add participant

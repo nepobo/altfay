@@ -1,5 +1,5 @@
 <div class="timeline-time">
-  <%= submission.created_at.strftime("%d.%m.%Y %H:%M") %>
+  <%= l(submission.created_at, format: :long) %>
 </div>
 <div class="timeline-body">
   <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>

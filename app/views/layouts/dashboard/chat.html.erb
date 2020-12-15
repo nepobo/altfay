@@ -71,15 +71,20 @@
         <div class="chat-sidebar-body">
           <div class="flex-fill pd-y-20 pd-x-10">
             <nav id="allChannels" data-content="searchable" class="nav flex-column nav-chat mg-b-20">
-              <%= render "channel_list", conversations: @conversations, conversation: @conversation %>
+              <% unless @conversations.blank? %>
+                <%= render "channel_list", conversations: @conversations, conversation: @conversation %>
+              <% else %>
+                <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
+                  <%= t('chat.conversation.not_found') %>
+                </label>
+              <% end %>  
             </nav>
           </div>    
         </div><!-- chat-sidebar-body -->
 
       </div><!-- chat-sidebar -->
 
-      <div class="chat-content" id="conversationContainer">
-      </div><!-- chat-content -->
+      <div class="chat-content" id="conversationContainer"></div>
 
     </div><!-- chat-wrapper -->
     

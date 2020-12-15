@@ -9,7 +9,7 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
     @subjects = @homeworks.map(&:subject)
                           .uniq
                           .compact
-                          #.sort { |s| s.title }
+                          .sort_by { |sub| sub.title&.strip }
     @homeworks = @homeworks.ordered.page(params[:page]).per(8)
   end
   

@@ -63,12 +63,15 @@ class User::File < ApplicationRecord
     else 
       user.tutor_groups
     end  
-    groups_file_ids = User::Group::Content.
-                         joins(:group).
-                         where(contentable_type: "User::File",
+    groups_file_ids = User::Group::Content
+                         .joins(:group)
+                         .includes(contentable: :content)
+                         .where(contentable_type: "User::File",
                                user_groups: {id: groups_list.pluck(:id)}
-                               ).
-                         map(&:contentable).compact.map(&:id)
+                               )
+                         .map(&:contentable)
+                         .compact
+                         .map(&:id)
     base_scope = where(id: groups_file_ids)
     search.present? ? base_scope.with_name(search) : base_scope
   end

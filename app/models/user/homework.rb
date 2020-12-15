@@ -59,7 +59,12 @@ class User::Homework < ApplicationRecord
   end
   
   def status_for(pupil)
-    last_submission = submissions.where(user_id: pupil.id).ordered.first
+    pupil_submissions = submissions.where(user_id: pupil.id).ordered
+    last_submission = pupil_submissions.select do |submission|
+      submission.description.present? ||
+      (submission.submission_attachments.any? ||
+       submission.attachments.any?)
+    end.first  
     return "new" if last_submission.blank?
     return "accepted" if last_submission.accepted?
     return "processing" if last_submission.active?

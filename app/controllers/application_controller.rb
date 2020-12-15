@@ -76,9 +76,9 @@ class ApplicationController < ActionController::Base
     elsif user.school_admin? && user.interface_admin? 
       dashboard_company_contacts_path(user.company)
     elsif user.school_tutor?
-      dashboard_groups_path
+      dashboard_meetings_path
     elsif user.school_pupil?
-      dashboard_pupil_groups_path
+      dashboard_meetings_path
     else
       dashboard_contacts_path  
     end   

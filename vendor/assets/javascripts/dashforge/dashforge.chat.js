@@ -15,9 +15,11 @@ $(function(){
   //});
 
   // chat sidebar right scrollbar
-  new PerfectScrollbar('.chat-sidebar-right', {
-    suppressScrollX: true
-  });
+  if ( $('.chat-sidebar-right').length > 0 ) {
+    new PerfectScrollbar('.chat-sidebar-right', {
+      suppressScrollX: true
+    });
+  };  
 
 
   ///// UI INTERACTION /////
