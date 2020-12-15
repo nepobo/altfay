@@ -37,11 +37,15 @@
   <i data-feather="file"></i>
   <div><%= t("files") %></div>
 <% end %>
-<%= active_link_to create_support_conversation_dashboard_conversations_path, method: :post, class: "nav-link support-menu-link" do %>
-  <i data-feather="help-circle"></i>
-  <div><%= t("support") %></div>
-<% end unless current_user.admin? %>
-<%= active_link_to dashboard_instructions_path, class: "nav-link support-menu-link" do %>
-  <i data-feather="help-circle"></i>
-  <div><%= t("support") %></div>
-<% end if current_user.admin? %>
+<% if current_user.admin? || current_user.school_tutor? %>
+  <%= active_link_to dashboard_instructions_path, class: "nav-link support-menu-link" do %>
+    <i data-feather="help-circle"></i>
+    <div><%= t("support") %></div>
+  <% end %>
+<% else %>
+  <%= active_link_to create_support_conversation_dashboard_conversations_path, method: :post, class: "nav-link support-menu-link" do %>
+    <i data-feather="help-circle"></i>
+    <div><%= t("support") %></div>
+  <% end %>
+<% end %>  
+    
