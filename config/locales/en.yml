@@ -936,6 +936,7 @@ en:
     few: "%{count} homeworks"
     many: "%{count} homeworks"
     other: "%{count} homeworks"
+    total_count: Total
     submissions: Submissions
     submission: Submission  
     no_matched_submissions: No matched submissions

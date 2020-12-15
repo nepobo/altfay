@@ -944,7 +944,8 @@ ru:
     many: "%{count} решений"
     other: "%{count} решений"
     submissions: Решения
-    submission: Решение  
+    submission: Решение
+    total_count: Всего решений 
     no_matched_submissions: Решения не найдены
     there_are_no_submissions: Решения не найдены
     there_are_no_pupil_submissions: Вы еще не добавляли решения для этого задания

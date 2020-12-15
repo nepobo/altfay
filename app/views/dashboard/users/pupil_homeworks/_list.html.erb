@@ -24,8 +24,9 @@
               <% end %>
             </div>
             <div>
-              <!-- <span class="badge <%#= homework_status_badge_class(homework, current_user) %>"><%#= t("homework.status.#{homework.status_for(current_user)}") %></span> -->
-              <span class="badge badge-primary"><%= t('submission', count: homework.submissions.sent_by_user(current_user).size) %></span>
+              <span class="tx-12"><%= t('submission.total_count') %><span class="ml-1 badge badge-primary"><%= homework.submissions.not_empty.sent_by_user(current_user).size %></span></span><br/>
+              <span class="tx-12"><%= t('submission.accepted') %><span class="ml-1 badge badge-success"><%= homework.submissions.not_empty.sent_by_user(current_user).with_status('accepted').size %></span></span><br/>
+              <span class="tx-12"><%= t('submission.rejected') %><span class="ml-1 badge badge-danger"><%= homework.submissions.not_empty.sent_by_user(current_user).with_status('rejected').size %></span></span>
             </div>
           </div>
         </div>
