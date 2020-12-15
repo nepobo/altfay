@@ -22,7 +22,7 @@ class Dashboard::InstructionsController < DashboardController
   
   def show
     respond_to do |format|
-      format.html { redirect_to dashboard_instructions_path }
+      format.html
       format.js
     end 
   end  

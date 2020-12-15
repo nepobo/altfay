@@ -57,7 +57,8 @@ $(document).ready(function() {
       controller == "dashboard/meetings" && action == "index" && !showSidebar ||
       controller == "dashboard/companies/groups" && action == "show" || 
       controller == "dashboard/companies/groups/members" || 
-      controller == "dashboard/companies/groups/subjects" || 
+      controller == "dashboard/companies/groups/subjects" ||
+      controller == "dashboard/instructions" && action == "show" || 
       controller == "dashboard/companies/contacts" && action == "show" ||
       controller == "dashboard/companies/groups/meetings" && action == "index" ||  
       controller == "dashboard/users/pupil_groups" && action == "join_meeting") {
