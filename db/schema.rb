@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20201212110241) do
+ActiveRecord::Schema.define(version: 20201216082001) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -986,7 +986,7 @@ ActiveRecord::Schema.define(version: 20201212110241) do
 
   add_foreign_key "chat_conversation_groups", "chat_conversations"
   add_foreign_key "chat_conversation_groups", "user_groups"
-  add_foreign_key "chat_conversation_participants", "chat_conversations"
+  add_foreign_key "chat_conversation_participants", "chat_conversations", on_delete: :cascade
   add_foreign_key "chat_conversation_participants", "users"
   add_foreign_key "chat_messages", "chat_conversations"
   add_foreign_key "chat_messages", "users"

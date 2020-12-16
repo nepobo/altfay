@@ -265,10 +265,9 @@ class User < ApplicationRecord
   end
   
   def contacts
-    contact_ids = [tutors.pluck(:id) + 
-                   pupils.pluck(:id) + 
-                   colleagues.pluck(:id)].flatten.uniq
-    User.where(id: contact_ids).ordered
+    contact_ids = [tutors.pluck(:id) + pupils.pluck(:id)].flatten.uniq
+    contact_ids = contact_ids + colleagues.pluck(:id) unless school_pupil?
+    User.where(id: contact_ids.flatten.uniq).ordered
   end
   
   def colleagues
@@ -519,7 +518,14 @@ class User < ApplicationRecord
   end  
   
   def used_storage_space
-    used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 
+    #we consider only not sent by pupils files 
+    files_to_consider = files.left_joins(:user_homework_submission_attachments)
+                         .includes(:content)
+                         .where(user_homework_submission_attachments: {attachable_id: nil})
+    
+    used_space = files_to_consider.map { |f| f.content&.file_size }.compact.sum
+    #used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 
+    
     return file_storage_limit_in_bytes if used_space > file_storage_limit_in_bytes
     used_space    
   end

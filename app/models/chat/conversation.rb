@@ -15,18 +15,18 @@ module Chat
     
     has_many :conversation_participants,
       class_name: 'Chat::ConversationParticipant',
-      dependent: :destroy,
-      foreign_key: :chat_conversation_id
+      foreign_key: :chat_conversation_id,
+      dependent: :destroy
       
     has_many :conversation_groups,
       class_name: 'Chat::ConversationGroup',
-      dependent: :destroy,
-      foreign_key: :chat_conversation_id
+      foreign_key: :chat_conversation_id,
+      dependent: :destroy
 
     has_many :messages,
       class_name: 'Chat::Message',
-      dependent: :destroy,
-      foreign_key: :chat_conversation_id
+      foreign_key: :chat_conversation_id,
+      dependent: :destroy
 
     has_many :participants, through: :conversation_participants
     has_many :groups, through: :conversation_groups, class_name: 'User::Group'
