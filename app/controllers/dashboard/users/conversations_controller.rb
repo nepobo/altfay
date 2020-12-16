@@ -105,10 +105,8 @@ class Dashboard::Users::ConversationsController < DashboardController
   end
   
   def default_conversation
-    @conversations.first
-                  #.joins(:messages)
-                  #.distinct
-                  #.ordered
-                  #.first
+    @conversations.joins(:messages)
+                  .distinct
+                  .first
   end    
 end
