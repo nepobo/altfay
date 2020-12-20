@@ -1,19 +1,23 @@
-<%= content_for :page_title, @homework.title %>
-
-<%= content_for :after_page_title do %>
-  <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
-<% end %>
-
 <% content_for :javascripts do %>
   <%= javascript_packs_with_chunks_tag 'homework_submission_container' %>
   <%= javascript_tag do %>
-    window.homework_id = "<%= @homework&.id %>" 
+    window.homework_id = "<%= @homework&.id %>"
+    window.submission_id = "<%= @last_active_submission&.id %>" 
   <% end %>
 <% end %>
 
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.profile', media: 'all'  %>
   <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
+<% end %>
+
+<% content_for :page_title do %>
+  <%= @homework.title %>
+  <span class="badge <%= homework_status_badge_class(@homework, current_user) %>"><%= t("homework.status.#{@homework.status_for(current_user)}") %></span>
+<% end %>
+
+<%= content_for :after_page_title do %>
+  <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
 <% end %>
 
 <% content_for :breadcrumbs do %>
@@ -47,18 +51,15 @@
   </div>
 <% end %>
 
-<%= content_for :page_actions do %>
-  <div id="submissionFilesUploaderBtn"></div>
-<% end %>
-
 <div class="row">
   <div class="col-md-8 offset-md-2">
     <% if @submissions.any? %>
-      <%= render "submissions_list", submissions: @submissions, homework: @homework %>
+      <%= render "submissions_list", submissions: @submissions, homework: @homework, last_active_submission: @last_active_submission %>
     <% else %>
       <div class="row">
         <div class="col-md-12 text-center">
           <h4 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h4>
+          <div id="submissionFilesUploaderBtn"></div>
         </div>
       </div>
     <% end %>

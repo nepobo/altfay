@@ -17,6 +17,9 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
   respond_to :html, :json
   
   def index
+    @last_active_submission = @submissions.active
+                                          .ordered
+                                          .first
   end
   
   def new

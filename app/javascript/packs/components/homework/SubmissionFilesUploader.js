@@ -10,6 +10,7 @@ import '@uppy/core/dist/style.css'
 import '@uppy/dashboard/dist/style.css'
 
 class SubmissionFilesUploader extends React.Component {
+  
   constructor (props) {
     super(props)
 
@@ -49,6 +50,10 @@ class SubmissionFilesUploader extends React.Component {
     this.handleClose = this.handleClose.bind(this)
   }
   
+  componentDidMount() {
+    this.setState({ submissionId: window.submission_id })
+  }
+  
   componentWillUnmount() {
     const { uploadedFiles, submissionId } = this.state
     
@@ -60,7 +65,7 @@ class SubmissionFilesUploader extends React.Component {
   }
   
   handleOpen () {
-    this.createEmptySubmission()
+    this.initSubmission()
   }
 
   handleClose () {
@@ -75,12 +80,16 @@ class SubmissionFilesUploader extends React.Component {
     }, () => {
       if (this.state.uploadedFiles > 0) { 
         //window.location.reload() 
-        window.location = Routes.dashboard_pupil_homework_submissions_path(window.homework_id)
+        window.location = Routes.dashboard_pupil_homework_submissions_path(window.homework_id, {locale: window.locale})
       }
     })
   }
   
-  createEmptySubmission() {
+  initSubmission() {
+    if (this.state.submissionId) {
+      this.setState({ modalOpen: true })
+      return
+    }
     this.setState({ isLoading: true })
     client.createHomeworkSubmission(window.homework_id) 
     .then((response) => {
@@ -110,12 +119,19 @@ class SubmissionFilesUploader extends React.Component {
     
     return (
       <div>
-        <a className="btn btn-sm btn-white d-flex align-items-center mg-r-5" style={{cursor: 'pointer'}} onClick={this.handleOpen} disabled={isLoading}>
-          { isLoading &&
-            <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-          }
-          <span className="mg-l-5">{ window.t("submission.new") }</span>
-        </a>
+        { !window.submission_id && 
+          <a className="btn btn-sm btn-primary text-white" style={{cursor: 'pointer'}} onClick={this.handleOpen} disabled={isLoading}>
+            { isLoading &&
+              <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            }
+            <span className="mg-l-5">{ window.t("submission.new") }</span>
+          </a>
+        }
+        { window.submission_id &&
+          <a className="btn btn-xs btn-white" style={{cursor: 'pointer'}} onClick={this.handleOpen}>
+            <i data-feather="plus"></i>{ window.t("submission.add_files") }
+          </a>
+        }  
         <DashboardModal
           uppy={this.uppy}
           closeModalOnClickOutside

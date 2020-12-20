@@ -413,7 +413,8 @@ ru:
       storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
       add_files: Добавить файлы
     submission:
-      new: Добавить решение  
+      new: Добавить решение
+      add_files: Добавить файлы
   landing:
     about: "%{href} это простой внешний интерфейс для Вашего сервера вебконференций с открытым кодом BigBlueButton. Вы можете создавать собственные комнаты для встреч или присоединяться к комнатам созданным другими пользователями используя короткую и удобную ссылку."
     welcome: Добро пожаловать в Altfay
@@ -590,6 +591,7 @@ ru:
   subject:
     subjects: Предметы
     subject: Предмет
+    all: Все предметы
     there_are_no_subjects: Предметы еще не добавлены
     new_subject_title: Добавить предмет
     edit_subject_title: Изменить пердмет
@@ -930,11 +932,12 @@ ru:
     add_attachments: Добавить вложения
     attachments: Вложения
     my_submissions: Мои решения
+    total: Всего заданий
     status:
       all: Все
-      active: Активные
+      active: Нужно выполнить
       new: Новое
-      processing: Проверяется
+      processing: На проверке
       accepted: Проверено
       rejected: На доработку
   submission:
@@ -969,7 +972,8 @@ ru:
     attachments: Вложения
     tutor_comment: Комментарий от преподавателя
     accept: Принять
-    reject: Отклонить
+    reject: Вернуть на доработку
+    total: Всего решений
     all: Все
     active: На проверку
     accepted: Проверено

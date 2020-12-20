@@ -18,14 +18,30 @@
   <%= stylesheet_packs_with_chunks_tag 'homework_files_container' %>
 <% end %>
 
-
-<div class="row mb-3">
-  <div class="col-md-8 offset-md-2">
-    <%= form_tag dashboard_homeworks_path, method: :get do %>
-      <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group&.id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
-    <% end %>
+<% if @homeworks.any? || (@homeworks.blank? && @group.present?) %>
+  <div class="row mb-3">
+    <div class="col-md-8 offset-md-2">
+      <%= form_tag dashboard_homeworks_path, method: :get do %>
+        <% if @subjects.size > 1 %>
+          <div class="row">
+            <div class="col-sm-6">
+              <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group&.id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
+            </div>
+            <div class="col-sm-6">
+              <%= select_tag("subject_id", options_for_select(@subjects.collect { |s| [s.title, s.id] }, @subject&.id), {class: "form-control multiselect", include_blank: false, prompt: t("subject.all")}) %>
+            </div>
+          </div>
+        <% else %>
+          <div class="row">
+            <div class="col-sm-12">
+              <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group&.id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
+            </div>
+          </div>
+        <% end %>
+      <% end %>  
+    </div>
   </div>
-</div>
+<% end %>  
 
 <% if @homeworks.any? %>
   <div class="row" id="homeworkList">

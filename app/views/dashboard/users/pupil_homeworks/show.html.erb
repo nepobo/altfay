@@ -1,18 +1,13 @@
-<% content_for :javascripts do %>
-  <%= javascript_packs_with_chunks_tag 'homework_submission_container' %>
-  <%= javascript_tag do %>
-    window.homework_id = "<%= @homework&.id %>" 
-  <% end %>
-<% end %>
-
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
-  <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
 <% end %>
 
 <% content_for :page_header_class, 'homeworks-page-header' %>
 
-<% content_for :page_title, @homework.title %>
+<% content_for :page_title do %>
+  <%= @homework.title %>
+  <span class="badge <%= homework_status_badge_class(@homework, current_user) %>"><%= t("homework.status.#{@homework.status_for(current_user)}") %></span>
+<% end %>
 
 <% content_for :after_page_title do %>
   <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
@@ -28,10 +23,6 @@
       <li class="breadcrumb-item active" aria-current="page"><%= @homework.title %></li>
     </ol>
   </nav>
-<% end %>
-
-<%= content_for :page_actions do %>
-  <div id="submissionFilesUploaderBtn"></div>
 <% end %>
 
 <% content_for :mobile_back_button do %>

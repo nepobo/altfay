@@ -23,11 +23,10 @@ class User::Homework < ApplicationRecord
   scope :for_group, -> (group_id) { joins(:homework_groups)
                                     .where(user_homework_groups: {group_id: group_id})
                                   }
-  scope :accepted, -> { left_joins(:submissions)
-                        .where(user_homework_submissions: { status: User::Homework::Submission.statuses[:accepted] }) }
-  scope :not_accepted, -> { where.not(id: accepted) }                                
-  scope :ordered, -> { order(created_at: :desc) } 
-  scope :ordered_by_status, -> { order("user_homework_submissions.status") }
+  #scope :accepted, -> { left_joins(:submissions)
+  #                      .where(user_homework_submissions: { status: User::Homework::Submission.statuses[:accepted] }) }
+  #scope :not_accepted, -> { where.not(id: accepted) }                                
+  scope :ordered, -> { order(created_at: :desc) }
   scope :for_subject, -> (subject) { where(subject_id: subject.id) }
   
   def self.assigned_to(pupil, accepted=false)
@@ -36,17 +35,17 @@ class User::Homework < ApplicationRecord
     .where(user_homework_groups: { group_id: pupil.tutor_groups.ids })
   end  
   
-  def self.accepted_for_pupil(pupil:)
-    return none unless pupil 
+  def self.accepted_for_user(user:)
+    return none unless user 
     left_joins(:submissions)
     .where("user_homework_submissions.status = ? AND 
             user_homework_submissions.user_id = ?",
-           User::Homework::Submission.statuses[:accepted], pupil.id) 
+           User::Homework::Submission.statuses[:accepted], user.id) 
   end
   
-  def self.not_accepted_for_pupil(pupil:)
-    return none unless pupil
-    where.not(id: accepted_for_pupil(pupil: pupil))
+  def self.not_accepted_for_user(user:)
+    return none unless user
+    .where.not(id: accepted_for_user(user: user))
   end   
   
   def add_files(file_ids)

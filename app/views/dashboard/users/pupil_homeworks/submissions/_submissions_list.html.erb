@@ -1,3 +1,13 @@
+<% if homework.status_for(current_user).in? ['new', 'rejected'] %>
+  <div class="row">
+    <div class="col-md-12 mb-3">
+      <div class="text-center">
+        <div id="submissionFilesUploaderBtn"></div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
 <div class="timeline-group tx-13">
   <% submissions.each do |submission| %>
     <div class="timeline-item">
@@ -29,10 +39,13 @@
         <% end %>
         <nav class="nav nav-row mg-t-15">
           <% if submission.active? %>
+            <% if submission == last_active_submission %>
+              <div id="submissionFilesUploaderBtn" class="mr-2"></div>
+            <% end %>
             <%= link_to open_description_modal_dashboard_pupil_homework_submission_path(homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
               <i data-feather="edit"></i> <%= submission.description.blank? ? t("submission.add_description") : t("submission.edit_description") %>
             <% end %>
-            <%= link_to dashboard_pupil_homework_submission_path(homework, submission), method: :delete, data: { confirm: t("submission.destroy_confirm_text") }, class: "btn btn-xs mg-l-2 btn-white" do %>
+            <%= link_to dashboard_pupil_homework_submission_path(homework, submission), method: :delete, data: { confirm: t("submission.destroy_confirm_text") }, class: "btn btn-xs ml-2 btn-white" do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
           <% end %>

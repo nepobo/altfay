@@ -407,7 +407,8 @@ en:
       storage_limit_is_exceeded: You don't have free space in your files storage
       add_files: Add files
     submission:
-      new: Add submission 
+      new: Add submission
+      add_files: Add files 
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -585,6 +586,7 @@ en:
   subject:
     subjects: Subjects
     subject: Subject
+    all: All subjects
     there_are_no_subjects: There are no subjects
     new_subject_title: Add subject
     edit_subject_title: Edit subject
@@ -923,6 +925,7 @@ en:
     add_attachments: Add attachments
     attachments: Attachments
     my_submissions: My submissions
+    total: Total
     status:
       all: All
       active: Active
@@ -964,6 +967,7 @@ en:
     edit_tutor_comment: Edit comment
     add_description: Add description
     edit_description: Edit description
+    total: Total
     all: All
     active: Active
     accepted: Accepted
