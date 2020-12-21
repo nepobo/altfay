@@ -10,7 +10,8 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
                                          :show_tutor_comment, 
                                          :destroy,
                                          :open_description_modal,
-                                         :update_description]
+                                         :update_description,
+                                         :destroy_attachment]
   
   layout 'dashboard/application_nosidebar'                                    
     
@@ -77,8 +78,14 @@ class Dashboard::Users::PupilHomeworks::SubmissionsController < DashboardControl
   
   def update_description
     @submission.update_attributes(description: params[:description]) if params[:description]
-    redirect_to dashboard_pupil_homework_submissions_path(@homework, status: @status)
-  end 
+    redirect_to dashboard_pupil_homework_submissions_path(@homework)
+  end
+  
+  def destroy_attachment
+    attachment = @submission.submission_attachments.find_by_id params[:attachment_id]
+    attachment.destroy
+    redirect_to dashboard_pupil_homework_submissions_path(@homework)
+  end  
          
   private
   

@@ -65,7 +65,7 @@ class Dashboard::Users::HomeworksController < DashboardController
     
     def find_homeworks
       @homeworks = current_user.homeworks
-                               .includes(:homework_groups, :groups)
+                               .includes(:homework_groups, :groups, :subject)
                                .ordered 
     end  
   

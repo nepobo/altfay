@@ -7,6 +7,10 @@ class User::Homework < ApplicationRecord
              foreign_key: :subject_id,
              required: false
     
+  #has_one :current_submission, -> { order('id DESC').limit(1) }, 
+  #                            class_name: 'User::Homework::Submission',
+  #                            foreign_key: :homework_id
+    
   has_many :homework_groups, dependent: :destroy
   has_many :groups, through: :homework_groups
   has_many :users, through: :groups
@@ -22,32 +26,16 @@ class User::Homework < ApplicationRecord
   scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
   scope :for_group, -> (group_id) { joins(:homework_groups)
                                     .where(user_homework_groups: {group_id: group_id})
-                                  }
-  #scope :accepted, -> { left_joins(:submissions)
-  #                      .where(user_homework_submissions: { status: User::Homework::Submission.statuses[:accepted] }) }
-  #scope :not_accepted, -> { where.not(id: accepted) }                                
+                                  }                                                                
   scope :ordered, -> { order(created_at: :desc) }
   scope :for_subject, -> (subject) { where(subject_id: subject.id) }
-  
-  def self.assigned_to(pupil, accepted=false)
+    
+  def self.assigned_to(pupil)
     return none unless pupil
     joins(:homework_groups)
     .where(user_homework_groups: { group_id: pupil.tutor_groups.ids })
   end  
-  
-  def self.accepted_for_user(user:)
-    return none unless user 
-    left_joins(:submissions)
-    .where("user_homework_submissions.status = ? AND 
-            user_homework_submissions.user_id = ?",
-           User::Homework::Submission.statuses[:accepted], user.id) 
-  end
-  
-  def self.not_accepted_for_user(user:)
-    return none unless user
-    .where.not(id: accepted_for_user(user: user))
-  end   
-  
+      
   def add_files(file_ids)
     return unless file_ids.any?
     files = user.files.where(id: file_ids)
@@ -57,8 +45,8 @@ class User::Homework < ApplicationRecord
     end                     
   end
   
-  def status_for(pupil)
-    last_submission = submissions.where(user_id: pupil.id)
+  def status_for(user)
+    last_submission = submissions.where(user_id: user.id)
                                  .not_empty
                                  .ordered
                                  .first 
@@ -86,5 +74,23 @@ class User::Homework < ApplicationRecord
           .ordered
           .first&.status == status
     end 
-  end      
+  end
+   
+  def self.active_for(user)
+    select do |hw| 
+      !['accepted', 'processing'].include?(hw.status_for(user)) 
+    end 
+  end
+  
+  def self.accepted_for(user)
+    select do |hw| 
+      hw.status_for(user) == 'accepted' 
+    end 
+  end
+  
+  def self.processing_for(user)
+    select do |hw| 
+      hw.status_for(user) == 'processing' 
+    end 
+  end       
 end  

@@ -913,6 +913,9 @@ ru:
     select_subject: Выберите предмет
     no_matched_homeworks: Задания не найдены 
     there_are_no_homeworks: Задания не найдены
+    no_active: Нет заданий на выполнение
+    no_processing: Задания на проверке не найдены
+    no_accepted: Проверенные задания не найдены
     there_are_no_homeworks_for_group: Задания для группы `%{group_name}` не найдены
     new_homework_title: Создать задание
     edit_homework_title: Изменить задание
@@ -959,6 +962,7 @@ ru:
     updated: Решение было успешно изменено
     not_updated: При изменении решения произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить решение?
+    destroy_attachment_confirm: Вы действительно хотите удалить вложение?
     comment: Комментарий от учителя
     add_comment: Добавить комментарий
     edit_tutor_comment: Изменить комментарий

@@ -27,7 +27,13 @@
               <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
             <% end %>
             <% submission.submission_attachments.each do |attachment| %>
-              <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %><br/>
+              <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %>
+              <% if submission.active? %>
+                <%= link_to destroy_attachment_dashboard_pupil_homework_submission_path(homework, submission, attachment_id: attachment.id), method: :delete, class: "ml-2 text-body", data: {confirm: t('submission.destroy_attachment_confirm')} do %>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+                <% end %>
+              <% end %>
+              <br/>
             <% end %>
           </p>
         <% end %>
@@ -40,12 +46,12 @@
         <nav class="nav nav-row mg-t-15">
           <% if submission.active? %>
             <% if submission == last_active_submission %>
-              <div id="submissionFilesUploaderBtn" class="mr-2"></div>
+              <div id="submissionFilesUploaderBtn" class="mr-2 mb-2 mb-sm-0"></div>
             <% end %>
-            <%= link_to open_description_modal_dashboard_pupil_homework_submission_path(homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
+            <%= link_to open_description_modal_dashboard_pupil_homework_submission_path(homework, submission), class: "btn btn-xs btn-white mr-2 mb-2 mb-sm-0", data: {modal: true} do %>
               <i data-feather="edit"></i> <%= submission.description.blank? ? t("submission.add_description") : t("submission.edit_description") %>
             <% end %>
-            <%= link_to dashboard_pupil_homework_submission_path(homework, submission), method: :delete, data: { confirm: t("submission.destroy_confirm_text") }, class: "btn btn-xs ml-2 btn-white" do %>
+            <%= link_to dashboard_pupil_homework_submission_path(homework, submission), method: :delete, data: { confirm: t("submission.destroy_confirm_text") }, class: "btn btn-xs btn-white" do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
           <% end %>

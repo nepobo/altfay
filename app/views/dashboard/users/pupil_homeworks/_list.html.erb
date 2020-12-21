@@ -31,17 +31,18 @@
       </div>
     <% end %>
   </div>
-  <div class="row">
-    <div class="col-md-8 offset-md-2">
-      <div class="d-flex justify-content-center">
-        <%= paginate @homeworks %>
-      </div>
-    </div>  
-  </div> 
 <% else %>
   <div class="row">
     <div class="col-md-12 text-center">
-      <h2 class="mt-5"><%= t("homework.there_are_no_homeworks") %></h2>  
+      <h4 class="mt-5">
+        <% if params[:status] == 'accepted' %>
+          <%= t("homework.no_accepted") %>
+        <% elsif params[:status] == 'processing' %>
+          <%= t("homework.no_processing") %>
+        <% else %>  
+          <%= t("homework.no_active") %>
+        <% end %>  
+      </h4>  
     </div>
   </div>
 <% end %>

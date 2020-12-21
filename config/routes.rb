@@ -253,6 +253,7 @@ Rails.application.routes.draw do
                 get :show_tutor_comment
                 get :open_description_modal
                 put :update_description
+                delete :destroy_attachment
               end  
             end  
           end   

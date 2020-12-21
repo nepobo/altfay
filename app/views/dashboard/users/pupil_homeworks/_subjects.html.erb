@@ -8,7 +8,7 @@
             <h3 class="text-primary"><%= subject.title %></h3>
             <div>
               <span class="tx-12 text-body"><%= t('homework.total') %>: <span class="badge badge-secondary"><%= @homeworks.for_subject(subject).size %></span></span><br/>  
-              <span class="tx-12 text-body"><%= t('homework.status.active') %>: <span class="badge badge-primary"><%= @homeworks.for_subject(subject).select { |h| !['accepted', 'processing'].include?(h.status_for(current_user)) }.size %></span></span>
+              <span class="tx-12 text-body"><%= t('homework.status.active') %>: <span class="badge badge-primary"><%= @homeworks.for_subject(subject).active_for(current_user).size %></span></span>
             </div>
           </div>
         <% end %>  
