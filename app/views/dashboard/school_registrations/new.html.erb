@@ -104,7 +104,7 @@
               <% if false && Rails.configuration.terms %>
                 <div class="form-group">
                   <div class="custom-control custom-checkbox">
-                      <% terms_url = "/#{I18n.locale}/agreement" %>
+                      <% terms_url = "/#{I18n.locale}/data-policy" %>
                       <%= f.check_box :accepted_terms, class: "custom-control-input", placeholder: t("signup.password_confirm") %>
                       <%= f.label :accepted_terms, t("terms.accept", href: link_to(t("terms.title"), terms_url, target: "_blank")).html_safe, class: "custom-control-label" %>
                       <div class="invalid-feedback d-block"><%= @registration.errors.full_messages_for(:accepted_terms).first %></div>
