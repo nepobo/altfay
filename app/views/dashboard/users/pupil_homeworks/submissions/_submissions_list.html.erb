@@ -11,31 +11,61 @@
 <div class="timeline-group tx-13">
   <% submissions.each do |submission| %>
     <div class="timeline-item">
-      <div class="timeline-time">
-        <%= l(submission.created_at, format: :long) %>
-      </div>
       <div class="timeline-body">
-        <div><span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span></div>
+        <div>
+          <span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span><br/>
+          <%= t('added') %>: <%= l(submission.created_at, format: :long) %>
+        </div>
         <% if submission.description.present? %>
           <p class="mg-t-5">
             <%= raw submission.description %>
           </p>  
         <% end %>
         <% if submission.attachments.any? || submission.submission_attachments.any? %>
-          <p class="mt-2">
+          <div class="mt-2">
             <% submission.attachments.each do |attachment| %>
-              <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %>
+              <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %><br/>
             <% end %>
-            <% submission.submission_attachments.each do |attachment| %>
-              <%= link_to attachment.attachable.name, attachment.attachable.url, target: "_blank", class: "card-link" %>
-              <% if submission.active? %>
-                <%= link_to destroy_attachment_dashboard_pupil_homework_submission_path(homework, submission, attachment_id: attachment.id), method: :delete, class: "ml-2 text-body", data: {confirm: t('submission.destroy_attachment_confirm')} do %>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
-                <% end %>
+            <div class="row">
+              <% submission.submission_attachments.each do |attachment| %>
+                <div class="col-md-3 col-sm-4 col-12 mb-2 <%= (attachment.image? || attachment.video?) ? 'file-video' : 'file-document' %>">
+                  <div class="card card-file">
+                    <div class="dropdown-file">
+                      <% if submission.active? %>
+                        <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+                        <div class="dropdown-menu dropdown-menu-right">
+                          <%= link_to destroy_attachment_dashboard_pupil_homework_submission_path(homework, submission, attachment_id: attachment.id), method: :delete, class: "dropdown-item delete", data: {confirm: t('submission.destroy_attachment_confirm')} do %>
+                            <i data-feather='trash'></i>
+                            <%= t('delete') %>
+                          <% end %>
+                        </div>
+                      <% end %>  
+                    </div>
+                    <% if attachment.image? %>
+                      <div class="card-file-thumb tx-primary">
+                        <%= image_tag attachment.attachable.url, id: "image#{attachment.id}", class: "hws-image", style: "cursor: pointer;" %>
+                      </div>
+                    <% elsif attachment.video? %>
+                      <div class="card-file-thumb tx-danger" >
+                        <%= link_to dashboard_pupil_video_path(attachment.attachable.content), data: { modal: true } do %>
+                          <%= image_tag attachment.attachable.content.image_url %>
+                        <% end %>
+                      </div>  
+                    <% else %>
+                      <div class="card-file-thumb <%= FileTypeIcon.color(attachment.attachable.file_type) %>" >
+                        <%= link_to attachment.attachable.url, target: "_blank"  do %>
+                          <i class="<%= FileTypeIcon.for_file_type(attachment.attachable.file_type) %>"></i>
+                        <% end %>
+                      </div>
+                    <% end %>  
+                    <div class="card-body">
+                      <h6><%= attachment.attachable.content.file_orig_name %></h6>
+                    </div>
+                  </div>
+                </div>
               <% end %>
-              <br/>
-            <% end %>
-          </p>
+            </div>
+          </div>
         <% end %>
         <% if submission.comment.present? %>
           <p>

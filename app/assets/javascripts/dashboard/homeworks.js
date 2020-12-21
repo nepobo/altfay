@@ -27,5 +27,12 @@ $(document).ready(function() {
         tabTrigger.show();
       })
     });
-  }  
+  };
+  
+  if (controller == "dashboard/users/homeworks/submissions" || 
+      controller == "dashboard/users/pupil_homeworks/submissions") {
+    if ($('img.hws-image').length > 0) {
+      $('img.hws-image').viewer();
+    };  
+  };        
 })  

@@ -1,5 +1,6 @@
 <% content_for :javascripts do %>
   <%= javascript_packs_with_chunks_tag 'homework_submission_container' %>
+  <%= javascript_include_tag 'viewer/viewer.min', 'viewer/jquery-viewer.min', defer: true %>
   <%= javascript_tag do %>
     window.homework_id = "<%= @homework&.id %>"
     window.submission_id = "<%= @last_active_submission&.id %>" 
@@ -7,7 +8,8 @@
 <% end %>
 
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.profile', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.profile', 'viewer', media: 'all'  %>
   <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
 <% end %>
 

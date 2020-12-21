@@ -4,8 +4,11 @@ import PropTypes from 'prop-types'
 import SubmissionFilesUploader from './components/homework/SubmissionFilesUploader'
 
 document.addEventListener('DOMContentLoaded', () => {
-  ReactDOM.render(
-    <SubmissionFilesUploader />,
-    document.getElementById('submissionFilesUploaderBtn'),
-  )
+  var element = document.getElementById('submissionFilesUploaderBtn')
+  if (element) {
+    ReactDOM.render(
+      <SubmissionFilesUploader />,
+      element,
+    )
+  }  
 })
