@@ -249,6 +249,11 @@ class Meeting < ApplicationRecord
     attendees.create(user_id: user.id)
   end
   
+  def has_attendee?(user)
+    return false unless user
+    attendees.exists?(user_id: user.id)
+  end  
+  
   def accessible_for?(user)
     return true if user == owner
     return true if access_public?

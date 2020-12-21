@@ -436,6 +436,7 @@ en:
     no_upcoming_lessons: There no upcoming lessons
     upcoming_lessons: Upcoming lessons
     report: Report
+    attended_lesson: Attended the lesson
   mailer:
     user:
       password_reset:

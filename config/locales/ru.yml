@@ -441,6 +441,7 @@ ru:
     no_upcoming_lessons: Нет предстоящих уроков
     upcoming_lessons: Предстоящие уроки
     report: Отчет
+    attended_lesson: Был на уроке
   mailer:
     user:
       password_reset:

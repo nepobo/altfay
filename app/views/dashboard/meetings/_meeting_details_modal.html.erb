@@ -46,11 +46,16 @@
     </p>
   <% end %>  
 
-  <% if meeting.description %>
+  <% unless meeting.description.blank? %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.description") %></label>
     <p class="event-desc tx-gray-900 mg-b-40">
       <%= truncate(strip_tags(meeting.description), length: 200) %>
     </p>
+  <% end %>
+  
+  <% if current_user.school_pupil? %>
+    <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03 mg-b-20"><%= t("school.attended_lesson") %></label>: 
+    <%= meeting.has_attendee?(current_user) ? t('_yes') : t('_no') %> 
   <% end %>
   
   <% if meeting.can_managed_by?(current_user) %>
