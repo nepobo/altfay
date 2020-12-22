@@ -5,8 +5,13 @@
 
 <% if current_user.school_pupil? && @subjects.any? %>
   <div class="row">
-    <div class="col-md-8 offset-md-2 mb-2 text-center">
+    <div class="col-md-8 offset-md-2 mb-1 text-center">
       <h5><%= t('homework.select_subject') %></h5>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 text-center mb-2">
+      <%= link_to t('instruction.view_homework_instruction'), "https://altfay.com/ru/dashboard/instructions/5" %>
     </div>
   </div>
   <%= render 'subjects', subjects: @subjects unless @subject.present? %>

@@ -1263,6 +1263,8 @@ ru:
     updated: Инструкция была успешно изменена
     not_updated: Ошибка при изменении инструкции
     have_questions: Остались вопросы?
+    view: Посмотреть инструкцию
+    view_homework_instruction: Посмотреть инструкцию по работе с домашними заданиями
   invitation:
     invitation: Приглашение
     created_at: Дата

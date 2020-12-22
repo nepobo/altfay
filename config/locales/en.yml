@@ -1258,6 +1258,8 @@ en:
     updated: Instruction has been successfully updated
     not_updated: Unable to update instruction
     have_questions: Still have questions?
+    view: View
+    view_homework_instruction: View instruction how to use homeworks
   invitation:
     invitation: Invitation
     created_at: Date
