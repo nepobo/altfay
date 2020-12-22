@@ -29,7 +29,7 @@ Rails.application.configure do
   end
   
   config.after_initialize do
-    Bullet.enable = true
+    Bullet.enable = false
     Bullet.alert = true
     Bullet.bullet_logger = true
   end  

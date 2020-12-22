@@ -1,6 +1,6 @@
 <% content_for :javascripts do %>
   <%= javascript_packs_with_chunks_tag 'homework_submission_container' %>
-  <%= javascript_include_tag 'viewer/viewer.min', 'viewer/jquery-viewer.min', defer: true %>
+  <%= javascript_include_tag 'viewer/viewer.min', 'viewer/jquery-viewer.min' %>
   <%= javascript_tag do %>
     window.homework_id = "<%= @homework&.id %>"
     window.submission_id = "<%= @last_active_submission&.id %>" 
