@@ -71,9 +71,9 @@ class SubmissionFilesUploader extends React.Component {
   handleClose () {
     const { uploadedFiles, submissionId } = this.state
     
-    if ( uploadedFiles == 0 && submissionId ) {
-      client.deleteHomeworkSubmission(window.homework_id, submissionId)
-    }
+    //if ( uploadedFiles == 0 && submissionId ) {
+    //  client.deleteHomeworkSubmission(window.homework_id, submissionId)
+    //}
     
     this.setState({
       modalOpen: false
