@@ -32,10 +32,7 @@
 <% else %>
   <div class="row">
     <div class="col-md-12 text-center">
-      <h4 class="mt-5"><%= t("homework.there_are_no_homeworks_for_group", group_name: @group.name) %></h4>  
-      <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-primary" do %>
-        <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
-      <% end %>
+      <h5 class="mt-5"><%= t("homework.there_are_no_homeworks_for_group", group_name: @group.name) %></h5>
     </div>
   </div>
 <% end %>
