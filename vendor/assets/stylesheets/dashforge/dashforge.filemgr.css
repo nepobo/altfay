@@ -200,7 +200,7 @@
     background-color: transparent; }
   .card-file h6 {
     margin-bottom: 0; }
-    .card-file h6 a {
+    .card-file h6 a, .card-file h6 {
       white-space: nowrap;
       text-overflow: ellipsis;
       overflow: hidden;

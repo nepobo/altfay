@@ -10,7 +10,14 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
                           .uniq
                           .compact
                           .sort_by { |sub| sub.title&.strip }
-    @homeworks = @homeworks.ordered.page(params[:page]).per(8)
+    @homeworks = @homeworks.ordered
+    @filtered_homeworks = if params[:status] == 'accepted'
+      @homeworks.accepted_for(current_user)
+    elsif params[:status] == 'processing'
+      @homeworks.processing_for(current_user)
+    else
+      @homeworks.active_for(current_user)
+    end 
   end
   
   def subject
@@ -18,8 +25,13 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
     @homeworks = @homeworks.for_subject(@subject)
                            .includes(:user)
                            .ordered
-                           .page(params[:page])
-                           .per(8)
+    @filtered_homeworks = if params[:status] == 'accepted'
+      @homeworks.accepted_for(current_user)
+    elsif params[:status] == 'processing'
+      @homeworks.processing_for(current_user)
+    else
+      @homeworks.active_for(current_user)
+    end                              
   end  
     
   def show

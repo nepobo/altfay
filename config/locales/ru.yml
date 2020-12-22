@@ -413,7 +413,8 @@ ru:
       storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
       add_files: Добавить файлы
     submission:
-      new: Добавить решение  
+      new: Добавить решение
+      add_files: Добавить файлы
   landing:
     about: "%{href} это простой внешний интерфейс для Вашего сервера вебконференций с открытым кодом BigBlueButton. Вы можете создавать собственные комнаты для встреч или присоединяться к комнатам созданным другими пользователями используя короткую и удобную ссылку."
     welcome: Добро пожаловать в Altfay
@@ -591,6 +592,7 @@ ru:
   subject:
     subjects: Предметы
     subject: Предмет
+    all: Все предметы
     there_are_no_subjects: Предметы еще не добавлены
     new_subject_title: Добавить предмет
     edit_subject_title: Изменить пердмет
@@ -912,6 +914,9 @@ ru:
     select_subject: Выберите предмет
     no_matched_homeworks: Задания не найдены 
     there_are_no_homeworks: Задания не найдены
+    no_active: Нет заданий на выполнение
+    no_processing: Задания на проверке не найдены
+    no_accepted: Проверенные задания не найдены
     there_are_no_homeworks_for_group: Задания для группы `%{group_name}` не найдены
     new_homework_title: Создать задание
     edit_homework_title: Изменить задание
@@ -931,11 +936,12 @@ ru:
     add_attachments: Добавить вложения
     attachments: Вложения
     my_submissions: Мои решения
+    total: Всего заданий
     status:
       all: Все
-      active: Активные
+      active: Нужно выполнить
       new: Новое
-      processing: Проверяется
+      processing: На проверке
       accepted: Проверено
       rejected: На доработку
   submission:
@@ -957,6 +963,7 @@ ru:
     updated: Решение было успешно изменено
     not_updated: При изменении решения произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить решение?
+    destroy_attachment_confirm: Вы действительно хотите удалить вложение?
     comment: Комментарий от учителя
     add_comment: Добавить комментарий
     edit_tutor_comment: Изменить комментарий
@@ -970,7 +977,8 @@ ru:
     attachments: Вложения
     tutor_comment: Комментарий от преподавателя
     accept: Принять
-    reject: Отклонить
+    reject: Вернуть на доработку
+    total: Всего решений
     all: Все
     active: На проверку
     accepted: Проверено

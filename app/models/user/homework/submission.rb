@@ -48,6 +48,16 @@ class User::Homework::Submission < ApplicationRecord
     end
   end
   
+  #def self.latest
+  #  select('DISTINCT ON(user_homework_submissions.homework_id) 
+  #          user_homework_submissions.homework_id, 
+  #          user_homework_submissions.status, 
+  #          user_homework_submissions.id, 
+  #          user_homework_submissions.created_at')
+  #  .order('user_homework_submissions.homework_id, 
+  #          user_homework_submissions.created_at DESC')
+  #end
+  
   def self.prune_empty_records
     empty.destroy_all
   end  

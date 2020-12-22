@@ -7,19 +7,10 @@ $(document).ready(function() {
     
     $("select[name='group_id']").on("change", function(){
       $(this).closest('form').submit()
-      //var group_id = this.value;
-      //var form = $(this).closest("form");
-      //$.ajax({
-      //  url: form.attr("action"),
-      //  type: 'GET',
-      //  data: {group_id: group_id},
-      //  dataType: 'script',
-      //  headers: {
-      //    'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
-      //  }
-      //})
-      //.done(function(data) { return true })
-      //.fail(function(data) { return true })
+    });
+    
+    $("select[name='subject_id']").on("change", function(){
+      $(this).closest('form').submit()
     });
     
     $("input[type='search']").on("keyup", function(){
@@ -36,5 +27,12 @@ $(document).ready(function() {
         tabTrigger.show();
       })
     });
-  }  
+  };
+  
+  if (controller == "dashboard/users/homeworks/submissions" || 
+      controller == "dashboard/users/pupil_homeworks/submissions") {
+    if ($('img.hws-image').length > 0) {
+      $('img.hws-image').viewer();
+    };  
+  };        
 })  

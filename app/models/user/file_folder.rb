@@ -25,6 +25,7 @@ class User::FileFolder < ApplicationRecord
   scope :ordered, -> { order(:position, :name) }
   scope :ordered_by_name, -> { order(:name) }
   scope :exclude_folders, -> (ids) { where.not(id: ids) }
+  scope :not_for_homeworks, -> { where(homeworks_folder: false) }
   
   def self.with_name(folder_name)
     return none unless folder_name

@@ -92,6 +92,10 @@ class User::Document < ApplicationRecord
   
   def image_url
     ""
+  end
+  
+  def image?
+    self.file_type&.include?('image/')
   end  
   
   private 

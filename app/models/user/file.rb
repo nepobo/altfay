@@ -84,6 +84,10 @@ class User::File < ApplicationRecord
     self.content_type == "User::Document"
   end
   
+  def image?
+    document? && content.image?
+  end  
+  
   def copy_to(f_ids)
     return make_copy.save unless f_ids
     folders_to_copy = owner.file_folders.where(id: f_ids)

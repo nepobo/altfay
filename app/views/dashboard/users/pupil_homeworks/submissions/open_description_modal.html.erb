@@ -1,14 +1,12 @@
 <%= content_for :title, t("submission.description") %>
 
-<%= content_for :modal_size, "modal-xl" %>
-
 <%= form_tag update_description_dashboard_pupil_homework_submission_path(@homework, @submission), method: :put do %>
   <div class="modal-body">
     <div class="form-group">
       <div class="row">
         <div class="col-md-12">
           <%= label_tag :description, t("submission.description"), class: "form-label" %>
-          <%= text_area_tag :description, @submission.description, class: "form-control" %>
+          <%= text_area_tag :description, @submission.description, rows: 5, class: "form-control" %>
         </div>
       </div>
     </div>

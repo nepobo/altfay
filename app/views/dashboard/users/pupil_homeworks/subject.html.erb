@@ -21,4 +21,22 @@
   </nav>
 <% end %>
 
-<%= render 'list', homeworks: @homeworks %>  
+<% if @homeworks.any? %>
+  <div class="row">
+    <div class="col-md-12 text-center mb-4">
+      <div class="btn-group" role="group" aria-label="contact roles">
+        <%= link_to dashboard_pupil_homeworks_subject_path(@subject), class: "btn btn-xs btn-white #{params[:status].blank? ? 'active' : ''}", aria: { pressed: params[:status].blank? } do %>
+          <%= t("homework.status.active") %> <span class="badge bg-light text-dark"><%= @homeworks.active_for(current_user).size %></span>
+        <% end %>
+        <%= link_to dashboard_pupil_homeworks_subject_path(@subject, status: "processing"), class: "btn btn-xs btn-white #{params[:status] == "processing" ? 'active' : ''}", aria: { pressed: params[:status] == "processing" } do %>
+          <%= t("homework.status.processing") %> <span class="badge bg-light text-dark"><%= @homeworks.processing_for(current_user).size %></span>
+        <% end %>
+        <%= link_to dashboard_pupil_homeworks_subject_path(@subject, status: "accepted"), class: "btn btn-xs btn-white #{params[:status] == "accepted" ? 'active' : ''}", aria: { pressed: params[:status] == "accepted" } do %>
+          <%= t("homework.status.accepted") %> <span class="badge bg-light text-dark"><%= @homeworks.accepted_for(current_user).size  %></span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<%= render 'list', homeworks: @filtered_homeworks %>  
