@@ -18,7 +18,7 @@
   <span class="badge <%= homework_status_badge_class(@homework, current_user) %>"><%= t("homework.status.#{@homework.status_for(current_user)}") %></span>
 <% end %>
 
-<%= content_for :after_page_title do %>
+<% content_for :after_page_title do %>
   <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
 <% end %>
 
@@ -60,8 +60,8 @@
     <% else %>
       <div class="row">
         <div class="col-md-12 text-center">
-          <h4 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h4>
           <div id="submissionFilesUploaderBtn"></div>
+          <h5 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h5>
         </div>
       </div>
     <% end %>

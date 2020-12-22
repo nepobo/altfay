@@ -120,16 +120,20 @@ class SubmissionFilesUploader extends React.Component {
     return (
       <div>
         { !window.submission_id && 
-          <a className="btn btn-sm btn-primary text-white" style={{cursor: 'pointer'}} onClick={this.handleOpen} disabled={isLoading}>
+          <a className="btn btn-sm btn-white" style={{cursor: 'pointer'}} onClick={this.handleOpen} disabled={isLoading}>
             { isLoading &&
               <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            }
+            { !isLoading &&
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             }
             <span className="mg-l-5">{ window.t("submission.new") }</span>
           </a>
         }
         { window.submission_id &&
           <a className="btn btn-xs btn-white" style={{cursor: 'pointer'}} onClick={this.handleOpen}>
-            <i data-feather="plus"></i>{ window.t("submission.add_files") }
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            { window.t("submission.add_files") }
           </a>
         }  
         <DashboardModal
