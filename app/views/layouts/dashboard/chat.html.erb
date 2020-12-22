@@ -7,7 +7,7 @@
     <%= stylesheet_packs_with_chunks_tag 'conversation_container' %>
     <%= yield :stylesheets %>
     <%= javascript_include_tag 'dashboard' %>
-    <%= javascript_include_tag 'dashforge/dashforge.chat' %>
+    <%= javascript_include_tag 'dashforge/dashforge.chat', defer: 'defer' %>
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
     <%= javascript_packs_with_chunks_tag 'conversation_container' %>
     <%= javascript_tag do %>
