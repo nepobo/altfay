@@ -1,24 +1,6 @@
 <%= content_for :page_title, t('homework.homeworks') %>
 
-<%= content_for :page_actions do %>
-  <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
-    <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
-  <% end %> 
-<% end %>
-
-<% content_for :javascripts do %>
-  <%= javascript_packs_with_chunks_tag 'homework_files_container' %>
-  <%= javascript_tag do %>
-    window.homework_id = "<%= @homework&.id %>" 
-  <% end %>
-<% end %>
-
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
-  <%= stylesheet_packs_with_chunks_tag 'homework_files_container' %>
-<% end %>
-
-<% if current_user.school_tutor? %>
+<% if false # current_user.school_tutor? %>
   <div class="row">
     <div class="col-md-8 offset-md-2 text-right mb-2">
       <%= link_to t('instruction.view_homework_instruction'), "https://altfay.com/ru/dashboard/instructions/4" %>
@@ -26,53 +8,10 @@
   </div>
 <% end %>
 
-<% if @homeworks.any? || (@homeworks.blank? && @group.present?) %>
-  <div class="row mb-3">
-    <div class="col-md-8 offset-md-2">
-      <%= form_tag dashboard_homeworks_path, method: :get do %>
-        <% if @subjects.size > 1 %>
-          <div class="row">
-            <div class="col-sm-6">
-              <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group&.id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
-            </div>
-            <div class="col-sm-6">
-              <%= select_tag("subject_id", options_for_select(@subjects.collect { |s| [s.title, s.id] }, @subject&.id), {class: "form-control multiselect", include_blank: false, prompt: t("subject.all")}) %>
-            </div>
-          </div>
-        <% else %>
-          <div class="row">
-            <div class="col-sm-12">
-              <%= select_tag("group_id", options_for_select(current_user.groups.ordered.collect { |g| [g.name, g.id] }, @group&.id), {class: "form-control multiselect", include_blank: false, prompt: t("homework.all_groups"), "data-live-search": "true"}) %>
-            </div>
-          </div>
-        <% end %>
-      <% end %>  
-    </div>
+<div class="row">
+  <div class="col-md-8 offset-md-2 mb-3 text-center">
+    <h5><%= current_user.school_tutor? ? t('homework.select_class') : t('homework.select_group') %></h5>
   </div>
-<% end %>  
+</div>
 
-<% if @homeworks.any? %>
-  <div class="row" id="homeworkList">
-    <%= render "list", homeworks: @homeworks %>
-  </div>
-  <div class="row">
-    <div class="col-md-8 offset-md-2">
-      <div class="d-flex justify-content-center">
-        <%= paginate @homeworks %>
-      </div>
-    </div>  
-  </div> 
-<% else %>
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <% if @group.present? %>
-        <h4 class="mt-5"><%= t("homework.there_are_no_homeworks_for_group", group_name: @group.name) %></h4>
-      <% else %>
-        <h2 class="mt-5"><%= t("homework.there_are_no_homeworks") %></h2>
-        <%= link_to new_dashboard_homework_path, class: "btn btn-sm btn-primary" do %>
-          <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
-        <% end %>
-      <% end %>   
-    </div>
-  </div>
-<% end %>
+<%= render 'groups', groups: @groups %>

@@ -8,21 +8,23 @@ class Dashboard::Users::HomeworksController < DashboardController
   
   def index
     authorize User::Homework, :index?
-    @group = current_user.groups.find_by_id params[:group_id]
-    @subject = current_user.company_subjects.find_by_id params[:subject_id]
-    @subjects = @homeworks.map(&:subject)
-                          .uniq
-                          .compact
-                          .sort_by { |sub| sub.title&.strip }
-    @homeworks = @homeworks.for_group(params[:group_id]) if @group.present?
-    @homeworks = @homeworks.for_subject(@subject) if @subject.present?
-    #@homeworks = @homeworks.with_title(params[:search]) if params.key?(:search)
-    @homeworks = @homeworks.page(params[:page]).per(8)
+    @groups = current_user.groups.ordered
   end
+  
+  def group
+    @group = current_user.groups.find params[:group_id]
+    @homeworks = @homeworks.for_group(@group.id)
+                           .ordered                                
+  end  
   
   def new
     @homework = current_user.homeworks.new
     authorize @homework
+    @group = current_user.groups.find_by_id params[:group_id]
+    unless @group
+      flash[:alert] = 'Unable to find group'
+      redirect_to(dashboard_homeworks_path) && return 
+    end  
   end
   
   def edit

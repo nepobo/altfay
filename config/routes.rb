@@ -277,6 +277,9 @@ Rails.application.routes.draw do
             resources :attachments, only: :destroy 
           end  
         end
+        get '/homeworks/group/:group_id', 
+            to: 'homeworks#group',
+            as: :homeworks_group
         resources :notifications, only: :show  
       end
       

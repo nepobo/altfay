@@ -930,6 +930,8 @@ en:
     attachments: Attachments
     my_submissions: My submissions
     total: Total
+    select_class: Select class
+    select_group: Select group
     status:
       all: All
       active: Active

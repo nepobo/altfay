@@ -937,6 +937,8 @@ ru:
     attachments: Вложения
     my_submissions: Мои решения
     total: Всего заданий
+    select_class: Выберите класс
+    select_group: Выберите группу
     status:
       all: Все
       active: Нужно выполнить

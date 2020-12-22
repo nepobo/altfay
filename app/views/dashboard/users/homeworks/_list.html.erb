@@ -4,7 +4,7 @@
       <div class="card-body d-sm-flex d-block justify-content-between">
         <div class="">
           <h5 class="mg-b-2 d-sm-block d-flex">
-            <%= link_to homework.title, dashboard_homework_path(homework) %>
+            <%= link_to homework.title, dashboard_homework_submissions_path(homework) %>
             <div class="d-block d-sm-none ml-auto">
               <a href="" class="dropdown-link text-dark" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
               <div class="dropdown-menu dropdown-menu-right dropdown-file">
@@ -17,11 +17,10 @@
               </div>
             </div>
           </h5>
-          <span class="tx-12"><%= t('homework.groups') %>: <%= homework_groups_size_s(homework) %></span>
           <% if homework.subject.present? %>
-            <span class="tx-12">, <%= t('subject.subject') %>: <%= homework.subject&.title %></span>
+            <span class="tx-12"><%= homework.subject&.title %>.</span>
           <% end %>
-          <br/><span class="tx-12"><%= t('homework.added', date: homework_created_date(homework)) %></span>
+          <span class="tx-12"><%= t('homework.added', date: homework_created_date(homework)) %></span>
         </div>
         <div>
           <span class="tx-12"><%= t('submission.total') %>: <span class="badge bg-light text-dark"><%= homework.users_with_submissions.size %></span></span><br/>  

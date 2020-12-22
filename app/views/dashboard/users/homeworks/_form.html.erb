@@ -2,18 +2,14 @@
 
 <%= form_for @homework, as: :homework, url: url, method: @homework.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
   <div class="card-body">
+    <%= f.hidden_field :group_ids, value: @group.id, multiple: true unless @homework.persisted? %>
     <div class="form-group">
       <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-12">
           <%= f.label :title, class: "form-label" %>
           <span class="form-required"></span>
           <%= f.text_field :title, class: "form-control #{form_is_invalid?(@homework, :title)}", required: true, placeholder: true %>
           <div class="invalid-feedback d-block"><%= @homework.errors.full_messages_for(:title).first %></div>
-        </div>
-        <div class="col-md-6">
-          <%= f.label :group_ids, t("homework.groups"), class: "form-label" %>
-          <%= f.select :group_ids, options_for_select(current_user.groups.ordered.collect {|g| [ g.name, g.id ] }, @homework.group_ids), {include_blank: false}, {required: true, class: "form-control multiselect #{form_is_invalid?(@homework, :group_ids)}", multiple: "multiple", "data-live-search": "true"} %>
-          <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:group_ids).first %></div>
         </div>
       </div>
       <br/>

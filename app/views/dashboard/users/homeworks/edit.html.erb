@@ -16,6 +16,9 @@
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
       <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_homeworks_path %></li>
+      <% if (group = @homework.groups.first).present? %>
+        <li class="breadcrumb-item"><%= link_to group.name, dashboard_homeworks_group_path(group) %></li>
+      <% end %>
       <li class="breadcrumb-item active" aria-current="page"><%= t("homework.edit_homework_title") %></li>
     </ol>
   </nav>
