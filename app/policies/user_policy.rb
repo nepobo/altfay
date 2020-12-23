@@ -1,5 +1,9 @@
 class UserPolicy < ApplicationPolicy
   
+  def create?
+    user.admin? || user.school_admin?
+  end  
+  
   def add_to_contacts?
     return false if user.simple_user?
     true

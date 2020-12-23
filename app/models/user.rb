@@ -8,6 +8,7 @@ class User < ApplicationRecord
   
   include ::APIConcern
   include ::BbbApi
+  include ::UidConcern
   include ActiveModel::Dirty
   
   #translates :first_name, :last_name
@@ -101,6 +102,7 @@ class User < ApplicationRecord
                           association_foreign_key: :subject_id
                                               
   before_create { generate_token(:remember_token) }
+  before_create :set_uid
 
   with_options if: :not_simple_user do
     after_create :set_phone_e164
@@ -542,6 +544,10 @@ class User < ApplicationRecord
   
     def not_simple_user
       !self.simple_user
+    end
+    
+    def set_uid
+      self.uid = random_user_uid if self.uid.blank?
     end  
 
     def sanitize_phone

@@ -1,0 +1,3 @@
+<%= content_for :title, @role == 'tutor' ? t('school.add_tutor') : t('school.add_pupil') %>
+
+<%= render 'form', registration: @registration, company: @company, groups: @groups %>

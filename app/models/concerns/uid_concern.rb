@@ -13,4 +13,8 @@ module UidConcern
   def random_uid
     [owner.name_chunk, uid_chunk, uid_chunk].join('-').downcase
   end
+  
+  def random_user_uid
+    "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
+  end  
 end

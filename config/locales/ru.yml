@@ -428,8 +428,8 @@ ru:
   login: Войти
   school_registration:  
     select_a_school_role: Зарегистрироваться как 
-    select_class: Выберите ваш класс
-    select_subjects: Выберите ваши предметы
+    select_class: Выберите класс
+    select_subjects: Выберите предметы
   school:
     all_contacts: Все
     tutors: Учителя
@@ -443,6 +443,8 @@ ru:
     upcoming_lessons: Предстоящие уроки
     report: Отчет
     attended_lesson: Был на уроке
+    add_tutor: Добавить учителя
+    add_pupil: Добавить ученика
   mailer:
     user:
       password_reset:
@@ -725,6 +727,8 @@ ru:
         files: Файлы
         schedule: Расписание  
   user:
+    create_success: Пользователь был успешно создан
+    create_error: Произошли проблемы при создании пользователя
     phone:
       has_already_been_taken: уже занят
     email:

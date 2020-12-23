@@ -5,14 +5,14 @@ class SchoolRegistration
   attr_accessor(
     :first_name, :last_name, :time_zone, :language, :company_id, :accepted_terms, 
     :password, :password_confirmation, :company_group_id, :company_subject_ids, 
-    :company_role, :username, :name
+    :company_role, :username, :name, :group_ids
   )
   
   attr_reader :user
   
   with_options presence: true do 
     validates :first_name, :last_name, length: { maximum: 256 }
-    validates :username, length: { minimum: 4 }
+    #validates :username, length: { minimum: 4 }
     validates :company_role
   end
   
@@ -20,7 +20,7 @@ class SchoolRegistration
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
 
-  validate :username_is_unique                             
+  #validate :username_is_unique                             
         
   def register
     return false if invalid?
@@ -31,6 +31,7 @@ class SchoolRegistration
       add_user_to_company
       assign_user_role
       add_company_subjects
+      create_assignments
       add_user_to_company_group
     end
     true
@@ -52,7 +53,7 @@ class SchoolRegistration
     hash[:uid] = "gl-#{(0...12).map { (65 + rand(26)).chr }.join.downcase}"
 		hash[:first_name] = first_name.strip
 		hash[:last_name] = last_name.strip
-    hash[:username] = username.strip
+    hash[:username] = generate_username #username.strip
     hash[:accepted_terms] = accepted_terms
     hash[:language] = language
     hash[:password] = password
@@ -105,6 +106,27 @@ class SchoolRegistration
     group = @company.groups.find_by_id self.company_group_id
     return unless group
     group.add_member(@user)
-  end  
+  end 
   
+  def generate_username
+    @company = Company.find_by_id self.company_id
+    if self.company_role == 'tutor'
+      total_teachers = @company.tutors.size
+      ['teacher', @company.id, (total_teachers +1)].join
+    else
+      total_pupils = @company.pupils.size
+      ['pupil', @company.id, (total_pupils +1)].join
+    end    
+  end
+  
+  def create_assignments
+    return if @user.pupil?
+    groups = @company.groups.where(id: self.group_ids)
+    groups.each do |group|
+      next if @user.company_assignments
+                    .exists?(company_group_id: group.id)
+      @user.company_assignments
+           .create({company_id: @company.id, company_group_id: group.id})                 
+    end
+  end  
 end  

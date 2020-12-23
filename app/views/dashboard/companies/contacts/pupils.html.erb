@@ -5,6 +5,9 @@
   <div class="search-form" data-target="search">
     <input type="search" class="form-control" placeholder="<%= t("search") %>">
   </div>
+  <%= link_to new_dashboard_company_user_path(@company, role: 'pupil'), class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("school.add_pupil") %>"><i data-feather="plus"></i></span>
+  <% end if policy(User).create? %>
 <% end %>
 
 <% content_for :left_sidebar do %>
