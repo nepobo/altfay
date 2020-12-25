@@ -56,18 +56,19 @@ class User::Homework < ApplicationRecord
     "rejected"
   end
   
-  def users_with_submissions
-    users.joins(:homework_submissions)
+  def users_with_submissions(group)
+    group.users
+         .joins(:homework_submissions)
          .includes(:homework_submissions)
          .where(user_homework_submissions: {homework_id: self.id})
          .merge(User::Homework::Submission.not_empty)
   end  
   
-  def users_with_submission_status(status)
-    return users_with_submissions unless ['active', 
-                                          'accepted', 
-                                          'rejected'].include?(status)
-    users_with_submissions.select do |user| 
+  def users_with_submission_status(group, status)
+    return users_with_submissions(group) unless ['active', 
+                                                 'accepted', 
+                                                 'rejected'].include?(status)
+    users_with_submissions(group).select do |user| 
       user.homework_submissions
           .not_empty
           .where(homework: self)

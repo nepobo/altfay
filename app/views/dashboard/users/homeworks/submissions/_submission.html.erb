@@ -43,6 +43,11 @@
       </div>
     </div>
   <% end %>
+  <% if submission.score.present? %>
+    <p>
+      <div><strong><%= t('submission.score') %>:</strong> <%= submission.score %></div>
+    </p>
+  <% end %>
   <% if submission.comment.present? %>
     <p>
       <div><strong><%= t('submission.comment') %>:</strong></div>
@@ -51,14 +56,14 @@
   <% end %>
   <nav class="nav nav-row mg-t-15">
     <% if submission.active? %>
-      <%= link_to open_accept_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-white" do %>
+      <%= link_to open_accept_modal_dashboard_homework_group_homework_submission_path(group, homework, submission), data: {modal: true}, class: "btn btn-xs btn-white" do %>
         <i data-feather="check"></i> <%= t("submission.accept") %>
       <% end %>
-      <%= link_to open_reject_modal_dashboard_homework_submission_path(homework, submission), data: {modal: true}, class: "btn btn-xs btn-white ml-2" do %>
+      <%= link_to open_reject_modal_dashboard_homework_group_homework_submission_path(group, homework, submission), data: {modal: true}, class: "btn btn-xs btn-white ml-2" do %>
         <i data-feather="x-circle"></i> <%= t("submission.reject") %>
       <% end %>
     <% else %>
-      <%= link_to open_comment_modal_dashboard_homework_submission_path(homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
+      <%= link_to open_comment_modal_dashboard_homework_group_homework_submission_path(group, homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
         <i data-feather="edit"></i> <%= submission.comment.present? ? t("submission.edit_tutor_comment") : t("submission.add_comment") %>  
       <% end %>  
     <% end %>

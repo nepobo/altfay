@@ -21,24 +21,22 @@
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_homeworks_path %></li>
-      <% if group = @homework.groups.first %>
-        <li class="breadcrumb-item"><%= link_to group.name, dashboard_homeworks_group_path(group) %></li>
-      <% end %>
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), dashboard_homework_group_homeworks_path(@group) %></li>
+      <li class="breadcrumb-item"><%= link_to @group.name, dashboard_homework_group_homeworks_path(@group) %></li>
       <li class="breadcrumb-item active" aria-current="page"><%= @homework.title %></li>
     </ol>
   </nav>
 <% end %>
 
 <%= content_for :page_actions do %>
-  <%= link_to edit_dashboard_homework_path(@homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+  <%= link_to edit_dashboard_homework_group_homework_path(@group, @homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
     <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t('edit') %></span>
   <% end %>
   <div id="homeworkFilesTreeBtn"></div>
-  <%= link_to open_copy_modal_dashboard_homework_path(@homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+  <%= link_to open_copy_modal_dashboard_homework_group_homework_path(@group, @homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
     <i data-feather="copy"></i> <span class="d-none d-sm-inline mg-l-5"><%= t('copy') %></span>
   <% end %>
-  <%= link_to dashboard_homework_path(@homework), method: :delete, data: { confirm: t("homework.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
+  <%= link_to open_destroy_confirm_modal_dashboard_homework_group_homework_path(@group, @homework, group_id: @group.id), data: { modal: true }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
     <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
   <% end %>
 <% end %>
@@ -54,11 +52,11 @@
     <div class="col-md-12 mg-t-10">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
         <li class="nav-item">
-          <%= active_link_to t('homework.details'), dashboard_homework_path(@homework), class: "nav-link d-flex align-items-center" %>
+          <%= active_link_to t('homework.details'), dashboard_homework_group_homework_path(@group, @homework), class: "nav-link d-flex align-items-center" %>
         </li>
         <li class="nav-item">
-          <%= active_link_to dashboard_homework_submissions_path(@homework), class: "nav-link" do %>
-            <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions.size %></span>
+          <%= active_link_to dashboard_homework_group_homework_submissions_path(@group, @homework), class: "nav-link" do %>
+            <%= t('submission.submissions') %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions(@group).size %></span>
           <% end %>
         </li>
       </ul>
@@ -66,5 +64,5 @@
   </div>
 <% end %>
 
-<%= render "homework_details", homework: @homework %>
+<%= render "homework_details", homework: @homework, group: @group %>
 

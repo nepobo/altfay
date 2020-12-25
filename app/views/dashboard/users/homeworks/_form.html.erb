@@ -1,4 +1,4 @@
-<% url = @homework.new_record? ? dashboard_homeworks_path : dashboard_homework_path(@homework) %>
+<% url = @homework.new_record? ? dashboard_homework_group_homeworks_path(@group) : dashboard_homework_group_homework_path(@group, @homework) %>
 
 <%= form_for @homework, as: :homework, url: url, method: @homework.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
   <div class="card-body">

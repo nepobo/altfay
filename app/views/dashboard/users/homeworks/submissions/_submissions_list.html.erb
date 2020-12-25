@@ -23,7 +23,7 @@
                 <% user.homework_submissions.includes(submission_attachments: {attachable: :content}).where(homework: @homework).ordered.each do |submission| %>
                   <% next if submission.description.blank? && submission.submission_attachments.blank? && submission.attachments.blank? %>
                   <div class="timeline-item">
-                    <%= render "submission", submission: submission, homework: homework %>
+                    <%= render "submission", submission: submission, homework: homework, group: group %>
                   </div>  
                 <% end %>
               </div>

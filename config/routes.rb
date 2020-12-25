@@ -261,27 +261,30 @@ Rails.application.routes.draw do
         get '/pupil_homeworks/subject/:subject_id', 
             to: 'pupil_homeworks#subject',
             as: :pupil_homeworks_subject
-        resources :homeworks do
-          get :open_copy_modal, on: :member
-          post :copy, on: :member
-          scope module: "homeworks" do
-            resources :submissions do
-              get :show_tutor_comment, on: :member
-              member do
-                get :open_accept_modal
-                get :open_reject_modal
-                get :open_comment_modal 
-                post :accept
-                post :reject
-                put :update_comment
-              end
+        resources :homework_groups do
+          resources :homeworks do
+            member do
+              get :open_copy_modal
+              post :copy
+              get :open_destroy_confirm_modal
+              delete :delete_from_group
+            end
+            scope module: "homeworks" do
+              resources :submissions do
+                get :show_tutor_comment, on: :member
+                member do
+                  get :open_accept_modal
+                  get :open_reject_modal
+                  get :open_comment_modal 
+                  post :accept
+                  post :reject
+                  put :update_comment
+                end
+              end  
+              resources :attachments, only: :destroy 
             end  
-            resources :attachments, only: :destroy 
-          end  
-        end
-        get '/homeworks/group/:group_id', 
-            to: 'homeworks#group',
-            as: :homeworks_group
+          end
+        end 
         resources :notifications, only: :show  
       end
       

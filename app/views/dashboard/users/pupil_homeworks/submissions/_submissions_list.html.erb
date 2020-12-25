@@ -67,6 +67,11 @@
             </div>
           </div>
         <% end %>
+        <% if submission.score.present? %>
+          <p>
+            <div><strong><%= t('submission.score') %>:</strong> <%= submission.score %></div>
+          </p>
+        <% end %>
         <% if submission.comment.present? %>
           <p>
             <div><strong><%= t('submission.comment') %>:</strong></div>

@@ -48,6 +48,14 @@ class User::Homework::Submission < ApplicationRecord
     end
   end
   
+  def reject!
+    rejected! && update_attributes(rejected_at: Time.zone.now)
+  end
+  
+  def accept!
+    accepted! && update_attributes(accepted_at: Time.zone.now)
+  end    
+  
   #def self.latest
   #  select('DISTINCT ON(user_homework_submissions.homework_id) 
   #          user_homework_submissions.homework_id, 

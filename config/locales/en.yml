@@ -941,6 +941,14 @@ en:
     copy_prompt: Select groups you want to copy this homework in
     copy_success: The homework was successfully copied
     copy_error: Unable to copy the homework
+    destroy_confirm_modal:
+      confirm: Are you sure you want to delete this homework?
+      many_groups_confirm: This homework is added in several groups. How do you want to delete it?
+      delete: I'm sure, delete it.
+      delete_from_all_groups: Delete from all groups
+      delete_from_this_group: Delete from this group only
+      keep: Actually, I'll keep it.
+      warning: Homework will be <b>removed</b> for all pupils with all attached submissions.
     status:
       all: All
       active: Active
@@ -988,6 +996,7 @@ en:
     active: Active
     accepted: Accepted
     rejected: Rejected
+    score: Score
     status:
       active: Active
       accepted: Accepted

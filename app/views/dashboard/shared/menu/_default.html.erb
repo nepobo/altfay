@@ -22,7 +22,7 @@
   <i data-feather="video"></i>
   <div><%= t("meeting.meetings_brief") %></div>
 <% end %>
-<%= active_link_to dashboard_homeworks_path, class: "nav-link" do %>
+<%= active_link_to dashboard_homework_groups_path, class: "nav-link" do %>
   <i data-feather="book-open"></i>
   <div><%= t("homework.homeworks") %></div>
 <% end if policy(User::Homework).show_menu_link_for_tutor? %>

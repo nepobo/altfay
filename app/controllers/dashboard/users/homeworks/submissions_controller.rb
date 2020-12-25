@@ -1,4 +1,5 @@
 class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
+  before_action :find_group
   before_action :find_homework
   before_action :find_submissions
   before_action :find_submission, only: [:show, 
@@ -24,8 +25,9 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   
   def accept
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
-    @submission.accepted!
-    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
+    @submission.update_attributes(score: params[:score]) if params[:score]
+    @submission.accept!
+    redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
   end
   
   def open_reject_modal
@@ -34,8 +36,8 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   
   def reject
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
-    @submission.rejected!
-    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
+    @submission.reject!
+    redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
   end
   
   def show
@@ -52,20 +54,25 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   
   def update_comment
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
-    redirect_to dashboard_homework_submissions_path(@homework, status: @status)
+    @submission.update_attributes(score: params[:score]) if params[:score]
+    redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
   end  
          
   private
+    
+    def find_group
+      @group = current_user.groups.find params[:homework_group_id]
+    end  
   
     def find_homework
-      @homework = current_user.homeworks.find params[:homework_id]
+      @homework = current_user.homeworks
+                              .for_group(@group)
+                              .find params[:homework_id]
     end  
     
     def find_submissions
-      #base_scope = @homework.submissions
-      #base_scope = base_scope.with_status(params[:status]) if params[:status].present?
       @submissions = @homework.submissions 
-      @users = @homework.users_with_submission_status(params[:status])
+      @users = @homework.users_with_submission_status(@group, params[:status])
                         .sort_by { |u| u.full_name }
       @status = session[:submission_status] || ""
     end  

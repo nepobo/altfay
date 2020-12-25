@@ -1,8 +1,14 @@
 <%= content_for :title, t("submission.comment") %>
 
-<%= form_tag update_comment_dashboard_homework_submission_path(@homework, @submission), method: :put do %>
+<%= form_tag update_comment_dashboard_homework_group_homework_submission_path(@group, @homework, @submission), method: :put do %>
   <div class="modal-body">
     <div class="form-group">
+      <div class="row">
+        <div class="col-md-3 mb-2">
+          <%= label_tag :score, t("submission.score"), class: "form-label" %>
+          <%= number_field_tag :score, @submission.score, min: 1, class: "form-control" %>
+        </div>
+      </div>
       <div class="row">
         <div class="col-md-12">
           <%= label_tag :comment, t("submission.comment"), class: "form-label" %>
