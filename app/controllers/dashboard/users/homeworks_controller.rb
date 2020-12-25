@@ -1,6 +1,11 @@
 class Dashboard::Users::HomeworksController < DashboardController
   before_action :find_homeworks
-  before_action :find_homework, only: [:show, :edit, :update, :destroy]
+  before_action :find_homework, only: [:show, 
+                                       :edit, 
+                                       :update, 
+                                       :destroy,
+                                       :open_copy_modal,
+                                       :copy]
   
   layout "dashboard/application_nosidebar"
     
@@ -62,6 +67,22 @@ class Dashboard::Users::HomeworksController < DashboardController
     @homework.destroy
     redirect_to dashboard_homeworks_path
   end
+  
+  def open_copy_modal
+    @groups = current_user.groups.ordered
+    respond_modal_with @groups
+  end
+  
+  def copy
+    redirect_to(dashboard_homework_path(@homework)) && return if params[:group_ids].blank?   
+    @groups = current_user.groups.where(id: params[:group_ids])
+    if @homework.copy_to(@groups)
+      flash[:success] = I18n.t('homework.copy_success')
+    else
+      flash[:success] = I18n.t('homework.copy_error')
+    end
+    redirect_back(fallback_location: dashboard_homework_path(@homework))
+  end  
          
   private
     

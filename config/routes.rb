@@ -262,6 +262,8 @@ Rails.application.routes.draw do
             to: 'pupil_homeworks#subject',
             as: :pupil_homeworks_subject
         resources :homeworks do
+          get :open_copy_modal, on: :member
+          post :copy, on: :member
           scope module: "homeworks" do
             resources :submissions do
               get :show_tutor_comment, on: :member

@@ -44,6 +44,7 @@ class User::Group < ApplicationRecord
   
   scope :ordered, -> { order(:name) }
   scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
+  scope :exclude_group, -> (group) { where.not(id: group&.id) }
   
   def applicants
     return [] unless owner.tutor?

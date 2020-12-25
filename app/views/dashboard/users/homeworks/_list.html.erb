@@ -11,6 +11,9 @@
                 <%= link_to edit_dashboard_homework_path(homework), class: "dropdown-item rename" do %> 
                   <i data-feather="edit"></i> <%= t("edit") %>
                 <% end %>
+                <%= link_to open_copy_modal_dashboard_homework_path(homework), class: "dropdown-item", data: { modal: true } do %>
+                  <i data-feather="copy"></i> <%= t('copy') %>
+                <% end %>
                 <%= link_to dashboard_homework_path(homework), method: :delete, class: "dropdown-item delete", data: { confirm: t("homework.destroy_confirm_text") } do %>
                   <i data-feather="trash"></i> <%= t("destroy") %>
                 <% end %>
@@ -31,6 +34,9 @@
           <div class="dropdown-menu dropdown-menu-right dropdown-file">
             <%= link_to edit_dashboard_homework_path(homework), class: "dropdown-item rename" do %> 
               <i data-feather="edit"></i> <%= t("edit") %>
+            <% end %>
+            <%= link_to open_copy_modal_dashboard_homework_path(homework), class: "dropdown-item", data: { modal: true } do %>
+              <i data-feather="copy"></i> <%= t('copy') %>
             <% end %>
             <%= link_to dashboard_homework_path(homework), method: :delete, class: "dropdown-item delete", data: { confirm: t("homework.destroy_confirm_text") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>

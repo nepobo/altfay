@@ -430,6 +430,8 @@ form {
   padding-bottom: 15px;
 }
 
+label.required:after{content:"*"}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

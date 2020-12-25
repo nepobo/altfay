@@ -936,6 +936,11 @@ en:
     total: Total
     select_class: Select class
     select_group: Select group
+    copy: Copy homework
+    no_groups_to_copy: There are no groups to copy in
+    copy_prompt: Select groups you want to copy this homework in
+    copy_success: The homework was successfully copied
+    copy_error: Unable to copy the homework
     status:
       all: All
       active: Active

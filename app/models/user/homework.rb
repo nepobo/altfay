@@ -92,5 +92,12 @@ class User::Homework < ApplicationRecord
     select do |hw| 
       hw.status_for(user) == 'processing' 
     end 
+  end
+  
+  def copy_to(dest_groups)
+    return false if dest_groups.blank?
+    dest_groups.each do |group|
+      groups << group
+    end
   end       
 end  

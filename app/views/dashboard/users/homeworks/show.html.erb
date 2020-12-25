@@ -35,6 +35,9 @@
     <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t('edit') %></span>
   <% end %>
   <div id="homeworkFilesTreeBtn"></div>
+  <%= link_to open_copy_modal_dashboard_homework_path(@homework), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+    <i data-feather="copy"></i> <span class="d-none d-sm-inline mg-l-5"><%= t('copy') %></span>
+  <% end %>
   <%= link_to dashboard_homework_path(@homework), method: :delete, data: { confirm: t("homework.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
     <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
   <% end %>

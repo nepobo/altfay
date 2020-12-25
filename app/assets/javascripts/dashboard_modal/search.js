@@ -5,13 +5,13 @@ if (controller == "dashboard/users/conversations" && action == "show" ||
     controller == "dashboard/users/files" || 
     controller == "dashboard/users/folders" ||
     controller == "dashboard/companies/groups/members" || 
-    controller == "dashboard/users/groups/members") {
+    controller == "dashboard/users/groups/members" ||
+    controller == "dashboard/users/homeworks") {
       
   var modal_search_input = $("#mainModal input[name='search']");
   var modal = $('#mainModal');
   
   modal_search_input.bind("keyup", function(){
-
     var search_query = modal_search_input.val();
     var items_found = 0;
     var items = $(modal).find('li');
