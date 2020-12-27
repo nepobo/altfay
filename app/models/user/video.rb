@@ -13,6 +13,9 @@ class User::Video < ApplicationRecord
   belongs_to :category, class_name: "User::VideoCategory",
                         foreign_key: :video_category_id,
                         required: false
+  
+  has_one :user_file, as: :content, class_name: 'User::File'                      
+                        
   has_many :time_stamps, class_name: "User::Video::TimeStamp", 
                          foreign_key: :video_id,
                          dependent: :destroy

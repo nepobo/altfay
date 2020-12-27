@@ -72,6 +72,7 @@ class Dashboard::MeetingsController < DashboardController
   
   def details
     @date = params[:date]
+    @recordings = @meeting.recordings
     respond_modal_with @meeting
   end  
   
