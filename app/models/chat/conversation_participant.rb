@@ -2,6 +2,7 @@
 
 module Chat
   class ConversationParticipant < ApplicationRecord
+    include Discard::Model
     
     belongs_to :conversation, 
       class_name: 'Chat::Conversation', 

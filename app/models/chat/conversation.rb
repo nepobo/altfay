@@ -41,7 +41,7 @@ module Chat
       return none unless user
       joins(:conversation_participants)
       .includes(:conversation_participants, :messages)
-      .where(chat_conversation_participants: { user_id: user.id })
+      .where(chat_conversation_participants: { user_id: user.id, discarded_at: nil })
       .order('chat_conversation_participants.favorite DESC,
               chat_messages.created_at DESC,
               chat_conversations.name')
@@ -111,6 +111,10 @@ module Chat
     
     def favorited_by?(user)
       conversation_participants.where(user_id: user.id).first&.favorite
-    end  
+    end
+    
+    def undiscard_all_participants
+      conversation_participants.each { |p| p.undiscard } 
+    end    
   end
 end

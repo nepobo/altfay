@@ -23,6 +23,7 @@ class ConversationChannel < ApplicationCable::Channel
                                           body: data['message'] })
     if message.save
       message.add_attachments(file_ids: data['attachments'])
+      conversation.undiscard_all_participants
       ActionCable.server.broadcast(channel,
         success: true,
         action: 'create_message',

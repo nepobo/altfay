@@ -109,6 +109,26 @@ module Chat
       conversation.save!
     end
     
+    def exit_from_conversation(id:)
+      conversation = find_conversation(id: id)
+      
+      return unless conversation
+      
+      if conversation.mode_group? 
+        if conversation.admin == @user
+          conversation.destroy!
+        else
+          conversation.participants.delete User.find(@user.id)
+        end      
+      else
+        participant = conversation.conversation_participants
+                                  .where(user_id: @user.id)
+                                  .first
+        participant.discard!
+        conversation.destroy if conversation.conversation_participants.kept.blank?
+      end    
+    end  
+    
     def add_group_to_conversation(id:, group_id:)
       conversation = find_conversation(id: id)
 
@@ -160,7 +180,7 @@ module Chat
 
       conversation.save!
     end
-
+    
     def write_message(id:, text:)
       conversation = find_conversation(id: id)
 

@@ -63,7 +63,7 @@ class Dashboard::Users::ConversationsController < DashboardController
   end
   
   def destroy
-    @conversation.destroy   
+    current_user.chat.exit_from_conversation(id: @conversation.id)  
     redirect_to dashboard_conversations_path
   end
   
