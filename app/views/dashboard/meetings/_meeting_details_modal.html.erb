@@ -55,7 +55,8 @@
   
   <% if current_user.school_pupil? %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03 mg-b-20"><%= t("school.attended_lesson") %></label>: 
-    <%= meeting.has_attendee?(current_user) ? t('_yes') : t('_no') %> 
+    <%= meeting.has_attendee?(current_user) ? t('_yes') : t('_no') %>
+    <br/> 
   <% end %>
   
   <% if recordings.any? %>
