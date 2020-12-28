@@ -432,6 +432,15 @@ form {
 
 label.required:after{content:"*"}
 
+.chat-group {
+  .media {
+    p img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;
