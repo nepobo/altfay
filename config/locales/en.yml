@@ -1139,6 +1139,15 @@ en:
       default_support_convo_message: Hello! How we can help you? Describe your problem in details please 
       add_to_favorites: Add to favorites
       remove_from_favorites: Remove from favorites
+      delete_modal:
+        confirm: Are you sure you want to delete the conversation?
+        delete: I'm sure, delete it.
+        keep: Actually, I'll keep it.
+        direct_conversation:
+          warning: The conversation will be deleted only for you. it will appear in your list again if you receive  new message.  
+        group_conversation:
+          warning_author: The conversation will be deleted for all participants. You will not be able to restore it.
+          warning: The conversation will be deleted only for you.     
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications

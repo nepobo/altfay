@@ -167,6 +167,7 @@ Rails.application.routes.draw do
             get :search
           end
           put :toggle_favorite, on: :member
+          get :open_delete_modal, on: :member
           scope module: 'conversations' do 
             resources :participants, only: :destroy do 
               collection do 

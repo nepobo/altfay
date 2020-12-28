@@ -5,7 +5,8 @@ class Dashboard::Users::ConversationsController < DashboardController
                                            :update, 
                                            :destroy, 
                                            :show,
-                                           :toggle_favorite]
+                                           :toggle_favorite,
+                                           :open_delete_modal]
   before_action :init_conversations, only: [:index, :show, :destroy, :search]
   
   respond_to :html, :json, :xlsx
@@ -61,6 +62,10 @@ class Dashboard::Users::ConversationsController < DashboardController
     end
     respond_modal_with @conversation, location: dashboard_conversation_path(@conversation)
   end
+  
+  def open_delete_modal
+    respond_modal_with @conversation
+  end  
   
   def destroy
     current_user.chat.exit_from_conversation(id: @conversation.id)  
