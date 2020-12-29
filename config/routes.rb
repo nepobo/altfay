@@ -35,8 +35,8 @@ Rails.application.routes.draw do
       get '/signup', to: 'registrations#new', as: :signup
       post '/signup', to: 'registrations#create', as: :create_user
       get '/login', to: 'sessions#new', as: :login
-      get '/schools/:school_id/login', to: 'school_sessions#new', 
-                                       as: :school_login
+      get '/schools/login', to: 'school_sessions#new', 
+                                as: :school_login
       get '/schools/:school_id/signup', to: 'school_registrations#new', 
                                         as: :school_signup
       post '/schools/:school_id/signup', to: 'school_registrations#create', 
@@ -55,8 +55,8 @@ Rails.application.routes.draw do
       # User resources.
       scope '/u' do
         post '/login', to: 'sessions#create', as: :create_session
-        post '/schools/:school_id/login', to: 'school_sessions#create', 
-                                          as: :create_school_user_session
+        post '/schools/login', to: 'school_sessions#create', 
+                                    as: :create_school_user_session
         
         # Log the user out of the session.
         get '/logout', to: 'sessions#destroy'

@@ -412,10 +412,7 @@ en:
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
-    welcome_school: Welcome to %{school_name}.
-    video: Watch our tutorial on using Greenlight
-    upgrade: Show me how to upgrade to 2.0!
-    version: We've released a new version of Greenlight, but your database isn't compatible.
+    welcome_school: Welcome to Altfay school.
   language_name: English
   language_default: Default (browser language)
   ldap_error: Unable to connect to the LDAP server. Please check your LDAP configuration in the env file and ensure your server is running.
@@ -504,6 +501,7 @@ en:
       dont_have_an_account_yet: Don't have an account yet
       sign_up: Sign up
       remember_me: Remember me
+      school_login: Login page for school users
     update_time_zone:
       title: Set your time zone 
     become_tutor:
