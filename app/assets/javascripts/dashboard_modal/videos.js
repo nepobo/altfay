@@ -1,9 +1,11 @@
 var controller = $("body").data('controller');
 var action = $("body").data('action');
 
-if ( ( controller == "dashboard/users/videos" || 
-       controller == "dashboard/users/time_stamps" || 
-       controller == "dashboard/users/pupil_videos" ) 
+if ( ( controller == "dashboard/users/files" || 
+       controller == "dashboard/users/time_stamps" ||
+       controller == "dashboard/users/shared_files" || 
+       controller == "dashboard/users/groups/files" || 
+       controller == "dashboard/users/pupil_groups/files" ) 
    ) 
 {
   $("#video").on('contextmenu', function(e) {
