@@ -69,11 +69,8 @@ class User::FileFolder < ApplicationRecord
   end
   
   def share_with(g_ids)
-    return false unless g_ids
-    share_with_groups = owner.groups
-                             .where(id: g_ids)
-                             .where.not(id: groups.ids)
-    share_with_groups.each { |group| groups << group }  
+    self.group_ids = g_ids
+    save 
   end
   
   def total_files_size
