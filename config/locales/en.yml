@@ -851,6 +851,9 @@ en:
     shared: File was successfully shared
     not_shared: Unable to share the file
   folder:
+    name: Name
+    created_at: Date of creation
+    shared_with_groups: Shared with groups
     folders: Folders
     new: New folder
     edit: Edit folder
@@ -874,7 +877,6 @@ en:
     share_folder_hint: This folder and all children folders will be accessible to members of groups you select
     shared: Folder was successfully shared
     not_shared: Unable to share the folder
-    shared_with_groups: Shared with groups
     chat_files: Chat files
     homeworks_files: Homework files
   document_category:

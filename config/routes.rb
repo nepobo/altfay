@@ -127,7 +127,8 @@ Rails.application.routes.draw do
           collection do 
             patch :sort
           end
-          member do 
+          member do
+            get :details
             get :show_copy_dialog
             post :copy
             get :show_move_dialog

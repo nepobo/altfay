@@ -12,6 +12,9 @@
     <div class="dropdown-file">
       <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
       <div class="dropdown-menu dropdown-menu-right">
+        <%= link_to details_dashboard_folder_path(folder), class: "dropdown-item rename", data: { modal: true } do %>
+          <i data-feather="info"></i> <%= t("view_details") %>
+        <% end %>
         <%= link_to edit_dashboard_folder_path(folder), class: "dropdown-item rename", data: { modal: true } do %>
           <i data-feather="edit"></i> <%= t("edit") %>
         <% end %>

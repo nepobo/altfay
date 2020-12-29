@@ -1,0 +1,24 @@
+<%= content_for :title, t("view_details") %>
+
+<div class="card-body">
+  <div class="row mg-b-10">
+    <div class="col-4"><%= t("folder.name") %>:</div>
+    <div class="col-8"><%= @folder.name %></div>
+  </div>
+  <div class="row mg-b-10">
+    <div class="col-4"><%= t("folder.created_at") %>:</div>
+    <div class="col-8"><%= @folder.created_at.strftime("%d.%m.%Y %H:%M") %></div>
+  </div>
+  <div class="row mg-b-10">
+    <div class="col-4"><%= t("folder.shared_with_groups") %>:</div>
+    <div class="col-8"><%= @folder.groups.map(&:name).join(", ") %></div>
+  </div>
+</div>
+
+<div class="card-footer">
+  <div class="row">
+    <div class="col-12 text-right">
+      <%= link_to t("close"), "#", class: "btn btn-secondary", data: {dismiss: "modal"} %> 
+    </div>             
+  </div>
+</div>

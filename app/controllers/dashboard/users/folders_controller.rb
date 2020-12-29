@@ -110,6 +110,10 @@ class Dashboard::Users::FoldersController < DashboardController
     end
     redirect_back(fallback_location: dashboard_files_path)  
   end
+  
+  def details
+    respond_modal_with @folder
+  end 
 
   private
   

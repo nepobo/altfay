@@ -858,6 +858,9 @@ ru:
     not_shared: Произошла проблема при раздаче файла
     shared_with_groups: Добавлен в группы
   folder:
+    name: Имя
+    created_at: Дата добавления
+    shared_with_groups: Добавлена в группы
     folders: Папки
     new: Новая папка
     edit: Переименовать папку
@@ -881,7 +884,6 @@ ru:
     share_folder_hint: Эта папка и все вложенные папки будут доступны для участников групп, которые вы укажите
     shared: Вы успешно поделились папкой
     not_shared: Произошла проблема при раздаче папки
-    shared_with_groups: Добавлен в группы
     chat_files: Файлы чата
     homework_files: Домашние задания
   document_category:
