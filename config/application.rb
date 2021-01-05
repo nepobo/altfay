@@ -50,11 +50,20 @@ module Fay
     config.bigbluebutton_endpoint = ENV["BIGBLUEBUTTON_ENDPOINT"] || config.bigbluebutton_endpoint_default
     config.bigbluebutton_secret = ENV["BIGBLUEBUTTON_SECRET"] || config.bigbluebutton_secret_default
 
+    # bbb for schools
+    config.bigbluebutton_school_endpoint = ENV["BIGBLUEBUTTON_SCHOOL_ENDPOINT"] || config.bigbluebutton_endpoint_default
+    config.bigbluebutton_school_secret = ENV["BIGBLUEBUTTON_SCHOOL_SECRET"] || config.bigbluebutton_secret_default 
+
     # Fix endpoint format if required.
     config.bigbluebutton_endpoint += "/" unless config.bigbluebutton_endpoint.ends_with?('/')
     config.bigbluebutton_endpoint += "api/" if config.bigbluebutton_endpoint.ends_with?('bigbluebutton/')
     config.bigbluebutton_endpoint +=
       "bigbluebutton/api/" unless config.bigbluebutton_endpoint.ends_with?('bigbluebutton/api/')
+    
+    config.bigbluebutton_school_endpoint += "/" unless config.bigbluebutton_school_endpoint.ends_with?('/')
+    config.bigbluebutton_school_endpoint += "api/" if config.bigbluebutton_school_endpoint.ends_with?('bigbluebutton/')
+    config.bigbluebutton_school_endpoint +=
+      "bigbluebutton/api/" unless config.bigbluebutton_school_endpoint.ends_with?('bigbluebutton/api/')  
 
     if config.loadbalanced_configuration
       # Settings for fetching credentials from a loadbalancer based on provider.
