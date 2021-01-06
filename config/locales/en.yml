@@ -453,6 +453,9 @@ en:
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
         thanks: Thanks for joining and have a great day!
+      welcome_tutor:
+        title: Your tutor role application is accepted
+        text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.  
     company:
       new_subsciprion_email:
         subject: New subscription for %{company_name}

@@ -106,6 +106,7 @@ ActiveAdmin.register User do
           resource.create_tutor_profile &&
             resource.remove_role(:pupil) &&
               resource.add_role(:tutor)
+      UserMailer.wellcome_tutor_email(resource).deliver_now       
       redirect_to admin_user_path(resource), notice: "Tutor role has been successfully assigned to user"
     else 
       redirect_to admin_user_path(resource), alert: "Unable to assign the tutor role"

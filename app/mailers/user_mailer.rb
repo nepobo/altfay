@@ -17,4 +17,9 @@ class UserMailer < ApplicationMailer
     @url = url
     mail to: user.email, subject: t('reset_password.subtitle')
   end
+  
+  def wellcome_tutor_email(user)
+    @user = user
+    mail(to: @user.email, subject: t('landing.welcome'))
+  end
 end

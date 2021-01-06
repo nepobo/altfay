@@ -458,6 +458,9 @@ ru:
         verify_text: 'Чтобы подтвердить вашу учётную запись, перейдите по ссылке: %{url}'
         verify_link: Подтвердить учётную запись
         thanks: Благодарим за регистрацию на altfay.com!
+      welcome_tutor:
+        title: Заявка на роль тренера одобрена
+        text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.   
     company:
       new_subsciprion_email:
         subject: Новая подписка на %{company_name}
