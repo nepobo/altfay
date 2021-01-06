@@ -27,10 +27,11 @@ module BbbApi
     #  self
     #end
     #if bbb_user && bbb_user.company&.school?
-      BigBlueButton::BigBlueButtonApi.new(remove_slash(bbb_school_endpoint), bbb_school_secret, "2.0")
+    #  BigBlueButton::BigBlueButtonApi.new(remove_slash(bbb_school_endpoint), bbb_school_secret, "2.0")
     #else
     #  BigBlueButton::BigBlueButtonApi.new(remove_slash(bbb_endpoint), bbb_secret, "0.8")
-    #end    
+    #end
+    BigBlueButton::BigBlueButtonApi.new(remove_slash(bbb_endpoint), bbb_secret, "0.8")    
   end
 
   # Removes trailing forward slash from a URL.

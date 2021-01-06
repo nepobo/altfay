@@ -210,7 +210,11 @@ class User < ApplicationRecord
   end
 
   def attended_meetings
-    meeting_attendees.map(&:meeting).uniq
+    meeting_attendees.joins(:meeting)
+                     .where
+                     .not('meetings.id IN (?)', meetings.pluck(:id))
+                     .map(&:meeting)
+                     .uniq
   end  
   
   def subscription_meetings
