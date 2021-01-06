@@ -1,3 +1,5 @@
+env :PATH, ENV['PATH']
+
 set :output, './log/cron_log.log'
 
 every 2.days do 
