@@ -36,6 +36,11 @@ class Dashboard::Users::PupilHomeworksController < DashboardController
     
   def show
     @homework = @homeworks.find params[:id]
+    begin 
+      @meeting_recordings = @homework.meeting&.recordings
+    rescue
+      @meeting_recordings = []
+    end 
   end
   
   def change_displaying_status

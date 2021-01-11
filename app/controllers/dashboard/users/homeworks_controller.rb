@@ -27,6 +27,11 @@ class Dashboard::Users::HomeworksController < DashboardController
   end
   
   def show
+    begin 
+      @meeting_recordings = @homework.meeting&.recordings
+    rescue
+      @meeting_recordings = []
+    end    
   end  
   
   def create
@@ -111,6 +116,7 @@ class Dashboard::Users::HomeworksController < DashboardController
       params.require(:homework).permit(:title, 
                                        :description, 
                                        :subject_id,
+                                       :meeting_id,
                                        group_ids: [])
     end
 

@@ -1,3 +1,23 @@
+<% if homework.meeting.present? %>
+  <div class="row mt-3">
+    <div class="col-12 col-sm">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("homework.for_lesson") %></label>
+      <p class="mg-b-0">
+        <%= event_name_with_date(homework.meeting) %>
+        <% if meeting_recordings.any? %>
+          <% meeting_recordings.each do |recording| %>
+            <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
+            <% playback = sorted_formats.first %>
+            (<%= link_to recording_url(playback[:url]), target: "_blank" do %>
+              <i class="far fa-file-video"></i> <%= t('homework.lesson_recording') %>
+             <% end %>)
+          <% end %>
+        <% end %>
+      </p>
+    </div>
+  </div>
+<% end %>
+
 <% if homework.description.present? %>
   <div class="row mt-3">
     <div class="col-sm mg-sm-t-0">

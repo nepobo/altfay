@@ -194,10 +194,13 @@ class Dashboard::MeetingsController < DashboardController
     
     def meeting_logout_path(meeting)
       return dashboard_meeting_path(meeting) unless current_user
-      if current_user.school_tutor? && meeting.group.present?
-        dashboard_group_path(meeting.group)
-      elsif current_user.school_pupil? && meeting.group.present?
-        dashboard_pupil_group_path(meeting.group)
+      if current_user.school_tutor? &&
+         meeting.owned_by?(current_user) &&
+         !meeting.running? &&
+         meeting.groups.any?
+        #suggest to create homework link
+        group = meeting.groups.first
+        dashboard_meetings_path(hw: true, group_id: group.id)
       else
         dashboard_meetings_path
       end        

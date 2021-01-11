@@ -122,7 +122,7 @@ capybara-*html
 # vendor/extensions dummy applications.
 vendor/extensions/**/spec/dummy
 
-db/schema.rb
+#db/schema.rb
 
 /public/packs
 /public/packs-test

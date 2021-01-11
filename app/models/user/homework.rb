@@ -6,10 +6,8 @@ class User::Homework < ApplicationRecord
              class_name: 'Company::Subject',
              foreign_key: :subject_id,
              required: false
-    
-  #has_one :current_submission, -> { order('id DESC').limit(1) }, 
-  #                            class_name: 'User::Homework::Submission',
-  #                            foreign_key: :homework_id
+  belongs_to :meeting,
+             required: false  
     
   has_many :homework_groups, dependent: :destroy
   has_many :groups, through: :homework_groups

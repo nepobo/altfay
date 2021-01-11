@@ -15,10 +15,17 @@
       <br/>
       <% if current_user.school_tutor? %>
         <div class="row">
-          <div class="col-md-12">
+          <div class="col-md-6">
             <%= f.label :subject_id, class: "form-label required" %>
             <%= f.select :subject_id, options_for_select(current_user.company_subjects.ordered.collect {|s| [ s.title, s.id ] }, @homework.subject_id), {include_blank: true}, {required: true, class: "form-control multiselect #{form_is_invalid?(@homework, :subject_id)}"} %>
             <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:subject_id).first %></div>
+          </div>
+          <div class="col-md-6">
+            <%= f.label :meeting_id, class: "form-label" do %>
+             <%= t('homework.for_lesson') %>
+            <% end %>
+            <%= f.select :meeting_id, options_for_select(current_user.meetings.for_last_month.descending.collect {|m| [ event_name_with_date(m), m.id ] }, @homework.meeting_id), {include_blank: true}, {class: "form-control multiselect #{form_is_invalid?(@homework, :meeting_id)}"} %>
+            <div class="invalid-feedback d-block"><%= homework.errors.full_messages_for(:meeting_id).first %></div>
           </div>
         </div>
         <br/>

@@ -944,6 +944,8 @@ en:
     copy_prompt: Select groups you want to copy this homework in
     copy_success: The homework was successfully copied
     copy_error: Unable to copy the homework
+    for_lesson: For lesson
+    lesson_recording: lesson recording
     destroy_confirm_modal:
       confirm: Are you sure you want to delete this homework?
       many_groups_confirm: This homework is added in several groups. How do you want to delete it?
@@ -952,6 +954,10 @@ en:
       delete_from_this_group: Delete from this group only
       keep: Actually, I'll keep it.
       warning: Homework will be <b>removed</b> for all pupils with all attached submissions.
+    create_modal:
+      confirm: Do you want to create a homework for just ended meeting?
+      dismiss: No, close it
+      create: Yes, let's create
     status:
       all: All
       active: Active

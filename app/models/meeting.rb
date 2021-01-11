@@ -60,6 +60,7 @@ class Meeting < ApplicationRecord
   scope :previous, -> { where("start_time < ?", Time.current) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
+  scope :descending, -> { order(start_time: :desc) }
   scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
   scope :ordered_by_last_session, -> { order(last_session: :desc) }
   scope :with_name, 
@@ -74,6 +75,11 @@ class Meeting < ApplicationRecord
   def self.for_groups(group_ids)
     joins(:meeting_groups)
     .where(meeting_groups: { user_group_id: group_ids })
+  end
+  
+  def self.for_last_month
+    where('start_time >= ? AND start_time <= ?', 
+          Time.current - 1.month, Time.current)
   end  
   
   def to_param

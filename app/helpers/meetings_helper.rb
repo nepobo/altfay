@@ -22,6 +22,10 @@ module MeetingsHelper
     return true if event_date < current_date
     return true if event_date == current_date && (event_time.hour + 1) <= Time.current.hour
     false
-  end    
+  end
+  
+  def event_name_with_date(event)
+    [event.name, l(event.start_time, format: :long)].join(', ')
+  end      
 
 end
