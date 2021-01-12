@@ -925,7 +925,7 @@ ru:
     no_processing: Задания на проверке не найдены
     no_accepted: Проверенные задания не найдены
     there_are_no_homeworks_for_group: Задания для группы `%{group_name}` не найдены
-    new_homework_title: Создать задание
+    new_homework_title: Добавить задание
     edit_homework_title: Изменить задание
     create_homework_success: Задание успешно создано
     create_homework_error: При создании задания произошла ошибка
@@ -953,6 +953,8 @@ ru:
     copy_error: Возникли ошибки при копировании задания
     for_lesson: К уроку
     lesson_recording: запись урока
+    will_be_added_to_groups: Задание будет добавлено в следующие группы %{groups}
+    default_title: К уроку %{lesson_name}
     destroy_confirm_modal:
       confirm: Вы действительно хотите удалить данное задание?
       many_groups_confirm: Это задание добавлено в несколько групп. Как вы хотите удлить его?

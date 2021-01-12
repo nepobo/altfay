@@ -20,6 +20,14 @@ class Dashboard::Users::HomeworksController < DashboardController
   
   def new
     @homework = current_user.homeworks.new
+    @meeting = if params[:meeting_id].present? 
+      current_user.meetings.find params[:meeting_id] 
+    end
+    if @meeting
+      @homework.meeting_id = @meeting.id
+      @homework.title =  I18n.t('homework.default_title', 
+                                lesson_name: @meeting.name)
+    end  
     authorize @homework
   end
   

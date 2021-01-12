@@ -79,7 +79,7 @@ class Meeting < ApplicationRecord
   
   def self.for_last_month
     where('start_time >= ? AND start_time <= ?', 
-          Time.current - 1.month, Time.current)
+          Time.current - 1.month, Time.current + 1.week)
   end  
   
   def to_param

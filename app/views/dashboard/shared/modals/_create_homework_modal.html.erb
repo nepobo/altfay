@@ -7,7 +7,7 @@
             <h3><%= t("homework.create_modal.confirm") %></h3>
           </div>
 
-          <%= link_to new_dashboard_homework_group_homework_path(homework_group_id: group_id), class: "btn btn-pill btn-primary my-1 btn-del-room d-block" do %>
+          <%= link_to new_dashboard_homework_group_homework_path(homework_group_id: meeting.groups.first, meeting_id: meeting.id), class: "btn btn-pill btn-primary my-1 btn-del-room d-block" do %>
             <%= t("homework.create_modal.create") %>
           <% end %>
           

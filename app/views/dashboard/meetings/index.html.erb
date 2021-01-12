@@ -39,8 +39,8 @@
 <% content_for :modals do %>
   <div class="modal calendar-modal-event fade effect-scale" id="modalCalendarEvent" role="dialog" aria-hidden="true"></div>
   <div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true"></div>
-  <% if params[:hw].present? && current_user.school_tutor? %>
-    <%= render 'dashboard/shared/modals/create_homework_modal', group_id: params[:group_id] %>    
+  <% if params[:hw_meeting_id].present? && current_user.school_tutor? && (meeting = current_user.meetings.find(params[:hw_meeting_id])) %>
+    <%= render 'dashboard/shared/modals/create_homework_modal', meeting: meeting %>    
   <% end %>  
 <% end %> 
 

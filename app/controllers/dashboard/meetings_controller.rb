@@ -199,8 +199,7 @@ class Dashboard::MeetingsController < DashboardController
          !meeting.running? &&
          meeting.groups.any?
         #suggest to create homework link
-        group = meeting.groups.first
-        dashboard_meetings_path(hw: true, group_id: group.id)
+        dashboard_meetings_path(hw_meeting_id: meeting.id)
       else
         dashboard_meetings_path
       end        

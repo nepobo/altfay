@@ -946,6 +946,8 @@ en:
     copy_error: Unable to copy the homework
     for_lesson: For lesson
     lesson_recording: lesson recording
+    will_be_added_to_groups: The homework will be added to next groups %{groups}
+    default_title:  For the lesson %{lesson_name}
     destroy_confirm_modal:
       confirm: Are you sure you want to delete this homework?
       many_groups_confirm: This homework is added in several groups. How do you want to delete it?
