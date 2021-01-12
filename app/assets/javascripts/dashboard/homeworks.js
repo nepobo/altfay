@@ -1,6 +1,10 @@
 $(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
+  
+  var loader = function() {
+    return '<div class="spinner-border text-primary" role="status"><span class="visually-hidden"></span></div>'
+  }
     
   if (controller == "dashboard/users/homeworks" || 
       controller == "dashboard/users/homeworks/submissions") {
@@ -34,5 +38,22 @@ $(document).ready(function() {
     if ($('img.hws-image').length > 0) {
       $('img.hws-image').viewer();
     };  
+  };
+  
+  if (controller == "dashboard/users/homeworks/submissions") {
+    $('#accordionSubmissions a').on('click', function(e){
+      var userId = $(this).data('user');
+      
+      $('.collapse').each(function( index ) {
+        if ( !( $(this).data('user') == userId ) ) {
+          $(this).removeClass('show');  
+        };  
+      });
+        
+      $('#collapse' + userId + ' .card-body .timeline-group').html(loader())
+      $('#collapse'+userId).toggleClass('show');
+      
+      if ( !$('#collapse'+userId).hasClass('show') ) { return false };
+    });
   };        
 })  

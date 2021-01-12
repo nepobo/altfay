@@ -1,6 +1,6 @@
 <%= content_for :title, t("submission.comment") %>
 
-<%= form_tag update_comment_dashboard_homework_group_homework_submission_path(@group, @homework, @submission), method: :put do %>
+<%= form_tag update_comment_dashboard_homework_group_homework_submission_path(@group, @homework, @submission), method: :put, remote: true do %>
   <div class="modal-body">
     <div class="form-group">
       <div class="row">
@@ -20,7 +20,10 @@
   <div class="card-footer text-right">
     <div class="d-flex">
        <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
-       <%= submit_tag t("update"), class: "btn btn-primary ml-auto" %>              
+       <%= submit_tag t("update"), 
+          class: "btn btn-primary ml-auto", 
+          data: {disable_with: t('wait')}
+       %>              
     </div>
   </div>
 <% end %> 

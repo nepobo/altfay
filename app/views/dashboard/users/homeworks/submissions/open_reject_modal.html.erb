@@ -1,6 +1,6 @@
 <%= content_for :title, t("submission.reject") %>
 
-<%= form_tag reject_dashboard_homework_group_homework_submission_path(@group, @homework, @submission) do %>
+<%= form_tag reject_dashboard_homework_group_homework_submission_path(@group, @homework, @submission), remote: true do %>
   <div class="modal-body">
     <div class="form-group">
       <div class="row">
@@ -14,7 +14,10 @@
   <div class="card-footer text-right">
     <div class="d-flex">
        <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
-       <%= submit_tag t("submission.reject"), class: "btn btn-primary ml-auto" %>              
+       <%= submit_tag t("submission.reject"), 
+          class: "btn btn-primary ml-auto",
+          data: {disable_with: t('wait')}
+       %>              
     </div>
   </div>
 <% end %> 

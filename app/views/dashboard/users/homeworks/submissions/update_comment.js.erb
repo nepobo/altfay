@@ -1,0 +1,7 @@
+$("#collapse<%= @submission.user_id %> .card-body .timeline-group").html("<%= j render(partial: 'user_submissions', locals: {submissions: @user_submissions, homework: @homework, group: @group}) %>");
+
+if ($('img.hws-image').length > 0) {
+  $('img.hws-image').viewer();
+};
+
+$("#mainModal").modal('hide');

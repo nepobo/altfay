@@ -245,6 +245,7 @@ ru:
   date_from: Дата начала периода
   date_to: Дата окончания периода
   export_to_excel: Выгрузить в Excel
+  wait: Подождите...
   sms:
     wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
   cookies:

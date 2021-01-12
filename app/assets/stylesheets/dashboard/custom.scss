@@ -441,6 +441,15 @@ label.required:after{content:"*"}
   }
 }
 
+#accordionSubmissions {
+  .timeline-item + .timeline-item::before {
+    left: 0px;
+    @media (max-width: 575px) {
+      left: 10px;
+    }
+  }
+}
+
 @media (min-width: 1200px) {
   .navigation {
     width: 110px;

@@ -27,7 +27,14 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.update_attributes(score: params[:score]) if params[:score]
     @submission.accept!
-    redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
+    @user_submissions = @submissions.where(homework: @homework, 
+                                           user: @submission.user)
+                                    .includes(submission_attachments: {attachable: :content})
+                                    .ordered
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
+    end
   end
   
   def open_reject_modal
@@ -37,7 +44,14 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   def reject
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.reject!
-    redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
+    @user_submissions = @submissions.where(homework: @homework, 
+                                           user: @submission.user)
+                                    .includes(submission_attachments: {attachable: :content})
+                                    .ordered
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
+    end
   end
   
   def show
@@ -55,8 +69,27 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
   def update_comment
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.update_attributes(score: params[:score]) if params[:score]
-    redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
+    @user_submissions = @submissions.where(homework: @homework, 
+                                           user: @submission.user)
+                                    .includes(submission_attachments: {attachable: :content})
+                                    .ordered
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
+    end 
   end
+  
+  def user_submissions
+    @user_id = params[:user_id]
+    @user_submissions = @submissions.where(homework: @homework, 
+                                           user_id: params[:user_id])
+                                    .includes(submission_attachments: {attachable: :content})
+                                    .ordered
+    respond_to do |format|
+      format.js
+      format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
+    end                                
+  end  
   
   def export
     @users = @group.users
@@ -68,7 +101,7 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
           'Content-Disposition'
         ] = "attachment; filename=#{@homework.title}.xlsx"
       }
-    format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
+      format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
     end
   end  
          

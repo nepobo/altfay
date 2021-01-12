@@ -243,6 +243,7 @@ en:
   date_from: Date from
   date_to: Date to
   export_to_excel: Export to Excel
+  wait: Wait...
   cookies:
     cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
     cookie_button: I Agree

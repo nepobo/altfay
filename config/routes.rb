@@ -275,6 +275,7 @@ Rails.application.routes.draw do
               resources :submissions do
                 get :show_tutor_comment, on: :member
                 get :export, on: :collection
+                get :user_submissions, on: :collection
                 member do
                   get :open_accept_modal
                   get :open_reject_modal
