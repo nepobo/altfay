@@ -14,7 +14,7 @@
   </div>
   <% if policy(Meeting).create? %>
     <%= link_to  new_dashboard_meeting_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
-      <span data-toggle="tooltip" title="<%= t("meeting.new_meeting_title") %>"><i data-feather="plus"></i></span>
+      <span data-toggle="tooltip" title="<%= current_user.school_member? ? t('school.new_lesson') : t('meeting.new_meeting_title') %>"><i data-feather="plus"></i></span>
     <% end %>
   <% end %>   
 <% end %>

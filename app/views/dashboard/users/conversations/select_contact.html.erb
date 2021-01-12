@@ -3,7 +3,7 @@
 <div class="card-body add-group-content-modal select-contact-modal">
   <div class="row">
     <div class="col-md-12">
-      <input type="text" name="search" value="" class="form-control" placeholder="<%= t('group_member.find_member_by_phone_or_name') %>"/>
+      <input type="text" name="search" value="" class="form-control" placeholder="<%= t('search') %>"/>
     </div>  
   </div>
   <br>
@@ -15,7 +15,11 @@
             <li>
               <%= button_to create_direct_conversation_dashboard_conversations_path(user_id: contact.id) do %>
                 <%= user_avatar(user: contact, size: 'xs') %>
-                <text class="ml-1"><%= contact.full_name %> <%= "( #{contact.phone_e164} )" unless contact.tutor? %></text>              
+                <% if current_user.school_member? %>
+                  <text class="ml-1"><%= contact.full_name %> <small><%= "(#{contact.company_groups.map(&:name).join(', ')})" if contact.company_groups.any? %></small></text>
+                <% else %>
+                  <text class="ml-1"><%= contact.full_name %> <%= "( #{contact.phone_e164} )" unless (contact.tutor? || contact.phone_e164.blank?) %></text>
+                <% end %>           
               <% end %>  
             </li>
           <% end %>

@@ -442,6 +442,8 @@ ru:
     attended_lesson: Был на уроке
     add_tutor: Добавить учителя
     add_pupil: Добавить ученика
+    new_lesson: Новый урок
+    lesson_recordings: Записи уроков
   mailer:
     user:
       password_reset:
@@ -1026,7 +1028,7 @@ ru:
     calendar: Календарь
     no_meetings_today: У вас нет конференций сегодня
     no_upcoming_meetings: У вас нет предстоящих конференций
-    link: Ссылка на конференцию
+    link: Ссылка
     meetings: Конференции
     meetings_brief: Конф. 
     upcoming: Предстоящие конференции
@@ -1047,7 +1049,7 @@ ru:
     update_meeting_error: При изменении конференции произошла ошибка
     destroy_meeting_error: При удалении конференции произошла ошибка
     unable_to_find_meeting: Конференция не найдена
-    edit_meeting_title: Изменить настройки конференции
+    edit_meeting_title: Изменить параметры
     you_dont_have_access: Конференция не доступна
     notifications_were_successfully_sent: Уведомления были успешно отправлены
     participants: Участники

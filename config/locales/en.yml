@@ -437,6 +437,8 @@ en:
     attended_lesson: Attended the lesson
     add_tutor: Add tutor
     add_pupil: Add pupil
+    new_lesson: New lesson
+    lesson_recordings: Lesson recordings
   mailer:
     user:
       password_reset:

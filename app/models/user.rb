@@ -311,6 +311,10 @@ class User < ApplicationRecord
     has_role?(:company_admin) && company&.school?
   end
   
+  def school_member?
+    company&.school?
+  end  
+  
   def default_company_admin?
     has_role?(:company_admin) && company&.default?
   end

@@ -1,6 +1,6 @@
 <%= active_link_to dashboard_meetings_path(sidebar: true), class: "nav-link" do %>
   <i data-feather="video"></i>
-  <div><%= current_user.school_pupil? ? t("school.lessons") : t("meeting.meetings_brief") %></div>
+  <div><%= t("school.lessons") %></div>
 <% end %>
 <% if policy(User::Group).index? %>
   <%= active_link_to dashboard_groups_path, class: "nav-link" do %>

@@ -11,7 +11,7 @@
       </p>
     </div>
     <div class="col-sm-6">
-      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.tutor") %></label>
+      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= current_user.school_member? ? t('school.teacher') : t('meeting.tutor') %></label>
       <p>
         <%= meeting.owner.full_name %>
       </p>

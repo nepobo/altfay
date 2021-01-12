@@ -13,7 +13,7 @@
   <% end %>
   
   <%= active_link_to dashboard_recordings_path, class: "nav-link" do %>
-    <i data-feather="video"></i> <span><%= t("room.recordings") %></span>
+    <i data-feather="video"></i> <span><%= current_user.school_member? ? t('school.lesson_recordings') : t('room.recordings') %></span>
   <% end %>
 </nav>
 <br/>
