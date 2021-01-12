@@ -16,7 +16,8 @@
               <%= button_to create_direct_conversation_dashboard_conversations_path(user_id: contact.id) do %>
                 <%= user_avatar(user: contact, size: 'xs') %>
                 <% if current_user.school_member? %>
-                  <text class="ml-1"><%= contact.full_name %> <small><%= "(#{contact.company_groups.map(&:name).join(', ')})" if contact.company_groups.any? %></small></text>
+                  <% groups_list = groups_list_for(contact, current_user) %>
+                  <text class="ml-1"><%= contact.full_name %> <small><%= "(#{groups_list})" unless groups_list.blank? %></small></text>
                 <% else %>
                   <text class="ml-1"><%= contact.full_name %> <%= "( #{contact.phone_e164} )" unless (contact.tutor? || contact.phone_e164.blank?) %></text>
                 <% end %>           
