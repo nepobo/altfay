@@ -1,10 +1,9 @@
 class Dashboard::Users::SharedFilesController < DashboardController
   
   def index
-    @tutors = current_user.tutors 
-    
-    if @tutors.size == 1 
-      redirect_to tutor_files_dashboard_shared_files_path(tutor_id: @tutors.first.id)
+    user_tutors = current_user.tutors 
+    if user_tutors.size == 1 
+      redirect_to tutor_files_dashboard_shared_files_path(tutor_id: user_tutors.first.id)
       return
     end
     
@@ -17,6 +16,7 @@ class Dashboard::Users::SharedFilesController < DashboardController
                                                     @search)
     @files = files_scope.ordered
     @folders = folders_scope.ordered
+    @tutors = [@files.map(&:owner) + @folders.map(&:owner)].flatten.uniq
   end
   
   def tutor_files
