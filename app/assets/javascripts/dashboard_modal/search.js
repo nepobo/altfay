@@ -1,7 +1,7 @@
 var controller = $("body").data('controller');
 var action = $("body").data('action');
 
-if (controller == "dashboard/users/conversations" && action == "show" || 
+if (controller == "dashboard/users/conversations" ||
     controller == "dashboard/users/files" || 
     controller == "dashboard/users/folders" ||
     controller == "dashboard/companies/groups/members" || 
