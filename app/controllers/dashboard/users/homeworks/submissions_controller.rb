@@ -56,6 +56,20 @@ class Dashboard::Users::Homeworks::SubmissionsController < DashboardController
     @submission.update_attributes(comment: params[:comment]) if params[:comment]
     @submission.update_attributes(score: params[:score]) if params[:score]
     redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status)
+  end
+  
+  def export
+    @users = @group.users
+                   .includes(:homework_submissions)
+                   .ordered
+    respond_to do |format|
+      format.xlsx {
+        response.headers[
+          'Content-Disposition'
+        ] = "attachment; filename=#{@homework.title}.xlsx"
+      }
+    format.html { redirect_to dashboard_homework_group_homework_submissions_path(@group, @homework, status: @status) }
+    end
   end  
          
   private

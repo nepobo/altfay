@@ -417,6 +417,12 @@ en:
   language_default: Default (browser language)
   ldap_error: Unable to connect to the LDAP server. Please check your LDAP configuration in the env file and ensure your server is running.
   login: Sign in
+  reports:
+    homework:
+      pupil: Pupil
+      status: Status
+      score: Score
+      date: Date
   school_registration:
     select_a_school_role: Select your school role 
     select_class: Select a class
@@ -424,6 +430,7 @@ en:
   school:
     all_contacts: All
     tutors: Tutors
+    pupil: Pupil
     pupils: Pupils
     lessons: Lessons
     lesson: Lesson

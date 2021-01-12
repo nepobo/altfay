@@ -1,0 +1,26 @@
+wb = xlsx_package.workbook
+
+wb.styles do |style|
+  project_heading = style.add_style(b: true, sz: 14)
+  heading = style.add_style(b: true)
+
+  wb.add_worksheet(name: truncate(@group.name, length: 15)) do |sheet|
+    sheet.add_row [t("downloaded_at"), Time.now.strftime("%b %-d, %Y")]
+    sheet.add_row [t('reports.homework.pupil'), 
+                   t('reports.homework.status'), 
+                   t('reports.homework.score'),
+                   t('reports.homework.date')], style: heading
+    @users.each do |user|
+      status = @homework.status_for(user)
+      t_status = t("homework.status.#{status}")
+      last_submission = user.homework_submissions
+                            .where(homework_id: @homework.id)
+                            .not_empty
+                            .ordered
+                            .first
+      score = last_submission ? last_submission.score : ''
+      date = last_submission ? l(last_submission.updated_at, format: :long) : ''
+      sheet.add_row [user.full_name, t_status, score, date] 
+    end
+  end
+end

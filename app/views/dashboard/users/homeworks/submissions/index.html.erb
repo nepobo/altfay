@@ -13,6 +13,12 @@
   <%= stylesheet_link_tag 'dashforge/dashforge.profile', 'viewer', media: 'all'  %>
 <% end %>
 
+<% content_for :page_actions do %>
+  <%= link_to export_dashboard_homework_group_homework_submissions_path(@group, @homework, format: :xlsx), class: "btn btn-white btn-xs btn-block mt-2" do %>
+    <i data-feather="download"></i> <%= t("export_to_excel") %>
+  <% end %>  
+<% end %>
+
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">

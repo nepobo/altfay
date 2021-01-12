@@ -423,6 +423,12 @@ ru:
   language_default: По умолчанию (язык браузера)
   ldap_error: Невозможно соединиться с сервером LDAP. Пожалуйста проверьте Вашу конфигурацию LDAP в env-файле и убедитесь в работоспособности Вашего LDAP-сервера.
   login: Войти
+  reports:
+    homework:
+      pupil: Ученик
+      status: Статус задания
+      score: Оценка
+      date: Дата
   school_registration:  
     select_a_school_role: Зарегистрироваться как 
     select_class: Выберите класс
@@ -430,6 +436,7 @@ ru:
   school:
     all_contacts: Все
     tutors: Учителя
+    pupil: Ученик
     pupils: Ученики
     lessons: Уроки
     lesson: Урок
@@ -972,7 +979,7 @@ ru:
     status:
       all: Все
       active: Нужно выполнить
-      new: Новое
+      new: Назначено
       processing: На проверке
       accepted: Проверено
       rejected: На доработку
