@@ -2,6 +2,10 @@
 
 <%= content_for :modal_size, "modal-lg" %>
 
+<% if [2, 38].include?(current_user&.id) %>
+  <%= link_to 'Download', video.url %>
+<% end %> 
+
 <% if @video.time_stamps.not_default.any? %>
   <div class="pd-5">
     <div class="row">
