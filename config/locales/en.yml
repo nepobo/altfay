@@ -1073,12 +1073,18 @@ en:
     attendees: Attendees
     add_meeting: Add meeting
     repeat_every_week: Repeat every week
+    registration:
+      register: Register on meeting
+      login_required_notification: To register on the meeting you need to login in or create an account 
+      success: You has successfully registered on the meeting
+      error: Unable to register on the meeting
     access_mode:
       title: Access level
       public: Accessible to all participants
       by_password: Accessible by link
       for_pupils: For selected participants 
       for_groups: For selected groups
+      registration: With registration form
     wait:
       start_time_message: Starts at %{start_date}, %{start_time}
       message: Oops! The meeting hasn't started yet.

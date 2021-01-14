@@ -6,10 +6,17 @@ class Dashboard::MeetingsController < DashboardController
   
   respond_to :html, :json, :xlsx
   
-  skip_before_action :ensure_user_logged_in, only: [:show, :join, :join_lesson, :logout]
+  skip_before_action :ensure_user_logged_in, only: [:show, 
+                                                    :join, 
+                                                    :join_lesson, 
+                                                    :logout,
+                                                    :register]
   before_action :find_meetings, only: [:index, :show, :join]
   before_action :find_meeting, except: [:index, :create, :new]
-  before_action :init_possible_participants, only: [:new, :edit, :create, :update]
+  before_action :init_possible_participants, only: [:new, 
+                                                    :edit, 
+                                                    :create, 
+                                                    :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
   
   def index
@@ -42,11 +49,20 @@ class Dashboard::MeetingsController < DashboardController
   def show
     if current_user.blank?
       if @meeting.access_public?
-        render :join_public, layout: "login"
+        render :join_public, layout: 'login'
         return
+      elsif @meeting.access_registration?
+        render :meeting_registration_form_public, layout: 'login'
+        return  
       else 
         redirect_to(dashboard_login_path) && return
       end    
+    end
+    
+    if @meeting.access_registration? &&
+      !@meeting.participants.exists?(id: current_user.id)
+        render :meeting_registration_form
+        return 
     end
     
     unless @meeting.accessible_for?(current_user)
@@ -173,6 +189,21 @@ class Dashboard::MeetingsController < DashboardController
       }
     format.html { redirect_to dashboard_meeting_path(@meeting) }
     end
+  end
+  
+  def register
+    unless current_user
+      session[:registration_on_meeting_id] = @meeting.id
+      flash[:notice] = I18n.t('meeting.registration.login_required_notification')
+      redirect_to(dashboard_login_path) && return
+    end
+    
+    if @meeting.register(candidate: current_user)
+      flash[:success] = I18n.t('meeting.registration.success')
+    else
+      flash[:alert] = I18n.t('meeting.registration.error')
+    end
+    redirect_to dashboard_meeting_path(@meeting)
   end  
 
   private

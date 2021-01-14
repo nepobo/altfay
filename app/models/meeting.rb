@@ -14,7 +14,8 @@ class Meeting < ApplicationRecord
   
   enum access_mode: [ :public, 
                       :for_pupils,
-                      :for_groups ], _prefix: :access
+                      :for_groups,
+                      :registration ], _prefix: :access
       
   belongs_to :owner, class_name: "User", foreign_key: :user_id
   belongs_to :creator, class_name: "User", required: false
@@ -265,7 +266,8 @@ class Meeting < ApplicationRecord
     return true if access_public?
     return true if user.company_admin? && 
                    user.curated_company_employees.include?(owner)
-    return participants.where(id: user.id).present? if access_for_pupils?
+    return participants.where(id: user.id).present? if (access_for_pupils? || 
+                                                        access_registration?)
     User.members_of_groups(groups.pluck(:id)).include?(user)
   end
   
@@ -286,6 +288,15 @@ class Meeting < ApplicationRecord
   def grouped_attendees
     attendees.group_by { |a| a.created_at.to_date.to_s }       
   end
+  
+  def register(candidate:)
+    return false unless candidate
+    return true if owned_by?(candidate)
+    return true if participants.include?(candidate)
+    participant = meeting_participants.new(user_id: candidate.id)
+    owner.add_subscriber(candidate)
+    participant.save
+  end  
     
   private
   

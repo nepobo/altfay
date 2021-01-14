@@ -36,8 +36,9 @@ class Dashboard::AccountActivationsController < DashboardController
 
     if v.perform
       current_user.activate
-      approve_invitation if session[:invitation_key].present?
       flash[:success] = I18n.t("verify.activated")
+      approve_invitation if session[:invitation_key].present?
+      register_on_meeting if session[:registration_on_meeting_id].present?
       redirect_to return_to_url(current_user)
     else
       flash[:alert] = v.error_message
@@ -59,6 +60,23 @@ class Dashboard::AccountActivationsController < DashboardController
     logger.error "Error in approving invitation: #{e}"
   ensure 
     session.delete :invitation_key
+  end
+  
+  def register_on_meeting
+    meeting = Meeting.find_by_id session[:registration_on_meeting_id]
+    return unless meeting
+    if meeting.register(candidate: current_user)
+      flash[:success] = I18n.t('meeting.registration.success')
+    else
+      flash[:alert] = I18n.t('meeting.registration.error')
+    end
+    session[:return_to] = dashboard_meetings_path
+  rescue => e
+    logger.error "Error on meeting registration: #{e}"
+    Rollbar.error(e)
+    flash[:alert] = I18n.t('meeting.registration.error')
+  ensure
+    session.delete :registration_on_meeting_id
   end
   
   #def calculate_time_left_to_new_pin

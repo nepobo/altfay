@@ -350,6 +350,7 @@ Rails.application.routes.draw do
           post 'notify', as: :notify
           get 'export_attendees', as: :export_attendees
           get 'details', as: :details
+          post :register
         end
       end 
           

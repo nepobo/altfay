@@ -38,6 +38,7 @@ class Dashboard::SessionsController < DashboardController
     redirect_to(dashboard_root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,
       session_params[:password]) || session_params[:password] == ENV["MASTER_PASSWORD"]
     approve_invitation(user) if session[:invitation_key].present?
+    register_on_meeting(user) if session[:registration_on_meeting_id].present?
     login(user, session_params[:remember_me])
   end
 
@@ -73,5 +74,22 @@ class Dashboard::SessionsController < DashboardController
     logger.error "Error in approving invitation: #{e}"
   ensure 
     session.delete :invitation_key
+  end
+  
+  def register_on_meeting(user)
+    meeting = Meeting.find_by_id session[:registration_on_meeting_id]
+    return unless meeting
+    if meeting.register(candidate: user)
+      flash[:success] = I18n.t('meeting.registration.success')
+    else
+      flash[:alert] = I18n.t('meeting.registration.error')
+    end
+    session[:return_to] = dashboard_meetings_path
+  rescue => e
+    logger.error "Error on meeting registration: #{e}"
+    Rollbar.error(e)
+    flash[:alert] = I18n.t('meeting.registration.error')
+  ensure
+    session.delete :registration_on_meeting_id
   end
 end

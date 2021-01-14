@@ -222,12 +222,13 @@ class User < ApplicationRecord
     tutor_ids = tutors.pluck(:id)
     Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
      .owned_by(tutor_ids)
-     .where("meeting_participants.user_id = ? AND access_mode = ?", 
-             self.id, Meeting.access_modes[:for_pupils]
+     .where('meeting_participants.user_id = ? AND access_mode IN (?)', 
+             self.id, [ Meeting.access_modes[:for_pupils],
+                        Meeting.access_modes[:registration] ]
            )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(tutor_ids)
-                .where("meeting_groups.user_group_id IN (?) AND access_mode = ?", 
+                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
                        tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
                       )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
