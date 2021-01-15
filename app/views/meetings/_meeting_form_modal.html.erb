@@ -1,0 +1,142 @@
+<div class="modal-dialog modal-dialog-centered" role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h6 class="event-title"><%= meeting.present? ? meeting.name : t("meeting.new_meeting_title") %></h6>
+      <nav class="nav nav-modal-event">
+        <a href="#" class="nav-link" data-dismiss="modal"><i data-feather="x"></i></a>
+      </nav>
+    </div><!-- modal-header -->
+    <%= form_for meeting, as: :meeting, url: url, method: meeting.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+      <div class="modal-body">
+        <% url = meeting.new_record? ? meetings_path : meeting_path(meeting) %>
+          <div>
+            <div class="form-group">
+              <%= f.hidden_field :creator_id, value: current_user.id %>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= f.label :name, class: "form-label" %>
+                  <span class="form-required"></span>
+                  <%= f.text_field :name, class: "form-control #{form_is_invalid?(meeting, :name)}", required: true, placeholder: true %>
+                  <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:name).first %></div>
+                </div>
+              </div>
+              <% if company_admin_interface? %>
+                <div class="row">
+                  <div class="col-md-12">
+                    <br/>
+                    <%= f.label :user_id, class: "form-label" %>
+                    <%= f.select :user_id, options_for_select(@employees.collect {|e| [ e.full_name, e.id ] }, meeting.user_id), {include_blank: false}, {class: "form-control multiselect", "data-live-search": "true"} %>
+                    <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:user_id).first %></div>
+                  </div>  
+                </div>
+              <% else %>
+                <%= f.hidden_field :user_id, value: current_user.id %>
+              <% end %>
+              <br/>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= f.label :start_time, class: "form-label" %>
+                  <%= f.datetime_select :start_time, { default: Time.current }, { class: "form-control date-time-input" } %>
+                  <%#= f.text_field :start_time, class: "form-control datetimepicker-input #{form_is_invalid?(meeting, :start_time)}", id: "datetimepicker", data: {target: "#datetimepicker", toggle: "datetimepicker"},  placeholder: true, autocomplete: "off" %>
+                  <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:start_time).first %></div>
+                  <p><%= t("time_zone") %>  <%= ActiveSupport::TimeZone[current_user.time_zone] %> (<%= link_to t("change"), edit_user_path(current_user) %>)</p>
+                </div>
+                <!-- <div class="col-md-6">
+                  <%#= f.label :time_zone, class: "form-label" %>
+                  <%#= f.time_zone_select :time_zone, nil, { }, class: "form-control #{form_is_invalid?(meeting, :time_zone)}" %>
+                  <div class="invalid-feedback d-block"><%#= meeting.errors.full_messages_for(:time_zone).first %></div>
+                </div> -->
+              </div>
+              <% if false %>
+                <br/>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-inline">
+                      <label class="custom-switch">
+                        <%#= f.check_box :public, class: "custom-switch-input form-control" %>
+                        <span class="custom-switch-indicator"></span>
+                      </label>
+                      <%#= f.label :public, t("meeting.public_title"), class: "ml-1" %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= f.label :access_mode, t("meeting.access_mode.title"), class: "form-label" %>
+                  <div>
+                    <div class="custom-control custom-switch">
+                      <%= f.radio_button :access_mode, :public, class: "custom-control-input", id: "meetingAccessModePublic" %>
+                      <%= f.label :access_mode, t("meeting.access_mode.public"), class: "custom-control-label", for: "meetingAccessModePublic" %>
+                    </div>
+                    <% if @possible_participants.any? %>
+                      <div class="custom-control custom-switch">
+                        <%= f.radio_button :access_mode, :for_pupils, class: "custom-control-input", id: "meetingAccessModePupils" %>
+                        <%= f.label :access_mode, t("meeting.access_mode.for_pupils"), class: "custom-control-label", for: "meetingAccessModePupils" %>
+                      </div>
+                    <% end %>
+                    <% if current_user.groups.any? && !company_admin_interface? %>
+                      <div class="custom-control custom-switch">
+                        <%= f.radio_button :access_mode, :for_groups, class: "custom-control-input", id: "meetingAccessModeGroups" %>
+                        <%= f.label :access_mode, t("meeting.access_mode.for_groups"), class: "custom-control-label", for: "meetingAccessModeGroups" %>
+                      </div>
+                    <% end %>  
+                  </div>
+                </div>
+              </div>
+              <div class="row" style="display: <%= meeting.access_for_pupils? ? 'block' : 'none' %>">
+                <div class="col-md-12">
+                  <br/>
+                  <%= f.label t("meeting.participants"), class: "form-label" %>
+                  <%= select_tag("meeting[participant_ids][]", options_for_select(@possible_participants.collect { |p| [p.full_name, p.id] }, meeting.participants.pluck(:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3", "data-live-search": "true"}) %>
+                  <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:participant_ids).first %></div>
+                </div> 
+              </div>
+              <div class="row" style="display: <%= meeting.access_for_groups? ? 'block' : 'none' %>">
+                <div class="col-md-12">
+                  <br/>
+                  <%= f.label t("meeting.groups"), class: "form-label" %>
+                  <%= select_tag("meeting[group_ids][]", options_for_select(current_user.groups.ordered.collect { |group| [group.name, group.id] }, meeting.groups.map(&:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3"}) %>
+                  <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:user_group_ids).first %></div>
+                </div>  
+              </div>
+              <br/>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= f.label :recurring, class: "form-label" %>
+                  <%= f.select_recurring :recurring, nil, { allow_blank: true }, { class: "form-control #{form_is_invalid?(meeting, :recurring)}" } %>
+                  <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:recurring).first %></div>
+                </div>
+              </div>
+              <br/>
+              <% if false %>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-inline">
+                      <label class="custom-switch">
+                        <%= f.check_box :send_email, class: "custom-switch-input form-control" %>
+                        <span class="custom-switch-indicator"></span>
+                      </label>
+                      <%= f.label :send_email, class: "ml-1" %>
+                    </div>
+                  </div>
+                </div>
+                <br/>
+              <% end %>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= f.label :description, class: "form-label" %>
+                  <%= f.text_area :description, class: "form-control #{form_is_invalid?(meeting, :description)}",  placeholder: true %>
+                  <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:description).first %></div>
+                </div>
+              </div>  
+            </div>
+          </div>
+      </div><!-- modal-body -->
+      <div class="modal-footer">
+        <%= link_to t("cancel"), :back, class: "btn btn-link" %>
+        <%= f.submit meeting.new_record? ? t("create") : t("update"), class: "btn btn-sm btn-primary" %>
+      </div>
+    <% end %>
+  </div><!-- modal-content -->
+</div><!-- modal-dialog -->

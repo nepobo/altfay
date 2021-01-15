@@ -1,0 +1,26 @@
+<% url = company_contact_subjects_path(@company, @contact) %>
+
+<%= form_tag url, 
+    method: :post, 
+    html: { class: "card", data: { modal: true, remote: true } } do %>
+  <div class="card-body" >
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group">
+            <%= label_tag :subject_ids, class: "form-label" do %>
+              <%= t("subject.subjects") %>
+            <% end %>
+            <%= select_tag "subject_ids[]", options_for_select(subjects.collect {|s| [ s.title, s.id ] }), {include_blank: false, class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= submit_tag t("add"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

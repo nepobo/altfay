@@ -1,0 +1,12 @@
+<div class="container d-flex flex-column">
+   <div class="row align-items-center justify-content-center no-gutters min-vh-100">
+     <div class="row">
+       <div class="col-md-12 text-center">
+         <h3><%= t("invitation.show.title", tutor_name: @invitation.tutor.full_name) %></h3>
+         <p><%= t("invitation.show.approve_title_html", 
+                   login_url: link_to(t("invitation.show.login"), login_path),
+                   registration_url: link_to(t("invitation.show.signup"), signup_path(role: 'pupil')) ) %></p>
+       </div>  
+     </div>
+   </div>
+</div>

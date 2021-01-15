@@ -1,0 +1,50 @@
+<% url = @article.new_record? ? articles_path : article_path(@article) %>
+
+<%= form_for @article, as: :article, url: url, method: @article.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+  <div class="card-body">
+    <div class="form-group">
+      <%= f.label :hero_image, class: "form-label" %>
+      <div class="row">
+        <div class="col-md-12">
+          <%= image_tag(article.hero_image.url, class: "img-responsive") unless @article.new_record? %>
+          <br/>
+          <br/>
+          <%= f.file_field :hero_image %>
+          <%= f.hidden_field :hero_image_cache %>
+          <div class="invalid-feedback d-block"><%= @article.errors.full_messages_for(:hero_image).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :title, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.text_field :title, class: "form-control #{form_is_invalid?(@article, :title)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @article.errors.full_messages_for(:title).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :teaser, class: "form-label" %>
+          <%= f.text_area :teaser, class: "form-control #{form_is_invalid?(@article, :teaser)}",  placeholder: true, ckeditor: { language: I18n.locale} %>
+          <div class="invalid-feedback d-block"><%= @article.errors.full_messages_for(:teaser).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :content, class: "form-label" %>
+          <%= f.cktext_area :content, class: "form-control ckeditor #{form_is_invalid?(@article, :content)}",  placeholder: true, ckeditor: { language: I18n.locale} %>
+          <div class="invalid-feedback d-block"><%= @article.errors.full_messages_for(:content).first %></div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), :back, class: "btn btn-link" %>
+       <%= f.submit @article.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,12 @@
+<%= active_link_to company_subscriptions_path(current_user.company), class: "nav-link" do %>
+  <i data-feather="user"></i>
+  <div><%= t("contact.contacts") %></div>
+<% end %>
+<%= active_link_to company_employees_path(current_user.company), class: "nav-link" do %>
+  <i data-feather="user-check"></i>
+  <div><%= t("sidebar.employees") %></div>
+<% end %>
+<%= active_link_to meetings_path(sidebar: true), class: "nav-link" do %>
+  <i data-feather="video"></i>
+  <div><%= t("meeting.meetings_brief") %></div>
+<% end %>

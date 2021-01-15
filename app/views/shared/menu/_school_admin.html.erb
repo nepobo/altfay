@@ -1,0 +1,28 @@
+<%= active_link_to tutors_company_contacts_path(current_company), 
+    class: "nav-link", 
+    active: [['companies/contacts', 'companies/contacts/subjects'], 
+             ['tutors', 'index', 'show']] do 
+%>
+  <i data-feather="user"></i>
+  <div><%= t("school.tutors") %></div>
+<% end %>
+<%= active_link_to pupils_company_contacts_path(current_company), class: "nav-link" do %>
+  <i data-feather="user"></i>
+  <div><%= t("school.pupils") %></div>
+<% end %>
+<%= active_link_to company_groups_path(current_company), class: "nav-link" do %>
+  <i data-feather="users"></i>
+  <div><%= t("group.groups") %></div>
+<% end %>
+<%= active_link_to company_subjects_path(current_company), class: "nav-link" do %>
+  <i data-feather="list"></i>
+  <div><%= t("subject.subjects") %></div>
+<% end %>
+<%= active_link_to company_meetings_path(current_company), class: "nav-link" do %>
+  <i data-feather="video"></i>
+  <div><%= t("school.lessons") %></div>
+<% end %>
+<%= active_link_to company_reports_path(current_company), class: "nav-link" do %>
+  <i data-feather="bar-chart-2"></i>
+  <div><%= t("school.report") %></div>
+<% end %>

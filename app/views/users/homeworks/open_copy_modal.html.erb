@@ -1,0 +1,46 @@
+<%= content_for :title, t('homework.copy') %>
+
+<%= form_tag copy_homework_group_homework_path(@group, @homework) do %>
+  <div class="card-body add-group-content-modal select-contact-modal">
+    <div class="row">
+      <div class="col-md-12 tx-12 mb-2">
+        <%= t('homework.copy_prompt') %>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <input type="text" name="search" value="" class="form-control" placeholder="<%= t('search') %>"/>
+      </div>  
+    </div>
+    <br>
+    <div class="row max-height300">
+      <div class="col-md-12">
+        <% unless @groups.blank? %>
+            <ul>
+              <% @groups.each do |group| %>
+                <li>
+                  <label class="custom-control custom-checkbox">
+                    <% is_added = @homework.groups.include?(group) %>
+                    <%= check_box_tag "group_ids[]", group.id, is_added, class: "custom-control-input", id: "group_ids_#{group.id}", disabled: is_added %>
+                    <span class="custom-control-label">
+                      <text><%= group.name %></text>
+                    </span>
+                  </label>
+                </li>
+              <% end %>
+            </ul>
+        <% else %>
+          <div class="text-center">
+            <%= t('homework.no_groups_to_copy') %>
+          </div>
+        <% end %> 
+      </div>  
+    </div>   
+  </div>
+  <div class="card-footer">
+    <div class="d-flex">
+      <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+      <button type="submit" data-disable-with="<%= button_loader %>" class="btn btn-primary ml-auto"><%= t('copy') %></button>
+    </div>
+  </div>
+<% end %>  

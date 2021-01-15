@@ -1,0 +1,5 @@
+<div class="row">
+  <% contact.company_assignments.includes(:company_group).each do |assignment| %>
+    <%= render "companies/contacts/assignments/assignment", assignment: assignment, contact: contact %>
+  <% end %>
+</div>

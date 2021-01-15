@@ -1,29 +1,29 @@
 <% if current_user %>
   <% if personal_page && personal_page.owner == current_user %>
-    <%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(subdomain: false) %>
+    <%= link_to t("frontend.header.edit_personal_page"), edit_personal_page_url(subdomain: false) %>
   <% end %>
-  <%= link_to main_app.dashboard_root_url(subdomain: false) do %>
+  <%= link_to root_url(subdomain: false) do %>
     <%= current_user.first_name %>
     <%= image_tag current_user.avatar.url, class: "img-circle", height: "25px", width: "25px", style: "object-fit: cover;" %>
   <% end %>
 <% else %>
   
   <% if personal_page_company && personal_page_company.school? %>
-    <%= link_to main_app.dashboard_school_login_path do %>
+    <%= link_to school_login_path do %>
       <i class="fa fa-sign-in"></i> <%= t('frontend.header.login') %>
     <% end %>
     <!-- 
-    <%#= link_to main_app.dashboard_school_signup_url(personal_page_company) do %>
+    <%#= link_to school_signup_url(personal_page_company) do %>
       <i class="fa fa-edit"></i> <%#= t('frontend.header.registration') %>
     <%# end %>
     -->
   <% else %>
-    <%= link_to main_app.dashboard_login_url do %>
+    <%= link_to login_url do %>
       <i class="fa fa-sign-in"></i> <%= t('frontend.header.login') %>
     <% end %>
     <% registration_link_params = {subdomain: false} %>
     <% registration_link_params[:company_id] = @current_company.id if @current_company %> 
-    <%= link_to main_app.dashboard_signup_url(registration_link_params) do %>
+    <%= link_to signup_url(registration_link_params) do %>
       <i class="fa fa-edit"></i> <%= t('frontend.header.registration') %>
     <% end %>
   <% end %>  

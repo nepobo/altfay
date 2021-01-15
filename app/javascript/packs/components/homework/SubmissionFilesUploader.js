@@ -80,7 +80,7 @@ class SubmissionFilesUploader extends React.Component {
     }, () => {
       if (this.state.uploadedFiles > 0) { 
         //window.location.reload() 
-        window.location = Routes.dashboard_pupil_homework_submissions_path(window.homework_id, {locale: window.locale})
+        window.location = Routes.pupil_homework_submissions_path(window.homework_id, {locale: window.locale})
       }
     })
   }

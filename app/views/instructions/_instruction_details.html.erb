@@ -1,0 +1,38 @@
+<% content_for :javascripts do %>
+  <script src="https://vjs.zencdn.net/7.6.5/video.js"></script>
+<% end %>
+
+<div class="d-flex align-items-center justify-content-between mg-b-25">
+  <h6 class="mg-b-0"><%= instruction.title %></h6>
+  <div class="d-flex">
+    <%= link_to edit_instruction_path(instruction), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+      <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("edit") %></span>
+    <% end if policy(Instruction).edit? %> 
+    <%= link_to instruction_path(instruction), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
+      <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
+    <% end if policy(Instruction).destroy? %>
+    <% unless policy(Instruction).edit? %>
+      <div>
+        <%= t('instruction.have_questions') %>
+        <%= link_to create_support_conversation_conversations_path, method: :post, class: "ml-1" do %>
+          <%= t("instruction.contact_support") %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <%= raw instruction.body %>
+  </div>
+</div>
+
+
+<% if (video = User::Video.where(file_uid: instruction.video_uid).first).present? %>
+  <div class="row">
+    <div class="col-md-12">
+      <%= render "shared/video", video: video, url: video.url %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,49 @@
+<%= form_for @page, url: update_personal_page_path, method: :put do |f|  %>
+  <div class="form-group">
+    <div class="row">
+      <div class="col-md-12">
+        <%= f.label t("personal_page.attributes.subdomain"), class: "form-label" %>
+        <span class="form-required"></span>
+        <div class="input-group">
+          <%= f.text_field :subdomain, class: "form-control #{form_is_invalid?(@page, :subdomain)}", required: true, placeholder: t("personal_page.attributes.subdomain") %>
+          <span class="input-group-append" id="basic-addon2">
+            <span class="input-group-text"><%= [".", app_config.host].join %></span>
+          </span>
+        </div>
+        <div class="invalid-feedback d-block"><%= @page.errors.full_messages_for(:subdomain).first %></div>
+      </div>
+    </div>
+    <br/>
+    <div class="row"> 
+      <div class="col-md-12">
+        <%= f.label :show_ru_version, t("personal_page.show_page_for"), class: "form-label" %>
+        <div class="custom-control custom-switch">
+          <%= f.check_box :show_ru_version, class: "custom-control-input" %>
+          <%= f.label :show_ru_version, t("personal_page.attributes.show_ru_version"), class: "custom-control-label" %>
+        </div>
+        <div class="custom-control custom-switch">
+          <input type="checkbox" class="custom-control-input" id="customSwitch1">
+          <%= f.check_box :show_en_version, class: "custom-control-input" %>
+          <%= f.label :show_en_version, t("personal_page.attributes.show_en_version"), class: "custom-control-label" %>
+        </div>
+      </div>
+      <div class="col-md-12"><small><%#= I18n.t("personal_page.translation_warning") %></small></div>
+    </div> 
+    <br/>
+    <%= f.label t("personal_page.attributes.user_avatar"), class: "form-label" %>
+    <div class="row">
+      <div class="col-md-2 col-12">
+        <span class="mr-5 mt-2">
+          <%= image_tag(@page.user_avatar.thumb.url, width: "80px", height: "auto") %>
+        </span>
+      </div>
+      <div class="col-md-10 col-12 mt-5">
+        <%= f.file_field :user_avatar %>
+        <%= f.hidden_field :user_avatar_cache %>
+      </div>
+    </div> 
+  </div>
+  <div class="card-footer text-right">
+    <%= f.submit t("update"), class: "btn btn-primary" %>
+  </div>
+<% end %>

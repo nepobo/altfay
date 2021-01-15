@@ -141,7 +141,7 @@ class Meeting < ApplicationRecord
     
   # Determines the invite path for the meeting.
   def invite_path
-    "#{Rails.configuration.relative_url_root}/dashboard/meetings/#{CGI.escape(uid)}?locale=ru"
+    "#{Rails.configuration.relative_url_root}/meetings/#{CGI.escape(uid)}?locale=ru"
   end
   
   def invite_url

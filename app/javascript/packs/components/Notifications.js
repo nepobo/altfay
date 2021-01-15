@@ -127,7 +127,7 @@ class Notifications extends Component {
                 endMessage={<div></div>}
               >
                 { unreadMessages.length > 0 && unreadMessages.map(message => (
-                  <a href={ Routes.dashboard_conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
+                  <a href={ Routes.conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
                     <div className="media">
                       <UserAvatar user={message.user} />
                       <div className="media-body mg-l-15">
@@ -169,7 +169,7 @@ class Notifications extends Component {
               <p className="dropdown-item" >{ window.t("notification.no_notification") }</p>
             }
             { notifications.length > 0 && notifications.map(notification => (
-                <a href={ Routes.dashboard_notification_path(notification.id) } className="dropdown-item" key={notification.id} data-modal="true">
+                <a href={ Routes.notification_path(notification.id) } className="dropdown-item" key={notification.id} data-modal="true">
                   <div className="media">
                     <div className="avatar avatar-sm">
                       <img src={ notification.avatar_url } className="rounded-circle" alt="" />

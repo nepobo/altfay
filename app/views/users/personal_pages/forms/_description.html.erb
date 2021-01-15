@@ -1,0 +1,29 @@
+<%= form_for @page, url: update_personal_page_path, method: :put do |f|  %>
+  <%= hidden_field_tag :form, "description" %>
+  <ul class="nav nav-tabs" id="localeTabs" role="tablist">
+    <% I18n.available_locales.each do |locale| %>
+      <li class="nav-item">
+        <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-<%= locale %>" data-toggle="tab" href="#<%= locale %>" role="tab" aria-controls="<%= locale %>" ><%= locale.to_s.upcase %></a>
+      </li>
+    <% end %>
+  </ul>
+  <div class="tab-content" id="localeTabsContent">
+    <% I18n.available_locales.each do |locale| %>
+      <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="<%= locale %>" role="tabpanel" aria-labelledby="link-<%= locale %>">
+        <br/>
+        <%= f.globalize_fields_for locale do |ff| %>
+          <div class="row">  
+            <div class="col-md-12">
+              <div class="form-group mb-0">
+                <%= ff.cktext_area :description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.description"), ckeditor: { language: I18n.locale} %>
+              </div>
+            </div>
+          </div> 
+        <% end %>  
+      </div>
+    <% end %>  
+  </div>
+  <div class="card-footer text-right">
+    <%= f.submit t("update"), class: "btn btn-primary" %>
+  </div>
+<% end %>

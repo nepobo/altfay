@@ -1,0 +1,9 @@
+<%= active_link_to company_group_path(@company, @group), class: "nav-link", active: [['companies/groups'], ['show', 'index']] do %>
+  <%= t("group.main_settings") %>
+<% end %>
+<%= active_link_to company_group_members_path(@company, @group), class: "nav-link" do %>
+  <%= t("group_member.members") %>
+<% end %>
+<%= active_link_to company_group_meetings_path(@company, @group), class: "nav-link" do %>
+  <%= t("schedule.schedule") %>
+<% end %>

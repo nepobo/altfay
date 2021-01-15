@@ -1,0 +1,27 @@
+<% url = company_contact_assignments_path(@company, @contact) %>
+
+<%= form_tag url, 
+    method: :post, 
+    remote: true,
+    class: "card", data: { modal: true } do %>
+  <div class="card-body" >
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group">
+            <%= label_tag :group_ids, class: "form-label" do %>
+              <%= t("group.groups") %>
+            <% end %>
+            <%= select_tag "group_ids[]", options_for_select(groups.collect {|g| [ g.name, g.id ] }), {include_blank: false, class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= submit_tag t("add"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

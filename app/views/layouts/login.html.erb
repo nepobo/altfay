@@ -16,8 +16,8 @@
 
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
 
-    <%= stylesheet_link_tag 'dashboard', media: 'all'  %>
-    <%= javascript_include_tag 'dashboard' %>
+    <%= stylesheet_link_tag 'application', media: 'all'  %>
+    <%= javascript_include_tag 'application' %>
     <%= yield :javascripts %>
     
     <script type="text/javascript">
@@ -51,7 +51,7 @@
 
     <div class="layout">
             
-      <%= render 'dashboard/shared/flash_messages' unless flash.empty? %>
+      <%= render 'shared/flash_messages' unless flash.empty? %>
 
       <%= yield %>
 

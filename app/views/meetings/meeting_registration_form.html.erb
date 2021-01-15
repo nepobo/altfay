@@ -1,0 +1,56 @@
+<% meeting_date = @date.try(:to_date) || @meeting.start_time.to_date %>
+<% time_zone = current_user ? current_user.time_zone : @meeting.time_zone %>
+<% Time.zone = time_zone %>
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
+<% end %>
+
+<% content_for :body_class, "app-calendar no-right-sidebar" %>
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= meetings_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>  
+  <% if policy(Meeting).create? %>
+    <%= link_to  new_meeting_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+      <span data-toggle="tooltip" title="<%= t("meeting.new_meeting_title") %>"><i data-feather="plus"></i></span>
+    <% end %>
+  <% end %>  
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= link_to meetings_path(sidebar: false), class: "btn btn-xs btn-primary btn-block" do %>
+    <%= t("meeting.calendar") %>
+  <% end %>
+  <div id="upcomingEvents">
+    <%= render "list", events: @upcoming_events %>
+  </div>
+<% end %>  
+
+<% content_for :content_body do %>
+  <div class="row">
+    <div class="col-md-12">
+      <%= render 'shared/meeting_event', meeting: @meeting do %>
+        <div class="col-12 text-center">
+          <div class="text-muted">
+            <%= t("meeting.wait.start_time_message", start_date: l(meeting_date, format: :long), start_time: @meeting.start_time.strftime("%H:%M")) %>
+            <%= ActiveSupport::TimeZone[time_zone] %>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 text-center mt-4">
+            <%= link_to t('meeting.registration.register'), register_meeting_path(@meeting), method: :post, class: 'btn btn-primary' %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>   
+<% end %>
+
+<% content_for :modals do %>
+  <div class="modal calendar-modal-event fade effect-scale" id="modalCalendarEvent" role="dialog" aria-hidden="true"></div>
+  <div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true"></div>
+<% end %> 

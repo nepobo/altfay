@@ -1352,7 +1352,7 @@ ru:
   active_admin:
     header:
       back_to_site: Вернуться на сайт
-    dashboard_welcome:
+    welcome:
       welcome: Добро пожаловать в AltFay
       call_to_action: ""
   schedule:

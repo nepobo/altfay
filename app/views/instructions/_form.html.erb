@@ -1,0 +1,48 @@
+<% url = @instruction.new_record? ? instructions_path : instruction_path(@instruction) %>
+
+<%= form_for @instruction, as: :instruction, url: url, method: @instruction.new_record? ? :post : :put, html: {class: "card"} do |f|  %>
+  <div class="card-body">
+    <div class="form-instruction">
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :title, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.text_field :title, class: "form-control #{form_is_invalid?(@instruction, :title)}", required: true, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @instruction.errors.full_messages_for(:title).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group">
+            <%= f.label :role_ids, class: "form-label" %>
+            <%= f.select :role_ids, options_for_select(Role.ordered.collect {|r| [ r.name, r.id ] }, @instruction.role_ids), {include_blank: false}, {class: "form-control multiselect", multiple: "multiple"} %>
+          </div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :video_uid, class: "form-label" %>
+          <span class="form-required"></span>
+          <%= f.text_field :video_uid, class: "form-control #{form_is_invalid?(@instruction, :video_uid)}", placeholder: true %>
+          <div class="invalid-feedback d-block"><%= @instruction.errors.full_messages_for(:video_uid).first %></div>
+        </div>
+      </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :body, class: "form-label" %>
+          <%= f.cktext_area :body, class: "form-control ckeditor #{form_is_invalid?(@instruction, :body)}", placeholder: true, ckeditor: { language: I18n.locale} %>
+          <div class="invalid-feedback d-block"><%= @instruction.errors.full_messages_for(:body).first %></div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= f.submit @instruction.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

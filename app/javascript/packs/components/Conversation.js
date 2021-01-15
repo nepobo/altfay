@@ -88,12 +88,12 @@ class Conversation extends Component {
             { conversation.convo_mode == "group" && 
               <nav id="channelNav">
                 <span id="favoriteLink">
-                  <a href={ Routes.toggle_favorite_dashboard_conversation_path(conversation.id) } data-method="put" data-remote="true" data-toggle="tooltip" title={ conversation.favorited_by.includes(current_user_id) ? window.t('chat.conversation.remove_from_favorites') : window.t('chat.conversation.add_to_favorites') }>
+                  <a href={ Routes.toggle_favorite_conversation_path(conversation.id) } data-method="put" data-remote="true" data-toggle="tooltip" title={ conversation.favorited_by.includes(current_user_id) ? window.t('chat.conversation.remove_from_favorites') : window.t('chat.conversation.add_to_favorites') }>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={conversation.favorited_by.includes(current_user_id) ? '#ffc107' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-star"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                   </a>
                 </span>
                 { !conversation.support && can_update_conversation &&
-                <a  href={ Routes.candidates_dashboard_conversation_participants_path(conversation.id) } data-modal="true" >
+                <a  href={ Routes.candidates_conversation_participants_path(conversation.id) } data-modal="true" >
                   <span data-toggle="tooltip" title={ window.t('chat.conversation.add_participants') }>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-user-plus"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
                   </span>
@@ -108,13 +108,13 @@ class Conversation extends Component {
                 </a>
                 }
                 { !conversation.support && can_update_conversation &&
-                <a href={ Routes.edit_dashboard_conversation_path(conversation.id) } data-modal="true" >
+                <a href={ Routes.edit_conversation_path(conversation.id) } data-modal="true" >
                   <span data-toggle="tooltip" title={ window.t("edit") }>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
                   </span>
                 </a>
                 }
-                <a href={ Routes.open_delete_modal_dashboard_conversation_path(conversation.id) } data-modal="true" >
+                <a href={ Routes.open_delete_modal_conversation_path(conversation.id) } data-modal="true" >
                   <span data-toggle="tooltip" title={ window.t("delete") }>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                   </span>
@@ -124,11 +124,11 @@ class Conversation extends Component {
              { conversation.convo_mode == "direct" && 
                 <nav id="directNav">
                   <span id="favoriteLink">
-                    <a href={ Routes.toggle_favorite_dashboard_conversation_path(conversation.id) } data-method="put" data-remote="true" data-toggle="tooltip" title={ conversation.favorited_by.includes(current_user_id) ? window.t('chat.conversation.remove_from_favorites') : window.t('chat.conversation.add_to_favorites') }>
+                    <a href={ Routes.toggle_favorite_conversation_path(conversation.id) } data-method="put" data-remote="true" data-toggle="tooltip" title={ conversation.favorited_by.includes(current_user_id) ? window.t('chat.conversation.remove_from_favorites') : window.t('chat.conversation.add_to_favorites') }>
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={conversation.favorited_by.includes(current_user_id) ? '#ffc107' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-star"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     </a>
                   </span>
-                  <a href={ Routes.open_delete_modal_dashboard_conversation_path(conversation.id) } data-modal="true" >
+                  <a href={ Routes.open_delete_modal_conversation_path(conversation.id) } data-modal="true" >
                     <span data-toggle="tooltip" title={ window.t("delete") }>
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                     </span>
@@ -161,7 +161,7 @@ class Conversation extends Component {
                       <div className="media-body">
                         <h6 className="mg-b-0">
                           { group.name }
-                          <a href={ Routes.dashboard_conversation_group_path(conversation.id, group.id) } data-method="delete" >
+                          <a href={ Routes.conversation_group_path(conversation.id, group.id) } data-method="delete" >
                             <span data-toggle="tooltip" title={ window.t("delete") } >
                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                             </span>
@@ -191,7 +191,7 @@ class Conversation extends Component {
                       <div className="media-body mg-l-10">
                         <h6 className="mg-b-0">
                           { participant.full_name }
-                          <a href={ Routes.dashboard_conversation_participant_path(conversation.id, participant.id) } data-method="delete" >
+                          <a href={ Routes.conversation_participant_path(conversation.id, participant.id) } data-method="delete" >
                             <span data-toggle="tooltip" title={ window.t("delete") } >
                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-delete"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                             </span>

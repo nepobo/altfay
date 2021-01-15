@@ -1,0 +1,103 @@
+<%= form_for @page, url: update_personal_page_path, method: :put do |f|  %>
+  <div class="form-group">
+    <div class="row">
+      <div class="col-md-6">
+        <%= f.label t("personal_page.attributes.subdomain"), class: "form-label" %>
+        <span class="form-required"></span>
+        <div class="input-group">
+          <%= f.text_field :subdomain, class: "form-control #{form_is_invalid?(@page, :subdomain)}", required: true, placeholder: t("personal_page.attributes.subdomain") %>
+          <span class="input-group-append" id="basic-addon2">
+            <span class="input-group-text"><%= [".", app_config.host].join %></span>
+          </span>
+        </div>
+        <div class="invalid-feedback d-block"><%= @page.errors.full_messages_for(:subdomain).first %></div>
+      </div>
+      <div class="col-md-6">
+        <%= f.label :show_ru_version, t("personal_page.show_page_for"), class: "form-label" %>
+        <div class="custom-control custom-switch">
+          <%= f.check_box :show_ru_version, class: "custom-control-input" %>
+          <%= f.label :show_ru_version, t("personal_page.attributes.show_ru_version"), class: "custom-control-label" %>
+        </div>
+        <div class="custom-control custom-switch">
+          <input type="checkbox" class="custom-control-input" id="customSwitch1">
+          <%= f.check_box :show_en_version, class: "custom-control-input" %>
+          <%= f.label :show_en_version, t("personal_page.attributes.show_en_version"), class: "custom-control-label" %>
+        </div>
+      </div>
+    </div>
+    <br/>
+    <%= f.label t("personal_page.attributes.user_avatar"), class: "form-label" %>
+    <div class="row">
+      <div class="col-md-2 col-12">
+        <span class="mr-5 mt-2">
+          <%= image_tag(@page.user_avatar.thumb.url, width: "80px", height: "auto") %>
+        </span>
+      </div>
+      <div class="col-md-10 col-12 mt-5">
+        <%= f.file_field :user_avatar %>
+        <%= f.hidden_field :user_avatar_cache %>
+      </div>
+    </div>
+    <br/>
+    <div class="row">
+      <div class="col-12">
+        <%= f.label t("personal_page.short_description.title"), class: "form-label" %>
+        <ul class="nav nav-tabs" id="localeTabs" role="tablist">
+          <% I18n.available_locales.each do |locale| %>
+            <li class="nav-item">
+              <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-<%= locale %>" data-toggle="tab" href="#<%= locale %>" role="tab" aria-controls="<%= locale %>" ><%= locale.to_s.upcase %></a>
+            </li>
+          <% end %>
+        </ul>
+        <div class="tab-content" id="localeTabsContent">
+          <% I18n.available_locales.each do |locale| %>
+            <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="<%= locale %>" role="tabpanel" aria-labelledby="link-<%= locale %>">
+              <br/>
+              <%= f.globalize_fields_for locale do |ff| %>
+                <div class="row">  
+                  <div class="col-md-12">
+                    <div class="form-group mb-0">
+                      <%= ff.cktext_area :short_description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.short_description"), ckeditor: { language: I18n.locale} %>
+                    </div>
+                  </div>
+                </div> 
+              <% end %>  
+            </div>
+          <% end %>  
+        </div>
+      </div>
+    </div>
+    <br/>
+    <div class="row">
+      <div class="col-12">
+        <%= f.label t("personal_page.description.title"), class: "form-label" %>
+        <ul class="nav nav-tabs" id="localeTabs" role="tablist">
+          <% I18n.available_locales.each do |locale| %>
+            <li class="nav-item">
+              <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-<%= locale %>" data-toggle="tab" href="#<%= locale %>" role="tab" aria-controls="<%= locale %>" ><%= locale.to_s.upcase %></a>
+            </li>
+          <% end %>
+        </ul>
+        <div class="tab-content" id="localeTabsContent">
+          <% I18n.available_locales.each do |locale| %>
+            <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="<%= locale %>" role="tabpanel" aria-labelledby="link-<%= locale %>">
+              <br/>
+              <%= f.globalize_fields_for locale do |ff| %>
+                <div class="row">  
+                  <div class="col-md-12">
+                    <div class="form-group mb-0">
+                      <%= ff.cktext_area :description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.description"), ckeditor: { language: I18n.locale} %>
+                    </div>
+                  </div>
+                </div> 
+              <% end %>  
+            </div>
+          <% end %>  
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer text-right">
+    <%= f.submit t("update"), class: "btn btn-primary" %>
+  </div>
+<% end %>

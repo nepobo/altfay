@@ -1,0 +1,39 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %>  
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>
+  <%= link_to new_company_user_path(@company, role: 'pupil'), class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("school.add_pupil") %>"><i data-feather="plus"></i></span>
+  <% end if policy(User).create? %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% if @grouped_contacts.any? %>
+    <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("contact.there_are_no_contacts") %></label>
+    </div>
+  <% end %>  
+<% end %>
+
+<%= content_for :content_header do %>
+  <nav class="nav">
+    <%= active_link_to t("contact.contact_information"), company_contact_path(@company, @contact), class: "nav-link" %>
+  </nav>
+<% end %>
+
+<% content_for :content_body do %>
+  <% if @contact %>
+    <%= render "contact_information", contact: @contact %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("contact.there_are_no_contacts") %></h2>
+      </div>
+    </div>
+  <% end %>  
+<% end %>

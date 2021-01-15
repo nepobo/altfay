@@ -75,8 +75,8 @@ module ApplicationHelper
   end
   
   def video_path_for(user:, video:)
-    return dashboard_video_path(video) if video.user_id == user.id
-    dashboard_pupil_video_path(video)
+    return video_path(video) if video.user_id == user.id
+    pupil_video_path(video)
   end
   
   def button_loader

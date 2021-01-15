@@ -56,13 +56,13 @@ class Refinery::PersonalPagesController < ApplicationController
     end  
   
     def check_page_present
-      redirect_to refinery.root_url(subdomain: false) unless personal_page.present?
+      redirect_to root_url(subdomain: false) unless personal_page.present?
     end  
   
     def check_page_published
       #allow to page owner view page even it is not published 
       return if current_user == personal_page.owner
-      redirect_to refinery.root_url(subdomain: false) unless personal_page.published?
+      redirect_to root_url(subdomain: false) unless personal_page.published?
     end  
   
     def find_schedule_items

@@ -20,7 +20,7 @@ class Invitation < ApplicationRecord
   
   def url
     routes = Rails.application.routes.url_helpers
-    routes.dashboard_invitation_url(id: self.key, host: Rails.application.config.host)
+    routes.invitation_url(id: self.key, host: Rails.application.config.host)
   end
   
   def send_invitation

@@ -10,12 +10,8 @@ Rails.application.config.assets.version = '1.0'
 
 # Precompile additional assets.
 # application.js, application.css, and all non-JS/CSS in app/assets folder are already added.
-#Rails.application.config.assets.precompile += %w()
-Rails.application.config.assets.precompile += %w( dashboard.scss 
-                                                  frontend.scss )                                      
-Rails.application.config.assets.precompile += %w( dashboard.js
-                                                  dashboard_modal.js  
-                                                  frontend.js )
+#Rails.application.config.assets.precompile += %w()                                  
+Rails.application.config.assets.precompile += %w( modal.js )
 Rails.application.config.assets.precompile += %w( ckeditor/config.js )
 Rails.application.config.assets.precompile += %w( zadarma/style.css )
 Rails.application.config.assets.precompile += %w( zadarma/detectWebRTC.min.js )
@@ -34,6 +30,6 @@ Rails.application.config.assets.precompile += %w( dashforge/dashforge.calendar.c
 Rails.application.config.assets.precompile += %w( wymeditor/lang/ru.js )
 Rails.application.config.assets.precompile += %w( wymeditor/lang/en.js )
 Rails.application.config.assets.precompile += %w( jquery-ui/widgets/sortable.js )
-Rails.application.config.assets.precompile += %w( dashboard_custom/sort.js )
+Rails.application.config.assets.precompile += %w( app_custom/sort.js )
 Rails.application.config.assets.precompile += %w( viewer/viewer.min.js )
 Rails.application.config.assets.precompile += %w( viewer/jquery-viewer.min.js )

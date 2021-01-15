@@ -1,0 +1,30 @@
+<% if tutors.any? %>
+  <% tutors.each do |tutor| %>
+    <li class="media bg-ui-01 pd-y-10 pd-x-15 mg-t-1">
+      <%= user_avatar(user: tutor, size: "sm", show_online_status: true) %>
+      <div class="media-body mg-l-15">
+        <h6 class="tx-13 mg-b-2"><%= tutor.full_name %></h6>
+        <span class="d-block tx-color-03"><%= occupations(tutor) %></span>
+      </div>
+      <% if tutor.has_subscriber?(current_user) %>
+        <button disabled class="btn btn-success rounded-circle btn-icon mg-l-15">
+          <i data-feather="check-circle"></i>
+        </button>
+      <% else %>  
+        <%= link_to subscribe_tutor_path(tutor.id), method: :post, class: "btn btn-white rounded-circle btn-icon mg-l-15" do %>
+          <i data-feather="plus"></i>
+        <% end %>
+      <% end %>    
+    </li>
+  <% end %>
+<% else %>
+  <div class="row">
+    <div class="col-md-12 text-center pt-5 pb-5">
+      <% if @search %>
+        <%= t("tutor.no_tutors_found", search: @search) %>
+      <% else %>
+        <%= t("tutor.there_are_no_trainers") %>
+      <% end %>  
+    </div>
+  </div>
+<% end %>  

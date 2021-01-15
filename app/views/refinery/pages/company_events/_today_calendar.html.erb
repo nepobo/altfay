@@ -7,7 +7,7 @@
           <%= event_time(event) %>
         </div>
         <div class="">
-          <%= link_to event.name, main_app.dashboard_meeting_path(event, date: event.start_time.to_date)  %>
+          <%= link_to event.name, meeting_path(event, date: event.start_time.to_date)  %>
         </div>
       </div>
     </div>

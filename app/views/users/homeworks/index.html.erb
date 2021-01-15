@@ -1,0 +1,38 @@
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
+<% end %>
+
+<%= content_for :page_title, @group.name %>
+
+<%= content_for :page_actions do %>
+  <%= link_to new_homework_group_homework_path(@group), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+    <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
+  <% end %> 
+<% end %>
+
+<% content_for :mobile_back_button do %>
+  <%= link_to :back, class: "burger-menu d-md-none" do %>
+    <i data-feather="arrow-left"></i>
+  <% end %>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), homework_groups_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @group.name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% if @homeworks.any? %>
+  <div class="row" id="homeworkList">
+    <%= render "list", homeworks: @homeworks, group: @group %>
+  </div>
+<% else %>
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <h5 class="mt-5"><%= t("homework.there_are_no_homeworks_for_group", group_name: @group.name) %></h5>
+    </div>
+  </div>
+<% end %>

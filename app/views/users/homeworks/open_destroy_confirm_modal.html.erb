@@ -1,0 +1,45 @@
+<% if @homework.groups.size == 1 %>
+  <div class="card-body p-6 text-center">
+    <div class="card-title">
+      <h3><%= t("homework.destroy_confirm_modal.confirm") %></h3>
+    </div>
+
+    <button type="button" class="btn btn-pill btn-info my-1 btn-del-room" data-dismiss="modal">
+      <%= t("homework.destroy_confirm_modal.keep") %>
+    </button>
+
+    <%= button_to homework_group_homework_path(@group, @homework), method: :delete, id: "delete-confirm", class: "btn btn-pill btn-danger my-1 btn-del-room" do %>
+      <%= t("homework.destroy_confirm_modal.delete") %>
+    <% end %>
+
+  </div>
+  <div class="card-footer text-center">
+    <p>
+      <%= t("homework.destroy_confirm_modal.warning").html_safe %>
+    </p>
+  </div>
+<% else %>
+  <div class="card-body p-6 text-center">
+    <div class="card-title">
+      <h5><%= t("homework.destroy_confirm_modal.many_groups_confirm") %></h5>
+    </div>
+
+    <button type="button" class="btn btn-pill btn-info my-1 btn-del-room" data-dismiss="modal">
+      <%= t("homework.destroy_confirm_modal.keep") %>
+    </button>
+    
+    <%= button_to delete_from_group_homework_group_homework_path(@group, @homework), method: :delete, class: "btn btn-pill btn-danger my-1 btn-del-room" do %>
+      <%= t("homework.destroy_confirm_modal.delete_from_this_group") %>
+    <% end %>
+
+    <%= button_to homework_group_homework_path(@group, @homework), method: :delete, class: "btn btn-pill btn-danger my-1 btn-del-room" do %>
+      <%= t("homework.destroy_confirm_modal.delete_from_all_groups") %>
+    <% end %>
+
+  </div>
+  <div class="card-footer text-center">
+    <p>
+      <%= t("homework.destroy_confirm_modal.warning").html_safe %>
+    </p>
+  </div>
+<% end %>

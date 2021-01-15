@@ -1,6 +1,0 @@
-<% grouped_contacts.each do |letter, contacts| %>
-  <label id="contact<%= letter %>" class="contact-list-divider"><%= letter %></label>
-  <% contacts.each do |contact| %>
-    <%= render "dashboard/companies/contacts/contact", contact: contact %>
-  <% end %>
-<% end %>

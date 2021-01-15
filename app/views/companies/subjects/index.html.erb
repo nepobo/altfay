@@ -1,0 +1,23 @@
+<%= content_for :page_title, t('subject.subjects') %>
+
+<%= content_for :page_actions do %>
+  <%= link_to new_company_subject_path(@company), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+    <i data-feather="plus"></i> <%= t('subject.new_subject_title') %>
+  <% end %> 
+<% end %>
+
+<div class="row">
+  <% @subjects.each do |subject| %>
+    <div class="col-lg-3 col-md-4 col-sm-4 col-12">
+      <div class="card group-member-card mb-3">
+        <div class="card-body text-center">
+          <%= link_to company_subject_path(subject.company, subject), method: :delete, class: "close", data: { confirm: t('subject.destroy_confirm_text') } do %>
+            <span aria-hidden="true">&times;</span>
+          <% end %>
+          <h4><%= subject.title %></h4>
+          <%= link_to t('edit'), edit_company_subject_path(subject.company, subject), class: "card-link", data: { modal: true }  %>
+        </div>
+      </div>
+    </div>   
+  <% end %>
+</div>

@@ -1,0 +1,67 @@
+$(document).ready(function() {
+  var controller = $("body").data('controller');
+  var action = $("body").data('action');
+
+  if ( controller == "meetings" && action == "show" || 
+       controller == "recordings" && action == "index" ){
+    var search_input = $('#search_bar');
+
+    search_input.bind("keyup", function(){
+
+      // Retrieve the current search query
+      var search_query = search_input.find(".form-control").val();
+
+      //Search for recordings and display them based on name match
+      var recordings_found = 0;
+
+      var recordings = $('#recordings').find('.file-recording');
+
+      recordings.each(function(){
+        if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){
+          recordings_found = recordings_found + 1;
+          $(this).show();
+        }
+        else{
+          $(this).hide();
+        }
+      });
+
+      // Show "No recordings match your search" if no recordings found
+      if(recordings_found === 0){
+        $('#no_recordings_found').show();
+      }
+      else{
+        $('#no_recordings_found').hide();
+      }
+    });
+  };
+  
+  if (controller == "users/groups/files" && action == "index" ) {
+    var search_input = $("input[name='search']");
+    var modal = $('#addGroupFilesModal');
+    
+    $(modal).on('shown.bs.modal', function () {
+      search_input.val("");
+      search_input.trigger("keyup");
+    });
+
+    search_input.bind("keyup", function(){
+
+      var search_query = search_input.val();
+      var items_found = 0;
+      var items = $(modal).find('li');
+
+      items.each(function(){
+        if($(this).find('text').text().toLowerCase().includes(search_query.toLowerCase())){
+          items_found = items_found + 1;
+          $(this).show();
+        }
+        else{
+          $(this).hide();
+        }
+      });
+    });
+  };
+  
+  
+});

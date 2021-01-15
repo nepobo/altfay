@@ -46,10 +46,10 @@
                   <%#= render "refinery/pages/company_events/today_calendar", events: calendar_events %>  
                 </div>
                 <div class="tabscontent" id="content2" style="display: <%= mode == 'week' ? 'block' : 'none' %>">
-                  <%#= render "dashboard/meetings/week_calendar", events: calendar_events %>  
+                  <%#= render "meetings/week_calendar", events: calendar_events %>  
                 </div>
                 <div class="tabscontent" id="content3" style="display: 'block'<%#= mode == 'month' ? 'block' : 'none' %>">
-                  <%#= render "dashboard/meetings/month_calendar", events: calendar_events %>
+                  <%#= render "meetings/month_calendar", events: calendar_events %>
                 </div>
             </div>
         </div>
@@ -61,7 +61,7 @@
               <div class="text-right"><%= day.day %></div>
               <% events = events.sort_by{ |e| e.start_time } %>
               <% events.each do |event| %>
-                <%= link_to main_app.dashboard_meeting_path(event, date: event.start_time.to_date), class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
+                <%= link_to meeting_path(event, date: event.start_time.to_date), class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
                   <div class="fc-content">
                     <span class="fc-time"><%= event_time(event) %></span> 
                     <span class="fc-title"><%= event.name %></span>

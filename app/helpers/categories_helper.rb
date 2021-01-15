@@ -41,8 +41,8 @@ module CategoriesHelper
     content_tag(:ul, class: "list-group #{ul_class} level#{level}", id: "menu#{level}-#{category.try(:id)}") do
       buffer = ActiveSupport::SafeBuffer.new
       categories.each_with_index do |(category, sub_categories), index|
-        edit_link = resource == "document" ? edit_dashboard_document_category_path(category) : edit_dashboard_video_category_path(category) 
-        destroy_link = resource == "document" ? dashboard_document_category_path(category) : dashboard_video_category_path(category)
+        edit_link = resource == "document" ? edit_document_category_path(category) : edit_video_category_path(category) 
+        destroy_link = resource == "document" ? document_category_path(category) : video_category_path(category)
         li_tag = content_tag(:li, class: "list-group-item level#{level}") do
           cat_name = if sub_categories.any? 
             content_tag(:a, data: {toggle: "collapse"}, aria: {expanded: "true", controls: "#menu#{level+1}-#{category.try(:id)}"}, href: "#menu#{level+1}-#{category.try(:id)}") do 
@@ -69,11 +69,11 @@ module CategoriesHelper
   
   def pupil_group_files_return_url(group:, video_category:, document_category:)
     if video_category && video_category.parent
-      dashboard_pupil_group_files_path(group, video_category_id: video_category.parent.id) 
+      pupil_group_files_path(group, video_category_id: video_category.parent.id) 
     elsif document_category && document_category.parent
-      dashboard_pupil_group_files_path(group, document_category_id: document_category.parent.id)    
+      pupil_group_files_path(group, document_category_id: document_category.parent.id)    
     else
-      dashboard_pupil_group_files_path(group)
+      pupil_group_files_path(group)
     end     
   end  
 end  

@@ -1,0 +1,18 @@
+<% phone = (current_user || @user).try(:phone) %>
+
+<div class="form-group">
+  <%= label_tag :code, nil, class: "sr-only" %>
+  <%= text_field_tag :code, nil, class: "form-control", placeholder: t("code"), autofocus: true %>
+</div>
+<div class="mb-5">
+  <small id="timer-container">
+    <%= I18n.t('verify.request_new_code_title') %>
+    <span id="timer" data-delay="<%= User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES * 60 %>">
+      <%= User::Pin::SMS_DELIVERY_DELAY_IN_MINUTES * 60 %>
+    </span>
+    <%= I18n.t('verify.seconds') %>
+  </small>
+  <%= link_to I18n.t('verify.request_new_code'), "#", id: "resend-code", data: { link: resend_code_url }, style: "display: none;" %>
+</div>
+
+<%= submit_tag t("verify.accept"), class: "btn btn-lg btn-block btn-primary" %>

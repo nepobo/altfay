@@ -1,0 +1,92 @@
+<%= form_for registration, as: :registration, url: company_users_path(company), method: :post, remote: true, html: {class: "mb-6", data: { modal: true }} do |f|  %> 
+  <div class="card-body">
+    <%= f.hidden_field :time_zone, value: current_user.time_zone %>
+    <%= f.hidden_field :language, value: I18n.locale || "default" %>
+    <%= f.hidden_field :company_id, value: company&.id %>
+    <%= f.hidden_field :company_role, value: @role %>
+    <div id="registration-fields">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= f.label :first_name, class: "form-label" do %>
+              <%= t("settings.account.first_name") %>
+              <span class="form-required">*</span>
+            <% end %>
+            <%= f.text_field :first_name, class: "form-control #{form_is_invalid?(registration, :first_name)}", placeholder: t("settings.account.first_name"), required: true %>
+            <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:first_name).first %></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= f.label :last_name, class: "form-label" do %>
+              <%= t("settings.account.last_name") %>
+              <span class="form-required">*</span>
+            <% end %>
+            <%= f.text_field :last_name, class: "form-control #{form_is_invalid?(registration, :last_name)}", placeholder: t("settings.account.last_name"), required: true %>
+            <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:last_name).first %></div>
+          </div>
+        </div>    
+      </div>  
+      <div class="row">
+        <% if @role == 'pupil' %>
+          <div class="col-md-12">
+            <div class="form-group">
+              <%= f.label :company_group_id, class: "form-label" do %>
+                <%= t("school_registration.select_class") %>
+                <span class="form-required">*</span>
+              <% end %>
+              <%= f.select :company_group_id, options_for_select(company.groups.collect {|g| [ g.name, g.id ] }, registration.company_group_id), {include_blank: false}, {class: "form-control"} %>
+              <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:company_group).first %></div>
+            </div>
+          </div>
+        <% end %>
+        <% if company.subjects.any? && @role == 'tutor' %>
+          <div class="col-md-12">
+            <div class="form-group">
+              <%= f.label :company_subject_ids, t("school_registration.select_subjects"), class: "form-label" %>
+              <%= f.select :company_subject_ids, options_for_select(company.subjects.ordered.collect {|s| [ s.title, s.id ] }, registration.company_subject_ids), {include_blank: true}, {class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
+            </div>
+          </div>
+        <% end %>
+        <% if @role == 'tutor' %>
+          <div class="col-md-12">
+            <div class="form-group">
+              <%= f.label :group_ids, class: "form-label" do %>
+                <%= t("group.groups") %>
+              <% end %>
+              <%= f.select :group_ids, options_for_select(groups.collect {|g| [ g.name, g.id ] }, registration.group_ids), {include_blank: true}, {class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= f.label :password, class: "form-label" do %>
+              <%= t("password") %>
+              <span class="form-required">*</span>
+            <% end %>
+            <%= f.password_field :password, class: "form-control #{form_is_invalid?(registration, :password)}", placeholder: t("password"), required: true %>
+            <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:password).first %></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= f.label :password_confirmation, class: "form-label" do %>
+              <%= t("signup.password_confirm") %>
+              <span class="form-required">*</span>
+            <% end %>
+            <%= f.password_field :password_confirmation, class: "form-control #{form_is_invalid?(registration, :password_confirmation)}", placeholder: t("signup.password_confirm"), required: true %>
+            <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:password_confirmation).first %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-right">
+      <div class="d-flex">
+        <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+        <%= f.submit t("create"), class: "btn btn-primary ml-auto" %>              
+      </div>
+    </div>
+  </div>
+<% end %>

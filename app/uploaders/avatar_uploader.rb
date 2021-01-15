@@ -8,7 +8,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
   end
 
   def default_url(*args)
-     ActionController::Base.helpers.asset_path("dashboard/fallbacks/avatar/" + [version_name, "default.jpg"].compact.join('_'))
+     ActionController::Base.helpers.asset_path("fallbacks/avatar/" + [version_name, "default.jpg"].compact.join('_'))
   end
 
   version :thumb do

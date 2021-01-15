@@ -1,0 +1,21 @@
+<%= content_for :title, t("folder.share_folder") %>
+
+<%= form_tag share_folder_path(@folder), method: :post do %>
+  <div class="modal-body">
+      
+      <div class="row">
+        <div class="col-md-12 mb-2 mt-2">
+          <%= label_tag 'group_ids[]', t("group.groups"), class: "form-label" %>
+          <%= select_tag('group_ids[]', options_for_select(@groups.collect { |g| [g.name, g.id] }, @folder.groups.pluck(:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 4", "data-live-search": "true"}) %>
+          <p class="mg-b-5 tx-color-03 tx-12"><%= t("folder.share_folder_hint") %></p>
+        </div>  
+      </div>
+      
+  </div>
+  <div class="modal-footer">
+    <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+    <%= submit_tag t("share"), class: "btn btn-primary ml-auto" %> 
+  </div>
+<% end %>
+
+

@@ -1,0 +1,69 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'homework_submission_container' %>
+  <%= javascript_include_tag 'viewer/viewer.min', 'viewer/jquery-viewer.min' %>
+  <%= javascript_tag do %>
+    window.homework_id = "<%= @homework&.id %>"
+    window.submission_id = "<%= @last_active_submission&.id %>" 
+  <% end %>
+<% end %>
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.profile', 'viewer', media: 'all'  %>
+  <%= stylesheet_packs_with_chunks_tag 'homework_submission_container' %>
+<% end %>
+
+<% content_for :page_title do %>
+  <%= @homework.title %>
+  <span class="badge <%= homework_status_badge_class(@homework, current_user) %>"><%= t("homework.status.#{@homework.status_for(current_user)}") %></span>
+<% end %>
+
+<% content_for :after_page_title do %>
+  <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), pupil_homeworks_path %></li>
+      <% if current_user.school_pupil? && @homework.subject.present? %>
+        <li class="breadcrumb-item"><%= link_to @homework.subject.title, pupil_homeworks_subject_path(@homework.subject) %></li>
+      <% end %>
+      <li class="breadcrumb-item active"><%= @homework.title %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_header_class, 'homeworks-page-header' %>
+
+<% content_for :after_page_header do %>
+  <div class="row">
+    <div class="col-md-12 mg-t-10">
+      <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
+        <li class="nav-item">
+          <%= active_link_to t('homework.details'), pupil_homework_path(@homework), class: "nav-link d-flex align-items-center",  active: :exact %>
+        </li>
+        <li class="nav-item">
+          <%= active_link_to pupil_homework_submissions_path(@homework), class: "nav-link" do %>
+            <%= t('homework.my_submissions') %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <% if @submissions.any? %>
+      <%= render "submissions_list", submissions: @submissions, homework: @homework, last_active_submission: @last_active_submission %>
+    <% else %>
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <div id="submissionFilesUploaderBtn"></div>
+          <h5 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h5>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="modal fade" id="newCompanyMeetingModal" tabindex="-1" role="dialog" aria-labelledby="newCompanyMeetingModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newCompanyMeetingModalLabel"><%= t("meeting.add_meeting") %></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <%= form_tag company_group_meetings_path(company, group), 
+          method: :post,
+          remote: true,
+          id: "newMeetingForm" do 
+      %>
+        <%= hidden_field_tag :day %>
+        <%= hidden_field_tag :hour %>
+        <%= hidden_field_tag :minutes %>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <%= label_tag :tutor_id, class: "form-label" do %>
+                  <%= t("tutor.tutor") %>
+                <% end %>
+                <%= select_tag :tutor_id, options_for_select(tutors.collect {|t| [ t.full_name, t.id ] }), {include_blank: false, class: "form-control", "data-live-search": "true", required: true} %>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <%= label_tag :subject_id, class: "form-label" do %>
+                  <%= t("subject.subject") %>
+                <% end %>
+                <%= select_tag :subject, options_for_select(subjects.collect {|s| [ s.title, s.title ] }), {include_blank: false, class: "form-control", "data-live-search": "true", required: true} %>
+              </div>
+            </div>
+          </div>
+          <!--
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label class="custom-control custom-checkbox">
+                  <%#= check_box_tag :recurring, false, false, disabled: false, class: "custom-control-input" %>
+                  <span class="custom-control-label">
+                    <%#= t("meeting.repeat_every_week") %>
+                  </span>
+                </label> 
+              </div> 
+            </div>
+          </div>
+          -->
+        </div>
+        <div class="modal-footer d-flex">
+          <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+          <button 
+            type="submit" 
+            class="btn btn-primary ml-auto"
+            data-disable-with = "<div class='spinner-border spinner-border-sm' role='status'></div>"
+           >
+            <%= t("add") %>
+           </button>
+        </div>
+      <% end %>  
+    </div>
+  </div>
+</div>

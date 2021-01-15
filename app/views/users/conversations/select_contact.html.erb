@@ -1,0 +1,35 @@
+<%= content_for :title, t('chat.conversation.select_contact') %>
+
+<div class="card-body add-group-content-modal select-contact-modal">
+  <div class="row">
+    <div class="col-md-12">
+      <input type="text" name="search" value="" class="form-control" placeholder="<%= t('search') %>"/>
+    </div>  
+  </div>
+  <br>
+  <div class="row">
+    <div class="col-md-12">
+      <% unless @contacts.blank? %>
+        <ul>
+          <% @contacts.each do |contact| %>
+            <li>
+              <%= button_to create_direct_conversation_conversations_path(user_id: contact.id) do %>
+                <%= user_avatar(user: contact, size: 'xs') %>
+                <% if current_user.school_member? %>
+                  <% groups_list = groups_list_for(contact, current_user) %>
+                  <text class="ml-1"><%= contact.full_name %> <small><%= "(#{groups_list})" unless groups_list.blank? %></small></text>
+                <% else %>
+                  <text class="ml-1"><%= contact.full_name %> <%= "( #{contact.phone_e164} )" unless (contact.tutor? || contact.phone_e164.blank?) %></text>
+                <% end %>           
+              <% end %>  
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <div class="text-center">
+          <%= t('contact.you_dont_have_any_contacts_yet') %>
+        </div>
+      <% end %> 
+    </div>  
+  </div>   
+</div>

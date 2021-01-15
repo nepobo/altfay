@@ -24,12 +24,12 @@ module SessionsHelper
     if user.activated?
       redirect_to return_to_url(user)
     else
-      redirect_to dashboard_account_activation_url(user)
+      redirect_to account_activation_url(user)
     end
   end
 
   def return_to_url(user)
-    url = if session[:return_to] && session[:return_to] != dashboard_root_url
+    url = if session[:return_to] && session[:return_to] != root_url
       session[:return_to]
     else
       current_user_default_url

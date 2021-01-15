@@ -1,0 +1,28 @@
+<% if meeting.can_managed_by?(current_user) %>
+  <% if meeting.owned_by?(current_user) %>
+    <%= button_to start_meeting_path(meeting), class: "btn btn-primary btn-xs btn-block" do %>
+      <i data-feather="play"></i> <%= t("start") %>
+    <% end %>
+  <% end %>
+  <%= link_to edit_meeting_path(meeting), class: "btn btn-white btn-xs btn-block mt-2", data: { modal: true } do %>
+    <i data-feather="edit"></i> <%= t("edit") %>
+  <% end %>
+  <%= form_for meeting, url: notify_meeting_path(meeting), method: :post do |f| %>
+    <button type="submit" class="btn btn-white btn-xs btn-block mt-2">
+      <i data-feather="mail"></i> <%= t("meeting.notify_users") %>
+    </button>
+  <% end %>
+  <%= link_to export_attendees_meeting_path(meeting, format: :xlsx), class: "btn btn-white btn-xs btn-block mt-2" do %>
+    <i data-feather="download"></i> <%= t("meeting.export_to_excel") %>
+  <% end %>
+  <% unless meeting.default? %>
+    <%= link_to meeting_path(meeting), method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-white btn-xs btn-block" do %>
+      <i data-feather="trash"></i> <%= t("destroy") %>
+    <% end %>
+  <% end %>  
+<% else %>
+  <% meeting_date = date || meeting.start_time.to_date %>
+  <%= button_to join_meeting_path(meeting, date: date), class: "btn btn-primary btn-xs btn-block" do %>
+    <i data-feather="log-in"></i> <%= t("join") %>
+  <% end %>    
+<% end %>

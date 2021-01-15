@@ -1,9 +1,9 @@
 <% if current_user %>
   <% if personal_page && personal_page.owner == current_user %>
-    <li><%= link_to t("frontend.header.edit_personal_page"), main_app.dashboard_edit_personal_page_url(subdomain: false), class: "sf-with-ul" %></li>
+    <li><%= link_to t("frontend.header.edit_personal_page"), edit_personal_page_url(subdomain: false), class: "sf-with-ul" %></li>
   <% end %>
   <li>
-    <%= link_to main_app.dashboard_root_url(subdomain: false), class: "sf-with-ul" do %>
+    <%= link_to root_url(subdomain: false), class: "sf-with-ul" do %>
       <%= current_user.first_name %>
       <%= image_tag current_user.avatar.url, class: "img-circle", height: "25px", width: "25px", style: "object-fit: cover;" %>
     <% end %>
@@ -11,27 +11,27 @@
 <% else %>
   <% if personal_page_company && personal_page_company.school? %>
     <li>
-      <%= link_to main_app.dashboard_school_login_path, class: "sf-with-ul"  do %>
+      <%= link_to school_login_path, class: "sf-with-ul"  do %>
         <%= t('frontend.header.login') %>
       <% end %>
     </li>
     <!--
     <li>
-      <%#= link_to main_app.dashboard_school_signup_url(personal_page_company), class: "sf-with-ul"  do %>
+      <%#= link_to school_signup_url(personal_page_company), class: "sf-with-ul"  do %>
         <%#= t('frontend.header.registration') %>
       <%# end %>
     </li>
     -->  
   <% else %>
     <li>
-      <%= link_to main_app.dashboard_login_url, class: "sf-with-ul" do %>
+      <%= link_to login_url, class: "sf-with-ul" do %>
         <%= t('frontend.header.login') %>
       <% end %>
     </li>
     <% registration_link_params = {subdomain: false} %>
     <% registration_link_params[:company_id] = @current_company.id if @current_company %> 
     <li>
-      <%= link_to main_app.dashboard_signup_url(registration_link_params), class: "sf-with-ul" do %>
+      <%= link_to signup_url(registration_link_params), class: "sf-with-ul" do %>
         <%= t('frontend.header.registration') %>
       <% end %>
     </li>  
