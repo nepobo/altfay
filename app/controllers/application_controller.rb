@@ -10,7 +10,7 @@ class ApplicationController < ActionController::Base
   before_action :check_subdomain
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
-  around_action :set_time_zone, if: :current_user
+  #around_action :set_time_zone, if: :current_user
   before_action :set_locale
   
   helper_method :current_user
@@ -19,6 +19,7 @@ class ApplicationController < ActionController::Base
   helper_method :personal_page_company
   helper_method :current_user_default_url
   helper_method :redirect_back_url
+  helper_method :form_is_invalid?
   
   protect_from_forgery with: :exception, prepend: true
   #protect_from_forgery with: :null_session, prepend: true
@@ -34,18 +35,11 @@ class ApplicationController < ActionController::Base
     redirect_to root_path, alert: exception.message
   end
   
-  # Relative root helper (when deploying to subdirectory).
-  def relative_root
-    Rails.configuration.relative_url_root || ""
-  end
-  helper_method :relative_root
-
   # Determines if a form field needs the is-invalid class.
   def form_is_invalid?(obj, key)
     'is-invalid' unless obj.errors.messages[key].empty?
   end
-  helper_method :form_is_invalid?
-
+  
   # Default, unconfigured meeting options.
   def default_meeting_options
     #invite_msg = I18n.t("invite_message")
@@ -69,9 +63,10 @@ class ApplicationController < ActionController::Base
     redirect_to login_path 
   end
   
-  def set_time_zone(&block)
-    Time.use_zone(current_user.time_zone, &block)
-  end
+  #def set_time_zone(&block)
+  #  return unless current_user.present?
+  #  Time.use_zone(current_user.time_zone, &block)
+  #end
   
   protected
   
@@ -94,7 +89,7 @@ class ApplicationController < ActionController::Base
       ::I18n.locale = extract_locale(parsed_locale) || ::I18n.default_locale
       return
     end
-    #find_or_set_locale                             
+    find_or_set_locale                             
   end
   
   def current_user

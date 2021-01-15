@@ -43,7 +43,7 @@
         <nav class="nav flex-column">
           <%= render "shared/sidebar_menu" %>
         </nav>
-      </div><!-- chat-navleft -->
+      </div>
 
       <div class="chat-sidebar">
 
@@ -67,7 +67,6 @@
           </div>
         </div>
 
-        <!-- start sidebar body -->
         <div class="chat-sidebar-body">
           <div class="flex-fill pd-y-20 pd-x-10">
             <nav id="allChannels" data-content="searchable" class="nav flex-column nav-chat mg-b-20">
@@ -80,17 +79,17 @@
               <% end %>  
             </nav>
           </div>    
-        </div><!-- chat-sidebar-body -->
+        </div>
 
-      </div><!-- chat-sidebar -->
+      </div>
 
       <div class="chat-content" id="conversationContainer"></div>
 
-    </div><!-- chat-wrapper -->
+    </div>
     
     <div id="modal-holder"></div>
     
-    <%= render "shared/modals/become_tutor_modal" %>
+    <%= render "shared/modals/become_tutor_modal" if current_user %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "shared/modals/update_time_zone_modal" %>
     <% end %>

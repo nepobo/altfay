@@ -24,7 +24,7 @@
         data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
   >
 
-    <%= render "shared/header", layout: "general" %>
+    <%= render "shared/header", layout: 'general' %>
     
     <%= render 'shared/flash_messages' unless flash.empty? %>
 
@@ -34,22 +34,22 @@
         <nav class="nav flex-column">
           <%= render "shared/sidebar_menu" %>
         </nav>
-      </div><!-- contact-navleft -->
+      </div>
       
       <div class="contact-sidebar">
         <div class="contact-sidebar-header">
           <%= yield :left_sidebar_header %>
-        </div><!-- contact-sidebar-header -->
+        </div>
         <div class="contact-sidebar-body">
           <div class="tab-content">
             <div id="tabContact" class="tab-pane fade active show">
               <div class="pd-y-20 pd-x-10 contact-list" id="leftSidebar">
                 <%= yield :left_sidebar %>
-              </div><!-- contact-list -->
-            </div><!-- tab-pane -->
-          </div><!-- tab-content -->
-        </div><!-- contact-sidebar-body -->
-      </div><!-- contact-sidebar -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="contact-content">
         <div class="contact-content-header" id="contentHeader">
@@ -72,7 +72,7 @@
     
     <div id="modal-holder"></div>
     
-    <%= render "shared/modals/become_tutor_modal" %>
+    <%= render "shared/modals/become_tutor_modal" if current_user %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "shared/modals/update_time_zone_modal" %>
     <% end %>

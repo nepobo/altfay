@@ -35,6 +35,7 @@ $(document).ready(function() {
       $('body').addClass('contact-content-show');
       $('body').removeClass('contact-content-visible');
       $('#contactContentHide').removeClass('d-none');
+      $('#mainMenuOpen').addClass('d-none');
     }
   };
   

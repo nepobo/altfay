@@ -2,7 +2,6 @@
 <html>
   <head>
     <%= render "shared/head" %>
-    <%= render "shared/head" %>
     <%= stylesheet_link_tag 'application', media: 'all'  %>
     <%= stylesheet_link_tag 'dashforge/dashforge.contacts', media: 'all'  %>
     <%= yield :stylesheets %>
@@ -75,7 +74,7 @@
     
     <div id="modal-holder"></div>
      
-    <%= render "shared/modals/become_tutor_modal" %>
+    <%= render "shared/modals/become_tutor_modal" if current_user %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "shared/modals/update_time_zone_modal" %>
     <% end %>

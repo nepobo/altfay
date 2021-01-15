@@ -1,10 +1,11 @@
 class StaticController < ApplicationController
+  skip_before_action :ensure_user_logged_in
   skip_before_action :ensure_user_activated?
+  
+  layout 'static'
 
-  # GET /
   def index
-    redirect_to(login_path) && return unless current_user
-    redirect_to current_user_default_url
+    render layout: 'landing'
   end
   
   def reload_location
@@ -27,4 +28,5 @@ class StaticController < ApplicationController
       disposition: 'attachment'
     )
   end   
+
 end

@@ -4,7 +4,7 @@
 
 (function() {
   var protocol = (window.location.protocol === "https:" ? "wss://" : "ws://");
-  var host = window.Fay.WEBSOCKET_HOST || window.location.host + window.Fay.RELATIVE_ROOT;
+  var host = window.Fay.WEBSOCKET_HOST || window.location.host;
   var url = protocol + host + '/cable';
 
   this.App || (this.App = {});

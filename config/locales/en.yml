@@ -1363,11 +1363,14 @@ en:
       error_message: Unable to remove the lesson
     update_lesson_duration:
       error_message: Unable to update lesson duration   
+  top_menu:
+    contacts: Contacts
+    files: Files
+    meetings: Meetings
+    main_navigation: Main Navigation
+    trainers: Trainers
+    events: Events
   frontend:
-    top_menu:
-      contacts: Contacts
-      files: Files
-      meetings: Meetings
     trainers: Trainers
     categories: Categories
     header:
