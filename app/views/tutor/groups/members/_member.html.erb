@@ -1,0 +1,16 @@
+<div class="col-xl-2 col-lg-3 col-sm-3 col-6">
+  <div class="card group-member-card mb-2">
+    <div class="card-body text-center">
+      <%#= check_box_tag "member_ids[]", member.id, false, class: ""  %>
+      <%= link_to group_member_path(group, member), method: :delete, class: "close" do %>
+        <span aria-hidden="true">&times;</span>
+      <% end if policy(member).destroy? %>
+      <div class="d-flex justify-content-center mb-2">
+        <%= user_avatar(user: member.user, size: "md") %>
+      </div>
+      <div class="member-name">
+        <text><%= member.user.full_name %></text>
+      </div>
+    </div>
+  </div>
+</div>

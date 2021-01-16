@@ -1,0 +1,5 @@
+$("#group-<%= @group.id %>").html("<%= j render(partial: 'group', locals: {group: @group, contact: @contact}) %>");
+
+$("#contactGroupsList").html("<%= groups_list_for(@contact, current_user) %>"); 
+
+feather.replace();

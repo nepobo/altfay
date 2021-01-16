@@ -1,0 +1,9 @@
+<% container_class = (current_group.present? && current_group == group) ? "media active" : "media" %>
+<div class="<%= container_class %>" data-groupid="<%= group.id %>">
+  <div class="media-body mg-l-10">
+    <h6 class="tx-13 mg-b-3">
+      <%= yield %>
+    </h6>
+  </div>
+</div>
+

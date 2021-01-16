@@ -1,0 +1,20 @@
+$("#groupContent").html("<%= j render(partial: 'files_modal_list', 
+                         locals: {files: @files, group_files: @group_files}) %>");
+                         
+var search_input = $("input[name='search']");
+
+search_input.bind("keyup", function(){
+  var search_query = search_input.val();
+  var files_found = 0;
+  var files = $('#addGroupFilesModal').find('li');
+
+  files.each(function(){
+    if( $(this).find('text').text().toLowerCase().includes(search_query.toLowerCase()) ){
+      files_found = files_found + 1;
+      $(this).show();
+    }
+    else {
+      $(this).hide();
+    }
+  });
+});

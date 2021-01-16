@@ -1,0 +1,75 @@
+class Tutor::GroupsController < ApplicationController
+  before_action :find_groups
+  before_action :find_group, only: [:show, :edit, :update, :destroy]
+    
+  respond_to :html, :json, :xlsx
+  
+  def index
+    @groups = @groups.with_name(params[:search]) if params.key?(:search)
+    @group = @groups.first unless request.xhr?
+  end
+  
+  def new
+    @group = current_user.groups.new
+    authorize @group
+    respond_modal_with @group
+  end
+  
+  def edit
+    respond_modal_with @group
+  end
+  
+  def show
+    #respond_to do |format|
+    #  format.html { redirect_to groups_path }
+    #  format.js
+    #end 
+  end  
+  
+  def create
+    @group= current_user.groups.new(group_params)
+    authorize @group
+    
+    if @group.save
+      flash[:success] = I18n.t("group.create_group_success")
+    else
+      flash.now[:alert] = I18n.t("group.create_group_error")
+    end
+    respond_modal_with @group, location: group_path(@group)    
+  end
+  
+  def update
+    authorize @group
+    if @group.update_attributes(group_params)
+      flash[:success] = I18n.t("group.update_group_success")
+    else
+      flash.now[:alert] = I18n.t("group.update_group_error")
+    end
+    respond_modal_with @group, location: group_path(@group)
+  end  
+  
+  def destroy
+    authorize @group
+    if @group.destroy
+      flash[:success] = I18n.t("group.destroy_group_success")
+    else
+      flash[:success] = I18n.t("document.destroy_group_error")
+    end
+    redirect_to groups_path
+  end
+         
+  private
+    
+    def find_groups
+      @groups = current_user.groups.ordered 
+    end  
+  
+    def find_group
+      @group = current_user.groups.find params[:id]
+    end  
+
+    def group_params
+      params.require(:group).permit(:name, :description)
+    end
+
+end

@@ -1370,6 +1370,9 @@ en:
     main_navigation: Main Navigation
     trainers: Trainers
     events: Events
+    chat: Chat
+    my_learning: My learning
+    im_tutor: I'm tutor
   frontend:
     trainers: Trainers
     categories: Categories

@@ -10,6 +10,7 @@
     <%= javascript_packs_with_chunks_tag 'notifications_container' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
+      window.base_url = "<%= app_config.base_url %>"
     <% end %>
     <%= yield :javascripts %>
   </head>

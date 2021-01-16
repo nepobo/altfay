@@ -1376,6 +1376,9 @@ ru:
     main_navigation: Главное меню
     trainers: Тренеры
     events: События
+    chat: Чат
+    my_learning: Мое обучение
+    im_tutor: Я тренер
   frontend:
     categories: Категории
     header:

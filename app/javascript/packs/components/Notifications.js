@@ -146,11 +146,9 @@ class Notifications extends Component {
                 }
               </InfiniteScroll>
             </div>
-            { unreadMessages.length > 3 &&
-              <div className="dropdown-footer">
-                <a href="">{ window.t("message.view_all_messages") }</a>
-              </div>
-            }
+            <div className="dropdown-footer">
+              <a href={ Routes.conversations_path() }>{ window.t("message.view_all_messages") }</a>
+            </div>
           </div>
         </div>
         
