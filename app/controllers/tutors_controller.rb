@@ -1,24 +1,29 @@
-class Users::TutorsController < ApplicationController
+class TutorsController < ApplicationController
   skip_before_action :ensure_user_logged_in, only: :subscribe
   skip_before_action :check_subdomain, only: :subscribe
   skip_before_action :verify_authenticity_token, only: :subscribe
   
   respond_to :html, :json
   
+  layout 'application_fullwidth'
+  
   def index
     @tutors = User.with_role(:tutor)
                   .with_published_page_for_locale(I18n.locale)
-                  .exclude_user(current_user)
-                  .ordered
-    respond_modal_with @tutors
+                  .order(:created_at)
+                  #.ordered
+    @occupations = Occupation.includes(children: :users).ordered.root
   end
+  
+  def show
+  end  
   
   def search
     base_scope = User.with_role(:tutor)
                      .with_published_page_for_locale(I18n.locale)
-                     .exclude_user(current_user)
     @search = params[:search]
-    base_scope = base_scope.with_name_or_occupation(@search).ordered if @search
+    base_scope = base_scope.with_name_or_occupation(@search)
+                           .order(:created_at) if @search
     @tutors = base_scope
   end  
   

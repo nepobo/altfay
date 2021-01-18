@@ -71,15 +71,10 @@ class ApplicationController < ActionController::Base
   protected
   
   def check_subdomain
-    #unless (params[:controller] == "refinery/personal_pages" || 
-    #        (params[:controller] == "refinery/pages" && personal_page_company.present?))
-    #  return if request.subdomain.blank?
-    #  if params[:controller].include?('refinery')
-    #    redirect_to refinery.url_for(subdomain: nil)
-    #  else 
-    #    redirect_to subdomain: nil
-    #  end    
-    #end  
+    unless params[:controller] == 'personal_pages'
+      return if request.subdomain.blank?
+      redirect_to subdomain: nil
+    end  
   end
   
   # Sets the appropriate locale.

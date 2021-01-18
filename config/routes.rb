@@ -10,6 +10,13 @@ Rails.application.routes.draw do
   constraints subdomain: 'www' do
     get ':any', to: redirect(subdomain: nil, path: '/%{any}'), any: /.*/
   end
+  
+  constraints(SubdomainRoute) do
+    scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
+      #get "/ru", to: 'personal_pages#index'
+      root to: 'personal_pages#index', as: :personal_page_root
+    end
+  end 
 
   ActiveAdmin.routes(self)
   
@@ -135,10 +142,6 @@ Rails.application.routes.draw do
           put :unpublish, as: :unpublish
         end  
       end
-      resources :tutors, only: :index do 
-        get :search, on: :collection
-        post :subscribe, on: :member
-      end
       resources :contacts do 
         member do 
           get :groups_list
@@ -256,6 +259,13 @@ Rails.application.routes.draw do
       resources :notifications, only: :show  
     end
     
+    resources :tutors, only: :index do 
+      get :search, on: :collection
+      post :subscribe, on: :member
+    end
+    
+    resources :occupations, only: :show
+    
     resources :companies do 
       scope module: 'companies' do
         resources :subscriptions, only: [:index, :destroy, :create, :show]
@@ -330,8 +340,6 @@ Rails.application.routes.draw do
       end
     end
     
-    get 'occupations/:slug', to: 'occupations#show', as: 'occupation'
-    #get :tutors, to: 'tutors#index', as: 'tutors'
     get :agreement, to: 'static#agreement'
     get 'android-app', to: 'static#android_app'
     match '/terms', to: 'users#terms', via: [:get, :post]
@@ -340,34 +348,42 @@ Rails.application.routes.draw do
     root to: 'static#index', as: :root
   end
   
-  namespace :api, :defaults => {:format => :json} do
+  namespace :api, defaults: {format: :json} do
      namespace :v1 do
        resources :videos do
          member do 
            post :update_transcoding_status
          end 
        end
+       
        resources :documents do
          member do 
            post :update_status
          end 
        end
+       
        resources :notifications
+       
        resources :files, only: [:index, :create] do 
          post :destroy_file, on: :collection
          post :create_conversation_file, on: :collection
          get :get_file_structure, on: :collection
        end 
+       
        resources :group_files, only: [:index, :create]
+       
        resources :homework_files, only: [:index, :create]
+       
        resources :homework_submissions, only: [:create, :destroy] do
          post :add_attachment, on: :member
        end
+       
        resources :conversation_messages, only: :index do
          collection do
            get :get_unread_messages
          end 
        end
+       
        resources :settings do
          get :get_storage_limit, on: :collection
        end 
@@ -375,14 +391,7 @@ Rails.application.routes.draw do
   end
         
   #constraints(SubdomainRoute) do
-  #  root to: 'personal_pages#index', as: "refinery_personal_page" 
-  #  get "schedule", to: "personal_pages#schedule", as: "refinery_personal_page_schedule"
-  #  get "articles", to: "personal_pages#articles", as: "refinery_personal_page_articles"
-  #  get "articles/:slug", to: "personal_pages#article", as: "refinery_personal_page_article"
-  #  get "documents", to: "personal_pages#documents", as: "refinery_personal_page_documents"
-  #  get "videos", to: "personal_pages#videos", as: "refinery_personal_page_videos"
-  #  get "videos/:id", to: "personal_pages#video", as: "refinery_personal_page_video"
-  #  #get "contact", to: "personal_pages#contact", as: "refinery_personal_page_contact"
+  #  get "/ru", to: 'personal_pages#index'
   #end  
           
 end

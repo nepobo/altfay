@@ -13750,8 +13750,8 @@ textarea.parsley-success:focus {
       padding: 30px; } }
 
 @media (min-width: 992px) {
-  .content-fixed {
-    /*margin-top: 60px; */
+  .content-fixed.content-fullwidth {
+    margin-top: 60px;
   } }
 
 .content-header {

@@ -8,6 +8,8 @@ class Users::ConversationsController < ApplicationController
                                            :toggle_favorite,
                                            :open_delete_modal]
   before_action :init_conversations, only: [:index, :show, :destroy, :search]
+  #TODO think how to avoid it
+  skip_before_action :verify_authenticity_token, only: :create_direct_conversation
   
   respond_to :html, :json, :xlsx
     

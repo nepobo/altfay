@@ -2,7 +2,7 @@ class StaticController < ApplicationController
   skip_before_action :ensure_user_logged_in
   skip_before_action :ensure_user_activated?
   
-  layout 'static'
+  layout 'application_fullwidth'
 
   def index
     render layout: 'landing'

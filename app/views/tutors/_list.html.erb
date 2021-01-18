@@ -1,0 +1,28 @@
+<% if tutors.any? %>
+  <div class="row">
+    <% tutors.each do |tutor| %>
+      <div class="col-sm-4 col-md-3 col-lg-4 col-xl-4 tutor-cols">
+          <div class="card card-profile card-tutor">
+              <a href="<%= personal_page_url(tutor.page) %>">
+                  <%= image_tag tutor.page.user_avatar.thumb.url, class: "card-img-top", alt: tutor.full_name %>
+              </a>
+              <div class="card-body tx-13 text-center">
+                <h5 class="name">
+                  <%= link_to personal_page_url(tutor.page) do %>
+                    <%= tutor.full_name %>
+                  <% end %>
+                </h5>
+                <p class="occupations text-truncate">
+                   <%= tutor.occupations.map(&:title).join(', ') %>
+                </p> 
+              </div>
+          </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="col-md-12 text-center">
+    <h3><%= I18n.t("tutor.no_tutors.title")  %></h3>
+    <h5><%= I18n.t("tutor.no_tutors.subtitle") %></h5>
+  </div>
+<% end %>

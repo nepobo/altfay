@@ -1,0 +1,26 @@
+<% content_for :page_title, @occupation.title %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('tutor.tutors'), tutors_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @occupation.title %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<div class="row">
+  <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
+    <h6 class="tx-uppercase tx-semibold mg-b-15"><%= t("frontend.categories") %></h6>
+    <div id="occupations" class="occupations-menu">
+      <%= render "list", occupations: @occupations %>                                  
+    </div> 
+  </div>
+  <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+    <div class="row row-xs mg-b-25">
+      <div class="col-12" id="tutorsList" data-content="searchable">
+        <%= render 'tutors/list', tutors: @tutors %>
+      </div>
+    </div>
+  </div>
+</div>
