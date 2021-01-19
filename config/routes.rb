@@ -83,6 +83,17 @@ Rails.application.routes.draw do
                                                           as: :account_activation_submit_code
     end
     
+    scope module: 'market' do
+      resources :tutors, only: :index do 
+        get :search, on: :collection
+        post :subscribe, on: :member
+      end
+      
+      resources :occupations, only: :show
+      
+      resources :events, only: [:index, :show]
+    end  
+    
     scope module: 'users' do
       get '/personal_page', to: 'personal_pages#edit', 
                             as: :edit_personal_page
@@ -259,12 +270,7 @@ Rails.application.routes.draw do
       resources :notifications, only: :show  
     end
     
-    resources :tutors, only: :index do 
-      get :search, on: :collection
-      post :subscribe, on: :member
-    end
     
-    resources :occupations, only: :show
     
     resources :companies do 
       scope module: 'companies' do
@@ -332,18 +338,21 @@ Rails.application.routes.draw do
       
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
         
-    scope '/:meetingID' do
-      scope '/:record_id' do
-        get '/', to: 'recordings#edit', as: :edit_recording
-        post '/', to: 'recordings#update_recording', as: :update_recording
-        delete '/', to: 'recordings#delete_recording', as: :delete_recording
-      end
-    end
+    #scope '/:meetingID' do
+    #  scope '/:record_id' do
+    #    get '/', to: 'recordings#edit', as: :edit_recording
+    #    post '/', to: 'recordings#update_recording', as: :update_recording
+    #    delete '/', to: 'recordings#delete_recording', as: :delete_recording
+    #  end
+    #end
     
     get :agreement, to: 'static#agreement'
     get 'android-app', to: 'static#android_app'
     match '/terms', to: 'users#terms', via: [:get, :post]
     get :reload_location, to: 'static#reload_location'
+    get :schools, to: 'static#schools'
+    get :organizations, to: 'static#organizations'
+    get :about, to: 'static#about'
         
     root to: 'static#index', as: :root
   end

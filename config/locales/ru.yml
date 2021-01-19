@@ -1369,16 +1369,6 @@ ru:
     register_as_title: Создать профиль как
     event_creator: Организатор мероприятия
     event_attendee: Участник мероприятия
-  top_menu:
-    contacts: Контакты
-    files: Файлы
-    meetings: Конференции
-    main_navigation: Главное меню
-    trainers: Тренеры
-    events: События
-    chat: Чат
-    my_learning: Мое обучение
-    im_tutor: Я тренер
   frontend:
     categories: Категории
     header:

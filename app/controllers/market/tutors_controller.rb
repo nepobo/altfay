@@ -1,5 +1,5 @@
-class TutorsController < ApplicationController
-  skip_before_action :ensure_user_logged_in, only: :subscribe
+class Market::TutorsController < ApplicationController
+  skip_before_action :ensure_user_logged_in
   skip_before_action :check_subdomain, only: :subscribe
   skip_before_action :verify_authenticity_token, only: :subscribe
   

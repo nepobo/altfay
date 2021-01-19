@@ -28,10 +28,6 @@ class Meeting < ApplicationRecord
                              foreign_key: :company_group_id,
                              required: false
 
-  #belongs_to :company, class_name: "User::Company",
-  #                     foreign_key: :company_id,
-  #                     required: false
-
   has_many :meeting_participants, 
            class_name: "Meeting::Participant", 
            dependent: :destroy

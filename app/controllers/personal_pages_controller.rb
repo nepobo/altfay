@@ -1,6 +1,8 @@
 class PersonalPagesController < ApplicationController
   include ApplicationHelper
   
+  skip_before_action :ensure_user_logged_in
+  
   layout "application_fullwidth"
   
   before_action :check_page_present

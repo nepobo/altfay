@@ -1,0 +1,10 @@
+ru:
+  market:
+    events:
+      index: 
+        events: События
+      show:
+        events: События
+      tutors_list:
+        all_trainers: Все тренеры
+        tutors: Тренеры

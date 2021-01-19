@@ -9,9 +9,13 @@
 
 <div class="row">
   <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
-    <h6 class="tx-uppercase tx-semibold mg-b-15"><%= t("frontend.categories") %></h6>
-    <div id="occupations" class="occupations-menu">
-      <%= render "occupations/list", occupations: @occupations %>                                  
+    <div class="card">
+      <div class="card-body">
+        <h6 class="tx-uppercase tx-semibold mg-b-15"><%= t("frontend.categories") %></h6>
+        <div id="occupations" class="occupations-menu">
+          <%= render "market/occupations/list", occupations: @occupations %>                                  
+        </div>
+      </div>
     </div> 
   </div>
   <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">

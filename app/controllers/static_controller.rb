@@ -8,9 +8,15 @@ class StaticController < ApplicationController
     render layout: 'landing'
   end
   
-  def reload_location
-    @alert = I18n.t("warn_session_reset")
+  def schools
+    render layout: 'landing'
   end
+  
+  def organizations
+  end
+  
+  def about
+  end  
   
   def agreement
     send_file(
@@ -27,6 +33,10 @@ class StaticController < ApplicationController
       filename: 'altfay.apk',
       disposition: 'attachment'
     )
-  end   
+  end
+  
+  def reload_location
+    @alert = I18n.t("warn_session_reset")
+  end 
 
 end

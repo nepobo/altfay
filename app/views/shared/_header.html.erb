@@ -20,22 +20,41 @@
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div>
     <ul class="nav navbar-menu">
-      <li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none"><%= t('top_menu.main_navigation') %></li>
-      <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="users"></i> <%= t('top_menu.trainers') %>
+      <li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none"><%= t('.main_navigation') %></li>
+      <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
+        <i data-feather="users"></i> <%= t('.trainers') %>
       <% end %>
-      <%= active_link_to "#", class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="calendar"></i> <%= t('top_menu.events') %>
+      <%= active_link_to events_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="calendar"></i> <%= t('.events') %>
       <% end %>
-      <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="message-square"></i> <%= t('top_menu.chat') %>
-      <% end %>
-      <%= active_link_to contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="clipboard"></i> <%= t('top_menu.im_tutor') %>
-      <% end %>
-      <%= active_link_to meetings_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="video"></i> <%= t('top_menu.my_learning') %>
-      <% end %>
+      <% if current_user %>
+        <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="message-square"></i> <%= t('.chat') %>
+        <% end %>
+        <%= active_link_to contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="clipboard"></i> <%= t('.im_tutor') %>
+        <% end if current_user.tutor? %>
+        <%= active_link_to meetings_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="video"></i> <%= t('.my_learning') %>
+        <% end %>
+        <% if current_user.show_become_tutor_link? %>
+          <li class="nav-item">
+            <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+              <i data-feather="edit-3"></i> <%= t('.become_tutor') %>
+            <% end %>
+          </li> 
+        <% end %>
+      <% else %>
+        <%= active_link_to schools_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="home"></i> <%= t('.schools') %>
+        <% end %>
+        <%= active_link_to organizations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="home"></i> <%= t('.organizations') %>
+        <% end %>
+        <%= active_link_to about_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+          <i data-feather="info"></i> <%= t('.contacts') %>
+        <% end %>
+      <% end %>  
     </ul>
   </div>
   
@@ -53,39 +72,31 @@
           <h6 class="tx-semibold mg-b-5"><%= current_user.full_name %></h6>
           <p class="mg-b-25 tx-12 tx-color-03"></p>
           <%= link_to edit_user_path(current_user, setting: "account", sidebar: true), class: "dropdown-item" do %>
-            <i data-feather="settings"></i> <%= t("header.dropdown.settings") %>
+            <i data-feather="settings"></i> <%= t(".settings") %>
           <% end %>
           <%= link_to create_support_conversation_conversations_path, method: :post, class: "dropdown-item" do %>
-            <i data-feather="help-circle"></i> <%= t("support") %>
+            <i data-feather="help-circle"></i> <%= t(".support") %>
           <% end unless current_user.admin? %>
           <%= link_to instructions_path, class: "dropdown-item" do %>
-            <i data-feather="help-circle"></i> <%= t("support") %>
+            <i data-feather="help-circle"></i> <%= t(".support") %>
           <% end if current_user.admin? %>
           <% if current_user.has_role? :admin %>
             <%= link_to "/admin", class: "dropdown-item" do %>
-              <i data-feather="user"></i> <%= t("header.dropdown.admin_dashboard") %>
+              <i data-feather="user"></i> <%= t(".admin_dashboard") %>
             <% end %>
           <% end %>
           <div class="dropdown-divider"></div>
           <%= link_to logout_path, class: "dropdown-item" do %>
-            <i data-feather="log-out"></i> <%= t("header.dropdown.signout") %>
+            <i data-feather="log-out"></i> <%= t(".signout") %>
           <% end %>
         </div>
       </div>
     <% else %>
       <%= link_to login_path, class: 'btn btn-buy' do %>
-        <i data-feather="log-in"></i>&#160;<%= t('login') %>
+        <i data-feather="log-in"></i>&#160;<%= t('.login') %>
       <% end %>
     <% end %>
     
-    <% if false #current_user.show_become_tutor_link? %>
-      <div>
-        <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
-          <span class="d-none d-sm-block"><%= t("potential_tutor.become_tutor") %></span>
-          <span class="d-visible d-sm-none"><i data-feather="edit-3"></i></span>
-        <% end %>
-      </div>   
-    <% end %>
     <% if false #current_user&.company_admin? %>
       <% interface_for_change = current_user.interface_default? ? "admin" : "default" %>
       <%= form_for current_user, url: change_user_interface_path(current_user) do |f| %>

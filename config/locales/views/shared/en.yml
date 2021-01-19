@@ -1,0 +1,19 @@
+ru:
+  shared:
+    header:
+      schools: Schools
+      organizations: Organizations
+      contacts: Contacts
+      trainers: Trainers
+      events: Events
+      chat: Chat
+      im_tutor: I'm a trainer
+      my_learning: My learning
+      settings: Settings
+      support: Support
+      admin_dashboard: Superadmin
+      signout: Sing out
+      main_navigation: Main Navigation
+      become_tutor: Become a trainer
+      login: Login
+      

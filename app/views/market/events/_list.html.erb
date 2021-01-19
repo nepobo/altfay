@@ -1,0 +1,18 @@
+<% events.each do |event| %>
+  <div class="col-md-6 mg-b-20">
+    <div class="card card-event">
+      <img src="https://via.placeholder.com/500" class="card-img-top" alt="">
+      <div class="card-body tx-13">
+        <h5 class="text-truncate">
+          <%= link_to event.name, event_path(event) %>
+        </h5>
+        <p class="mg-b-0"><%= l(event.start_time, format: :long) %></p>
+        <span class="tx-12 tx-color-03"><%= event.owner.full_name %></span>
+      </div>
+      <div class="card-footer tx-13">
+        <span class="tx-color-03"><%= rand(1000) %> RUB</span>
+        <button class="btn btn-xs btn-secondary">Interested</button>
+      </div>
+    </div>
+  </div>
+<% end %>

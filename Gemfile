@@ -194,9 +194,6 @@ gem 'ancestry'
 
 gem 'filters_spam', '~> 0.4'
 
-#localisation
-#gem 'i18n-timezones'
-
 gem 'rails-i18n', '~> 5.1'
 
 gem 'whenever', require: false

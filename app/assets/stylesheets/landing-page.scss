@@ -14,6 +14,10 @@ h6 {
   background-size: cover;
   padding-top: 8rem;
   padding-bottom: 8rem;
+  &.schools-page {
+    background: asset-url("pages/schools/schools-page-banner.jpg") no-repeat center center;
+  }
+  h1 { color: #fff; }
 }
 
 .masthead .overlay {
@@ -109,7 +113,7 @@ h6 {
   opacity: 0.3;
 }
 
-footer.footer {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
+//footer.footer {
+//  padding-top: 4rem;
+//  padding-bottom: 4rem;
+//}

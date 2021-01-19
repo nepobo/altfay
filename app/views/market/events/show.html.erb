@@ -1,0 +1,10 @@
+<% content_for :page_title, @event.name %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.events'), events_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @event.name %></li>
+    </ol>
+  </nav>
+<% end %>

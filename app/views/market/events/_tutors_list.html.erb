@@ -1,0 +1,13 @@
+<h6 class="tx-uppercase tx-semibold mg-b-15"><%= t('.tutors') %></h6>
+<nav class="nav nav-classic tx-13">
+  <%= link_to events_path, class: "nav-link" do %>
+    <span><%= t '.all_trainers' %></span> 
+    <span class="badge"><%= @all_events.size %></span>
+  <% end %> 
+  <% tutors.each do |tutor, events| %>
+    <%= link_to events_path(tutor_id: tutor.id), class: "nav-link" do %>
+      <span><%= tutor.full_name %></span> 
+      <span class="badge"><%= events.size %></span>
+    <% end %>  
+  <% end %>  
+</nav>

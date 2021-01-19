@@ -1,0 +1,18 @@
+ru:
+  shared:
+    header:
+      schools: Школы
+      organizations: Организации
+      contacts: Контакты
+      trainers: Тренеры
+      events: События
+      chat: Чат
+      im_tutor: Я тренер
+      my_learning: Мое обучение
+      settings: Настройки
+      support: Помощь
+      admin_dashboard: Суперадмин
+      signout: Выход
+      main_navigation: Главное меню
+      become_tutor: Стать тренером
+      login: Войти

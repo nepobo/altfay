@@ -1,0 +1,10 @@
+en:
+  market:
+    events:
+      index: 
+        events: Events
+      show:
+        events: Events  
+      tutors_list:
+        all_trainers: All trainers
+        tutors: Trainers
