@@ -1,0 +1,46 @@
+<% if tutors.any? %>
+  <div class="row">
+    <% tutors.each do |tutor| %>
+      <div class="col-sm-6 col-md-4 col-lg-3 col-xl-3 tutor-cols">
+          <div class="card card-profile card-tutor">
+              <a href="<%= personal_page_url(tutor.page) %>">
+                  <%= image_tag tutor.page.user_avatar.thumb.url, class: "card-img-top", alt: tutor.full_name %>
+              </a>
+              <div class="card-body tx-13 text-center">
+                <h5 class="name">
+                  <%= link_to personal_page_url(tutor.page) do %>
+                    <%= tutor.full_name %>
+                  <% end %>
+                </h5>
+                <p class="occupations text-truncate">
+                   <%= tutor.occupations.map(&:title).join(', ') %>
+                </p>
+                <%= button_to create_direct_conversation_conversations_path(user_id: tutor.id), 
+                    class: "btn btn-xs btn-white btn-block mg-b-5" do 
+                %>
+                  <i data-feather="message-square"></i> <%= t '.write_message' %>
+                <% end %> 
+                <%= link_to open_unsubscribe_modal_pupil_tutor_path(tutor), 
+                    data: {modal: true},
+                    class: "btn btn-xs btn-white btn-block" do 
+                %>
+                  <i data-feather="trash"></i> <%= t '.unsubscribe' %>
+                <% end if policy(User).delete_from_contacts? && current_user.has_subscription_for?(user: tutor) %>
+              </div>
+          </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="col-md-12 text-center">
+    <% if search.present? %>
+      <h5><%= t '.unable_to_find', search: search %></h5>
+    <% else %>
+      <h5><%= t '.no_tutors_title'  %></h5>
+      <div class="mg-t-20">
+        <%= link_to t('.find_trainer'), tutors_path, class: 'btn btn-sm btn-primary' %>
+      </div>
+    <% end %>  
+  </div>
+<% end %>
+

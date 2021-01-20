@@ -1,0 +1,16 @@
+ru:
+  pupil:
+    tutors:
+      index:
+        my_tutors: Мои тренеры
+      list:
+        no_tutors_title: Вы еще не подписаны ни на одного тренера
+        find_trainer: Найти тренера
+        write_message: Написать сообщение
+        unsubscribe: Отписаться
+        unable_to_find: Невозможно найти тренера по запросу `%{search}`
+      open_unsubscribe_modal:
+        unsubscribe_confirm: Вы действительно хотите отписаться от %{name}
+        keep: Нет, я передумал
+        unsubscribe: Да, отписаться
+        warning: Это решение окончательное. Вы будете <b>удалены</b> из всех групп и <b>потеряете</b> доступ ко всем материалам данного тренера за исключение купленных материалов.          

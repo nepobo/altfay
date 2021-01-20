@@ -92,7 +92,13 @@ Rails.application.routes.draw do
       resources :occupations, only: :show
       
       resources :events, only: [:index, :show]
-    end  
+    end
+    
+    namespace :pupil do 
+      resources :tutors, only: [:index, :destroy] do 
+        get :open_unsubscribe_modal, on: :member
+      end  
+    end    
     
     scope module: 'users' do
       get '/personal_page', to: 'personal_pages#edit', 

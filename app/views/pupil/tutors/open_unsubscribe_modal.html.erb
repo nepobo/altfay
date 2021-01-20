@@ -1,0 +1,19 @@
+<div class="card-body text-center">
+  <div class="card-title">
+    <h3><%= t(".unsubscribe_confirm", name: @tutor.full_name) %></h3>
+  </div>
+
+  <button type="button" class="btn btn-pill btn-info my-1 btn-del-room" data-dismiss="modal">
+    <%= t(".keep") %>
+  </button>
+
+  <%= button_to pupil_tutor_path(@tutor), method: :delete, id: "delete-confirm", class: "btn btn-pill btn-danger my-1 btn-del-room" do %>
+    <%= t(".unsubscribe", name: @tutor.full_name) %>
+  <% end %>
+</div>
+
+<div class="card-footer">
+  <p>
+    <%= t(".warning").html_safe %>
+  </p>
+</div>

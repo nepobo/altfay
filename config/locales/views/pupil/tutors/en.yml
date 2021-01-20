@@ -1,0 +1,16 @@
+en:
+  pupil:
+    tutors:
+      index:
+        my_tutors: My Trainers
+      list:
+        no_tutors_title: You haven't subscribed on any trainer yet
+        find_trainer: Look for the trainer
+        write_message: Write a message
+        unsubscribe: Unsubscribe
+        unable_to_find: Unable to find a tutor by request `%{search}`
+      open_unsubscribe_modal:
+        unsubscribe_confirm: Are you sure you want to unsubscribe from %{name}?
+        keep: Actually, I'll keep this
+        unsubscribe: I'm sure, unsubscribe
+        warning: This decision is final. You will be removed from all groups and you'll loose an access to all files of this tutor except purchased ones. 
