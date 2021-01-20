@@ -2,31 +2,29 @@
   <i data-feather="user"></i>
   <div><%= t("contact.contacts") %></div>
 <% end %>
+
 <% if policy(User::Group).index? %>
   <%= active_link_to groups_path, class: "nav-link" do %>
     <i data-feather="users"></i>
     <div><%= t("group.groups") %></div>
   <% end %>
 <% end %>
-<% unless current_user.tutor? %>
-  <%= active_link_to pupil_groups_path, class: "nav-link" do %>
-    <i data-feather="users"></i>
-    <div><%= t("group.groups") %></div>
-  <% end %>
-<% end %>
+
 <%= active_link_to meetings_path(sidebar: true), class: "nav-link" do %>
   <i data-feather="video"></i>
   <div><%= t("meeting.meetings_brief") %></div>
 <% end %>
+
 <%= active_link_to homework_groups_path, class: "nav-link" do %>
   <i data-feather="book-open"></i>
   <div><%= t("homework.homeworks") %></div>
 <% end if policy(User::Homework).show_menu_link_for_tutor? %>
-<%= active_link_to change_displaying_status_pupil_homeworks_path(status: "all"), method: :put, class: "nav-link", active: [['users/pupil_homeworks', 'users/pupil_homeworks/submissions'], []]  do %>
-  <i data-feather="book-open"></i>
-  <div><%= t("homework.homeworks") %></div>
-<% end if policy(User::Homework).show_menu_link_for_pupil? %>
-<%= active_link_to (current_user.tutor? ? files_path(sidebar: true) : shared_files_path(sidebar: true)), class: "nav-link", active: [['users/files', 'users/folders', 'recordings', 'users/shared_files'], []] do %>
+
+
+<%= active_link_to files_path(sidebar: true), 
+    class: "nav-link", 
+    active: [['users/files', 'users/folders', 'recordings'], []] do 
+%>
   <i data-feather="file"></i>
   <div><%= t("files") %></div>
 <% end %>

@@ -4,6 +4,8 @@
   <%= render "shared/menu/school_admin" %>
 <% elsif current_user.school_tutor? || current_user.school_pupil? %>
   <%= render "shared/menu/school_member" %>
+<% elsif current_user.tutor?  %>
+  <%= render "shared/menu/tutor" %>
 <% else %>
-  <%= render "shared/menu/default" %>
+  <%= render "shared/menu/pupil" %>  
 <% end %>
