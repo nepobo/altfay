@@ -1,0 +1,109 @@
+<% content_for :body_class, "app-contact no-right-sidebar" %>  
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= tutor_groups_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+  <%= link_to  new_tutor_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
+  <% end if policy(User::Group).create? %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% @groups.each do |group| %>
+    <%= render "tutor/groups/left_sidebar_group", group: group, current_group: @group do %>
+      <%= link_to group.name, tutor_group_members_path(group) %>
+    <% end %>  
+  <% end %>
+<% end %>  
+
+<% content_for :content_header do %>
+  <%= render "tutor/groups/menu", group: @group %>
+<% end %>
+
+<% content_for :content_body do %>
+  <div class="d-flex align-items-center justify-content-between mg-b-25">
+    <h6 class="mg-b-0"><%= t("group_member.import.page_title", group: @group.name) %></h6>
+    <div class="d-flex">
+      <%= link_to tutor_group_members_path, class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+        <i data-feather="arrow-left"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("go_back") %></span>
+      <% end %>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-12">
+        <div class="accordion" id="accordionImport">
+          <div class="card">
+            <div class="card-header" id="headingOne">
+              <h5 class="mb-0">
+                <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                  <%= t("group_member.import.added") %>: <%= @result[:added].size %>
+                </button>
+              </h5>
+            </div>
+
+            <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionImport">
+              <div class="card-body">
+                <ul>
+                  <% @result[:added].each do |item| %>
+                    <li>
+                      <%= item[:item] %>
+                    </li>  
+                  <% end %>  
+                </ul>  
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header" id="headingTwo">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  <%= t("group_member.import.invited") %>: <%= @result[:invited].size %>
+                </button>
+              </h5>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionImport">
+              <div class="card-body">
+                <ul>
+                  <% @result[:invited].each do |item| %>
+                    <li>
+                      <%= item[:item] %>
+                    </li>  
+                  <% end %>  
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" id="headingThree">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  <%= t("group_member.import.failed") %>: <%= @result[:failed].size %>
+                </button>
+              </h5>
+            </div>
+            <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionImport">
+              <div class="card-body">
+                <ul>
+                  <% @result[:failed].each do |item| %>
+                    <li>
+                      <%= item[:item]%>: <%= item[:message] if item[:message].present? %>
+                    </li>  
+                  <% end %>  
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "add_members_modal" %>
+  <%= render "import_members_modal" %>
+<% end %>  

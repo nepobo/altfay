@@ -1,4 +1,4 @@
-<%= active_link_to tutors_company_contacts_path(current_company), 
+<%= active_link_to tutors_company_tutor_contacts_path(current_company), 
     class: "nav-link", 
     active: [['companies/contacts', 'companies/contacts/subjects'], 
              ['tutors', 'index', 'show']] do 
@@ -6,7 +6,7 @@
   <i data-feather="user"></i>
   <div><%= t("school.tutors") %></div>
 <% end %>
-<%= active_link_to pupils_company_contacts_path(current_company), class: "nav-link" do %>
+<%= active_link_to pupils_company_tutor_contacts_path(current_company), class: "nav-link" do %>
   <i data-feather="user"></i>
   <div><%= t("school.pupils") %></div>
 <% end %>

@@ -63,7 +63,7 @@ class SessionsController < ApplicationController
   end
   
   def ensure_unauthenticated
-    redirect_to contacts_path if current_user
+    redirect_to tutor_contacts_path if current_user
   end
   
   def approve_invitation(user)

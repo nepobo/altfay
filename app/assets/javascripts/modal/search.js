@@ -5,7 +5,7 @@ if (controller == "users/conversations" ||
     controller == "users/files" || 
     controller == "users/folders" ||
     controller == "companies/groups/members" || 
-    controller == "users/groups/members" ||
+    controller == "tutor/groups/members" ||
     controller == "users/homeworks") {
       
   var modal_search_input = $("#mainModal input[name='search']");

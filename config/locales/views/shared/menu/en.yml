@@ -6,4 +6,9 @@ en:
         events: Events
         homeworks: Homeworks
         files: Files
+      tutor:
+        contacts: Contacts
+        events: Events
+        homeworks: Homeworks
+        files: Files  
         

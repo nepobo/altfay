@@ -25,7 +25,7 @@ class Companies::UsersController < ApplicationController
       location = company_contact_path(@company, @registration.user) 
     else
       flash.now[:alert] = I18n.t("user.create_error")
-      location = company_contacts_path(@company) 
+      location = company_tutor_contacts_path(@company) 
     end
     respond_modal_with @registration, location: location   
   end
@@ -37,7 +37,7 @@ class Companies::UsersController < ApplicationController
     else
       flash.now[:alert] = I18n.t("user.update_user_error")
     end
-    respond_modal_with @user, location: company_contacts_path(@company)
+    respond_modal_with @user, location: company_tutor_contacts_path(@company)
   end  
            
   private

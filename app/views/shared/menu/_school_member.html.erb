@@ -3,7 +3,7 @@
   <div><%= t("school.lessons") %></div>
 <% end %>
 <% if policy(User::Group).index? %>
-  <%= active_link_to groups_path, class: "nav-link" do %>
+  <%= active_link_to tutor_groups_path, class: "nav-link" do %>
     <i data-feather="users"></i>
     <div><%= t("group.groups") %></div>
   <% end %>
@@ -14,7 +14,7 @@
     <div><%= t("group.groups") %></div>
   <% end %>
 <% end %>
-<%= active_link_to contacts_path, class: "nav-link" do %>
+<%= active_link_to tutor_contacts_path, class: "nav-link" do %>
   <i data-feather="user"></i>
   <div><%= t("contact.contacts") %></div>
 <% end %>
@@ -33,7 +33,7 @@
     <div><%= t("homework.homeworks") %></div>
   <% end %>
 <% end %>
-<%= active_link_to (current_user.tutor? ? files_path(sidebar: true) : shared_files_path(sidebar: true)), class: "nav-link", active: [['users/files', 'users/folders', 'recordings', 'users/shared_files'], []] do %>
+<%= active_link_to (current_user.tutor? ? files_path(sidebar: true) : pupil_shared_files_path(sidebar: true)), class: "nav-link", active: [['users/files', 'users/folders', 'recordings', 'users/shared_files'], []] do %>
   <i data-feather="file"></i>
   <div><%= t("files") %></div>
 <% end %>

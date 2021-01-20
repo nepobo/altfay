@@ -109,13 +109,13 @@ class ApplicationController < ActionController::Base
     if user.default_company_admin? && user.interface_admin? 
       company_subscriptions_path(user.company)
     elsif user.school_admin? && user.interface_admin? 
-      company_contacts_path(user.company)
+      company_tutor_contacts_path(user.company)
     elsif user.school_tutor?
       meetings_path
     elsif user.school_pupil?
       meetings_path
     else
-      contacts_path  
+      tutor_contacts_path  
     end   
   end
   

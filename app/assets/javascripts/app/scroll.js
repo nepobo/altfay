@@ -7,8 +7,8 @@ $(document).ready(function() {
       controller == "companies/groups/meetings" && action == "index" || 
       controller == "companies/contacts" && action == "show" || 
       controller == "users/groups" && action == "show" ||
-      controller == "users/groups/members" && action == "index" ||
-      controller == "users/groups/files" && action == "index") {
+      controller == "tutor/groups/members" && action == "index" ||
+      controller == "tutor/groups/files" && action == "index") {
     var elemTop = $('.media.active').position().top;
 	  $('.contact-sidebar-body').animate({scrollTop: elemTop});
   };

@@ -1,6 +1,0 @@
-<% groups.each do |group| %>
-  <%= render "users/groups/left_sidebar_group", group: group, current_group: current_group do %>
-    <%= link_to group.name, group_path(group) %>
-  <% end %>  
-<% end %>
-

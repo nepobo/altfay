@@ -2,8 +2,8 @@ $(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if (controller == "users/groups/members" || 
-      controller == "users/groups/files") {
+  if (controller == "tutor/groups/members" || 
+      controller == "tutor/groups/files") {
     $("#deleteGroupContentBtn").on("click", function(e){
       e.preventDefault();
       if ( $("#groupContentList input:checkbox:checked").length == 0 ) {
@@ -14,7 +14,7 @@ $(document).ready(function() {
     });
   }
   
-  if ( controller == "users/groups/files" ) {
+  if ( controller == "tutor/groups/files" ) {
     
     $("input[name='folder_ids[]']").on("change", function(){
       var id = $(this).data("id");

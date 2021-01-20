@@ -40,8 +40,8 @@ $(document).ready(function() {
   };
   
   if (controller == "users/groups" && action == "show" || 
-      controller == "users/groups/members" && action == "index" || 
-      controller ==  "users/groups/files" && action == "index" ||
+      controller == "tutor/groups/members" && action == "index" || 
+      controller ==  "tutor/groups/files" && action == "index" ||
       controller == "users/pupil_groups" && action == "show" || 
       controller == "users/pupil_groups/files" && action == "index" || 
       controller == "users/pupil_groups/folders" && action == "show" || 

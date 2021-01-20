@@ -27,7 +27,7 @@ class InvitationsController < ApplicationController
     else
       flash[:alert] = invitation_service.error_message 
     end   
-    redirect_back(fallback_location: contacts_path)
+    redirect_back(fallback_location: tutor_contacts_path)
   end
   
   def get_group_invitation_link
@@ -43,12 +43,12 @@ class InvitationsController < ApplicationController
     else
       flash[:alert] = I18n.t("invitation.approve_error")
     end
-    redirect_back(fallback_location: contacts_path)
+    redirect_back(fallback_location: tutor_contacts_path)
   end
   
   def refuse
     current_user.refuse_invitation(@invitation)
-    redirect_back(fallback_location: contacts_path)
+    redirect_back(fallback_location: tutor_contacts_path)
   end  
   
   protected

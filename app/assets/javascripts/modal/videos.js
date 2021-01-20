@@ -4,7 +4,7 @@ var action = $("body").data('action');
 if ( ( controller == "users/files" || 
        controller == "users/time_stamps" ||
        controller == "users/shared_files" || 
-       controller == "users/groups/files" || 
+       controller == "tutor/groups/files" || 
        controller == "users/pupil_groups/files" ) 
    ) 
 {

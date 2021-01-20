@@ -5,7 +5,11 @@
 <% elsif current_user.school_tutor? || current_user.school_pupil? %>
   <%= render "shared/menu/school_member" %>
 <% elsif current_user.tutor?  %>
-  <%= render "shared/menu/tutor" %>
+   <% if params[:controller].start_with?('tutor/') %>
+      <%= render "shared/menu/tutor" %>
+   <% else %>
+      <%= render "shared/menu/pupil" %>
+   <% end %>  
 <% else %>
   <%= render "shared/menu/pupil" %>  
 <% end %>

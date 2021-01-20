@@ -1,0 +1,43 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'files_tree_container' %>
+  <%= javascript_tag do %>
+    window.group_id = "<%= @group&.id %>" 
+  <% end %>  
+<% end %>
+
+<% content_for :body_class, "app-contact no-right-sidebar" %> 
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
+  <%= stylesheet_packs_with_chunks_tag 'files_tree_container' %>
+<% end %>
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= tutor_groups_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
+  </div>
+  <%= link_to  new_tutor_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
+  <% end if policy(User::Group).create? %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% @groups.each do |group| %>
+    <%= render "tutor/groups/left_sidebar_group", group: group, current_group: @group do %>
+      <%= link_to group.name, tutor_group_files_path(group) %>
+    <% end %>  
+  <% end %>
+<% end %>  
+
+<% content_for :content_body do %>
+  <%= render "list", files: @group_files, group: @group, folders: @group_folders  %> 
+<% end %>
+
+<% content_for :content_header do %>
+  <%= render "tutor/groups/menu", group: @group %>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "add_group_files_modal" %>
+<% end %> 

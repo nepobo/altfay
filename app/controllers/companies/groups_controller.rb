@@ -21,7 +21,7 @@ class Companies::GroupsController < ApplicationController
   
   def show
     #respond_to do |format|
-    #  format.html { redirect_to groups_path }
+    #  format.html { redirect_to tutor_groups_path }
     #  format.js
     #end 
   end  

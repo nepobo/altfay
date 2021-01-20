@@ -97,8 +97,54 @@ Rails.application.routes.draw do
     namespace :pupil do 
       resources :tutors, only: [:index, :destroy] do 
         get :open_unsubscribe_modal, on: :member
-      end  
-    end    
+      end
+      
+      resources :events
+      
+      resources :shared_files, only: :index do 
+        get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
+                                     as: :tutor_files,
+                                     on: :collection 
+      end
+      resources :shared_folders, only: :show
+    end
+    
+    namespace :tutor do 
+      resources :contacts do 
+        member do 
+          get :groups_list
+          get :search_groups
+          post :add_to_group
+          post :delete_from_group
+        end
+      end
+      
+      resources :groups do 
+        scope module: 'groups' do
+          resources :members, only: [:index, :destroy] do 
+            collection do 
+              post :bulk_create
+              post :bulk_destroy
+              match :import, via: [:get, :post]
+              get :export
+              get :get_applicants
+            end  
+          end
+          resources :files, only: :index do 
+            collection do
+              get  :show_files_list
+              get  :show_folders_list
+              post :bulk_create
+              post :bulk_destroy
+            end
+            member do 
+              delete :destroy_file
+              delete :destroy_folder
+            end  
+          end
+        end  
+      end
+    end      
     
     scope module: 'users' do
       get '/personal_page', to: 'personal_pages#edit', 
@@ -132,12 +178,6 @@ Rails.application.routes.draw do
           post :share
         end 
       end
-      resources :shared_files, only: :index do 
-        get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
-                                     as: :tutor_files,
-                                     on: :collection 
-      end
-      resources :shared_folders, only: :show
       resources :folders do 
         collection do 
           patch :sort
@@ -158,14 +198,6 @@ Rails.application.routes.draw do
           put :publish, as: :publish
           put :unpublish, as: :unpublish
         end  
-      end
-      resources :contacts do 
-        member do 
-          get :groups_list
-          get :search_groups
-          post :add_to_group
-          post :delete_from_group
-        end
       end  
       resources :files, only: :index 
       resources :conversations do
@@ -204,31 +236,6 @@ Rails.application.routes.draw do
         scope module: 'pupil_groups' do
           resources :files, only: :index
           resources :folders, only: :show
-        end  
-      end  
-      resources :groups do 
-        scope module: 'groups' do
-          resources :members, only: [:index, :destroy] do 
-            collection do 
-              post :bulk_create
-              post :bulk_destroy
-              match :import, via: [:get, :post]
-              get :export
-              get :get_applicants
-            end  
-          end
-          resources :files, only: :index do 
-            collection do
-              get  :show_files_list
-              get  :show_folders_list
-              post :bulk_create
-              post :bulk_destroy
-            end
-            member do 
-              delete :destroy_file
-              delete :destroy_folder
-            end  
-          end
         end  
       end
       resources :pupil_homeworks, only: [:index, :show] do
@@ -344,14 +351,6 @@ Rails.application.routes.draw do
       
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
         
-    #scope '/:meetingID' do
-    #  scope '/:record_id' do
-    #    get '/', to: 'recordings#edit', as: :edit_recording
-    #    post '/', to: 'recordings#update_recording', as: :update_recording
-    #    delete '/', to: 'recordings#delete_recording', as: :delete_recording
-    #  end
-    #end
-    
     get :agreement, to: 'static#agreement'
     get 'android-app', to: 'static#android_app'
     match '/terms', to: 'users#terms', via: [:get, :post]
@@ -359,6 +358,14 @@ Rails.application.routes.draw do
     get :schools, to: 'static#schools'
     get :organizations, to: 'static#organizations'
     get :about, to: 'static#about'
+    
+    scope '/:meetingID' do
+      scope '/:record_id' do
+        get '/', to: 'recordings#edit', as: :edit_recording
+        post '/', to: 'recordings#update_recording', as: :update_recording
+        delete '/', to: 'recordings#delete_recording', as: :delete_recording
+      end
+    end
         
     root to: 'static#index', as: :root
   end

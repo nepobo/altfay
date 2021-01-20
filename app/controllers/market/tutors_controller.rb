@@ -35,9 +35,9 @@ class Market::TutorsController < ApplicationController
       format.html do
         if @subscription 
           flash[:success] = t("frontend.personal_page.subscription.success_modal_title")
-          redirect_to contact_path(tutor)
+          redirect_to tutor_contact_path(tutor)
         else
-          redirect_back(fallback_location: contacts_path)
+          redirect_back(fallback_location: tutor_contacts_path)
         end    
       end  
       format.js

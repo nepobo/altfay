@@ -3,11 +3,11 @@
     <%= active_link_to files_path, class: "nav-link", active: [['users/files', 'users/folders'], []] do %>
       <i data-feather="folder"></i> <span><%= t("my_files") %></span>
     <% end %>
-    <%= active_link_to shared_files_path, class: "nav-link", active: [['users/shared_files', 'users/shared_folders'], []] do %>
+    <%= active_link_to pupil_shared_files_path, class: "nav-link", active: [['users/shared_files', 'users/shared_folders'], []] do %>
       <i data-feather="users"></i> <span><%= t("shared_files") %></span>
     <% end %>
   <% else %>
-    <%= active_link_to shared_files_path, class: "nav-link", active: [['users/shared_files', 'users/shared_folders'], []] do %>
+    <%= active_link_to pupil_shared_files_path, class: "nav-link", active: [['users/shared_files', 'users/shared_folders'], []] do %>
       <i data-feather="folder"></i> <span><%= t("shared_files") %></span>
     <% end %>
   <% end %>

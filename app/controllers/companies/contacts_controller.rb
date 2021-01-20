@@ -3,7 +3,7 @@ class Companies::ContactsController < ApplicationController
     
   def index
     if current_user.school_admin? 
-      redirect_to tutors_company_contacts_path(@company)
+      redirect_to tutors_company_tutor_contacts_path(@company)
     else
       redirect_to company_employees_path(@company)
     end    

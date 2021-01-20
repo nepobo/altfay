@@ -25,7 +25,7 @@ class SchoolRegistrationsController < ApplicationController
   end  
 
   def ensure_unauthenticated
-    redirect_to(contacts_path) && return if current_user
+    redirect_to(tutor_contacts_path) && return if current_user
   end
 
   def registration_params

@@ -36,7 +36,7 @@ $(document).ready(function() {
     });
   };
   
-  if (controller == "users/groups/files" && action == "index" ) {
+  if (controller == "tutor/groups/files" && action == "index" ) {
     var search_input = $("input[name='search']");
     var modal = $('#addGroupFilesModal');
     

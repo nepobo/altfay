@@ -49,7 +49,7 @@ class AccountActivationsController < ApplicationController
   private
   
   def ensure_unauthenticated
-    redirect_to(contacts_path) && return if current_user && current_user.activated?
+    redirect_to(tutor_contacts_path) && return if current_user && current_user.activated?
   end
   
   def approve_invitation
