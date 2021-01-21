@@ -1,0 +1,47 @@
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
+<% end %>
+
+<% content_for :body_class, "app-calendar no-right-sidebar" %>
+
+<% content_for :content_body_class, "calendar-content-body" %>
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search" data-url="<%= tutor_events_path %>">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>
+  <% if policy(Meeting).create? %>
+    <%= link_to  new_meeting_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+      <span data-toggle="tooltip" title="<%= current_user.school_member? ? t('school.new_lesson') : t('meeting.new_meeting_title') %>"><i data-feather="plus"></i></span>
+    <% end %>
+  <% end %>   
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <%= link_to "#", class: "btn btn-xs btn-primary btn-block d-block d-lg-none", data: { toggle: "mainContent" } do %>
+    <%= t("meeting.calendar") %> <i data-feather="arrow-right"></i>
+  <% end %>
+  <div id="upcomingEvents">
+    <%= render "list", events: @upcoming_events %>
+  </div>
+<% end %>  
+
+<% content_for :content_body do %>
+  <% if current_user.school_pupil? || current_user.school_tutor? %>
+    <%= render "meetings/week_calendar", events: @events %>
+  <% else %>
+    <%= render "meetings/month_calendar", events: @events %>
+  <% end %>    
+<% end %>
+
+<% content_for :modals do %>
+  <% if params[:hw_meeting_id].present? && current_user.school_tutor? && (meeting = current_user.meetings.find(params[:hw_meeting_id])) %>
+    <%= render 'shared/modals/create_homework_modal', meeting: meeting %>    
+  <% end %>  
+<% end %> 
+
+
+
+   

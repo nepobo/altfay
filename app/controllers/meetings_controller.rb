@@ -39,7 +39,7 @@ class MeetingsController < ApplicationController
     else
       flash[:alert] = I18n.t("meeting.create_meeting_error")
     end
-    respond_modal_with @meeting, location: meetings_path
+    respond_modal_with @meeting, location: tutor_events_path
   end
   
   def edit
@@ -67,7 +67,7 @@ class MeetingsController < ApplicationController
     
     unless @meeting.accessible_for?(current_user)
       flash[:alert] = I18n.t("meeting.you_dont_have_access")
-      redirect_to meetings_path
+      redirect_to current_user_events_path
       return
     end  
     
@@ -83,7 +83,7 @@ class MeetingsController < ApplicationController
     else
       flash.now[:alert] = I18n.t("meeting.update_meeting_error")
     end
-    respond_modal_with @meeting, location: meetings_path
+    respond_modal_with @meeting, location: tutor_events_path
   end
   
   def details
@@ -144,7 +144,7 @@ class MeetingsController < ApplicationController
   rescue => exception
     flash[:alert] = I18n.t("meeting.destroy_meeting_error")
   ensure 
-    redirect_to meetings_path
+    redirect_to tutor_events_path
   end
 
   def start
@@ -207,20 +207,12 @@ class MeetingsController < ApplicationController
   end  
 
   private
-  
-    def send_by_email_browser_information
-      browser_name = [browser.name, browser.full_version].join('. ')
-      flatform = [browser.platform.name, browser.platform.version].join('. ')
-      BrowserDetectMailer.join_meeting_email(current_user, @meeting.owner, browser_name, flatform).deliver_now
-    rescue => e
-      logger.error e
-    end  
-
-    def create_room_settings_string(mute_res)
-      room_settings = {}
-      room_settings["muteOnStart"] = mute_res == "1" ? true : false
-      room_settings["joinViaHtml5"] = true
-      room_settings.to_json
+    
+    def meeting_params
+      params.require(:meeting).permit(:name, :description, :start_time, 
+                                      :time_zone, :public, :recurring, :access_mode,
+                                      :user_id, :creator_id, :send_email,
+                                      participant_ids: [], group_ids: [])
     end
     
     def meeting_logout_path(meeting)
@@ -230,17 +222,12 @@ class MeetingsController < ApplicationController
          !meeting.running? &&
          meeting.groups.any?
         #suggest to create homework link
-        meetings_path(hw_meeting_id: meeting.id)
+        tutor_events_path(hw_meeting_id: meeting.id)
+      elsif current_user.tutor?
+        tutor_events_path
       else
-        meetings_path
+        pupil_events_path
       end        
-    end  
-
-    def meeting_params
-      params.require(:meeting).permit(:name, :description, :start_time, 
-                                      :time_zone, :public, :recurring, :access_mode,
-                                      :user_id, :creator_id, :send_email,
-                                      participant_ids: [], group_ids: [])
     end
     
     def init_possible_participants
@@ -259,6 +246,10 @@ class MeetingsController < ApplicationController
       end    
     end
     
+    def current_user_events_path
+      current_user.tutor? ? tutor_events_path : pupil_events_path
+    end  
+        
     def find_meetings
       return unless current_user
       meetings = current_user.accessible_meetings
@@ -277,7 +268,7 @@ class MeetingsController < ApplicationController
       @meeting = Meeting.find_by_uid params[:meeting_uid]
       unless @meeting
         flash[:alert] = I18n.t("meeting.unable_to_find_meeting")
-        redirect_to(meetings_path) && return 
+        redirect_to(current_user_events_path) && return 
       end  
     end
 end

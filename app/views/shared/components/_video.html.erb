@@ -2,12 +2,12 @@
 <div class="col-6 col-sm-4 col-md-3 col-lg-3 file-video" id="file_<%= file.id %>">
   <div class="card card-file">
     <div class="card-file-thumb tx-danger" >
-      <%= link_to tutor_video_path_for(user: current_user, video: video), data: { modal: true } do %>
+      <%= link_to video_path_for(user: current_user, video: video), data: { modal: true } do %>
         <%= image_tag video.image_url %>
       <% end %>
     </div>
     <div class="card-body">
-      <h6><%= link_to file.name, tutor_video_path_for(user: current_user, video: video), class: "link-02", data: { modal: true } %></h6>
+      <h6><%= link_to file.name, video_path_for(user: current_user, video: video), class: "link-02", data: { modal: true } %></h6>
     </div>
     <div class="card-footer"><span class="d-none d-sm-inline">
       <%= Filesize.from([video.file_size, "B"].join(" ")).pretty if video.file_size %>

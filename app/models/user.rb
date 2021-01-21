@@ -218,8 +218,10 @@ class User < ApplicationRecord
   end  
   
   def subscription_meetings
-    company_tutor_ids = User.employees_of_companies(companies.pluck(:id)).pluck(:id)
+    company_tutor_ids = User.employees_of_companies(companies.pluck(:id))
+                            .pluck(:id)
     tutor_ids = tutors.pluck(:id)
+    
     Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
      .owned_by(tutor_ids)
      .where('meeting_participants.user_id = ? AND access_mode IN (?)', 

@@ -128,7 +128,9 @@ Rails.application.routes.draw do
           to: 'pupil/homeworks#subject',
           as: :pupil_homeworks_subject
           
-      resources :pupil_videos, only: :show    
+      resources :videos, only: :show
+      
+      resources :events, only: :index
     end
     
     namespace :tutor do 
@@ -228,7 +230,9 @@ Rails.application.routes.draw do
       
       resources :videos, only: :show do 
         resources :time_stamps 
-      end 
+      end
+      
+      resources :events, only: :index
     end      
     
     scope module: 'users' do
