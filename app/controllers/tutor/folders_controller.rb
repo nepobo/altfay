@@ -1,4 +1,4 @@
-class Users::FoldersController < ApplicationController
+class Tutor::FoldersController < ApplicationController
   before_action :find_folder, except: [:index, :new, :create, :sort]
   
   respond_to :html, :json
@@ -77,7 +77,7 @@ class Users::FoldersController < ApplicationController
     else 
       flash[:alert] = I18n.t("folder.not_copied")
     end
-    redirect_back(fallback_location: files_path)  
+    redirect_back(fallback_location: tutor_files_path)  
   end  
   
   def show_move_dialog
@@ -87,14 +87,14 @@ class Users::FoldersController < ApplicationController
   
   def move
     unless params[:destination_folder_id].present?
-      redirect_back(fallback_location: files_path) && return 
+      redirect_back(fallback_location: tutor_files_path) && return 
     end
     if @folder.move_to(folder_id: params[:destination_folder_id])
       flash[:success] = I18n.t("folder.moved")
     else 
       flash[:alert] = I18n.t("folder.not_moved")
     end
-    redirect_back(fallback_location: files_path)
+    redirect_back(fallback_location: tutor_files_path)
   end
   
   def show_share_dialog
@@ -108,7 +108,7 @@ class Users::FoldersController < ApplicationController
     else 
       flash[:alert] = I18n.t("folder.not_shared")
     end
-    redirect_back(fallback_location: files_path)  
+    redirect_back(fallback_location: tutor_files_path)  
   end
   
   def details
@@ -127,9 +127,9 @@ class Users::FoldersController < ApplicationController
     
     def redirect_url
       if @folder.parent.present? 
-        folder_path(@folder.parent)
+        tutor_folder_path(@folder.parent)
       else
-        files_path
+        tutor_files_path
       end    
     end 
 end

@@ -16,3 +16,10 @@ ru:
       main_navigation: Главное меню
       become_tutor: Стать тренером
       login: Войти
+    files_menu:
+      my_files: Мои файлы
+      recordings: Записи конференций
+      shared_files: Со мной поделились
+      lesson_recordings: Записи уроков
+      used_space: "%{used} использовано из %{limit}"
+      storage_status: Доступное место    

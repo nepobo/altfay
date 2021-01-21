@@ -16,4 +16,11 @@ ru:
       main_navigation: Main Navigation
       become_tutor: Become a trainer
       login: Login
+    files_menu:
+      my_files: My Files
+      recordings: Recordings
+      shared_files: Shared Files
+      lesson_recordings: Lesson recordings
+      used_space: "%{used} used of %{limit}"
+      storage_status: Storage Status  
       

@@ -31,10 +31,10 @@
         <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
           <i data-feather="message-square"></i> <%= t('.chat') %>
         <% end %>
-        <%= active_link_to tutor_contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <%= active_link_to tutor_contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_tutor_module? do %>
           <i data-feather="clipboard"></i> <%= t('.im_tutor') %>
         <% end if current_user.tutor? %>
-        <%= active_link_to pupil_tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <%= active_link_to pupil_tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
           <i data-feather="video"></i> <%= t('.my_learning') %>
         <% end %>
         <% if current_user.show_become_tutor_link? %>

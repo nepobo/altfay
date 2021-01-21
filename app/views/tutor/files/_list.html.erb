@@ -5,62 +5,62 @@
 <% else %>
   <% if folders.any? %>
     <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("folder.folders") %></label>
-    <div class="row sortable" data-url="<%= sort_folders_path %>">
+    <div class="row sortable" data-url="<%= sort_tutor_folders_path %>">
       <% folders.each do |folder| %>
-        <%= render "users/files/folder", folder: folder %>
+        <%= render "tutor/files/folder", folder: folder %>
       <% end %>
     </div>
   <% end %> 
   <% if files.any? %>
     <hr class="mg-y-40 bd-0">
     <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("file.files") %></label>
-    <div class="row sortable" data-url="<%= sort_files_path %>">
+    <div class="row sortable" data-url="<%= sort_tutor_files_path %>">
       <br/>
       <% files.each do |file| %>
         <% if file.video? %>
           <% video = file.content %>
-          <%= render "users/files/video", file: file, video: video do %>
-            <%= link_to details_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
+          <%= render "tutor/files/video", file: file, video: video do %>
+            <%= link_to details_tutor_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="info"></i> <%= t("view_details") %>
             <% end %>
-            <%= link_to edit_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
+            <%= link_to edit_tutor_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
-            <%= link_to show_share_dialog_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
+            <%= link_to show_share_dialog_tutor_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
               <i data-feather="share"></i> <%= t("share") %>
             <% end %>
-            <%= link_to show_copy_dialog_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
+            <%= link_to show_copy_dialog_tutor_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
               <i data-feather="copy"></i> <%= t("copy") %>
             <% end %>
-            <%= link_to show_move_dialog_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
+            <%= link_to show_move_dialog_tutor_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>
             <%= link_to video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
               <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
             <% end %>
-            <%= link_to file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+            <%= link_to tutor_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
           <% end %>
         <% elsif file.document? %>
           <% document = file.content %>
-          <%= render "users/files/document", document: document, file: file do %>
-            <%= link_to details_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
+          <%= render "tutor/files/document", document: document, file: file do %>
+            <%= link_to details_tutor_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="info"></i> <%= t("view_details") %>
             <% end %>
-            <%= link_to edit_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
+            <%= link_to edit_tutor_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
-            <%= link_to show_share_dialog_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
+            <%= link_to show_share_dialog_tutor_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
               <i data-feather="share"></i> <%= t("share") %>
             <% end %>
-            <%= link_to show_copy_dialog_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
+            <%= link_to show_copy_dialog_tutor_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
               <i data-feather="copy"></i> <%= t("copy") %>
             <% end %>
-            <%= link_to show_move_dialog_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
+            <%= link_to show_move_dialog_tutor_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>
-            <%= link_to file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+            <%= link_to tutor_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
           <% end %>

@@ -39,7 +39,7 @@
       </div>
       <% content_for :modals do %>
         <% @recordings.each do |recording| %>
-          <%= render "recordings/form_modal", recording: recording %>
+          <%= render "tutor/recordings/form_modal", recording: recording %>
         <% end %>  
       <% end %>  
     <% else %>
@@ -50,8 +50,4 @@
       </div>
     <% end %> 
   </div>
-<% end %>
-
-<% content_for :right_sidebar do %>
-  <%#= render "contact_information_sidebar", contact: @contact %>
 <% end %>

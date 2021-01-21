@@ -1,30 +1,30 @@
 <%= active_link_to tutor_contacts_path, class: "nav-link" do %>
   <i data-feather="user"></i>
-  <div><%= t("contact.contacts") %></div>
+  <div><%= t '.contacts' %></div>
 <% end %>
 
 <% if policy(User::Group).index? %>
   <%= active_link_to tutor_groups_path, class: "nav-link" do %>
     <i data-feather="users"></i>
-    <div><%= t("group.groups") %></div>
+    <div><%= t '.groups' %></div>
   <% end %>
 <% end %>
 
 <%= active_link_to meetings_path(sidebar: true), class: "nav-link" do %>
-  <i data-feather="video"></i>
-  <div><%= t("meeting.meetings_brief") %></div>
+  <i data-feather="calendar"></i>
+  <div><%= t '.events' %></div>
 <% end %>
 
 <%= active_link_to homework_groups_path, class: "nav-link" do %>
   <i data-feather="book-open"></i>
-  <div><%= t("homework.homeworks") %></div>
+  <div><%= t '.homeworks' %></div>
 <% end if policy(User::Homework).show_menu_link_for_tutor? %>
 
 
-<%= active_link_to files_path(sidebar: true), 
+<%= active_link_to tutor_files_path(sidebar: true), 
     class: "nav-link", 
-    active: [['users/files', 'users/folders', 'recordings'], []] do 
+    active: [['tutor/files', 'tutor/folders', 'recordings'], []] do 
 %>
   <i data-feather="file"></i>
-  <div><%= t("files") %></div>
+  <div><%= t '.files' %></div>
 <% end %>

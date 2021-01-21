@@ -1,10 +1,10 @@
 <% attachments.each do |attachment| %>
   <% if attachment.attachable.video? %>
-    <%= render "users/files/video", file: attachment.attachable, video: attachment.attachable&.content do %>
+    <%= render "tutor/files/video", file: attachment.attachable, video: attachment.attachable&.content do %>
       <%= link_to t("view"), pupil_video_path(attachment.attachable&.content), class: "dropdown-item", data: { modal: true } %>
     <% end %>
   <% else %>
-    <%= render "users/files/document", file: attachment.attachable, document: attachment.attachable&.content do %>
+    <%= render "tutor/files/document", file: attachment.attachable, document: attachment.attachable&.content do %>
       <% link_to t("view"), attachment.attachable.content&.url, target: "_blank", class: "dropdown-item" %>
     <% end %>
   <% end %>

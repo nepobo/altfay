@@ -8,7 +8,8 @@ en:
         files: Files
       tutor:
         contacts: Contacts
+        group: Groups
         events: Events
         homeworks: Homeworks
-        files: Files  
+        files: Files   
         

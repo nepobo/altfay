@@ -33,7 +33,7 @@
     <div><%= t("homework.homeworks") %></div>
   <% end %>
 <% end %>
-<%= active_link_to (current_user.tutor? ? files_path(sidebar: true) : pupil_shared_files_path(sidebar: true)), class: "nav-link", active: [['users/files', 'users/folders', 'recordings', 'users/shared_files'], []] do %>
+<%= active_link_to (current_user.tutor? ? tutor_files_path(sidebar: true) : pupil_shared_files_path(sidebar: true)), class: "nav-link", active: [['users/files', 'users/folders', 'recordings', 'users/shared_files'], []] do %>
   <i data-feather="file"></i>
   <div><%= t("files") %></div>
 <% end %>

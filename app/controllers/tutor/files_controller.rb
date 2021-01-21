@@ -1,4 +1,4 @@
-class Users::FilesController < ApplicationController
+class Tutor::FilesController < ApplicationController
   before_action :find_file, except: [:index, :sort]
   
   respond_to :html, :json
@@ -30,13 +30,13 @@ class Users::FilesController < ApplicationController
     else
       flash[:alert] = I18n.t("file.not_updated")
     end
-    respond_modal_with @file, location: redirect_back_url(fallback_url: files_path)
+    respond_modal_with @file, location: redirect_back_url(fallback_url: tutor_files_path)
   end
   
   def destroy
     authorize @file
     @file.destroy
-    redirect_back(fallback_location: files_path)
+    redirect_back(fallback_location: tutor_files_path)
   end
   
   def sort 
@@ -58,7 +58,7 @@ class Users::FilesController < ApplicationController
     else 
       flash[:alert] = I18n.t("file.not_copied")
     end
-    redirect_back(fallback_location: files_path)  
+    redirect_back(fallback_location: tutor_files_path)  
   end  
   
   def show_move_dialog
@@ -69,7 +69,7 @@ class Users::FilesController < ApplicationController
   
   def move
     unless params[:destination_folder_id].present?
-      redirect_back(fallback_location: files_path) && return 
+      redirect_back(fallback_location: tutor_files_path) && return 
     end
     if @file.move(from_folder: params[:source_folder_id],
                   to_folder: params[:destination_folder_id])
@@ -77,7 +77,7 @@ class Users::FilesController < ApplicationController
     else 
       flash[:alert] = I18n.t("file.not_moved")
     end
-    redirect_back(fallback_location: files_path)
+    redirect_back(fallback_location: tutor_files_path)
   end
   
   def show_share_dialog
@@ -91,7 +91,7 @@ class Users::FilesController < ApplicationController
     else 
       flash[:alert] = I18n.t("file.not_shared")
     end
-    redirect_back(fallback_location: files_path)  
+    redirect_back(fallback_location: tutor_files_path)  
   end
   
   def details

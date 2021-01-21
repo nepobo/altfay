@@ -229,7 +229,7 @@ ActiveAdmin.setup do |config|
   #
   config.namespace :admin do |admin|
     admin.build_menu :utility_navigation do |menu|
-       menu.add label: I18n.t("active_admin.header.back_to_site"), url: "/dashboard"
+       menu.add label: I18n.t("active_admin.header.back_to_site"), url: "/"
     end
   end
   #

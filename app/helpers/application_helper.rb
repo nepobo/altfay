@@ -11,11 +11,6 @@ module ApplicationHelper
     Rails.configuration.allow_user_signup
   end
 
-  # Determines if the BigBlueButton endpoint is the default.
-  def bigbluebutton_endpoint_default?
-    Rails.configuration.bigbluebutton_endpoint_default == Rails.configuration.bigbluebutton_endpoint
-  end
-
   # Returns language selection options
   def language_options
     locales = I18n.available_locales
@@ -47,28 +42,13 @@ module ApplicationHelper
     @translations ||= I18n.backend.send(:translations)
     @translations[I18n.locale].with_indifferent_access[:javascript] || {}
   end
-  
-  def is_home_page(page)
-    page && page.link_url == "/"
-  end
     
   def get_country_by_phone(phone)
     parsed_phone = Phonelib.parse(phone)
     return nil unless parsed_phone.present?
     parsed_phone.country
   end
-  
-  def find_page_title(page)
-    page.menu_title.present? ? page.menu_title : page.title
-  end
-  
-  def browser_time_zone
-    browser_tz = ActiveSupport::TimeZone.find_tzinfo(cookies["browser.timezone"])
-    ActiveSupport::TimeZone.all.find { |zone| zone.tzinfo == browser_tz } || Time.zone
-  rescue TZInfo::UnknownTimezone, TZInfo::InvalidTimezoneIdentifier
-    Time.zone
-  end
-  
+      
   def company_admin_interface?
     return false unless current_user
     current_user.company_admin? && current_user.interface_admin?
@@ -81,5 +61,13 @@ module ApplicationHelper
   
   def button_loader
     "<div class='spinner-border spinner-border-sm' role='status'/>".html_safe
-  end  
+  end
+  
+  def inside_tutor_module?
+    params[:controller].start_with?('tutor/')
+  end
+  
+  def inside_pupil_module?
+    params[:controller].start_with?('pupil/')
+  end    
 end

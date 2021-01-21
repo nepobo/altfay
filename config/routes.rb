@@ -106,7 +106,10 @@ Rails.application.routes.draw do
                                      as: :tutor_files,
                                      on: :collection 
       end
+      
       resources :shared_folders, only: :show
+      
+      resources :recordings, only: :index
     end
     
     namespace :tutor do 
@@ -144,6 +147,38 @@ Rails.application.routes.draw do
           end
         end  
       end
+      
+      resources :files, only: [:index, :edit, :update, :destroy] do 
+        collection do 
+          patch :sort
+        end
+        member do 
+          get :show_copy_dialog
+          post :copy
+          get :show_move_dialog
+          post :move
+          get :details
+          get :show_share_dialog
+          post :share
+        end 
+      end
+      
+      resources :folders do 
+        collection do 
+          patch :sort
+        end
+        member do
+          get :details
+          get :show_copy_dialog
+          post :copy
+          get :show_move_dialog
+          post :move
+          get :show_share_dialog
+          post :share
+        end
+      end
+      
+      resources :recordings, only: [:index, :update, :destroy]
     end      
     
     scope module: 'users' do
@@ -163,34 +198,6 @@ Rails.application.routes.draw do
         collection do 
           patch :sort
         end  
-      end
-      resources :files, only: [:index, :edit, :update, :destroy] do 
-        collection do 
-          patch :sort
-        end
-        member do 
-          get :show_copy_dialog
-          post :copy
-          get :show_move_dialog
-          post :move
-          get :details
-          get :show_share_dialog
-          post :share
-        end 
-      end
-      resources :folders do 
-        collection do 
-          patch :sort
-        end
-        member do
-          get :details
-          get :show_copy_dialog
-          post :copy
-          get :show_move_dialog
-          post :move
-          get :show_share_dialog
-          post :share
-        end
       end 
       resources :pupil_videos, only: [:index, :show]
       resources :articles do 
@@ -198,8 +205,7 @@ Rails.application.routes.draw do
           put :publish, as: :publish
           put :unpublish, as: :unpublish
         end  
-      end  
-      resources :files, only: :index 
+      end
       resources :conversations do
         collection do 
           get :select_contact
@@ -346,9 +352,7 @@ Rails.application.routes.draw do
         post :register
       end
     end 
-        
-    get '/recordings', to: 'recordings#index', as: :recordings
-      
+          
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
         
     get :agreement, to: 'static#agreement'
@@ -359,13 +363,13 @@ Rails.application.routes.draw do
     get :organizations, to: 'static#organizations'
     get :about, to: 'static#about'
     
-    scope '/:meetingID' do
-      scope '/:record_id' do
-        get '/', to: 'recordings#edit', as: :edit_recording
-        post '/', to: 'recordings#update_recording', as: :update_recording
-        delete '/', to: 'recordings#delete_recording', as: :delete_recording
-      end
-    end
+    #scope '/:meetingID' do
+    #  scope '/:record_id' do
+    #    get '/', to: 'recordings#edit', as: :edit_recording
+    #    post '/', to: 'recordings#update_recording', as: :update_recording
+    #    delete '/', to: 'recordings#delete_recording', as: :delete_recording
+    #  end
+    #end
         
     root to: 'static#index', as: :root
   end

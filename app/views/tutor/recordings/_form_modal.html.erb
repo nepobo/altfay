@@ -13,7 +13,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <%= form_tag update_recording_path(meetingID: recording[:meetingID], record_id: recording[:recordID])  do |f| %>
+      <%= form_tag tutor_recording_path(recording[:recordID], meetingID: recording[:meetingID]), method: :put  do |f| %>
         <div class="modal-body">
           <div class="row">
             <div class="col-md-12">
@@ -21,7 +21,7 @@
               <%= text_field_tag :name, recording_name, class: "form-control" %>
             </div>
           </div>
-          </br>
+          <br/>
           <div class="row"> 
             <div class="col-md-12">
               <%= label_tag :state, t("recording.visibility.title"), class: "form-label" %>

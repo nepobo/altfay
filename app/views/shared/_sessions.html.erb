@@ -22,7 +22,7 @@
     </div>
     <% content_for :body_end do %>
       <% recordings.each do |recording| %>
-        <%= render "recordings/form_modal", recording: recording %>
+        <%= render "tutor/recordings/form_modal", recording: recording %>
       <% end %>  
     <% end %>  
   <% else %>

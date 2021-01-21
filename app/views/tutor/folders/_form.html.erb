@@ -1,4 +1,4 @@
-<% url = @folder.new_record? ? folders_path : folder_path(@folder) %>
+<% url = @folder.new_record? ? tutor_folders_path : tutor_folder_path(@folder) %>
 <% method = @folder.new_record? ? :post : :put %>
 
 <%= form_for @folder, as: :folder, url: url, method: method, html: { class: "card", data: { modal: true, remote: true } } do |f|  %>

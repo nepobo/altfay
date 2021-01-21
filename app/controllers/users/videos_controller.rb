@@ -42,7 +42,7 @@ class Users::VideosController < ApplicationController
     else
       flash[:alert] = I18n.t("file.not_updated")
     end
-    respond_modal_with @video, location: redirect_back_url(fallback_url: files_path)
+    respond_modal_with @video, location: redirect_back_url(fallback_url: tutor_files_path)
   end  
   
   def sort 

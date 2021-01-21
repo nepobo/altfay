@@ -1,6 +1,6 @@
 <%= content_for :title, t("file.copy_file") %>
 
-<%= form_tag copy_file_path(@file), method: :post do %>
+<%= form_tag copy_tutor_file_path(@file), method: :post do %>
   <div class="modal-body">
       <p class="mg-b-5 tx-color-03"><%= t("file.copy_file_hint") %></p>
       
