@@ -3,8 +3,7 @@ $(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if (controller == "meetings" && action == "join" || 
-      controller == "users/pupil_groups" && action == "join_meeting") {
+  if (controller == "meetings" && action == "join") {
     App.waiting = App.cable.subscriptions.create({
       channel: "WaitingChannel",
       uid: $("#meetingEvent").attr("meeting")

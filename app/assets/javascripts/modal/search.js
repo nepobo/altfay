@@ -2,11 +2,11 @@ var controller = $("body").data('controller');
 var action = $("body").data('action');
 
 if (controller == "users/conversations" ||
-    controller == "users/files" || 
-    controller == "users/folders" ||
+    controller == "tutor/files" || 
+    controller == "tutor/folders" ||
     controller == "companies/groups/members" || 
     controller == "tutor/groups/members" ||
-    controller == "users/homeworks") {
+    controller == "tutor/homeworks") {
       
   var modal_search_input = $("#mainModal input[name='search']");
   var modal = $('#mainModal');

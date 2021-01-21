@@ -6,7 +6,7 @@ $(document).ready(function() {
       controller == "companies/groups/members" && action == "index" ||
       controller == "companies/groups/meetings" && action == "index" || 
       controller == "companies/contacts" && action == "show" || 
-      controller == "users/groups" && action == "show" ||
+      controller == "tutor/groups" && action == "show" ||
       controller == "tutor/groups/members" && action == "index" ||
       controller == "tutor/groups/files" && action == "index") {
     var elemTop = $('.media.active').position().top;

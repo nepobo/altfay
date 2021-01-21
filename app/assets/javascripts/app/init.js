@@ -39,21 +39,19 @@ $(document).ready(function() {
     }
   };
   
-  if (controller == "users/groups" && action == "show" || 
+  if (controller == "tutor/groups" && action == "show" || 
       controller == "tutor/groups/members" && action == "index" || 
-      controller ==  "tutor/groups/files" && action == "index" ||
-      controller == "users/pupil_groups" && action == "show" || 
-      controller == "users/pupil_groups/files" && action == "index" || 
-      controller == "users/pupil_groups/folders" && action == "show" || 
+      controller == "tutor/groups/files" && action == "index" ||
       controller == "meetings" && action == "show" ||
-      controller == "recordings" && action == "index" ||
+      controller == "tutor/recordings" && action == "index" ||
+      controller == "pupil/recordings" && action == "index" ||
       controller == "users" && action == "edit" || 
       controller == "users/personal_pages" && action == "edit" && !showSidebar ||
-      controller == "users/files" && action == "index" && !showSidebar || 
-      controller == "users/folders" && action == "show" && !showSidebar ||
-      controller == "users/shared_files" && action == "index" && !showSidebar || 
-      controller == "users/shared_files" && action == "tutor_files" && !showSidebar ||
-      controller == "users/shared_folders" && action == "show" && !showSidebar ||
+      controller == "tutor/files" && action == "index" && !showSidebar || 
+      controller == "tutor/folders" && action == "show" && !showSidebar ||
+      controller == "pupil/shared_files" && action == "index" && !showSidebar || 
+      controller == "pupil/shared_files" && action == "tutor_files" && !showSidebar ||
+      controller == "pupil/shared_folders" && action == "show" && !showSidebar ||
       controller == "meetings" && action == "join" || 
       controller == "meetings" && action == "index" && !showSidebar ||
       controller == "companies/groups" && action == "show" || 
@@ -61,8 +59,7 @@ $(document).ready(function() {
       controller == "companies/groups/subjects" ||
       controller == "instructions" && action == "show" || 
       controller == "companies/contacts" && action == "show" ||
-      controller == "companies/groups/meetings" && action == "index" ||  
-      controller == "users/pupil_groups" && action == "join_meeting") {
+      controller == "companies/groups/meetings" && action == "index") {
     hideSidebar();
   };
   

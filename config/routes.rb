@@ -110,6 +110,23 @@ Rails.application.routes.draw do
       resources :shared_folders, only: :show
       
       resources :recordings, only: :index
+      
+      resources :homeworks, only: [:index, :show] do
+        put :change_displaying_status, on: :collection
+        scope module: "homeworks" do 
+          resources :submissions do
+            member do  
+              get :show_tutor_comment
+              get :open_description_modal
+              put :update_description
+              delete :destroy_attachment
+            end  
+          end  
+        end   
+      end
+      get 'pupil/homeworks/subject/:subject_id', 
+          to: 'pupil/homeworks#subject',
+          as: :pupil_homeworks_subject
     end
     
     namespace :tutor do 
@@ -179,6 +196,33 @@ Rails.application.routes.draw do
       end
       
       resources :recordings, only: [:index, :update, :destroy]
+      
+      resources :homework_groups do
+        resources :homeworks do
+          member do
+            get :open_copy_modal
+            post :copy
+            get :open_destroy_confirm_modal
+            delete :delete_from_group
+          end
+          scope module: "homeworks" do
+            resources :submissions do
+              get :show_tutor_comment, on: :member
+              get :export, on: :collection
+              get :user_submissions, on: :collection
+              member do
+                get :open_accept_modal
+                get :open_reject_modal
+                get :open_comment_modal 
+                post :accept
+                post :reject
+                put :update_comment
+              end
+            end  
+            resources :attachments, only: :destroy 
+          end  
+        end
+      end
     end      
     
     scope module: 'users' do
@@ -236,56 +280,7 @@ Rails.application.routes.draw do
           end  
         end  
       end
-      resources :pupil_groups, only: [:index, :show] do
-        get 'join_meeting', on: :member
-        post 'join_meeting', on: :member
-        scope module: 'pupil_groups' do
-          resources :files, only: :index
-          resources :folders, only: :show
-        end  
-      end
-      resources :pupil_homeworks, only: [:index, :show] do
-        put :change_displaying_status, on: :collection
-        scope module: "pupil_homeworks" do 
-          resources :submissions do
-            member do  
-              get :show_tutor_comment
-              get :open_description_modal
-              put :update_description
-              delete :destroy_attachment
-            end  
-          end  
-        end   
-      end
-      get '/pupil_homeworks/subject/:subject_id', 
-          to: 'pupil_homeworks#subject',
-          as: :pupil_homeworks_subject
-      resources :homework_groups do
-        resources :homeworks do
-          member do
-            get :open_copy_modal
-            post :copy
-            get :open_destroy_confirm_modal
-            delete :delete_from_group
-          end
-          scope module: "homeworks" do
-            resources :submissions do
-              get :show_tutor_comment, on: :member
-              get :export, on: :collection
-              get :user_submissions, on: :collection
-              member do
-                get :open_accept_modal
-                get :open_reject_modal
-                get :open_comment_modal 
-                post :accept
-                post :reject
-                put :update_comment
-              end
-            end  
-            resources :attachments, only: :destroy 
-          end  
-        end
-      end 
+       
       resources :notifications, only: :show  
     end
     

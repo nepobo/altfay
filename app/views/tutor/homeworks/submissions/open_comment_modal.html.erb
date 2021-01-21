@@ -1,0 +1,29 @@
+<%= content_for :title, t("submission.comment") %>
+
+<%= form_tag update_comment_tutor_homework_group_homework_submission_path(@group, @homework, @submission), method: :put, remote: true do %>
+  <div class="modal-body">
+    <div class="form-group">
+      <div class="row">
+        <div class="col-md-3 mb-2">
+          <%= label_tag :score, t("submission.score"), class: "form-label" %>
+          <%= number_field_tag :score, @submission.score, min: 1, class: "form-control" %>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <%= label_tag :comment, t("submission.comment"), class: "form-label" %>
+          <%= text_area_tag :comment, @submission.comment, rows: 5, class: "form-control" %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+       <%= submit_tag t("update"), 
+          class: "btn btn-primary ml-auto", 
+          data: {disable_with: t('wait')}
+       %>              
+    </div>
+  </div>
+<% end %> 

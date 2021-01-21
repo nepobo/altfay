@@ -1,0 +1,71 @@
+<div class="timeline-body">
+  <div>
+    <span class="badge <%= submission_status_class(submission) %>"><%= t("submission.status.#{submission.status}") %></span><br/>
+    <%= t('added') %>: <%= l(submission.created_at, format: :long) %>
+  </div>
+  <% if submission.description.present? %>
+    <p>
+      <%= raw submission.description %>
+    </p>  
+  <% end %>
+  <% if submission.attachments.any? || submission.submission_attachments.any? %>
+    <div class="mt-2">
+      <% submission.attachments.each do |attachment| %>
+        <%= link_to attachment.file.filename, attachment.url, target: "_blank", class: "card-link" %><br/>
+      <% end %>
+      <div class="row">
+        <% submission.submission_attachments.each do |attachment| %>
+          <div class="col-md-3 col-sm-4 col-12 mb-2 <%= (attachment.image? || attachment.video?) ? 'file-video' : 'file-document' %>">
+            <div class="card card-file">
+              <% if attachment.image? %>
+                <div class="card-file-thumb tx-primary">
+                  <%= image_tag attachment.attachable.url, id: "image#{attachment.id}", class: "hws-image", style: "cursor: pointer;" %>
+                </div>
+              <% elsif attachment.video? %>
+                <div class="card-file-thumb tx-danger" >
+                  <%= link_to pupil_video_path(attachment.attachable.content), data: { modal: true } do %>
+                    <%= image_tag attachment.attachable.content.image_url %>
+                  <% end %>
+                </div>  
+              <% else %>
+                <div class="card-file-thumb <%= FileTypeIcon.color(attachment.attachable.file_type) %>" >
+                  <%= link_to attachment.attachable.url, target: "_blank"  do %>
+                    <i class="<%= FileTypeIcon.for_file_type(attachment.attachable.file_type) %>"></i>
+                  <% end %>
+                </div>
+              <% end %>  
+              <div class="card-body">
+                <h6><%= attachment.attachable.content.file_orig_name %></h6>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <% if submission.score.present? %>
+    <p>
+      <div><strong><%= t('submission.score') %>:</strong> <%= submission.score %></div>
+    </p>
+  <% end %>
+  <% if submission.comment.present? %>
+    <p>
+      <div><strong><%= t('submission.comment') %>:</strong></div>
+      <div><%= submission.comment %></div>
+    </p>
+  <% end %>
+  <nav class="nav nav-row mg-t-15">
+    <% if submission.active? %>
+      <%= link_to open_accept_modal_tutor_homework_group_homework_submission_path(group, homework, submission), data: {modal: true}, class: "btn btn-xs btn-white" do %>
+        <i data-feather="check"></i> <%= t("submission.accept") %>
+      <% end %>
+      <%= link_to open_reject_modal_tutor_homework_group_homework_submission_path(group, homework, submission), data: {modal: true}, class: "btn btn-xs btn-white ml-2" do %>
+        <i data-feather="x-circle"></i> <%= t("submission.reject") %>
+      <% end %>
+    <% else %>
+      <%= link_to open_comment_modal_tutor_homework_group_homework_submission_path(group, homework, submission), class: "btn btn-xs btn-white", data: {modal: true} do %>
+        <i data-feather="edit"></i> <%= submission.comment.present? ? t("submission.edit_tutor_comment") : t("submission.add_comment") %>  
+      <% end %>  
+    <% end %>
+  </nav>
+</div>

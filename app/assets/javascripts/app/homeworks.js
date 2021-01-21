@@ -6,8 +6,8 @@ $(document).ready(function() {
     return '<div class="spinner-border text-primary" role="status"><span class="visually-hidden"></span></div>'
   }
     
-  if (controller == "users/homeworks" || 
-      controller == "users/homeworks/submissions") {
+  if (controller == "tutor/homeworks" || 
+      controller == "tutor/homeworks/submissions") {
     
     $("select[name='group_id']").on("change", function(){
       $(this).closest('form').submit()
@@ -33,14 +33,14 @@ $(document).ready(function() {
     });
   };
   
-  if (controller == "users/homeworks/submissions" || 
-      controller == "users/pupil_homeworks/submissions") {
+  if (controller == "tutor/homeworks/submissions" || 
+      controller == "pupil/homeworks/submissions") {
     if ($('img.hws-image').length > 0) {
       $('img.hws-image').viewer();
     };  
   };
   
-  if (controller == "users/homeworks/submissions") {
+  if (controller == "tutor/homeworks/submissions") {
     $('#accordionSubmissions a').on('click', function(e){
       var userId = $(this).data('user');
       

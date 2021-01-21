@@ -1,0 +1,49 @@
+<% homeworks.each do |homework| %>
+  <div class="col-md-8 offset-md-2 mb-3" data-homeworkid="<%= homework.id %>">
+    <div class="card">
+      <div class="card-body d-sm-flex d-block justify-content-between">
+        <div class="">
+          <h5 class="mg-b-2 d-sm-block d-flex">
+            <%= link_to homework.title, tutor_homework_group_homework_submissions_path(group, homework) %>
+            <div class="d-block d-sm-none ml-auto">
+              <a href="" class="dropdown-link text-dark" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+              <div class="dropdown-menu dropdown-menu-right dropdown-file">
+                <%= link_to edit_tutor_homework_group_homework_path(group, homework), class: "dropdown-item rename" do %> 
+                  <i data-feather="edit"></i> <%= t("edit") %>
+                <% end %>
+                <%= link_to open_copy_modal_tutor_homework_group_homework_path(group, homework), class: "dropdown-item", data: { modal: true } do %>
+                  <i data-feather="copy"></i> <%= t('copy') %>
+                <% end %>
+                <%= link_to open_destroy_confirm_modal_tutor_homework_group_homework_path(group, homework), class: "dropdown-item delete", data: { modal: true } do %>
+                  <i data-feather="trash"></i> <%= t("destroy") %>
+                <% end %>
+              </div>
+            </div>
+          </h5>
+          <% if homework.subject.present? %>
+            <span class="tx-12"><%= homework.subject&.title %>.</span>
+          <% end %>
+          <span class="tx-12"><%= t('homework.added', date: homework_created_date(homework)) %></span>
+        </div>
+        <div>
+          <span class="tx-12"><%= t('submission.total') %>: <span class="badge bg-light text-dark"><%= homework.users_with_submissions(group).size %></span></span><br/>  
+          <span class="tx-12"><%= t('submission.active') %>: <span class="badge bg-light text-dark"><%= homework.users_with_submission_status(group, 'active').size %></span></span>
+        </div>
+        <div class="d-none d-sm-block">
+          <a href="" class="dropdown-link text-dark" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+          <div class="dropdown-menu dropdown-menu-right dropdown-file">
+            <%= link_to edit_tutor_homework_group_homework_path(group, homework), class: "dropdown-item rename" do %> 
+              <i data-feather="edit"></i> <%= t("edit") %>
+            <% end %>
+            <%= link_to open_copy_modal_tutor_homework_group_homework_path(group, homework), class: "dropdown-item", data: { modal: true } do %>
+              <i data-feather="copy"></i> <%= t('copy') %>
+            <% end %>
+            <%= link_to open_destroy_confirm_modal_tutor_homework_group_homework_path(group, homework), class: "dropdown-item delete", data: { modal: true } do %>
+              <i data-feather="trash"></i> <%= t("destroy") %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

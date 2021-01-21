@@ -15,7 +15,7 @@
   <div><%= t '.events' %></div>
 <% end %>
 
-<%= active_link_to homework_groups_path, class: "nav-link" do %>
+<%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
   <i data-feather="book-open"></i>
   <div><%= t '.homeworks' %></div>
 <% end if policy(User::Homework).show_menu_link_for_tutor? %>

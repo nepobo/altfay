@@ -23,7 +23,7 @@
   <div><%= t("chat.chat") %></div>
 <% end %>
 <% if current_user.tutor? && policy(User::Homework).index? %>
-  <%= active_link_to homework_groups_path, class: "nav-link" do %>
+  <%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
     <i data-feather="book-open"></i>
     <div><%= t("homework.homeworks") %></div>
   <% end %>

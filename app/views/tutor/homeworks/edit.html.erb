@@ -1,0 +1,29 @@
+<%= content_for :page_title, @homework.title %>
+
+<%= content_for :page_actions do %>
+  <%= link_to :back, class: "d-none d-md-flex btn btn-sm btn-white align-items-center mg-r-5" do %>
+    <i data-feather="corner-down-left"></i> <%= t('back') %>
+  <% end %> 
+<% end %>
+
+<% content_for :mobile_back_button do %>
+  <%= link_to :back, class: "burger-menu d-md-none" do %>
+    <i data-feather="arrow-left"></i>
+  <% end %>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t("homework.homeworks"), tutor_homework_group_homeworks_path(@group) %></li>
+      <li class="breadcrumb-item"><%= link_to @group.name, tutor_homework_group_homeworks_path(@group) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('homework.edit_homework_title') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <%= render "form", homework: @homework %>
+  </div>
+</div>

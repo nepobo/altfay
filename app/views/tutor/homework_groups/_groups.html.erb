@@ -1,0 +1,20 @@
+<div class="row" id="homeworkGroupsList">
+  <div class="col-md-8 offset-md-2">
+    <div class="row">
+      <% groups.each do |group| %>
+        <div class="col-lg-3 col-md-4 col-sm-4 col-12 mb-2">
+          <div class="card">
+            <%= link_to tutor_homework_group_homeworks_path(group) do %>
+              <div class="card-body text-center">
+                <h4 class="text-primary"><%= group.name %></h4>
+                <div>
+                  <span class="tx-12 text-body"><%= t('homework.total') %>: <span class="badge badge-secondary"><%= @homeworks.for_group(group.id).size %></span></span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
