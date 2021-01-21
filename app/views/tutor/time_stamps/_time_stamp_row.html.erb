@@ -1,0 +1,19 @@
+<tr>
+  <td class="text-left">
+    <%= time_stamp.title %>
+  </td>
+  <td class="text-left">
+    <%= time_stamp.time_from_s %>
+  </td>
+  <td class="text-left">
+    <%= time_stamp.time_to_s %>
+  </td>
+  <td class="text-right">
+    <%= link_to edit_tutor_video_time_stamp_path(video, time_stamp), class: "btn btn-white btn-xs", data: { modal: true } do %>
+      <i data-feather='edit'></i>
+    <% end %>
+    <%= button_to tutor_video_time_stamp_path(video, time_stamp), method: :delete, remote: true, form: { "data-confirm" => t("video.time_stamps.destroy_confirm_text"), "data-modal" => true }, class: "btn btn-xs btn-white" do %>
+      <i data-feather='trash'></i>
+    <% end %>
+  </td>
+</tr>

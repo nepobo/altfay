@@ -8,12 +8,12 @@
       </div>
     </div><!-- dropdown -->
     <div class="card-file-thumb tx-danger" >
-      <%= link_to video_path(video), data: { modal: true } do %>
+      <%= link_to tutor_video_path(video), data: { modal: true } do %>
         <%= image_tag video.image_url %>
       <% end %>
     </div>
     <div class="card-body">
-      <h6><%= link_to video.title, video_path(video), class: "link-02", data: { modal: true } %></h6>
+      <h6><%= link_to video.title, tutor_video_path(video), class: "link-02", data: { modal: true } %></h6>
       <p class="ellipsis video-category">
         <%= video.category.full_title if video.category.present? %>
       </p>

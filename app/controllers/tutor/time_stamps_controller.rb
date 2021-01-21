@@ -1,11 +1,8 @@
-class Users::TimeStampsController < ApplicationController
+class Tutor::TimeStampsController < ApplicationController
   before_action :find_video
   before_action :find_time_stamp, only: [:edit, :show, :update, :destroy]
-  breadcrumb I18n.t("video.videos"), :videos_path
-  breadcrumb -> { [User::Video.find_by_id(params[:video_id]).try(:title), I18n.t("video.time_stamps.time_stamps")].join(" ") },
-             -> { video_time_stamps_path(params[:video_id]) } 
   
-  layout "files"
+  #layout 'files'
   
   respond_to :html, :json    
   
@@ -41,7 +38,7 @@ class Users::TimeStampsController < ApplicationController
       flash.now[:alert] = I18n.t("video.time_stamps.create_error")
     end
     @time_stamps = @video.time_stamps.not_default.ordered
-    respond_modal_with @time_stamps  #, location: video_time_stamps_path(@video)
+    respond_modal_with @time_stamps
   end
   
   def update
@@ -51,7 +48,7 @@ class Users::TimeStampsController < ApplicationController
       flash.now[:alert] = I18n.t("video.time_stamps.update_error")
     end
     @time_stamps = @video.time_stamps.not_default.ordered
-    respond_modal_with @time_stamps #, location: video_time_stamps_path(@video)
+    respond_modal_with @time_stamps
   end  
   
   def destroy

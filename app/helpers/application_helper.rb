@@ -55,7 +55,7 @@ module ApplicationHelper
   end
   
   def video_path_for(user:, video:)
-    return video_path(video) if video.user_id == user.id
+    return tutor_video_path(video) if video.user_id == user.id
     pupil_video_path(video)
   end
   

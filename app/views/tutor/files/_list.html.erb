@@ -35,7 +35,7 @@
             <%= link_to show_move_dialog_tutor_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>
-            <%= link_to video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
+            <%= link_to tutor_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
               <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
             <% end %>
             <%= link_to tutor_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>

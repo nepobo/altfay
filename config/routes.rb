@@ -127,6 +127,8 @@ Rails.application.routes.draw do
       get 'pupil/homeworks/subject/:subject_id', 
           to: 'pupil/homeworks#subject',
           as: :pupil_homeworks_subject
+          
+      resources :pupil_videos, only: :show    
     end
     
     namespace :tutor do 
@@ -223,6 +225,10 @@ Rails.application.routes.draw do
           end  
         end
       end
+      
+      resources :videos, only: :show do 
+        resources :time_stamps 
+      end 
     end      
     
     scope module: 'users' do
@@ -237,13 +243,6 @@ Rails.application.routes.draw do
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', 
                                             as: :set_user_lesson_duration
       
-      resources :videos, only: [:index, :show, :edit, :update] do 
-        resources :time_stamps
-        collection do 
-          patch :sort
-        end  
-      end 
-      resources :pupil_videos, only: [:index, :show]
       resources :articles do 
         member do 
           put :publish, as: :publish
@@ -357,14 +356,6 @@ Rails.application.routes.draw do
     get :organizations, to: 'static#organizations'
     get :about, to: 'static#about'
     
-    #scope '/:meetingID' do
-    #  scope '/:record_id' do
-    #    get '/', to: 'recordings#edit', as: :edit_recording
-    #    post '/', to: 'recordings#update_recording', as: :update_recording
-    #    delete '/', to: 'recordings#delete_recording', as: :delete_recording
-    #  end
-    #end
-        
     root to: 'static#index', as: :root
   end
   
