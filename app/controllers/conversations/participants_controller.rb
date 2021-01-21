@@ -1,4 +1,4 @@
-class Users::Conversations::ParticipantsController < ApplicationController
+class Conversations::ParticipantsController < ApplicationController
   before_action :find_conversation
   
   respond_to :html, :json, :xlsx

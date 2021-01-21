@@ -1,4 +1,4 @@
-class Users::ConversationsController < ApplicationController
+class ConversationsController < ApplicationController
   layout 'chat'
 
   before_action :find_conversation, only: [:edit, 

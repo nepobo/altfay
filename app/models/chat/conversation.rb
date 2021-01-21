@@ -53,12 +53,18 @@ module Chat
     
     def candidates
       return User.none unless admin.present?
-      admin.contacts.where.not(id: conversation_participants.pluck(:user_id)).ordered
+      admin.pupils
+           .where
+           .not(id: conversation_participants.pluck(:user_id))
+           .ordered
     end
     
     def candidate_groups
       return User::Group.none unless admin.present?
-      admin.groups.where.not(id: conversation_groups.pluck(:user_group_id)).ordered
+      admin.groups
+           .where
+           .not(id: conversation_groups.pluck(:user_group_id))
+           .ordered
     end
     
     def admin
@@ -66,7 +72,8 @@ module Chat
     end
     
     def all_participants
-      user_ids = conversation_participants.where(is_owner: false).pluck(:user_id)
+      user_ids = conversation_participants.where(is_owner: false)
+                                          .pluck(:user_id)
       User.where(id: user_ids)          
     end  
     

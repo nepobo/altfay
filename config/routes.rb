@@ -250,41 +250,40 @@ Rails.application.routes.draw do
           put :unpublish, as: :unpublish
         end  
       end
-      resources :conversations do
-        collection do 
-          get :select_contact
-          post :create_direct_conversation
-          post :create_support_conversation
-          get :search
-        end
-        put :toggle_favorite, on: :member
-        get :open_delete_modal, on: :member
-        scope module: 'conversations' do 
-          resources :participants, only: :destroy do 
-            collection do 
-              get  :candidates
-              post :bulk_create
-            end  
-          end
-          resources :groups, only: :destroy do 
-            collection do 
-              get  :candidates
-              post :bulk_create
-            end  
-          end
-          resources :message_attachments do 
-            collection do 
-              get :files
-              post :add_files
-            end  
-          end  
-        end  
-      end
        
       resources :notifications, only: :show  
     end
     
-    
+    resources :conversations do
+      collection do 
+        get :select_contact
+        post :create_direct_conversation
+        post :create_support_conversation
+        get :search
+      end
+      put :toggle_favorite, on: :member
+      get :open_delete_modal, on: :member
+      scope module: 'conversations' do 
+        resources :participants, only: :destroy do 
+          collection do 
+            get  :candidates
+            post :bulk_create
+          end  
+        end
+        resources :groups, only: :destroy do 
+          collection do 
+            get  :candidates
+            post :bulk_create
+          end  
+        end
+        resources :message_attachments do 
+          collection do 
+            get :files
+            post :add_files
+          end  
+        end  
+      end  
+    end
     
     resources :companies do 
       scope module: 'companies' do

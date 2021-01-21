@@ -1,4 +1,4 @@
-class Users::Conversations::MessageAttachmentsController < ApplicationController
+class Conversations::MessageAttachmentsController < ApplicationController
   before_action :find_conversation
   
   respond_to :html, :json, :xlsx
