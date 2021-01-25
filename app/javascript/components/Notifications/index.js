@@ -1,7 +1,7 @@
 import React, { Component } from 'react'
-import { client } from './Client'
+import { client } from './../Client'
 import ActionCable  from 'actioncable'
-import UserAvatar from './../helpers/UserAvatar'
+import UserAvatar from '../../helpers/UserAvatar'
 import InfiniteScroll from 'react-infinite-scroll-component'
 
 class Notifications extends Component {  

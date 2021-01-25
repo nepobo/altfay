@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
-import Conversation from './components/Conversation'
+import Conversation from '../components/Conversation'
 
 document.addEventListener('DOMContentLoaded', () => {
   const conversation = window.conversation

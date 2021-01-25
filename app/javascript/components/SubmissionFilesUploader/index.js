@@ -4,7 +4,7 @@ import Uppy from '@uppy/core'
 import Russian from '@uppy/locales/lib/ru_RU'
 import Tus from '@uppy/tus'
 import { DashboardModal } from '@uppy/react'
-import { toastrNotification } from './../../helpers/Toastr'
+import { toastrNotification } from '../../helpers/Toastr'
 
 import '@uppy/core/dist/style.css'
 import '@uppy/dashboard/dist/style.css'

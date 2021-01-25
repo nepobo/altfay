@@ -183,6 +183,7 @@ ActiveRecord::Schema.define(version: 20210125081647) do
     t.string "title", limit: 60, null: false
     t.string "sub_title", limit: 120
     t.text "description"
+    t.boolean "published", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"

@@ -1,6 +1,6 @@
 import React, { Component } from 'react'
 import ActionCable  from 'actioncable'
-import { client } from './Client'
+import { client } from './../Client'
 import { Waypoint } from 'react-waypoint'
 import { Element, Events, animateScroll as scroll, scroller } from 'react-scroll'
 import debounce from 'lodash/debounce'

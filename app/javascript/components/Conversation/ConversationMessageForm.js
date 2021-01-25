@@ -1,5 +1,5 @@
 import React, { Component } from 'react'
-import { client } from './Client'
+import { client } from './../Client'
 import FilesTree from './FilesTree'
 import ChatFileUploader from './ChatFileUploader'
 import Dropdown from 'react-bootstrap/Dropdown'
@@ -10,7 +10,7 @@ import mediumEditor from 'medium-editor/dist/js/medium-editor'
 import 'medium-editor/dist/css/medium-editor.min.css'
 import 'medium-editor/dist/css/themes/default.min.css'
 
-import ClickOutsideTracker from '../helpers/ClickOutsideTracker'
+import ClickOutsideTracker from '../../helpers/ClickOutsideTracker'
 
 import 'emoji-mart/css/emoji-mart.css'
 import { Picker } from 'emoji-mart'

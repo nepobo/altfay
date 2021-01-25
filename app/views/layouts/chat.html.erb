@@ -4,12 +4,12 @@
     <%= render "shared/head" %>
     <%= stylesheet_link_tag 'application', media: 'all'  %>
     <%= stylesheet_link_tag 'dashforge/dashforge.chat', media: 'all'  %>
-    <%= stylesheet_packs_with_chunks_tag 'conversation_container' %>
+    <%= stylesheet_packs_with_chunks_tag 'conversation' %>
     <%= yield :stylesheets %>
     <%= javascript_include_tag 'application' %>
     <%= javascript_include_tag 'dashforge/dashforge.chat', defer: 'defer' %>
-    <%= javascript_packs_with_chunks_tag 'notifications_container' %>
-    <%= javascript_packs_with_chunks_tag 'conversation_container' %>
+    <%= javascript_packs_with_chunks_tag 'notifications' %>
+    <%= javascript_packs_with_chunks_tag 'conversation' %>
     <%= javascript_tag do %>
       <% if @conversation.present? %>
         window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>

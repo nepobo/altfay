@@ -7,7 +7,7 @@
     <%= yield :stylesheets %>
     <%= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'application' %>
-    <%= javascript_packs_with_chunks_tag 'notifications_container' %>
+    <%= javascript_packs_with_chunks_tag 'notifications' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 

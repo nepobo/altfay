@@ -6,6 +6,7 @@ class CreateCourseEntities < ActiveRecord::Migration[5.1]
       t.string :title, limit: 60, null: false
       t.string :sub_title, limit: 120
       t.text :description
+      t.boolean :published, default: false
       t.timestamps
     end
     

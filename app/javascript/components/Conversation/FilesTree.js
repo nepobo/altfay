@@ -1,6 +1,6 @@
 import React from 'react'
-import { client } from './Client'
-import Loader from './../helpers/Loader'
+import { client } from './../Client'
+import Loader from '../../helpers/Loader'
 import ModalBody from 'react-bootstrap/ModalBody'
 import ModalFooter from 'react-bootstrap/ModalFooter'
 import ModalHeader from 'react-bootstrap/ModalHeader'

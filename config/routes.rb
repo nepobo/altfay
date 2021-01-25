@@ -233,6 +233,10 @@ Rails.application.routes.draw do
       end
       
       resources :events, only: :index
+      
+      resources :courses do
+        
+      end  
     end      
     
     scope module: 'users' do

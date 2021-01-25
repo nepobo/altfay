@@ -1,12 +1,12 @@
 <% content_for :javascripts do %>
-  <%= javascript_packs_with_chunks_tag 'uploader_container' %>
+  <%= javascript_packs_with_chunks_tag 'uploader' %>
   <%= javascript_include_tag "jquery-ui/widgets/sortable" %>
   <%= javascript_include_tag "app_custom/sort" %>
 <% end %>
 
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
-  <%= stylesheet_packs_with_chunks_tag 'uploader_container', 'files_tree_container' %>
+  <%= stylesheet_packs_with_chunks_tag 'uploader', 'files_tree' %>
 <% end %>
 
 <% content_for :body_class, "app-filemgr no-right-sidebar" %>  

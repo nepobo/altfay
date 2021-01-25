@@ -1,9 +1,9 @@
 import React, { Component } from 'react'
 import ActionCable  from 'actioncable'
-import { client } from './Client'
+import { client } from './../Client'
 import ConversationMessages from './ConversationMessages'
 import ConversationMessageForm from './ConversationMessageForm'
-import { toastrNotification } from './../helpers/Toastr'
+import { toastrNotification } from '../../helpers/Toastr'
 
 class Conversation extends Component {  
   

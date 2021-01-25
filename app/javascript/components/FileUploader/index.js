@@ -1,26 +1,27 @@
 import React from 'react'
-import { client } from './Client'
+import { client } from './../Client'
 import Uppy from '@uppy/core'
 import Russian from '@uppy/locales/lib/ru_RU'
 import Tus from '@uppy/tus'
 import { DashboardModal } from '@uppy/react'
-import { toastrNotification } from './../helpers/Toastr'
+import { toastrNotification } from '../../helpers/Toastr'
 
 import '@uppy/core/dist/style.css'
 import '@uppy/dashboard/dist/style.css'
 
-class ChatFileUploader extends React.Component {
+class FileUploader extends React.Component {
   constructor (props) {
     super(props)
 
     this.state = {
+      modalOpen: false,
       uploadedFiles: 0,
       storageLimit: 0,
       usedSpace: 0,
       isReady: false
     }
     
-    const locale = window.locale == "ru" ? Russian : 'en_EN'
+    const locale = this.props.currentLocale == "ru" ? Russian : 'en_EN'
 
     this.uppy = new Uppy({
       restrictions: { maxNumberOfFiles: 10 },
@@ -34,17 +35,20 @@ class ChatFileUploader extends React.Component {
                       file_url: response.uploadURL,
                       file_size: file.size,
                       file_type: file.meta.type}
-      this.createConversationFile(fileData)
+      if ( this.props.folderId ) {
+        fileData.folder_id = this.props.folderId
+      }
+      this.createFile(fileData)
       const newUsedSpace = this.state.usedSpace + file.size
       this.setState(Object.assign({}, this.state, { usedSpace: newUsedSpace }))
     })
     
     this.uppy.on('file-added', (file) => {
       const afterUploadUsedSpace = this.state.usedSpace + file.size
-      //if (afterUploadUsedSpace > this.state.storageLimit) {
-      //  this.uppy.removeFile(file.id)
-      //  toastr.error(window.t('file.storage_limit_is_exceeded'))
-      //}
+      if (afterUploadUsedSpace > this.state.storageLimit) {
+        this.uppy.removeFile(file.id)
+        toastr.error(window.t('file.storage_limit_is_exceeded'))
+      }
     })
     
     this.uppy.on('file-removed', (file, reason) => {
@@ -53,14 +57,34 @@ class ChatFileUploader extends React.Component {
         client.deleteFile(file.uploadURL)  
       }
     })
-    
-    this.uppy.on('dashboard:modal-closed', () => {
-      this.props.handleFileUploaderClose()
-    })
+
+    this.handleOpen = this.handleOpen.bind(this)
+    this.handleClose = this.handleClose.bind(this)
   }
   
   componentDidMount() {
-    //this.getUserFileStorageLimit()
+    this.getUserFileStorageLimit()
+  }
+
+  componentWillUnmount () {
+    this.uppy.close()
+  }
+
+  handleOpen () {
+    console.log(this.state.usedSpace, this.state.storageLimit)
+    if (this.state.usedSpace < this.state.storageLimit) {
+      this.setState({ modalOpen: true })  
+    } else {
+      toastr.error(window.t('file.storage_limit_is_exceeded'))
+    }
+  }
+
+  handleClose () {
+    this.setState({
+      modalOpen: false
+    }, () => {
+      if (this.state.uploadedFiles > 0) { window.location.reload() }
+    })
   }
   
   getUserFileStorageLimit() {
@@ -72,34 +96,33 @@ class ChatFileUploader extends React.Component {
     })
   }
   
-  createConversationFile(fileData) {
-    client.createConversationFile(fileData, this.props.conversation.id)
+  createFile(fileData) {
+    client.createFile(fileData)
     .then((response) => {
-      if (response.file_id) {
-        this.setState({ uploadedFiles: this.state.uploadedFiles + 1 })
-        this.props.subscription.perform('create_conversation_message', 
-                                         { message: "", 
-                                           attachments: [response.file_id] })
-      }
+      this.setState({ uploadedFiles: this.state.uploadedFiles + 1 })
     })
   }
 
   render () {
     return (
       <div>
+        <button className="btn btn-sm btn-white d-flex align-items-center mg-r-5" onClick={this.handleOpen} disabled={!this.state.isReady}>
+          <i data-feather="plus"></i> <span className="d-none d-sm-inline mg-l-5">{ window.t("add_files") }</span>
+        </button>
         <DashboardModal
           uppy={this.uppy}
           closeModalOnClickOutside
-          open={this.props.open}
+          open={this.state.modalOpen}
+          onRequestClose={this.handleClose}
           target={document.body}
           proudlyDisplayPoweredByUppy={false}
           showLinkToFileUploadResult={false}
           showRemoveButtonAfterComplete={false}
-          doneButtonHandler={this.props.handleFileUploaderClose}
+          doneButtonHandler={this.handleClose}
         />
       </div>
     );
   }
 }
 
-export default ChatFileUploader
+export default FileUploader
