@@ -1,0 +1,52 @@
+en:
+  altfay: Altfay
+  download: Download
+  created: Created at
+  added: Added
+  _yes: Yes
+  _no: No
+  search: Search...
+  quick_search: Search...
+  view: View
+  apply: Apply
+  reset_filters: Reset
+  filters: Filters
+  week: Week
+  not_authorized: You are not authorized
+  already_have_account: Already have an account?
+  bigbluebutton_exception: Oops, there was an error when starting the meeting!
+  cancel: Cancel
+  read_more: Read more
+  add: Add
+  send: Send
+  import: Import
+  export: Export
+  generate: Generate
+  downloaded_at: Downloaded at
+  date_from: Date from
+  date_to: Date to
+  export_to_excel: Export to Excel
+  wait: Wait...
+  cookies:
+    cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
+    cookie_button: I Agree
+  copy: Copy
+  delete: Delete
+  start: Start
+  start_lesson: Start lesson
+  join_lesson: Join lesson
+  join: Join
+  delivery_error: An error occured during sms delivery. Please contact an administrator!
+  docs: Documentation
+  email: Email
+  email_sent: Email Sent! (Please check your Spam folder if you haven't received it)
+  phone: Phone
+  username: Login
+  enter_your_name: Enter your name!
+  code: Code
+  my_files: My files
+  shared_files: Shared files
+  occupations: Occupations
+  warn_session_reset: We had to block your request because your session has expired. Please try again.
+  support: Support
+  tech_support: Support

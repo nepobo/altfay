@@ -1,0 +1,259 @@
+en:
+  helpers:
+    placeholder:
+      document:
+        title: Title
+        attachment: File
+        access_level: Access level
+        description: Description
+        is_free: Accessible to all subscribers by default
+      video:
+        title: Title
+        file: File
+        access_level: Access level
+        description: Description
+        is_free: Accessible to all subscribers by default
+      time_stamp:
+        title: Title
+        time_from: Starts at 
+        time_to: Ends at  
+      article:
+        title: Title
+        content: Content
+        published: Published
+        teaser: Teaser
+        hero_image: Hero image
+      meeting:
+        name: Name
+        description: Description
+        start_time: Starts at
+        recurring: Schedule
+      group: 
+        name: Name
+        description: Description
+      homework:
+        title: Title
+        description: Description
+        subject_id: Subject
+      submission:
+        comment: Comment
+        description: Description
+        attachments: Attachments
+      password_reset:
+        phone: Phone number
+      folder:
+        name: Name 
+      file:
+        name: Name
+        description: Description
+      subject:
+        title: Title
+      instruction:
+        title: Title
+        body: Body
+        video_uid: Link
+        role_ids: Roles
+      course_entity:
+        title: Title       
+    label:
+      document:
+        title: Title
+        attachment: File
+        access_level: Access level
+        description: Description
+        is_free: Accessible to all subscribers by default
+        document_category_id: Category
+      video:
+        title: Title
+        file: File
+        access_level: Access level
+        description: Description
+        video_category_id: Category
+        is_free: Accessible to all subscribers by default
+      video_category:
+        title: Title
+        parent_id: Parent category
+      document_category:
+        title: Title
+        parent_id: Parent category  
+      time_stamp:
+        title: Title
+        time_from: Starts at (min., sec.)
+        time_to: Ends at (min., sec.)
+      article:
+        title: Title
+        content: Content
+        published: Published
+        teaser: Teaser
+        hero_image: Hero image
+      meeting:
+        name: Name
+        description: Description
+        start_time: Starts at
+        recurring: Schedule
+        user_id: Trainer
+        send_email: Notify participants
+      group: 
+        name: Name
+        description: Description
+      homework:
+        title: Title
+        description: Description
+        subject_id: Subject
+      submission:
+        comment: Comment
+        description: Description
+        attachments: Attachments   
+      conversation:
+        name: Name
+      folder:
+        name: Name
+      file:
+        name: Name
+        description: Description
+      subject:
+        title: Title
+      instruction:
+        title: Title
+        body: Body
+        video_uid: Link
+        role_ids: Roles
+      course_entity:
+        title: Title      
+  activemodel:
+    attributes:
+      registration:
+        accepted_terms: "Privacy Policy"
+        phone: Phone
+        first_name: First name
+        last_name: Last name
+        password: Password
+        password_confirmation: Password confirmation
+        occupation_ids: Occupations
+        username: Login
+  activerecord:
+    attributes:
+      user:
+        accepted_terms: "Privacy Policy"
+        phone: Phone
+        first_name: First name
+        last_name: Last name
+        password: Password
+        password_confirmation: Password confirmation
+        occupation_ids: Occupations
+        phone_verified: Phone number has been verified
+        time_zone: Time zone
+        username: Login
+      personal_page:
+        subdomain: Subdomain
+        user_avatar: Avatar
+        published: Page is published
+        short_description: Short description
+        description: Description
+      document:
+        title: Title
+        attachment: File
+        document_category_id: Category
+      video:
+        title: Title
+        description: Description
+        file: File
+        video_category_id: Category
+      video_category:
+        title: Title
+        parent_id: Parent category
+      document_category:
+        title: Title
+        parent_id: Parent category  
+      article:
+        title: Title
+        content: Content
+        published: Published
+        teaser: Short description
+        hero_image: Hero image
+      meeting:
+        name: Name
+        description: Description
+        start_time: Starts at
+        time_zone: Time zone
+        recurring: Schedule
+        participant_ids: Participants
+      group: 
+        name: Name
+        description: Description
+      homework:
+        title: Title
+        description: Description
+        subject_id: Subject
+      submission:
+        comment: Comment
+        description: Description
+        attachments: Attachments    
+      conversation:
+        name: Name
+      folder:
+        name: Name
+      file:
+        name: Name
+        description: Description
+      instruction:
+        title: Title
+        body: Body
+        video_uid: Link
+        role_ids: Roles
+      course_entity:
+        title: Title
+        course_category_id: Category  
+  date:
+    abbr_day_names:
+    - Sun
+    - Mon
+    - Tue
+    - Wed
+    - Thu
+    - Fri
+    - Sat
+    abbr_month_names:
+    - 
+    - Jan
+    - Feb
+    - Mar
+    - Apr
+    - May
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Oct
+    - Nov
+    - Dec
+    day_names:
+    - Sunday
+    - Monday
+    - Tuesday
+    - Wednesday
+    - Thursday
+    - Friday
+    - Saturday
+    formats:
+      default: "%m-%d-%Y"
+      long: "%B %d, %Y"
+      short: "%b %d"
+    month_names:
+    - 
+    - January
+    - February
+    - March
+    - April
+    - May
+    - June
+    - July
+    - August
+    - September
+    - October
+    - November
+    - December
+    order:
+    - :month
+    - :day
+    - :year      

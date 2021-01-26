@@ -1,0 +1,6 @@
+ru:
+  tutor:
+    courses:
+      create:
+        success: Курс успешно создан 
+        error: Произошли ошибки при создании курса  

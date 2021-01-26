@@ -1,0 +1,8 @@
+ru:
+  tutor:
+    courses:
+      index:
+        all_courses: Мои курсы
+        new_course: Новый курс
+      new:
+        new_course: Новый курс

@@ -18,9 +18,20 @@ class CreateCourseEntities < ActiveRecord::Migration[5.1]
     end
     
     create_table :course_categories do |t|
-      t.string :name, null: false
+      #t.string :name, null: false
       t.integer :position, default: 0
+      t.string :slug, index: true
       t.timestamps
+    end
+    
+    reversible do |dir|
+      dir.up do
+        Course::Category.create_translation_table! name: :string
+      end
+
+      dir.down do
+        Course::Category.drop_translation_table!
+      end
     end  
     
     create_table :course_sections do |t|

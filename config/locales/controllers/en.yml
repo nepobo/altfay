@@ -1,0 +1,7 @@
+en:
+  tutor:
+    courses:
+      create:
+        success: Course has been successfully created
+        error: Unable to create a course 
+  

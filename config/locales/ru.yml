@@ -1,210 +1,6 @@
 # Locale.
 
-ru:
-  helpers:
-    placeholder:
-      document:
-        title: Название
-        attachment: Файл
-        access_level: Уровень доступа
-        description: Описание
-        is_free: Доступно всем подписчикам по умолчанию
-      video:
-        title: Название
-        file: Файл
-        access_level: Уровень доступа
-        description: Описание
-        is_free: Доступно всем подписчикам по умолчанию
-      video_category:
-        title: Название
-      document_category:
-        title: Название  
-      time_stamp:
-        title: Название
-        time_from: Время начала 
-        time_to: Время конец  
-      article:
-        title: Заголовок
-        content: Содержание
-        published: Опубликовано
-        teaser: Краткое описание
-        hero_image: Изображение
-      meeting:
-        name: Название
-        description: Описание
-        start_time: Время начала
-        recurring: Расписание
-      group: 
-        name: Название
-        description: Описание
-      homework:
-        title: Заголовок
-        description: Инструкции
-        subject_id: Предмет
-      submission:
-        comment: Комментарий
-        description: Описание
-        attachments: Вложения     
-      password_reset:
-        phone: Номер телефона
-      conversation:
-        name: Название
-      folder:
-        name: Название 
-      file:
-        name: Имя
-        description: Описание
-      subject:
-        title: Название
-      instruction:
-        title: Заголовок
-        body: Текст
-        video_uid: Ссылка на видео
-        role_ids: Роли  
-    label:
-      document:
-        title: Название
-        attachment: Файл
-        access_level: Уровень доступа
-        description: Описание
-        is_free: Доступно всем подписчикам по умолчанию
-        document_category_id: Категория
-      video:
-        title: Название
-        file: Файл
-        access_level: Уровень доступа
-        description: Описание
-        video_category_id: Категория
-        is_free: Доступно всем подписчикам по умолчанию
-      video_category:
-        title: Название
-        parent_id: Родительская категория
-      document_category:
-        title: Название
-        parent_id: Родительская категория  
-      time_stamp:
-        title: Название
-        time_from: Время начала (минуты, секунды)
-        time_to: Время конец (минуты, секунды)
-      article:
-        title: Заголовок
-        content: Содержание
-        published: Опубликовано
-        teaser: Краткое описание
-        hero_image: Изображение
-      meeting:
-        name: Название
-        description: Описание
-        start_time: Время начала
-        recurring: Расписание
-        user_id: Тренер
-        send_email: Отправлять уведомления о любых изменениях участникам 
-      group: 
-        name: Название
-        description: Описание
-      homework:
-        title: Заголовок
-        description: Инструкции
-        subject_id: Предмет
-      submission:
-        comment: Комментарий
-        description: Описание
-        attachments: Вложения    
-      conversation:
-        name: Название
-      folder:
-        name: Название
-      file:
-        name: Имя
-        description: Описание
-      subject:
-        title: Название
-      instruction:
-        title: Заголовок
-        body: Текст
-        video_uid: Ссылка на видео
-        role_ids: Роли           
-  activemodel:
-    attributes:
-      registration:
-        accepted_terms: "Соглашение на обработку персональных данных"
-        phone: Номер телефона
-        first_name: Имя
-        last_name: Фамилия
-        password: Пароль
-        password_confirmation: Подтверждение пароля
-        occupation_ids: Направления
-        username: Логин
-  activerecord:
-    attributes:
-      user:
-        accepted_terms: "Соглашение на обработку персональных данных."
-        phone: Номер телефона
-        first_name: Имя
-        last_name: Фамилия
-        password: Пароль
-        password_confirmation: Подтверждение пароля
-        occupation_ids: Направления
-        phone_verified: Номер телефона подтверждён
-        time_zone: Часовой пояс
-      personal_page:
-        subdomain: Субдомен
-        user_avatar: Аватар
-        published: Страница опубликована
-        short_description: Краткое описание
-        description: Описание
-      document:
-        title: Название
-        attachment: Файл
-        document_category_id: Категория
-      video:
-        title: Название
-        description: Описание
-        file: Файл
-        video_category_id: Категория
-      video_category:
-        title: Название
-        parent_id: Родительская категория
-      document_category:
-        title: Название
-        parent_id: Родительская категория  
-      article:
-        title: Заголовок
-        content: Содержание
-        published: Опубликовано
-        teaser: Краткое описание
-        hero_image: Изображение
-      meeting:
-        name: Название
-        description: Описание
-        start_time: Время начала
-        time_zone: Часовой пояс
-        recurring: Расписание
-        participant_ids: Участники
-        group_ids: Группы
-      group: 
-        name: Название
-        description: Описание
-      homework:
-        title: Заголовок
-        description: Инструкции
-        subject_id: Предмет
-      submission:
-        comment: Комментарий
-        description: Описание
-        attachments: Вложения     
-      conversation:
-        name: Название
-      folder:
-        name: Название
-      file:
-        name: Имя
-        description: Описание
-      instruction:
-        title: Заголовок
-        body: Текст
-        video_uid: Ссылка на видео
-        role_ids: Роли           
+ru:           
   views:
     pagination:
       first: "&laquo; First"
@@ -216,61 +12,7 @@ ru:
     not_recurring: Разовая конференция
     set_schedule: Задать расписание
     or: Или
-    change_schedule: Изменить расписание      
-  bigbluebutton: BigBlueButton
-  altfay: Altfay
-  download: Скачать
-  created: Дата создания
-  added: Дата добавления
-  _yes: Да
-  _no: Нет
-  search: Поиск...
-  quick_search: быстрый поиск...
-  view: Смотреть
-  apply: Применить
-  reset_filters: Сбросить фильтры
-  filters: Фильтры
-  week: Неделя
-  not_authorized: Вы не авторизованы для выполнения этого действия
-  already_have_account: Уже есть учётная запись?
-  bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
-  cancel: Отмена
-  read_more: Читать
-  add: Добавить
-  send: Отправить
-  import: Импорт
-  export: Экспорт
-  generate: Сформировать
-  downloaded_at: Дата выгрузки
-  date_from: Дата начала периода
-  date_to: Дата окончания периода
-  export_to_excel: Выгрузить в Excel
-  wait: Подождите...
-  sms:
-    wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
-  cookies:
-    cookie_info: "Cookie помогают нам предоставлять наши сервисы. Используя наши сервисы, Вы разрешаете нам использовать файлы cookie."
-    cookie_button: Я согласен
-  copy: Копировать
-  delete: Удалить
-  start: Начать
-  start_lesson: Начать урок
-  join_lesson: Зайти на урок
-  join: Присоединиться
-  delivery_error: При отправке email произошла ошибка. Пожалуйста свяжитесь с администратором!
-  docs: Документация
-  email: Email
-  email_sent: Email отправлен! (Пожалуйста проверьте папку со спамом если Вы не получили письмо)
-  phone: Телефон
-  username: Логин
-  enter_your_name: Введите Ваше имя!
-  code: Код
-  my_files: Мои файлы
-  shared_files: Со мной поделились
-  occupations: Направления
-  warn_session_reset: Ваша сессия истекла. Пожалуйста, попробуйте снова.
-  support: Помощь
-  tech_support: Тех. поддержка
+    change_schedule: Изменить расписание
   errors:
     internal:
       message: О нет! Похоже у нас что-то пошло не так.
@@ -294,12 +36,6 @@ ru:
     messages:
       extension_whitelist_error: Неразрешённый формат файла  
   expired_reset_token: Ссылка для сброса пароля истекла!
-  features:
-    title: Возможности
-    rooms: Индивидуальные комнаты
-    recordings: Управление записью
-    designs: Пользовательские дизайны
-    authentication: Аутентификация пользователя
   footer:
     powered_by: "Работает на %{href}."
   forgot_password:
@@ -361,61 +97,6 @@ ru:
   invalid_credentials: "Не удалось войти из-за некорректных учетных данных. Вы уверены в правильности их ввода?"
   invalid_login_method: Не удалось войти из-за несоответствия аккаунта. Вам необходимо выполнить вход с использованием omniauth.
   invite_message: "Для приглашения на встречу отправьте следующую ссылку:"
-  javascript:
-    edit: Изменить
-    delete: Удалить
-    search: Поиск
-    add_files: Добавить файлы
-    add: Добавить
-    cancel: Отмена
-    session:
-      expired: Ваша сессия истекла
-      page_will_be_reloaded: Текущая страница будет перезагружена
-    room:
-      mailer:
-        subject: 'has invited you to view a recording.'
-        body: 'To view the recording, follow the link below:'
-        autogenerated: 'This e-mail is auto-generated by BigBlueButton.'
-        footer: 'BigBlueButton is an open source web conferencing system. For more information on BigBlueButton, see https://bigbluebutton.org/.'
-    document:
-      error:
-        file_size_is_too_large: Недопустимый размер файла. Максимальный размер 
-        upload_error: Ошибка при загрузке файла
-        do_you_want_to_continue: Вы хотите продолжить?
-    notification:
-      notifications: Уведомления
-      view_all_notifications: Смотреть все уведомления
-      no_notification: Нет новых уведомлений    
-    message:
-      messages: Сообщения
-      no_messages: Нет новых сообщений
-      view_all_messages: Смотреть все сообщения 
-    group_content:
-      error:
-        select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить 
-    chat:
-      conversation:
-        participants_list: Список участников
-        add_participants: Добавить участников
-        destroy_confirm_text: Вы действительно хотите удалить беседу?
-        write_message: Написать сообщение
-        groups_list: Cписок групп
-        add_file: Отправить файл
-        send: Отправить
-        write_message: Сообщение
-        attachment_deleted: Вложение удалено
-        choose_files: Выберите файлы  
-        choose_existing_files: Выбрать существующие
-        upload_new_files: Загрузить файлы
-        add_to_favorites: Добавить в избранные
-        remove_from_favorites: Удалить из избранных
-        user_details: Информация о собеседнике
-    file:
-      storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
-      add_files: Добавить файлы
-    submission:
-      new: Добавить решение
-      add_files: Добавить файлы
   landing:
     about: "%{href} это простой внешний интерфейс для Вашего сервера вебконференций с открытым кодом BigBlueButton. Вы можете создавать собственные комнаты для встреч или присоединяться к комнатам созданным другими пользователями используя короткую и удобную ссылку."
     welcome: Добро пожаловать в Altfay
@@ -451,49 +132,7 @@ ru:
     add_tutor: Добавить учителя
     add_pupil: Добавить ученика
     new_lesson: Новый урок
-    lesson_recordings: Записи уроков
-  mailer:
-    user:
-      password_reset:
-        title: Сброс пароля
-        welcome: Кажется Вы забыли пароль для %{altfay}
-        message: Если это действительно так, перейдите по ссылке ниже чтобы сбросить пароль.
-        reset_link: Сбросить пароль
-        expire: Ссылка действительна в течение 2х часов.
-        ignore: Вы можете проигнорировать данное сообщение, если не запрашивали смену пароля.
-      verify_email:
-        welcome: Добро пожаловать в %{altfay}, %{name}!
-        success: Вы успешно зарегистрировали вашу учётную запись на %{altfay}. Ваш логин для входа в систему - %{phone}.
-        verify: Чтобы подтвердить вашу учётную запись, нажмите на ссылку ниже.
-        verify_text: 'Чтобы подтвердить вашу учётную запись, перейдите по ссылке: %{url}'
-        verify_link: Подтвердить учётную запись
-        thanks: Благодарим за регистрацию на altfay.com!
-      welcome_tutor:
-        title: Заявка на роль тренера одобрена
-        text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.   
-    company:
-      new_subsciprion_email:
-        subject: Новая подписка на %{company_name}
-        title: Новый пользователь подписался на вашу компанию
-    meeting:
-      name: Название
-      tutor: Тренер
-      time: Дата конференции
-      link: Ссылка
-      schedule: Расписание
-      new_meeting_email:
-        subject: Тренер из Вашей подписки запланировал новую конференцию
-        tutor_subject: Администратор запланировал для Вас новую конференцию
-      meeting_updated_email:
-        subject: Время конференции `%{name}` было изменено 
-      meeting_canceled_email:
-        subject:  Конференция `%{name}` была отменена
-      meeting_restricted_email: 
-        subject: Доступ к конференции `%{name}` был ограничен
-        title: Тренер ограничил доступ к конференции `%{name}` для Вашего аккаунта
-        sub_title: Если вы считаете что это сделано ошибочно, свяжитесь с организатором конференции
-    footer:
-      title_html: Это письмо сформировано автоматически службой поддержки online площадки %{url}, отвечать на него не нужно. 
+    lesson_recordings: Записи уроков 
   max_concurrent: Достигнуто максимально возможное количество одновременный сессий!
   modal:
     create_room:
@@ -820,21 +459,7 @@ ru:
       update_error: При изменении метки проиошла ошибка
       destroy_success: Метка успешно удалена
       destroy_error: При удалении метки произошла ошибка
-      destroy_confirm_text: Вы действительно хотите удалить метку?      
-  video_category:
-    video_categories: Категории
-    add_new_category: Добавить категорию
-    edit_category: Редактировать категорию
-    new_category: Новая категория
-    select_parent_category: Укажите родительскую категорию
-    create_success: Категория успешно добавлена
-    create_error: Возникли ошибки при добавлении категории
-    update_success: Категория успешно изменена
-    update_error: Категория не может быть изменена
-    destroy_success: Категория успешно удалена
-    destroy_error: Возникли ошибки при удалении категории
-    destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
-    all_categories: Все категории
+      destroy_confirm_text: Вы действительно хотите удалить метку?
   file:
     zero: нет файлов
     one: "%{count} файл"
@@ -897,27 +522,6 @@ ru:
     not_shared: Произошла проблема при раздаче папки
     chat_files: Файлы чата
     homework_files: Домашние задания
-  document_category:
-    document_categories: Категории
-    add_new_category: Добавить категорию
-    edit_category: Редактировать категорию
-    new_category: Новая категория
-    select_parent_category: Укажите родительскую категорию
-    create_success: Категория успешно добавлена
-    create_error: Возникли ошибки при добавлении категории
-    update_success: Категория успешно изменена
-    update_error: Категория не может быть изменена
-    destroy_success: Категория успешно удалена
-    destroy_error: Возникли ошибки при удалении категории
-    destroy_confirm_text: Вы действительно хотите удалить категорию и все подкатегории?
-    all_categories: Все категории
-    there_are_no_categories: Категории не найдены. Добавьте первую
-  subcategory: 
-    zero: нет подкатегорий
-    one: 1 подкатегория
-    few: "%{count} подкатегории"
-    many: "%{count} подкатегории"
-    other: "%{count} подкатегории"
   homework:
     zero: заданий
     one: "%{count} задание"
@@ -1353,6 +957,11 @@ ru:
     dashboard_welcome:
       welcome: Добро пожаловать в AltFay
       call_to_action: ""
+    globalize:
+      language:
+        ru: Русский
+        en: Английский
+        views: ''
   schedule:
     schedule: Расписание
     tip: Для добавления расписания нажмите на ячейку с соответствующим временем начала занятия.  
@@ -1367,115 +976,3 @@ ru:
     register_as_title: Создать профиль как
     event_creator: Организатор мероприятия
     event_attendee: Участник мероприятия
-  frontend:
-    categories: Категории
-    header:
-      login: Войти
-      registration: Регистрация
-      hi: Привет, %{name}
-      edit_personal_page: Редактировать страницу
-    footer:
-      about: О нас
-      twitter: Twitter
-      contact_us: Контакты
-      address: Адрес
-      phone: Телефон
-      email: Email
-      subscribe: Подписаться
-      join: Подписаться
-      contacts: Контакты
-    main_page_title: Главная
-    contact:
-      send_email: Отправить сообщение
-      company_details: О компании
-    slider:
-      interactive:  Интерактивная
-      online: Онлайн
-      platform: Платформа
-      online_conferences: Онлайн конференции
-      video_courses: Видео курсы
-      eLearning: ИНТЕРАКТИВНОЕ ОБУЧЕНИЕ
-      systematic_approach: Системный подход 
-      to_the_learning_process: к процессу обучения
-      crm_system: Встроенная crm система
-      cloud_content_storage: Облачное хранилище для видео и документов
-      awesome_conference_system: Удобная система для онлайн конференций
-      available_on_any_device: Доступно на любом устройстве
-    company:
-      make_an_appointment: Записаться на первичный прием
-      unable_to_make_an_appointment: Невозможно записаться попробуйте позже
-      you_successfully_made_an_appointment: Вы успешно записались на прием
-      administrator_will_call_you_soon: Администратор свяжется с вами в ближайшее время.
-    personal_page:
-      menu:
-        information: Информация
-        schedule: Расписание
-        documents: Документы
-        articles: Статьи
-        contact: Контакты
-        videos: Видео
-      subscription_slogan: Хотите заниматься с тренером?
-      subscribe_button: Подписаться
-      no_articles: У данного тренера ещё нет статей
-      no_documents: К сожалению, доступных документов не найдено
-      no_videos: К сожалению, доступных видео файлов не найдено
-      occupations_title: Специалист в области
-      register_and_subscribe: Зарегистрироваться и подписаться
-      register: Зарегистрироваться
-      subscription:
-        warning_modal_title: Вы не авторизованы
-        warning_modal_text: Войдите или зарегистрируйтесь, чтобы подписаться на тренера
-        success_modal_title: Вы успешно подписались на тренера
-  date:
-    abbr_day_names:
-    - Вс
-    - Пн
-    - Вт
-    - Ср
-    - Чт
-    - Пт
-    - Сб
-    abbr_month_names:
-    - 
-    - янв.
-    - февр.
-    - марта
-    - апр.
-    - мая
-    - июня
-    - июля
-    - авг.
-    - сент.
-    - окт.
-    - нояб.
-    - дек.
-    day_names:
-    - воскресенье
-    - понедельник
-    - вторник
-    - среда
-    - четверг
-    - пятница
-    - суббота
-    formats:
-      default: "%d.%m.%Y"
-      long: "%-d %B %Y"
-      short: "%-d %b"
-    month_names:
-    - 
-    - январь
-    - февраль
-    - март
-    - апрель
-    - май
-    - июнь
-    - июль
-    - август
-    - сентябрь
-    - октябрь
-    - ноябрь
-    - декабрь
-    order:
-    - :day
-    - :month
-    - :year

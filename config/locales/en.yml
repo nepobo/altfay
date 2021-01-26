@@ -1,208 +1,6 @@
 # Locale.
 
 en:
-  helpers:
-    placeholder:
-      document:
-        title: Title
-        attachment: File
-        access_level: Access level
-        description: Description
-        is_free: Accessible to all subscribers by default
-      video:
-        title: Title
-        file: File
-        access_level: Access level
-        description: Description
-        is_free: Accessible to all subscribers by default
-      video_category:
-        title: Title
-      document_category:
-        title: Title  
-      time_stamp:
-        title: Title
-        time_from: Starts at 
-        time_to: Ends at  
-      article:
-        title: Title
-        content: Content
-        published: Published
-        teaser: Teaser
-        hero_image: Hero image
-      meeting:
-        name: Name
-        description: Description
-        start_time: Starts at
-        recurring: Schedule
-      group: 
-        name: Name
-        description: Description
-      homework:
-        title: Title
-        description: Description
-        subject_id: Subject
-      submission:
-        comment: Comment
-        description: Description
-        attachments: Attachments
-      password_reset:
-        phone: Phone number
-      folder:
-        name: Name 
-      file:
-        name: Name
-        description: Description
-      subject:
-        title: Title
-      instruction:
-        title: Title
-        body: Body
-        video_uid: Link
-        role_ids: Roles     
-    label:
-      document:
-        title: Title
-        attachment: File
-        access_level: Access level
-        description: Description
-        is_free: Accessible to all subscribers by default
-        document_category_id: Category
-      video:
-        title: Title
-        file: File
-        access_level: Access level
-        description: Description
-        video_category_id: Category
-        is_free: Accessible to all subscribers by default
-      video_category:
-        title: Title
-        parent_id: Parent category
-      document_category:
-        title: Title
-        parent_id: Parent category  
-      time_stamp:
-        title: Title
-        time_from: Starts at (min., sec.)
-        time_to: Ends at (min., sec.)
-      article:
-        title: Title
-        content: Content
-        published: Published
-        teaser: Teaser
-        hero_image: Hero image
-      meeting:
-        name: Name
-        description: Description
-        start_time: Starts at
-        recurring: Schedule
-        user_id: Trainer
-        send_email: Notify participants
-      group: 
-        name: Name
-        description: Description
-      homework:
-        title: Title
-        description: Description
-        subject_id: Subject
-      submission:
-        comment: Comment
-        description: Description
-        attachments: Attachments   
-      conversation:
-        name: Name
-      folder:
-        name: Name
-      file:
-        name: Name
-        description: Description
-      subject:
-        title: Title
-      instruction:
-        title: Title
-        body: Body
-        video_uid: Link
-        role_ids: Roles      
-  activemodel:
-    attributes:
-      registration:
-        accepted_terms: "Privacy Policy"
-        phone: Phone
-        first_name: First name
-        last_name: Last name
-        password: Password
-        password_confirmation: Password confirmation
-        occupation_ids: Occupations
-        username: Login
-  activerecord:
-    attributes:
-      user:
-        accepted_terms: "Privacy Policy"
-        phone: Phone
-        first_name: First name
-        last_name: Last name
-        password: Password
-        password_confirmation: Password confirmation
-        occupation_ids: Occupations
-        phone_verified: Phone number has been verified
-        time_zone: Time zone
-        username: Login
-      personal_page:
-        subdomain: Subdomain
-        user_avatar: Avatar
-        published: Page is published
-        short_description: Short description
-        description: Description
-      document:
-        title: Title
-        attachment: File
-        document_category_id: Category
-      video:
-        title: Title
-        description: Description
-        file: File
-        video_category_id: Category
-      video_category:
-        title: Title
-        parent_id: Parent category
-      document_category:
-        title: Title
-        parent_id: Parent category  
-      article:
-        title: Title
-        content: Content
-        published: Published
-        teaser: Short description
-        hero_image: Hero image
-      meeting:
-        name: Name
-        description: Description
-        start_time: Starts at
-        time_zone: Time zone
-        recurring: Schedule
-        participant_ids: Participants
-      group: 
-        name: Name
-        description: Description
-      homework:
-        title: Title
-        description: Description
-        subject_id: Subject
-      submission:
-        comment: Comment
-        description: Description
-        attachments: Attachments    
-      conversation:
-        name: Name
-      folder:
-        name: Name
-      file:
-        name: Name
-        description: Description
-      instruction:
-        title: Title
-        body: Body
-        video_uid: Link
-        role_ids: Roles      
   views:
     pagination:
       first: "&laquo; First"
@@ -214,59 +12,7 @@ en:
     not_recurring: Not recurring
     set_schedule: Set schedule
     or: Or
-    change_schedule: Change schedule        
-  bigbluebutton: BigBlueButton
-  altfay: Altfay
-  download: Download
-  created: Created at
-  added: Added
-  _yes: Yes
-  _no: No
-  search: Search...
-  quick_search: Search...
-  view: View
-  apply: Apply
-  reset_filters: Reset
-  filters: Filters
-  week: Week
-  not_authorized: You are not authorized
-  already_have_account: Already have an account?
-  bigbluebutton_exception: Oops, there was an error when starting the meeting!
-  cancel: Cancel
-  read_more: Read more
-  add: Add
-  send: Send
-  import: Import
-  export: Export
-  generate: Generate
-  downloaded_at: Downloaded at
-  date_from: Date from
-  date_to: Date to
-  export_to_excel: Export to Excel
-  wait: Wait...
-  cookies:
-    cookie_info: Cookies help us deliver our services. By using our services, you agree to our use of cookies.
-    cookie_button: I Agree
-  copy: Copy
-  delete: Delete
-  start: Start
-  start_lesson: Start lesson
-  join_lesson: Join lesson
-  join: Join
-  delivery_error: An error occured during sms delivery. Please contact an administrator!
-  docs: Documentation
-  email: Email
-  email_sent: Email Sent! (Please check your Spam folder if you haven't received it)
-  phone: Phone
-  username: Login
-  enter_your_name: Enter your name!
-  code: Code
-  my_files: My files
-  shared_files: Shared files
-  occupations: Occupations
-  warn_session_reset: We had to block your request because your session has expired. Please try again.
-  support: Support
-  tech_support: Support
+    change_schedule: Change schedule
   errors:
     internal:
       message: Oh no! Looks like something went wrong on our end.
@@ -289,12 +35,6 @@ en:
     validation:
       incorrect_phone_format: Phone format is incorrect, you can use 0-9,+,-,() symbols only without spaces  
   expired_reset_token: Password reset link has expired!
-  features:
-    title: Features
-    rooms: Personalized Rooms
-    recordings: Recording Management
-    designs: Custom Designs
-    authentication: User Authentication
   footer:
     powered_by: Powered by %{href}.
   forgot_password:
@@ -355,61 +95,6 @@ en:
   invalid_credentials: Login failed due to invalid credentials. Are you sure you entered them correctly?
   invalid_login_method: Login failed due to account mismatch. You need to log in with omniauth.
   invite_message: "To invite someone to the meeting, send them this link:"
-  javascript:
-    edit: Edit
-    delete: Delete
-    search: Search
-    add_files: Upload Files
-    add: Add
-    cancel: Cancel
-    session:
-      expired: Your session is expired
-      page_will_be_reloaded: This page will be reloaded 
-    room:
-      mailer:
-        subject: 'has invited you to view a recording.'
-        body: 'To view the recording, follow the link below:'
-        autogenerated: 'This e-mail is auto-generated by BigBlueButton.'
-        footer: 'BigBlueButton is an open source web conferencing system. For more information on BigBlueButton, see https://bigbluebutton.org/.'
-    document:
-      error:
-        file_size_is_too_large: File size is too big. Max allowed size is 
-        upload_error: Unable to upload the file 
-        do_you_want_to_continue: Do you want to continue?
-    notification:
-      notifications: Notifications
-      view_all_notifications: View all notifications
-      no_notification: There are no notifications
-    message:
-      messages: Messages
-      no_messages: There are no unread messages
-      view_all_messages: View all messages      
-    group_content:
-      error:
-        select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete
-    chat:
-      conversation:
-        participants_list: Participants list
-        add_participants: Add participants
-        destroy_confirm_text: Are you sure you want to delete the conversation?
-        write_message: Write message 
-        groups_list: Groups list
-        add_file: Add File
-        send: Send
-        write_message: Write message
-        attachment_deleted: attachment is deleted
-        choose_files: Choose files 
-        choose_existing_files: Choose existing files
-        upload_new_files: Upload new files
-        add_to_favorites: Add to favorites
-        remove_from_favorites: Remove from favorites
-        user_details: User details
-    file:
-      storage_limit_is_exceeded: You don't have free space in your files storage
-      add_files: Add files
-    submission:
-      new: Add submission
-      add_files: Add files 
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
     welcome: Welcome to Altfay.
@@ -446,49 +131,7 @@ en:
     add_tutor: Add tutor
     add_pupil: Add pupil
     new_lesson: New lesson
-    lesson_recordings: Lesson recordings
-  mailer:
-    user:
-      password_reset:
-        title: 'Password reset'
-        welcome: It seems like you forgot your password for %{altfay}
-        message: 'If this is true, please click the link below to reset your password:'
-        reset_link: Reset Password
-        expire: This link will expire in two hours.
-        ignore: You can safely ignore this email if you did not request a password reset.
-      verify_email:
-        welcome: Welcome to %{altfay}, %{name}!
-        success: You have successfully registered your %{altfay} account. Your username is %{phone}.
-        verify: To verify your account, just click the button below.
-        verify_text: 'To verify your account, just follow this link: %{url}'
-        verify_link: Verify Account
-        thanks: Thanks for joining and have a great day!
-      welcome_tutor:
-        title: Your tutor role application is accepted
-        text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.  
-    company:
-      new_subsciprion_email:
-        subject: New subscription for %{company_name}
-        title: New user has subscribed on your company
-    meeting:
-      name: Name
-      tutor: Trainer
-      time: Meeting time
-      link: Link
-      schedule: Schedule
-      new_meeting_email:
-        subject: New meeting has been scheduled
-        tutor_subject: Company admin has scheduled a new meeting
-      meeting_updated_email:
-        subject: Meeting `%{name}` time has been changed 
-      meeting_canceled_email:
-        subject:  Meeting `%{name}` has been canceled
-      meeting_restricted_email: 
-        subject: Access to meeting `%{name}` has been restricted
-        title: Trainer has restricted your access to meeting `%{name}`
-        sub_title: If you think it has been done by mistake please contact with the meeting admin
-    footer:
-      title_html: This email was generated automatically by %{url} support system, please don't reply on it.     
+    lesson_recordings: Lesson recordings     
   max_concurrent: The maximum number of concurrent sessions allowed has been reached!
   modal:
     create_room:
@@ -814,21 +457,7 @@ en:
       update_error: Unable to update time stamp
       destroy_success: Time stamp has been successfully deleted
       destroy_error: Unable to delete time stamp
-      destroy_confirm_text: Are you sure?      
-  video_category:
-    video_categories: Video categories
-    add_new_category: Add new category
-    edit_category: Edit category
-    new_category: New category
-    select_parent_category: Select parent category
-    create_success: Category has been successfully created
-    create_error: Unable to create category
-    update_success: Category has been successfully updated
-    update_error: Unable to update category
-    destroy_success: Category has been successfully deleted
-    destroy_error: Unable to delete category
-    destroy_confirm_text: Are you sure?
-    all_categories: All categories
+      destroy_confirm_text: Are you sure?
   file:
     zero: no files
     one: "%{count} files"
@@ -890,27 +519,6 @@ en:
     not_shared: Unable to share the folder
     chat_files: Chat files
     homeworks_files: Homework files
-  document_category:
-    document_categories: Document categories
-    add_new_category: Add new category
-    edit_category: Edit category
-    new_category: New category
-    select_parent_category: Select parent category
-    create_success: Category has been successfully created
-    create_error: Unable to create category
-    update_success: Category has been successfully updated
-    update_error: Unable to update category
-    destroy_success: Category has been successfully deleted
-    destroy_error: Unable to delete category
-    destroy_confirm_text: Are you sure?
-    all_categories: All categories
-    there_are_no_categories: There no categories
-  subcategory: 
-    zero: no subcategories
-    one: 1 subcategory
-    few: "%{count} subcategories"
-    many: "%{count} subcategories"
-    other: "%{count} subcategories"
   homework:
     zero: "%{count} homeworks"
     one: "%{count} homework"
@@ -1350,7 +958,9 @@ en:
       call_to_action: ""
     globalize:
       language:
-        ru: Russian      
+        ru: Russian
+        en: English
+        views: ''      
   schedule:
     schedule: Schedule
     tip: Specify hours accessible for records
@@ -1360,116 +970,4 @@ en:
     destroy:
       error_message: Unable to remove the lesson
     update_lesson_duration:
-      error_message: Unable to update lesson duration
-  frontend:
-    trainers: Trainers
-    categories: Categories
-    header:
-      login: Login
-      registration: Sign Up
-      hi: Hi, %{name}
-      edit_personal_page: Edit page
-    footer:
-      about: About
-      twitter: Twitter
-      contact_us: Contact Us
-      address: Address
-      phone: Phone
-      email: Email
-      subscribe: Subscribe
-      join: Join
-      contacts: Contact Us
-    main_page_title: Home
-    contact:
-      send_email: Send Us an Email
-      company_details: Company details
-    slider:
-      interactive: Interactive
-      online: Online
-      platform: Platform
-      online_conferences: Online conferences
-      video_courses: Video courses
-      eLearning: eLEARNING
-      systematic_approach: Systematic approach 
-      to_the_learning_process: to the learning process
-      crm_system: Built-in crm system
-      cloud_content_storage: Learning content storage
-      awesome_conference_system: Awesome conference system
-      available_on_any_device: Available on any device
-    company:
-      make_an_appointment: Make an appointment
-      unable_to_make_an_appointment: Unable to make an appointment
-      you_successfully_made_an_appointment: You successfully made an appointment
-      administrator_will_call_you_soon: We will call you soon
-    personal_page:
-      menu:
-        information: Information
-        schedule: Schedule
-        documents: Documents
-        articles: Articles
-        contact: Contact
-      subscription_slogan: Do you want to start working with trainer?
-      subscribe_button: Subscribe
-      no_articles: There are no published articles
-      no_documents: There are no documents
-      no_videos: There no videos
-      occupations_title: Occupation
-      register_and_subscribe: Register and subscribe
-      register: Register
-      subscription:
-        warning_modal_title: You are no authorized
-        warning_modal_text: Login or sign up to subscribe to trainer
-        success_modal_title: You have successfully subscribed to trainer
-  date:
-    abbr_day_names:
-    - Sun
-    - Mon
-    - Tue
-    - Wed
-    - Thu
-    - Fri
-    - Sat
-    abbr_month_names:
-    - 
-    - Jan
-    - Feb
-    - Mar
-    - Apr
-    - May
-    - Jun
-    - Jul
-    - Aug
-    - Sep
-    - Oct
-    - Nov
-    - Dec
-    day_names:
-    - Sunday
-    - Monday
-    - Tuesday
-    - Wednesday
-    - Thursday
-    - Friday
-    - Saturday
-    formats:
-      default: "%m-%d-%Y"
-      long: "%B %d, %Y"
-      short: "%b %d"
-    month_names:
-    - 
-    - January
-    - February
-    - March
-    - April
-    - May
-    - June
-    - July
-    - August
-    - September
-    - October
-    - November
-    - December
-    order:
-    - :month
-    - :day
-    - :year     
+      error_message: Unable to update lesson duration     

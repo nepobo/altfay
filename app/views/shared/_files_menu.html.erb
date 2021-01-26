@@ -7,6 +7,12 @@
       <i data-feather="folder"></i> <span><%= t '.my_files' %></span>
     <% end %>
     
+    <%= active_link_to tutor_courses_path, 
+        class: "nav-link" do 
+    %>
+      <i data-feather="package"></i> <span><%= t '.courses' %></span>
+    <% end %>
+    
     <%= active_link_to tutor_recordings_path, class: "nav-link" do %>
       <i data-feather="video"></i> <span><%= t '.recordings' %></span>
     <% end %>

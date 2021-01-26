@@ -1,0 +1,43 @@
+en:
+  mailer:
+    user:
+      password_reset:
+        title: 'Password reset'
+        welcome: It seems like you forgot your password for %{altfay}
+        message: 'If this is true, please click the link below to reset your password:'
+        reset_link: Reset Password
+        expire: This link will expire in two hours.
+        ignore: You can safely ignore this email if you did not request a password reset.
+      verify_email:
+        welcome: Welcome to %{altfay}, %{name}!
+        success: You have successfully registered your %{altfay} account. Your username is %{phone}.
+        verify: To verify your account, just click the button below.
+        verify_text: 'To verify your account, just follow this link: %{url}'
+        verify_link: Verify Account
+        thanks: Thanks for joining and have a great day!
+      welcome_tutor:
+        title: Your tutor role application is accepted
+        text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.  
+    company:
+      new_subsciprion_email:
+        subject: New subscription for %{company_name}
+        title: New user has subscribed on your company
+    meeting:
+      name: Name
+      tutor: Trainer
+      time: Meeting time
+      link: Link
+      schedule: Schedule
+      new_meeting_email:
+        subject: New meeting has been scheduled
+        tutor_subject: Company admin has scheduled a new meeting
+      meeting_updated_email:
+        subject: Meeting `%{name}` time has been changed 
+      meeting_canceled_email:
+        subject:  Meeting `%{name}` has been canceled
+      meeting_restricted_email: 
+        subject: Access to meeting `%{name}` has been restricted
+        title: Trainer has restricted your access to meeting `%{name}`
+        sub_title: If you think it has been done by mistake please contact with the meeting admin
+    footer:
+      title_html: This email was generated automatically by %{url} support system, please don't reply on it.

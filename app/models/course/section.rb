@@ -1,5 +1,5 @@
 module Course
-  class Section
+  class Section < ApplicationRecord
     belongs_to :course, class_name: 'Course::Entity',
                         foreign_key: :course_id 
     

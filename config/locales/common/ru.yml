@@ -1,0 +1,55 @@
+ru:
+  altfay: Altfay
+  download: Скачать
+  created: Дата создания
+  added: Дата добавления
+  _yes: Да
+  _no: Нет
+  search: Поиск...
+  quick_search: быстрый поиск...
+  view: Смотреть
+  apply: Применить
+  reset_filters: Сбросить фильтры
+  filters: Фильтры
+  week: Неделя
+  not_authorized: Вы не авторизованы для выполнения этого действия
+  already_have_account: Уже есть учётная запись?
+  bigbluebutton_exception: "Упс, при запуске мероприятия произошла ошибка!"
+  cancel: Отмена
+  read_more: Читать
+  add: Добавить
+  send: Отправить
+  import: Импорт
+  export: Экспорт
+  generate: Сформировать
+  downloaded_at: Дата выгрузки
+  date_from: Дата начала периода
+  date_to: Дата окончания периода
+  export_to_excel: Выгрузить в Excel
+  wait: Подождите...
+  sms:
+    wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
+  cookies:
+    cookie_info: "Cookie помогают нам предоставлять наши сервисы. Используя наши сервисы, Вы разрешаете нам использовать файлы cookie."
+    cookie_button: Я согласен
+  copy: Копировать
+  delete: Удалить
+  start: Начать
+  start_lesson: Начать урок
+  join_lesson: Зайти на урок
+  join: Присоединиться
+  delivery_error: При отправке email произошла ошибка. Пожалуйста свяжитесь с администратором!
+  docs: Документация
+  email: Email
+  email_sent: Email отправлен! (Пожалуйста проверьте папку со спамом если Вы не получили письмо)
+  phone: Телефон
+  username: Логин
+  enter_your_name: Введите Ваше имя!
+  code: Код
+  my_files: Мои файлы
+  shared_files: Со мной поделились
+  occupations: Направления
+  warn_session_reset: Ваша сессия истекла. Пожалуйста, попробуйте снова.
+  support: Помощь
+  tech_support: Тех. поддержка
+  

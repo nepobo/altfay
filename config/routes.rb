@@ -234,9 +234,9 @@ Rails.application.routes.draw do
       
       resources :events, only: :index
       
-      resources :courses do
-        
-      end  
+      resources :courses
+      get '/courses/:id/curriculum', to: 'courses#show', as: :course_curriculum
+      get '/courses/:id/price', to: 'courses#show', as: :course_price
     end      
     
     scope module: 'users' do

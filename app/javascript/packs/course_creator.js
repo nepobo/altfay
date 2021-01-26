@@ -6,7 +6,7 @@ import { BrowserRouter as Router, Route } from 'react-router-dom'
 document.addEventListener('DOMContentLoaded', () => {
   ReactDOM.render(
     <Router>
-      <Route path="/ru/tutor/courses" component={CourseCreator} />
+      <Route path="/:locale/tutor/courses/:courseId" component={CourseCreator} />
     </Router>,
     document.getElementById('courseCreator'),
   )

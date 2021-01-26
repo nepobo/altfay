@@ -1,18 +1,30 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import CourseCreatorNav from './CourseCreatorNav'
   
-const Curriculum = (props) => {
-  return (
-      <div className="row">
-        <div className="col-12 text-center ">
-          Curriculum
-          <br/>
-          <Link to="/ru/tutor/courses">basic</Link>
-          <br/>
-          <Link to="/ru/tutor/courses/price">price</Link>
+class Curriculum extends React.Component {
+  
+  render() {
+    const { locale, courseId } = this.props.match.params
+    
+    return (
+        <div className="row">
+          <div className="col-md-12">
+            <div className="card">
+              <div className="card-header">
+                <CourseCreatorNav 
+                  courseId={courseId} 
+                  currentForm={'curriculum'}
+                  locale={locale}
+                />
+              </div>
+              <div className="card-body">
+                Curriculum
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-  )
+    )
+  }
 }
  
 export default Curriculum

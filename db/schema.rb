@@ -171,10 +171,21 @@ ActiveRecord::Schema.define(version: 20210125081647) do
   end
 
   create_table "course_categories", force: :cascade do |t|
-    t.string "name", null: false
     t.integer "position", default: 0
+    t.string "slug"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_course_categories_on_slug"
+  end
+
+  create_table "course_category_translations", force: :cascade do |t|
+    t.integer "course_category_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "name"
+    t.index ["course_category_id"], name: "index_course_category_translations_on_course_category_id"
+    t.index ["locale"], name: "index_course_category_translations_on_locale"
   end
 
   create_table "course_entities", force: :cascade do |t|

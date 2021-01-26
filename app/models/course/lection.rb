@@ -1,5 +1,5 @@
 module Course
-  class Lection
+  class Lection < ApplicationRecord
     belongs_to :section, class_name: 'Course::Section',
                          foreign_key: :course_section_id 
     belongs_to :content, polymorphic: true                     
