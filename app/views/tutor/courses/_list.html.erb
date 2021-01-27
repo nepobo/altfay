@@ -1,3 +1,4 @@
 <% courses.each do |course| %>
-  <%= course.title %>
+  <%= link_to course.title, tutor_course_path(course) %>
+  <br>
 <% end %>

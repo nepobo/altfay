@@ -101,9 +101,25 @@ class Client {
   createHomeworkSubmissionAttachment(fileData, submissionId) {
     return this.callApi('/api/v1/homework_submissions/' + submissionId + '/add_attachment.json', {}, 'POST', {file: fileData})
       .catch((error) => {
-        client.handleApiError(error);
-        return {};
+        client.handleApiError(error)
+        return {}
       });        
+  }
+  
+  getCourse(courseId) {
+    return this.callApi("/api/v1/courses/" + courseId)
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      })            
+  }
+  
+  updateCourse(courseId, data) {
+    return this.callApi('/api/v1/courses/' + courseId + '.json', {}, 'PUT', {course: data})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
   }
   
   callApi(url, headers = {}, method = 'get', body = null) {

@@ -18,5 +18,9 @@
 <% end %>
 
 <% content_for :content_body do %>
-  <div id="courseCreator"></div>
+  <div 
+    id="courseCreator" 
+    data-course="<%= ApplicationController.render(partial: 'api/v1/courses/course', locals: {course: @course}) %>"
+    data-categories="<%= ApplicationController.render(partial: 'api/v1/course_categories/categories', locals: {categories: Course::Category.ordered}) %>"
+  ></div>
 <% end %>

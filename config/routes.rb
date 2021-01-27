@@ -403,9 +403,11 @@ Rails.application.routes.draw do
          end 
        end
        
-       resources :settings do
+       resources :settings, only: :index do
          get :get_storage_limit, on: :collection
        end 
+       
+       resources :courses
      end
   end
         
