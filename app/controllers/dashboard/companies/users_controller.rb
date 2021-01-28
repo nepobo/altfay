@@ -22,7 +22,11 @@ class Dashboard::Companies::UsersController < DashboardController
     @groups = @company.groups.ordered
 	  if @registration.register
       flash[:success] = I18n.t("user.create_success")
-      location = dashboard_company_contact_path(@company, @registration.user) 
+      location = if @registration.user.tutor? 
+        dashboard_company_contact_path(@company, @registration.user) 
+      else
+        pupils_dashboard_company_contacts_path(@company, pupil_id: @registration.user)
+      end    
     else
       flash.now[:alert] = I18n.t("user.create_error")
       location = dashboard_company_contacts_path(@company) 

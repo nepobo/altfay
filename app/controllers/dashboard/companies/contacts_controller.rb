@@ -20,7 +20,11 @@ class Dashboard::Companies::ContactsController < DashboardController
   def pupils
     pupils = @company.pupils.includes(:company, :page).ordered
     pupils = pupils.search_by_full_name(params[:search]) if params[:search]
-    @contact = pupils.first  
+    @contact = if params[:pupil_id].present? 
+      pupils.find_by_uid params[:pupil_id]
+    else  
+      pupils.first  
+    end
     @grouped_contacts = pupils.group_by { |c| c.full_name.first } 
   end    
   

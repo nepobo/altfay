@@ -26,7 +26,6 @@ class SchoolRegistration
     return false if invalid?
     ActiveRecord::Base.transaction do
       create_user
-      set_time_zone
       create_default_meeting
       add_user_to_company
       assign_user_role
@@ -54,23 +53,17 @@ class SchoolRegistration
 		hash[:first_name] = first_name.strip
 		hash[:last_name] = last_name.strip
     hash[:username] = generate_username #username.strip
-    hash[:accepted_terms] = accepted_terms
+    hash[:accepted_terms] = true #accepted_terms
     hash[:language] = language
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     hash[:simple_user] = true
     hash[:name] = name
+    hash[:time_zone] = time_zone || 'UTC'
 		@user ||= User.new(hash)
 		@user.save!
   end
       
-  def set_time_zone
-    user_time_zone = ActiveSupport::TimeZone::MAPPING.key(time_zone)
-    return unless user_time_zone
-    @user.time_zone = user_time_zone 
-    @user.save!
-  end
-  
   def create_default_meeting
     meeting = Meeting.create!(owner: @user,
                               default: true,
