@@ -24,7 +24,8 @@ class Api::V1::CoursesController < DashboardApiController
     params.require(:course).permit(:title, 
                                    :sub_title, 
                                    :course_category_id,
-                                   :description)
+                                   :description,
+                                   :image)
   end
   
 end  

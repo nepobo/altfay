@@ -1,5 +1,7 @@
 module Course
   class Entity < ApplicationRecord
+    attr_accessor :image
+    
     belongs_to :user
     belongs_to :category, class_name: 'Course::Category',
                           foreign_key: :course_category_id
@@ -15,7 +17,10 @@ module Course
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
     
-    after_create -> { create_price }                   
+    after_create -> { create_price }
+    
+    def image=(blob)
+    end                     
     
   end
 end    

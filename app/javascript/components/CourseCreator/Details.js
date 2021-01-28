@@ -13,18 +13,23 @@ class Details extends React.Component {
     super(props)
     
     this.state = {
-      descriptionEditorContent: props.course.description
+      descriptionEditorContent: props.course.description,
+      imageSrc: null
     }
   }
   
   handleEditorChange = (content, editor)  => {
     this.setState({ descriptionEditorContent: content });
   }
+  
+  updateImageSrc = (src) => {
+    this.setState({ imageSrc: src })
+  }
     
   render() {
     const { locale, courseId } = this.props.match.params,
           { course, categories } = this.props,
-          { descriptionEditorContent }  = this.state
+          { descriptionEditorContent, imageSrc }  = this.state
     
     const validationSchema = Yup.object().shape({
       title: Yup.string()
@@ -57,6 +62,7 @@ class Details extends React.Component {
                   onSubmit={(values, { setSubmitting }) => {
                     let data = values
                     data['description'] = this.state.descriptionEditorContent
+                    if (imageSrc) { data['image'] = imageSrc }
                     client.updateCourse(course.id, values)
                     .then((course) => {
                       if (course.id) {
@@ -147,12 +153,12 @@ class Details extends React.Component {
                         <div className="row">
                           <div className="col-sm-6">
                             <figure className="pos-relative mg-b-0 wd-lg-50p">
-                              <img src="https://via.placeholder.com/640x426" className="img-fit-cover" alt="Responsive image" />
+                              <img src={imageSrc || "https://via.placeholder.com/640x426"} className="img-fit-cover" alt="Responsive image" />
                             </figure>
                           </div>
                           <div className="col-sm-6">
                             Description text
-                            <ImageCropper />
+                            <ImageCropper onUpdateImage={this.updateImageSrc} />
                           </div>
                         </div>
                       </div>

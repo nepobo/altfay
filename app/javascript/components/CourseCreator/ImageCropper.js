@@ -5,12 +5,17 @@ import { client } from '../Client'
 import 'cropperjs/dist/cropper.css'
 
 class ImageCropper extends Component {
+  
+  constructor(props) {
+    super(props)
+    this.state = {
+      showModal: false,
+      canSubmit: false,
+      src: '',
+      cropResult: null,
+    }
 
-  state = {
-    showModal: false,
-    canSubmit: false,
-    src: '',
-    cropResult: null,
+    this.cropRef = React.createRef()  
   }
 
   onChange = (e) => {
@@ -29,15 +34,18 @@ class ImageCropper extends Component {
   }
 
   onCrop = () => {
+    const cropper =  this.cropRef.current.cropper
+    
     if (this.cropper === null) {
       this.setState({
         canSubmit: false,
         cropResult: null
       })
     }
-    if (this.cropper && typeof(this.cropper.getCroppedCanvas() != 'undefined')) {
+    
+    if (cropper && typeof(cropper.getCroppedCanvas() != 'undefined')) {
       this.setState({
-        cropResult: this.cropper.getCroppedCanvas({width: 640, height: 426}).toDataURL(),
+        cropResult: cropper.getCroppedCanvas({width: 640, height: 426}).toDataURL(),
         canSubmit: true
       })
     }
@@ -55,18 +63,10 @@ class ImageCropper extends Component {
   updateImage = (e) => {
     e.preventDefault()
     this.setState({ canSubmit: false })
-    //const employee_id = this.props.employee.id
     const cropped_photo = this.state.cropResult
     console.log(cropped_photo)
-    //client.updateEmployeePhoto(employee_id, cropped_photo)
-    //.then((employee) => {
-    //    if (employee.id) {
-    //      _this.props.onUpdateEmployeePhoto(employee)
-    //      _this.close()
-    //    } else {
-          //_this.refs.form.updateInputsWithError(employee);
-    //    }
-    //});
+    this.props.onUpdateImage(this.state.cropResult)
+    this.close()
   }
 
  render() {
@@ -80,7 +80,7 @@ class ImageCropper extends Component {
         >
           Change Image
         </Button>
-        <Modal show={ this.state.showModal } onHide={ this.close }>
+        <Modal show={ this.state.showModal } onHide={ this.close } size='lg'>
             <Modal.Body>
               <div className="row">
                 <div className="col-md-12">
@@ -90,14 +90,14 @@ class ImageCropper extends Component {
                 </div>
                 <div className="col-md-12 text-center">
                   <Cropper
-                    style={{ height: 300, width: '100%' }}
+                    style={{ height: 250, width: '100%' }}
                     initialAspectRatio={16 / 9}
                     aspectRatio={16 / 9}
                     preview=".img-preview"
                     guides={false}
                     crop={this.onCrop}
                     src={this.state.src}
-                    ref={cropper => { this.cropper = cropper; }}
+                    ref={this.cropRef}
                   />
                 </div>
               </div>
@@ -109,14 +109,16 @@ class ImageCropper extends Component {
               </div>
             </Modal.Body>
 
-            <Modal.Footer>
-              <Button
-                bsClass="btn btn-primary"
-                type="submit"
-                disabled={ !this.state.canSubmit }
-                onClick={ this.updateImage }
-              >Save</Button>
-              <Button onClick={ this.close }>Close</Button>
+            <Modal.Footer className="justify-content-between">
+               <a className="btn btn-link" onClick={ this.close } href="#">Отмена</a>
+               <Button
+                 bsclass="btn btn-primary ml-auto"
+                 type="submit"
+                 disabled={ !this.state.canSubmit }
+                 onClick={ this.updateImage }
+               > 
+                 Save
+               </Button>
             </Modal.Footer>
         </Modal>
       </div>

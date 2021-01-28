@@ -231,19 +231,19 @@ class MeetingsController < ApplicationController
     end
     
     def init_possible_participants
-      #@possible_participants = if company_admin_interface?
+      @possible_participants = if false #company_admin_interface?
       #  current_user.company.contacts
-      #else 
-      current_user.pupils.ordered
-      #end  
+      else 
+        current_user.pupils.ordered
+      end  
     end
     
     def init_company_employees
-      @employees = if company_admin_interface?
-        current_user.company.users.ordered
-      else 
+      #@employees = if company_admin_interface?
+      #  current_user.company.users.ordered
+    #  else 
         User.none
-      end    
+    #  end    
     end
     
     def current_user_events_path

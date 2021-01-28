@@ -75,7 +75,7 @@
                         <%= f.label :access_mode, t("meeting.access_mode.for_pupils"), class: "custom-control-label", for: "meetingAccessModePupils" %>
                       </div>
                     <% end %>
-                    <% if current_user.groups.any? && !company_admin_interface? %>
+                    <% if current_user.groups.any? #&& !company_admin_interface? %>
                       <div class="custom-control custom-switch">
                         <%= f.radio_button :access_mode, :for_groups, class: "custom-control-input", id: "meetingAccessModeGroups" %>
                         <%= f.label :access_mode, t("meeting.access_mode.for_groups"), class: "custom-control-label", for: "meetingAccessModeGroups" %>
