@@ -284,7 +284,7 @@ class User < ApplicationRecord
   
   def colleagues
     return User.none if company.blank?
-    company.users.with_role(:tutor)
+    company.users.with_role(:tutor).exclude_user(self)
   end  
     
   # this is global admin role  
