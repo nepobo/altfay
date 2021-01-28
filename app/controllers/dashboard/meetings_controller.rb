@@ -208,14 +208,6 @@ class Dashboard::MeetingsController < DashboardController
 
   private
   
-    def send_by_email_browser_information
-      browser_name = [browser.name, browser.full_version].join('. ')
-      flatform = [browser.platform.name, browser.platform.version].join('. ')
-      BrowserDetectMailer.join_meeting_email(current_user, @meeting.owner, browser_name, flatform).deliver_now
-    rescue => e
-      logger.error e
-    end  
-
     def create_room_settings_string(mute_res)
       room_settings = {}
       room_settings["muteOnStart"] = mute_res == "1" ? true : false

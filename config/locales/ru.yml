@@ -470,7 +470,11 @@ ru:
         thanks: Благодарим за регистрацию на altfay.com!
       welcome_tutor:
         title: Заявка на роль тренера одобрена
-        text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.   
+        text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.
+      unread_chat_messages:
+        title: Непрочитанные сообщения на altfay.com
+        text: Здравствуйте, %{name}. У вас есть %{count} непрочитанных сообщений на %{altfay}.  
+        link_text: Прочитать сообщения
     company:
       new_subsciprion_email:
         subject: Новая подписка на %{company_name}

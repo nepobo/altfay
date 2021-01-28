@@ -466,6 +466,10 @@ en:
       welcome_tutor:
         title: Your tutor role application is accepted
         text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.  
+      unread_chat_messages:
+        title: Unread messages on altfay.com
+        text: Hello, %{name}. You have %{count} unread messages on %{altfay}.
+        link_text: Read messages   
     company:
       new_subsciprion_email:
         subject: New subscription for %{company_name}
@@ -646,10 +650,13 @@ en:
       minutes: minutes
     title: Settings
     notifications:
-      title: Notifications settings
-      button: Yes, I would like to disable email notifications.
-      disclaimer: If you choose to delete your account, it will <b>NOT</b> be recoverable. All information regarding your account, including settings, rooms, and recording will be removed.
-      subtitle: Permanently Disable
+      title: Email notifications
+      subtitle: Email notifications
+      turn_on: Enable notifications
+      turn_off: Disable notifications
+      status_active: Sending email notifications is <strong>enabled</strong>.
+      status_inactive: Sending email notifications is <strong>disabled</strong>.
+      disclaimer: We send only notifications which are connected with your account.
   signup:
     password_confirm: Password Confirmation
     subtitle: Create an Account
