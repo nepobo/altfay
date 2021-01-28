@@ -15,6 +15,12 @@
       <p class="mg-b-0"><%= contact.email %></p>
     </div>
   <% end %>
+  <% if current_user.school_admin? %>  
+    <div class="col-12 mg-t-20 mg-sm-t-30">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("username") %></label>
+      <p class="mg-b-0"><%= contact.username %></p>
+    </div>
+  <% end %>
   <% if contact.company_groups.any? && contact.pupil? %>
     <div class="col-12 mg-t-20 mg-sm-t-30">
       <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
