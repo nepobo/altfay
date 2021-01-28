@@ -231,11 +231,11 @@ class MeetingsController < ApplicationController
     end
     
     def init_possible_participants
-      @possible_participants = if company_admin_interface?
-        current_user.company.contacts
-      else 
-        current_user.pupils.ordered
-      end  
+      #@possible_participants = if company_admin_interface?
+      #  current_user.company.contacts
+      #else 
+      current_user.pupils.ordered
+      #end  
     end
     
     def init_company_employees

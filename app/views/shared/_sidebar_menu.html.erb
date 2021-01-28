@@ -1,6 +1,6 @@
-<% if current_user.default_company_admin? && current_user.interface_admin? %>
+<% if current_user.default_company_admin? && inside_company_module? %>
   <%= render "shared/menu/default_company_admin" %>
-<% elsif current_user.school_admin? && current_user.interface_admin? %>
+<% elsif current_user.school_admin? && inside_company_module? %>
   <%= render "shared/menu/school_admin" %>
 <% elsif current_user.school_tutor? || current_user.school_pupil? %>
   <%= render "shared/menu/school_member" %>

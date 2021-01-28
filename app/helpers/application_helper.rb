@@ -48,12 +48,7 @@ module ApplicationHelper
     return nil unless parsed_phone.present?
     parsed_phone.country
   end
-      
-  def company_admin_interface?
-    return false unless current_user
-    current_user.company_admin? && current_user.interface_admin?
-  end
-  
+        
   def video_path_for(user:, video:)
     return tutor_video_path(video) if video.user_id == user.id
     pupil_video_path(video)
@@ -69,5 +64,9 @@ module ApplicationHelper
   
   def inside_pupil_module?
     params[:controller].start_with?('pupil/')
+  end
+  
+  def inside_company_module?
+    params[:controller].start_with?('companies/')
   end    
 end

@@ -14,9 +14,7 @@ class User < ApplicationRecord
   #translates :first_name, :last_name
   
   attr_accessor :reset_token
-  
-  enum interface: [ :default, :admin ], _prefix: :interface
-  
+    
   belongs_to :default_meeting, 
              class_name: 'Meeting', 
              foreign_key: :meeting_id, 
@@ -275,7 +273,7 @@ class User < ApplicationRecord
   end
   
   def accessible_meetings
-    return company_meetings if company_admin? && interface_admin?
+    #return company_meetings if company_admin? && interface_admin?
     Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
   end
   
@@ -346,12 +344,7 @@ class User < ApplicationRecord
     return fname unless I18n.locale == :en
     I18n.transliterate(fname)
   end
-  
-  def change_interface
-    self.interface = interface_default? ? "admin" : "default"
-    save
-  end 
-    
+      
   def authored_recordings
     return [] unless tutor?
     rec_list = get_recordings(meetings)

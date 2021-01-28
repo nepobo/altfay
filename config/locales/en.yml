@@ -44,7 +44,6 @@ en:
     submit: Submit
   dashboard:
     dashboard: Dashboard
-    change_interface_to: Change interface to %{user_interface}
     default: default
     admin: admin of %{company_name}
     companies:

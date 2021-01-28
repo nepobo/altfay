@@ -44,13 +44,10 @@
             <% end %>
           </li> 
         <% end %>
-        <% if false #current_user&.company_admin? %>
-          <% interface_for_change = current_user.interface_default? ? "admin" : "default" %>
-          <%= form_for current_user, url: change_user_interface_path(current_user) do |f| %>
-            <button type="submit" class="btn btn-sm">
-              <span class="d-none d-sm-block"><%= t("dashboard.change_interface_to", user_interface: t("dashboard.#{interface_for_change}", company_name: current_user.company&.name)) %></span>
-              <span class="d-visible d-sm-none"><i data-feather="toggle-right"></i></span>
-            </button>
+        <% if current_user.company_admin? %>
+          <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>
+          <%= active_link_to link, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_company_module? do %>
+            <i data-feather="home"></i> <%= current_user.company.name %>
           <% end %>
         <% end %> 
       <% else %>

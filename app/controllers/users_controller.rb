@@ -5,7 +5,7 @@ class UsersController < ApplicationController
   include Verifier
 
   before_action :find_user, only: [:edit, :update, :destroy, 
-                                   :update_time_zone, :change_interface]
+                                   :update_time_zone]
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in, only: [:terms, :update_language]
   skip_before_action :verify_authenticity_token, only: :update_language
@@ -79,11 +79,6 @@ class UsersController < ApplicationController
     end
     
     render layout: "login"
-  end
-  
-  def change_interface
-    current_user.change_interface
-    redirect_to current_user_default_url
   end
   
   def update_language

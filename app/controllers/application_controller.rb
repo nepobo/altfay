@@ -106,11 +106,7 @@ class ApplicationController < ActionController::Base
   def current_user_default_url
     return path unless current_user
     user = current_user 
-    if user.default_company_admin? && user.interface_admin? 
-      company_subscriptions_path(user.company)
-    elsif user.school_admin? && user.interface_admin? 
-      company_tutor_contacts_path(user.company)
-    elsif user.school_member?
+    if user.school_member?
       meetings_path
     elsif user.pupil?
       pupil_tutors_path
