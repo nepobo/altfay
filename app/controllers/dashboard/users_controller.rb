@@ -106,6 +106,7 @@ class Dashboard::UsersController < DashboardController
     params.require(:user)
           .permit(:first_name, :last_name, :email, :phone, :image, :password, 
                   :password_confirmation, :new_password, :provider, 
-                  :accepted_terms, :language, :avatar, :time_zone, :username)
+                  :accepted_terms, :language, :avatar, :time_zone, :username,
+                  :email_notifs_disabled)
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210111105048) do
+ActiveRecord::Schema.define(version: 20210128061439) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -170,6 +170,88 @@ ActiveRecord::Schema.define(version: 20210111105048) do
     t.index ["user_id"], name: "index_company_subscriptions_on_user_id"
   end
 
+  create_table "course_categories", force: :cascade do |t|
+    t.integer "position", default: 0
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_course_categories_on_slug"
+  end
+
+  create_table "course_category_translations", force: :cascade do |t|
+    t.integer "course_category_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "name"
+    t.index ["course_category_id"], name: "index_course_category_translations_on_course_category_id"
+    t.index ["locale"], name: "index_course_category_translations_on_locale"
+  end
+
+  create_table "course_entities", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "course_category_id", null: false
+    t.string "title", limit: 60, null: false
+    t.string "sub_title", limit: 120
+    t.text "description"
+    t.boolean "published", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
+    t.index ["user_id"], name: "index_course_entities_on_user_id"
+  end
+
+  create_table "course_lection_links", force: :cascade do |t|
+    t.integer "course_lection_id", null: false
+    t.string "name", null: false
+    t.string "url", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_lection_id"], name: "index_course_lection_links_on_course_lection_id"
+  end
+
+  create_table "course_lection_resources", force: :cascade do |t|
+    t.integer "course_lection_id", null: false
+    t.integer "content_id", null: false
+    t.string "content_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["content_id", "content_type"], name: "index_course_lection_resources_on_content_id_and_content_type"
+    t.index ["course_lection_id"], name: "index_course_lection_resources_on_course_lection_id"
+  end
+
+  create_table "course_lections", force: :cascade do |t|
+    t.integer "course_section_id", null: false
+    t.string "title", limit: 80, null: false
+    t.text "description"
+    t.integer "content_id", null: false
+    t.string "content_type", null: false
+    t.integer "position", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["content_id", "content_type"], name: "index_course_lections_on_content_id_and_content_type"
+    t.index ["course_section_id"], name: "index_course_lections_on_course_section_id"
+  end
+
+  create_table "course_prices", force: :cascade do |t|
+    t.integer "course_id", null: false
+    t.decimal "amount", precision: 10, scale: 2
+    t.string "currency", limit: 10
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_course_prices_on_course_id"
+  end
+
+  create_table "course_sections", force: :cascade do |t|
+    t.integer "course_id", null: false
+    t.string "title", limit: 80, null: false
+    t.text "description"
+    t.integer "position", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_course_sections_on_course_id"
+  end
+
   create_table "friendly_id_slugs", force: :cascade do |t|
     t.string "slug", null: false
     t.integer "sluggable_id", null: false
@@ -260,6 +342,7 @@ ActiveRecord::Schema.define(version: 20210111105048) do
     t.integer "access_mode", default: 0
     t.bigint "group_id"
     t.integer "chat_conversation_id"
+    t.integer "company_id"
     t.integer "company_group_id"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
@@ -977,6 +1060,7 @@ ActiveRecord::Schema.define(version: 20210111105048) do
     t.boolean "online", default: false
     t.string "remember_token"
     t.boolean "simple_user", default: false
+    t.integer "notifications_config", default: 0, null: false
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
