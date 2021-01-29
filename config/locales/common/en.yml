@@ -50,3 +50,5 @@ en:
   warn_session_reset: We had to block your request because your session has expired. Please try again.
   support: Support
   tech_support: Support
+  published: Published
+  draft: Draft
