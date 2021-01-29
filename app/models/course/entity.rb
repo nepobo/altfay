@@ -1,7 +1,5 @@
 module Course
   class Entity < ApplicationRecord
-    attr_accessor :image
-    
     belongs_to :user
     belongs_to :category, class_name: 'Course::Category',
                           foreign_key: :course_category_id
@@ -19,8 +17,19 @@ module Course
     
     after_create -> { create_price }
     
-    def image=(blob)
-    end                     
+    def image_url
+      return dev_image_url if Rails.env.development?
+      [app_config.media_server_url, 
+       "course_images/", 
+       "#{self.user_id}/",
+       self.id,
+       ".png?t=#{self.updated_at.to_i}"].join
+    end
     
-  end
+    def dev_image_url
+      [app_config.media_server_url, 
+       "course_images/", 
+       self.id].join
+    end 
+  end  
 end    

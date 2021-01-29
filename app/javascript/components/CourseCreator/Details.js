@@ -153,7 +153,7 @@ class Details extends React.Component {
                         <div className="row">
                           <div className="col-sm-6">
                             <figure className="pos-relative mg-b-0 wd-lg-50p">
-                              <img src={imageSrc || "https://via.placeholder.com/640x426"} className="img-fit-cover" alt="Responsive image" />
+                              <img src={imageSrc || course.image_url} className="img-fit-cover" alt="Responsive image" />
                             </figure>
                           </div>
                           <div className="col-sm-6">

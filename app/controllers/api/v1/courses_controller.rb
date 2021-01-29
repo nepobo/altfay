@@ -7,7 +7,13 @@ class Api::V1::CoursesController < DashboardApiController
   end
   
   def update
-    if @course.update(course_params)
+    image_data = course_params[:image]
+    
+    if @course.update(course_params.except(:image))
+      if image_data
+        Media::CreateCourseImage.new(@course, image_data).perform
+      end
+      
       render partial: 'course', locals: { course: @course }
     else
       render json: @course.errors, status: :unprocessable_entity 
