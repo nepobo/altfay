@@ -47,6 +47,10 @@ class Dashboard::MeetingsController < DashboardController
   end 
 
   def show
+    @is_running = @meeting.running?
+    @date = params[:date]
+    @mode = params[:mode]
+    
     if current_user.blank?
       if @meeting.access_public?
         render :join_public, layout: 'login'
@@ -71,9 +75,6 @@ class Dashboard::MeetingsController < DashboardController
       return
     end  
     
-    @is_running = @meeting.running?
-    @date = params[:date]
-    @mode = params[:mode]
     render :join  
   end
   

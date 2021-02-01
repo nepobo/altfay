@@ -87,7 +87,7 @@
               <i class="fas fa-link"></i>
             </div>
           </div>
-          <input id="invite-url" type="text" class="form-control" value="<%= request.base_url + @meeting.invite_path %>" readonly="">
+          <input id="invite-url" type="text" class="form-control" value="<%= request.base_url + @meeting.invite_path(date) %>" readonly="">
         </div>
       </div>
       <div class="col-sm-4">
