@@ -6,7 +6,7 @@ namespace :chat do
              .where('unread_messages_size > 0 AND online IS FALSE')
              .group_by { |cp| cp.participant }
     users.each do |user, conversations|
-      next unless user.admin?
+      next if user.email.blank?
       next if user.email_notifs_disabled
       unread_messages_size = conversations.map { |c| c.unread_messages_size }.sum
       next if unread_messages_size.zero?

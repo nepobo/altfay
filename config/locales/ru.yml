@@ -928,7 +928,7 @@ ru:
     there_are_no_categories: Категории не найдены. Добавьте первую
   subcategory: 
     zero: нет подкатегорий
-    one: 1 подкатегория
+    one: "%{count} подкатегория"
     few: "%{count} подкатегории"
     many: "%{count} подкатегории"
     other: "%{count} подкатегории"
@@ -1199,7 +1199,7 @@ ru:
     no_notification: Нет новых уведомлений
   group_member:
     zero: нет участников
-    one: 1 участник
+    one: "%{count} участник"
     few: "%{count} участника"
     many: "%{count} участников"
     other: "%{count} участников"
