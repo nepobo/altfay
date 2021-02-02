@@ -18,6 +18,10 @@ en:
       welcome_tutor:
         title: Your tutor role application is accepted
         text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.  
+      unread_chat_messages:
+        title: Unread messages on altfay.com
+        text: Hello, %{name}. You have %{count} unread messages on %{altfay}.
+        link_text: Read messages  
     company:
       new_subsciprion_email:
         subject: New subscription for %{company_name}

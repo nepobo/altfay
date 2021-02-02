@@ -22,7 +22,11 @@ class Companies::UsersController < ApplicationController
     @groups = @company.groups.ordered
 	  if @registration.register
       flash[:success] = I18n.t("user.create_success")
-      location = company_contact_path(@company, @registration.user) 
+      location = if @registration.user.tutor? 
+        company_contact_path(@company, @registration.user) 
+      else
+        pupils_company_contacts_path(@company, pupil_id: @registration.user)
+      end    
     else
       flash.now[:alert] = I18n.t("user.create_error")
       location = company_tutor_contacts_path(@company) 

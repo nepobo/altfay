@@ -287,6 +287,14 @@ en:
       subtitle: Schedule Settings
       minutes: minutes
     title: Settings
+    notifications:
+      title: Email notifications
+      subtitle: Email notifications
+      turn_on: Enable notifications
+      turn_off: Disable notifications
+      status_active: Sending email notifications is <strong>enabled</strong>.
+      status_inactive: Sending email notifications is <strong>disabled</strong>.
+      disclaimer: We send only notifications which are connected with your account.
   signup:
     password_confirm: Password Confirmation
     subtitle: Create an Account

@@ -4,6 +4,8 @@ require 'bbb_api'
 require 'translit'
 
 class User < ApplicationRecord
+  include Bitfields
+  
   rolify strict: true
   
   include ::APIConcern
@@ -142,7 +144,10 @@ class User < ApplicationRecord
   scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
   scope :exclude_user, -> (user) { where.not(id: user&.id) }  
                                
-  mount_uploader :avatar, AvatarUploader                             
+  mount_uploader :avatar, AvatarUploader  
+  
+  bitfield :notifications_config,
+    1 => :email_notifs_disabled                         
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
@@ -285,7 +290,7 @@ class User < ApplicationRecord
   
   def colleagues
     return User.none if company.blank?
-    company.users.with_role(:tutor)
+    company.users.with_role(:tutor).exclude_user(self)
   end  
     
   # this is global admin role  

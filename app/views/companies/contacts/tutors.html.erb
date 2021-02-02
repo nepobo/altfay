@@ -22,7 +22,7 @@
 
 <%= content_for :content_header do %>
   <nav class="nav">
-    <%= active_link_to t("contact.contact_information"), company_contact_path(@company, @contact), class: "nav-link" %>
+    <%= active_link_to t("contact.contact_information"), company_contact_path(@company, @contact), class: "nav-link" if @contact %>
   </nav>
 <% end %>
 
