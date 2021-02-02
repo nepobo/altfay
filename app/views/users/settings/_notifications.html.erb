@@ -1,0 +1,35 @@
+<div class="card-title text-primary">
+  <h4><%= t("settings.notifications.subtitle") %></h4>
+</div>
+<hr>
+
+<div class="form-group">
+  <div class="row">
+    <div class="col-12">
+      <center>
+        <% if current_user.email_notifs_disabled %>
+          <%= t("settings.notifications.status_inactive").html_safe %>
+        <% else %>
+          <%= t("settings.notifications.status_active").html_safe %>
+        <% end %>
+        <br>
+        <%= form_for @user, url: dashboard_update_user_path, method: :patch do |f|  %>
+          <%= hidden_field_tag :setting, "notifications" %>
+          <%= f.hidden_field :email_notifs_disabled, value: !@user.email_notifs_disabled  %>  
+          <% if @user.email_notifs_disabled %>
+            <%= f.submit t("settings.notifications.turn_on"), class: "btn btn-primary mg-t-20" %>
+          <% else %>
+            <%= f.submit t("settings.notifications.turn_off"), class: "btn btn-danger mg-t-20" %>
+          <% end %>
+        <% end %>
+      </center>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 mg-t-15 ">
+      <center>
+        <%= t("settings.notifications.disclaimer") %>
+      </center>
+    </div>
+  </div>
+</div>
