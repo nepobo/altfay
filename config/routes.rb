@@ -407,7 +407,9 @@ Rails.application.routes.draw do
        
        resources :courses do
          scope module: 'courses' do   
-           resources :sections
+           resources :sections do 
+             resources :lections
+           end 
          end 
        end 
      end

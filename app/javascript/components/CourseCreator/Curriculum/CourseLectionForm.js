@@ -1,0 +1,148 @@
+import React from 'react'
+import { client } from '../../Client'
+import { Modal, ModalBody, ModalFooter, 
+         ModalHeader, ModalTitle, Button } from 'react-bootstrap'
+import { Formik } from 'formik'
+import * as Yup from 'yup'
+
+class CourseLectionForm extends React.Component {
+  
+  constructor(props) {
+    super(props)
+    
+    this.state = {
+      open: false
+    }  
+  }
+  
+  handleOpen = () => {
+    this.setState({ open: true }) 
+  }
+
+  handleClose = () => {
+    this.setState({ open: false }) 
+  }
+  
+  render() {
+    
+    const { mode, lection, sectionId, courseId } = this.props
+    
+    const validationSchema = Yup.object().shape({
+      title: Yup.string()
+      .min(2, 'Too Short!')
+      .max(80, 'Too Long!')
+      .required(window.t('form.required ')),
+      description: Yup.string()
+      .max(200, 'Too Long!')
+    })
+    
+    return (
+        <>
+          { mode == "new"
+            ?
+            <a className="btn btn-xs btn-white" href="#" onClick={() => this.handleOpen()}>
+              <i data-feather="plus"></i> <span>New Lection</span>
+            </a>
+            :
+            <button className="btn btn-xs mg-l-5 mg-r-5 btn-white" onClick={() => this.handleOpen()}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
+            </button>
+          }   
+          <Modal show={this.state.open} onHide={this.handleClose}>
+            <Modal.Header closeButton>
+              <Modal.Title>{ mode == 'new' ? 'New Lection' : lection.title }</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+               <Formik
+                 initialValues={{ title: lection ? lection.title : '', 
+                                  description: lection ? lection.description : ''
+                               }}
+                 validationSchema={validationSchema}
+                 onSubmit={(values, { setSubmitting, resetForm }) => {
+                   let data = values
+                   if (mode == "new") {
+                     client.createCourseLection(courseId, sectionId, values)
+                     .then((lection) => {
+                       if (lection.id) {
+                         resetForm()
+                         this.props.onAddLection(sectionId, lection)
+                         this.handleClose()
+                       }
+                       setSubmitting(false)
+                     })
+                   } else {
+                     client.updateCourseLection(courseId, sectionId, lection.id, values)
+                     .then((lection) => {
+                       if (lection.id) {
+                         resetForm()
+                         this.props.onUpdateLection(lection)
+                         this.handleClose()
+                       }
+                       setSubmitting(false)
+                     })
+                   }
+                 }}
+               >
+                 {({
+                   values,
+                   errors,
+                   touched,
+                   handleChange,
+                   handleBlur,
+                   handleSubmit,
+                   isValid,
+                   isSubmitting,
+                 }) => (
+                   <form onSubmit={handleSubmit}>
+                     <div className="form-group">
+                       <label>Title</label>
+                       <input
+                         type="text"
+                         name="title"
+                         className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
+                         onChange={handleChange}
+                         onBlur={handleBlur}
+                         value={values.title}
+                       />
+                       {errors.title && touched.title && 
+                         <div className="invalid-feedback">{errors.title}</div>
+                       }
+                     </div>
+                     <div className="form-group">
+                       <label>Description</label>
+                       <textarea
+                         type="text"
+                         name="description"
+                         className={"form-control " + (errors.description && touched.description ? 'is-invalid' : '')}
+                         onChange={handleChange}
+                         onBlur={handleBlur}
+                         value={values.description}
+                       />
+                       {errors.description && touched.description && 
+                         <div className="invalid-feedback">{errors.description}</div>
+                       }
+                     </div>
+                     <div className="row">
+                       <div className="col-12 mg-t-25">
+                          <div className="d-flex">
+                            <a href="#" className="btn btn-link" onClick={() => this.handleClose()}>{ window.t('cancel') }</a>
+                            <Button type="submit" className="btn btn-primary ml-auto" disabled={isSubmitting || !isValid} >
+                              { isSubmitting &&
+                                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                              }
+                              &#160;{ window.t('add') }
+                            </Button>
+                          </div>
+                       </div>
+                     </div>  
+                   </form>
+                 )}
+               </Formik>
+            </Modal.Body>
+          </Modal>
+        </>
+      )  
+  }
+}
+ 
+export default CourseLectionForm

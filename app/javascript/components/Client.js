@@ -154,6 +154,30 @@ class Client {
       });    
   }
   
+  createCourseLection(courseId, sectionId, data) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections.json', {}, 'POST', {lection: data})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  updateCourseLection(courseId, sectionId, lectionId, data) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '.json', {}, 'PUT', {lection: data})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  deleteCourseLection(courseId, sectionId, lectionId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '.json', {}, 'DELETE')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,

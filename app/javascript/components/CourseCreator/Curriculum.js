@@ -1,5 +1,6 @@
 import React from 'react'
 import { client } from '../Client'
+import cloneDeep from 'lodash/cloneDeep'
 import CourseCreatorNav from './CourseCreatorNav'
 import CourseSectionForm from './Curriculum/CourseSectionForm'
 import CourseSection from './Curriculum/CourseSection'
@@ -37,12 +38,20 @@ class Curriculum extends React.Component {
   }
   
   deleteSection = (deletedSection) => {
-    console.log('deleting...', deletedSection)
     let newSections = [...this.state.sections]
     const index = newSections.findIndex(section => section.id === deletedSection.id)
     if (index !== -1) {
       newSections.splice(index, 1)
       this.setState({ sections: newSections }) 
+    }
+  }
+  
+  addLection = (sectionId, newLection) => {
+    let newSections = cloneDeep(this.state.sections)
+    const index = newSections.findIndex(section => section.id == sectionId)
+    if (index !== -1) {
+      newSections[index]['lections'] = [...newSections[index]['lections'], newLection]
+      this.setState({ sections: newSections })
     }
   }
   
@@ -75,7 +84,8 @@ class Curriculum extends React.Component {
                           key={section.id} 
                           courseId={courseId}
                           onUpdateSection={this.updateSection}
-                          onDeleteSection={this.deleteSection} 
+                          onDeleteSection={this.deleteSection}
+                          onAddLection={this.addLection} 
                         />
                       ))}
                       

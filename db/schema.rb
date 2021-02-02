@@ -224,8 +224,8 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.integer "course_section_id", null: false
     t.string "title", limit: 80, null: false
     t.text "description"
-    t.integer "content_id", null: false
-    t.string "content_type", null: false
+    t.integer "content_id"
+    t.string "content_type"
     t.integer "position", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

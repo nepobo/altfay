@@ -46,8 +46,8 @@ class CreateCourseEntities < ActiveRecord::Migration[5.1]
       t.integer :course_section_id, null: false, index: true
       t.string :title, limit: 80, null: false
       t.text :description
-      t.integer :content_id, null: false
-      t.string :content_type, null: false
+      t.integer :content_id
+      t.string :content_type
       t.integer :position, default: 0
       t.timestamps
     end
