@@ -1,5 +1,7 @@
 import React from 'react'
 import { client } from '../../Client'
+import { Modal, ModalBody, ModalFooter, 
+         ModalHeader, ModalTitle, Button } from 'react-bootstrap'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
 
@@ -7,98 +9,138 @@ class CourseSectionForm extends React.Component {
   
   constructor(props) {
     super(props)
+    
+    this.state = {
+      open: false
+    }  
+  }
+  
+  handleOpen = () => {
+    this.setState({ open: true }) 
+  }
 
+  handleClose = () => {
+    this.setState({ open: false }) 
   }
   
   render() {
     
+    const { mode, section, courseId } = this.props
+    
     const validationSchema = Yup.object().shape({
       title: Yup.string()
-      .min(10, 'Too Short!')
+      .min(2, 'Too Short!')
       .max(60, 'Too Long!')
-      .required('Required'),
+      .required(window.t('form.required ')),
       description: Yup.string()
       .max(200, 'Too Long!')
     })
     
     return (
-        <div className="row">
-          <div className="col-md-12">
-            <div className="card text-dark bg-light">
-              <div className="card-header">
-                New Section
-              </div>
-              <div className="card-body">
-                <Formik
-                  initialValues={{ title: '', 
-                                   description: ''
-                                }}
-                  validationSchema={validationSchema}
-                  onSubmit={(values, { setSubmitting }) => {
-                    let data = values
-                    console.log(data)
-                    setSubmitting(false)
-                    return
-                    client.updateCourse(course.id, values)
-                    .then((section) => {
-                      setSubmitting(false)
-                    })
-                  }}
-                >
-                  {({
-                    values,
-                    errors,
-                    touched,
-                    handleChange,
-                    handleBlur,
-                    handleSubmit,
-                    isValid,
-                    isSubmitting,
-                  }) => (
-                    <form onSubmit={handleSubmit}>
-                      <div className="form-group">
-                        <label>Title</label>
-                        <input
-                          type="text"
-                          name="title"
-                          className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          value={values.title}
-                        />
-                        {errors.title && touched.title && 
-                          <div className="invalid-feedback">{errors.title}</div>
-                        }
-                      </div>
-                      <div className="form-group">
-                        <label>Description</label>
-                        <input
-                          type="text"
-                          name="description"
-                          className={"form-control " + (errors.description && touched.description ? 'is-invalid' : '')}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          value={values.description}
-                        />
-                        {errors.description && touched.description && 
-                          <div className="invalid-feedback">{errors.description}</div>
-                        }
-                      </div>
-                      <div className="row">
-                        <div className="col-12 text-right">
-                          <a href="#" className="btn btn-link">Cancel</a>
-                          <button type="submit" className="btn btn-primary" disabled={isSubmitting || !isValid}>
-                            Submit
-                          </button>
-                        </div>
-                      </div>  
-                    </form>
-                  )}
-                </Formik>
-              </div>
-            </div>
-          </div>
-        </div>
+        <>
+          { mode == "new"
+            ?
+            <a className="btn btn-sm btn-white" href="#" onClick={() => this.handleOpen()}>
+              <i data-feather="plus"></i> <span>New Section</span>
+            </a>
+            :
+            <button className="btn btn-xs mg-l-5 mg-r-5 btn-white" style={{marginTop: '-5px'}} onClick={() => this.handleOpen()}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
+            </button>
+          }   
+          <Modal show={this.state.open} onHide={this.handleClose}>
+            <Modal.Header closeButton>
+              <Modal.Title>{ mode == 'new' ? 'New Section' : section.title }</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+               <Formik
+                 initialValues={{ title: section ? section.title : '', 
+                                  description: section ? section.description : ''
+                               }}
+                 validationSchema={validationSchema}
+                 onSubmit={(values, { setSubmitting, resetForm }) => {
+                   let data = values
+                   if (mode == "new") {
+                     client.createCourseSection(courseId, values)
+                     .then((section) => {
+                       if (section.id) {
+                         resetForm()
+                         this.props.onAddSection(section)
+                         this.handleClose()
+                       }
+                       setSubmitting(false)
+                     })
+                   } else {
+                     client.updateCourseSection(courseId, section.id, values)
+                     .then((section) => {
+                       if (section.id) {
+                         resetForm()
+                         this.props.onUpdateSection(section)
+                         this.handleClose()
+                       }
+                       setSubmitting(false)
+                     })
+                   }
+                 }}
+               >
+                 {({
+                   values,
+                   errors,
+                   touched,
+                   handleChange,
+                   handleBlur,
+                   handleSubmit,
+                   isValid,
+                   isSubmitting,
+                 }) => (
+                   <form onSubmit={handleSubmit}>
+                     <div className="form-group">
+                       <label>Title</label>
+                       <input
+                         type="text"
+                         name="title"
+                         className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
+                         onChange={handleChange}
+                         onBlur={handleBlur}
+                         value={values.title}
+                       />
+                       {errors.title && touched.title && 
+                         <div className="invalid-feedback">{errors.title}</div>
+                       }
+                     </div>
+                     <div className="form-group">
+                       <label>Description</label>
+                       <textarea
+                         type="text"
+                         name="description"
+                         className={"form-control " + (errors.description && touched.description ? 'is-invalid' : '')}
+                         onChange={handleChange}
+                         onBlur={handleBlur}
+                         value={values.description}
+                       />
+                       {errors.description && touched.description && 
+                         <div className="invalid-feedback">{errors.description}</div>
+                       }
+                     </div>
+                     <div className="row">
+                       <div className="col-12 mg-t-25">
+                          <div className="d-flex">
+                            <a href="#" className="btn btn-link" onClick={() => this.handleClose()}>{ window.t('cancel') }</a>
+                            <Button type="submit" className="btn btn-primary ml-auto" disabled={isSubmitting || !isValid} >
+                              { isSubmitting &&
+                                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                              }
+                              &#160;{ window.t('add') }
+                            </Button>
+                          </div>
+                       </div>
+                     </div>  
+                   </form>
+                 )}
+               </Formik>
+            </Modal.Body>
+          </Modal>
+        </>
       )  
   }
 }

@@ -1,21 +1,55 @@
 import React from 'react'
+import { client } from '../Client'
 import CourseCreatorNav from './CourseCreatorNav'
 import CourseSectionForm from './Curriculum/CourseSectionForm'
+import CourseSection from './Curriculum/CourseSection'
+import Loader from '../../helpers/Loader'
   
 class Curriculum extends React.Component {
   
-  constructor(props) {
-    super(props)
+  state = {
+    sections: [],
+    isLoading: false
+  }
+  
+  componentDidMount() {
+    const courseId = this.props.match.params.courseId
     
-    this.state = {
-      sections: [],
-      showNewSectionForm: true
+    this.setState({ isLoading: true })
+    
+    client.getCourseSections(courseId).
+    then((sections) => {
+      this.setState({ sections: sections, isLoading: false })
+    })
+  }
+  
+  addSection = (newSection) => {
+    this.setState({ sections: [...this.state.sections, newSection] })
+  }
+  
+  updateSection = (updatedSection) => {
+    const sections = [...this.state.sections]
+    const newSections = sections.map(section => {
+      return section.id == updatedSection.id ? updatedSection : section
+    })
+    
+    this.setState({ sections: newSections })
+  }
+  
+  deleteSection = (deletedSection) => {
+    console.log('deleting...', deletedSection)
+    let newSections = [...this.state.sections]
+    const index = newSections.findIndex(section => section.id === deletedSection.id)
+    if (index !== -1) {
+      newSections.splice(index, 1)
+      this.setState({ sections: newSections }) 
     }
   }
   
   render() {
     const { locale, courseId } = this.props.match.params
-    const { showNewSectionForm } = this.state
+    const { isLoading, sections } = this.state
+    //console.log(this.props)
     
     return (
         <div className="row">
@@ -29,8 +63,33 @@ class Curriculum extends React.Component {
                 />
               </div>
               <div className="card-body">
-                { showNewSectionForm && 
-                  <CourseSectionForm />
+                { isLoading && 
+                  <Loader />
+                }
+                { !isLoading && 
+                  <div className="row">
+                    <div className="col-12">
+                      { sections.map(section => (
+                        <CourseSection 
+                          section={section} 
+                          key={section.id} 
+                          courseId={courseId}
+                          onUpdateSection={this.updateSection}
+                          onDeleteSection={this.deleteSection} 
+                        />
+                      ))}
+                      
+                      <div className="row">
+                        <div className="col-md-12 text-right">
+                          <CourseSectionForm 
+                            courseId={courseId} 
+                            onAddSection={this.addSection}
+                            mode="new"  
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 }
               </div>
             </div>

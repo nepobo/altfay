@@ -8,3 +8,8 @@ json.category do
 end
 
 json.image_url course.image_url
+
+
+json.sections course.sections do |section|
+  json.partial! 'api/v1/courses/sections/section', section: section
+end  

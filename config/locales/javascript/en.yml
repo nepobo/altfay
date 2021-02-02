@@ -6,6 +6,8 @@ en:
     add_files: Upload Files
     add: Add
     cancel: Cancel
+    form:
+      required: Can't be empty
     session:
       expired: Your session is expired
       page_will_be_reloaded: This page will be reloaded 

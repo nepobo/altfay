@@ -122,13 +122,46 @@ class Client {
       });    
   }
   
+  getCourseSections(courseId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections.json')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  createCourseSection(courseId, data) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections.json', {}, 'POST', {section: data})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  updateCourseSection(courseId, sectionId, data) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '.json', {}, 'PUT', {section: data})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  deleteCourseSection(courseId, sectionId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '.json', {}, 'DELETE')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,
       headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json', 
                               'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') }, headers),
       body: (body ? JSON.stringify(body): null)
-    }).then(this.checkStatus)
+    })
+    .then(this.checkStatus)
     .then(this.parseJson)
     .then(this.checkSessionExpiration)
   }

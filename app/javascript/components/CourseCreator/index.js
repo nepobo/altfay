@@ -38,7 +38,7 @@ class CourseCreator extends React.Component {
           <Route 
             exact 
             path="/:locale/tutor/courses/:courseId/curriculum" 
-            render={(props) => <Curriculum {...props} course={course} />}
+            render={(props) => <Curriculum {...props} course={course} onUpdateCourse={this.updateCourse} />}
           />
           <Route 
             exact 

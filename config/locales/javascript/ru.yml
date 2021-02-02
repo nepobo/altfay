@@ -6,6 +6,8 @@ ru:
     add_files: Добавить файлы
     add: Добавить
     cancel: Отмена
+    form:
+      required: Не может быть пустым
     session:
       expired: Ваша сессия истекла
       page_will_be_reloaded: Текущая страница будет перезагружена

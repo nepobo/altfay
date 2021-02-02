@@ -29,6 +29,7 @@
     "react-scroll": "^1.8.0",
     "react-waypoint": "^9.0.3",
     "react_ujs": "^2.6.1",
+    "sweetalert2": "^10.14.0",
     "toastr": "^2.1.4",
     "yup": "^0.32.8"
   },

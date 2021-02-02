@@ -405,7 +405,11 @@ Rails.application.routes.draw do
          get :get_storage_limit, on: :collection
        end 
        
-       resources :courses
+       resources :courses do
+         scope module: 'courses' do   
+           resources :sections
+         end 
+       end 
      end
   end
         
