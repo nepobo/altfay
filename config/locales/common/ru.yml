@@ -54,4 +54,20 @@ ru:
   tech_support: Тех. поддержка
   published: Опубликован
   draft: Черновик
+  update: Обновить
+  create: Создать
+  edit: Изменить
+  destroy: Удалить
+  approve: Принять
+  refuse: Отклонить
+  change: Изменить
+  show_by: Показать по
+  view_details: Детали
+  unsubscribe: Удалить подписку
+  time_zone: Часовой пояс
+  copy: Копировать
+  move: Переместить
+  close: Закрыть
+  share: Поделиться
+  copy_of: Копия
   

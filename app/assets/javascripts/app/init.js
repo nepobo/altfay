@@ -49,6 +49,8 @@ $(document).ready(function() {
       controller == "users/personal_pages" && action == "edit" && !showSidebar ||
       controller == "tutor/files" && action == "index" && !showSidebar || 
       controller == "tutor/folders" && action == "show" && !showSidebar ||
+      controller == "tutor/courses" && action == "index" && !showSidebar || 
+      controller == "tutor/courses" && action == "show" && !showSidebar ||
       controller == "pupil/shared_files" && action == "index" && !showSidebar || 
       controller == "pupil/shared_files" && action == "tutor_files" && !showSidebar ||
       controller == "pupil/shared_folders" && action == "show" && !showSidebar ||

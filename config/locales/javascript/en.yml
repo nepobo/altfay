@@ -6,6 +6,7 @@ en:
     add_files: Upload Files
     add: Add
     cancel: Cancel
+    update: Update
     form:
       required: Can't be empty
     session:

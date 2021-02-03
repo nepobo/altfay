@@ -32,10 +32,10 @@ class CourseLection extends React.Component {
       confirmButtonText: 'Yes!'
     }).then((result) => {
       if (result.value) {
-        const courseId = this.props.courseId 
-        client.deleteCourseLection(courseId, section.id).
+        const { courseId, sectionId } = this.props
+        client.deleteCourseLection(courseId, sectionId, lection.id).
         then((result) => {
-          this.props.onDeleteSection(section)
+          this.props.onDeleteLection(sectionId, lection)
         })
       }
     })
@@ -56,6 +56,7 @@ class CourseLection extends React.Component {
               courseId={courseId} 
               sectionId={sectionId}
               lection={lection}
+              onUpdateLection={this.props.onUpdateLection}
               mode="edit"  
             />
             <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteLectionConfirmation(event, lection)}>

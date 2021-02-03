@@ -93,6 +93,8 @@ class CourseSection extends React.Component {
                 lection={lection}
                 courseId={courseId}
                 sectionId={section.id}
+                onUpdateLection={this.props.onUpdateLection}
+                onDeleteLection={this.props.onDeleteLection}
               />
             )) }
           </Card.Body>

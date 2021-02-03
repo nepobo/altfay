@@ -130,7 +130,7 @@ class CourseSectionForm extends React.Component {
                               { isSubmitting &&
                                 <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                               }
-                              &#160;{ window.t('add') }
+                              &#160;{ mode === 'new' ? window.t('add') : window.t('update') }
                             </Button>
                           </div>
                        </div>

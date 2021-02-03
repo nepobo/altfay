@@ -309,22 +309,6 @@ en:
   test_install: >
     This deployment is using a pre-configured testing server, you should replace this with your own.
     For details, see the %{href}.
-  update: Update
-  create: Create
-  edit: Edit
-  destroy: Destroy
-  approve: Approve
-  refuse: Refuse
-  change: Change
-  show_by: Show by
-  view_details: View details
-  unsubscribe: Unsubscribe
-  copy: Copy to
-  move: Move to
-  close: Close
-  share: Share
-  copy_of: Copy of
-  time_zone: Time zone
   verify:
     accept: Verify
     activated: Account verified!

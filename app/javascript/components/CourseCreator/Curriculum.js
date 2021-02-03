@@ -55,6 +55,34 @@ class Curriculum extends React.Component {
     }
   }
   
+  updateLection = (sectionId, updatedLection) => {
+    let newSections = cloneDeep(this.state.sections)
+    const index = newSections.findIndex(section => section.id == sectionId)
+    if (index !== -1) {
+      let newLections = [...newSections[index]['lections']]
+      newSections[index]['lections'] = newLections.map(lection => {
+        return lection.id == updatedLection.id ? updatedLection : lection
+      })
+      this.setState({ sections: newSections })
+    }
+  }
+  
+  deleteLection = (sectionId, deletedLection) => {
+    let newSections = cloneDeep(this.state.sections)
+    const index = newSections.findIndex(section => section.id == sectionId)
+    
+    if (index !== -1) {
+      let newLections = [...newSections[index]['lections']]
+      const lectionIndex = newLections.findIndex(lection => lection.id == deletedLection.id)
+      
+      if (lectionIndex !== -1) {
+        newLections.splice(lectionIndex, 1)
+        newSections[index]['lections'] = newLections
+        this.setState({ sections: newSections }) 
+      }
+    }
+  }
+  
   render() {
     const { locale, courseId } = this.props.match.params
     const { isLoading, sections } = this.state
@@ -86,6 +114,8 @@ class Curriculum extends React.Component {
                           onUpdateSection={this.updateSection}
                           onDeleteSection={this.deleteSection}
                           onAddLection={this.addLection} 
+                          onUpdateLection={this.updateLection}
+                          onDeleteLection={this.deleteLection}
                         />
                       ))}
                       

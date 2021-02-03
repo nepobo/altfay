@@ -6,6 +6,7 @@ ru:
     add_files: Добавить файлы
     add: Добавить
     cancel: Отмена
+    update: Обновить
     form:
       required: Не может быть пустым
     session:
