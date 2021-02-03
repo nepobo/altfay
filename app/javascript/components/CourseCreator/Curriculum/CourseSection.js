@@ -51,7 +51,7 @@ class CourseSection extends React.Component {
       <Card bg="light" border="secondary" style={{marginBottom: '15px'}}>
         <Card.Header className="d-flex">
           <div>
-            <h6 className="d-inline">
+            <h6 className="d-inline mg-r-10">
               { section.title }
             </h6>  
             <CourseSectionForm 
@@ -61,7 +61,7 @@ class CourseSection extends React.Component {
               onUpdateSection={this.props.onUpdateSection}
               mode="edit"  
             />
-            <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteSectionConfirmation(event, section)}>
+            <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteSectionConfirmation(event, section)} style={{padding: '3px 7px'}}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             </button>
           </div>

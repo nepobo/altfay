@@ -408,7 +408,10 @@ Rails.application.routes.draw do
        resources :courses do
          scope module: 'courses' do   
            resources :sections do 
-             resources :lections
+             resources :lections do 
+               put :add_content
+               delete :remove_content
+             end 
            end 
          end 
        end 

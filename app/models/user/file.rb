@@ -42,7 +42,8 @@ class User::File < ApplicationRecord
     
   scope :ordered, -> { order(:position, :name) }
   scope :ordered_by_content, -> { order(:folder_id, :position, :name) }
-  scope :roots, -> { where(folder_id: nil) }  
+  scope :roots, -> { where(folder_id: nil) }
+  scope :videos, -> { where(content_type: 'User::Video') }  
   
   delegate :url, :image_url, :file_type, to: :content, allow_nil: true
   
@@ -77,11 +78,11 @@ class User::File < ApplicationRecord
   end
     
   def video?
-    self.content_type == "User::Video"
+    self.content_type == 'User::Video'
   end
   
   def document?
-    self.content_type == "User::Document"
+    self.content_type == 'User::Document'
   end
   
   def image?

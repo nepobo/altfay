@@ -58,8 +58,8 @@ class Client {
       });        
   }
   
-  getFileStructure() {
-    return this.callApi("/api/v1/files/get_file_structure.json")
+  getFileStructure(onlyVideo=false) {
+    return this.callApi("/api/v1/files/get_file_structure.json?only_video=" + onlyVideo)
       .catch((error) => {
         this.handleApiError(error);
         return [];
@@ -172,6 +172,14 @@ class Client {
   
   deleteCourseLection(courseId, sectionId, lectionId) {
     return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '.json', {}, 'DELETE')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  addCourseLectionContent(courseId, sectionId, lectionId, fileId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '/add_content.json', {}, 'PUT', {file_id: fileId})
       .catch((error) => {
         this.handleApiError(error)
         return {}

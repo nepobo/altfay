@@ -25,6 +25,23 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   def destroy
     @lection.destroy
     render json: { success: true }
+  end 
+  
+  def add_content
+    @lection = @section.lections.find params[:lection_id]
+    if params[:file_id] &&
+       (file = current_user.files.find_by_id params[:file_id]).present? && 
+       file.video? &&
+       @lection.update_attributes(content_id: file.id, 
+                                  content_type: 'User::File')
+      render partial: 'lection', locals: { lection: @lection }                            
+    else  
+      render json: { success: false }
+    end
+  end
+  
+  def remove_content
+    render json: { success: true }
   end     
 
   private

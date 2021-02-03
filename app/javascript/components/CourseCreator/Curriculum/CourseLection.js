@@ -1,8 +1,9 @@
 import React from 'react'
-import { Card, Button } from 'react-bootstrap'
+import { Card, Button, Dropdown } from 'react-bootstrap'
 import Swal from 'sweetalert2'
 import { client } from '../../Client'
 import CourseLectionForm from './CourseLectionForm'
+import GroupFilesTree from '../../GroupFilesTree'
 
 class CourseLection extends React.Component {
   
@@ -45,11 +46,29 @@ class CourseLection extends React.Component {
     const { lection, courseId, sectionId } = this.props
     const { open } = this.state
     
+    console.log(lection)
+    
+    const addVideoBtn = (
+      <Dropdown style={{display: 'inline'}}>
+        <Dropdown.Toggle variant="white" size="xs" id="lection-actions">
+          { lection.content.id ? 'Change Video' : 'Add Video'}
+        </Dropdown.Toggle>
+
+        <Dropdown.Menu>
+          <Dropdown.Item href="#" onClick={() => this.refs.filesSelector.handleOpen()}>Add from a library</Dropdown.Item>
+          <Dropdown.Item href="#">Upload new</Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown>
+    )
+    
     return (
       <Card style={{marginBottom: '15px'}}>
         <Card.Header className="d-flex">
           <div>
-            <h6 className="d-inline">
+            { lection.content.id && 
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-youtube"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+            }
+            <h6 className="d-inline mg-l-5 mg-r-10">
               { lection.title }
             </h6>  
             <CourseLectionForm 
@@ -59,12 +78,14 @@ class CourseLection extends React.Component {
               onUpdateLection={this.props.onUpdateLection}
               mode="edit"  
             />
-            <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteLectionConfirmation(event, lection)}>
+            <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteLectionConfirmation(event, lection)} style={{padding: '3px 7px'}}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             </button>
           </div>
           
           <div className="ml-auto">
+            { !lection.content.id && addVideoBtn }
+            
             <a href="#" className="ml-3 text-body" onClick={this.handleChevronClick}>
               { open 
                 ?
@@ -73,10 +94,30 @@ class CourseLection extends React.Component {
                 <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
               }  
             </a>
+            
+            <GroupFilesTree 
+              ref="filesSelector" 
+              target="lection" 
+              courseId={courseId}
+              sectionId={sectionId}
+              lectionId={lection.id}
+              onFileAdd={this.props.onUpdateLection}
+            />
           </div>
         </Card.Header>
         { open &&
           <Card.Body>
+            { lection.content.id &&
+              <div className="media">
+                <img src={lection.content.image_url} className="mr-3" width="50px" height="auto"/>
+                <div className="media-body d-flex">
+                  <h6 className="mt-0">{ lection.content.name }</h6>
+                  <div className="ml-auto">
+                    { addVideoBtn }
+                  </div>
+                </div>
+              </div>
+            }
           </Card.Body>
         }
       </Card>

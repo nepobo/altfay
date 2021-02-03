@@ -30,9 +30,12 @@ class Api::V1::FilesController < DashboardApiController
   end
   
   def get_file_structure
+    @only_video = params[:only_video]
     @folders = current_user.file_folders.ordered.arrange
-    @files = current_user.files.roots
-    render json: { file_structure: file_structure_json_list(files: @files, folders: @folders).to_json }
+    @files = @only_video ? current_user.files.videos : current_user.files
+    render json: { file_structure: file_structure_json_list(files: @files.roots, 
+                                                            folders: @folders,
+                                                            only_video: @only_video).to_json }
   end    
   
   private
@@ -41,5 +44,5 @@ class Api::V1::FilesController < DashboardApiController
     params.require(:file).permit(:title, :file_orig_name, :file_url, 
                                  :file_type, :file_size, :folder_id)
   end
-   
+ 
 end

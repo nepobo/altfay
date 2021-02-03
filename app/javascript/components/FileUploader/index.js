@@ -71,7 +71,7 @@ class FileUploader extends React.Component {
   }
 
   handleOpen () {
-    console.log(this.state.usedSpace, this.state.storageLimit)
+    //console.log(this.state.usedSpace, this.state.storageLimit)
     if (this.state.usedSpace < this.state.storageLimit) {
       this.setState({ modalOpen: true })  
     } else {
