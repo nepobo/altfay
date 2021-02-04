@@ -15,6 +15,15 @@ module Course
                         
     validates :title, presence: true, length: { maximum: 80 }
     
-    scope :ordered, -> { order(:position) }                 
+    before_create :set_position
+    
+    scope :ordered, -> { order('position ASC') }                 
+  
+    private 
+    
+    def set_position
+      p = section.lections.ordered.last&.position || 0
+      self.position = p + 1 
+    end
   end
 end

@@ -5,13 +5,54 @@ import { client } from '../../Client'
 import CourseSectionForm from './CourseSectionForm'
 import CourseLectionForm from './CourseLectionForm'
 import CourseLection from './CourseLection'
-import { sortableHandle } from 'react-sortable-hoc'
+import { sortableHandle, SortableContainer, SortableElement } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
   <span className="mg-r-10">
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3" y2="6"></line><line x1="3" y1="12" x2="3" y2="12"></line><line x1="3" y1="18" x2="3" y2="18"></line></svg>
   </span>
 ))
+
+const SortableLection = SortableElement(({lection, 
+                                          courseId, 
+                                          sectionId,
+                                          onUpdateLection,
+                                          onDeleteLection
+                                        }) => {
+  return (
+    <CourseLection 
+      lection={lection}
+      courseId={courseId}
+      sectionId={sectionId}
+      onUpdateLection={onUpdateLection}
+      onDeleteLection={onDeleteLection}
+    />
+  )
+})
+
+const SortableLectionsList = SortableContainer(({lections,
+                                                 lection, 
+                                                 courseId, 
+                                                 sectionId,
+                                                 onUpdateLection,
+                                                 onDeleteLection  
+                                               }) => {
+  return (
+    <div>
+      {lections.map((lection, index) => (
+        <SortableLection 
+          lection={lection} 
+          key={`lection-${lection.id}`}
+          index={index} 
+          courseId={courseId}
+          sectionId={sectionId}
+          onUpdateLection={onUpdateLection}
+          onDeleteLection={onDeleteLection}
+        />
+      ))}
+    </div>
+  )
+})
 
 class CourseSection extends React.Component {
   
@@ -49,7 +90,7 @@ class CourseSection extends React.Component {
       }
     })
   }
-  
+    
   render() {
     const { section, courseId } = this.props
     const { open } = this.state
@@ -95,16 +136,15 @@ class CourseSection extends React.Component {
         </Card.Header>
         { open &&
           <Card.Body>
-            { section.lections.map(lection => (
-              <CourseLection 
-                key={lection.id}
-                lection={lection}
-                courseId={courseId}
-                sectionId={section.id}
-                onUpdateLection={this.props.onUpdateLection}
-                onDeleteLection={this.props.onDeleteLection}
-              />
-            )) }
+            <SortableLectionsList 
+              lections={section.lections}
+              courseId={courseId}
+              sectionId={section.id}
+              onUpdateLection={this.props.onUpdateLection}
+              onDeleteLection={this.props.onDeleteLection}
+              onSortEnd={({oldIndex, newIndex}) => this.props.onLectionsSortEnd(section, oldIndex, newIndex)}
+              useDragHandle
+            />
           </Card.Body>
         }
       </Card>

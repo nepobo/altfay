@@ -412,6 +412,7 @@ Rails.application.routes.draw do
              resources :lections do 
                put :add_content
                delete :remove_content
+               put :sort, on: :collection
              end 
            end 
          end 

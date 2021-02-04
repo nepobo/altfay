@@ -42,7 +42,15 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   
   def remove_content
     render json: { success: true }
-  end     
+  end
+  
+  def sort 
+    params[:lections].each_with_index do |id, index|
+      lection = @section.lections.find_by_id id
+      lection.update_attributes(position: index + 1) if lection
+    end
+    render json: { success: true }
+  end
 
   private
   

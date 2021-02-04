@@ -15,7 +15,8 @@ const SortableCourseSection = SortableElement(({section,
                                                 onDeleteSection,
                                                 onAddLection,
                                                 onUpdateLection,
-                                                onDeleteLection
+                                                onDeleteLection,
+                                                onLectionsSortEnd
                                               }) => {
   return (
     <CourseSection 
@@ -27,6 +28,7 @@ const SortableCourseSection = SortableElement(({section,
       onAddLection={onAddLection} 
       onUpdateLection={onUpdateLection}
       onDeleteLection={onDeleteLection}
+      onLectionsSortEnd={onLectionsSortEnd}
     />
   )
 })
@@ -37,7 +39,8 @@ const SortableSectionsList = SortableContainer(({sections,
                                                  onDeleteSection,
                                                  onAddLection,
                                                  onUpdateLection,
-                                                 onDeleteLection
+                                                 onDeleteLection,
+                                                 onLectionsSortEnd
                                                }) => {
   return (
     <div>
@@ -52,6 +55,7 @@ const SortableSectionsList = SortableContainer(({sections,
           onAddLection={onAddLection} 
           onUpdateLection={onUpdateLection}
           onDeleteLection={onDeleteLection}
+          onLectionsSortEnd={onLectionsSortEnd}
         />
       ))}
     </div>
@@ -137,10 +141,24 @@ class Curriculum extends React.Component {
   
   onSortEnd = ({oldIndex, newIndex}) => {
     const courseId = this.props.match.params.courseId
-    const sortedSections = arrayMove(this.state.sections, oldIndex, newIndex);
-    this.setState({ sections: sortedSections });
-    const sectionIds = sortedSections.map(section => section.id); 
-    client.sortSections(courseId, sectionIds);
+    const sortedSections = arrayMove(this.state.sections, oldIndex, newIndex)
+    this.setState({ sections: sortedSections })
+    const sectionIds = sortedSections.map(section => section.id)
+    client.sortSections(courseId, sectionIds)
+  }
+  
+  lectionsSortEnd = (sortedSection, oldIndex, newIndex) => {
+    const courseId = this.props.match.params.courseId
+    const newSections = this.state.sections.map(section => {
+      if (section.id === sortedSection.id) {
+        const sortedLections = arrayMove(section['lections'], oldIndex, newIndex)
+        section['lections'] = sortedLections
+        const lectionIds = sortedLections.map(lection => lection.id) 
+        client.sortLections(courseId, sortedSection.id, lectionIds) 
+      } 
+      return section
+    })
+    this.setState({ sections: newSections })
   }
   
   render() {
@@ -174,6 +192,7 @@ class Curriculum extends React.Component {
                         onAddLection={this.addLection} 
                         onUpdateLection={this.updateLection}
                         onDeleteLection={this.deleteLection}
+                        onLectionsSortEnd={this.lectionsSortEnd}
                         onSortEnd={this.onSortEnd}
                         useDragHandle
                       />
