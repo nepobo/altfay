@@ -154,6 +154,14 @@ class Client {
       });    
   }
   
+  sortSections(courseId, sectionIds) {
+    return client.callApi('/api/v1/courses/' + courseId + '/sections/sort.json', {}, 'PUT', { sections: sectionIds })
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   createCourseLection(courseId, sectionId, data) {
     return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections.json', {}, 'POST', {lection: data})
       .catch((error) => {

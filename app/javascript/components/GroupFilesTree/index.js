@@ -40,6 +40,8 @@ class GroupFilesTree extends React.Component {
   }
   
   onCheck = (checked) => {
+    console.log(this.state.nodes)
+    
     this.setState({ checked })
   }
 
@@ -50,19 +52,33 @@ class GroupFilesTree extends React.Component {
   sendFiles = () => {
     const { target, courseId, sectionId, lectionId } = this.props
     
-    this.setState({ buttonDisabled: true })
-    
     if ( target === "group") { 
+      this.setState({ buttonDisabled: true })
       client.createGroupFiles(this.state.checked, window.group_id).
       then((response) => {
         document.location.reload()
       })
     } else if ( target === "homework" ) {
+      this.setState({ buttonDisabled: true })
       client.createHomeworkFiles(this.state.checked, window.homework_id).
       then((response) => {
         document.location.reload()
       })
     } else if ( target === "lection" ) {
+      const checked = this.state.checked
+      
+      if (checked.length === 0) {
+        toastrNotification({ type: 'warning', title: 'Select a file please'})
+        return
+      }
+      
+      if (checked.length > 1) {
+        toastrNotification({ type: 'warning', title: 'Select only one file please'})
+        return
+      }
+      
+      this.setState({ buttonDisabled: true })
+      
       client.addCourseLectionContent(courseId, sectionId, lectionId, this.state.checked[0])
       .then((lection) => {
         this.setState({ buttonDisabled: false })
@@ -70,7 +86,7 @@ class GroupFilesTree extends React.Component {
           this.handleClose()
           this.props.onFileAdd(sectionId, lection)
         } else {
-          toastrNotification({success: false, title: 'Unable to attach a video'})
+          toastrNotification({ type: 'error', title: 'Unable to attach a video' })
         }
       })
     } else {
@@ -109,7 +125,7 @@ class GroupFilesTree extends React.Component {
                   nodes={nodes}
                   onCheck={this.onCheck}
                   onExpand={this.onExpand}
-                  onlyLeafCheckboxes={this.props.target === "homework"}
+                  onlyLeafCheckboxes={this.props.target === "homework" || this.props.target === "lection"}
               />
             }  
           </Modal.Body>

@@ -55,7 +55,7 @@ class Conversation extends Component {
       }
     } else {
       if ( data.author_id === this.props.current_user_id ) {
-        toastrNotification({ success: false, message: data.errors })
+        toastrNotification({ type: 'success', message: data.errors })
       }
     }
   }

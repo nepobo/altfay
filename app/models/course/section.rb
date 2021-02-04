@@ -10,6 +10,6 @@ module Course
     validates :title, presence: true, length: { maximum: 80 }
     validates :description, length: { maximum: 200 }
     
-    scope :ordered, -> { order(:position) }                 
+    scope :ordered, -> { order('position DESC') }                 
   end
 end 

@@ -66,11 +66,11 @@ class Details extends React.Component {
                     client.updateCourse(course.id, values)
                     .then((course) => {
                       if (course.id) {
-                        toastrNotification({success: true, title: 'Updated'})
+                        toastrNotification({ type: 'success', title: 'Updated' })
                         this.props.onUpdateCourse(course)
                       } else {
                         //const errors = course
-                        toastrNotification({success: false, title: 'Not Updated'})
+                        toastrNotification({ type: 'error', title: 'Not Updated' })
                       }
                       setSubmitting(false)
                     })

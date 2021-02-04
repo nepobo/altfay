@@ -31,7 +31,15 @@ class Api::V1::Courses::SectionsController < DashboardApiController
     section = @course.sections.find params[:id]
     section.destroy
     render json: { success: true }
-  end     
+  end
+  
+  def sort 
+    params[:sections].each_with_index do |id, index|
+      section = @course.sections.find_by_id id
+      section.update_attributes(position: index + 1) if section
+    end
+    render json: { success: true }
+  end      
 
   private
   

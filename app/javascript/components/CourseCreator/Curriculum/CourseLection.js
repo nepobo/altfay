@@ -45,20 +45,22 @@ class CourseLection extends React.Component {
   render() {
     const { lection, courseId, sectionId } = this.props
     const { open } = this.state
-    
-    console.log(lection)
-    
+        
     const addVideoBtn = (
-      <Dropdown style={{display: 'inline'}}>
-        <Dropdown.Toggle variant="white" size="xs" id="lection-actions">
-          { lection.content.id ? 'Change Video' : 'Add Video'}
-        </Dropdown.Toggle>
-
-        <Dropdown.Menu>
-          <Dropdown.Item href="#" onClick={() => this.refs.filesSelector.handleOpen()}>Add from a library</Dropdown.Item>
-          <Dropdown.Item href="#">Upload new</Dropdown.Item>
-        </Dropdown.Menu>
-      </Dropdown>
+      <button className="btn btn-xs mg-r-5 btn-white" onClick={() => this.refs.filesSelector.handleOpen()} style={{display: 'inline'}}>
+        { lection.content.id 
+          ? 
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
+            &#160;Change Video
+          </span>
+          : 
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            &#160;Add Video
+          </span>
+        }
+      </button>
     )
     
     return (
@@ -66,7 +68,7 @@ class CourseLection extends React.Component {
         <Card.Header className="d-flex">
           <div>
             { lection.content.id && 
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-youtube"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-youtube"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
             }
             <h6 className="d-inline mg-l-5 mg-r-10">
               { lection.title }

@@ -5,6 +5,58 @@ import CourseCreatorNav from './CourseCreatorNav'
 import CourseSectionForm from './Curriculum/CourseSectionForm'
 import CourseSection from './Curriculum/CourseSection'
 import Loader from '../../helpers/Loader'
+import { SortableContainer, SortableElement } from 'react-sortable-hoc'
+import arrayMove from 'array-move'
+
+
+const SortableCourseSection = SortableElement(({section, 
+                                                courseId, 
+                                                onUpdateSection,
+                                                onDeleteSection,
+                                                onAddLection,
+                                                onUpdateLection,
+                                                onDeleteLection
+                                              }) => {
+  return (
+    <CourseSection 
+      section={section} 
+      key={section.id} 
+      courseId={courseId}
+      onUpdateSection={onUpdateSection}
+      onDeleteSection={onDeleteSection}
+      onAddLection={onAddLection} 
+      onUpdateLection={onUpdateLection}
+      onDeleteLection={onDeleteLection}
+    />
+  )
+})
+
+const SortableSectionsList = SortableContainer(({sections,
+                                                 courseId, 
+                                                 onUpdateSection,
+                                                 onDeleteSection,
+                                                 onAddLection,
+                                                 onUpdateLection,
+                                                 onDeleteLection
+                                               }) => {
+  return (
+    <div>
+      {sections.map((section, index) => (
+        <SortableCourseSection 
+          section={section} 
+          key={`item-${section.id}`}
+          index={index} 
+          courseId={courseId}
+          onUpdateSection={onUpdateSection}
+          onDeleteSection={onDeleteSection}
+          onAddLection={onAddLection} 
+          onUpdateLection={onUpdateLection}
+          onDeleteLection={onDeleteLection}
+        />
+      ))}
+    </div>
+  )
+})
   
 class Curriculum extends React.Component {
   
@@ -83,6 +135,14 @@ class Curriculum extends React.Component {
     }
   }
   
+  onSortEnd = ({oldIndex, newIndex}) => {
+    const courseId = this.props.match.params.courseId
+    const sortedSections = arrayMove(this.state.sections, oldIndex, newIndex);
+    this.setState({ sections: sortedSections });
+    const sectionIds = sortedSections.map(section => section.id); 
+    client.sortSections(courseId, sectionIds);
+  }
+  
   render() {
     const { locale, courseId } = this.props.match.params
     const { isLoading, sections } = this.state
@@ -106,18 +166,17 @@ class Curriculum extends React.Component {
                 { !isLoading && 
                   <div className="row">
                     <div className="col-12">
-                      { sections.map(section => (
-                        <CourseSection 
-                          section={section} 
-                          key={section.id} 
-                          courseId={courseId}
-                          onUpdateSection={this.updateSection}
-                          onDeleteSection={this.deleteSection}
-                          onAddLection={this.addLection} 
-                          onUpdateLection={this.updateLection}
-                          onDeleteLection={this.deleteLection}
-                        />
-                      ))}
+                      <SortableSectionsList 
+                        sections={sections}
+                        courseId={courseId}
+                        onUpdateSection={this.updateSection}
+                        onDeleteSection={this.deleteSection}
+                        onAddLection={this.addLection} 
+                        onUpdateLection={this.updateLection}
+                        onDeleteLection={this.deleteLection}
+                        onSortEnd={this.onSortEnd}
+                        useDragHandle
+                      />
                       
                       <div className="row">
                         <div className="col-md-12 text-right">
