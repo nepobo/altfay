@@ -15,6 +15,7 @@ ru:
     form:
       required: Не может быть пустым
       too_long: Слишком длинное
+      only_integer: Должно быть целым числом
     session:
       expired: Ваша сессия истекла
       page_will_be_reloaded: Текущая страница будет перезагружена
@@ -102,3 +103,10 @@ ru:
       link_title: Название
       link_title_description: Описательный заголовок 
       select_video_file: Выберите видео файл
+      price: Цена
+      price_placeholder: Цена курса
+      discount_price: Цена со скидкой
+      discount_price_placeholder: Цена курса со скидкой
+      discount_price_hint: Оставьте пустым если не собираетесь применять скидку
+      has_discount: Скидка на курс
+      less_then_price: Должно быть меньше цены без скидки

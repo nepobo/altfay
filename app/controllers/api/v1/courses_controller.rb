@@ -31,7 +31,8 @@ class Api::V1::CoursesController < DashboardApiController
                                    :sub_title, 
                                    :course_category_id,
                                    :description,
-                                   :image)
+                                   :image,
+                                   price_attributes: [])
   end
   
 end  

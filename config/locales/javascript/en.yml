@@ -14,6 +14,8 @@ en:
     not_updated: Unable to update
     form:
       required: Can't be empty
+      too_long: Too long
+      only_integer: Must be integer
     session:
       expired: Your session is expired
       page_will_be_reloaded: This page will be reloaded 
@@ -100,4 +102,11 @@ en:
       new_link: New link
       link_title: Title
       link_title_description: Link title
-      select_video_file: Choose a video file  
+      select_video_file: Choose a video file
+      price: Price
+      price_placeholder: Course price
+      discount_price: Discount price
+      discount_price_placeholder: Course discount price
+      discount_price_hint: 'Keep it empty if you dont want to apply discount'
+      has_discount: Has discount
+      less_then_price: Must be less then main price

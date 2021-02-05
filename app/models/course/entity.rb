@@ -17,6 +17,8 @@ module Course
     
     after_create -> { create_price }
     
+    accepts_nested_attributes_for :price, update_only: true
+    
     def image_url
       return dev_image_url if Rails.env.development?
       [app_config.media_server_url, 
