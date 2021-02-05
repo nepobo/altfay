@@ -6,3 +6,5 @@ ru:
         new_course: Новый курс
       new:
         new_course: Новый курс
+      show:
+        courses: Курсы  

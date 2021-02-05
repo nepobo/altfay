@@ -18,6 +18,13 @@
 <% end %>
 
 <% content_for :content_body do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.courses'), tutor_courses_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @course.title %></li>
+    </ol>
+  </nav>
+  
   <div 
     id="courseCreator" 
     data-course="<%= ApplicationController.render(partial: 'api/v1/courses/course', locals: {course: @course}) %>"

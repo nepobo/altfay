@@ -56,7 +56,6 @@ class ImageCropper extends Component {
   }
 
   open = () => {
-    //src: this.props.employee.avatar_image_url()
     this.setState({ showModal: true, cropResult: null });
   }
 
@@ -73,18 +72,19 @@ class ImageCropper extends Component {
 
     return (
       <div>
-        <Button
-          bsclass="btn btn-white btn-outline btn-xs"
+        <button
+          className="btn btn-white btn-xs"
           type="button"
           onClick={ this.open }
         >
-          Change Image
-        </Button>
+          { window.t('course.upload_image') }
+        </button>
         <Modal show={ this.state.showModal } onHide={ this.close } size='lg'>
             <Modal.Body>
               <div className="row">
-                <div className="col-md-12">
+                <div className="col-md-12 text-center">
                   <div style={{ marginBottom: "10px" }}>
+                    <span className="mg-r-10">{ window.t('course.select_file') }</span>
                     <input type="file" onChange={ this.onChange } />
                   </div>
                 </div>
@@ -101,12 +101,14 @@ class ImageCropper extends Component {
                   />
                 </div>
               </div>
-              <div className="row">
-                <div className="col-md-12 text-center">
-                  <h1>Preview</h1>
-                  <div className="img-preview" style={{ height: 200, marginLeft: 'auto', marginRight: 'auto' }} />
+              { this.state.src.length > 0 &&
+                <div className="row">
+                  <div className="col-md-12 text-center">
+                    <h1>{ window.t('course.preview_image') }</h1>
+                    <div className="img-preview" style={{ height: 200, marginLeft: 'auto', marginRight: 'auto' }} />
+                  </div>
                 </div>
-              </div>
+              }
             </Modal.Body>
 
             <Modal.Footer className="justify-content-between">
@@ -117,7 +119,7 @@ class ImageCropper extends Component {
                  disabled={ !this.state.canSubmit }
                  onClick={ this.updateImage }
                > 
-                 Save
+                 { window.t('save') }
                </Button>
             </Modal.Footer>
         </Modal>

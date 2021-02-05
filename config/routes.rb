@@ -413,8 +413,9 @@ Rails.application.routes.draw do
                member do 
                  put :add_content
                  put :add_resources
-                 delete :remove_content
+                 put :add_link
                  delete :remove_resource
+                 delete :remove_link
                end 
                put :sort, on: :collection
              end 

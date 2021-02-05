@@ -6,7 +6,9 @@ class Api::V1::Courses::LectionsController < DashboardApiController
                                       :destroy,
                                       :add_content,
                                       :add_resources,
-                                      :remove_resource]
+                                      :add_link,
+                                      :remove_resource,
+                                      :remove_link]
   
   def create
     @lection = @section.lections.new(lection_params)
@@ -32,7 +34,6 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   end 
   
   def add_content
-    @lection = @section.lections.find params[:id]
     if params[:file_id] &&
        (file = current_user.files.find_by_id params[:file_id]).present? && 
        file.video? &&
@@ -44,12 +45,17 @@ class Api::V1::Courses::LectionsController < DashboardApiController
     end
   end
   
-  def remove_content
-    render json: { success: true }
+  def add_link
+    if params[:link] &&
+      (link = @lection.links.new(link_params)) &&
+      link.save
+      render partial: 'lection', locals: { lection: @lection }                            
+    else  
+      render json: { success: false }
+    end
   end
   
   def add_resources
-    @lection = @section.lections.find params[:id]
     if params[:file_ids] &&
        @lection.add_resources(file_ids: params[:file_ids])
       render partial: 'lection', locals: { lection: @lection }                            
@@ -62,7 +68,13 @@ class Api::V1::Courses::LectionsController < DashboardApiController
     resource = @lection.resources.find params[:resource_id]
     resource.destroy if resource
     render partial: 'lection', locals: { lection: @lection }
-  end  
+  end
+  
+  def remove_link
+    link = @lection.links.find params[:link_id]
+    link.destroy if link
+    render partial: 'lection', locals: { lection: @lection }
+  end 
   
   def sort 
     params[:lections].each_with_index do |id, index|
@@ -85,6 +97,10 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   
   def lection_params
     params.require(:lection).permit(:title, :description)
+  end
+  
+  def link_params
+    params.require(:link).permit(:name, :url)
   end
   
 end 

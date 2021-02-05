@@ -29,9 +29,8 @@ class CourseSectionForm extends React.Component {
     
     const validationSchema = Yup.object().shape({
       title: Yup.string()
-      .min(2, 'Too Short!')
       .max(60, 'Too Long!')
-      .required(window.t('form.required ')),
+      .required(window.t('form.required')),
       description: Yup.string()
       .max(200, 'Too Long!')
     })
@@ -97,17 +96,22 @@ class CourseSectionForm extends React.Component {
                    <form onSubmit={handleSubmit}>
                      <div className="form-group">
                        <label>Title</label>
-                       <input
-                         type="text"
-                         name="title"
-                         className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
-                         onChange={handleChange}
-                         onBlur={handleBlur}
-                         value={values.title}
-                       />
-                       {errors.title && touched.title && 
-                         <div className="invalid-feedback">{errors.title}</div>
-                       }
+                       <div className="input-group">
+                          <input
+                            type="text"
+                            name="title"
+                            className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            value={values.title}
+                          />
+                          <div className="input-group-append">
+                            <span className="input-group-text" id="title-addon">{ values.title.length > 60 ? 0 : (60 - values.title.length) }</span>
+                          </div>
+                          {errors.title && touched.title && 
+                            <div className="invalid-feedback">{errors.title}</div>
+                          }
+                       </div>
                      </div>
                      <div className="form-group">
                        <label>Description</label>

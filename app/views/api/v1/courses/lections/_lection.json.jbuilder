@@ -11,3 +11,7 @@ json.resources lection.resources do |resource|
   json.partial! 'api/v1/courses/lections/resource', resource: resource
 end 
 
+json.links lection.links do |link| 
+  json.partial! 'api/v1/courses/lections/link', link: link
+end 
+

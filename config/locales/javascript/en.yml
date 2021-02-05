@@ -7,6 +7,7 @@ en:
     add: Add
     cancel: Cancel
     update: Update
+    save: Save
     form:
       required: Can't be empty
     session:

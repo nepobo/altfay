@@ -7,6 +7,7 @@ ru:
     add: Добавить
     cancel: Отмена
     update: Обновить
+    save: Сохранить
     form:
       required: Не может быть пустым
     session:
@@ -57,3 +58,18 @@ ru:
     submission:
       new: Добавить решение
       add_files: Добавить файлы
+    course:
+      details: Детали
+      curriculum: Учебный план
+      price: Цена
+      title: Заголовок курса
+      title_placeholder: Введите заголовок курса
+      subtitle: Подзаголовок курса
+      subtitle_placeholder: Введите подзаголовок курса
+      category: Категория
+      descritpion: Описание курса
+      image: Изображение
+      image_requirements: 'Загрузите изображение своего курса здесь. Важные требования: jpg, jpeg, gif, png, без текста на изображении.'
+      upload_image: Загрузить изображение
+      preview_image: Предварительный просмотр
+      select_file: Выберите файл

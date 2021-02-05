@@ -1,5 +1,10 @@
-en:
+ru:
   tutor:
     courses:
       index:
-        new:
+        all_courses: All courses
+        new_course: New course
+      new:
+        new_course: New course
+      show:
+        courses: Courses

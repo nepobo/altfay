@@ -33,7 +33,6 @@ class Details extends React.Component {
     
     const validationSchema = Yup.object().shape({
       title: Yup.string()
-      .min(10, 'Too Short!')
       .max(60, 'Too Long!')
       .required('Required'),
       sub_title: Yup.string()
@@ -89,21 +88,27 @@ class Details extends React.Component {
                     <form onSubmit={handleSubmit}>
                       <div className="form-row">
                         <div className="form-group col-md-6">
-                          <label>Title</label>
-                          <input
-                            type="text"
-                            name="title"
-                            className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            value={values.title}
-                          />
-                          {errors.title && touched.title && 
-                            <div className="invalid-feedback">{errors.title}</div>
-                          }
+                          <label>{ window.t('course.title') }</label>
+                          <div className="input-group">
+                             <input
+                               type="text"
+                               name="title"
+                               className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
+                               onChange={handleChange}
+                               onBlur={handleBlur}
+                               value={values.title}
+                               placeholder={ window.t('course.title_placeholder') }
+                             />
+                             <div className="input-group-append">
+                               <span className="input-group-text" id="title-addon">{ values.title.length > 60 ? 0 : (60 - values.title.length) }</span>
+                             </div>
+                             {errors.title && touched.title && 
+                               <div className="invalid-feedback">{errors.title}</div>
+                             }
+                          </div>
                         </div>
                         <div className="form-group col-md-6">
-                          <label>Category</label>
+                          <label>{ window.t('course.category') }</label>
                           <select
                             onChange={handleChange} 
                             className="form-control"
@@ -123,49 +128,60 @@ class Details extends React.Component {
                         </div>
                       </div>
                       <div className="form-group">
-                        <label>Subtitle</label>
-                        <input
-                          type="text"
-                          name="sub_title"
-                          className={"form-control " + (errors.title && touched.title ? 'is-invalid' : '')}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          value={values.sub_title}
-                        />
-                        {errors.sub_title && touched.sub_title && 
-                          <div className="invalid-feedback">{errors.sub_title}</div>
-                        }
+                        <label>{ window.t('course.subtitle') }</label>
+                        <div className="input-group">
+                           <input
+                             type="text"
+                             name="sub_title"
+                             className={"form-control " + (errors.sub_title && touched.sub_title ? 'is-invalid' : '')}
+                             onChange={handleChange}
+                             onBlur={handleBlur}
+                             value={values.sub_title}
+                             placeholder={ window.t('course.subtitle_placeholder') }
+                           />
+                           <div className="input-group-append">
+                             <span className="input-group-text" id="subtitle-addon">{ values.sub_title.length > 120 ? 0 : (120 - values.sub_title.length) }</span>
+                           </div>
+                           {errors.sub_title && touched.sub_title && 
+                             <div className="invalid-feedback">{errors.sub_title}</div>
+                           }
+                        </div>
                       </div>
                       <div className="form-group">
-                        <label>Description</label>
+                        <label>{ window.t('course.descritpion') }</label>
                         <Editor
                           value={values.description}
                           apiKey="twiz0k7q1xl3d1v8ftfoe9dxtpdfxe9dq1figqsnb819zfgg"
                           init={{
                             height: 200,
-                            menubar: false
+                            menubar: false,
+                            language: window.locale
                           }}
                           onEditorChange={this.handleEditorChange}
                         />
                       </div>
                       <div className="form-group">
-                        <label>Image</label>
+                        <label>{ window.t('course.image') }</label>
                         <div className="row">
-                          <div className="col-sm-6">
-                            <figure className="pos-relative mg-b-0 wd-lg-50p">
-                              <img src={imageSrc || course.image_url} className="img-fit-cover" alt="Responsive image" />
-                            </figure>
-                          </div>
-                          <div className="col-sm-6">
-                            Description text
-                            <ImageCropper onUpdateImage={this.updateImageSrc} />
+                          <div className="col-12">
+                            <div className="d-flex">
+                              <div>
+                                <figure className="pos-relative mg-b-0">
+                                  <img src={imageSrc || course.image_url} className="img-fit-cover" style={{maxWidth: '350px', height: 'auto'}} />
+                                </figure>
+                              </div>
+                              <div className="mg-l-30">
+                                { window.t('course.image_requirements') }
+                                <ImageCropper onUpdateImage={this.updateImageSrc} />
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
                       <div className="row">
                         <div className="col-12 text-right">
                           <button type="submit" className="btn btn-primary" disabled={isSubmitting || !isValid}>
-                            Submit
+                            { window.t('save') }
                           </button>
                         </div>
                       </div>  
