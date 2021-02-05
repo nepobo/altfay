@@ -89,6 +89,26 @@ class GroupFilesTree extends React.Component {
           toastrNotification({ type: 'error', title: 'Unable to attach a video' })
         }
       })
+    } else if (target === "lection_resource") {
+      const checked = this.state.checked
+      
+      if (checked.length === 0) {
+        toastrNotification({ type: 'warning', title: 'Select a file please'})
+        return
+      }
+      
+      this.setState({ buttonDisabled: true })
+      
+      client.addCourseLectionResources(courseId, sectionId, lectionId, this.state.checked)
+      .then((lection) => {
+        this.setState({ buttonDisabled: false })
+        if (lection.id) {
+          this.handleClose()
+          this.props.onFileAdd(sectionId, lection)
+        } else {
+          toastrNotification({ type: 'error', title: 'Unable to attach resources' })
+        }
+      })
     } else {
       return false
     } 
@@ -100,7 +120,7 @@ class GroupFilesTree extends React.Component {
     
     return (
       <>
-        { target !== 'lection' &&  
+        { target !== 'lection' && target !== 'lection_resource' &&  
           <a className="btn btn-sm btn-white d-flex align-items-center mg-r-5" href="#" onClick={() => this.handleOpen()}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-paperclip"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
             <span className="d-none d-sm-inline mg-l-5">

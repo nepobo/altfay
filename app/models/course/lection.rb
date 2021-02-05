@@ -17,7 +17,19 @@ module Course
     
     before_create :set_position
     
-    scope :ordered, -> { order('position ASC') }                 
+    scope :ordered, -> { order('position ASC') }
+    
+    def add_resources(file_ids:)
+      return false if file_ids.blank?
+      
+      files = User::File.find file_ids
+      
+      ActiveRecord::Base.transaction do 
+        files.each do |file|
+          resources.create!(content_id: file.id, content_type: file.class.name)
+        end
+      end    
+    end                   
   
     private 
     

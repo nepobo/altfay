@@ -2,7 +2,11 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   respond_to :json
 
   before_action :find_course_and_section
-  before_action :find_lection, only: [:update, :destroy]
+  before_action :find_lection, only: [:update, 
+                                      :destroy,
+                                      :add_content,
+                                      :add_resources,
+                                      :remove_resource]
   
   def create
     @lection = @section.lections.new(lection_params)
@@ -28,7 +32,7 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   end 
   
   def add_content
-    @lection = @section.lections.find params[:lection_id]
+    @lection = @section.lections.find params[:id]
     if params[:file_id] &&
        (file = current_user.files.find_by_id params[:file_id]).present? && 
        file.video? &&
@@ -43,6 +47,22 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   def remove_content
     render json: { success: true }
   end
+  
+  def add_resources
+    @lection = @section.lections.find params[:id]
+    if params[:file_ids] &&
+       @lection.add_resources(file_ids: params[:file_ids])
+      render partial: 'lection', locals: { lection: @lection }                            
+    else  
+      render json: { success: false }
+    end
+  end
+  
+  def remove_resource
+    resource = @lection.resources.find params[:resource_id]
+    resource.destroy if resource
+    render partial: 'lection', locals: { lection: @lection }
+  end  
   
   def sort 
     params[:lections].each_with_index do |id, index|

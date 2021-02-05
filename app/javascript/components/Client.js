@@ -194,6 +194,22 @@ class Client {
       });    
   }
   
+  addCourseLectionResources(courseId, sectionId, lectionId, fileIds) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '/add_resources.json', {}, 'PUT', {file_ids: fileIds})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });
+  }
+  
+  deleteCourseLectionResource(courseId, sectionId, lectionId, resourceId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '/remove_resource.json?resource_id=' + resourceId, {}, 'DELETE')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });
+  }
+  
   sortLections(courseId, sectionId, lectionIds) {
     return client.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/sort.json', {}, 'PUT', { lections: lectionIds })
       .catch((error) => {
