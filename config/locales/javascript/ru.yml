@@ -8,8 +8,13 @@ ru:
     cancel: Отмена
     update: Обновить
     save: Сохранить
+    _yes: Да
+    _no: Нет
+    updated: Успешно обновлено
+    not_updated: Произошли ошибки при изменении
     form:
       required: Не может быть пустым
+      too_long: Слишком длинное
     session:
       expired: Ваша сессия истекла
       page_will_be_reloaded: Текущая страница будет перезагружена
@@ -62,6 +67,7 @@ ru:
       details: Детали
       curriculum: Учебный план
       price: Цена
+      publication: Публикация
       title: Заголовок курса
       title_placeholder: Введите заголовок курса
       subtitle: Подзаголовок курса
@@ -73,3 +79,26 @@ ru:
       upload_image: Загрузить изображение
       preview_image: Предварительный просмотр
       select_file: Выберите файл
+      new_section: Новый раздел
+      section_title: Название раздела
+      section_title_placeholder: Введите название раздела
+      section_description_placeholder: Введите описание раздела
+      section_description: Описание раздела
+      delete_section_confirm: Вы действительно хотите удалить секцию?
+      new_lection: Новая лекция
+      add_lection_content: Добавить видео
+      change_lection_content: Изменить содержимое
+      lection_title: Название лекции
+      lection_title_placeholder: Введите название леции
+      lection_description_placeholder: Введите описание лекции
+      lection_description: Описание лекции
+      delete_lection_confirm: Вы действительно хотите удалить лекцию?
+      lection_resources: Ресурсы для скачивания
+      lection_links: Внешние ресурсы
+      lection_add_resource: Скачиваемый ресурс
+      lection_add_link: Внешний ресурс
+      lection_content_hint: Добавьте видео в качестве главного содержимого лекции. Файлы и ссылки можно добавлять в качестве ресурсов. 
+      new_link: Новая ссылка
+      link_title: Название
+      link_title_description: Описательный заголовок 
+      select_video_file: Выберите видео файл

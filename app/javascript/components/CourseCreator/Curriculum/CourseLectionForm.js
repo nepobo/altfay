@@ -29,10 +29,10 @@ class CourseLectionForm extends React.Component {
     
     const validationSchema = Yup.object().shape({
       title: Yup.string()
-      .max(80, 'Too Long!')
+      .max(80, window.t('form.too_long'))
       .required(window.t('form.required')),
       description: Yup.string()
-      .max(200, 'Too Long!')
+      .max(200, window.t('form.too_long'))
     })
     
     return (
@@ -41,7 +41,7 @@ class CourseLectionForm extends React.Component {
             ?
             <a className="btn btn-xs btn-white" href="#" onClick={() => this.handleOpen()}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              &#160;New Lection
+              &#160;{ window.t('course.new_lection') }
             </a>
             :
             <button className="btn btn-xs mg-l-5 mg-r-5 btn-white" onClick={() => this.handleOpen()} style={{padding: '3px 7px'}}>
@@ -50,7 +50,7 @@ class CourseLectionForm extends React.Component {
           }   
           <Modal show={this.state.open} onHide={this.handleClose}>
             <Modal.Header closeButton>
-              <Modal.Title>{ mode == 'new' ? 'New Lection' : lection.title }</Modal.Title>
+              <Modal.Title>{ mode == 'new' ? window.t('course.new_lection') : lection.title }</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                <Formik
@@ -95,7 +95,7 @@ class CourseLectionForm extends React.Component {
                  }) => (
                    <form onSubmit={handleSubmit}>
                      <div className="form-group">
-                       <label>Title</label>
+                       <label>{ window.t('course.lection_title') }</label>
                        <div className="input-group">
                           <input
                             type="text"
@@ -104,6 +104,7 @@ class CourseLectionForm extends React.Component {
                             onChange={handleChange}
                             onBlur={handleBlur}
                             value={values.title}
+                            placeholder={ window.t('course.lection_title_placeholder') }
                           />
                           <div className="input-group-append">
                             <span className="input-group-text" id="title-addon">{ values.title.length > 80 ? 0 : (80 - values.title.length) }</span>
@@ -114,7 +115,7 @@ class CourseLectionForm extends React.Component {
                        </div>
                      </div>
                      <div className="form-group">
-                       <label>Description</label>
+                       <label>{ window.t('course.lection_description') }</label>
                        <textarea
                          type="text"
                          name="description"
@@ -122,6 +123,7 @@ class CourseLectionForm extends React.Component {
                          onChange={handleChange}
                          onBlur={handleBlur}
                          value={values.description}
+                         placeholder={ window.t('course.lection_description_placeholder') }
                        />
                        {errors.description && touched.description && 
                          <div className="invalid-feedback">{errors.description}</div>

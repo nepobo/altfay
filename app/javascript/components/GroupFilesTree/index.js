@@ -130,7 +130,12 @@ class GroupFilesTree extends React.Component {
         }    
         <Modal show={this.state.open} onHide={this.handleClose}>
           <Modal.Header closeButton>
-            <Modal.Title>{ window.t('chat.conversation.choose_files') }</Modal.Title>
+            <Modal.Title>
+              { target === 'lection' 
+                ? window.t('course.select_video_file')
+                : window.t('chat.conversation.choose_files') 
+              }
+            </Modal.Title>
           </Modal.Header>
           <Modal.Body>
             { this.state.isLoading && 

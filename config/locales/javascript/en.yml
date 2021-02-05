@@ -8,6 +8,10 @@ en:
     cancel: Cancel
     update: Update
     save: Save
+    _yes: Yes
+    _no: No
+    updated: Successfully updated
+    not_updated: Unable to update
     form:
       required: Can't be empty
     session:
@@ -57,4 +61,43 @@ en:
       add_files: Add files
     submission:
       new: Add submission
-      add_files: Add files 
+      add_files: Add files
+    course:
+      details: Details
+      curriculum: Curriculum
+      price: Price
+      publication: Publication
+      title: Title
+      title_placeholder: Course title
+      subtitle: Subtitle
+      subtitle_placeholder: Course subtitle
+      category: Category
+      descritpion: Description
+      image: Image
+      image_requirements: 'Upload the courses image here. Requirements: jpg, jpeg, gif, png, without text on the image.'
+      upload_image: Upload image
+      preview_image: Preview
+      select_file: Choose a file
+      new_section: New section
+      section_title: Title
+      section_title_placeholder: Section title
+      section_description_placeholder: Section description
+      section_description: Description
+      delete_section_confirm: Are you sure you want to delete the section?
+      new_lection: New lection
+      add_lection_content: Add video
+      change_lection_content: Change content
+      lection_title: Title
+      lection_title_placeholder: Lection title
+      lection_description_placeholder: Lection descritpion
+      lection_description: Description
+      delete_lection_confirm: Are you sure you want to delete the lection?
+      lection_resources: Resources for download
+      lection_links: External resources
+      lection_add_resource: Resource for download
+      lection_add_link: External resource
+      lection_content_hint: Add a video as the main lection content. Files and links may be added like resources.
+      new_link: New link
+      link_title: Title
+      link_title_description: Link title
+      select_video_file: Choose a video file  

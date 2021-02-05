@@ -35,7 +35,7 @@ class LectionLinkForm extends React.Component {
     return (
           <Modal show={this.state.open} onHide={this.close}>
             <Modal.Header closeButton>
-              <Modal.Title>New Link</Modal.Title>
+              <Modal.Title>{ window.t('course.new_link') }</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                <Formik
@@ -66,7 +66,7 @@ class LectionLinkForm extends React.Component {
                  }) => (
                    <form onSubmit={handleSubmit}>
                      <div className="form-group">
-                       <label>Name</label>
+                       <label>{ window.t('course.link_title') }</label>
                        <input
                          type="text"
                          name="name"
@@ -74,13 +74,14 @@ class LectionLinkForm extends React.Component {
                          onChange={handleChange}
                          onBlur={handleBlur}
                          value={values.name}
+                         placeholder={ window.t('course.link_title_description') }
                        />
                        {errors.name && touched.name && 
                          <div className="invalid-feedback">{errors.name}</div>
                        }
                      </div>
                      <div className="form-group">
-                       <label>Url</label>
+                       <label>URL</label>
                        <input
                          type="text"
                          name="url"

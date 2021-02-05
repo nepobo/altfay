@@ -40,7 +40,10 @@ class Tutor::CoursesController < ApplicationController
   end
   
   def price
-  end    
+  end
+  
+  def publication
+  end     
       
   private 
   

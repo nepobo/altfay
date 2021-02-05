@@ -33,10 +33,10 @@ class Details extends React.Component {
     
     const validationSchema = Yup.object().shape({
       title: Yup.string()
-      .max(60, 'Too Long!')
-      .required('Required'),
+      .max(60, window.t('form.too_long'))
+      .required(window.t('form.required')),
       sub_title: Yup.string()
-      .max(120, 'Too Long!')
+      .max(120, window.t('form.too_long'))
     })
     
     return (
@@ -65,11 +65,10 @@ class Details extends React.Component {
                     client.updateCourse(course.id, values)
                     .then((course) => {
                       if (course.id) {
-                        toastrNotification({ type: 'success', title: 'Updated' })
+                        toastrNotification({ type: 'success', title: window.t('updated') })
                         this.props.onUpdateCourse(course)
                       } else {
-                        //const errors = course
-                        toastrNotification({ type: 'error', title: 'Not Updated' })
+                        toastrNotification({ type: 'error', title:  window.t('not_updated') })
                       }
                       setSubmitting(false)
                     })
@@ -180,7 +179,7 @@ class Details extends React.Component {
                       </div>
                       <div className="row">
                         <div className="col-12 text-right">
-                          <button type="submit" className="btn btn-primary" disabled={isSubmitting || !isValid}>
+                          <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid}>
                             { window.t('save') }
                           </button>
                         </div>

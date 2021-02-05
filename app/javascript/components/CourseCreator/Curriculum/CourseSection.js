@@ -75,11 +75,12 @@ class CourseSection extends React.Component {
   showDeleteSectionConfirmation = (event, section) => {
     event.preventDefault()
     Swal.fire({
-      title: 'Are you sure?',
+      title: window.t('course.delete_section_confirm'),
       text: section.title,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Yes!'
+      confirmButtonText: window.t('_yes'),
+      cancelButtonText: window.t('_no')
     }).then((result) => {
       if (result.value) {
         const courseId = this.props.courseId 

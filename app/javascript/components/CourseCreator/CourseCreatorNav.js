@@ -21,6 +21,11 @@ const CourseCreatorNav = (props) => {
           { window.t('course.price')}
         </Link>
       </li>
+      <li className="nav-item">
+        <Link to={Routes.tutor_course_publication_path(courseId, {locale: locale})} className={"nav-link " + (currentForm == 'publication' ? 'active' : '')}>
+          { window.t('course.publication')}
+        </Link>
+      </li>
     </ul>
   )
 }

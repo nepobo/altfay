@@ -235,6 +235,7 @@ Rails.application.routes.draw do
       resources :courses
       get '/courses/:id/curriculum', to: 'courses#show', as: :course_curriculum
       get '/courses/:id/price', to: 'courses#show', as: :course_price
+      get '/courses/:id/publication', to: 'courses#show', as: :course_publication
     end      
     
     scope module: 'users' do

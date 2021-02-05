@@ -2,6 +2,7 @@ import React from 'react'
 import Details from './Details'
 import Price from './Price'
 import Curriculum from './Curriculum'
+import Publication from './Publication'
 import CourseCreatorHeader from './CourseCreatorHeader'
 import { Route, Switch } from 'react-router-dom'
 
@@ -44,6 +45,11 @@ class CourseCreator extends React.Component {
             exact 
             path="/:locale/tutor/courses/:courseId/price" 
             render={(props) => <Price {...props} course={course} />}
+          />
+          <Route 
+            exact 
+            path="/:locale/tutor/courses/:courseId/publication" 
+            render={(props) => <Publication {...props} course={course} />}
           />
         </Switch>
       </div>
