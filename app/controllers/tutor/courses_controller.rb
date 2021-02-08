@@ -16,7 +16,7 @@ class Tutor::CoursesController < ApplicationController
   end
   
   def show
-    @course = @courses.find params[:id]
+    @course = @courses.find_by_id params[:id]
   end  
   
   def create

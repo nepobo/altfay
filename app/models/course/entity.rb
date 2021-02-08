@@ -1,5 +1,8 @@
 module Course
   class Entity < ApplicationRecord
+    extend FriendlyId
+    
+    friendly_id :title, use: :slugged
     
     enum status: { draft: 0, internal: 1, for_sale: 2 }
     
@@ -17,6 +20,7 @@ module Course
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
+    validates :slug, :title, uniqueness: true
     
     after_create -> { create_course_price }
     
@@ -26,6 +30,8 @@ module Course
     
     scope :with_title, 
      -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }
+    
+    scope :ordered, -> { order(:title) } 
     
     def image_url
       return dev_image_url if Rails.env.development?

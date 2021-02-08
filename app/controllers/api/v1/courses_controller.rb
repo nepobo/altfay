@@ -9,8 +9,6 @@ class Api::V1::CoursesController < DashboardApiController
   def update
     image_data = course_params[:image]
     
-    puts course_params.inspect
-    
     if @course.update(course_params.except(:image))
       if image_data
         Media::CreateCourseImage.new(@course, image_data).perform

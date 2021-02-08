@@ -1,0 +1,18 @@
+en:
+  market:
+    courses:
+      index:
+        courses: Courses
+      category:
+        courses: Courses
+      show:
+        courses: Courses
+        author: Author
+        category: Category
+        description: Description
+        content: Table of content        
+      categories_list:
+        categories: Categories
+        all_categories: All categories
+      list:
+        author: Author  

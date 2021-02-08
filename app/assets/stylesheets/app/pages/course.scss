@@ -1,0 +1,18 @@
+#courseSections {
+  button.btn {
+    span.chevron-up {
+      display: block;
+    }
+    span.chevron-down {
+      display: none;
+    }
+    &.collapsed {
+      span.chevron-up {
+        display: none;
+      }
+      span.chevron-down {
+        display: block;
+      }
+    }
+  }
+}

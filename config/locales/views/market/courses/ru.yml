@@ -1,0 +1,20 @@
+ru:
+  market:
+    courses:
+      index:
+        courses: Курсы
+      category:
+        courses: Курсы
+      show:
+        courses: Курсы
+        author: Автор
+        category: Категория
+        description: Описание
+        content: Материалы курса    
+      categories_list:
+        categories: Категории
+        all_categories: Все категории
+      list:
+        author: Автор  
+        
+  

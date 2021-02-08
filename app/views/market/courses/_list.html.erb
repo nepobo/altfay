@@ -6,9 +6,10 @@
           <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
           <div class="card-body tx-13">
             <h5 class="text-truncate">
-              <%= link_to course.title, course_path(course.category, course) %>
+              <%= link_to course.title, course_path(course.category, course.slug) %>
             </h5>
             <p class="mg-b-0"><%= course.category.name %></p>
+            <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
           </div>
           <div class="card-footer tx-13 d-block">
             <span class="tx-color-03"><%= display_price(course) %></span>

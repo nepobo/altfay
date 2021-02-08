@@ -1,15 +1,21 @@
 class Market::CoursesController < ApplicationController
   skip_before_action :ensure_user_logged_in 
   before_action :init_courses, only: :index
+  before_action :init_categories
   
   layout 'application_fullwidth'
 
   def index
-    @categories = Course::Category.joins(:courses).ordered
   end
   
+  def category
+    @category = @categories.find_by_slug params[:category_id]
+    @courses = @category.courses.for_sale.ordered
+  end  
+  
   def show
-    @course = @courses.find_by_id params[:id]
+    @category = @categories.find_by_slug params[:category_id]
+    @course = @category.courses.for_sale.find_by_slug params[:id]
   end
   
   def search
@@ -23,6 +29,10 @@ class Market::CoursesController < ApplicationController
   
   def init_courses
     @courses = Course::Entity.for_sale
+  end
+  
+  def init_categories
+    @categories = Course::Category.joins(:courses).ordered
   end  
         
 end

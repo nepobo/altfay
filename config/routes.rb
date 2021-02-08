@@ -95,10 +95,10 @@ Rails.application.routes.draw do
         get :search, on: :collection   
       end
       get 'courses/:category_id', 
-          to: 'market/courses#category',
+          to: 'courses#category',
           as: :courses_category
       get 'courses/:category_id/:id', 
-          to: 'market/courses#show',
+          to: 'courses#show',
           as: :course 
     end
     

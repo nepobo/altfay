@@ -70,19 +70,20 @@ module ApplicationHelper
     params[:controller].start_with?('companies/')
   end
   
-  def display_price(course)
+  def display_price(course, text_size = 16)
     if course.discount_price.zero?
       content_tag(:span, 
                   [course.price, '&#8381;'].join(' ').html_safe, 
-                  class: "tx-16")
+                  class: "tx-#{text_size}")
     else
       content_tag :div do
         [ content_tag(:span, 
                       [course.discount_price, '&#8381;'].join(' ').html_safe, 
-                      class: 'text-danger mg-r-3 tx-16'),
+                      class: "mg-r-3 tx-#{text_size}"),
           content_tag(:span, 
                       [course.price, '&#8381;'].join(' ').html_safe, 
-                      style: 'text-decoration: line-through;')
+                      style: 'text-decoration: line-through;',
+                      class: 'text-secondary')
         ].join.html_safe
       end.html_safe
     end    

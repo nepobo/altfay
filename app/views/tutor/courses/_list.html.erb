@@ -5,7 +5,7 @@
         <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
         <div class="card-body tx-13">
           <h5 class="text-truncate">
-            <%= link_to course.title, tutor_course_path(course) %>
+            <%= link_to course.title, tutor_course_path(course.id) %>
           </h5>
           <p class="mg-b-0"><%= course.category.name %></p>
           <%= course_badge(course) %> 
