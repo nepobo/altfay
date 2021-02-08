@@ -1,0 +1,9 @@
+<div id="side-menu">
+  <ul class="occupations-menu">
+    <% categories.each do |category| %>
+      <li class="<%= @category == category ? 'active' : '' %>">
+        <%= link_to category.name, courses_category_path(category) %>
+      </li>
+    <% end %>  
+  </ul>
+</div>

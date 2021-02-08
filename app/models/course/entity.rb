@@ -24,6 +24,9 @@ module Course
     
     delegate :price, :discount_price, to: :course_price
     
+    scope :with_title, 
+     -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }
+    
     def image_url
       return dev_image_url if Rails.env.development?
       [app_config.media_server_url, 

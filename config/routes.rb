@@ -90,6 +90,16 @@ Rails.application.routes.draw do
       resources :occupations, only: :show
       
       resources :events, only: [:index, :show]
+      
+      resources :courses, only: :index do 
+        get :search, on: :collection   
+      end
+      get 'courses/:category_id', 
+          to: 'market/courses#category',
+          as: :courses_category
+      get 'courses/:category_id/:id', 
+          to: 'market/courses#show',
+          as: :course 
     end
     
     namespace :pupil do 

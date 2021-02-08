@@ -2,7 +2,7 @@
   <% courses.each do |course| %>
     <div class="col-lg-4 col-md-4 col-sm-6">
       <div class="card card-event mg-b-20">
-        <%= image_tag course.image_url, class: 'card-img-top' %>
+        <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
         <div class="card-body tx-13">
           <h5 class="text-truncate">
             <%= link_to course.title, tutor_course_path(course) %>
@@ -11,7 +11,7 @@
           <%= course_badge(course) %> 
         </div>
         <div class="card-footer tx-13">
-          <span class="tx-color-03"><%= display_price(course.price) %></span>
+          <span class="tx-color-03"><%= display_price(course) %></span>
           <%= link_to t('change'), tutor_course_path(course), class: 'btn btn-xs btn-white' %>
         </div>
       </div>

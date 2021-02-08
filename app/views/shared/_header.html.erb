@@ -21,6 +21,9 @@
     </div>
     <ul class="nav navbar-menu">
       <li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none"><%= t('.main_navigation') %></li>
+      <%= active_link_to courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="package"></i> <%= t('.courses') %>
+      <% end %>
       <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
         <i data-feather="users"></i> <%= t('.trainers') %>
       <% end %>

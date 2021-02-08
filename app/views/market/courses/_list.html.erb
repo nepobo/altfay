@@ -1,0 +1,30 @@
+<% if courses.any? %>
+  <div class="row">
+    <% courses.each do |course| %>
+      <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="card card-event mg-b-20">
+          <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
+          <div class="card-body tx-13">
+            <h5 class="text-truncate">
+              <%= link_to course.title, course_path(course.category, course) %>
+            </h5>
+            <p class="mg-b-0"><%= course.category.name %></p>
+          </div>
+          <div class="card-footer tx-13 d-block">
+            <span class="tx-color-03"><%= display_price(course) %></span>
+            <div class="row">
+              <div class="col-12">
+                <%= link_to t('Add to cart'), "#", class: 'btn btn-xs btn-white btn-block mg-t-10' %>  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="col-md-12 text-center">
+    <h3><%= I18n.t("tutor.no_tutors.title")  %></h3>
+    <h5><%= I18n.t("tutor.no_tutors.subtitle") %></h5>
+  </div>
+<% end %>

@@ -14,7 +14,7 @@ module FrontendHelper
   def is_active_occupation?(occupation)
     occupation == @occupation   
   end
-  
+    
   def descendants_selected?(occupation)
     [occupation, occupation.children].flatten.include?(@occupation)
   end    
