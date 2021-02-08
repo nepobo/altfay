@@ -1,5 +1,8 @@
 module Course
   class Entity < ApplicationRecord
+    
+    enum status: { draft: 0, internal: 1, for_sale: 2 }
+    
     belongs_to :user
     belongs_to :category, class_name: 'Course::Category',
                           foreign_key: :course_category_id

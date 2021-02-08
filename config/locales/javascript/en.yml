@@ -65,6 +65,15 @@ en:
       new: Add submission
       add_files: Add files
     course:
+      publish: Publish
+      unpublish: Unpublish
+      select_publish_mode: Select a publication mode
+      internal: Internal
+      internal_description: Course is disabled for sale but you are able to distribute it to your students
+      draft: Draft
+      draft_description: Course is not published and accessible only for you
+      for_sale: For sale
+      for_sale_description: Course is published on the marketplace
       details: Details
       curriculum: Curriculum
       price: Price

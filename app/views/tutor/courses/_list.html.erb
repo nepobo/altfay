@@ -8,11 +8,7 @@
             <%= link_to course.title, tutor_course_path(course) %>
           </h5>
           <p class="mg-b-0"><%= course.category.name %></p>
-          <% if course.published %>
-            <span class="badge bg-success"><%= t 'published' %></span>
-          <% else %>
-            <span class="badge bg-secondary text-white"><%= t 'draft' %></span>
-          <% end %>  
+          <%= course_badge(course) %> 
         </div>
         <div class="card-footer tx-13">
           <span class="tx-color-03"><%= display_price(course.price) %></span>

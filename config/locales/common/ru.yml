@@ -52,8 +52,6 @@ ru:
   warn_session_reset: Ваша сессия истекла. Пожалуйста, попробуйте снова.
   support: Помощь
   tech_support: Тех. поддержка
-  published: Опубликован
-  draft: Черновик
   update: Обновить
   create: Создать
   edit: Изменить
@@ -70,4 +68,8 @@ ru:
   close: Закрыть
   share: Поделиться
   copy_of: Копия
+  course_status:
+    internal: Внутрений
+    draft: Черновик
+    for_sale: Для продажи
   

@@ -71,6 +71,6 @@ module ApplicationHelper
   end
   
   def display_price(price)
-    [price, '&#8381;'].join(' ')
+    [price, '&#8381;'].join(' ').html_safe
   end      
 end

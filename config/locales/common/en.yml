@@ -50,8 +50,6 @@ en:
   warn_session_reset: We had to block your request because your session has expired. Please try again.
   support: Support
   tech_support: Support
-  published: Published
-  draft: Draft
   update: Update
   create: Create
   edit: Edit
@@ -68,3 +66,7 @@ en:
   share: Share
   copy_of: Copy of
   time_zone: Time zone
+  course_status:
+    internal: Internal
+    draft: Draft
+    for_sale: For sale
