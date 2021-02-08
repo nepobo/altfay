@@ -68,5 +68,9 @@ module ApplicationHelper
   
   def inside_company_module?
     params[:controller].start_with?('companies/')
-  end    
+  end
+  
+  def display_price(price)
+    [price, '&#8381;'].join(' ')
+  end      
 end

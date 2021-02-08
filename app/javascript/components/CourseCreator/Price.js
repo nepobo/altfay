@@ -37,12 +37,12 @@ class Price extends React.Component {
                 <div className="row">
                   <div className="col-12 offset-md-3 col-md-6">
                     <Formik
-                      initialValues={{ price: course.price.price || 0, 
-                                       discount_price: course.price.discount_price || 0 }}
+                      initialValues={{ price: course.price, 
+                                       discount_price: course.discount_price }}
                       validationSchema={validationSchema}
                       onSubmit={(values, { setSubmitting }) => {
                         let data = {}
-                        data['price_attributes'] = values
+                        data['course_price_attributes'] = values
                         client.updateCourse(course.id, data)
                         .then((course) => {
                           if (course.id) {

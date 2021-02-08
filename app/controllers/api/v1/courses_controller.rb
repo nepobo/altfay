@@ -32,7 +32,7 @@ class Api::V1::CoursesController < DashboardApiController
                                    :course_category_id,
                                    :description,
                                    :image,
-                                   price_attributes: [])
+                                   course_price_attributes: {})
   end
   
 end  

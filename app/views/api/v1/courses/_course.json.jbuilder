@@ -11,8 +11,5 @@ json.sections course.sections do |section|
   json.partial! 'api/v1/courses/sections/section', section: section
 end 
 
-json.price do
-  json.id course.price.id
-  json.price course.price.price
-  json.discount_price course.price.discount_price
-end
+json.price course.price
+json.discount_price course.discount_price

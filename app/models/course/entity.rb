@@ -4,9 +4,9 @@ module Course
     belongs_to :category, class_name: 'Course::Category',
                           foreign_key: :course_category_id
     
-    has_one :price, class_name: 'Course::Price', 
-                    foreign_key: :course_id,
-                    dependent: :destroy
+    has_one :course_price, class_name: 'Course::Price', 
+                           foreign_key: :course_id,
+                           dependent: :destroy
                     
     has_many :sections, class_name: 'Course::Section',
                         foreign_key: :course_id,
@@ -15,9 +15,11 @@ module Course
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
     
-    after_create -> { create_price }
+    after_create -> { create_course_price }
     
-    accepts_nested_attributes_for :price, update_only: true
+    accepts_nested_attributes_for :course_price, update_only: true
+    
+    delegate :price, :discount_price, to: :course_price
     
     def image_url
       return dev_image_url if Rails.env.development?

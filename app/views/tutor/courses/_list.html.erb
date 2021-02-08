@@ -15,7 +15,7 @@
           <% end %>  
         </div>
         <div class="card-footer tx-13">
-          <span class="tx-color-03"><%= course.price.amount || 0 %> RUB</span>
+          <span class="tx-color-03"><%= display_price(course.price) %></span>
           <%= link_to t('change'), tutor_course_path(course), class: 'btn btn-xs btn-white' %>
         </div>
       </div>
