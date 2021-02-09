@@ -1,4 +1,4 @@
-#courseSections {
+#courseSections, .course-section {
   button.btn {
     span.chevron-up {
       display: block;
@@ -14,5 +14,21 @@
         display: block;
       }
     }
+  }
+}
+
+.course-section {
+  .media-body a.lection-link i {
+    font-size: 25px;
+    margin-top: -5px;
+  }
+  .dropdown {
+    padding: 5px 0 0 43px;
+  }
+}
+
+.course-view {
+  #contentBody {
+    padding: 0 !important;
   }
 }

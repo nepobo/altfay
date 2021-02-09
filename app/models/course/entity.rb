@@ -14,9 +14,12 @@ module Course
                            foreign_key: :course_id,
                            dependent: :destroy
                     
-    has_many :sections, class_name: 'Course::Section',
+    has_many :sections, -> { ordered },
+                        class_name: 'Course::Section',
                         foreign_key: :course_id,
                         dependent: :destroy
+                        
+    has_many :lections, through: :sections                    
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }

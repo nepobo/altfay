@@ -139,6 +139,11 @@ Rails.application.routes.draw do
       resources :videos, only: :show
       
       resources :events, only: :index
+      
+      resources :courses, only: [:index, :show]
+      get 'courses/:course_slug/lecture/:lection_id', 
+          to: 'courses#lecture',
+          as: :course_lection 
     end
     
     namespace :tutor do 

@@ -4,6 +4,8 @@ json.content do
   json.id lection.content&.id
   json.name lection.content&.name
   json.url lection.content&.url
+  json.dash_url lection.content&.content&.dash_manifest_url
+  json.hls_url lection.content&.content&.hls_manifest_url
   json.image_url lection.content&.image_url
 end
 

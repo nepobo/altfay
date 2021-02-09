@@ -1,0 +1,8 @@
+en:
+  pupil:
+    courses:
+      lecture:
+        content: Tables of content
+        resources: Resources
+        description: Description
+        about_author: Author

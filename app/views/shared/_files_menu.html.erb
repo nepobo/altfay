@@ -24,6 +24,12 @@
       <i data-feather="folder"></i> <span><%= t '.shared_files' %></span>
     <% end %>
     
+    <%= active_link_to pupil_courses_path, 
+        class: "nav-link" do 
+    %>
+      <i data-feather="package"></i> <span><%= t '.courses' %></span>
+    <% end %>
+    
     <%= active_link_to pupil_recordings_path, class: "nav-link" do %>
       <i data-feather="video"></i> <span><%= current_user.school_member? ? t('.lesson_recordings') : t('.recordings') %></span>
     <% end %>

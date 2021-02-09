@@ -1,0 +1,8 @@
+ru:
+  pupil:
+    courses:
+      lecture:
+        content: Материалы курса
+        resources: Ресурсы
+        description: Обзор
+        about_author: Об авторе
