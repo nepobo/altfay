@@ -1,4 +1,4 @@
-json.extract! course, :id, :title, :sub_title, :description, :status
+json.extract! course, :id, :title, :sub_title, :description, :status, :slug
 
 json.category do
   json.id course.category.id

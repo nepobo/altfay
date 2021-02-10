@@ -23,11 +23,12 @@ class CourseCreator extends React.Component {
   
   render() {   
     const { course, categories } = this.state
+    const { locale } = this.props.match.params
     
     return (
       <div>
         <div>
-          <CourseCreatorHeader course={ course } />
+          <CourseCreatorHeader course={ course } locale={ locale } />
         </div>
         
         <Switch>

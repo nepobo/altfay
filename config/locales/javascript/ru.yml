@@ -67,6 +67,8 @@ ru:
     course:
       publish: Опубликовать
       unpublish: Снять с публикации
+      preview: Предпросмотр
+      delete: Удалить
       select_publish_mode: Выберите режим публикации
       internal: Внутрений
       internal_description: Курс не доступен для покупки но вы можете распределить его среди ваших учеников

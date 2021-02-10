@@ -4,7 +4,6 @@ class Tutor::CoursesController < ApplicationController
   respond_to :html, :json
 
   def index
-    
   end
   
   def new
@@ -43,6 +42,17 @@ class Tutor::CoursesController < ApplicationController
   end
   
   def publication
+  end
+  
+  def preview
+    course = @courses.find_by_slug params[:id]
+    lection = course.sections.ordered.first.lections.ordered.first
+    redirect_to tutor_course_lection_path(course, lection)
+  end
+  
+  def lecture
+    @course = @courses.find_by_slug params[:id]
+    @lection = @course.lections.find params[:lection_id]
   end     
       
   private 

@@ -67,6 +67,8 @@ en:
     course:
       publish: Publish
       unpublish: Unpublish
+      preview: Preview
+      delete: Delete
       select_publish_mode: Select a publication mode
       internal: Internal
       internal_description: Course is disabled for sale but you are able to distribute it to your students

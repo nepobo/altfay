@@ -247,10 +247,21 @@ Rails.application.routes.draw do
       
       resources :events, only: :index
       
-      resources :courses
-      get '/courses/:id/curriculum', to: 'courses#show', as: :course_curriculum
-      get '/courses/:id/price', to: 'courses#show', as: :course_price
-      get '/courses/:id/publication', to: 'courses#show', as: :course_publication
+      resources :courses do 
+        get :preview, on: :member
+      end  
+      get '/courses/:id/curriculum', 
+          to: 'courses#show', 
+          as: :course_curriculum
+      get '/courses/:id/price', 
+          to: 'courses#show', 
+          as: :course_price
+      get '/courses/:id/publication', 
+          to: 'courses#show', 
+          as: :course_publication
+      get 'courses/:id/lecture/:lection_id', 
+          to: 'courses#lecture',
+          as: :course_lection 
     end      
     
     scope module: 'users' do
