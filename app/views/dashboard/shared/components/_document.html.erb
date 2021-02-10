@@ -8,8 +8,11 @@
     </div>
     <div class="card-body">
       <h6><%= link_to file.name, document.url, class: "link-02", target: "_blank" %></h6>
+      <p class="card-text text-truncate tx-12 text-muted <%= file.description.present? ? 'cursor-pointer' : '' %>" data-container="#file_<%= file.id %>" data-toggle="popover" data-placement="bottom" data-content="<%= file.description || '' %>">
+        <%= file.description if file.description.present? %>
+      </p>
     </div>
-    <div class="card-footer"><span class="d-none d-sm-inline">
+    <div class="card-footer">
       <%= Filesize.from([document.file_size, "B"].join(" ")).pretty if document.file_size %>
     </div>
   </div>

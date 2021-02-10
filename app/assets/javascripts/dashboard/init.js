@@ -16,7 +16,7 @@ $(document).ready(function() {
   }
   
   $('[data-toggle="popover"]').popover({html: true});
-  
+    
   if ($("#updateTimeZoneModal").length > 0) {
     $("#updateTimeZoneModal").modal({
       show: true
