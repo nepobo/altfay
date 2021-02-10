@@ -97,6 +97,8 @@ en:
       section_description_placeholder: Section description
       section_description: Description
       delete_section_confirm: Are you sure you want to delete the section?
+      delete_course_confirm: Are you sure you want to delete this course?
+      unable_to_delete: Unable to delete the course
       new_lection: New lection
       add_lection_content: Add video
       change_lection_content: Change content

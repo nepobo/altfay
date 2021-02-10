@@ -8,3 +8,6 @@ ru:
         new_course: New course
       show:
         courses: Courses
+      list:
+        no_courses: You don't have any created courses yet 
+        add_first: Create the first one 

@@ -15,6 +15,8 @@ ru:
         categories: Категории
         all_categories: Все категории
       list:
-        author: Автор  
+        author: Автор 
+        add_to_cart: Добавить в корзину
+        no_courses_title: К сожалению, курсы не найдены
         
   

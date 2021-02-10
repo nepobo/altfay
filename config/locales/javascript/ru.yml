@@ -97,6 +97,8 @@ ru:
       section_description_placeholder: Введите описание раздела
       section_description: Описание раздела
       delete_section_confirm: Вы действительно хотите удалить секцию?
+      delete_course_confirm: Вы действительно хотите удалить курс?
+      unable_to_delete: Невозможно удалить курс
       new_lection: Новая лекция
       add_lection_content: Добавить видео
       change_lection_content: Изменить содержимое

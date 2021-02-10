@@ -15,4 +15,6 @@ en:
         categories: Categories
         all_categories: All categories
       list:
-        author: Author  
+        author: Author
+        add_to_cart: Add to cart
+        no_courses_title: Unable to find any courses

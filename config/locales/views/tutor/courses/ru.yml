@@ -7,4 +7,7 @@ ru:
       new:
         new_course: Новый курс
       show:
-        courses: Курсы  
+        courses: Курсы
+      list:
+        no_courses: У вас еще нет курсов
+        add_first: Создать курс  

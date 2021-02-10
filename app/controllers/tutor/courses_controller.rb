@@ -24,7 +24,7 @@ class Tutor::CoursesController < ApplicationController
 
     if @course.save
       flash[:success] = t('.success')
-      location = tutor_course_path(@course)
+      location = tutor_course_path(@course.id)
     else
       flash.now[:alert] = t('.error')
       location = tutor_courses_path

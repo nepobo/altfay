@@ -122,6 +122,14 @@ class Client {
       });    
   }
   
+  deleteCourse(courseId) {
+    return this.callApi('/api/v1/courses/' + courseId + '.json', {}, 'DELETE')
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   getCourseSections(courseId) {
     return this.callApi('/api/v1/courses/' + courseId + '/sections.json')
       .catch((error) => {

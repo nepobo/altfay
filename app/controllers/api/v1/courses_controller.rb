@@ -18,7 +18,12 @@ class Api::V1::CoursesController < DashboardApiController
     else
       render json: @course.errors, status: :unprocessable_entity 
     end
-  end    
+  end
+  
+  def destroy
+    @course.destroy
+    render json: { success: true }
+  end     
 
   private
   
