@@ -10,7 +10,8 @@ en:
         author: Author
         category: Category
         description: Description
-        content: Table of content        
+        content: Table of content
+        add_to_cart: Add to cart        
       categories_list:
         categories: Categories
         all_categories: All categories

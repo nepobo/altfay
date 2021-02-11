@@ -99,7 +99,12 @@ Rails.application.routes.draw do
           as: :courses_category
       get 'courses/:category_id/:id', 
           to: 'courses#show',
-          as: :course 
+          as: :course
+        
+      resources :orders
+      get 'cart', to: 'orders#cart', as: :cart
+      
+      resources :line_items, only: [:create, :destroy]
     end
     
     namespace :pupil do 

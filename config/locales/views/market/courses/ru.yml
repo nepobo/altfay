@@ -10,7 +10,8 @@ ru:
         author: Автор
         category: Категория
         description: Описание
-        content: Материалы курса    
+        content: Материалы курса
+        add_to_cart: Добавить в корзину
       categories_list:
         categories: Категории
         all_categories: Все категории

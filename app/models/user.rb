@@ -101,6 +101,10 @@ class User < ApplicationRecord
   
   has_many :courses, class_name: 'Course::Entity',
                      dependent: :destroy
+                     
+  has_many :orders, class_name: 'Shop::Order',
+                    foreign_key: :user_id,
+                    dependent: :destroy    
            
   has_and_belongs_to_many :occupations
   has_and_belongs_to_many :company_subjects, 

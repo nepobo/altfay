@@ -15,7 +15,9 @@
             <span class="text-dark"><%= display_price(course) %></span>
             <div class="row">
               <div class="col-12">
-                <%= link_to t('.add_to_cart'), "#", class: 'btn btn-xs btn-white btn-block mg-t-10' %>  
+                <%= link_to line_items_path(course_id: course.id), method: :post, class: 'btn btn-xs btn-white btn-block mg-t-10' do %>
+                  <i data-feather="shopping-cart"></i> <%= t('.add_to_cart') %>
+                <% end %>  
               </div>
             </div>
           </div>

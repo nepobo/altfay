@@ -1,0 +1,9 @@
+ru:
+  market:
+    orders:
+      cart:
+        cart: Корзина
+        proceed_to_payment: Перейти к оплате
+        total: Общая стоимость
+        cart_is_empty: Ваша корзина пуста
+        go_shopping: Перейти к покупкам

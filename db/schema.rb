@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210208135909) do
+ActiveRecord::Schema.define(version: 20210211091054) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -751,6 +751,35 @@ ActiveRecord::Schema.define(version: 20210208135909) do
     t.datetime "updated_at", null: false
     t.index ["id"], name: "index_seo_meta_on_id"
     t.index ["seo_meta_id", "seo_meta_type"], name: "id_type_index_on_seo_meta"
+  end
+
+  create_table "shop_line_items", force: :cascade do |t|
+    t.integer "quantity", default: 1
+    t.integer "content_id"
+    t.string "content_type"
+    t.integer "order_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["content_id", "content_type"], name: "index_shop_line_items_on_content_id_and_content_type"
+  end
+
+  create_table "shop_orders", force: :cascade do |t|
+    t.string "number", limit: 32
+    t.integer "state", default: 0, null: false
+    t.integer "user_id"
+    t.string "email"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "shop_payments", force: :cascade do |t|
+    t.decimal "amount", precision: 10, scale: 2, default: "0.0", null: false
+    t.integer "order_id"
+    t.integer "state", default: 0, null: false
+    t.string "response_code"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "subscriptions", force: :cascade do |t|

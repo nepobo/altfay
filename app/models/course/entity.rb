@@ -36,6 +36,11 @@ module Course
     
     scope :ordered, -> { order(:title) } 
     
+    def total_price
+      return discount_price if discount_price > 0
+      price
+    end  
+    
     def image_url
       return dev_image_url if Rails.env.development?
       [app_config.media_server_url, 
