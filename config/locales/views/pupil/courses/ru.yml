@@ -1,6 +1,13 @@
 ru:
   pupil:
     courses:
+      index:
+        courses: Курсы
+      list:
+        author: Автор
+        courses_not_found: Курсы не найдены
+        courses_with_title_not_found: Курсы с названием `%{title}` не найдены
+        find_courses: Найти курсы  
       lecture:
         content: Материалы курса
         resources: Ресурсы

@@ -16,8 +16,14 @@
         </div>
       <% end %>
     <% else %>
-      <div class="col-md-12 text-center mt-5">
-        <h5><%= t('file.no_user_files') %></h5>
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body text-center mt-20">
+            <div class="tx-16">
+              <%= t('file.no_user_files') %>
+            </div>
+          </div>
+        </div>
       </div>
     <% end %>
   </div>

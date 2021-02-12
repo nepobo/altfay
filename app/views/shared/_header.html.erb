@@ -37,15 +37,8 @@
         <%= active_link_to tutor_contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_tutor_module? do %>
           <i data-feather="clipboard"></i> <%= t('.im_tutor') %>
         <% end if current_user.tutor? %>
-        <%= active_link_to pupil_tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
+        <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
           <i data-feather="video"></i> <%= t('.my_learning') %>
-        <% end %>
-        <% if current_user.show_become_tutor_link? %>
-          <li class="nav-item">
-            <%= link_to "#", class: "nav-link", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
-              <i data-feather="edit-3"></i> <%= t('.become_tutor') %>
-            <% end %>
-          </li> 
         <% end %>
         <% if current_user.company_admin? %>
           <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>
@@ -90,6 +83,11 @@
           <p class="mg-b-25 tx-12 tx-color-03"></p>
           <%= link_to edit_user_path(current_user, setting: "account", sidebar: true), class: "dropdown-item" do %>
             <i data-feather="settings"></i> <%= t(".settings") %>
+          <% end %>
+          <% if current_user.show_become_tutor_link? %>
+            <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
+              <i data-feather="edit-3"></i> <%= t('.become_tutor') %>
+            <% end %>
           <% end %>
           <%= link_to create_support_conversation_conversations_path, method: :post, class: "dropdown-item" do %>
             <i data-feather="help-circle"></i> <%= t(".support") %>

@@ -37,7 +37,7 @@
       
       <div class="contact-content" style="overflow-y: auto;">
         <% if content_for(:page_title) || content_for(:page_actions) %> 
-          <div class="content content-fixed bd-b <%= yield :page_header_class %>">
+          <div class="content content-fixed bd-b pd-t-20 pd-b-20 <%= yield :page_header_class %>">
             <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
               <div class="d-sm-flex align-items-center justify-content-between">
                 <div>
@@ -48,12 +48,6 @@
                 <div class="search-form mg-t-20 mg-sm-t-0">
                   <%= yield :page_actions %>
                 </div>
-                <!--
-                <div class="search-form mg-t-20 mg-sm-t-0">
-                  <input type="search" class="form-control" placeholder="Search posts">
-                  <button class="btn" type="button"><i data-feather="search"></i></button>
-                </div>
-                -->
               </div>
             </div>
             <%= yield :after_page_header %>

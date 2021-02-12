@@ -1,0 +1,13 @@
+en:
+  pupil:
+    shared_files:
+      index:
+        files: Files
+      tutor_files:
+        files: Files
+      list:
+        no_files: Files are not found
+        no_files_with_name: Files with name `%{name}` are not found   
+    shared_folders:
+      show: 
+        files: Files   

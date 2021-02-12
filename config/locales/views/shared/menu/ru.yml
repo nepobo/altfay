@@ -6,10 +6,14 @@ ru:
         events: События
         homeworks: Задания
         files: Файлы
+        calendar: Календарь
+        recordings: Записи
+        courses: Курсы
       tutor:
         contacts: Контакты
         groups: Группы
         events: События
         homeworks: Задания
-        files: Файлы  
+        files: Файлы
+        calendar: Календарь
         

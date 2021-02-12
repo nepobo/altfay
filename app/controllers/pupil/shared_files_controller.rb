@@ -1,5 +1,7 @@
 class Pupil::SharedFilesController < ApplicationController
   
+  layout 'application_nosidebar'
+  
   def index
     user_tutors = current_user.tutors 
     if user_tutors.size == 1 
@@ -22,15 +24,16 @@ class Pupil::SharedFilesController < ApplicationController
   def tutor_files
     @tutor = current_user.tutors.where(id: params[:tutor_id]).first
     
+    @search = params[:search]
     files_scope = User::File.accessible_for(current_user, 
                                             @tutor.id, 
-                                            params[:search])
+                                            @search)
     folders_scope = User::FileFolder.accessible_for(current_user, 
                                                      @tutor.id,
-                                                     params[:search])
+                                                     @search)
     @files = files_scope.ordered 
     @folders = folders_scope.ordered
-    @folders = @folders.arrange.keys unless params[:search].present?
+    @folders = @folders.arrange.keys unless @search.present?
   end  
   
 end

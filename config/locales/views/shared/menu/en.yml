@@ -6,10 +6,14 @@ en:
         events: Events
         homeworks: Homeworks
         files: Files
+        calendar: Calendar
+        recordings: Recordings
+        courses: Courses
       tutor:
         contacts: Contacts
         group: Groups
         events: Events
+        calendar: Calendar
         homeworks: Homeworks
         files: Files   
         

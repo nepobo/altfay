@@ -1,0 +1,13 @@
+ru:
+  pupil:
+    shared_files:
+      index:
+        files: Файлы
+      tutor_files:
+        files: Файлы
+      list:
+        no_files: Файлы не найдены
+        no_files_with_name: Файлы с именем `%{name}` не найдены    
+    shared_folders:
+      show: 
+        files: Файлы  

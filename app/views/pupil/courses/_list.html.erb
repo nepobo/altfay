@@ -1,17 +1,36 @@
 <div class="row">
-  <% courses.each do |course| %>
-    <div class="col-lg-4 col-md-4 col-sm-6">
-      <div class="card card-event mg-b-20">
-        <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
-        <div class="card-body tx-13">
-          <h5 class="text-truncate">
-            <%= link_to course.title, pupil_course_path(course) %>
-          </h5>
-          <p class="mg-b-0"><%= course.category.name %></p>
-          <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
+  <% if courses.any? %>
+    <% courses.each do |course| %>
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card card-event mg-b-20">
+          <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
+          <div class="card-body tx-13">
+            <h5 class="text-truncate">
+              <%= link_to course.title, pupil_course_path(course) %>
+            </h5>
+            <p class="mg-b-0"><%= course.category.name %></p>
+            <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
+          </div>
+          <div class="card-footer tx-13">
+            <%= link_to t('view'), pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' %>
+          </div>
         </div>
-        <div class="card-footer tx-13">
-          <%= link_to t('view'), pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body text-center tx-16">
+          <% if search.present? %>
+            <%= t '.courses_with_title_not_found', title: search %>
+          <% else %>
+            <%= t '.courses_not_found' %>
+            <div class="mg-t-20">
+              <%= link_to courses_path, class: 'btn btn-primary btn-sm' do %>
+                <i data-feather="search"></i> <%= t('.find_courses') %>
+              <% end %>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>

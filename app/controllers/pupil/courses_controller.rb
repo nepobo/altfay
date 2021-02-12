@@ -1,7 +1,12 @@
 class Pupil::CoursesController < ApplicationController
+  
+  layout 'application_nosidebar'
 
   def index
-    @courses = Course::Entity.for_sale.ordered
+    base_scope = Course::Entity.for_sale.ordered
+    @search = params[:search]
+    base_scope = base_scope.with_title(@search) if @search
+    @courses = base_scope.ordered
   end
     
   def show
