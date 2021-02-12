@@ -22,7 +22,5 @@ ru:
       recordings: Recordings
       shared_files: Shared Files
       lesson_recordings: Lesson recordings
-      used_space: "%{used} used of %{limit}"
-      storage_status: Storage Status
       courses: Courses 
       

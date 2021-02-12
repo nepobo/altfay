@@ -3,6 +3,8 @@ ru:
      files:
        index:
          files: Файлы
+         used_space: "%{used} использовано из %{limit}"
+         storage_status: Доступное место 
        list:
          no_files: Файлы не найдены
          no_files_with_name: Файлы с именем `%{name}` не найдены

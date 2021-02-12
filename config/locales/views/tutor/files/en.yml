@@ -3,6 +3,8 @@ en:
      files:
        index:
          files: Files
+         used_space: "%{used} used of %{limit}"
+         storage_status: Storage Status
        list:
          no_files: Files are not found
          no_files_with_name: Files with name `%{name}` are not found   
