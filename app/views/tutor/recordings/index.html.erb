@@ -1,53 +1,47 @@
-<div class="pt-6">
-  <%= render "shared/sessions", recordings: @recordings, search: true %>
-</div>  
-
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
 <% end %>
 
-<% content_for :body_class, "app-filemgr no-right-sidebar" %>  
+<% content_for :page_title, t('.recordings') %>
 
-<% content_for :left_sidebar_header do %>
-  <h6><%= t("files") %></h6>
-<% end %>
-
-<% content_for :left_sidebar do %>
-  <%= render "shared/files_menu" %>
-<% end %>
-
-<%= content_for :content_header do %>
-  <i data-feather="search"></i>
-  <div class="search-form" data-target="search">
-    <input type="search" class="form-control mr-2" placeholder="<%= t('search') %>">
+<% content_for :page_actions do %>
+  <div class="search-form mg-t-20 mg-sm-t-0" id="search_bar">
+    <input type="search" class="form-control" placeholder="<%= t('search') %>">
+    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
   </div>
 <% end %>
 
-<% content_for :content_body do %>
-  <div id="recordings" class="mg-t-20">
-    <div id="no_recordings_found" class="row" style="display: none;">
-      <div class="col-md-12 text-center h4 p-6 font-weight-normal" >
-        <%= t("recording.no_matched_recordings") %>
-      </div>
-    </div>
-    
-    <% if @recordings && @recordings.any? %>
-      <div class="row">
-        <% @recordings.each do |recording| %>
-          <%= render "shared/components/recording_row", recording: recording %>
-        <% end %>
-      </div>
-      <% content_for :modals do %>
-        <% @recordings.each do |recording| %>
-          <%= render "tutor/recordings/form_modal", recording: recording %>
-        <% end %>  
-      <% end %>  
-    <% else %>
-      <div class="row">
-        <div class="col-md-12 text-center h4 p-6 font-weight-normal">
-          <%= t("recording.no_user_recordings") %>
+<div id="recordings" class="mg-t-20">
+  <div id="no_recordings_found" class="row" style="display: none;">
+    <div class="col-md-12 text-center" >
+      <div class="card">
+        <div class="card-body tx-16">
+          <%= t("recording.no_matched_recordings") %>
         </div>
       </div>
-    <% end %> 
+    </div>
   </div>
-<% end %>
+  
+  <% if @recordings && @recordings.any? %>
+    <div class="row">
+      <% @recordings.each do |recording| %>
+        <%= render "shared/components/recording_row", recording: recording %>
+      <% end %>
+    </div>
+    <% content_for :modals do %>
+      <% @recordings.each do |recording| %>
+        <%= render "tutor/recordings/form_modal", recording: recording %>
+      <% end %>  
+    <% end %>  
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <div class="card">
+          <div class="card-body tx-16">
+            <%= t("recording.no_user_recordings") %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %> 
+</div>

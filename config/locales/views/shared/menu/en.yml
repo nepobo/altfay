@@ -15,5 +15,7 @@ en:
         events: Events
         calendar: Calendar
         homeworks: Homeworks
-        files: Files   
+        files: Files  
+        courses: Courses
+        recordings: Recordings
         

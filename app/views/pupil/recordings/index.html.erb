@@ -5,7 +5,7 @@
 <% content_for :page_title, t('.recordings') %>
 
 <% content_for :page_actions do %>
-  <div class="search-form mg-t-20 mg-sm-t-0" data-target="search" data-url="<%= pupil_recordings_path %>">
+  <div class="search-form mg-t-20 mg-sm-t-0" id="search_bar">
     <input type="search" class="form-control" placeholder="<%= t('search') %>">
     <button class="btn" disabled type="button"><i data-feather="search"></i></button>
   </div>
@@ -13,8 +13,12 @@
 
 <div id="recordings" class="mg-t-20">
   <div id="no_recordings_found" class="row" style="display: none;">
-    <div class="col-md-12 text-center h4 p-6 font-weight-normal" >
-      <%= t("recording.no_matched_recordings") %>
+    <div class="col-md-12 text-center" >
+      <div class="card">
+        <div class="card-body tx-16">
+          <%= t("recording.no_matched_recordings") %>
+        </div>
+      </div>
     </div>
   </div>
   
@@ -31,8 +35,12 @@
     <% end %>  
   <% else %>
     <div class="row">
-      <div class="col-md-12 text-center h4 p-6 font-weight-normal">
-        <%= t("recording.no_user_recordings") %>
+      <div class="col-md-12 text-center">
+        <div class="card">
+          <div class="card-body tx-16">
+            <%= t("recording.no_user_recordings") %>
+          </div>
+        </div>
       </div>
     </div>
   <% end %> 

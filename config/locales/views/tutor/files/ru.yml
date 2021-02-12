@@ -1,0 +1,11 @@
+ru:
+  tutor:
+     files:
+       index:
+         files: Файлы
+       list:
+         no_files: Файлы не найдены
+         no_files_with_name: Файлы с именем `%{name}` не найдены
+     folders:
+       show:
+         files: Файлы 

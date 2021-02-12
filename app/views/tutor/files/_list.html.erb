@@ -1,6 +1,14 @@
 <% if files.empty? && folders.empty? %>
-  <div class="text-center h4 p-6 font-weight-normal">
-    <%= t("file.no_user_files") %> 
+  <div class="card">
+    <div class="card-body text-center mt-20">
+      <div class="tx-16">
+        <% if @search.present? %>
+          <%= t '.no_files_with_name', name: @search %>
+        <% else %>
+          <%= t '.no_files' %>
+        <% end %>
+      </div>
+    </div>
   </div>
 <% else %>
   <% if folders.any? %>

@@ -3,19 +3,20 @@ class Tutor::FoldersController < ApplicationController
   
   respond_to :html, :json
   
+  layout 'application_nosidebar'
+  
   def index
   end
   
   def show
-    base_scope = @folder.files
-    base_folders_scope = @folder.children
-    search = params[:search]
-    if search && !search.empty?
-      base_scope = base_scope.with_name(search)
-      base_folders_scope = base_folders_scope.with_name(search)
+    @search = params[:search]
+    if @search.present?
+      @files = current_user.files.includes(:content).with_name(@search)
+      @folders = current_user.file_folders.not_for_homeworks.with_name(@search)
+    else  
+      @files = @folder.files.ordered
+      @folders = @folder.children.ordered
     end
-    @files = base_scope.ordered
-    @folders = base_folders_scope.ordered
   end  
   
   def new

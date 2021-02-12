@@ -8,6 +8,8 @@ class Tutor::RecordingsController < ApplicationController
     
   respond_to :html, :json
   
+  layout 'application_nosidebar'
+  
   def index 
     @recordings = current_user.authored_recordings
   end

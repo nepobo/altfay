@@ -65,6 +65,7 @@ ru:
       new: Добавить решение
       add_files: Добавить файлы
     course:
+      courses: Курсы
       publish: Опубликовать
       unpublish: Снять с публикации
       preview: Предпросмотр

@@ -1,7 +1,7 @@
 <% if courses.any? %>
   <div class="row">
     <% courses.each do |course| %>
-      <div class="col-lg-4 col-md-4 col-sm-6">
+      <div class="col-lg-3 col-md-4 col-sm-6">
         <div class="card card-event mg-b-20">
           <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
           <div class="card-body tx-13">
@@ -22,8 +22,16 @@
 <% else %>
   <div class="row">
     <div class="col-12 text-center">
-      <h5><%= t '.no_courses' %></h5>
-      <%= link_to t('.add_first'), new_tutor_course_path, data: { modal: true } %>
+      <div class="card">
+        <div class="card-body">
+          <% if @search.blank? %>
+            <div class="tx-16 mg-b-20"><%= t '.no_courses' %></div>
+            <%= link_to t('.add_first'), new_tutor_course_path, class: 'btn btn-sm btn-primary', data: { modal: true } %>
+          <% else %>
+            <div class="tx-16 mg-b-20"><%= t '.no_courses_with_title', title: @search %></div>
+          <% end %>
+        </div>
+      </div>
     </div>
   </div>
 <% end %>

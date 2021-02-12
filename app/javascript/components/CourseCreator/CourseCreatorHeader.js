@@ -45,9 +45,17 @@ const CourseCreatorHeader = (props) => {
   
   return (
     <div className="d-flex align-items-center justify-content-between mg-b-40">
-      <div className="d-flex">
-        <h4>{ course.title }</h4>
-        { courseBadge(course.status) }
+      <div>
+        <nav aria-label="breadcrumb">
+          <ol className="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+            <li className="breadcrumb-item"><a href={ Routes.tutor_courses_path(locale) }>{ window.t('course.courses') }</a></li>
+            <li className="breadcrumb-item active" aria-current="page">{ course.title }</li>
+          </ol>
+        </nav>
+        <div className="d-flex">
+          <h4>{ course.title }</h4>
+          { courseBadge(course.status) }
+        </div>
       </div>
       <div className="d-flex">
         <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.preview_tutor_course_path(locale, course.slug) }>

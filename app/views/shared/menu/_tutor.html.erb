@@ -1,3 +1,21 @@
+<%= active_link_to tutor_courses_path, class: "nav-link" do %>
+  <i data-feather="package"></i>
+  <div><%= t('.courses') %></div>
+<% end %>
+
+<%= active_link_to tutor_files_path, 
+   class: "nav-link", 
+   active: [['tutor/files', 'tutor/folders']] do 
+%>
+  <i data-feather="file"></i>
+  <div><%= t('.files') %></div>
+<% end %>
+
+<%= active_link_to tutor_recordings_path, class: "nav-link" do %>
+  <i data-feather="video"></i>
+  <div><%= t('.recordings') %></div>
+<% end %>
+
 <%= active_link_to tutor_contacts_path, class: "nav-link" do %>
   <i data-feather="user"></i>
   <div><%= t '.contacts' %></div>
@@ -19,12 +37,3 @@
   <i data-feather="book-open"></i>
   <div><%= t '.homeworks' %></div>
 <% end if policy(User::Homework).show_menu_link_for_tutor? %>
-
-
-<%= active_link_to tutor_files_path(sidebar: true), 
-    class: "nav-link", 
-    active: [['tutor/files', 'tutor/folders', 'recordings', 'tutor/courses'], []] do 
-%>
-  <i data-feather="file"></i>
-  <div><%= t '.files' %></div>
-<% end %>

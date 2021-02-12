@@ -1,9 +1,14 @@
 class Tutor::CoursesController < ApplicationController
   before_action :init_courses
+  
+  layout 'application_nosidebar'
 
   respond_to :html, :json
 
   def index
+    @search = params[:search]
+    @courses = @courses.with_title(@search) if @search
+    @courses = @courses.ordered
   end
   
   def new
@@ -53,6 +58,7 @@ class Tutor::CoursesController < ApplicationController
   def lecture
     @course = @courses.find_by_slug params[:id]
     @lection = @course.lections.find params[:lection_id]
+    render layout: 'application'
   end     
       
   private 

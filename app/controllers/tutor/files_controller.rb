@@ -3,14 +3,16 @@ class Tutor::FilesController < ApplicationController
   
   respond_to :html, :json
   
+  layout 'application_nosidebar'
+  
   def index
     authorize User::File, :index?
     base_scope = current_user.files.includes(:content)
     base_folders_scope = current_user.file_folders.not_for_homeworks
-    search = params[:search]
-    if search && !search.empty?
-      base_scope = base_scope.with_name(search)
-      base_folders_scope = base_folders_scope.with_name(search)
+    @search = params[:search]
+    if @search.present?
+      base_scope = base_scope.with_name(@search)
+      base_folders_scope = base_folders_scope.with_name(@search)
     else
       base_scope = base_scope.roots
       base_folders_scope = base_folders_scope.roots

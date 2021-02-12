@@ -1,0 +1,12 @@
+en:
+  tutor:
+     files:
+       index:
+         files: Files
+       list:
+         no_files: Files are not found
+         no_files_with_name: Files with name `%{name}` are not found   
+     folders:
+       show:
+         files: Files
+           
