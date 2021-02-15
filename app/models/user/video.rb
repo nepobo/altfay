@@ -106,8 +106,7 @@ class User::Video < ApplicationRecord
   
   def image_url
     return dev_image_url if Rails.env.development?
-    #app_config.media_server_url
-    ['https://media.altfay.com/', 
+    [app_config.media_server_url, 
      'video_images/', 
      "#{self.user_id}/",
      self.file_uid,
