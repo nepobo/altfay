@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210211091054) do
+ActiveRecord::Schema.define(version: 20210215080104) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -232,6 +232,18 @@ ActiveRecord::Schema.define(version: 20210211091054) do
     t.datetime "updated_at", null: false
     t.index ["content_id", "content_type"], name: "index_course_lections_on_content_id_and_content_type"
     t.index ["course_section_id"], name: "index_course_lections_on_course_section_id"
+  end
+
+  create_table "course_licenses", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "course_id", null: false
+    t.integer "order_id"
+    t.integer "amount", default: 1
+    t.datetime "expires_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_course_licenses_on_course_id"
+    t.index ["user_id"], name: "index_course_licenses_on_user_id"
   end
 
   create_table "course_prices", force: :cascade do |t|

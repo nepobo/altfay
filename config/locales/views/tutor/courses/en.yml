@@ -12,3 +12,5 @@ ru:
         no_courses: You don't have any created courses yet 
         add_first: Create the first one
         no_courses_with_title: Courses with title `%{title}` are not found
+      lecture:
+        content: Content  

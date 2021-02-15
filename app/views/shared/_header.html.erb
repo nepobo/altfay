@@ -34,7 +34,7 @@
         <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
           <i data-feather="message-square"></i> <%= t('.chat') %>
         <% end %>
-        <%= active_link_to tutor_contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_tutor_module? do %>
+        <%= active_link_to tutor_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_tutor_module? do %>
           <i data-feather="clipboard"></i> <%= t('.im_tutor') %>
         <% end if current_user.tutor? %>
         <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
@@ -61,14 +61,6 @@
   </div>
   
   <div class="navbar-right">
-    <div class="dropdown dropdown-message">
-      <%= link_to cart_path, class: "dropdown-link new-indicator" do %>
-        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-        <% if current_order.line_items.size > 0 %> 
-          <span><%= current_order.line_items.size %></span>
-        <% end %>  
-      <% end %>
-    </div>
     <% if current_user %>
       <div id="notificationsCenter"></div>
       <div class="dropdown dropdown-profile">

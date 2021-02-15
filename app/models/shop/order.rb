@@ -7,7 +7,7 @@ module Shop
     
     include NumberGenerator.new(prefix: 'R')
     
-    enum state: { cart: 0, checkout: 1, completed: 2 }
+    enum state: { checkout: 0, completed: 1 }
     
     belongs_to :user, required: false
     has_many :line_items, class_name: 'Shop::LineItem',

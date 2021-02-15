@@ -8,7 +8,6 @@ class ApplicationController < ActionController::Base
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   
   before_action :check_subdomain
-  before_action :find_current_order
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
   #around_action :set_time_zone, if: :current_user
@@ -16,7 +15,6 @@ class ApplicationController < ActionController::Base
   
   helper_method :current_user
   helper_method :current_company
-  helper_method :current_order
   helper_method :personal_page
   helper_method :personal_page_company
   helper_method :current_user_default_url
@@ -96,26 +94,22 @@ class ApplicationController < ActionController::Base
   def current_company
     @current_company ||= current_user&.company 
   end
-  
-  def current_order
-    @current_order
-  end  
-  
-  def find_current_order
-    if session[:order_id]
-      order = ::Shop::Order.cart.find_by_id session[:order_id]
-      if order.present?
-        @current_order = order
-      else
-        session.delete(:order_id)
-      end
-    end
-
-    if session[:order_id].blank?
-      @current_order = ::Shop::Order.create
-      session[:order_id] = @current_order.id
-    end
-  end
+    
+  #def find_current_order
+  #  if session[:order_id]
+  #    order = ::Shop::Order.cart.find_by_id session[:order_id]
+  #    if order.present?
+  #      @current_order = order
+  #    else
+  #      session.delete(:order_id)
+  #    end
+  #  end
+  #
+  #  if session[:order_id].blank?
+  #    @current_order = ::Shop::Order.create
+  #    session[:order_id] = @current_order.id
+  #  end
+  #end
   
   def personal_page
     @personal_page ||= ::PersonalPage.find_by_subdomain(request.subdomain)

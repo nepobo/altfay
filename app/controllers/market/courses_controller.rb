@@ -32,7 +32,7 @@ class Market::CoursesController < ApplicationController
   end
   
   def init_categories
-    @categories = Course::Category.joins(:courses).ordered
+    @categories = Course::Category.joins(:courses).distinct.ordered
   end  
         
 end

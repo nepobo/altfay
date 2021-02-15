@@ -18,4 +18,5 @@ en:
       list:
         author: Author
         add_to_cart: Add to cart
+        buy: Buy
         no_courses_title: Unable to find any courses

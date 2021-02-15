@@ -12,3 +12,5 @@ ru:
         no_courses: У вас еще нет курсов
         add_first: Создать курс
         no_courses_with_title: Курсы с названием `%{title}` не найдены
+      lecture:
+        content: Содержание  

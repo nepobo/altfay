@@ -101,8 +101,7 @@ Rails.application.routes.draw do
           to: 'courses#show',
           as: :course
         
-      resources :orders
-      get 'cart', to: 'orders#cart', as: :cart
+      resources :orders, only: :create
       
       resources :line_items, only: [:create, :destroy]
     end

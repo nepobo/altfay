@@ -12,9 +12,7 @@ class User < ApplicationRecord
   include ::BbbApi
   include ::UidConcern
   include ActiveModel::Dirty
-  
-  #translates :first_name, :last_name
-  
+    
   attr_accessor :reset_token
     
   belongs_to :default_meeting, 
@@ -101,6 +99,10 @@ class User < ApplicationRecord
   
   has_many :courses, class_name: 'Course::Entity',
                      dependent: :destroy
+  has_many :course_licenses, class_name: 'Course::License',
+                             dependent: :destroy
+  has_many :tutor_courses, through: :course_licenses,
+                           source: :course
                      
   has_many :orders, class_name: 'Shop::Order',
                     foreign_key: :user_id,

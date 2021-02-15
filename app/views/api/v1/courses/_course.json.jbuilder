@@ -13,3 +13,5 @@ end
 
 json.price course.price
 json.discount_price course.discount_price
+
+json.show_preview_btn course.lections.any?
