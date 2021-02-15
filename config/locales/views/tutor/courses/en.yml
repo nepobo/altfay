@@ -13,4 +13,7 @@ ru:
         add_first: Create the first one
         no_courses_with_title: Courses with title `%{title}` are not found
       lecture:
-        content: Content  
+        content: Tables of content
+        resources: Resources
+        description: Description
+        about_author: Author 

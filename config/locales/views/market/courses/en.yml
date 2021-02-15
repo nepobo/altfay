@@ -11,7 +11,7 @@ en:
         category: Category
         description: Description
         content: Table of content
-        add_to_cart: Add to cart        
+        buy: Buy       
       categories_list:
         categories: Categories
         all_categories: All categories

@@ -11,7 +11,7 @@ ru:
         category: Категория
         description: Описание
         content: Материалы курса
-        add_to_cart: Добавить в корзину
+        buy: Купить
       categories_list:
         categories: Категории
         all_categories: Все категории

@@ -2,6 +2,10 @@
   <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
 <% end %>
 
+<% content_for :javascripts do %>
+  <script src="https://vjs.zencdn.net/7.6.5/video.js"></script>
+<% end %>
+
 <% content_for :body_class, "app-filemgr no-right-sidebar course-view" %>  
 
 <% content_for :left_sidebar_header do %>
@@ -88,10 +92,14 @@
         
         <div class="tab-content" id="myTabContent">
           <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="home-tab">
-            <%= raw @course.description %>
+            <div class="mg-t-25">
+              <%= raw @course.description %>
+            </div>
           </div>
           <div class="tab-pane fade" id="content" role="tabpanel" aria-labelledby="profile-tab">
-            <%= raw @course.user.page.short_description %>
+            <div class="mg-t-25">
+              <%= raw @course.user.page.short_description %>
+            </div>
           </div>
         </div>
       

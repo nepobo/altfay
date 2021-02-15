@@ -107,7 +107,7 @@ class Price extends React.Component {
                                 <small>{ window.t('course.discount_price_hint') }</small>
                               }
                               { values.discount_price > 0 && values.price > 0 &&
-                                <small>{ window.t('course.has_discount') } <span className="text-danger">{ Math.round(values.discount_price / values.price * 100) }%</span></small>
+                                <small>{ window.t('course.has_discount') } <span className="text-danger">{ Math.round((values.price - values.discount_price) / values.price * 100) }%</span></small>
                               }
                             </div>
                           </div>
