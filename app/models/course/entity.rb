@@ -44,7 +44,7 @@ module Course
     def image_url
       return dev_image_url if Rails.env.development?
       [app_config.media_server_url, 
-       "course_images/", 
+       "course-images/", 
        "#{self.user_id}/",
        self.id,
        ".png?t=#{self.updated_at.to_i}"].join
