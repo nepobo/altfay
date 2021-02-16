@@ -6,11 +6,6 @@ module ApplicationHelper
   include MeetingsHelper
   include BbbApi
 
-  # Determine if application is configured to allow user signups.
-  def allow_user_signup?
-    Rails.configuration.allow_user_signup
-  end
-
   # Returns language selection options
   def language_options
     locales = I18n.available_locales
@@ -87,5 +82,5 @@ module ApplicationHelper
         ].join.html_safe
       end.html_safe
     end    
-  end      
+  end       
 end

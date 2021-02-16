@@ -1,0 +1,59 @@
+<% content_for :page_title do %>
+  <%= t '.order' %> <%= @order.number %>
+<% end %>
+
+<div class="row">
+  <% if @order.line_item.present? %>
+    <div class="col-md-8">
+      <% course = @order.line_item.content %>
+      <div class="card mg-b-20">
+        <div class="row no-gutters">
+          <div class="col-md-4">
+            <%= image_tag course.image_url, width: '100%', height: 'auto' %>
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h5 class="card-title"><%= course.title %></h5>
+                  <p class="card-text text-muted"><%= course.sub_title %></p>
+                </div>
+                <div>
+                  <strong><%= display_price(course) %></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <%= render 'payment_link', order: @order %>
+          <hr/>
+          <div class="d-flex justify-content-between">
+            <div class="tx-18"><strong><%= t '.total' %>:</strong></div>
+            <div class="tx-18"><strong><%= @order.total %> &#8381;</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body text-center">
+          <div class="mg-t-20 mg-b-20 font-weight-bold tx-18">
+            <%= t '.cart_is_empty' %>
+          </div>
+          <div>
+            <%= link_to courses_path, class: 'btn btn-primary' do %>
+              <i data-feather="shopping-bag"></i> <%= t('.go_shopping') %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+

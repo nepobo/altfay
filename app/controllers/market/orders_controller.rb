@@ -1,25 +1,30 @@
-class Market::OrdersController < ApplicationController
-  skip_before_action :ensure_user_logged_in, only: :cart
-  
+class Market::OrdersController < ApplicationController  
   layout 'application_fullwidth'
   
   def create
     course = Course::Entity.find params[:course_id]
     
-    unless current_user.tutor_courses.include?(course)
-      order = current_user.orders.create
+    unless course
+      redirect_to courses_path, alert: t('.unable_to_find')
+      return
+    end  
+    
+    if current_user.licensed_courses.include?(course)
+      flash[:notice] = t('.has_been_bought')                                           
+    else
+      order = Shop::CreateCourseOrder.new(current_user, course).perform
       
-      line_item = order.line_items.new
-      line_item.content_id = course.id
-      line_item.content_type = course.class.name
-      line_item.save
-      
-      license = current_user.course_licenses.new(course_id: course.id, 
-                                                 order_id: order.id)
-      order.completed! if license.save                                           
+      unless order
+        redirect_to(courses_path, alert: t('.unable_to_create_order'))
+        return
+      end 
     end
 
-    redirect_to pupil_courses_path
-  end    
+    redirect_to order_path(order)
+  end 
+  
+  def show
+    @order = current_user.orders.find_by_number params[:id]
+  end   
 
 end  

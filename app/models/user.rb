@@ -101,8 +101,8 @@ class User < ApplicationRecord
                      dependent: :destroy
   has_many :course_licenses, class_name: 'Course::License',
                              dependent: :destroy
-  has_many :tutor_courses, through: :course_licenses,
-                           source: :course
+  has_many :licensed_courses, through: :course_licenses,
+                              source: :course
                      
   has_many :orders, class_name: 'Shop::Order',
                     foreign_key: :user_id,

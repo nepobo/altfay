@@ -24,7 +24,7 @@ class Pupil::CoursesController < ApplicationController
   private
 
   def init_courses
-    @courses = current_user.tutor_courses
+    @courses = current_user.licensed_courses
   end 
    
 end  

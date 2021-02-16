@@ -1,9 +1,10 @@
 en:
   market:
     orders:
-      cart:
-        cart: Cart
-        proceed_to_payment: Proceed to payment
+      show:
+        order: Order
         total: Total
-        cart_is_empty: Your cart is empty
+        order_is_empty: Your order is empty
         go_shopping: Go shopping
+      payment_link:
+        proceed_to_payment: Proceed to payment  

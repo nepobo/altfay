@@ -1,4 +1,9 @@
 en:
+  market:
+    orders:
+      has_been_bought: The course has been already bought
+      unable_to_find: Unable to find a course
+      unable_to_create_order: Unable to create an order
   tutor:
     courses:
       create:

@@ -10,9 +10,9 @@ module Shop
     enum state: { checkout: 0, completed: 1 }
     
     belongs_to :user, required: false
-    has_many :line_items, class_name: 'Shop::LineItem',
-                          foreign_key: :order_id,
-                          dependent: :destroy
+    has_one :line_item, class_name: 'Shop::LineItem',
+                        foreign_key: :order_id,
+                        dependent: :destroy
     has_many :payments, class_name: 'Shop::Payment',
                         foreign_key: :order_id,
                         dependent: :destroy 
@@ -21,17 +21,35 @@ module Shop
                        length: { maximum: 32, allow_blank: true }, 
                        uniqueness: { allow_blank: true }                                         
     
-    def courses
-      line_items.where(content_type: 'Course::Entity').map(&:content)
-    end  
-    
     def total
-      sum = 0
-      line_items.each do |line_item|
-        sum+= line_item.total_price
-      end
-      sum
+      line_item&.total_price || 0
     end
+    
+    def total_s
+      in_penny = total.to_i.to_s + '00'
+      rsize = in_penny.size >= 12 ? 0 : (12 - in_penny.size) 
+      rsize.times do 
+        in_penny.prepend('0')
+      end
+      in_penny
+    end
+    
+    def signature
+      str = ['1LsLNYeg',
+              content_author.profile.bank_mid,
+              app_config.bank_aid,
+              self.number,
+              total_s,
+              '643'
+            ].join 
+      Base64.encode64( [Digest::SHA2.hexdigest(str)].pack("H*") )
+    end
+    
+    private
+    
+    def content_author
+      line_item.content.user
+    end  
     
   end
 end    

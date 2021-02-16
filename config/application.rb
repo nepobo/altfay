@@ -34,9 +34,6 @@ module Fay
     
     config.active_job.queue_adapter = :sucker_punch
 
-    # The default callback url that bn launcher will redirect to
-    config.gl_callback_url = ENV["GL_CALLBACK_URL"]
-
     # Default credentials (test-install.blindsidenetworks.com/bigbluebutton).
     config.bigbluebutton_endpoint_default = "http://test-install.blindsidenetworks.com/bigbluebutton/"
     config.bigbluebutton_secret_default = "8cd8ef52e8e101574e400365b55e11a6"
@@ -77,9 +74,6 @@ module Fay
 
     config.enable_sms_verification = (ENV['ALLOW_SMS_NOTIFICATIONS'] == "true")
 
-    # Determine if app should allow non-omniauth signup/login.
-    config.allow_user_signup = (ENV['ALLOW_GREENLIGHT_ACCOUNTS'] == "true")
-
     # The maximum number of rooms included in one bbbapi call
     config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 25 : ENV['PAGINATION_NUMBER'].to_i
 
@@ -96,5 +90,7 @@ module Fay
 
       g.fixture_replacement :factory_bot, dir: 'spec/factories/'
     end
+    
+    config.bank_aid = '443222'
   end
 end

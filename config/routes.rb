@@ -101,9 +101,7 @@ Rails.application.routes.draw do
           to: 'courses#show',
           as: :course
         
-      resources :orders, only: :create
-      
-      resources :line_items, only: [:create, :destroy]
+      resources :orders, only: [:show, :create]
     end
     
     namespace :pupil do 
