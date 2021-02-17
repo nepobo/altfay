@@ -45,6 +45,12 @@ module Shop
       Base64.encode64( [Digest::SHA2.hexdigest(str)].pack("H*") )
     end
     
+    def generate_license
+      course = line_item.course
+      license = user.course_licenses.new(course_id: course.id)
+      license.save
+    end  
+    
     private
     
     def content_author

@@ -1,4 +1,9 @@
 class Market::OrdersController < ApplicationController  
+  skip_before_action :verify_authenticity_token, only: :process_payment
+  skip_before_action :ensure_user_logged_in, only: :process_payment
+  skip_before_action :ensure_user_activated?, only: :process_payment
+  skip_before_action :set_locale, only: :process_payment
+  
   layout 'application_fullwidth'
   
   def create
@@ -25,6 +30,36 @@ class Market::OrdersController < ApplicationController
   
   def show
     @order = current_user.orders.find_by_number params[:id]
-  end   
+  end
+  
+  def process_payment
+    @order = Shop::Order.find_by_number params[:id]
+    
+    Rails.logger.error params.inspect
+    
+    unless request.remote_ip == '191.191.76.137'
+      head(:forbidden) && return
+    end
+    
+    payment = @order.payments.new(response_code: params['ResponseCode'],
+                                  reason_code: params['ReasonCode'],
+                                  reason_code_description: params['ReasonCodeDesc']
+                                 )
+    
+    if params['ResponseCode'] == 1 && @order.signature !== params['Signature']
+       head(:forbidden) && return
+    end  
+    
+    if payment.save
+      head :ok
+    else
+      render text: 'error', status: :unprocessable_entity
+    end                                 
+  end
+  
+  def complete
+    @order = current_user.orders.find_by_number params[:id]
+    @payment = @order.payments.last
+  end  
 
 end  

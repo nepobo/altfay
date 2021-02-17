@@ -1,0 +1,18 @@
+<% content_for :page_title do %>
+  <%= t '.order' %> <%= @order.number %>
+<% end %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <% if @order.completed? %>
+          <h1>You successfully paid</h1>
+        <% else %>
+          <h1>Unable to pay</h1>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+

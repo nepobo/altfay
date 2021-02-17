@@ -101,7 +101,10 @@ Rails.application.routes.draw do
           to: 'courses#show',
           as: :course
         
-      resources :orders, only: [:show, :create]
+      resources :orders, only: [:show, :create] do 
+        post :process_payment, on: :member
+        get :complete, on: :member
+      end  
     end
     
     namespace :pupil do 
