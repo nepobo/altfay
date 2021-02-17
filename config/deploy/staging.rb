@@ -12,3 +12,5 @@ set :puma_state, "#{shared_path}/tmp/pids/puma-beta.state"
 set :puma_pid, "#{shared_path}/tmp/pids/puma-beta.pid"
 
 server '185.26.30.99', user: 'ivan', roles: %w{web app db}
+
+Rake::Task["whenever:update_crontab"].clear_actions
