@@ -40,6 +40,7 @@ class Market::OrdersController < ApplicationController
     #unless request.remote_ip == '191.191.76.137'
     #  head(:forbidden) && return
     #end
+    # staging ip 195.191.76.137
     
     Rails.logger.error ">>>>>>>>>>>>>>>>>"
     

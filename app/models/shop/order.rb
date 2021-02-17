@@ -21,6 +21,8 @@ module Shop
                        length: { maximum: 32, allow_blank: true }, 
                        uniqueness: { allow_blank: true }                                         
     
+    alias_method :shop_payments, :payments
+    
     def total
       line_item&.total_price || 0
     end
@@ -49,6 +51,10 @@ module Shop
       course = line_item.course
       license = user.course_licenses.new(course_id: course.id)
       license.save
+    end
+    
+    def complete!
+      completed! && update_attributes(completed_at: Time.zone.now)
     end  
     
     private

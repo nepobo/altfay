@@ -16,7 +16,7 @@ module Shop
       return if order.completed?
       return unless self.response_code == 1
       
-      order.generate_license && order.completed!
+      order.generate_license && order.complete!
     end                  
   end
 end  
