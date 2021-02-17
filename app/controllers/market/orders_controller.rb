@@ -46,10 +46,10 @@ class Market::OrdersController < ApplicationController
     
     Rails.logger.error request.remote_ip
     
-    payment = @order.payments.new(response_code: params['ResponseCode'],
+    payment = @order.payments.new(response_code: params['ResponseCode'].to_i,
                                   reason_code: params['ReasonCode'],
                                   reason_code_description: params['ReasonCodeDesc']
-                                 )
+                                 )                             
     
     if params['ResponseCode'] == 1 && @order.signature != params['Signature']
        Rails.logger.error "Signature is invalid"
