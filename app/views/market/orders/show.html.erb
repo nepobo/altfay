@@ -6,26 +6,7 @@
   <% if @order.line_item.present? %>
     <div class="col-md-8">
       <% course = @order.line_item.content %>
-      <div class="card mg-b-20">
-        <div class="row no-gutters">
-          <div class="col-md-4">
-            <%= image_tag course.image_url, width: '100%', height: 'auto' %>
-          </div>
-          <div class="col-md-8">
-            <div class="card-body">
-              <div class="d-flex justify-content-between">
-                <div>
-                  <h5 class="card-title"><%= course.title %></h5>
-                  <p class="card-text text-muted"><%= course.sub_title %></p>
-                </div>
-                <div>
-                  <strong><%= display_price(course) %></strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <%= render 'course_details', course: course %>
     </div>
     <div class="col-md-4">
       <div class="card">

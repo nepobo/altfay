@@ -7,4 +7,9 @@ ru:
         cart_is_empty: Ваш заказ пуст
         go_shopping: Перейти к покупкам
       payment_link:
-        proceed_to_payment: Перейти к оплате  
+        proceed_to_payment: Перейти к оплате
+      payment_failed:
+        unable_to_pay: Произошли ошибки при проведении оплаты. Пожалуйста, попробуйте позже или напишите в поддержку Altfay.
+      payment_ok:
+        successfully_paid: Оплата успешно обработана.
+        go_to_course: Перейти к курсу      

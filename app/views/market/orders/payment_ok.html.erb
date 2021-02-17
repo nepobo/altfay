@@ -1,0 +1,25 @@
+<% content_for :page_title do %>
+  <%= t '.order' %> <%= @order.number %>
+<% end %>
+
+<div class="row">
+  <div class="col-12 mg-b-20">
+    <div class="alert alert-success" role="alert">
+      <%= t '.successfully_paid' %>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 text-center mg-b-20">
+    <%= link_to t('.go_to_course'), pupil_courses_path, class: 'btn btn-success btn-lg'  %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <% course = @order.line_item.content %>
+    <%= render 'course_details', course: course %>
+  </div>
+</div>
+

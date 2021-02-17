@@ -15,17 +15,18 @@ class Market::OrdersController < ApplicationController
     end  
     
     if current_user.licensed_courses.include?(course)
-      flash[:notice] = t('.has_been_bought')                                           
+      flash[:notice] = t('.has_been_bought')
+      redirect_to(courses_path) && return                                           
     else
       order = Shop::CreateCourseOrder.new(current_user, course).perform
       
-      unless order
-        redirect_to(courses_path, alert: t('.unable_to_create_order'))
+      unless order.present?
+        redirect_to courses_path, alert: t('.unable_to_create_order')
         return
-      end 
+      end
+      
+      redirect_to order_path(order) 
     end
-
-    redirect_to order_path(order)
   end 
   
   def show
@@ -36,13 +37,12 @@ class Market::OrdersController < ApplicationController
     @order = Shop::Order.find_by_number params[:id]
     
     Rails.logger.error params.inspect
+    Rails.logger.error request.remote_ip
     
     #unless request.remote_ip == '191.191.76.137'
     #  head(:forbidden) && return
     #end
     # staging ip 195.191.76.137
-        
-    Rails.logger.error request.remote_ip
     
     payment = @order.payments.new(response_code: params['ResponseCode'],
                                   reason_code: params['ReasonCode'],
@@ -55,7 +55,7 @@ class Market::OrdersController < ApplicationController
     end  
     
     if payment.save
-      @order.complete!
+      @order.complete! if payment.successful?
       head :ok
     else
       Rails.logger.error payment.errors.full_messages
@@ -65,7 +65,12 @@ class Market::OrdersController < ApplicationController
   
   def complete
     @order = current_user.orders.find_by_number params[:id]
-    @payment = @order.payments.last
+    
+    unless @order.completed?
+      render(:payment_failed) && return
+    end  
+     
+    render :payment_ok
   end  
 
 end  

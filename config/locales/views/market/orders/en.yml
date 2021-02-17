@@ -7,4 +7,9 @@ en:
         order_is_empty: Your order is empty
         go_shopping: Go shopping
       payment_link:
-        proceed_to_payment: Proceed to payment  
+        proceed_to_payment: Proceed to payment
+      payment_failed:
+        unable_to_pay: Unable to perform the payment. Please try again or contact Altfay support to get help.    
+      payment_ok:
+        successfully_paid: Payment was successfully processed.
+        go_to_course: View course   
