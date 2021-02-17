@@ -60,6 +60,7 @@ class Market::OrdersController < ApplicationController
       @order.complete!
       head :ok
     else
+      Rails.logger.error payment.errors.full_messages
       render text: 'error', status: :unprocessable_entity
     end                                 
   end
