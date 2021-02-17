@@ -41,12 +41,10 @@ class Market::OrdersController < ApplicationController
     #  head(:forbidden) && return
     #end
     # staging ip 195.191.76.137
-    
-    Rails.logger.error ">>>>>>>>>>>>>>>>>"
-    
+        
     Rails.logger.error request.remote_ip
     
-    payment = @order.payments.new(response_code: params['ResponseCode'].to_i,
+    payment = @order.payments.new(response_code: params['ResponseCode'],
                                   reason_code: params['ReasonCode'],
                                   reason_code_description: params['ReasonCodeDesc']
                                  )                             

@@ -8,8 +8,6 @@ module Shop
     scope :successful, -> { where(response_code: 1) }
     scope :failed, -> { where.not(response_code: 1) }
     
-    after_create :process_order
-    
     def successful?
       self.response_code == 1
     end                  
