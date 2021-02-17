@@ -48,13 +48,20 @@ module Shop
     end
     
     def generate_license
-      course = line_item.course
-      license = user.course_licenses.new(course_id: course.id)
-      license.save
+      content = line_item.content
+      if content && content.class.name == 'Course::Entity'
+        license = user.course_licenses.new(course_id: course.id, 
+                                           order_id: self.id)
+        license.save
+      else
+        false
+      end    
     end
     
     def complete!
-      completed! && update_attributes(completed_at: Time.zone.now)
+      generate_license && 
+      completed! && 
+      update_attributes(completed_at: Time.zone.now)
     end  
     
     private

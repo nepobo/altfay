@@ -10,13 +10,8 @@ module Shop
     
     after_create :process_order
     
-    private 
-    
-    def process_order
-      return if order.completed?
-      return unless self.response_code == 1
-      
-      order.generate_license && order.complete!
+    def successful?
+      self.response_code == 1
     end                  
   end
 end  

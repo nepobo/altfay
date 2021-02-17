@@ -57,6 +57,7 @@ class Market::OrdersController < ApplicationController
     end  
     
     if payment.save
+      @order.complete!
       head :ok
     else
       render text: 'error', status: :unprocessable_entity
