@@ -46,7 +46,7 @@ class Market::OrdersController < ApplicationController
                                   reason_code_description: params['ReasonCodeDesc']
                                  )
     
-    if params['ResponseCode'] == 1 && @order.signature !== params['Signature']
+    if params['ResponseCode'] == 1 && @order.signature != params['Signature']
        head(:forbidden) && return
     end  
     
