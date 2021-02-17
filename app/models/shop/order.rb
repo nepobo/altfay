@@ -50,7 +50,7 @@ module Shop
     def generate_license
       content = line_item.content
       if content && content.class.name == 'Course::Entity'
-        license = user.course_licenses.new(course_id: course.id, 
+        license = user.course_licenses.new(course_id: content.id, 
                                            order_id: self.id)
         license.save
       else
