@@ -37,9 +37,13 @@ class Market::OrdersController < ApplicationController
     
     Rails.logger.error params.inspect
     
-    unless request.remote_ip == '191.191.76.137'
-      head(:forbidden) && return
-    end
+    #unless request.remote_ip == '191.191.76.137'
+    #  head(:forbidden) && return
+    #end
+    
+    Rails.logger.error ">>>>>>>>>>>>>>>>>"
+    
+    Rails.logger.error request.remote_ip
     
     payment = @order.payments.new(response_code: params['ResponseCode'],
                                   reason_code: params['ReasonCode'],
@@ -47,6 +51,7 @@ class Market::OrdersController < ApplicationController
                                  )
     
     if params['ResponseCode'] == 1 && @order.signature != params['Signature']
+       Rails.logger.error "Signature is invalid"
        head(:forbidden) && return
     end  
     
