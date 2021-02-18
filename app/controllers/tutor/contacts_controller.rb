@@ -2,19 +2,21 @@ class Tutor::ContactsController < ApplicationController
   before_action :find_contact, except: :index
   
   respond_to :html, :json
+  
+  layout 'application_nosidebar'
     
   def index
     base_scope = current_user.pupils
-    base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]  
-    @contact = base_scope.first
-    @grouped_contacts = base_scope.group_by { |c| c.full_name.first }
+    @total_contacts = base_scope.size
+    @search = params[:search]
+    @contacts = if @search.present?
+      base_scope.search_by_full_name(@search).ordered
+    else
+      base_scope.ordered.page(params[:page] || 1).per(24)
+    end
   end
   
-  def show
-    respond_to do |format|
-      format.html { redirect_to tutor_contacts_path }
-      format.js
-    end  
+  def show  
   end
   
   def destroy

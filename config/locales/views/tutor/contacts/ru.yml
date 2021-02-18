@@ -1,0 +1,15 @@
+ru:
+  tutor:
+    contacts:
+      index:
+        contacts: Контакты
+        invite_user: Пригласить пользователя
+        no_contacts: У вас ещё нет контактов
+        find_contacts: Чтобы добавить новый контакт нажмите на кнопку 'Пригласить пользователя' и введите его номер телефона.
+      contacts_list:
+        write_message: Написать сообщение
+        no_contacts_with_name: Контакты с именем `%{name}` не найдены
+      show:
+        contacts: Контакты
+        write_message: Написать сообщение
+        manage_groups: Управление группами

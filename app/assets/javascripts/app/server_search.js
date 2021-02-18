@@ -5,7 +5,7 @@ $(document).ready(function() {
     //keyup 
     // Retrieve the current search query
     var search_query = $(element).find(".form-control").val();
-    var url = $(element).data("url") || window.location.pathname;
+    var url = $(element).data("url") || window.location.href;
         
     $('[data-content~="searchable"]').html("<div class='row'><div class='col-12 text-center'><div class='spinner-border text-primary' role='status'><span class='sr-only'>Loading...</span></div></div></div>");
     

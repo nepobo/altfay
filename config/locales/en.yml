@@ -856,11 +856,7 @@ en:
       title: Oops..There are no available trainers for now. 
       subtitle: Please, come back soon.
     no_tutors_for_occupation: Oops..There are no available trainers in this occupation
-  contact: 
-    you_dont_have_any_contacts_yet: You don't have any contacts yet
-    there_are_no_contacts: There are no contacts
-    find_contacts_pupil_text: To add a trainer in the contacts list please click on the 'Find trainer' button
-    find_contacts_tutor_text: To add new contact click on the 'Invite user' button and put his phone number there. To subscribe on trainer click on 'Find trainer' button.
+  contact:
     contacts: Contacts
     firstname: Firstname
     middlename: Middlename
