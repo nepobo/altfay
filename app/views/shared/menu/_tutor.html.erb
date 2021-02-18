@@ -11,6 +11,11 @@
   <div><%= t('.files') %></div>
 <% end %>
 
+<%= active_link_to tutor_events_path(sidebar: true), class: "nav-link" do %>
+  <i data-feather="calendar"></i>
+  <div><%= t '.meetings' %></div>
+<% end %>
+
 <%= active_link_to tutor_recordings_path, class: "nav-link" do %>
   <i data-feather="video"></i>
   <div><%= t('.recordings') %></div>
@@ -26,11 +31,6 @@
     <i data-feather="users"></i>
     <div><%= t '.groups' %></div>
   <% end %>
-<% end %>
-
-<%= active_link_to tutor_events_path(sidebar: true), class: "nav-link" do %>
-  <i data-feather="calendar"></i>
-  <div><%= t '.events' %></div>
 <% end %>
 
 <%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>

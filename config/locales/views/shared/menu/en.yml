@@ -4,6 +4,7 @@ en:
       pupil:
         tutors: Trainers
         events: Events
+        meetings: Meetings
         homeworks: Homeworks
         files: Files
         calendar: Calendar
@@ -13,6 +14,7 @@ en:
         contacts: Contacts
         group: Groups
         events: Events
+        meetings: Meetings
         calendar: Calendar
         homeworks: Homeworks
         files: Files  

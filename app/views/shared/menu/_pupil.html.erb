@@ -11,6 +11,11 @@
   <div><%= t('.files') %></div>
 <% end %>
 
+<%= active_link_to pupil_events_path(sidebar: true), class: "nav-link" do %>
+  <i data-feather="calendar"></i>
+  <div><%= t('.meetings') %></div>
+<% end %>
+
 <%= active_link_to pupil_recordings_path, class: "nav-link" do %>
   <i data-feather="video"></i>
   <div><%= t('.recordings') %></div>
@@ -19,11 +24,6 @@
 <%= active_link_to pupil_tutors_path, class: "nav-link" do %>
   <i data-feather="user"></i>
   <div><%= t('.tutors') %></div>
-<% end %>
-
-<%= active_link_to pupil_events_path(sidebar: true), class: "nav-link" do %>
-  <i data-feather="calendar"></i>
-  <div><%= t('.calendar') %></div>
 <% end %>
 
 <%= active_link_to change_displaying_status_pupil_homeworks_path(status: "all"), 

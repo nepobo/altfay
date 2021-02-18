@@ -17,6 +17,8 @@ ru:
       main_navigation: Главное меню
       become_tutor: Стать тренером
       login: Войти
+      meetings: Конференции
+      marketplace: Магазин
     files_menu:
       my_files: Мои файлы
       recordings: Записи конференций

@@ -17,6 +17,8 @@ ru:
       main_navigation: Main Navigation
       become_tutor: Become a trainer
       login: Login
+      meetings: Meetings
+      marketplace: Marketplace
     files_menu:
       my_files: My Files
       recordings: Recordings

@@ -36,6 +36,12 @@ class Market::OrdersController < ApplicationController
   def process_payment
     @order = Shop::Order.find_by_number params[:id]
     
+    if Rails.env.development?
+      @order.complete!
+      redirect_to complete_order_path(@order)
+      return
+    end  
+    
     Rails.logger.error params.inspect
     Rails.logger.error request.remote_ip
     

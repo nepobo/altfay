@@ -1,13 +1,17 @@
-<%= form_tag app_config.payment_url, method: :get do %>
-  <%= hidden_field_tag :mid, order.line_item.content.user.profile.bank_mid %>
-  <%= hidden_field_tag :aid, app_config.bank_aid %>
-  <%= hidden_field_tag :oid, order.number %>
-  <%= hidden_field_tag :amount, order.total_s %>
-  <%= hidden_field_tag :signature, order.signature %>
-  <%= hidden_field_tag :site_link, app_config.base_url %>
-  <%= hidden_field_tag :cancel_link, order_url(order) %>
-  <%= hidden_field_tag :redirect_url, complete_order_url(order) %>
-  <%= hidden_field_tag :client_mail, order.user.email %>
-  <%= hidden_field_tag :directposturl, process_payment_order_url(order) %>
-  <%= submit_tag t('.proceed_to_payment'), class: 'btn btn-block btn-success' %>
+<% if Rails.env.development? %>
+  <%= link_to t('.proceed_to_payment'), process_payment_order_path(@order), method: :post, class: 'btn btn-block btn-success' %>
+<% else %>
+  <%= form_tag app_config.payment_url, method: :get do %>
+    <%= hidden_field_tag :mid, order.line_item.content.user.profile.bank_mid %>
+    <%= hidden_field_tag :aid, app_config.bank_aid %>
+    <%= hidden_field_tag :oid, order.number %>
+    <%= hidden_field_tag :amount, order.total_s %>
+    <%= hidden_field_tag :signature, order.signature %>
+    <%= hidden_field_tag :site_link, app_config.base_url %>
+    <%= hidden_field_tag :cancel_link, order_url(order) %>
+    <%= hidden_field_tag :redirect_url, complete_order_url(order) %>
+    <%= hidden_field_tag :client_mail, order.user.email %>
+    <%= hidden_field_tag :directposturl, process_payment_order_url(order) %>
+    <%= submit_tag t('.proceed_to_payment'), class: 'btn btn-block btn-success' %>
+  <% end %>
 <% end %>
