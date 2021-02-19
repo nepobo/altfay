@@ -15,8 +15,15 @@ class Dashboard::Companies::ReportsController < DashboardController
     @date_to = Date.civil(params["date_to"]["(1i)"].to_i,
                          params["date_to"]["(2i)"].to_i,
                          params["date_to"]["(3i)"].to_i)
-    @tutor = @company.tutors.find params[:tutor_id]
-    @meetings = Meeting.owned_by(@tutor)
+    
+    if params[:tutor_id].present?
+      @tutor = @company.tutors.find params[:tutor_id]     
+      tutor_ids = [@tutor.id]
+    else  
+      tutor_ids = @company.tutors.ids
+    end  
+    
+    @meetings = Meeting.owned_by(tutor_ids)
                  .where("last_session >= ? AND last_session <= ?",
                         @date_from, @date_to)
                  .order(:last_session)        
@@ -25,8 +32,17 @@ class Dashboard::Companies::ReportsController < DashboardController
   def export
     @date_from = Date.parse(params[:date_from])
     @date_to = Date.parse(params[:date_to])
-    @tutor = @company.tutors.find params[:tutor_id]
-    @meetings = Meeting.owned_by(@tutor)
+    
+    if params[:tutor_id].present?
+      @tutor = @company.tutors.find params[:tutor_id]     
+      tutor_ids = [@tutor.id]
+    else  
+      tutor_ids = @company.tutors.ids
+    end
+    
+    @report_name = @tutor.present? ? @tutor.last_name : @company.name 
+    
+    @meetings = Meeting.owned_by(tutor_ids)
                  .where("last_session >= ? AND last_session <= ?",
                         @date_from, @date_to)
                  .order(:last_session) 
@@ -34,7 +50,7 @@ class Dashboard::Companies::ReportsController < DashboardController
       format.xlsx {
         response.headers[
           'Content-Disposition'
-        ] = "attachment; filename=#{@tutor.last_name}_#{[@date_from, @date_to].join('-')}.xlsx"
+        ] = "attachment; filename=#{@report_name}_#{[@date_from, @date_to].join('-')}.xlsx"
       }
     format.html { redirect_to dashboard_company_reports_path(@company) }
     end
@@ -48,11 +64,3 @@ class Dashboard::Companies::ReportsController < DashboardController
   end
        
 end
-
-#@items = Meeting::Attendee.joins(:meeting)
-#             .where("meetings.user_id = ? AND 
-#                    meeting_attendees.user_id = ? AND
-#                    meeting_attendees.created_at >= ? AND
-#                    meeting_attendees.created_at <= ? ", 
-#                    @tutor.id, @tutor.id, @date_from, @date_to)
-#             .order("meeting_attendees.created_at")

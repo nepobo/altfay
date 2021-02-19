@@ -220,6 +220,7 @@ ru:
   bigbluebutton: BigBlueButton
   altfay: Altfay
   download: Скачать
+  _date: Дата
   created: Дата создания
   added: Дата добавления
   _yes: Да
@@ -1254,6 +1255,7 @@ ru:
   files: Файлы
   employee:
     employee: Сотрудник
+    all: Все сотрудники
     employee_information: Информация о сотруднике
     there_are_no_employees: В компании ещё нет сотрудников
   role:

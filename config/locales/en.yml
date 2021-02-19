@@ -218,6 +218,7 @@ en:
   bigbluebutton: BigBlueButton
   altfay: Altfay
   download: Download
+  _date: Date
   created: Created at
   added: Added
   _yes: Yes
@@ -1249,6 +1250,7 @@ en:
   files: Files
   employee:
     employee: Employee
+    all: All employees
     employee_information: Employee information
     there_are_no_employees: There are no employees in company
   role:
