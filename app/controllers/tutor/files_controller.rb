@@ -2,9 +2,7 @@ class Tutor::FilesController < ApplicationController
   before_action :find_file, except: [:index, :sort]
   
   respond_to :html, :json
-  
-  layout 'application_nosidebar'
-  
+    
   def index
     authorize User::File, :index?
     base_scope = current_user.files.includes(:content)

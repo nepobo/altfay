@@ -1,8 +1,6 @@
 class Tutor::CoursesController < ApplicationController
   before_action :init_courses
   
-  layout 'application_nosidebar'
-
   respond_to :html, :json
 
   def index

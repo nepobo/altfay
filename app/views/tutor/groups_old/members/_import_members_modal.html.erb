@@ -1,0 +1,44 @@
+<div class="modal fade add-group-content-modal" id="importMembersModal" tabindex="-1" role="dialog"  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><%= t("group_member.import_members") %></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <%= form_tag import_tutor_group_members_path, multipart: true do %>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-12">
+              <p><span class="badge badge-default">1</span><%= t("group_member.import_step_1_text") %> <%= link_to "users.csv", "/users.csv", { target: '_blank' } %></p>
+              <p><span class="badge badge-default">2</span><%= t("group_member.import_step_2_text") %></p>
+              <p><span class="badge badge-default">3</span><%= t("group_member.import_step_3_text") %></p>
+              <p><span class="badge badge-default">4</span><%= t("group_member.import_step_4_text") %></p>
+            </div>  
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <label for="file"></label> <%= file_field_tag :file %>
+            </div>
+          </div>    
+          </br>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-inline">            
+                <div class="custom-control custom-switch">
+                  <%= check_box_tag :send_invitation, true, nil, class: "custom-control-input" %>
+                  <%= label_tag :send_invitation, t("group_member.send_invitation"), class: "custom-control-label" %>
+                </div>
+              </div>
+            </div>
+          </div>    
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t("cancel") %></button>
+          <button type="submit" class="btn btn-primary"><%= t("add") %></button>
+        </div>
+      <% end %>  
+    </div>
+  </div>
+</div>

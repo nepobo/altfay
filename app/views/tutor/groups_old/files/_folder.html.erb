@@ -1,0 +1,22 @@
+<div class="col-sm-6 col-lg-4 col-xl-3">
+  <div class="media media-folder group-media-folder">
+    <div class="folder-checkbox">
+      <%= check_box_tag "folder_ids[]", folder.id, false, id: "added_folder_ids_#{folder.id}", data: {id: folder.id, parent: folder.parent&.id} %>
+    </div>
+    <i data-feather="folder"></i>
+    <div class="media-body">
+      <h6>
+        <%= link_to folder.full_name, "#", class: "link-02" %>
+      </h6>
+      <span><%= t('file', count: folder.total_files_size) %></span>
+    </div>
+    <div class="dropdown-file">
+      <a href="" class="dropdown-link" data-toggle="dropdown" aria-expanded="false"><i data-feather="more-vertical"></i></a>
+      <div class="dropdown-menu dropdown-menu-right" style="">
+        <%= link_to destroy_folder_tutor_group_file_path(group, folder), method: :delete, class: "dropdown-item delete", data: { confirm: t("folder.destroy_confirm_text") } do %>
+          <i data-feather="trash"></i> <%= t("destroy") %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

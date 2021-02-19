@@ -5,7 +5,6 @@
 <% end %>
 
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
   <%= stylesheet_packs_with_chunks_tag 'uploader', 'files_tree' %>
 <% end %>
 
@@ -22,31 +21,33 @@
   <% end %>
 <% end %>
 
-<% if true %>
-  <div class="row">
-    <div class="col-md-4 offset-md-8">
-      <!-- <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-b-15"><%#= t '.storage_status' %></label> -->
-      <div class="media align-items-start">
-        <i data-feather="database" class="wd-30 ht-30"></i>
-        <div class="media-body mg-l-10">
-          <div class="tx-12 mg-b-4">
-            <%= t(".used_space", 
-                  used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
-                  limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
-                 ) 
-            %>
-          </div>
-          <div class="progress ht-3 mg-b-20">
-            <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
+<% content_for :content_body do %>
+  <% if true %>
+    <div class="row">
+      <div class="col-md-4 offset-md-8">
+        <!-- <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-b-15"><%#= t '.storage_status' %></label> -->
+        <div class="media align-items-start">
+          <i data-feather="database" class="wd-30 ht-30"></i>
+          <div class="media-body mg-l-10">
+            <div class="tx-12 mg-b-4">
+              <%= t(".used_space", 
+                    used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
+                    limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
+                   ) 
+              %>
+            </div>
+            <div class="progress ht-3 mg-b-20">
+              <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  <% end %>
+
+  <div class="row">
+    <div class="col-12" id="files" data-content="searchable">
+      <%= render "list", files: @files, folders: @folders, source_folder: nil %>
+    </div>
   </div>
 <% end %>
-
-<div class="row">
-  <div class="col-12" id="files" data-content="searchable">
-    <%= render "list", files: @files, folders: @folders, source_folder: nil %>
-  </div>
-</div>

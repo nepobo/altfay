@@ -4,9 +4,16 @@ class Tutor::GroupsController < ApplicationController
     
   respond_to :html, :json, :xlsx
   
+  layout 'application_nosidebar'
+  
   def index
-    @groups = @groups.with_name(params[:search]) if params.key?(:search)
-    @group = @groups.first unless request.xhr?
+    @total_groups = @groups.size
+    @search = params[:search]
+    @groups = if @search.present?
+      @groups.with_name(@search).ordered
+    else
+      @groups.ordered.page(params[:page] || 1).per(24)
+    end
   end
   
   def new

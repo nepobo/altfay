@@ -1,39 +1,45 @@
-<%= active_link_to tutor_courses_path, class: "nav-link" do %>
-  <i data-feather="package"></i>
-  <div><%= t('.courses') %></div>
-<% end %>
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t '.content' %></label>
 
-<%= active_link_to tutor_files_path, 
-   class: "nav-link", 
-   active: [['tutor/files', 'tutor/folders']] do 
-%>
-  <i data-feather="file"></i>
-  <div><%= t('.files') %></div>
-<% end %>
-
-<%= active_link_to tutor_events_path(sidebar: true), class: "nav-link" do %>
-  <i data-feather="calendar"></i>
-  <div><%= t '.meetings' %></div>
-<% end %>
-
-<%= active_link_to tutor_recordings_path, class: "nav-link" do %>
-  <i data-feather="video"></i>
-  <div><%= t('.recordings') %></div>
-<% end %>
-
-<%= active_link_to tutor_contacts_path, class: "nav-link" do %>
-  <i data-feather="user"></i>
-  <div><%= t '.contacts' %></div>
-<% end %>
-
-<% if policy(User::Group).index? %>
-  <%= active_link_to tutor_groups_path, class: "nav-link" do %>
-    <i data-feather="users"></i>
-    <div><%= t '.groups' %></div>
+<nav class="nav nav-sidebar tx-13">
+  <%= active_link_to tutor_courses_path, class: "nav-link" do %>
+    <i data-feather="package"></i> <span><%= t('.courses') %></span>
   <% end %>
-<% end %>
+  
+  <%= active_link_to tutor_files_path, 
+     class: "nav-link", 
+     active: [['tutor/files', 'tutor/folders']] do 
+  %>
+    <i data-feather="file"></i> <span><%= t('.files') %></span>
+  <% end %>
+  
+  <%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
+    <i data-feather="book-open"></i> <span><%= t '.homeworks' %></span>
+  <% end if policy(User::Homework).show_menu_link_for_tutor? %>
+</nav>
 
-<%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
-  <i data-feather="book-open"></i>
-  <div><%= t '.homeworks' %></div>
-<% end if policy(User::Homework).show_menu_link_for_tutor? %>
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t '.meetings' %></label>
+
+<nav class="nav nav-sidebar tx-13">
+  <%= active_link_to tutor_events_path(sidebar: true), class: "nav-link" do %>
+    <i data-feather="calendar"></i> <span><%= t '.meetings' %></span>
+  <% end %>
+
+  <%= active_link_to tutor_recordings_path, class: "nav-link" do %>
+    <i data-feather="video"></i> <span><%= t('.recordings') %></span>
+  <% end %>
+</nav>  
+
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t '.users' %></label>
+
+<nav class="nav nav-sidebar tx-13">
+  <%= active_link_to tutor_contacts_path, class: "nav-link" do %>
+    <i data-feather="user"></i> <span><%= t '.contacts' %></span>
+  <% end %>
+
+  <% if policy(User::Group).index? %>
+    <%= active_link_to tutor_groups_path, class: "nav-link" do %>
+      <i data-feather="users"></i> <span><%= t '.groups' %></span>
+    <% end %>
+  <% end %>
+</nav>
+

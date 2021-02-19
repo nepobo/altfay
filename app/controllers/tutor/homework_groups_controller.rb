@@ -1,8 +1,6 @@
 class Tutor::HomeworkGroupsController < ApplicationController
   before_action :find_groups
-  
-  layout "application_nosidebar"
-  
+    
   def index
     authorize User::Homework, :index?
     @homeworks = current_user.homeworks

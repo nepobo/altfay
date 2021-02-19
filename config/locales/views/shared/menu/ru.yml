@@ -11,13 +11,12 @@ ru:
         recordings: Записи
         courses: Курсы
       tutor:
-        contacts: Контакты
+        contacts: Пользователи
         groups: Группы
-        events: События
-        meetings: Конферен-ции
-        homeworks: Задания
-        files: Файлы
+        meetings: Конференции
+        homeworks: Домашние задания
+        files: Библиотека файлов
         calendar: Календарь
         courses: Курсы
-        recordings: Записи
+        recordings: Записи конференций
         

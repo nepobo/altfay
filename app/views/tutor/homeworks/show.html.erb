@@ -6,7 +6,6 @@
 <% end %>
 
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
   <%= stylesheet_packs_with_chunks_tag 'homework_files' %>
 <% end %>
 
@@ -47,9 +46,9 @@
   <% end %>
 <% end %>
 
-<% content_for :after_page_header do %>
+<% content_for :content_body do %>
   <div class="row">
-    <div class="col-md-12 mg-t-10">
+    <div class="col-md-12 mg-b-15">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
         <li class="nav-item">
           <%= active_link_to t('homework.details'), tutor_homework_group_homework_path(@group, @homework), class: "nav-link d-flex align-items-center" %>
@@ -62,7 +61,7 @@
       </ul>
     </div>
   </div>
+  
+  <%= render "homework_details", homework: @homework, group: @group, meeting_recordings: @meeting_recordings %>
 <% end %>
-
-<%= render "homework_details", homework: @homework, group: @group, meeting_recordings: @meeting_recordings %>
 

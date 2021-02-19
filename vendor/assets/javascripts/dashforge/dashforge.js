@@ -76,7 +76,12 @@ $(function(){
     $('.backdrop').removeClass('show');
   })
 
-
+  
+  if ( $('.filemgr-content-body').length ) {
+    const psContentBody = new PerfectScrollbar('.filemgr-content-body', {
+      suppressScrollX: true
+    });
+  };
 
   ////////// SIDEBAR //////////
 

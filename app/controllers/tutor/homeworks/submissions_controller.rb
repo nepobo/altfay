@@ -10,9 +10,7 @@ class Tutor::Homeworks::SubmissionsController < ApplicationController
                                          :show_tutor_comment,
                                          :open_comment_modal,
                                          :update_comment]
-                                         
-  layout 'application_nosidebar'
-    
+                                             
   respond_to :html, :json
   
   def index

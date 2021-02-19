@@ -9,7 +9,6 @@
 <% end %>
 
 <% content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
   <%= stylesheet_link_tag 'dashforge/dashforge.profile', 'viewer', media: 'all'  %>
 <% end %>
 
@@ -32,9 +31,9 @@
 
 <% content_for :page_header_class, 'homeworks-page-header' %>
 
-<% content_for :after_page_header do %>
+<% content_for :content_body do %>
   <div class="row">
-    <div class="col-md-12 mg-t-10">
+    <div class="col-md-12 mg-b-20">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
         <li class="nav-item">
           <%= active_link_to t('homework.details'), tutor_homework_group_homework_path(@group, @homework), class: "nav-link d-flex align-items-center",  active: :exact %>
@@ -47,39 +46,39 @@
       </ul>
     </div>
   </div>
-<% end %>
+  
+  <div class="row">
+    <div class="col-md-12 text-center mb-4">
+      <div class="btn-group" role="group" aria-label="contact roles">
+        <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework), class: "btn btn-xs btn-white #{params[:status].blank? ? 'active' : ''}", aria: { pressed: params[:status].blank? } do %>
+          <%= t("submission.all") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions(@group).size %></span>
+        <% end %>
+        <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework, status: "active"), class: "btn btn-xs btn-white #{params[:status] == "active" ? 'active' : ''}", aria: { pressed: params[:status] == "active" } do %>
+          <%= t("submission.active") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status(@group, 'active').size %></span>
+        <% end %>
+        <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework, status: "accepted"), class: "btn btn-xs btn-white #{params[:status] == "accepted" ? 'active' : ''}", aria: { pressed: params[:status] == "accepted" } do %>
+          <%= t("submission.accepted") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status(@group, 'accepted').size %></span>
+        <% end %>
+        <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework, status: "rejected"), class: "btn btn-xs btn-white #{params[:status] == "rejected" ? 'active' : ''}", aria: { pressed: params[:status] == "rejected" } do %>
+          <%= t("submission.rejected") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status(@group, 'rejected').size %></span>
+        <% end %>
+      </div>
+    </div>
+  </div>
 
-<div class="row">
-  <div class="col-md-12 text-center mb-4">
-    <div class="btn-group" role="group" aria-label="contact roles">
-      <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework), class: "btn btn-xs btn-white #{params[:status].blank? ? 'active' : ''}", aria: { pressed: params[:status].blank? } do %>
-        <%= t("submission.all") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submissions(@group).size %></span>
-      <% end %>
-      <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework, status: "active"), class: "btn btn-xs btn-white #{params[:status] == "active" ? 'active' : ''}", aria: { pressed: params[:status] == "active" } do %>
-        <%= t("submission.active") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status(@group, 'active').size %></span>
-      <% end %>
-      <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework, status: "accepted"), class: "btn btn-xs btn-white #{params[:status] == "accepted" ? 'active' : ''}", aria: { pressed: params[:status] == "accepted" } do %>
-        <%= t("submission.accepted") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status(@group, 'accepted').size %></span>
-      <% end %>
-      <%= link_to tutor_homework_group_homework_submissions_path(@group, @homework, status: "rejected"), class: "btn btn-xs btn-white #{params[:status] == "rejected" ? 'active' : ''}", aria: { pressed: params[:status] == "rejected" } do %>
-        <%= t("submission.rejected") %> <span class="badge bg-light text-dark"><%= @homework.users_with_submission_status(@group, 'rejected').size %></span>
+  <div class="row">
+    <div class="col-md-12">
+      <% if @users.any? %>
+        <%= render "submissions_list", users: @users, homework: @homework, group: @group %>
+      <% else %>
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h4 class="mt-5">
+              <%= t("submission.there_are_no_submissions") %>
+            </h4>
+          </div>
+        </div>
       <% end %>
     </div>
   </div>
-</div>
-
-<div class="row">
-  <div class="col-md-12">
-    <% if @users.any? %>
-      <%= render "submissions_list", users: @users, homework: @homework, group: @group %>
-    <% else %>
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <h4 class="mt-5">
-            <%= t("submission.there_are_no_submissions") %>
-          </h4>
-        </div>
-      </div>
-    <% end %>
-  </div>
-</div>
+<% end %>

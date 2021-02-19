@@ -1,3 +1,23 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %> 
+<% content_for :page_title do %>
+  <%= t('.groups') %> <span class="badge badge-secondary"><%= @total_groups %></span>
+<% end %>
 
-<%= render "group_content", group: @group, groups: @groups %>
+<% content_for :page_actions do %>
+  <div class="search-form mg-r-10" data-target="search">
+    <input type="search" class="form-control" placeholder="<%= t('search') %>">
+    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+  </div>
+  <%= link_to new_tutor_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <i data-feather="plus"></i> <%= t('.new_group') %>
+  <% end if policy(User::Group).create? %>
+<% end %>
+
+<% if @groups.any? %>
+  <div class="row">
+    <div class="col-12" data-content="searchable">
+      <%= render "list", groups: @groups, search: @search %>
+    </div>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_groups') %>
+<% end %>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= render "shared/head" %>
+    <%= stylesheet_link_tag 'application', media: 'all'  %>
+    <%= stylesheet_link_tag 'dashforge/dashforge.contacts', media: 'all'  %>
+    <%= yield :stylesheets %>
+    <%= javascript_include_tag Ckeditor.cdn_url %>
+    <%= javascript_include_tag 'application' %>
+    <%= javascript_packs_with_chunks_tag 'notifications' %>
+    <%= javascript_tag do %>
+      window.locale = "<%= I18n.locale %>"
+      window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
+      window.base_url = "<%= app_config.base_url %>"
+    <% end %>
+    <%= yield :javascripts %>
+  </head>
+
+  <body class="app-contact <%= yield :body_class %>" 
+        data-controller="<%= params[:controller] %>" 
+        data-action="<%= params[:action] %>"
+        data-sidebar="<%= params[:sidebar] %>"
+        data-locale="<%= I18n.locale %>" 
+        data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
+  >
+
+    <%= render "shared/header", layout: 'general' %>
+    
+    <%= render 'shared/flash_messages' unless flash.empty? %>
+
+    <div class="contact-wrapper">
+
+      <div class="contact-navleft">
+        <nav class="nav flex-column">
+          <%= render "shared/sidebar_menu" %>
+        </nav>
+      </div>
+      
+      <div class="contact-sidebar">
+        <div class="contact-sidebar-header">
+          <%= yield :left_sidebar_header %>
+        </div>
+        <div class="contact-sidebar-body">
+          <div class="tab-content">
+            <div id="tabContact" class="tab-pane fade active show">
+              <div class="pd-y-20 pd-x-10 contact-list" id="leftSidebar">
+                <%= yield :left_sidebar %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-content">
+        <div class="contact-content-header" id="contentHeader">
+          <%= yield :content_header %>
+        </div>
+
+        <div class="contact-content-body <%= yield :content_body_class %>">
+          <div id="contentBody" class="pd-20 pd-xl-25">
+            <%= yield :content_body %>
+          </div>
+        </div>
+        
+        <% if content_for? :right_sidebar %>
+          <div class="contact-content-sidebar" id="rightSidebar">
+            <%= yield :right_sidebar %>
+          </div>
+        <% end %>  
+      </div>
+    </div>
+    
+    <div id="modal-holder"></div>
+    
+    <%= render "shared/modals/become_tutor_modal" if current_user %>
+    <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
+      <%= render "shared/modals/update_time_zone_modal" %>
+    <% end %>
+    <%= yield :modals %>
+    <%= yield :footer_javascripts %>
+  </body>
+</html>

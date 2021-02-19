@@ -74,12 +74,14 @@
       stroke-width: 2.5px;
       margin-top: -1px; }
 
+/*
 .filemgr-sidebar-body {
   position: absolute;
   top: 55px;
   left: 0;
   right: 0;
   bottom: 0; }
+*/
 
 .filemgr-content {
   position: absolute;
@@ -150,11 +152,13 @@
 
 .filemgr-content-body {
   background-color: #f8f9fc;
+  /*
   position: absolute;
   top: 55px;
   left: 0;
   right: 0;
-  bottom: 0; 
+  bottom: 0;
+  */ 
 }
 
 .dropdown-file {

@@ -12,7 +12,6 @@
 //
 //= require rails-ujs
 //= require jquery
-// require jquery_ujs
 //= require jquery.ba-throttle-debounce
 //= require lib/bootstrap.bundle.min
 //= require lib/feather.min
@@ -31,7 +30,7 @@
 //= require bs-defaults-ru_RU
 //= require js.cookie
 //= require browser_timezone_rails/set_time_zone
-//=  require recurring_select
+//= require recurring_select
 //= require tus
 //= require js-routes
 //= require dashforge/dashforge

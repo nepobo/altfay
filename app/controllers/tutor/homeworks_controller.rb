@@ -9,9 +9,7 @@ class Tutor::HomeworksController < ApplicationController
                                        :copy,
                                        :open_destroy_confirm_modal,
                                        :delete_from_group]
-  
-  layout "application_nosidebar"
-    
+      
   respond_to :html, :json
   
   def index
