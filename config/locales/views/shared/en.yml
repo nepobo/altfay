@@ -9,7 +9,7 @@ ru:
       courses: Courses
       chat: Chat
       im_tutor: I'm a trainer
-      my_learning: My learning
+      my_modules: My modules
       settings: Settings
       support: Support
       admin_dashboard: Superadmin
@@ -18,7 +18,7 @@ ru:
       become_tutor: Become a trainer
       login: Login
       meetings: Meetings
-      marketplace: Marketplace
+      calendar: Calendar
     files_menu:
       my_files: My Files
       recordings: Recordings

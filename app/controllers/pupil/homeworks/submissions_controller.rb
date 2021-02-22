@@ -12,9 +12,7 @@ class Pupil::Homeworks::SubmissionsController < ApplicationController
                                          :open_description_modal,
                                          :update_description,
                                          :destroy_attachment]
-  
-  layout 'application_nosidebar'                                    
-    
+                                
   respond_to :html, :json
   
   def index

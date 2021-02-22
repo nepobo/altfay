@@ -1,7 +1,5 @@
 class Pupil::SharedFilesController < ApplicationController
-  
-  layout 'application_nosidebar'
-  
+    
   def index
     user_tutors = current_user.tutors 
     if user_tutors.size == 1 

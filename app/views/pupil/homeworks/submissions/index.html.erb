@@ -33,9 +33,7 @@
   </nav>
 <% end %>
 
-<% content_for :page_header_class, 'homeworks-page-header' %>
-
-<% content_for :after_page_header do %>
+<% content_for :page_sub_menu do %>
   <div class="row">
     <div class="col-md-12 mg-t-10">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
@@ -52,17 +50,19 @@
   </div>
 <% end %>
 
-<div class="row">
-  <div class="col-md-8 offset-md-2">
-    <% if @submissions.any? %>
-      <%= render "submissions_list", submissions: @submissions, homework: @homework, last_active_submission: @last_active_submission %>
-    <% else %>
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <div id="submissionFilesUploaderBtn"></div>
-          <h5 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h5>
+<% content_for :content_body do %>
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <% if @submissions.any? %>
+        <%= render "submissions_list", submissions: @submissions, homework: @homework, last_active_submission: @last_active_submission %>
+      <% else %>
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <div id="submissionFilesUploaderBtn"></div>
+            <h5 class="mt-5"><%= t("submission.there_are_no_pupil_submissions") %></h5>
+          </div>
         </div>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
   </div>
-</div>
+<% end %>

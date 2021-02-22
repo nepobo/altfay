@@ -7,37 +7,39 @@
   </div>
 <% end %>
 
-<div id="recordings" class="mg-t-20">
-  <div id="no_recordings_found" class="row" style="display: none;">
-    <div class="col-md-12 text-center" >
-      <div class="card">
-        <div class="card-body tx-16">
-          <%= t("recording.no_matched_recordings") %>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <% if @recordings && @recordings.any? %>
-    <div class="row">
-      <% @recordings.each do |recording| %>
-        <%= render "shared/components/recording_row", recording: recording %>
-      <% end %>
-    </div>
-    <% content_for :modals do %>
-      <% @recordings.each do |recording| %>
-        <%= render "tutor/recordings/form_modal", recording: recording %>
-      <% end %>  
-    <% end %>  
-  <% else %>
-    <div class="row">
-      <div class="col-md-12 text-center">
+<% content_for :content_body do %>
+  <div id="recordings" class="mg-t-20">
+    <div id="no_recordings_found" class="row" style="display: none;">
+      <div class="col-md-12 text-center" >
         <div class="card">
           <div class="card-body tx-16">
-            <%= t("recording.no_user_recordings") %>
+            <%= t("recording.no_matched_recordings") %>
           </div>
         </div>
       </div>
     </div>
-  <% end %> 
-</div>
+    
+    <% if @recordings && @recordings.any? %>
+      <div class="row">
+        <% @recordings.each do |recording| %>
+          <%= render "shared/components/recording_row", recording: recording %>
+        <% end %>
+      </div>
+      <% content_for :modals do %>
+        <% @recordings.each do |recording| %>
+          <%= render "tutor/recordings/form_modal", recording: recording %>
+        <% end %>  
+      <% end %>  
+    <% else %>
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <div class="card">
+            <div class="card-body tx-16">
+              <%= t("recording.no_user_recordings") %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %> 
+  </div>
+<% end %>

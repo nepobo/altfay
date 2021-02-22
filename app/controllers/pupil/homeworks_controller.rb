@@ -1,8 +1,6 @@
 class Pupil::HomeworksController < ApplicationController
   before_action :find_homeworks
-    
-  layout 'application_nosidebar'  
-    
+        
   respond_to :html, :json
   
   def index

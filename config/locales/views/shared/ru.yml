@@ -9,7 +9,7 @@ ru:
       courses: Курсы
       chat: Чат
       im_tutor: Я тренер
-      my_learning: Мое обучение
+      my_modules: Мои материалы
       settings: Настройки
       support: Помощь
       admin_dashboard: Суперадмин
@@ -18,7 +18,7 @@ ru:
       become_tutor: Стать тренером
       login: Войти
       meetings: Конференции
-      marketplace: Магазин
+      calendar: Календарь
     files_menu:
       my_files: Мои файлы
       recordings: Записи конференций

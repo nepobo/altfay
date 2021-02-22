@@ -2,15 +2,12 @@
   <script src="https://vjs.zencdn.net/7.6.5/video.js"></script>
 <% end %>
 
-<% content_for :body_class, "app-filemgr no-right-sidebar course-view" %>  
-
-<% content_for :left_sidebar_header do %>
-  <p class="tx-18 pd-t-15">
-     <%= t '.content' %>
-  </p>  
-<% end %>
+<% content_for :body_class, "app-filemgr course-view" %>  
 
 <% content_for :left_sidebar do %>
+   <p class="tx-18 pd-t-15">
+     <%= t '.content' %>
+   </p>  
    <% @course.sections.each do |section| %>
     <div class="course-section">
       <div class="media">

@@ -7,8 +7,10 @@
   </div>
 <% end %>
 
-<div class="row">
-  <div class="col-12" id="pupilCourses" data-content="searchable">
-    <%= render "list", courses: @courses, search: @search %>
+<% content_for :content_body do %>
+  <div class="row">
+    <div class="col-12" id="pupilCourses" data-content="searchable">
+      <%= render "list", courses: @courses, search: @search %>
+    </div>
   </div>
-</div>
+<% end %>  
