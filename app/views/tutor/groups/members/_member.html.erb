@@ -1,10 +1,19 @@
 <div class="col-xl-2 col-lg-3 col-sm-3 col-6">
   <div class="card group-member-card mb-2">
     <div class="card-body text-center">
-      <%#= check_box_tag "member_ids[]", member.id, false, class: ""  %>
-      <%= link_to tutor_group_member_path(group, member), method: :delete, class: "close" do %>
-        <span aria-hidden="true">&times;</span>
-      <% end if policy(member).destroy? %>
+      <% if policy(member).destroy? %>
+        <div class="dropdown-file">
+          <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+          <div class="dropdown-menu dropdown-menu-right">
+            <%= button_to create_direct_conversation_conversations_path(user_id: member.user&.id), class: "dropdown-item rename" do %>
+              <i data-feather="message-square"></i> <%= t '.write_message' %>
+            <% end %>
+            <%= link_to tutor_group_member_path(group, member), method: :delete, class: "dropdown-item rename" do %>
+              <i data-feather="delete"></i> <%= t '.delete' %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
       <div class="d-flex justify-content-center mb-2">
         <%= user_avatar(user: member.user, size: "md") %>
       </div>

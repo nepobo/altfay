@@ -2,9 +2,7 @@ class Tutor::ContactsController < ApplicationController
   before_action :find_contact, except: :index
   
   respond_to :html, :json
-  
-  layout 'application_nosidebar'
-    
+      
   def index
     base_scope = current_user.pupils
     @total_contacts = base_scope.size

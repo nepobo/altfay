@@ -7,17 +7,19 @@
     <input type="search" class="form-control" placeholder="<%= t('search') %>">
     <button class="btn" disabled type="button"><i data-feather="search"></i></button>
   </div>
-  <%= link_to new_tutor_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+  <%= link_to new_tutor_group_path, class: "btn btn-sm btn-icon btn-white", data: {modal: true} do %>
     <i data-feather="plus"></i> <%= t('.new_group') %>
   <% end if policy(User::Group).create? %>
 <% end %>
 
-<% if @groups.any? %>
-  <div class="row">
-    <div class="col-12" data-content="searchable">
-      <%= render "list", groups: @groups, search: @search %>
+<% content_for :content_body do %>
+  <% if @groups.any? %>
+    <div class="row">
+      <div class="col-12" data-content="searchable">
+        <%= render "list", groups: @groups, search: @search %>
+      </div>
     </div>
-  </div>
-<% else %>
-  <%= render 'shared/components/no_records_message', message: t('.no_groups') %>
+  <% else %>
+    <%= render 'shared/components/no_records_message', message: t('.no_groups') %>
+  <% end %>
 <% end %>

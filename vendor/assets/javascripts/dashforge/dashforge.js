@@ -77,8 +77,8 @@ $(function(){
   })
 
   
-  if ( $('.filemgr-content-body').length ) {
-    const psContentBody = new PerfectScrollbar('.filemgr-content-body', {
+  if ( $('.filemgr-content').length > 0 ) {
+    new PerfectScrollbar('.filemgr-content', {
       suppressScrollX: true
     });
   };
@@ -91,7 +91,6 @@ $(function(){
       suppressScrollX: true
     });
 
-
     // Showing sub menu in sidebar
     $('.sidebar-nav .with-sub').on('click', function(e){
       e.preventDefault();
@@ -100,7 +99,6 @@ $(function(){
       psSidebar.update();
     })
   }
-
 
   $('#mainMenuOpen').on('click touchstart', function(e){
     e.preventDefault();

@@ -5,36 +5,36 @@
   <% end %>  
 <% end %>
 
-<% content_for :body_class, "app-contact no-right-sidebar" %> 
-
 <% content_for :stylesheets do %>
   <%= stylesheet_packs_with_chunks_tag 'files_tree' %>
 <% end %>
 
-<% content_for :left_sidebar_header do %>
-  <i data-feather="search"></i>
-  <div class="search-form" data-target="search" data-url="<%= tutor_groups_path %>">
-    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
-  </div>
-  <%= link_to  new_tutor_group_path, class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
-    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
-  <% end if policy(User::Group).create? %>
+<% content_for :page_title, @group.name %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.groups'), tutor_groups_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @group.name %></li>
+    </ol>
+  </nav>
 <% end %>
 
-<% content_for :left_sidebar do %>
-  <% @groups.each do |group| %>
-    <%= render "tutor/groups/left_sidebar_group", group: group, current_group: @group do %>
-      <%= link_to group.name, tutor_group_files_path(group) %>
-    <% end %>  
+<% content_for :page_sub_menu do %>
+  <%= render "tutor/groups/menu", group: @group %>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div id="filesTreeBtn"></div>
+  <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center", id: "deleteGroupContentBtn" do %>
+    <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group_content.delete_files") %></span>
   <% end %>
-<% end %>  
+<% end %>
 
 <% content_for :content_body do %>
-  <%= render "list", files: @group_files, group: @group, folders: @group_folders  %> 
-<% end %>
-
-<% content_for :content_header do %>
-  <%= render "tutor/groups/menu", group: @group %>
+  <div data-content="searchable">
+    <%= render "list", files: @group_files, group: @group, folders: @group_folders  %> 
+  </div>  
 <% end %>
 
 <% content_for :modals do %>

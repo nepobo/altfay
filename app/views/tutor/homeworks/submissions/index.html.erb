@@ -29,9 +29,7 @@
   </nav>
 <% end %>
 
-<% content_for :page_header_class, 'homeworks-page-header' %>
-
-<% content_for :content_body do %>
+<% content_for :page_sub_menu do %>
   <div class="row">
     <div class="col-md-12 mg-b-20">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
@@ -46,7 +44,9 @@
       </ul>
     </div>
   </div>
-  
+<% end %>
+
+<% content_for :content_body do %>
   <div class="row">
     <div class="col-md-12 text-center mb-4">
       <div class="btn-group" role="group" aria-label="contact roles">

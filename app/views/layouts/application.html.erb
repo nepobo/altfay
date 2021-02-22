@@ -45,17 +45,18 @@
       <div class="filemgr-content">
 
         <div class="filemgr-content-body <%= yield :content_body_class %>">
-          <div class="pd-x-30 pd-y-20 bd-b">
-          <div class="d-sm-flex align-items-center justify-content-between">
-            <div>
-              <%= yield :breadcrumbs %>
-              <h4 class="mg-b-0"><%= yield :page_title %></h4>
-              <%= yield :after_page_title %>
+          <div class="pd-x-30 pd-y-20 <%= content_for?(:page_sub_menu) ? '' : 'bd-b' %>">
+            <div class="d-sm-flex align-items-center justify-content-between">
+              <div>
+                <%= yield :breadcrumbs %>
+                <h4 class="mg-b-0"><%= yield :page_title %></h4>
+                <%= yield :after_page_title %>
+              </div>
+              <div class="d-flex align-items-center">
+                <%= yield :page_actions %>
+              </div>
             </div>
-            <div class="d-flex align-items-center">
-              <%= yield :page_actions %>
-            </div>
-          </div>
+            <%= yield :page_sub_menu %>
           </div>
           
           <div id="contentBody" class="pd-20 pd-lg-25 pd-xl-30">

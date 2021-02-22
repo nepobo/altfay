@@ -88,9 +88,7 @@ Rails.application.routes.draw do
       end
       
       resources :occupations, only: :show
-      
-      resources :events, only: [:index, :show]
-      
+            
       resources :courses, only: :index do 
         get :search, on: :collection   
       end

@@ -46,7 +46,7 @@
   <% end %>
 <% end %>
 
-<% content_for :content_body do %>
+<% content_for :page_sub_menu do %>
   <div class="row">
     <div class="col-md-12 mg-b-15">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
@@ -61,7 +61,9 @@
       </ul>
     </div>
   </div>
-  
+<% end %>
+
+<% content_for :content_body do %>
   <%= render "homework_details", homework: @homework, group: @group, meeting_recordings: @meeting_recordings %>
 <% end %>
 

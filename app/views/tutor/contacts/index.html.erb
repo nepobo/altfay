@@ -14,19 +14,21 @@
   <% end %>
 <% end %>
 
+<% content_for :content_body do %>
+  <% if @contacts.any? %>
+    <div class="row">
+      <div class="col-12" data-content="searchable">
+        <%= render "contacts_list", contacts: @contacts, search: @search %>
+      </div>
+    </div>
+  <% else %>
+    <%= render 'shared/components/no_records_message', message: t('.no_contacts') %>
+  <% end %>
+<% end %>
+
 <% content_for :modals do %>
   <%= render "invite_modal" %>
   <div class="modal fade" id="deleteContactModal" tabindex="-1" role="dialog">
     <%= render "delete_contact_modal", contact: @contact if @contact.present? %>
   </div>
-<% end %>
-
-<% if @contacts.any? %>
-  <div class="row">
-    <div class="col-12" data-content="searchable">
-      <%= render "contacts_list", contacts: @contacts, search: @search %>
-    </div>
-  </div>
-<% else %>
-  <%= render 'shared/components/no_records_message', message: t('.no_contacts') %>
 <% end %>

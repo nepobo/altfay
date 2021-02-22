@@ -3,9 +3,7 @@ class Tutor::GroupsController < ApplicationController
   before_action :find_group, only: [:show, :edit, :update, :destroy]
     
   respond_to :html, :json, :xlsx
-  
-  layout 'application_nosidebar'
-  
+    
   def index
     @total_groups = @groups.size
     @search = params[:search]

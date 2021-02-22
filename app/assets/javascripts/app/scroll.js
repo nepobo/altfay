@@ -5,10 +5,7 @@ $(document).ready(function() {
   if (controller == "companies/groups" && action == "show" ||
       controller == "companies/groups/members" && action == "index" ||
       controller == "companies/groups/meetings" && action == "index" || 
-      controller == "companies/contacts" && action == "show" || 
-      controller == "tutor/groups" && action == "show" ||
-      controller == "tutor/groups/members" && action == "index" ||
-      controller == "tutor/groups/files" && action == "index") {
+      controller == "companies/contacts" && action == "show") {
     var elemTop = $('.media.active').position().top;
 	  $('.contact-sidebar-body').animate({scrollTop: elemTop});
   };

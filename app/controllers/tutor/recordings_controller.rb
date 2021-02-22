@@ -7,9 +7,7 @@ class Tutor::RecordingsController < ApplicationController
   META_LISTED = "gl-listed"
     
   respond_to :html, :json
-  
-  layout 'application_nosidebar'
-  
+    
   def index 
     @recordings = current_user.authored_recordings
   end
