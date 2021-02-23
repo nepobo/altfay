@@ -1,0 +1,38 @@
+ru:
+  nav:
+    schools: Школы
+    organizations: Организации
+    contacts: Контакты
+    trainers: Тренеры
+    events: События
+    courses: Курсы
+    chat: Чат
+    im_tutor: Я тренер
+    my_modules: Мои материалы
+    settings: Настройки
+    support: Помощь
+    admin_dashboard: Суперадмин
+    signout: Выход
+    main_navigation: Главное меню
+    become_tutor: Стать тренером
+    login: Войти
+    meetings: Конференции
+    calendar: Календарь
+    pupil:
+      tutors: Тренеры
+      events: События
+      meetings: Конферен-ции
+      homeworks: Задания
+      files: Файлы
+      calendar: Календарь
+      recordings: Записи
+      courses: Курсы
+    tutor:
+      contacts: Пользователи
+      groups: Группы
+      meetings: Конференции
+      homeworks: Домашние задания
+      files: Библиотека файлов
+      calendar: Календарь
+      courses: Курсы
+      recordings: Записи конференций

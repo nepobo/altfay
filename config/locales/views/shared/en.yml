@@ -1,24 +1,5 @@
 ru:
   shared:
-    header:
-      schools: Schools
-      organizations: Organizations
-      contacts: Contacts
-      trainers: Trainers
-      events: Events
-      courses: Courses
-      chat: Chat
-      im_tutor: I'm a trainer
-      my_modules: My modules
-      settings: Settings
-      support: Support
-      admin_dashboard: Superadmin
-      signout: Sing out
-      main_navigation: Main Navigation
-      become_tutor: Become a trainer
-      login: Login
-      meetings: Meetings
-      calendar: Calendar
     files_menu:
       my_files: My Files
       recordings: Recordings

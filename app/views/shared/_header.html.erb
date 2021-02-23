@@ -1,9 +1,9 @@
 <header class="navbar navbar-header navbar-header-fixed">
-  <a href="" id="mainMenuOpen" class="burger-menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></a>
+  <a href="" id="mainMenuOpen" class="burger-menu">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </a>
   <% if layout == "chat" %>
     <a href="" id="chatContentClose" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
-  <% else %>  
-    <a href="" id="contactContentHide" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
   <% end %>
   <%= yield :mobile_back_button %>
   <div class="navbar-brand">
@@ -19,45 +19,8 @@
       <% end %>
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div>
-    <ul class="nav navbar-menu">
-      <li class="nav-label pd-l-20 pd-lg-l-25 d-lg-none"><%= t('.main_navigation') %></li>
-      <%= active_link_to courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-        <i data-feather="package"></i> <%= t('.courses') %>
-      <% end %>
-      <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
-        <i data-feather="users"></i> <%= t('.trainers') %>
-      <% end %>
-      <% if current_user %>
-        <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="message-square"></i> <%= t('.chat') %>
-        <% end %>
-        <%= active_link_to tutor_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_tutor_module? do %>
-          <i data-feather="clipboard"></i> <%= t('.im_tutor') %>
-        <% end if current_user.tutor? %>
-        <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
-          <i data-feather="video"></i> <%= t('.my_modules') %>
-        <% end %>
-        <%= active_link_to pupil_events_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="calendar"></i> <%= t('.calendar') %>
-        <% end %>
-        <% if current_user.company_admin? %>
-          <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>
-          <%= active_link_to link, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_company_module? do %>
-            <i data-feather="home"></i> <%= current_user.company.name %>
-          <% end %>
-        <% end %> 
-      <% else %>
-        <%= active_link_to schools_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="home"></i> <%= t('.schools') %>
-        <% end %>
-        <%= active_link_to organizations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="home"></i> <%= t('.organizations') %>
-        <% end %>
-        <%= active_link_to about_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-          <i data-feather="info"></i> <%= t('.contacts') %>
-        <% end %>
-      <% end %>  
-    </ul>
+    <%= render 'shared/menu/main_nav' %>
+    <%= render 'shared/menu/main_nav_mobile' %>
   </div>
   
   <div class="navbar-right">

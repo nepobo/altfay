@@ -1,0 +1,39 @@
+en:
+  nav:
+    schools: Schools
+    organizations: Organizations
+    contacts: Contacts
+    trainers: Trainers
+    events: Events
+    courses: Courses
+    chat: Chat
+    im_tutor: I'm a trainer
+    my_modules: My modules
+    settings: Settings
+    support: Support
+    admin_dashboard: Superadmin
+    signout: Sing out
+    main_navigation: Main Navigation
+    become_tutor: Become a trainer
+    login: Login
+    meetings: Meetings
+    calendar: Calendar
+    pupil:
+      tutors: Trainers
+      events: Events
+      meetings: Meetings
+      homeworks: Homeworks
+      files: Files
+      calendar: Calendar
+      recordings: Recordings
+      courses: Courses
+    tutor:
+      contacts: Contacts
+      group: Groups
+      events: Events
+      meetings: Meetings
+      calendar: Calendar
+      homeworks: Homeworks
+      files: Files  
+      courses: Courses
+      recordings: Recordings

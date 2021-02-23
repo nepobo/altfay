@@ -1,24 +1,5 @@
 ru:
   shared:
-    header:
-      schools: Школы
-      organizations: Организации
-      contacts: Контакты
-      trainers: Тренеры
-      events: События
-      courses: Курсы
-      chat: Чат
-      im_tutor: Я тренер
-      my_modules: Мои материалы
-      settings: Настройки
-      support: Помощь
-      admin_dashboard: Суперадмин
-      signout: Выход
-      main_navigation: Главное меню
-      become_tutor: Стать тренером
-      login: Войти
-      meetings: Конференции
-      calendar: Календарь
     files_menu:
       my_files: Мои файлы
       recordings: Записи конференций

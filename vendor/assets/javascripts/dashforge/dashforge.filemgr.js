@@ -27,7 +27,7 @@ $(function(){
       if(!sb) {
         $('body').removeClass('filemgr-sidebar-show');
 
-        $('#filemgrMenu').removeClass('d-none');
+        $('#sidebarMenuOpen').removeClass('d-none');
         $('#mainMenuOpen').addClass('d-none');
       }
     }

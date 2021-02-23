@@ -15,7 +15,7 @@ $(document).ready(function() {
     country = "RU"
   }
   
-  $('[data-toggle="popover"]').popover({html: true});
+  $('[data-toggle="popover"]').popover({ html: true });
   
   if ($("#updateTimeZoneModal").length > 0) {
     $("#updateTimeZoneModal").modal({
@@ -30,6 +30,7 @@ $(document).ready(function() {
     }
   });
   
+  /*
   var hideSidebar = function() {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('contact-content-show');
@@ -62,8 +63,9 @@ $(document).ready(function() {
       controller == "instructions" && action == "show" || 
       controller == "companies/contacts" && action == "show" ||
       controller == "companies/groups/meetings" && action == "index") {
-    hideSidebar();
+    //hideSidebar();
   };
+  */
   
   if (controller == "users/conversations" && action == "show" && !showSidebar) {
     if(window.matchMedia('(max-width: 991px)').matches) {
@@ -83,7 +85,7 @@ $(document).ready(function() {
   }
     
   $('.toast').toast('show');
-  
+    
   var phoneInput = document.querySelector('.phone-input');
   if (phoneInput) {
     var curCountry = $(".phone-input").data('country');
@@ -119,11 +121,6 @@ $(document).ready(function() {
   $('select.multiselect').selectpicker();
   
   $('[data-toggle="tooltip"]').tooltip();
-
-  // set active contact from list to show in desktop view by default
-  //if(window.matchMedia('(min-width: 992px)').matches) {
-  //  $('.contact-list .media:first-of-type').addClass('active');
-  //}
 
   if ( $(".contact-sidebar-body").length > 0 ) {
     const contactSidebar = new PerfectScrollbar('.contact-sidebar-body', {
@@ -165,7 +162,7 @@ $(document).ready(function() {
   
   $("a[data-toggle='mainContent']").on('click', function(e){
     e.preventDefault();
-    hideSidebar();
+    //hideSidebar();
   })
   
   $(window).resize(function(){

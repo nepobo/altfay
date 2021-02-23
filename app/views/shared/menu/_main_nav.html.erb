@@ -1,0 +1,38 @@
+<ul class="nav navbar-menu d-none d-lg-flex">
+  <%= active_link_to courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+    <i data-feather="package"></i> <%= t('nav.courses') %>
+  <% end %>
+  <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
+    <i data-feather="users"></i> <%= t('nav.trainers') %>
+  <% end %>
+  <% if current_user %>
+    <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <i data-feather="message-square"></i> <%= t('nav.chat') %>
+    <% end %>
+    <%= active_link_to tutor_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_tutor_module? do %>
+      <i data-feather="clipboard"></i> <%= t('nav.im_tutor') %>
+    <% end if current_user.tutor? %>
+    <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
+      <i data-feather="video"></i> <%= t('nav.my_modules') %>
+    <% end %>
+    <%= active_link_to pupil_events_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <i data-feather="calendar"></i> <%= t('nav.calendar') %>
+    <% end %>
+    <% if current_user.company_admin? %>
+      <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>
+      <%= active_link_to link, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_company_module? do %>
+        <i data-feather="home"></i> <%= current_user.company.name %>
+      <% end %>
+    <% end %> 
+  <% else %>
+    <%= active_link_to schools_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <i data-feather="home"></i> <%= t('nav.schools') %>
+    <% end %>
+    <%= active_link_to organizations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <i data-feather="home"></i> <%= t('nav.organizations') %>
+    <% end %>
+    <%= active_link_to about_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <i data-feather="info"></i> <%= t('nav.contacts') %>
+    <% end %>
+  <% end %>  
+</ul>

@@ -1,44 +1,44 @@
-<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t '.content' %></label>
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t 'nav.tutor.content' %></label>
 
 <nav class="nav nav-sidebar tx-13">
   <%= active_link_to tutor_courses_path, class: "nav-link" do %>
-    <i data-feather="package"></i> <span><%= t('.courses') %></span>
+    <i data-feather="package"></i> <span><%= t('nav.tutor.courses') %></span>
   <% end %>
   
   <%= active_link_to tutor_files_path, 
      class: "nav-link", 
      active: [['tutor/files', 'tutor/folders']] do 
   %>
-    <i data-feather="file"></i> <span><%= t('.files') %></span>
+    <i data-feather="file"></i> <span><%= t('nav.tutor.files') %></span>
   <% end %>
   
   <%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
-    <i data-feather="book-open"></i> <span><%= t '.homeworks' %></span>
+    <i data-feather="book-open"></i> <span><%= t 'nav.tutor.homeworks' %></span>
   <% end if policy(User::Homework).show_menu_link_for_tutor? %>
 </nav>
 
-<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t '.meetings' %></label>
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t 'nav.tutor.meetings' %></label>
 
 <nav class="nav nav-sidebar tx-13">
   <%= active_link_to tutor_events_path(sidebar: true), class: "nav-link" do %>
-    <i data-feather="calendar"></i> <span><%= t '.meetings' %></span>
+    <i data-feather="calendar"></i> <span><%= t 'nav.tutor.meetings' %></span>
   <% end %>
 
   <%= active_link_to tutor_recordings_path, class: "nav-link" do %>
-    <i data-feather="video"></i> <span><%= t('.recordings') %></span>
+    <i data-feather="video"></i> <span><%= t('nav.tutor.recordings') %></span>
   <% end %>
 </nav>  
 
-<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t '.users' %></label>
+<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t 'nav.tutor.users' %></label>
 
 <nav class="nav nav-sidebar tx-13">
   <%= active_link_to tutor_contacts_path, class: "nav-link" do %>
-    <i data-feather="user"></i> <span><%= t '.contacts' %></span>
+    <i data-feather="user"></i> <span><%= t 'nav.tutor.contacts' %></span>
   <% end %>
 
   <% if policy(User::Group).index? %>
     <%= active_link_to tutor_groups_path, class: "nav-link" do %>
-      <i data-feather="users"></i> <span><%= t '.groups' %></span>
+      <i data-feather="users"></i> <span><%= t 'nav.tutor.groups' %></span>
     <% end %>
   <% end %>
 </nav>

@@ -6,7 +6,7 @@ $(function(){
 
   // Initialize PerfectScrollbar of navbar menu for mobile only
   if(window.matchMedia('(max-width: 991px)').matches && $("#navbarMenu").length > 0) {
-    const psNavbar = new PerfectScrollbar('#navbarMenu', {
+    var psNavbar = new PerfectScrollbar('#navbarMenu', {
       suppressScrollX: true
     });
   }
@@ -87,7 +87,7 @@ $(function(){
 
   // Initialize PerfectScrollbar for sidebar menu
   if($('#sidebarMenu').length) {
-    const psSidebar = new PerfectScrollbar('#sidebarMenu', {
+    var psSidebar = new PerfectScrollbar('#sidebarMenu', {
       suppressScrollX: true
     });
 

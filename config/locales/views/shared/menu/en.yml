@@ -1,23 +1,2 @@
 en:
-  shared:
-    menu:
-      pupil:
-        tutors: Trainers
-        events: Events
-        meetings: Meetings
-        homeworks: Homeworks
-        files: Files
-        calendar: Calendar
-        recordings: Recordings
-        courses: Courses
-      tutor:
-        contacts: Contacts
-        group: Groups
-        events: Events
-        meetings: Meetings
-        calendar: Calendar
-        homeworks: Homeworks
-        files: Files  
-        courses: Courses
-        recordings: Recordings
         
