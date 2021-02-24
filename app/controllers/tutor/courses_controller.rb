@@ -56,7 +56,7 @@ class Tutor::CoursesController < ApplicationController
   def lecture
     @course = @courses.find_by_slug params[:id]
     @lection = @course.lections.find params[:lection_id]
-    render layout: 'application'
+    render layout: 'course'
   end     
       
   private 
