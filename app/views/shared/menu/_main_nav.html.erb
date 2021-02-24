@@ -13,10 +13,10 @@
       <i data-feather="clipboard"></i> <%= t('nav.im_tutor') %>
     <% end if current_user.tutor? %>
     <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
-      <i data-feather="video"></i> <%= t('nav.my_modules') %>
+      <i data-feather="video"></i> <%= t('nav.my_learning') %>
     <% end %>
     <%= active_link_to meetings_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-      <i data-feather="calendar"></i> <%= t('nav.calendar') %>
+      <i data-feather="calendar"></i> <%= t('nav.meetings') %>
     <% end %>
     <% if current_user.company_admin? %>
       <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>

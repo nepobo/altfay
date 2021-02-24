@@ -1,7 +1,7 @@
 en:
   meetings:
     index:
-      calendar: Calendar
+      meetings: Meetings
       new_lesson: New lesson
       new_meeting: New meeting
     list:  

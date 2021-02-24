@@ -1,7 +1,7 @@
 ru:
   meetings:
     index:
-      calendar: Календарь
+      meetings: Конференции
       new_lesson: Новый урок
       new_meeting: Новая конференция
     list:  

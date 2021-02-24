@@ -39,7 +39,7 @@
     
     <li class="nav-item with-sub <%= inside_pupil_module? ? 'active' : '' %>">
       <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_class: 'nav-item' do %>
-        <i data-feather="video"></i> <%= t('nav.my_modules') %>
+        <i data-feather="video"></i> <%= t('nav.my_learning') %>
       <% end %>
       <div class="navbar-menu-sub">
         <div class="d-lg-flex">
@@ -56,7 +56,7 @@
     </li>
     
     <%= active_link_to meetings_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-      <i data-feather="calendar"></i> <%= t('nav.calendar') %>
+      <i data-feather="calendar"></i> <%= t('nav.meetings') %>
     <% end %>
     
     <% if current_user.company_admin? %>

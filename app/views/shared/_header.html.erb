@@ -37,33 +37,33 @@
           <h6 class="tx-semibold mg-b-5"><%= current_user.full_name %></h6>
           <p class="mg-b-25 tx-12 tx-color-03"></p>
           <%= link_to edit_user_path(current_user, setting: "account", sidebar: true), class: "dropdown-item" do %>
-            <i data-feather="settings"></i> <%= t(".settings") %>
+            <i data-feather="settings"></i> <%= t("nav.settings") %>
           <% end %>
           <% if current_user.show_become_tutor_link? %>
             <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
-              <i data-feather="edit-3"></i> <%= t('.become_tutor') %>
+              <i data-feather="edit-3"></i> <%= t('nav.become_tutor') %>
             <% end %>
           <% end %>
           <%= link_to create_support_conversation_conversations_path, method: :post, class: "dropdown-item" do %>
-            <i data-feather="help-circle"></i> <%= t(".support") %>
+            <i data-feather="help-circle"></i> <%= t("nav.support") %>
           <% end unless current_user.admin? %>
           <%= link_to instructions_path, class: "dropdown-item" do %>
-            <i data-feather="help-circle"></i> <%= t(".support") %>
+            <i data-feather="help-circle"></i> <%= t("nav.support") %>
           <% end if current_user.admin? %>
           <% if current_user.has_role? :admin %>
             <%= link_to "/admin", class: "dropdown-item" do %>
-              <i data-feather="user"></i> <%= t(".admin_dashboard") %>
+              <i data-feather="user"></i> <%= t("nav.admin_dashboard") %>
             <% end %>
           <% end %>
           <div class="dropdown-divider"></div>
           <%= link_to logout_path, class: "dropdown-item" do %>
-            <i data-feather="log-out"></i> <%= t(".signout") %>
+            <i data-feather="log-out"></i> <%= t("nav.signout") %>
           <% end %>
         </div>
       </div>
     <% else %>
       <%= link_to login_path, class: 'btn btn-buy' do %>
-        <i data-feather="log-in"></i>&#160;<%= t('.login') %>
+        <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
       <% end %>
     <% end %>
   </div>

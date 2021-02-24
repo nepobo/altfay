@@ -18,6 +18,7 @@ en:
     login: Login
     meetings: Meetings
     calendar: Calendar
+    my_learning: My learning
     pupil:
       tutors: Trainers
       events: Events
@@ -27,6 +28,7 @@ en:
       calendar: Calendar
       recordings: Recordings
       courses: Courses
+      content: Learning Content
     tutor:
       contacts: Contacts
       group: Groups
@@ -39,3 +41,5 @@ en:
       recordings: Recordings
       used_space: "%{used} used of %{limit}"
       storage_status: Storage Status
+      content: Content
+      users: Users
