@@ -1,7 +1,5 @@
 #courseSections, .course-section {
   button.btn {
-    background-color: #f5f5f5;
-    border-radius: 0px;
     span.chevron-up {
       display: block;
     }
@@ -38,4 +36,8 @@
   #contentBody {
     padding: 0 !important;
   }
+  .course-section button.btn {
+    background-color: #f5f5f5;
+    border-radius: 0px;
+  }  
 }
