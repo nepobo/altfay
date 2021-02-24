@@ -33,8 +33,10 @@
   <% end %>
 <% end %>
 
-<div class="row">
-  <div class="col-12" id="files" data-content="searchable">
-    <%= render "tutor/files/list", files: @files, folders: @folders, source_folder: @folder %>
+<% content_for :content_body do %>
+  <div class="row">
+    <div class="col-12" id="files" data-content="searchable">
+      <%= render "tutor/files/list", files: @files, folders: @folders, source_folder: @folder %>
+    </div>
   </div>
-</div>
+<% end %>
