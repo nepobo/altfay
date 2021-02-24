@@ -1,0 +1,16 @@
+.schedule-item {
+  padding: 0;
+  border-left: 4px solid #0168fa;
+  border-top: 1px solid #0168fa;
+  border-right: 1px solid #0168fa;
+  border-bottom: 1px solid #0168fa;
+  &.authored { 
+    border-left: 4px solid #fd7e14;
+    border-top: 1px solid #fd7e14;
+    border-right: 1px solid #fd7e14;
+    border-bottom: 1px solid #fd7e14;
+  }
+  .card-body {
+    padding: 10px 15px;
+  }
+}

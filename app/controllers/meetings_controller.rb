@@ -11,16 +11,31 @@ class MeetingsController < ApplicationController
                                                     :join_lesson, 
                                                     :logout,
                                                     :register]
-  before_action :find_meetings, only: [:index, :show, :join]
-  before_action :find_meeting, except: [:index, :create, :new]
+  before_action :find_meetings, only: :index
+  before_action :find_meeting, except: [:index, :create, :new, :search]
   before_action :init_possible_participants, only: [:new, 
                                                     :edit, 
                                                     :create, 
                                                     :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
   
+  layout 'application_fullwidth'
+  
   def index
   end
+  
+  def search
+    base_scope = current_user.accessible_meetings
+    @search = params[:search]
+    @events = base_scope
+              .with_name(@search)
+              .flat_map{ |m| m.calendar_events(Time.zone.now - 6.months, 
+                                               Time.zone.now + 3.months) }
+    respond_to do |format|
+      format.js
+      format.html { redirect_to(meetings_path) }
+    end                                             
+  end  
   
   def new
     access_mode = current_user.school_tutor? ? "for_groups" : "public"
@@ -225,9 +240,9 @@ class MeetingsController < ApplicationController
         #suggest to create homework link
         tutor_events_path(hw_meeting_id: meeting.id)
       elsif current_user.tutor?
-        tutor_events_path
+        meetings_path
       else
-        pupil_events_path
+        meetings_path
       end        
     end
     
@@ -255,14 +270,7 @@ class MeetingsController < ApplicationController
       return unless current_user
       meetings = current_user.accessible_meetings
       start = params.fetch(:start_date, Time.zone.now).to_date
-      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month, start.end_of_month) }
-      @upcoming_events = if params[:search].present?
-        meetings.with_name(params[:search]).flat_map{ |m| m.calendar_events(Time.zone.now, Time.zone.now + 3.months) }
-      else  
-        meetings.flat_map{ |m| m.calendar_events(Time.zone.now, Time.zone.now + 2.weeks) }
-      end  
-      @upcoming_events = @upcoming_events.select { |e| e.start_time && e.start_time >= Time.zone.now }
-                                         .sort_by { |e| e.start_time }               
+      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month, start.end_of_month) }              
     end  
 
     def find_meeting

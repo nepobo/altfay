@@ -22,10 +22,10 @@ ru:
       tutors: Тренеры
       events: События
       meetings: Конферен-ции
-      homeworks: Задания
-      files: Файлы
+      homeworks: Домашние задания
+      files: Со мной поделились
       calendar: Календарь
-      recordings: Записи
+      recordings: Записи конференций
       courses: Курсы
     tutor:
       contacts: Пользователи

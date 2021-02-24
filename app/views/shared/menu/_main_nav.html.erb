@@ -15,7 +15,7 @@
     <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
       <i data-feather="video"></i> <%= t('nav.my_modules') %>
     <% end %>
-    <%= active_link_to pupil_events_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+    <%= active_link_to meetings_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
       <i data-feather="calendar"></i> <%= t('nav.calendar') %>
     <% end %>
     <% if current_user.company_admin? %>

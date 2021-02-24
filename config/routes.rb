@@ -380,6 +380,7 @@ Rails.application.routes.draw do
         get 'details', as: :details
         post :register
       end
+      get :search, on: :collection
     end 
           
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code

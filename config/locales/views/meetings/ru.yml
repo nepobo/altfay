@@ -1,0 +1,10 @@
+ru:
+  meetings:
+    index:
+      calendar: Календарь
+      new_lesson: Новый урок
+      new_meeting: Новая конференция
+    list:  
+      you_author: Вы ведущий
+      you_participant: Вы участник
+      presenter: Ведущий

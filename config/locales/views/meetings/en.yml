@@ -1,0 +1,10 @@
+en:
+  meetings:
+    index:
+      calendar: Calendar
+      new_lesson: New lesson
+      new_meeting: New meeting
+    list:  
+      you_author: You author
+      you_participant: You participant
+      presenter: Presenter

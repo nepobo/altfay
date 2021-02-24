@@ -1,22 +1,44 @@
-<div class="pd-20 mg-b-20">
-  <label class="tx-uppercase tx-sans tx-10 tx-medium tx-spacing-1 tx-color-03 mg-b-15">
-    <%= current_user.school_member? ? t("school.upcoming_lessons") : t("meeting.upcoming") %>
-  </label>
-  <div class="schedule-group">
-    <% if events.any? %>
-      <% events.each do |event| %>
-        <%= link_to details_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "schedule-item bd-l bd-2 bd-primary" do %>
-          <h6><%= event.name %></h6>
-          <span>
-            <%= l(event.start_time, format: :long) if event.start_time %>
-            <%= [", ", event.owner.full_name].join unless event.owner == current_user %>
-          </span>
+<% unless search.blank? %>
+  <div class="row">
+    <div class="col-12 col-md-8 offset-md-2">
+      <% if events.any? %>
+        <% events.each do |event| %>
+          <%= link_to details_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "schedule-item #{event.owner == current_user ? 'authored' : ''}" do %>
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex">
+                  <%= l(event.start_time, format: :long) if event.start_time %>
+                  <% unless event.owner == current_user %>
+                    <span class="mg-l-10">
+                      <%= t('.presenter') %>: <%= event.owner.full_name %>
+                    </span>
+                  <% end %>
+                </div>
+                <div class="tx-18 text-bold"><%= event.name %></div>
+              </div>
+            </div>
+          <% end %>
         <% end %>
-      <% end %>
-    <% else %>
-      <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
-        <%= current_user.school_member? ? t("school.no_upcoming_lessons") : t("meeting.no_upcoming_meetings") %>
-      </div>
-    <% end %>  
+      <% else %>
+        <div class="tx-sans tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10">
+          <%= current_user.school_member? ? t("school.no_upcoming_lessons") : t("meeting.no_upcoming_meetings") %>
+        </div>
+      <% end %>  
+    </div>
   </div>
-</div>
+<% else %>
+  <% if current_user.school_pupil? || current_user.school_tutor? %>
+    <%= render "week_calendar", events: events %>
+  <% else %>
+    <%= render "month_calendar", events: events %>
+  <% end %>
+
+  <% if policy(Meeting).create? %>
+    <div class="pd-y-10">
+      <nav class="calendar-nav" style="flex-direction: row;">
+        <a href="" class="calendar show" style="cursor: default;"><span></span> <%= t('.you_participant') %></a>
+        <a href="" class="other show" style="cursor: default;"><span></span> <%= t('.you_author') %></a>
+      </nav>
+    </div>
+  <% end %>
+<% end %>

@@ -73,7 +73,20 @@ form .iti {
       white-space: normal;
     }
     &:hover {
-      color: lighten(#001737, 30%);
+      //color: lighten(#001737, 30%);
+      color: #001737;
+    }
+  }
+  .fc-day-grid-event.authored {
+    background-color: #ffdec4;
+    border-color: #fd7e14;
+    color: #001737;
+    .fc-content {
+      white-space: normal;
+    }
+    &:hover {
+      //color: lighten(#001737, 30%);
+      color: #001737;
     }
   }
 }
