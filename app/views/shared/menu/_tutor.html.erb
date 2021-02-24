@@ -15,19 +15,11 @@
   <%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
     <i data-feather="book-open"></i> <span><%= t 'nav.tutor.homeworks' %></span>
   <% end if policy(User::Homework).show_menu_link_for_tutor? %>
-</nav>
-
-<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t 'nav.tutor.meetings' %></label>
-
-<nav class="nav nav-sidebar tx-13">
-  <%= active_link_to tutor_events_path(sidebar: true), class: "nav-link" do %>
-    <i data-feather="calendar"></i> <span><%= t 'nav.tutor.meetings' %></span>
-  <% end %>
-
+  
   <%= active_link_to tutor_recordings_path, class: "nav-link" do %>
     <i data-feather="video"></i> <span><%= t('nav.tutor.recordings') %></span>
   <% end %>
-</nav>  
+</nav>
 
 <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t 'nav.tutor.users' %></label>
 
@@ -42,4 +34,23 @@
     <% end %>
   <% end %>
 </nav>
+
+<div class="d-lg-block d-none mg-t-30">
+  <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-b-15 d-none d-lg-block"><%= t 'nav.tutor.storage_status' %></label>
+  <div class="media align-items-start">
+    <i data-feather="database" class="wd-30 ht-30"></i>
+    <div class="media-body mg-l-10">
+      <div class="tx-12 mg-b-4">
+        <%= t("nav.tutor.used_space", 
+              used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
+              limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
+             ) 
+        %>
+      </div>
+      <div class="progress ht-3 mg-b-20">
+        <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+  </div>
+</div>
 

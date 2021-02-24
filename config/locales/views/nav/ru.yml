@@ -36,3 +36,5 @@ ru:
       calendar: Календарь
       courses: Курсы
       recordings: Записи конференций
+      used_space: "%{used} использовано из %{limit}"
+      storage_status: Доступное место 

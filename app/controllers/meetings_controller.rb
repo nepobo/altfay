@@ -54,7 +54,7 @@ class MeetingsController < ApplicationController
     else
       flash[:alert] = I18n.t("meeting.create_meeting_error")
     end
-    respond_modal_with @meeting, location: tutor_events_path
+    respond_modal_with @meeting, location: meetings_path
   end
   
   def edit
@@ -86,7 +86,7 @@ class MeetingsController < ApplicationController
     
     unless @meeting.accessible_for?(current_user)
       flash[:alert] = I18n.t("meeting.you_dont_have_access")
-      redirect_to current_user_events_path
+      redirect_to meetings_path
       return
     end  
     
@@ -99,7 +99,7 @@ class MeetingsController < ApplicationController
     else
       flash.now[:alert] = I18n.t("meeting.update_meeting_error")
     end
-    respond_modal_with @meeting, location: tutor_events_path
+    respond_modal_with @meeting, location: meetings_path
   end
   
   def details
@@ -160,7 +160,7 @@ class MeetingsController < ApplicationController
   rescue => exception
     flash[:alert] = I18n.t("meeting.destroy_meeting_error")
   ensure 
-    redirect_to tutor_events_path
+    redirect_to meetings_path
   end
 
   def start
@@ -238,9 +238,7 @@ class MeetingsController < ApplicationController
          !meeting.running? &&
          meeting.groups.any?
         #suggest to create homework link
-        tutor_events_path(hw_meeting_id: meeting.id)
-      elsif current_user.tutor?
-        meetings_path
+        meetings_path(hw_meeting_id: meeting.id)
       else
         meetings_path
       end        
@@ -261,10 +259,6 @@ class MeetingsController < ApplicationController
         User.none
     #  end    
     end
-    
-    def current_user_events_path
-      current_user.tutor? ? tutor_events_path : pupil_events_path
-    end  
         
     def find_meetings
       return unless current_user
@@ -277,7 +271,7 @@ class MeetingsController < ApplicationController
       @meeting = Meeting.find_by_uid params[:meeting_uid]
       unless @meeting
         flash[:alert] = I18n.t("meeting.unable_to_find_meeting")
-        redirect_to(current_user_events_path) && return 
+        redirect_to(meetings_path) && return 
       end  
     end
 end

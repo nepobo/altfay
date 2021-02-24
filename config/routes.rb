@@ -110,8 +110,6 @@ Rails.application.routes.draw do
         get :open_unsubscribe_modal, on: :member
       end
       
-      resources :events
-      
       resources :shared_files, only: :index do 
         get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
                                      as: :tutor_files,
@@ -140,9 +138,7 @@ Rails.application.routes.draw do
           as: :pupil_homeworks_subject
           
       resources :videos, only: :show
-      
-      resources :events, only: :index
-      
+            
       resources :courses, only: [:index, :show]
       get 'courses/:course_slug/lecture/:lection_id', 
           to: 'courses#lecture',

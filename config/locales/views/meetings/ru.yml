@@ -8,3 +8,5 @@ ru:
       you_author: Вы ведущий
       you_participant: Вы участник
       presenter: Ведущий
+      no_lessons: Уроки с названием `%{title}` не найдены
+      no_meetings: Конференции с названием `%{title}` не найдены

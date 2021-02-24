@@ -25,9 +25,6 @@
             <% if policy(User::Homework).show_menu_link_for_tutor? %>
               <%= active_link_to t('nav.tutor.homeworks'), tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
             <% end %>
-            
-            <li class="nav-label mg-t-20"><%= t 'nav.tutor.meetings' %></li>
-            <%= active_link_to t('nav.tutor.meetings'), tutor_events_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
             <%= active_link_to t('nav.tutor.recordings'), tutor_recordings_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
             
             <li class="nav-label mg-t-20"><%= t 'nav.tutor.contacts' %></li>

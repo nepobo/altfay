@@ -37,3 +37,5 @@ en:
       files: Files  
       courses: Courses
       recordings: Recordings
+      used_space: "%{used} used of %{limit}"
+      storage_status: Storage Status
