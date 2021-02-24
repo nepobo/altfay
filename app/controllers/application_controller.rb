@@ -125,7 +125,7 @@ class ApplicationController < ActionController::Base
     if user.school_member?
       meetings_path
     elsif user.pupil?
-      pupil_tutors_path
+      pupil_courses_path
     else
       tutor_contacts_path  
     end   
