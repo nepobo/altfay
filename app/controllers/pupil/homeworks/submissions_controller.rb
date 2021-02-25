@@ -15,6 +15,8 @@ class Pupil::Homeworks::SubmissionsController < ApplicationController
                                 
   respond_to :html, :json
   
+  layout 'application_fullwidth'
+  
   def index
     @last_active_submission = @submissions.active
                                           .ordered

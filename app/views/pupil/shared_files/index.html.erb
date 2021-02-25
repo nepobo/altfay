@@ -7,10 +7,12 @@
   </div>
 <% end %>
 
-<% content_for :content_body do %>
-  <div class="row" >
-    <div class="col-12" id="sharedFiles" data-content="searchable">
-      <%= render "tutors_or_search_results", tutors: @tutors, search: @search, files: @files, folders: @folders %>
-    </div>
-  </div>
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/pupil' %>
 <% end %>
+
+<div class="row" >
+  <div class="col-12" id="sharedFiles" data-content="searchable">
+    <%= render "tutors_or_search_results", tutors: @tutors, search: @search, files: @files, folders: @folders %>
+  </div>
+</div>

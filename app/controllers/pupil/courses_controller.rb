@@ -1,6 +1,8 @@
 class Pupil::CoursesController < ApplicationController
   before_action :init_courses
   
+  layout 'application_fullwidth'
+  
   def index
     @search = params[:search]
     @courses = @courses.with_title(@search) if @search

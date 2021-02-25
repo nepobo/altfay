@@ -3,6 +3,8 @@ class Pupil::HomeworksController < ApplicationController
         
   respond_to :html, :json
   
+  layout 'application_fullwidth'
+  
   def index
     @subjects = @homeworks.map(&:subject)
                           .uniq
