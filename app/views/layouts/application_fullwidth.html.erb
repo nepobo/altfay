@@ -25,8 +25,16 @@
     
     <%= render 'shared/flash_messages' unless flash.empty? %>
     
+    <% if content_for(:sub_menu) %>
+      <div class="sub-menu">
+        <div class="container">
+          <%= yield :sub_menu %>
+        </div>
+      </div>
+    <% end %>
+    
     <% if content_for(:page_title) || content_for(:page_actions) %>
-      <div class="content content-fixed content-fullwidth bd-b <%= yield :page_header_class %>">
+      <div class="pd-x-30 pd-y-20 content-fixed content-fullwidth <%= content_for?(:page_sub_menu) ? '' : 'bd-b' %> <%= yield :page_header_class %>">
           <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
             <div class="d-sm-flex align-items-center justify-content-between">
               <div>
@@ -37,7 +45,7 @@
               <%= yield :page_actions %>
             </div>
           </div>
-          <%= yield :after_page_header %>
+          <%= yield :page_sub_menu %>
       </div>
     <% end %>  
     

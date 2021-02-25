@@ -1,17 +1,10 @@
-<% content_for :body_class, "app-settings no-right-sidebar" %>  
-
-<% content_for :left_sidebar_header do %>
-  <h6><%= t("header.dropdown.settings") %></h6>
-<% end %>
-
-<% content_for :left_sidebar do %>
+<% content_for :sub_menu do %>
   <%= render "shared/settings_menu" %>
 <% end %>
 
-<% content_for :content_body do %>
-  <div class="row">
-    <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 col-md-12">
-      <%= render "users/settings/setting_view", setting_id: (params[:setting] || "account") %>
-    </div>
+<div class="row">
+  <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 col-md-12">
+    <%= render "users/settings/setting_view", setting_id: (params[:setting] || "account") %>
   </div>
-<% end %>
+</div>
+

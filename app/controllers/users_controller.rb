@@ -11,11 +11,10 @@ class UsersController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :update_language
   skip_before_action :ensure_user_activated?, only: [:edit, :update]
 
-  # GET /u/:user_uid/edit
   def edit
+    render layout: 'application_fullwidth'
   end
 
-  # PATCH /u/:user_uid/edit
   def update
     if params[:setting] == "password"
       # Update the users password.
@@ -60,7 +59,6 @@ class UsersController < ApplicationController
     redirect_back(fallback_location: root_path)  
   end  
 
-  # DELETE /u/:user_uid
   def destroy
     if current_user && current_user == @user
       @user.destroy
@@ -69,7 +67,6 @@ class UsersController < ApplicationController
     redirect_to root_path
   end
 
-  # GET | POST /terms
   def terms
     redirect_to '/404' unless Rails.configuration.terms
 

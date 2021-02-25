@@ -1,18 +1,27 @@
-<label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("header.dropdown.settings") %></label>
-<nav class="nav nav-sidebar tx-13">
-  <%= active_link_to edit_personal_page_path, class: "nav-link" do %>
-    <i data-feather="edit-3"></i> <span><%= t("header.dropdown.personal_page.title") %></span>
-  <% end if policy(PersonalPage).update?  %>
-  <%= active_link_to edit_user_path(current_user, setting: "account"), class: "nav-link", active: { setting: "account" } do %>
-    <i data-feather="user"></i> <span><%= t("settings.account.title") %></span>
-  <% end %>
-  <%= active_link_to edit_user_path(current_user, setting: "notifications"), class: "nav-link", active: { setting: "notifications" } do %>
-    <i data-feather="mail"></i> <span><%= t("settings.notifications.title") %></span>
-  <% end %>
-  <%= active_link_to edit_user_path(current_user, setting: "password"), class: "nav-link", active: { setting: "password" } do %>
-    <i data-feather="lock"></i> <span><%= t("settings.password.title") %></span>
-  <% end if policy(User).update_password? %>
-  <%= active_link_to edit_user_path(current_user, setting: "delete"), class: "nav-link", active: { setting: "delete" } do %>
-    <i data-feather="trash-2"></i> <span><%= t("settings.delete.title") %></span>
-  <% end unless current_user.school_member? %>
-</nav>
+<div class="row">
+  <div class="col-12">
+    <ul class="nav nav-line nav-line-profile d-flex justify-content-left">
+      <% if policy(PersonalPage).update? %>
+        <li class="nav-item">
+          <%= active_link_to t("header.dropdown.personal_page.title"), edit_personal_page_path, class: "nav-link"  %>
+        </li>
+      <% end %>
+      <li class="nav-item">
+        <%= active_link_to t("settings.account.title"), edit_user_path(current_user, setting: "account"), class: "nav-link", active: { setting: "account" } %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to t("settings.notifications.title"), edit_user_path(current_user, setting: "notifications"), class: "nav-link", active: { setting: "notifications" } %>
+      </li>
+      <% if policy(User).update_password? %>
+        <li class="nav-item">
+          <%= active_link_to t("settings.password.title"), edit_user_path(current_user, setting: "password"), class: "nav-link", active: { setting: "password" } %>
+        </li>
+      <% end %>
+      <% unless current_user.school_member? %>
+        <li class="nav-item">
+          <%= active_link_to t("settings.delete.title"), edit_user_path(current_user, setting: "delete"), class: "nav-link", active: { setting: "delete" } %>
+        </li>
+      <% end %>  
+    </nav>
+  </div>
+</div>
