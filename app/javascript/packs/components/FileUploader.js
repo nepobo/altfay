@@ -71,12 +71,13 @@ class FileUploader extends React.Component {
   }
 
   handleOpen () {
-    console.log(this.state.usedSpace, this.state.storageLimit)
-    if (this.state.usedSpace < this.state.storageLimit) {
-      this.setState({ modalOpen: true })  
-    } else {
-      toastr.error(window.t('file.storage_limit_is_exceeded'))
-    }
+    toastr.warning("В связи с работами на сервере, загрузка файлов временно не доступна. Приносим извинения за временные неудобства.")
+    //console.log(this.state.usedSpace, this.state.storageLimit)
+    //if (this.state.usedSpace < this.state.storageLimit) {
+    //  this.setState({ modalOpen: true })  
+    //} else {
+    //  toastr.error(window.t('file.storage_limit_is_exceeded'))
+    //}
   }
 
   handleClose () {

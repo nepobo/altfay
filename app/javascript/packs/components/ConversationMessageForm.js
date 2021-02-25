@@ -131,7 +131,8 @@ class ConversationMessageForm extends Component {
   }
   
   openFilesUploader = () => {
-    this.setState({ fileUploaderIsOpen: true })
+    //this.setState({ fileUploaderIsOpen: true })
+    toastr.warning("В связи с работами на сервере, загрузка файлов временно не доступна. Приносим извинения за временные неудобства.")
   }
   
   closeFilesUploader = () => {
