@@ -12,10 +12,12 @@
   </div>
 <% end %>
 
-<% content_for :content_body do %>
-  <div class="row">
-    <div class="col-12" id="courses" data-content="searchable">
-      <%= render "list", courses: @courses %>
-    </div>
-  </div>
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/content' %>
 <% end %>
+
+<div class="row">
+  <div class="col-12" id="courses" data-content="searchable">
+    <%= render "list", courses: @courses %>
+  </div>
+</div>

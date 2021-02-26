@@ -4,8 +4,6 @@ class InstructionsController < ApplicationController
     
   respond_to :html, :json, :xlsx
   
-  layout 'application_fullwidth'
-  
   def index
     @instructions = @instructions.with_title(params[:search]) if params.key?(:search)
   end

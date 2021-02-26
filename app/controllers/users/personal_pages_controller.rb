@@ -5,7 +5,6 @@ class Users::PersonalPagesController < ApplicationController
   def edit 
     @page = current_user.page
     authorize @page
-    render layout: 'application_fullwidth'
   end
   
   def update

@@ -1,7 +1,5 @@
 class Market::OccupationsController < ApplicationController
   skip_before_action :ensure_user_logged_in 
-  
-  layout 'application_fullwidth'
 
   def show
     @occupation = Occupation.friendly.find params[:id]

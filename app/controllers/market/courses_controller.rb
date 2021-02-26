@@ -2,8 +2,6 @@ class Market::CoursesController < ApplicationController
   skip_before_action :ensure_user_logged_in 
   before_action :init_courses, only: :index
   before_action :init_categories
-  
-  layout 'application_fullwidth'
 
   def index
   end

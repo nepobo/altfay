@@ -8,7 +8,7 @@
   <%= stylesheet_packs_with_chunks_tag 'uploader', 'files_tree' %>
 <% end %>
 
-<% content_for :page_title, t('.files') %>
+<% content_for :page_title, @folder.name %>
 
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
@@ -23,20 +23,24 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="search-form mg-r-10" data-target="search" >
-    <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+  <div class="d-flex align-items-baseline">
+    <div class="search-form mg-t-10 mg-t-sm-0 mg-r-10" data-target="search" >
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <div id="fileUploaderBtn" class="d-inline-block"></div>
+    <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-primary", data: { modal: true } do %>
+      <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
+    <% end %>
   </div>
-  <div id="fileUploaderBtn" class="d-inline-block"></div>
-  <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-primary", data: { modal: true } do %>
-    <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
-  <% end %>
 <% end %>
 
-<% content_for :content_body do %>
-  <div class="row">
-    <div class="col-12" id="files" data-content="searchable">
-      <%= render "tutor/files/list", files: @files, folders: @folders, source_folder: @folder %>
-    </div>
-  </div>
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/content' %>
 <% end %>
+
+<div class="row">
+  <div class="col-12" id="files" data-content="searchable">
+    <%= render "tutor/files/list", files: @files, folders: @folders, source_folder: @folder %>
+  </div>
+</div>

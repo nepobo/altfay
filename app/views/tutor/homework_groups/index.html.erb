@@ -8,12 +8,14 @@
   </div>
 <% end %>
 
-<% content_for :content_body do %>
-  <div class="row">
-    <div class="col-12 mb-3 text-center">
-      <h5><%= current_user.school_tutor? ? t('homework.select_class') : t('homework.select_group') %></h5>
-    </div>
-  </div>
-
-  <%= render 'groups', groups: @groups %>
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/content' %>
 <% end %>
+
+<div class="row">
+  <div class="col-12 mb-3 text-center">
+    <h5><%= current_user.school_tutor? ? t('homework.select_class') : t('homework.select_group') %></h5>
+  </div>
+</div>
+
+<%= render 'groups', groups: @groups %>

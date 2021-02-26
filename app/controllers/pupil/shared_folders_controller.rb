@@ -1,7 +1,5 @@
 class Pupil::SharedFoldersController < ApplicationController
   before_action :find_folder
-  
-  layout 'application_fullwidth'
     
   def show
     @files = if @search.present? 

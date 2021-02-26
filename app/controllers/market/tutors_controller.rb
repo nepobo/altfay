@@ -5,8 +5,6 @@ class Market::TutorsController < ApplicationController
   
   respond_to :html, :json
   
-  layout 'application_fullwidth'
-  
   def index
     @tutors = User.with_role(:tutor)
                   .with_published_page_for_locale(I18n.locale)

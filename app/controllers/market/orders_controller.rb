@@ -4,8 +4,6 @@ class Market::OrdersController < ApplicationController
   skip_before_action :ensure_user_activated?, only: :process_payment
   skip_before_action :set_locale, only: :process_payment
   
-  layout 'application_fullwidth'
-  
   def create
     course = Course::Entity.find params[:course_id]
     

@@ -3,23 +3,27 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="search-form mg-r-10" data-target="search">
-    <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+  <div class="d-flex align-items-baseline">
+    <div class="search-form mg-r-10" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <%= link_to new_tutor_group_path, class: "btn btn-sm btn-icon btn-white", data: {modal: true} do %>
+      <i data-feather="plus"></i> <%= t('.new_group') %>
+    <% end if policy(User::Group).create? %>
   </div>
-  <%= link_to new_tutor_group_path, class: "btn btn-sm btn-icon btn-white", data: {modal: true} do %>
-    <i data-feather="plus"></i> <%= t('.new_group') %>
-  <% end if policy(User::Group).create? %>
 <% end %>
 
-<% content_for :content_body do %>
-  <% if @groups.any? %>
-    <div class="row">
-      <div class="col-12" data-content="searchable">
-        <%= render "list", groups: @groups, search: @search %>
-      </div>
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/users' %>
+<% end %>
+
+<% if @groups.any? %>
+  <div class="row">
+    <div class="col-12" data-content="searchable">
+      <%= render "list", groups: @groups, search: @search %>
     </div>
-  <% else %>
-    <%= render 'shared/components/no_records_message', message: t('.no_groups') %>
-  <% end %>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_groups') %>
 <% end %>

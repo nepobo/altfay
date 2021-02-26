@@ -10,49 +10,53 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="search-form mg-r-10" data-target="search">
-    <input type="search" class="form-control" placeholder="<%= t('search') %>" data-url="<%= tutor_group_members_path(@group) %>">
-    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
-  </div>
-  <% if policy(User::Group::Member).create? %>
-    <div class="dropdown">
-      <button class="btn btn-sm btn-white d-flex align-items-center mg-r-5 dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
-      </button>
-      <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
-        <%= link_to get_applicants_tutor_group_members_path(@group), class: "dropdown-item", data: { modal: true } do %>
-          <%= t("group_member.add_from_contacts") %>
-        <% end %>
-        <% if policy(User::Group::Member).invite? %>
-          <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
-            <%= t("group_member.import_from_file") %>
-          <% end %>
-          <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
-            <%= t("group_member.invite_by_phone") %>
-          <% end %>
-          <%= link_to get_group_invitation_link_invitations_path(group_id: @group.id), class: "dropdown-item", data: { modal: true } do %>
-            <%= t("group_member.invite_by_link") %>
-          <% end %>
-        <% end %>  
-      </div>
+  <div class="d-flex align-items-baseline">
+    <div class="search-form mg-r-10" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>" data-url="<%= tutor_group_members_path(@group) %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-  <% end %>  
-  <%= link_to export_tutor_group_members_path(@group, format: :xlsx), class: "btn btn-sm btn-white d-flex align-items-center" do %>
-    <i data-feather="download"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("export") %></span>
-  <% end if policy(User::Group::Member).export? %>
+    <% if policy(User::Group::Member).create? %>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-white d-flex align-items-center mg-r-5 dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
+        </button>
+        <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
+          <%= link_to get_applicants_tutor_group_members_path(@group), class: "dropdown-item", data: { modal: true } do %>
+            <%= t("group_member.add_from_contacts") %>
+          <% end %>
+          <% if policy(User::Group::Member).invite? %>
+            <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
+              <%= t("group_member.import_from_file") %>
+            <% end %>
+            <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
+              <%= t("group_member.invite_by_phone") %>
+            <% end %>
+            <%= link_to get_group_invitation_link_invitations_path(group_id: @group.id), class: "dropdown-item", data: { modal: true } do %>
+              <%= t("group_member.invite_by_link") %>
+            <% end %>
+          <% end %>  
+        </div>
+      </div>
+    <% end %>  
+    <%= link_to export_tutor_group_members_path(@group, format: :xlsx), class: "btn btn-sm btn-white d-flex align-items-center" do %>
+      <i data-feather="download"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("export") %></span>
+    <% end if policy(User::Group::Member).export? %>
+  </div>
+<% end %>
+
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/users' %>
 <% end %>
 
 <% content_for :page_sub_menu do %>
   <%= render "tutor/groups/menu", group: @group %>
 <% end %>
 
-<% content_for :content_body do %>
-  <div data-content="searchable">
-    <%= render "list", members: @members, group: @group %>
-  </div>
-<% end %>
-
 <% content_for :modals do %>
   <%= render "import_members_modal" %>
   <%= render "invite_by_phone_modal" %>
-<% end %>  
+<% end %>
+
+<div data-content="searchable">
+  <%= render "list", members: @members, group: @group %>
+</div>

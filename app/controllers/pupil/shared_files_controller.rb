@@ -1,6 +1,4 @@
 class Pupil::SharedFilesController < ApplicationController
-  
-  layout 'application_fullwidth'
     
   def index
     user_tutors = current_user.tutors 

@@ -9,6 +9,10 @@
   </nav>
 <% end %>
 
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/marketplace' %>
+<% end %>
+
 <% content_for :page_actions do %>
   <div class="search-form mg-t-20 mg-sm-t-0" data-target="search" data-url="<%= search_courses_path %>">
     <input type="search" class="form-control" placeholder="<%= t('search') %>">

@@ -6,6 +6,10 @@
   </div>
 <% end if @course.sub_title.present? %>
 
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/marketplace' %>
+<% end %>
+
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">

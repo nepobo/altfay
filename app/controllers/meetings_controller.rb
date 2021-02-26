@@ -19,8 +19,6 @@ class MeetingsController < ApplicationController
                                                     :update]
   before_action :init_company_employees, only: [:new, :edit, :create]
   
-  layout 'application_fullwidth'
-  
   def index
   end
   

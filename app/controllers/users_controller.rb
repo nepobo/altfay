@@ -12,7 +12,6 @@ class UsersController < ApplicationController
   skip_before_action :ensure_user_activated?, only: [:edit, :update]
 
   def edit
-    render layout: 'application_fullwidth'
   end
 
   def update

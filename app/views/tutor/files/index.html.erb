@@ -11,42 +11,45 @@
 <% content_for :page_title, t('.files') %>
 
 <% content_for :page_actions do %>
-  <div class="search-form mg-r-10" data-target="search" >
-    <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+  <div class="d-flex align-items-baseline">
+    <div class="search-form mg-r-10" data-target="search" >
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <div id="fileUploaderBtn" class="d-inline-block"></div>
+    <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-primary", data: { modal: true } do %>
+      <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
+    <% end %>
   </div>
-  <div id="fileUploaderBtn" class="d-inline-block"></div>
-  <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-primary", data: { modal: true } do %>
-    <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
-  <% end %>
 <% end %>
 
-<% content_for :content_body do %>
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/content' %>
+<% end %>
 
-  <div class="row d-lg-none">
-    <div class="col-md-4 offset-md-8">
-      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-b-15 d-none d-lg-block"><%= t '.storage_status' %></label>
-      <div class="media align-items-start">
-        <i data-feather="database" class="wd-30 ht-30"></i>
-        <div class="media-body mg-l-10">
-          <div class="tx-12 mg-b-4">
-            <%= t(".used_space", 
-                  used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
-                  limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
-                 ) 
-            %>
-          </div>
-          <div class="progress ht-3 mg-b-20">
-            <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
+<div class="row d-lg-none">
+  <div class="col-md-4 offset-md-8">
+    <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-b-15 d-none d-lg-block"><%= t '.storage_status' %></label>
+    <div class="media align-items-start">
+      <i data-feather="database" class="wd-30 ht-30"></i>
+      <div class="media-body mg-l-10">
+        <div class="tx-12 mg-b-4">
+          <%= t(".used_space", 
+                used: Filesize.from([current_user.used_storage_space, "B"].join(" ")).pretty, 
+                limit: Filesize.from([current_user.file_storage_limit, "GiB"].join(" ")).pretty 
+               ) 
+          %>
+        </div>
+        <div class="progress ht-3 mg-b-20">
+          <div class="progress-bar" style="width: <%= percentage_of_used_space_storage(user: current_user) %>%" role="progressbar" aria-valuenow="<%= percentage_of_used_space_storage(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"></div>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="row">
-    <div class="col-12" id="files" data-content="searchable">
-      <%= render "list", files: @files, folders: @folders, source_folder: nil %>
-    </div>
+<div class="row">
+  <div class="col-12" id="files" data-content="searchable">
+    <%= render "list", files: @files, folders: @folders, source_folder: nil %>
   </div>
-<% end %>
+</div>
