@@ -1,10 +1,10 @@
 <ul class="nav navbar-menu d-none d-lg-flex">
   <%= active_link_to courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
     <i data-feather="package"></i> <%= t('nav.courses') %>
-  <% end %>
+  <% end unless current_user.school_member? %>
   <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
     <i data-feather="users"></i> <%= t('nav.trainers') %>
-  <% end %>
+  <% end unless current_user.school_member? %>
   <% if current_user %>
     <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
       <i data-feather="message-square"></i> <%= t('nav.chat') %>

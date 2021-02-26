@@ -1,1 +1,1 @@
-$("#instructionsList").html("<%= j render(partial: 'list', locals: {instructions: @instructions, current_instruction: @instruction}) %>");
+$('[data-content~="searchable"]').html("<%= j render(partial: 'list', locals: {instructions: @instructions, current_instruction: @instruction}) %>");

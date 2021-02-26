@@ -1,3 +1,36 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %> 
+<% content_for :page_title, t('.instructions') %>
 
-<%= render "instruction_content", instruction: @instruction, instructions: @instructions %>
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline justify-content-between">
+    <div class="search-form mg-t-20 mg-sm-t-0" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <%= link_to  new_instruction_path, class: "btn btn-sm mg-l-5 btn-primary", data: { modal: true } do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t(".new") %></span>
+    <% end if policy(Instruction).create? %>
+    <% unless policy(Instruction).edit? %>
+      <%= link_to create_support_conversation_conversations_path, method: :post, class: "btn btn-sm btn-primary mg-l-5 d-flex align-items-center" do %>
+        <i data-feather="message-square"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("instruction.contact_support") %></span>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+
+<% if policy(Instruction).create? %>
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <%= form_tag instructions_path, method: :get do %>
+        <%= select_tag("role_id", options_for_select(Role.ordered.collect { |r| [r.name, r.id] }, @role_id), {class: "form-control", include_blank: false, prompt: t(".all_roles")}) %>
+      <% end %>
+    </div>
+  </div>
+<% end %> 
+
+<div class="row">
+  <div class="col-12">
+    <div id="instructionsList" data-content="searchable">
+      <%= render "list", instructions: @instructions  %>
+    </div>  
+  </div>
+</div>

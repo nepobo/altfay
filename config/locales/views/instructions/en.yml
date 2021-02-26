@@ -1,0 +1,10 @@
+en:
+  instructions:
+    index:
+      instructions: Instructions
+      new: New instruction
+      all_roles: All roles
+    list:
+      no_instructions: There are no instructions
+    show:
+      instructions: Instructions    

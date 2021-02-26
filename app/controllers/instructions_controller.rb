@@ -1,12 +1,13 @@
 class InstructionsController < ApplicationController
-  before_action :find_instructions
+  before_action :find_instructions, except: [:new, :create]
   before_action :find_instruction, only: [:show, :edit, :update, :destroy]
     
   respond_to :html, :json, :xlsx
   
+  layout 'application_fullwidth'
+  
   def index
     @instructions = @instructions.with_title(params[:search]) if params.key?(:search)
-    @instruction = @instructions.first
   end
   
   def new

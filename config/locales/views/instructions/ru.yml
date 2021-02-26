@@ -1,0 +1,10 @@
+ru:
+  instructions:
+    index:
+      instructions: Инструкции
+      new: Новая инструкция
+      all_roles: Все роли
+    list:
+      no_instructions: Инструкции не найдены
+    show:
+      instructions: Инструкции    
