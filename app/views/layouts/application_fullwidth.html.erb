@@ -40,7 +40,7 @@
             <div class="d-sm-flex align-items-center justify-content-between">
               <div>
                 <%= yield :breadcrumbs %>
-                <h4 class="mg-b-0"><%= yield :page_title %></h4>
+                <h4 class="mg-b-0 <%= inside_pupil_module? ? 'd-none d-sm-block' : '' %>"><%= yield :page_title %></h4>
                 <%= yield :after_page_title %>
               </div>
               <%= yield :page_actions %>

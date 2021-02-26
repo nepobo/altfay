@@ -3,15 +3,17 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="search-form mg-r-10" data-target="search">
-    <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
-  </div>
-  <% if policy(User).add_to_contacts? %>
-    <%= link_to "#", class: "btn btn-sm btn-primary", data: { toggle: "modal", target: "#inviteModal" } do %>
-      <i data-feather="user-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t '.invite_user' %></span>
+  <div class="mg-t-10 mg-sm-t-0 d-flex align-items-baseline justify-content-between">
+    <div class="search-form" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <% if policy(User).add_to_contacts? %>
+      <%= link_to "#", class: "btn btn-sm btn-primary mg-l-10", data: { toggle: "modal", target: "#inviteModal" } do %>
+        <i data-feather="user-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t '.invite_user' %></span>
+      <% end %>
     <% end %>
-  <% end %>
+  </div>
 <% end %>
 
 <% content_for :content_body do %>
