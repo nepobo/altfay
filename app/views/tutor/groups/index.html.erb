@@ -8,7 +8,7 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_tutor_group_path, class: "btn btn-sm btn-icon btn-white", data: {modal: true} do %>
+    <%= link_to new_tutor_group_path, class: "btn btn-sm btn-icon btn-primary", data: {modal: true} do %>
       <i data-feather="plus"></i> <%= t('.new_group') %>
     <% end if policy(User::Group).create? %>
   </div>

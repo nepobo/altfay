@@ -16,15 +16,6 @@ class Market::TutorsController < ApplicationController
   def show
   end  
   
-  def search
-    base_scope = User.with_role(:tutor)
-                     .with_published_page_for_locale(I18n.locale)
-    @search = params[:search]
-    base_scope = base_scope.with_name_or_occupation(@search)
-                           .order(:created_at) if @search
-    @tutors = base_scope
-  end  
-  
   def subscribe
     return unless current_user
     tutor = User.find_by_id params[:id]

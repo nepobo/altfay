@@ -10,15 +10,21 @@
         <%= active_link_to t('nav.courses'), courses_path, class: 'nav-link' %>
         <%= active_link_to t('nav.trainers'), tutors_path, class: 'nav-link', active: [['market/occupations', 'market/tutors'], []] %>
       </nav>
+      <div class="search-form mg-b-10" data-target="search" data-url="<%= market_search_index_path %>">
+        <input type="search" class="form-control" placeholder="<%= t('search') %>">
+        <button class="btn" type="button"><i data-feather="search"></i></button>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="row d-none d-sm-flex">
-  <div class="col-12">
-    <ul class="nav nav-line nav-line-profile d-flex justify-content-left">
-      <%= active_link_to t('nav.courses'), courses_path, class: 'nav-link' %>
-      <%= active_link_to t('nav.trainers'), tutors_path, class: 'nav-link', active: [['market/occupations', 'market/tutors'], []] %>
-    </ul>
+<div class="row d-none d-sm-flex justify-content-between">
+  <ul class="nav nav-line nav-line-profile d-flex justify-content-left">
+    <%= active_link_to t('nav.courses'), courses_path, class: 'nav-link' %>
+    <%= active_link_to t('nav.trainers'), tutors_path, class: 'nav-link', active: [['market/occupations', 'market/tutors'], []] %>
+  </ul>
+  <div class="search-form" data-target="search" data-url="<%= market_search_index_path %>">
+    <input type="search" class="form-control" placeholder="<%= t('search') %>">
+    <button class="btn" type="button"><i data-feather="search"></i></button>
   </div>
 </div>

@@ -16,13 +16,6 @@ class Market::CoursesController < ApplicationController
     @course = @category.courses.for_sale.find_by_slug params[:id]
   end
   
-  def search
-    base_scope = Course::Entity.for_sale
-    @search = params[:search]
-    base_scope = base_scope.with_title(@search).ordered if @search
-    @courses = base_scope
-  end 
-  
   private 
   
   def init_courses

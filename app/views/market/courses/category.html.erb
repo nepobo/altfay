@@ -1,37 +1,32 @@
-<% content_for :page_title, @category.name %>
-
-<% content_for :breadcrumbs do %>
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-      <li class="breadcrumb-item"><%= link_to t('.courses'), courses_path %></li>
-      <li class="breadcrumb-item active" aria-current="page"><%= @category.name %></li>
-    </ol>
-  </nav>
-<% end %>
-
 <% content_for :sub_menu do %>
   <%= render 'shared/menu/marketplace' %>
 <% end %>
 
-<% content_for :page_actions do %>
-  <div class="search-form mg-t-20 mg-sm-t-0" data-target="search" data-url="<%= search_courses_path %>">
-    <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    <button class="btn" type="button"><i data-feather="search"></i></button>
+<div data-content="searchable">
+  <div class="row">
+    <div class="col-12 mg-b-10">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+          <li class="breadcrumb-item"><%= link_to t('.courses'), courses_path %></li>
+          <li class="breadcrumb-item active" aria-current="page"><%= @category.name %></li>
+        </ol>
+      </nav>
+    </div>
   </div>
-<% end %>
 
-<div class="row">
-  <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
-    <div class="card">
-      <div class="card-body">
-        <%= render "categories_list", categories: @categories %>
-      </div>
-    </div> 
-  </div>
-  <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
-    <div class="row row-xs mg-b-25">
-      <div class="col-12" id="coursesList" data-content="searchable">
-        <%= render 'list', courses: @courses %>
+  <div class="row">
+    <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
+      <div class="card">
+        <div class="card-body">
+          <%= render "categories_list", categories: @categories %>
+        </div>
+      </div> 
+    </div>
+    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+      <div class="row row-xs mg-b-25">
+        <div class="col-12" id="coursesList" data-content="searchable">
+          <%= render 'list', courses: @courses, search: false %>
+        </div>
       </div>
     </div>
   </div>

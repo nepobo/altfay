@@ -83,15 +83,12 @@ Rails.application.routes.draw do
     
     scope module: 'market' do
       resources :tutors, only: :index do 
-        get :search, on: :collection
         post :subscribe, on: :member
       end
       
       resources :occupations, only: :show
             
-      resources :courses, only: :index do 
-        get :search, on: :collection   
-      end
+      resources :courses, only: :index 
       get 'courses/:category_id', 
           to: 'courses#category',
           as: :courses_category
@@ -102,7 +99,9 @@ Rails.application.routes.draw do
       resources :orders, only: [:show, :create] do 
         post :process_payment, on: :member
         get :complete, on: :member
-      end  
+      end
+      
+      resources :search, only: :index, as: :market_search 
     end
     
     namespace :pupil do 

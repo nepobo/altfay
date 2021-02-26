@@ -1,101 +1,105 @@
-<% content_for :page_title, @course.title %>
-
-<% content_for :after_page_title do %>
-  <div class="mg-t-5 tx-16">
-    <%= @course.sub_title  %>
-  </div>
-<% end if @course.sub_title.present? %>
-
 <% content_for :sub_menu do %>
   <%= render 'shared/menu/marketplace' %>
 <% end %>
 
-<% content_for :breadcrumbs do %>
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-      <li class="breadcrumb-item"><%= link_to t('.courses'), courses_path %></li>
-      <li class="breadcrumb-item"><%= link_to @category.name, courses_category_path(@category) %></li>
-      <li class="breadcrumb-item active" aria-current="page"><%= @course.title %></li>
-    </ol>
-  </nav>
-<% end %>
+<div data-content="searchable">
+  <div class="row">
+    <div class="col-12 mg-b-10">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+          <li class="breadcrumb-item"><%= link_to t('.courses'), courses_path %></li>
+          <li class="breadcrumb-item"><%= link_to @category.name, courses_category_path(@category) %></li>
+          <li class="breadcrumb-item active" aria-current="page"><%= @course.title %></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
 
-<div class="row">
-  <div class="col-md-8">
-    <div class="tx-16 mg-b-10">
-      <strong><%= t '.author' %>:</strong> <%= @course.user.full_name %>
-    </div>
-    
-    <div class="tx-16 mg-b-40">
-      <strong><%= t '.category' %>:</strong> <%= @course.category.name %>
-    </div>
-    
-    <ul class="nav nav-tabs mg-t-20" id="myTab" role="tablist">
-      <li class="nav-item" role="presentation">
-        <a class="nav-link active" id="home-tab" data-toggle="tab" href="#description" role="tab" aria-controls="home" aria-selected="true"><%= t '.description' %></a>
-      </li>
-      <li class="nav-item" role="presentation">
-        <a class="nav-link" id="profile-tab" data-toggle="tab" href="#content" role="tab" aria-controls="profile" aria-selected="false"><%= t '.content' %></a>
-      </li>
-    </ul>
-    
-    <div class="tab-content" id="myTabContent">
-      <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="home-tab">
-        <div class="mg-t-25">
-          <%= raw @course.description %>
-        </div>
+  <div class="row">
+    <div class="col-md-8">
+      <h1><%= @course.title %></h1>
+      
+      <% if @course.sub_title.present? %>
+        <h2><%= @course.sub_title %></h2>
+      <% end %>
+      
+      <div class="tx-16 mg-b-10">
+        <strong><%= t '.author' %>:</strong> <%= @course.user.full_name %>
       </div>
-      <div class="tab-pane fade" id="content" role="tabpanel" aria-labelledby="profile-tab">
-        <div class="accordion mg-t-20" id="courseSections">
-          <% @course.sections.each do |section| %>
-            <div class="card mg-t-10 mg-b-10">
-              <div class="card-header" id="sectionHeader<%= section.id %>">
-                <button class="btn btn-link btn-block collapsed d-flex justify-content-between text-body tx-16" type="button" data-toggle="collapse" data-target="#section<%= section.id %>" aria-expanded="true" aria-controls="section<%= section.id %>">
-                  <%= section.title %>
-                  <span>
-                    <span class="chevron-down"><i data-feather="chevron-down"></i></span>
-                    <span class="chevron-up"><i data-feather="chevron-up"></i></span>
-                  </span>
-                </button>
-              </div>
+      
+      <div class="tx-16 mg-b-40">
+        <strong><%= t '.category' %>:</strong> <%= @course.category.name %>
+      </div>
+      
+      <ul class="nav nav-tabs mg-t-20" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <a class="nav-link active" id="home-tab" data-toggle="tab" href="#description" role="tab" aria-controls="home" aria-selected="true"><%= t '.description' %></a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="profile-tab" data-toggle="tab" href="#content" role="tab" aria-controls="profile" aria-selected="false"><%= t '.content' %></a>
+        </li>
+      </ul>
+      
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="home-tab">
+          <div class="mg-t-25">
+            <%= raw @course.description %>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="content" role="tabpanel" aria-labelledby="profile-tab">
+          <div class="accordion mg-t-20" id="courseSections">
+            <% @course.sections.each do |section| %>
+              <div class="card mg-t-10 mg-b-10">
+                <div class="card-header" id="sectionHeader<%= section.id %>">
+                  <button class="btn btn-link btn-block collapsed d-flex justify-content-between text-body tx-16" type="button" data-toggle="collapse" data-target="#section<%= section.id %>" aria-expanded="true" aria-controls="section<%= section.id %>">
+                    <%= section.title %>
+                    <span>
+                      <span class="chevron-down"><i data-feather="chevron-down"></i></span>
+                      <span class="chevron-up"><i data-feather="chevron-up"></i></span>
+                    </span>
+                  </button>
+                </div>
 
-              <div id="section<%= section.id %>" class="collapse" aria-labelledby="sectionHeader<%= section.id %>" data-parent="#courseSections">
-                <div class="card-body">
-                  <div class="row">
-                    <div class="col-12 mg-l-10">
-                      <% section.lections.each do |lection| %>
-                        <div class="mg-b-10 tx-16">
-                          <i class="fas fa-play-circle"></i>
-                          <span class="mg-l-10">
-                            <%= lection.title %>
-                          </span>
-                        </div>
-                      <% end %>
+                <div id="section<%= section.id %>" class="collapse" aria-labelledby="sectionHeader<%= section.id %>" data-parent="#courseSections">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-12 mg-l-10">
+                        <% section.lections.each do |lection| %>
+                          <div class="mg-b-10 tx-16">
+                            <i class="fas fa-play-circle"></i>
+                            <span class="mg-l-10">
+                              <%= lection.title %>
+                            </span>
+                          </div>
+                        <% end %>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          <% end %>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  
-  <div class="col-md-4">
-    <div class="card">
-      <%= image_tag @course.image_url, class: 'card-img-top' %>
-      <div class="card-body">
-        <div class="text-center mg-b-20">
-          <%= display_price(@course, 20) %>
-        </div>
-        <div class="mg-t-15">
-          <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-block btn-primary' do %>
-            <i data-feather="shopping-cart"></i> <%= t('.buy') %>
-          <% end %>  
+    
+    <div class="col-md-4">
+      <div class="card">
+        <%= image_tag @course.image_url, class: 'card-img-top' %>
+        <div class="card-body">
+          <div class="text-center mg-b-20">
+            <%= display_price(@course, 20) %>
+          </div>
+          <div class="mg-t-15">
+            <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-block btn-primary' do %>
+              <i data-feather="shopping-cart"></i> <%= t('.buy') %>
+            <% end %>  
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </div>  
+</div>  
+
+
 

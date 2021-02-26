@@ -1,32 +1,26 @@
-<% if courses.any? %>
-  <div class="row">
-    <% courses.each do |course| %>
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card card-event mg-b-20">
-          <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
-          <div class="card-body tx-13">
-            <h5 class="text-truncate">
-              <%= link_to course.title, course_path(course.category, course.slug) %>
-            </h5>
-            <p class="mg-b-0"><%= course.category.name %></p>
-            <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
-          </div>
-          <div class="card-footer tx-13 d-block">
-            <span class="text-dark"><%= display_price(course) %></span>
-            <div class="row">
-              <div class="col-12">
-                <%= link_to orders_path(course_id: course.id), method: :post, class: 'btn btn-xs btn-white btn-block mg-t-10' do %>
-                  <i data-feather="shopping-cart"></i> <%= t('.buy') %>
-                <% end %>  
-              </div>
+<div class="row">
+  <% courses.each do |course| %>
+    <div class="<%= search ? 'col-lg-3 col-md-4 col-sm-6' : 'col-lg-4 col-md-4 col-sm-6' %>">
+      <div class="card card-event mg-b-20">
+        <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
+        <div class="card-body tx-13">
+          <h5 class="text-truncate">
+            <%= link_to course.title, course_path(course.category, course.slug) %>
+          </h5>
+          <p class="mg-b-0"><%= course.category.name %></p>
+          <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
+        </div>
+        <div class="card-footer tx-13 d-block">
+          <span class="text-dark"><%= display_price(course) %></span>
+          <div class="row">
+            <div class="col-12">
+              <%= link_to orders_path(course_id: course.id), method: :post, class: 'btn btn-xs btn-white btn-block mg-t-10' do %>
+                <i data-feather="shopping-cart"></i> <%= t('.buy') %>
+              <% end %>  
             </div>
           </div>
         </div>
       </div>
-    <% end %>
-  </div>
-<% else %>
-  <div class="col-md-12 text-center">
-    <h5><%= t '.no_courses_title'  %></h5>
-  </div>
-<% end %>
+    </div>
+  <% end %>
+</div>

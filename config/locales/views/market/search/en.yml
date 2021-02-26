@@ -1,0 +1,8 @@
+en:
+  market:
+    search:
+      search_result:
+        no_content_found: Unable to find semething for request `%{request}`
+        search_result: Search result for request `%{request}`
+        tutors: Tutors
+        courses: Courses

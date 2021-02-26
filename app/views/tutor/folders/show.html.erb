@@ -23,15 +23,17 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="d-flex align-items-baseline">
-    <div class="search-form mg-t-10 mg-t-sm-0 mg-r-10" data-target="search" >
+  <div class="d-flex align-items-baseline justify-content-between mg-t-10 mg-t-sm-0">
+    <div class="search-form" data-target="search" >
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <div id="fileUploaderBtn" class="d-inline-block"></div>
-    <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-primary", data: { modal: true } do %>
-      <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
-    <% end %>
+    <div class="d-flex align-items-baseline">
+      <div id="fileUploaderBtn" class="d-inline-block"></div>
+      <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-primary", data: { modal: true } do %>
+        <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
+      <% end %>
+    </div>  
   </div>
 <% end %>
 

@@ -53,6 +53,10 @@ module ApplicationHelper
     "<div class='spinner-border spinner-border-sm' role='status'/>".html_safe
   end
   
+  def inside_market_module?
+    params[:controller].start_with?('market/')
+  end
+  
   def inside_tutor_module?
     params[:controller].start_with?('tutor/')
   end

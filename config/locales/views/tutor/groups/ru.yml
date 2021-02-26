@@ -1,0 +1,17 @@
+ru:
+  tutor:
+    groups:
+      index:
+        groups: Группы
+        new_group: Новая группа
+        no_groups: У вас еще нет групп. Добавьте первую.
+      list:
+        no_groups_with_name: Группы с именем `%{name}` не найдены
+      show:
+        groups: Группы
+      members:
+        index:
+          groups: Группы
+      files:
+        index:
+          groups: Группы        

@@ -1,0 +1,38 @@
+<div class="row">
+  <div class="col-12">
+    <% if courses.any? || tutors.any? %>
+      <div class="row">
+        <div class="col-12 text-center mg-b-20 tx-18">
+           <%= t('.search_result', request: search) %>
+        </div>
+      </div>
+      
+      <% if courses.any? %>
+        <div class="row">
+          <div class="col-12">
+            <div class="text-center tx-18">
+              <%= t('.courses') %>
+            </div>
+            <hr/>
+            <%= render 'market/courses/list', courses: courses, search: true %>
+          </div>
+        </div>
+      <% end %>
+    
+      <% if tutors.any? %>
+        <div class="row">
+          <div class="col-12">
+            <div class="text-center tx-18">
+              <%= t('.tutors') %>
+            </div>
+            <hr/>
+            <%= render 'market/tutors/list', tutors: tutors, search: true %>
+          </div>
+        </div>
+      <% end %>
+      
+    <% else %>
+      <%= render 'shared/components/no_records_message', message: t('.no_content_found', request: search) %>
+    <% end %>  
+  </div>
+</div>

@@ -1,0 +1,8 @@
+ru:
+  market:
+    search:
+      search_result:
+        no_content_found: По запросу `%{request}` ничего не найдено
+        search_result: Результаты поиска для запроса `%{request}`
+        tutors: Тренеры
+        courses: Курсы

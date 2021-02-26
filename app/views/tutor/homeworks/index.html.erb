@@ -1,7 +1,7 @@
 <%= content_for :page_title, @group.name %>
 
 <%= content_for :page_actions do %>
-  <%= link_to new_tutor_homework_group_homework_path(@group), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+  <%= link_to new_tutor_homework_group_homework_path(@group), class: "btn btn-sm btn-white mg-t-5 mg-t-sm-0" do %>
     <i data-feather="plus"></i> <%= t('homework.new_homework_title') %>
   <% end %> 
 <% end %>

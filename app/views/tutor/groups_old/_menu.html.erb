@@ -1,9 +1,0 @@
-<%= active_link_to tutor_group_path(group), class: "nav-link", active: [['tutor/groups'], ['show', 'index']] do %>
-  <%= t("group.main_settings") %>
-<% end %>
-<%= active_link_to tutor_group_members_path(group), class: "nav-link" do %>
-  <%= t("group_member.members") %>
-<% end %>
-<%= active_link_to tutor_group_files_path(group), class: "nav-link" do %>
-  <%= t("group_content.files") %>
-<% end %>

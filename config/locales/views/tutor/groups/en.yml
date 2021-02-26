@@ -1,0 +1,17 @@
+en:
+  tutor:
+    groups:
+      index:
+        groups: Groups
+        new_group: New group
+        no_groups: There are no groups yet
+      list:
+        no_groups_with_name: Unable to find groups with name `%{name}`
+      show:
+        groups: Groups
+      members:
+        index:
+          groups: Groups
+      files:
+        index:
+          groups: Groups     
