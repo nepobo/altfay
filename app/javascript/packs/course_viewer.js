@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ReactDOM.render(
     <Router>
       <Route 
-        path="/:locale/pupil/courses/:courseSlug/lecture/:lectureId"
+        path="/:locale/pupil/courses/:courseSlug/lecture/:lectionId"
         render={(props) => <CourseViewer {...props} course={course} />} 
       />
     </Router>,

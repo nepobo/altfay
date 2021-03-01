@@ -9,6 +9,10 @@ json.image_url course.image_url
 
 json.sections course.sections.ordered do |section|
   json.partial! 'api/v1/courses/sections/section', section: section
+end
+
+json.lections course.lections.ordered do |lection|
+  json.partial! 'api/v1/courses/lections/lection', lection: lection
 end 
 
 json.price course.price

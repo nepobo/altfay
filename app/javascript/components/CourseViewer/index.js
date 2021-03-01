@@ -1,13 +1,19 @@
 import React from 'react'
-import ReactPlayer from 'react-player'
+import ReactPlayer from 'react-player/lazy'
+import CourseTopMenuPopover from './CourseTopMenuPopover'
+import CourseSection from './CourseSection'
 
 class CourseViewer extends React.Component {
   
   constructor(props) {
     super(props)
+    const lectionId = this.props.match.params.lectionId,
+          lection = this.props.course.lections.find(lection => lection.id == lectionId)
     
     this.state = {
-      course: props.course
+      course: props.course,
+      lection: lection,
+      fullWidth: false
     }
   }
   
@@ -15,43 +21,53 @@ class CourseViewer extends React.Component {
     this.setState({ course: updatedCourse })
   }
   
+  toggleScreenWidth(event) {
+    event.preventDefault()
+    this.setState({ fullWidth: !this.state.fullWidth })
+  }
+  
   render() {   
-    const { course } = this.state,
-          { locale } = this.props.match.params
+    const { course, lection, fullWidth } = this.state,
+          { locale } = this.props.match.params,
+          lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-md-3 col-sm-4 col-12 lections-section',
+          courseContentClass = fullWidth ? 'col-12 course-content' : 'col-md-9 col-sm-8 col-12 course-content' 
     
-    console.log(this.props)
+    console.log(this.props, lection)
     
     return (
       <div className="row">
-        <div className="col-md-3 col-sm-4 col-12 card">
-          <div className="card-header">
-            Table of content
+        <div className={lectionsSectionClass}>
+          <div className="lections-section-header">
+            <h3>Table of content</h3>
           </div>
-          <div className="card-body">
+          <div className="lections-section-body">
             { course.sections.map(section => (
-              <div key={'section' + section.id}>
-                <div>
-                  { section.title }
-                </div>
-                <ul>
-                  { section.lections.map(lection => (
-                    <li key={'lection'+lection.id}>
-                      <a href={ Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale}) }>{ lection.title }</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <CourseSection section={section} course={course} locale={locale} key={'section' + section.id} />
             ))}
           </div>
         </div>
-        <div className="col-md-9 col-sm-8 col-12">
-          <div className="card">
-            <div className="card-header">
-              { course.title }
-            </div>
-            <div className="card-body">
-              <ReactPlayer url={"#"} />
-            </div>
+        <div className={courseContentClass}>
+          <div className="course-content-header d-flex justify-content-between align-items-baseline">
+            <a href="#" onClick={this.toggleScreenWidth.bind(this)} className="btn btn-default">
+              { fullWidth
+                ? 
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="css-i6dzq1"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                :
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="css-i6dzq1"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              }  
+            </a>
+            <h4>{ course.title }</h4>
+            <CourseTopMenuPopover course={course} /> 
+          </div>
+          <div className="course-content-body">
+            <ReactPlayer 
+              url={lection.content.url} 
+              className='react-player'
+              width='100%'
+              height='100%'
+              playing={false}
+              controls={true}
+            />
           </div>
         </div>
       </div>
