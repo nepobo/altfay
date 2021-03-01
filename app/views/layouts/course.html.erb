@@ -3,11 +3,10 @@
   <head>
     <%= render "shared/head" %>
     <%= stylesheet_link_tag 'application', media: 'all'  %>
-    <%= stylesheet_link_tag 'dashforge/dashforge.filemgr', media: 'all'  %>
-    <%= yield :stylesheets %>
-    <%= javascript_include_tag Ckeditor.cdn_url %>
+    <%= stylesheet_packs_with_chunks_tag 'course_viewer' %>
+    <!-- <script src="https://vjs.zencdn.net/7.6.5/video.js"></script> -->
     <%= javascript_include_tag 'application' %>
-    <%= javascript_packs_with_chunks_tag 'notifications' %>
+    <%= javascript_packs_with_chunks_tag 'course_viewer' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
@@ -19,47 +18,15 @@
   <body class="app-filemgr <%= yield :body_class %>" 
         data-controller="<%= params[:controller] %>" 
         data-action="<%= params[:action] %>"
-        data-sidebar="<%= params[:sidebar] %>"
         data-locale="<%= I18n.locale %>" 
-        data-relative-root="<%= Rails.configuration.relative_url_root || "/" %>"
   >
 
-    <%= render "shared/header", layout: 'general' %>
-    
-    <%= render 'shared/flash_messages' unless flash.empty? %>
-
-    <div class="filemgr-wrapper">
-      
-      <div class="filemgr-sidebar">
-        <div class="filemgr-sidebar-body">
-          <div class="tab-content">
-            <div id="tabContact" class="tab-pane fade active show">
-              <div class="pd-y-20 pd-x-10" id="leftSidebar">
-                <%= yield :left_sidebar %>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="filemgr-content">
-
-        <div class="filemgr-content-body <%= yield :content_body_class %>">
-          <div id="contentBody" class="pd-20 pd-lg-25 pd-xl-30">
-            <%= yield :content_body %>
-          </div>
-        </div>
-
-      </div>
+    <div class="course-wrapper">
+      <%= yield %>     
     </div>
     
     <div id="modal-holder"></div>
     
     <%= render "shared/modals/become_tutor_modal" if current_user %>
-    <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
-      <%= render "shared/modals/update_time_zone_modal" %>
-    <% end %>
-    <%= yield :modals %>
-    <%= yield :footer_javascripts %>
   </body>
 </html>
