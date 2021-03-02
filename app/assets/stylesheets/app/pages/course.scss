@@ -45,6 +45,47 @@
       background: #f8fbff;
       padding: 15px;
     }
+    .course-section {
+      box-shadow: none;
+      .card-header {
+        color: rgba(0,0,0,.54);
+        .section-title {
+          font-size: 15px;
+          font-weight: 600;
+          color: rgba(0,0,0,.54);
+        }
+      }
+      .card-body {
+        padding: 0;
+      }
+      ul {
+        list-style: none;
+        padding-left: 0px;
+        margin-left: 0px;
+        li {
+          font-weight: 500;
+          &.active {
+            background: #e5f0ff;
+            i {
+              color: #62d76b;
+            }
+          }
+          padding: 15px 20px;
+          i {
+            font-size: 18px;
+          }
+          a {
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            color: #afafaf;
+            max-width: 100%;
+          }
+        }
+        li:nth-child(2n) {
+          background: #f8fbff;
+        }
+      }
+    }
   }
   
   .course-content {

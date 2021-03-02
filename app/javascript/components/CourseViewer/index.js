@@ -42,7 +42,14 @@ class CourseViewer extends React.Component {
           </div>
           <div className="lections-section-body">
             { course.sections.map(section => (
-              <CourseSection section={section} course={course} locale={locale} key={'section' + section.id} />
+              <CourseSection 
+                section={section} 
+                course={course} 
+                locale={locale} 
+                currentLection={lection}
+                isOpened={section.lections.find(l => l.id == lection.id)}
+                key={'section' + section.id} 
+              />
             ))}
           </div>
         </div>
