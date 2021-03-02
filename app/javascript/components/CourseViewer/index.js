@@ -2,6 +2,7 @@ import React from 'react'
 import ReactPlayer from 'react-player/lazy'
 import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
+import CourseTabs from './CourseTabs'
 
 class CourseViewer extends React.Component {
   
@@ -29,7 +30,7 @@ class CourseViewer extends React.Component {
   render() {   
     const { course, lection, fullWidth } = this.state,
           { locale } = this.props.match.params,
-          lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-md-3 col-sm-4 col-12 lections-section',
+          lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-md-3 col-sm-4 d-none d-sm-block lections-section',
           courseContentClass = fullWidth ? 'col-12 course-content' : 'col-md-9 col-sm-8 col-12 course-content' 
     
     console.log(this.props, lection)
@@ -55,7 +56,7 @@ class CourseViewer extends React.Component {
         </div>
         <div className={courseContentClass}>
           <div className="course-content-header d-flex justify-content-between align-items-baseline">
-            <a href="#" onClick={this.toggleScreenWidth.bind(this)} className="btn btn-default">
+            <a href="#" onClick={this.toggleScreenWidth.bind(this)} className="btn btn-default d-none d-sm-block">
               { fullWidth
                 ? 
                 <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="css-i6dzq1"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -63,7 +64,7 @@ class CourseViewer extends React.Component {
                 <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="css-i6dzq1"><polyline points="15 18 9 12 15 6"></polyline></svg>
               }  
             </a>
-            <h4>{ course.title }</h4>
+            <h4 className="ml-3 ml-sm-0">{ course.title }</h4>
             <CourseTopMenuPopover course={course} /> 
           </div>
           <div className="course-content-body">
@@ -75,6 +76,19 @@ class CourseViewer extends React.Component {
               playing={false}
               controls={true}
             />
+          </div>
+          <div className="course-content-footer">
+            <div className="row">
+              <div className="col-12 course-tabs">
+                { course &&
+                  <CourseTabs 
+                    course={course} 
+                    locale={locale}
+                    currentLection={lection}
+                  />
+                }
+              </div>
+            </div>
           </div>
         </div>
       </div>

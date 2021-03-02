@@ -48,11 +48,9 @@
     .course-section {
       box-shadow: none;
       .card-header {
-        color: rgba(0,0,0,.54);
         .section-title {
           font-size: 15px;
           font-weight: 600;
-          color: rgba(0,0,0,.54);
         }
       }
       .card-body {
@@ -63,7 +61,6 @@
         padding-left: 0px;
         margin-left: 0px;
         li {
-          font-weight: 500;
           &.active {
             background: #e5f0ff;
             i {
@@ -77,7 +74,8 @@
           a {
             white-space: nowrap;
             text-overflow: ellipsis;
-            color: #afafaf;
+            //color: #afafaf;
+            color: #001737;
             max-width: 100%;
           }
         }
@@ -106,6 +104,14 @@
     }
     .course-content-body {
       padding: 20px 15px;
+    }
+    .course-content-footer {
+      background: #fff;
+      margin-left: -15px;
+      .course-tabs {
+        padding: 20px 30px;
+      }
+      border-left: 1px solid rgb(205, 212, 224);
     }
   }
 }

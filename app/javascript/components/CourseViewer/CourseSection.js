@@ -21,12 +21,12 @@ const CourseSection = (props) => {
           <ul>
             { section.lections.map(lection => (
               <li key={'lection'+lection.id} className={currentLection.id == lection.id ? 'active' : ''}>
-                <a href={ Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale}) } class="d-flex align-items-center">
+                <a href={ Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale}) } className="d-flex align-items-center">
                   { currentLection.id == lection.id
                     ?
-                    <i class="far fa-pause-circle"></i>
+                    <i className="far fa-pause-circle"></i>
                     :
-                    <i class="fas fa-play-circle"></i>
+                    <i className="fas fa-play-circle"></i>
                   }
                   <span className="mg-l-5">{ lection.title }</span>
                 </a>
