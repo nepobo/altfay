@@ -5,7 +5,7 @@ json.content do
   json.is_video lection.content&.video?
   json.name lection.content&.name
   json.url lection.content&.url
-  json.type lection.content&.file_type_short
+  json.file_type lection.content&.file_type
   if lection.content&.video?
     json.dash_url lection.content&.content.dash_manifest_url
     json.hls_url lection.content&.content.hls_manifest_url

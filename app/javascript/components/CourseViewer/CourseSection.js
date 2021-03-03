@@ -6,8 +6,8 @@ const lectionIcon = (lection, currentLection) => {
     return (<i className="far fa-pause-circle"></i>)
   } else if (lection.content.is_video) {
     return (<i className="fas fa-play-circle"></i>)
-  } else if (lection.content.type == 'pdf') {
-    return (<i class="fas fa-file-pdf"></i>)
+  } else if (lection.content.file_type == 'application/pdf') {
+    return (<i className="fas fa-file-pdf"></i>)
   } else {
     return (<i className="fas fa-file"></i>)
   }

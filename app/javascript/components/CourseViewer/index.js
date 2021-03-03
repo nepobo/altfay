@@ -35,8 +35,10 @@ class CourseViewer extends React.Component {
       return (<ContentEmpty />) 
     } else if (lection.content.is_video) {
       return (<ContentVideo lection={lection} />)
-    } else if (lection.content.type == 'pdf') {
+    } else if (lection.content.file_type == 'application/pdf') {
       return (<ContentPdf lection={lection} />)
+    } else if (lection.content.file_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || lection.content.file_type == "application/msword")  {
+      return (<iframe src={`https://docs.google.com/gview?url=${lection.content.url}&embedded=true`} frameBorder="0" width="100%" height="500px"></iframe>)
     } else {
       return (<div>Unable to render this type</div>)
     }
