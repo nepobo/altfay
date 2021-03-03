@@ -3,6 +3,7 @@ import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
 import CourseTabs from './CourseTabs'
 import ContentVideo  from './ContentVideo'
+import ContentPdf  from './ContentPdf'
 import ContentEmpty  from './ContentEmpty'
 
 class CourseViewer extends React.Component {
@@ -26,6 +27,19 @@ class CourseViewer extends React.Component {
   toggleScreenWidth(event) {
     event.preventDefault()
     this.setState({ fullWidth: !this.state.fullWidth })
+  }
+  
+  renderLectionContent() {
+    const lection = this.state.lection
+    if (!lection.content.id) {
+      return (<ContentEmpty />) 
+    } else if (lection.content.is_video) {
+      return (<ContentVideo lection={lection} />)
+    } else if (lection.content.type == 'pdf') {
+      return (<ContentPdf lection={lection} />)
+    } else {
+      return (<div>Unable to render this type</div>)
+    }
   }
   
   render() {   
@@ -69,8 +83,7 @@ class CourseViewer extends React.Component {
             <CourseTopMenuPopover course={course} /> 
           </div>
           <div className="course-content-body">
-            { !lection.content.id && <ContentEmpty /> }
-            { lection.content.is_video && <ContentVideo lection={lection} /> }
+            { this.renderLectionContent() }
           </div>
           <div className="course-content-footer">
             <div className="row">

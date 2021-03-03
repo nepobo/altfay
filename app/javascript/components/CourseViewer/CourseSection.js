@@ -1,10 +1,22 @@
 import React, { useState } from 'react'
 import { Card } from 'react-bootstrap'
 
+const lectionIcon = (lection, currentLection) => {
+  if (currentLection.id == lection.id) {
+    return (<i className="far fa-pause-circle"></i>)
+  } else if (lection.content.is_video) {
+    return (<i className="fas fa-play-circle"></i>)
+  } else if (lection.content.type == 'pdf') {
+    return (<i class="fas fa-file-pdf"></i>)
+  } else {
+    return (<i className="fas fa-file"></i>)
+  }
+}
+
 const CourseSection = (props) => {
   const [open, setOpen] = useState(props.isOpened)
   const { section, course, locale, currentLection } = props
-
+  
   return (
     <Card className="course-section">
       <Card.Header className="d-flex justify-content-between" style={{cursor: 'pointer'}} onClick={() => setOpen(!open)}>
@@ -22,12 +34,7 @@ const CourseSection = (props) => {
             { section.lections.map(lection => (
               <li key={'lection'+lection.id} className={currentLection.id == lection.id ? 'active' : ''}>
                 <a href={ Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale}) } className="d-flex align-items-center">
-                  { currentLection.id == lection.id
-                    ?
-                    <i className="far fa-pause-circle"></i>
-                    :
-                    <i className="fas fa-play-circle"></i>
-                  }
+                  { lectionIcon(lection, currentLection) }
                   <span className="mg-l-5">{ lection.title }</span>
                 </a>
               </li>

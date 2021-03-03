@@ -9,6 +9,7 @@
     <%= javascript_packs_with_chunks_tag 'notifications' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
+      window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
       window.base_url = "<%= app_config.base_url %>"
     <% end %>
     <%= yield :javascripts %>

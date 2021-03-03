@@ -87,6 +87,13 @@ class User::File < ApplicationRecord
   
   def image?
     document? && content.image?
+  end
+  
+  def file_type_short
+    return '' unless file_type
+    matched_data = file_type.match(/\/[a-z]{1,5}$/)
+    return '' unless matched_data
+    matched_data[0].gsub('/', '')
   end  
   
   def copy_to(f_ids)

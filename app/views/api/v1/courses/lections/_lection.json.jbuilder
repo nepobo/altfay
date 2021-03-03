@@ -5,9 +5,12 @@ json.content do
   json.is_video lection.content&.video?
   json.name lection.content&.name
   json.url lection.content&.url
-  json.dash_url lection.content&.content&.dash_manifest_url
-  json.hls_url lection.content&.content&.hls_manifest_url
-  json.image_url lection.content&.image_url
+  json.type lection.content&.file_type_short
+  if lection.content&.video?
+    json.dash_url lection.content&.content.dash_manifest_url
+    json.hls_url lection.content&.content.hls_manifest_url
+    json.image_url lection.content.image_url
+  end  
 end
 
 json.resources lection.resources do |resource| 
