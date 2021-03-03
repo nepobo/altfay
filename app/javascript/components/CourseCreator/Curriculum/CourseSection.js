@@ -117,7 +117,7 @@ class CourseSection extends React.Component {
           </div>
           
           <div className="ml-auto">
-            { open &&
+            { (section.lections.length == 0 || open) &&
               <CourseLectionForm
                 sectionId={section.id}
                 courseId={courseId}

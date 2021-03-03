@@ -1,8 +1,9 @@
 import React from 'react'
-import ReactPlayer from 'react-player/lazy'
 import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
 import CourseTabs from './CourseTabs'
+import ContentVideo  from './ContentVideo'
+import ContentEmpty  from './ContentEmpty'
 
 class CourseViewer extends React.Component {
   
@@ -68,14 +69,8 @@ class CourseViewer extends React.Component {
             <CourseTopMenuPopover course={course} /> 
           </div>
           <div className="course-content-body">
-            <ReactPlayer 
-              url={lection.content.url} 
-              className='react-player'
-              width='100%'
-              height='100%'
-              playing={false}
-              controls={true}
-            />
+            { !lection.content.id && <ContentEmpty /> }
+            { lection.content.is_video && <ContentVideo lection={lection} /> }
           </div>
           <div className="course-content-footer">
             <div className="row">

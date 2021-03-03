@@ -2,6 +2,7 @@ json.extract! lection, :id, :title, :description
 
 json.content do 
   json.id lection.content&.id
+  json.is_video lection.content&.video?
   json.name lection.content&.name
   json.url lection.content&.url
   json.dash_url lection.content&.content&.dash_manifest_url
