@@ -33,6 +33,6 @@ module RecordingsHelper
   
   def recording_url(url)
     return url unless url.include?("online.altfay.com")
-    url.gsub("online.altfay.com", "conference.altfay.com")
+    url.gsub("online.altfay.com", "meeting.altfay.com")
   end  
 end
