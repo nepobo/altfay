@@ -199,7 +199,8 @@
   .card-file .card-footer {
     font-size: 11px;
     color: #c0ccda;
-    padding: 10px 0 0;
+    /*padding: 10px 0 0;*/
+    padding: 3px 0 0;
     border-top-width: 0;
     background-color: transparent; }
   .card-file h6 {

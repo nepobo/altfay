@@ -34,4 +34,20 @@
   }
 </script>
 
+<% if Rails.env.production? %>
+  <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+  <script>
+    window.OneSignal = window.OneSignal || [];
+    OneSignal.push(function() {
+      OneSignal.init({
+        appId: "a43674dd-3d49-4d64-9d67-25c89f38dc23",
+        notifyButton: {
+          //enable: true,
+          enable: false,
+        },
+      });
+    });
+  </script>
+<% end %>
+
 <%= render "/shared/yandex_metrics" %>

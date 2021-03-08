@@ -835,6 +835,7 @@ ru:
   files: Файлы
   employee:
     employee: Сотрудник
+    all: Все сотрудники
     employee_information: Информация о сотруднике
     there_are_no_employees: В компании ещё нет сотрудников
   role:

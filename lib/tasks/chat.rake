@@ -12,6 +12,7 @@ namespace :chat do
       next if unread_messages_size.zero?
       UserMailer.unread_chat_messages_email(user, unread_messages_size)
                 .deliver_now
+      sleep 10          
     end           
   end
 end

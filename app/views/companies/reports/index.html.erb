@@ -5,9 +5,9 @@
         <%= form_tag company_reports_path(@company), method: :post do %>
           <div class="form-group">
             <%= label_tag :tutor_id, class: "form-label" do %>
-              <%= t("school.teacher") %>
+              <%= @company.school? ? t('school.teacher') : t('employee.employee') %>
             <% end %>
-            <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), class: "form-control custom-select multiselect", "data-live-search": "true" %>
+            <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: (@company.school? ? t('school.all_teachers') : t('employee.all')), class: "form-control custom-select multiselect", "data-live-search": "true" %>
           </div>
           <div class="form-group">
             <%= label_tag :date_from, class: "form-label d-block" do %>

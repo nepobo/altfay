@@ -834,6 +834,7 @@ en:
   files: Files
   employee:
     employee: Employee
+    all: All employees
     employee_information: Employee information
     there_are_no_employees: There are no employees in company
   role:

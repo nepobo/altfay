@@ -6,13 +6,15 @@
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
       <li class="breadcrumb-item"><%= link_to t("school.report"), company_reports_path(@company) %></li>
-      <li class="breadcrumb-item active" aria-current="page"><%= @tutor.full_name %></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        <%= @tutor.present? ? @tutor.full_name : ( @company.school? ? t('school.all_teachers') : t('employee.all') ) %>
+      </li>
     </ol>
   </nav>
 <% end %>
 
 <% content_for :page_actions do %>
-  <%= link_to export_company_reports_path(@company, date_from: @date_from, date_to: @date_to, tutor_id: @tutor.id, format: :xlsx), method: :post, class: "btn btn-white btn-xs btn-block mt-2" do %>
+  <%= link_to export_company_reports_path(@company, date_from: @date_from, date_to: @date_to, tutor_id: @tutor&.id, format: :xlsx), method: :post, class: "btn btn-white btn-xs btn-block mt-2" do %>
     <i data-feather="download"></i> <%= t("export_to_excel") %>
   <% end %>  
 <% end %>
@@ -24,8 +26,9 @@
         <table class="table">
           <thead>
             <tr>
-              <th scope="col"><%= t('school.lesson_date') %></th>
-              <th scope="col"><%= t('school.lesson') %></th>
+              <th scope="col"><%= t('_date') %></th>
+              <th><%= @company.school? ? t('school.teacher') : t('employee.employee') %></th>
+              <th scope="col"><%= @company.school? ? t('school.lesson') : t('meeting.name') %></th>
               <th scope="col"><%= t('meeting.participants') %></th>
             </tr>
           </thead>
@@ -33,6 +36,7 @@
             <% @meetings.each do |meeting| %>
               <tr>
                 <th scope="row"><%= l(meeting.last_session, format: :long) %></th>
+                <th><%= meeting.owner&.full_name %></th>
                 <td><%= meeting.name %></td>
                 <td>
                   <% if meeting.access_for_groups? %>
