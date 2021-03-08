@@ -71,7 +71,6 @@ class FileUploader extends React.Component {
   }
 
   handleOpen () {
-    //toastr.warning("В связи с работами на сервере, загрузка файлов временно не доступна. Приносим извинения за временные неудобства.")
     //console.log(this.state.usedSpace, this.state.storageLimit)
     if (this.state.usedSpace < this.state.storageLimit) {
       this.setState({ modalOpen: true })  

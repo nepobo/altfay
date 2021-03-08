@@ -30,9 +30,7 @@
   <div class="d-flex align-items-center justify-content-between mg-b-25">
     <h4 class="mg-b-15 mg-lg-b-25"><%= t("file.all_files") %></h4>
     <div class="d-flex">
-      <% if current_user.admin? %>
-        <div id="fileUploaderBtn"></div>
-      <% end %>
+      <div id="fileUploaderBtn"></div
       <%= link_to new_dashboard_folder_path, class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
         <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
       <% end %>
