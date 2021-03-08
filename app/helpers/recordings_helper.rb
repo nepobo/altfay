@@ -32,7 +32,12 @@ module RecordingsHelper
   end
   
   def recording_url(url)
-    return url unless url.include?("online.altfay.com")
-    url.gsub("online.altfay.com", "meeting.altfay.com")
+    if url.include?('online.altfay.com')
+      url.gsub('online.altfay.com', 'meeting.altfay.com')
+    elsif url.include?('conference.altfay.com')
+      url.gsub('conference.altfay.com', 'meeting.altfay.com')
+    else
+      url    
+    end
   end  
 end
