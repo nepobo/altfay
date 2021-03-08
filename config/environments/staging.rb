@@ -132,6 +132,7 @@ Rails.application.configure do
   
   config.host = "altfay.online"
   config.base_url = "https://altfay.online"
-  config.media_server_url = "https://mediabeta.altfay.com/"
-  config.media_server_upload_endpoint = "https://mediabeta.altfay.com/files/"
+  config.media_server_url = "https://storage.altfay.com/"
+  config.video_stream_url = "https://video.altfay.com/"
+  config.media_server_upload_endpoint = "https://storage.altfay.com/files/"
 end
