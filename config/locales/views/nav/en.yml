@@ -17,6 +17,7 @@ en:
     become_tutor: Become a trainer
     login: Login
     meetings: Meetings
+    recordings: Recordings
     calendar: Calendar
     my_learning: My learning
     users: Users
@@ -29,7 +30,6 @@ en:
       homeworks: Homeworks
       files: Files
       calendar: Calendar
-      recordings: Recordings
       courses: Courses
       content: Learning Content
     tutor:
@@ -41,7 +41,6 @@ en:
       homeworks: Homeworks
       files: Files  
       courses: Courses
-      recordings: Recordings
       used_space: "%{used} used of %{limit}"
       storage_status: Storage Status
       content: Content

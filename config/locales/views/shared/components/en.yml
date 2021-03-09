@@ -1,0 +1,9 @@
+en:
+  shared:
+    components:
+      recording_row:
+        recorded_on: Recorded on %{date}
+        visibility:
+          title: Visibility
+          public: Public
+          unlisted: Visible only for participants

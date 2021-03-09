@@ -29,44 +29,7 @@ $(document).ready(function() {
         $('[data-toggle="popover"]').popover('hide');
     }
   });
-  
-  /*
-  var hideSidebar = function() {
-    if(window.matchMedia('(max-width: 991px)').matches) {
-      $('body').addClass('contact-content-show');
-      $('body').removeClass('contact-content-visible');
-      $('#contactContentHide').removeClass('d-none');
-      $('#mainMenuOpen').addClass('d-none');
-    }
-  };
-  
-  if (controller == "tutor/groups" && action == "show" || 
-      controller == "tutor/groups/members" && action == "index" || 
-      controller == "tutor/groups/files" && action == "index" ||
-      controller == "meetings" && action == "show" ||
-      controller == "tutor/recordings" && action == "index" ||
-      controller == "pupil/recordings" && action == "index" ||
-      controller == "users" && action == "edit" || 
-      controller == "users/personal_pages" && action == "edit" && !showSidebar ||
-      controller == "tutor/files" && action == "index" && !showSidebar || 
-      controller == "tutor/folders" && action == "show" && !showSidebar ||
-      controller == "tutor/courses" && action == "index" && !showSidebar || 
-      controller == "tutor/courses" && action == "show" && !showSidebar ||
-      controller == "pupil/shared_files" && action == "index" && !showSidebar || 
-      controller == "pupil/shared_files" && action == "tutor_files" && !showSidebar ||
-      controller == "pupil/shared_folders" && action == "show" && !showSidebar ||
-      controller == "meetings" && action == "join" || 
-      controller == "meetings" && action == "index" && !showSidebar ||
-      controller == "companies/groups" && action == "show" || 
-      controller == "companies/groups/members" || 
-      controller == "companies/groups/subjects" ||
-      controller == "instructions" && action == "show" || 
-      controller == "companies/contacts" && action == "show" ||
-      controller == "companies/groups/meetings" && action == "index") {
-    //hideSidebar();
-  };
-  */
-  
+    
   if (controller == "users/conversations" && action == "show" && !showSidebar) {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('chat-content-show');

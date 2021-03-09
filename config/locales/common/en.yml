@@ -66,6 +66,8 @@ en:
   share: Share
   copy_of: Copy of
   time_zone: Time zone
+  minutes: min
+  hours: h
   course_status:
     internal: Internal
     draft: Draft

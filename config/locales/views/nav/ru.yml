@@ -17,6 +17,7 @@ ru:
     become_tutor: Стать тренером
     login: Войти
     meetings: Конференции
+    recordings: Записи конференций
     calendar: Календарь
     my_learning: Мое обучение
     users: Пользователи
@@ -29,7 +30,6 @@ ru:
       homeworks: Домашние задания
       files: Со мной поделились
       calendar: Календарь
-      recordings: Записи конференций
       courses: Курсы
       content: Материалы для обучения
     tutor:
@@ -40,7 +40,6 @@ ru:
       files: Библиотека файлов
       calendar: Календарь
       courses: Курсы
-      recordings: Записи конференций
       used_space: "%{used} использовано из %{limit}"
       storage_status: Доступное место 
       content: Материалы

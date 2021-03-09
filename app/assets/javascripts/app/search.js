@@ -3,8 +3,7 @@ $(document).ready(function() {
   var action = $("body").data('action');
 
   if ( controller == "meetings" && action == "show" || 
-       controller == "tutor/recordings" ||
-       controller == "pupil/recordings" ){
+       controller == "recordings" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){

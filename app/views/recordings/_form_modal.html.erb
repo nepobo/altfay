@@ -13,25 +13,25 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <%= form_tag tutor_recording_path(recording[:recordID], meetingID: recording[:meetingID]), method: :put  do |f| %>
+      <%= form_tag recording_path(recording[:recordID], meetingID: recording[:meetingID]), method: :put  do |f| %>
         <div class="modal-body">
           <div class="row">
             <div class="col-md-12">
-              <%= label_tag :name, t("recording.table.name"), class: "form-label" %>
+              <%= label_tag :name, t(".name"), class: "form-label" %>
               <%= text_field_tag :name, recording_name, class: "form-control" %>
             </div>
           </div>
           <br/>
           <div class="row"> 
             <div class="col-md-12">
-              <%= label_tag :state, t("recording.visibility.title"), class: "form-label" %>
+              <%= label_tag :state, t(".visibility.title"), class: "form-label" %>
               <div class="custom-control custom-switch">
                 <%= radio_button_tag :state, "public", recording[:metadata][:"gl-listed"] == "true", class: "custom-control-input", id: "recordingStatePublic#{recording[:recordID]}" %>
-                <%= label_tag :state, t("recording.visibility.public"), class: "custom-control-label", for: "recordingStatePublic#{recording[:recordID]}" %>
+                <%= label_tag :state, t(".visibility.public"), class: "custom-control-label", for: "recordingStatePublic#{recording[:recordID]}" %>
               </div>
               <div class="custom-control custom-switch">
                 <%= radio_button_tag :state, "unlisted", recording[:metadata][:"gl-listed"] != "true", class: "custom-control-input", id: "recordingStateUnlisted#{recording[:recordID]}" %>
-                <%= label_tag :state, t("recording.visibility.unlisted"), class: "custom-control-label", for: "recordingStateUnlisted#{recording[:recordID]}" %>
+                <%= label_tag :state, t(".visibility.unlisted"), class: "custom-control-label", for: "recordingStateUnlisted#{recording[:recordID]}" %>
               </div>
             </div>
           </div>

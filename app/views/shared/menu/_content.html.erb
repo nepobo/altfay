@@ -1,4 +1,4 @@
-<div class="row d-sm-none" id="subMenuMobile">
+<div class="row d-none" id="subMenuMobile">
   <div class="col-12">
     <a class="btn btn-link d-flex justify-content-between align-items-baseline" data-toggle="collapse" href="#collapseSubMenu" role="button" aria-expanded="false" aria-controls="collapseSubMenu">
       <div>Menu</div>
@@ -10,19 +10,17 @@
         <%= active_link_to t('nav.tutor.courses'), tutor_courses_path, class: "nav-link" %>
         <%= active_link_to t('nav.tutor.files'), tutor_files_path, class: "nav-link", active: [['tutor/files', 'tutor/folders']] %>
         <%= active_link_to t('nav.tutor.homeworks'), tutor_homework_groups_path, class: "nav-link" if policy(User::Homework).show_menu_link_for_tutor?  %>
-        <%= active_link_to t('nav.tutor.recordings'), tutor_recordings_path, class: "nav-link" %>
       </nav>
     </div>
   </div>
 </div>
 
-<div class="row d-none d-sm-flex">
+<div class="row d-flex">
   <div class="col-12">
     <ul class="nav nav-line nav-line-profile d-flex justify-content-left">
       <%= active_link_to t('nav.tutor.courses'), tutor_courses_path, class: "nav-link" %>
       <%= active_link_to t('nav.tutor.files'), tutor_files_path, class: "nav-link", active: [['tutor/files', 'tutor/folders']] %>
       <%= active_link_to t('nav.tutor.homeworks'), tutor_homework_groups_path, class: "nav-link" if policy(User::Homework).show_menu_link_for_tutor?  %>
-      <%= active_link_to t('nav.tutor.recordings'), tutor_recordings_path, class: "nav-link" %>
     </ul>
   </div>
 </div>

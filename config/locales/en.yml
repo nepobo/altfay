@@ -192,28 +192,6 @@ en:
     google: Google
     microsoft_office365: Office 365
     twitter: Twitter
-  recording:
-    email: Email Recording
-    no_recordings: There are no recordings.
-    no_user_recordings: You currently have no recordings.
-    no_matched_recordings: No %{inject} recordings match your search.
-    recorded_on: Recorded on %{date}
-    minutes: min
-    hours: h
-    successfully_updated: Recording is successfully updated
-    unable_to_update: Unable to update recording 
-    table:
-      name: Name
-      thumbnails: Thumbnails
-      length: Length
-      users: Users
-      visibility: Visibility
-      formats: Formats
-      view: View
-    visibility:
-      title: Visibility
-      public: Public
-      unlisted: Visible only for participants
   rename: Rename
   reset_password:
     subtitle: Reset Password

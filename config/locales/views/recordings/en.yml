@@ -1,0 +1,12 @@
+en:
+  recordings:
+    index:
+      recordings: Recordings
+      no_user_recordings: You currently have no recordings.
+      no_matched_recordings: No recordings match your search.
+    form_modal:
+      name: Name
+      visibility:
+        title: Visibility
+        public: Public
+        unlisted: Visible only for participants  

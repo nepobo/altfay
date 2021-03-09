@@ -15,7 +15,7 @@
           <%= link_to "#", class: "dropdown-item rename", data: { toggle: "modal", target: "#recordingModal#{ recording[:recordID] }" } do %> 
             <i data-feather="edit"></i> <%= t("edit") %>
           <% end %>
-          <%= link_to tutor_recording_path(recording[:recordID], meetingID: recording[:meetingID]), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+          <%= link_to recording_path(recording[:recordID], meetingID: recording[:meetingID]), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
             <i data-feather="trash"></i> <%= t("destroy") %>
           <% end %>
         </div>
@@ -29,21 +29,22 @@
     <div class="card-body">
       <h6><text><%= link_to recording_name, recording_url(playback[:url]), class: "link-02", target: "_blank" %></text></h6>
       <p class="text-truncate recording-date">
-        <%= t("recording.recorded_on", date: recording_date(recording[:startTime])) %>
+        <%= t(".recorded_on", date: recording_date(recording[:startTime])) %>
       </p>
       <% if recording.key?(:isAdmin) %>
         <p class="text-truncate recording-visibility">
-          <%= t("recording.visibility.title") %>: 
+          <%= t(".visibility.title") %>: 
           <% if recording[:metadata][:"gl-listed"] == "true" %> 
-            <%= t("recording.visibility.public") %>
+            <%= t(".visibility.public") %>
           <% else %>
-            <%= t("recording.visibility.unlisted") %>
+            <%= t(".visibility.unlisted") %>
           <% end %> 
         </p>
-      <% end %>
-      <p class="text-truncate recording-visibility">
-        <%= t("tutor.tutor") %>: <%= recording[:tutor_name] %> 
-      </p>
+      <% else %>
+        <p class="text-truncate recording-visibility">
+          <%= t("tutor.tutor") %>: <%= recording[:tutor_name] %> 
+        </p>
+      <% end %>  
     </div>
     <div class="card-footer">
       <%= recording_length(recording[:playbacks]) %>

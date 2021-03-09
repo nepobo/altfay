@@ -193,28 +193,6 @@ ru:
     google: Google
     microsoft_office365: Office 365
     twitter: Twitter
-  recording:
-    email: Отправить ссылку на запись
-    no_recordings: "Доступных записей не найдено."
-    no_user_recordings: Нет доступных записей.
-    no_matched_recordings: "Не удалось найти записей соответствующих запросу."
-    recorded_on: "Записано %{date}"
-    minutes: мин.
-    hours: час.
-    successfully_updated: Запись успешно изменена
-    unable_to_update: Невозможно изменить запись
-    table:
-      name: Наименование
-      thumbnails: Миниатюры
-      length: Продолжительность
-      users: Пользователи
-      visibility: Видимость
-      formats: Форматы
-      view: Смотреть
-    visibility:
-      title: Видимость
-      public: Общедоступно
-      unlisted: Доступно только для участников
   rename: Переименовать
   reset_password:
     subtitle: Сбросить пароль

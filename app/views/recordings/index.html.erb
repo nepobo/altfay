@@ -8,7 +8,7 @@
 <% end %>
 
 <% content_for :sub_menu do %>
-  <%= render 'shared/menu/content' %>
+  <%= render 'shared/menu/meetings' %>
 <% end %>
 
 <div id="recordings" class="mg-t-20">
@@ -16,7 +16,7 @@
     <div class="col-md-12 text-center" >
       <div class="card">
         <div class="card-body tx-16">
-          <%= t("recording.no_matched_recordings") %>
+          <%= t(".no_matched_recordings") %>
         </div>
       </div>
     </div>
@@ -30,7 +30,7 @@
     </div>
     <% content_for :modals do %>
       <% @recordings.each do |recording| %>
-        <%= render "tutor/recordings/form_modal", recording: recording %>
+        <%= render "form_modal", recording: recording %>
       <% end %>  
     <% end %>  
   <% else %>
@@ -38,7 +38,7 @@
       <div class="col-md-12 text-center">
         <div class="card">
           <div class="card-body tx-16">
-            <%= t("recording.no_user_recordings") %>
+            <%= t(".no_user_recordings") %>
           </div>
         </div>
       </div>

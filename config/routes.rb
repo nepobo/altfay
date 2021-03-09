@@ -116,9 +116,7 @@ Rails.application.routes.draw do
       end
       
       resources :shared_folders, only: :show
-      
-      resources :recordings, only: :index
-      
+            
       resources :homeworks, only: [:index, :show] do
         put :change_displaying_status, on: :collection
         scope module: "homeworks" do 
@@ -209,8 +207,6 @@ Rails.application.routes.draw do
           post :share
         end
       end
-      
-      resources :recordings, only: [:index, :update, :destroy]
       
       resources :homework_groups do
         resources :homeworks do
@@ -376,7 +372,9 @@ Rails.application.routes.draw do
         post :register
       end
       get :search, on: :collection
-    end 
+    end
+    
+    resources :recordings, only: [:index, :update, :destroy] 
           
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
         

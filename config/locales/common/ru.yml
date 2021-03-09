@@ -68,6 +68,8 @@ ru:
   close: Закрыть
   share: Поделиться
   copy_of: Копия
+  minutes: мин.
+  hours: час.
   course_status:
     internal: Внутрений
     draft: Черновик

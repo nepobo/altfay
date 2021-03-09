@@ -15,10 +15,6 @@
   <%= active_link_to tutor_homework_groups_path, class: "nav-link" do %>
     <i data-feather="book-open"></i> <span><%= t 'nav.tutor.homeworks' %></span>
   <% end if policy(User::Homework).show_menu_link_for_tutor? %>
-  
-  <%= active_link_to tutor_recordings_path, class: "nav-link" do %>
-    <i data-feather="video"></i> <span><%= t('nav.tutor.recordings') %></span>
-  <% end %>
 </nav>
 
 <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10 mg-t-10"><%= t 'nav.tutor.users' %></label>

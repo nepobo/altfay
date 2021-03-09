@@ -1,0 +1,12 @@
+ru:
+  recordings:
+    index:
+      recordings: Записи
+      no_user_recordings: Нет доступных записей.
+      no_matched_recordings: "Не удалось найти записей соответствующих запросу."
+    form_modal:
+      name: Название
+      visibility:
+        title: Видимость
+        public: Общедоступно
+        unlisted: Доступно только для участников  

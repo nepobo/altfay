@@ -43,15 +43,15 @@
       <div class="col-12">
         <%= f.label t("personal_page.short_description.title"), class: "form-label" %>
         <ul class="nav nav-tabs" id="localeTabs" role="tablist">
-          <% I18n.available_locales.each do |locale| %>
+          <% [:ru, :en].each do |locale| %>
             <li class="nav-item">
-              <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-<%= locale %>" data-toggle="tab" href="#<%= locale %>" role="tab" aria-controls="<%= locale %>" ><%= locale.to_s.upcase %></a>
+              <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-sd-<%= locale %>" data-toggle="tab" href="#sd<%= locale %>" role="tab" aria-controls="sd<%= locale %>" ><%= locale.to_s.upcase %></a>
             </li>
           <% end %>
         </ul>
         <div class="tab-content" id="localeTabsContent">
-          <% I18n.available_locales.each do |locale| %>
-            <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="<%= locale %>" role="tabpanel" aria-labelledby="link-<%= locale %>">
+          <% [:ru, :en].each do |locale| %>
+            <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="sd<%= locale %>" role="tabpanel" aria-labelledby="link-sd-<%= locale %>">
               <br/>
               <%= f.globalize_fields_for locale do |ff| %>
                 <div class="row">  
@@ -72,15 +72,15 @@
       <div class="col-12">
         <%= f.label t("personal_page.description.title"), class: "form-label" %>
         <ul class="nav nav-tabs" id="localeTabs" role="tablist">
-          <% I18n.available_locales.each do |locale| %>
+          <% [:ru, :en].each do |locale| %>
             <li class="nav-item">
-              <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-<%= locale %>" data-toggle="tab" href="#<%= locale %>" role="tab" aria-controls="<%= locale %>" ><%= locale.to_s.upcase %></a>
+              <a class="nav-link <%= locale == I18n.locale ? 'active' : '' %>" id="link-d-<%= locale %>" data-toggle="tab" href="#d<%= locale %>" role="tab" aria-controls="d<%= locale %>" ><%= locale.to_s.upcase %></a>
             </li>
           <% end %>
         </ul>
         <div class="tab-content" id="localeTabsContent">
-          <% I18n.available_locales.each do |locale| %>
-            <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="<%= locale %>" role="tabpanel" aria-labelledby="link-<%= locale %>">
+          <% [:ru, :en].each do |locale| %>
+            <div class="tab-pane fade <%= locale == I18n.locale ? 'show active' : '' %>" id="d<%= locale %>" role="tabpanel" aria-labelledby="link-d-<%= locale %>">
               <br/>
               <%= f.globalize_fields_for locale do |ff| %>
                 <div class="row">  

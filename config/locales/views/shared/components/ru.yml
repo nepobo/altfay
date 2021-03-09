@@ -1,0 +1,9 @@
+ru:
+  shared:
+    components:
+      recording_row:
+        recorded_on: "Записано %{date}"
+        visibility:
+          title: Видимость
+          public: Общедоступно
+          unlisted: Доступно только для участников
