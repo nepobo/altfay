@@ -27,7 +27,8 @@ class CourseLection extends React.Component {
     this.setState({ open: true })
   }
   
-  handleChevronClick = () => {
+  handleChevronClick = (event) => {
+    event.preventDefault()
     this.setState({ open: !this.state.open })
   }
   
