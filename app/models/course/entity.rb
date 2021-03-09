@@ -43,6 +43,7 @@ module Course
     
     def image_url
       return dev_image_url if Rails.env.development?
+      return staging_image_url if Rails.env.staging?
       [app_config.media_server_url, 
        "course_images/", 
        "#{self.user_id}/",
@@ -50,10 +51,20 @@ module Course
        ".png?t=#{self.updated_at.to_i}"].join
     end
     
+    private
+    
     def dev_image_url
       [app_config.media_server_url, 
        "course_images/", 
        self.id].join
+    end
+    
+    def staging_image_url
+      ['https://storagebeta.altfay.com/', 
+       'course_images/', 
+       "#{self.user_id}/",
+       self.id,
+       ".png?t=#{self.updated_at.to_i}"].join
     end 
   end  
 end    

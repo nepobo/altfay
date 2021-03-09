@@ -6,7 +6,10 @@ class Media::CreateCourseImage
   end  
   
   def perform
-    url = "#{app_config.media_server_url}/api/v1/course_images.json"
+    server_url = Rails.env.staging? ? 
+                'https://storagebeta.altfay.com/' : 
+                app_config.media_server_url
+    url = "#{server_url}/api/v1/course_images.json"
     data = {user_id: @course.user_id,
             course_id: @course.id,
             image: @image_data}
