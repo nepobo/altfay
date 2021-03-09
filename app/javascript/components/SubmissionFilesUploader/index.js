@@ -65,8 +65,7 @@ class SubmissionFilesUploader extends React.Component {
   }
   
   handleOpen () {
-    //this.initSubmission()
-    toastr.warning("В связи с работами на сервере, загрузка файлов временно не доступна. Приносим извинения за временные неудобства.")
+    this.initSubmission()
   }
 
   handleClose () {
