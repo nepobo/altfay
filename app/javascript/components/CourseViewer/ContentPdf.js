@@ -22,9 +22,9 @@ const ContentPdf = (props) => {
         <Page pageNumber={pageNumber} />
       </Document>
       <div className="pd-20 d-flex align-items-center justify-content-center">
-        <button className="btn btn-white btn-sm" disabled={pageNumber == 1} onClick={() => setPageNumber(pageNumber - 1)}>Prev page</button>
-        <div className="mg-x-10 text-white">Page {pageNumber} of {numPages}</div>
-        <button className="btn btn-white btn-sm" disabled={pageNumber == numPages} href="#" onClick={() => setPageNumber(pageNumber + 1)}>Next page</button>
+        <button className="btn btn-white btn-sm" disabled={pageNumber == 1} onClick={() => setPageNumber(pageNumber - 1)}><i class="fas fa-chevron-left"></i></button>
+        <div className="mg-x-10 text-white">{ window.t('course_viewer.page') } {pageNumber} { window.t('course_viewer.of') } {numPages}</div>
+        <button className="btn btn-white btn-sm" disabled={pageNumber == numPages} href="#" onClick={() => setPageNumber(pageNumber + 1)}><i class="fas fa-chevron-right"></i></button>
       </div>
     </div>
   )

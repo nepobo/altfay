@@ -42,7 +42,7 @@ const CourseSection = (props) => {
                   { (lection.resources.length > 0 || lection.links.length > 0) && 
                     <Dropdown>
                       <Dropdown.Toggle size="xs" variant="white" id="dropdown-basic">
-                        <i className="far fa-folder-open"></i> Resources
+                        <i className="far fa-folder-open"></i> { window.t('course_viewer.resources') }
                       </Dropdown.Toggle>
 
                       <Dropdown.Menu>

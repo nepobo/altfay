@@ -124,3 +124,9 @@ en:
       discount_price_hint: 'Keep it empty if you dont want to apply discount'
       has_discount: Has discount
       less_then_price: Must be less then main price
+    course_viewer:
+      unable_to_render: Unable to render lecture content
+      page: Page
+      of: of
+      lection_is_empty: Lecture doesn't have any content
+      resources: Resources

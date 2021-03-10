@@ -5,7 +5,7 @@ const popover = (course) => {
   return (
     <Popover id="popover-basic">
       <Popover.Content>
-        { course.title }
+        <a href={ Routes.pupil_courses_path() } className="text-body"><i class="fas fa-arrow-left"></i> Back to courses</a>
       </Popover.Content>
     </Popover>
   )
