@@ -45,7 +45,7 @@ class User::File < ApplicationRecord
   scope :roots, -> { where(folder_id: nil) }
   scope :videos, -> { where(content_type: 'User::Video') }  
   
-  delegate :url, :image_url, :file_type, to: :content, allow_nil: true
+  delegate :url, :image_url, :file_type, :duration, to: :content, allow_nil: true
   
   def self.with_name(name)
     return none unless name

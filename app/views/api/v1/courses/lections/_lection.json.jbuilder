@@ -10,6 +10,7 @@ json.content do
     json.dash_url lection.content&.content.dash_manifest_url
     json.hls_url lection.content&.content.hls_manifest_url
     json.image_url lection.content.image_url
+    json.duration distance_of_time_in_words(lection.content.duration)
   end  
 end
 

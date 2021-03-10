@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Card } from 'react-bootstrap'
+import { Card, Dropdown } from 'react-bootstrap'
 
 const lectionIcon = (lection, currentLection) => {
   if (currentLection.id == lection.id) {
@@ -15,7 +15,7 @@ const lectionIcon = (lection, currentLection) => {
 
 const CourseSection = (props) => {
   const [open, setOpen] = useState(props.isOpened)
-  const { section, course, locale, currentLection } = props
+  const { section, course, locale, currentLection, loadLection } = props
   
   return (
     <Card className="course-section">
@@ -33,10 +33,33 @@ const CourseSection = (props) => {
           <ul>
             { section.lections.map(lection => (
               <li key={'lection'+lection.id} className={currentLection.id == lection.id ? 'active' : ''}>
-                <a href={ Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale}) } className="d-flex align-items-center">
+                <a href="#" onClick={(event) => loadLection(event, lection)} className="d-flex align-items-center lection-link">
                   { lectionIcon(lection, currentLection) }
                   <span className="mg-l-5">{ lection.title }</span>
                 </a>
+                <div className="tx-12 mg-l-20 d-flex justify-content-between align-items-center">
+                  { lection.content.duration }
+                  { (lection.resources.length > 0 || lection.links.length > 0) && 
+                    <Dropdown>
+                      <Dropdown.Toggle size="xs" variant="white" id="dropdown-basic">
+                        <i className="far fa-folder-open"></i> Resources
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        { lection.resources.map(resource => (
+                          <Dropdown.Item key={'resource'+resource.id} href={resource.url} target="_blank">
+                            <i className="fas fa-download"></i> { resource.name }
+                          </Dropdown.Item>  
+                        ))}
+                        { lection.links.map(link => (
+                          <Dropdown.Item key={'link'+link.id} href={link.url} target="_blank">
+                            <i className="fas fa-external-link-alt"></i> { link.name }
+                          </Dropdown.Item>  
+                        ))}
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  }
+                </div>
               </li>
             ))}
           </ul>

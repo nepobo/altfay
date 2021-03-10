@@ -3,9 +3,9 @@ import { Tabs, Tab } from 'react-bootstrap'
 import CourseSection from './CourseSection'
 
 const CourseTabs = (props) => {
-  const activeTab = window.innerWidth <= 575 ? 'modules' : 'description'  
+  const activeTab = (window.innerWidth <= 575 || props.fullWidth) ? 'modules' : 'description'  
   const [key, setKey] = useState(activeTab),
-        { course, currentLection, locale } = props
+        { course, currentLection, locale, fullWidth } = props
 
   return (
     <Tabs
@@ -13,19 +13,23 @@ const CourseTabs = (props) => {
       activeKey={key}
       onSelect={(k) => setKey(k)}
     >
-      { window.innerWidth <= 575 && 
+      { (fullWidth || window.innerWidth <= 575) && 
         <Tab eventKey="modules" title="Modules">
-          <div className="lections-section">
-            { course.sections.map(section => (
-              <CourseSection 
-                section={section} 
-                course={course} 
-                locale={locale} 
-                currentLection={currentLection}
-                isOpened={section.lections.find(l => l.id == currentLection.id)}
-                key={'courseSection' + section.id} 
-              />
-            ))}
+          <div className="row">
+            <div className="col-12 col-md-8 offset-md-2">
+              <div className="lections-section">
+                { course.sections.map(section => (
+                  <CourseSection 
+                    section={section} 
+                    course={course} 
+                    locale={locale} 
+                    currentLection={currentLection}
+                    isOpened={section.lections.find(l => l.id == currentLection.id)}
+                    key={'courseSection' + section.id} 
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </Tab>
       }

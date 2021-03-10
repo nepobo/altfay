@@ -29,6 +29,17 @@ class CourseViewer extends React.Component {
     this.setState({ fullWidth: !this.state.fullWidth })
   }
   
+  loadLection = (event, lection) => {
+    event.preventDefault()
+    const course = this.state.course,
+          locale = this.props.match.params.locale,
+          url = Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale})
+    this.setState({ lection: lection }, () => {
+      window.history.pushState({}, lection.title, url)
+      window.scrollTo(0, 0)
+    })
+  }
+  
   renderLectionContent() {
     const lection = this.state.lection
     if (!lection.content.id) {
@@ -47,8 +58,8 @@ class CourseViewer extends React.Component {
   render() {   
     const { course, lection, fullWidth } = this.state,
           { locale } = this.props.match.params,
-          lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-md-3 col-sm-4 d-none d-sm-block lections-section',
-          courseContentClass = fullWidth ? 'col-12 course-content' : 'col-md-9 col-sm-8 col-12 course-content' 
+          lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
+          courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content' 
     
     console.log(this.props, lection)
     
@@ -66,6 +77,7 @@ class CourseViewer extends React.Component {
                 locale={locale} 
                 currentLection={lection}
                 isOpened={section.lections.find(l => l.id == lection.id)}
+                loadLection={this.loadLection}
                 key={'section' + section.id} 
               />
             ))}
@@ -89,12 +101,13 @@ class CourseViewer extends React.Component {
           </div>
           <div className="course-content-footer">
             <div className="row">
-              <div className="col-12 course-tabs">
+              <div className="col-12 course-tabs px-20">
                 { course &&
                   <CourseTabs 
                     course={course} 
                     locale={locale}
                     currentLection={lection}
+                    fullWidth={fullWidth}
                   />
                 }
               </div>
