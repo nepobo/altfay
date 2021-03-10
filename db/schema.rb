@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210128061439) do
+ActiveRecord::Schema.define(version: 20210310065449) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -194,9 +194,10 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.string "title", limit: 60, null: false
     t.string "sub_title", limit: 120
     t.text "description"
-    t.boolean "published", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status", default: 0, null: false
+    t.string "slug"
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
     t.index ["user_id"], name: "index_course_entities_on_user_id"
   end
@@ -224,8 +225,8 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.integer "course_section_id", null: false
     t.string "title", limit: 80, null: false
     t.text "description"
-    t.integer "content_id", null: false
-    t.string "content_type", null: false
+    t.integer "content_id"
+    t.string "content_type"
     t.integer "position", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -233,12 +234,25 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.index ["course_section_id"], name: "index_course_lections_on_course_section_id"
   end
 
+  create_table "course_licenses", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "course_id", null: false
+    t.integer "order_id"
+    t.integer "amount", default: 1
+    t.datetime "expires_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_course_licenses_on_course_id"
+    t.index ["user_id"], name: "index_course_licenses_on_user_id"
+  end
+
   create_table "course_prices", force: :cascade do |t|
     t.integer "course_id", null: false
-    t.decimal "amount", precision: 10, scale: 2
+    t.decimal "price", precision: 10, scale: 2, default: "0.0"
     t.string "currency", limit: 10
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "discount_price", precision: 10, scale: 2, default: "0.0"
     t.index ["course_id"], name: "index_course_prices_on_course_id"
   end
 
@@ -751,6 +765,35 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.index ["seo_meta_id", "seo_meta_type"], name: "id_type_index_on_seo_meta"
   end
 
+  create_table "shop_line_items", force: :cascade do |t|
+    t.integer "quantity", default: 1
+    t.integer "content_id"
+    t.string "content_type"
+    t.integer "order_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["content_id", "content_type"], name: "index_shop_line_items_on_content_id_and_content_type"
+  end
+
+  create_table "shop_orders", force: :cascade do |t|
+    t.string "number", limit: 32
+    t.integer "state", default: 0, null: false
+    t.integer "user_id"
+    t.string "email"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "shop_payments", force: :cascade do |t|
+    t.integer "order_id"
+    t.integer "response_code"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "reason_code"
+    t.text "reason_code_description"
+  end
+
   create_table "subscriptions", force: :cascade do |t|
     t.integer "tutor_id"
     t.integer "user_id"
@@ -783,6 +826,7 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.datetime "updated_at", null: false
     t.float "document_size_limit", default: 0.2
     t.float "file_storage_limit", default: 30.0
+    t.string "bank_mid"
     t.index ["user_id"], name: "index_tutor_profiles_on_user_id"
   end
 
@@ -1022,6 +1066,7 @@ ActiveRecord::Schema.define(version: 20210128061439) do
     t.integer "position", default: 0
     t.boolean "is_free", default: false
     t.datetime "discarded_at"
+    t.bigint "duration"
     t.index ["discarded_at"], name: "index_user_videos_on_discarded_at"
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
