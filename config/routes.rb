@@ -375,6 +375,7 @@ Rails.application.routes.draw do
        resources :videos do
          member do 
            post :update_transcoding_status
+           post :update_duration
          end 
        end
        resources :documents do
