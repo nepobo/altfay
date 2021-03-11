@@ -13,14 +13,19 @@ const lectionIcon = (lection, currentLection) => {
   }
 }
 
+const lectionNumber = (lections, currentLection) => {
+  const lectionIndex = lections.findIndex(lection => lection.id == currentLection.id)
+  return lectionIndex === -1 ? '' : lectionIndex + 1
+}
+
 const CourseSection = (props) => {
   const [open, setOpen] = useState(props.isOpened)
-  const { section, course, locale, currentLection, loadLection } = props
+  const { section, course, locale, currentLection, loadLection, index } = props
   
   return (
     <Card className="course-section">
       <Card.Header className="d-flex justify-content-between" style={{cursor: 'pointer'}} onClick={() => setOpen(!open)}>
-        <div className="section-title">{ section.title }</div>
+        <div className="section-title">{ window.t('course_viewer.section') } { index + 1 }: { section.title }</div>
         { open
           ?
           <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="css-i6dzq1"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -35,7 +40,7 @@ const CourseSection = (props) => {
               <li key={'lection'+lection.id} className={currentLection.id == lection.id ? 'active' : ''}>
                 <a href="#" onClick={(event) => loadLection(event, lection)} className="d-flex align-items-center lection-link">
                   { lectionIcon(lection, currentLection) }
-                  <span className="mg-l-5">{ lection.title }</span>
+                  <span className="mg-l-5">{ lectionNumber(course.lections, lection) }. { lection.title }</span>
                 </a>
                 <div className="tx-12 mg-l-20 d-flex justify-content-between align-items-center">
                   { lection.content.duration }

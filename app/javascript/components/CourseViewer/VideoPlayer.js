@@ -42,13 +42,13 @@ class VideoPlayer extends React.Component {
   }
 
   componentWillUnmount() {
-    if (this.player) {
-      this.player.dispose()
-    }
+    //if (this.player) {
+    //  this.player.dispose()
+    //}
   }
 
-  componentWillReceiveProps(newProps) {
-    if (this.player) {
+  componentDidUpdate(prevProps) {
+    if (this.player && prevProps.video.id !== this.props.video.id) {
       this.player.src([{ type: this.props.video.file_type,
                          src: this.props.video.url
                        },
@@ -70,7 +70,7 @@ class VideoPlayer extends React.Component {
   render() {
     return (
       <div data-vjs-player>
-        <video ref={ node => this.videoNode = node } className="video-js"></video>
+        <video ref={ node => this.videoNode = node } className="video-js vjs-default-skin vjs-big-play-centered"></video>
       </div>
     )
   }

@@ -17,7 +17,9 @@ module Course
     
     before_create :set_position
     
-    scope :ordered, -> { order('position ASC') }
+    scope :ordered, -> { includes(:section).
+                         order('course_sections.position ASC, 
+                                course_lections.position ASC') }
     
     def add_resources(file_ids:)
       return false if file_ids.blank?

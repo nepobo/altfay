@@ -130,3 +130,7 @@ en:
       of: of
       lection_is_empty: Lecture doesn't have any content
       resources: Resources
+      table_of_content: Table of content
+      back_to_courses: Back to courses
+      course_description: Course description
+      section: Section

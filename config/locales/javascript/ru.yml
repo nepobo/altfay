@@ -130,4 +130,8 @@ ru:
       page: Страница
       of: из
       lection_is_empty: Лекция не содержит материалы
-      resources: Ресурсы  
+      resources: Ресурсы
+      table_of_content: Материалы курса
+      back_to_courses: Назад к курсам
+      course_description: Обзор
+      section: Раздел

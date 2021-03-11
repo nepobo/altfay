@@ -60,19 +60,18 @@ class CourseViewer extends React.Component {
           { locale } = this.props.match.params,
           lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
           courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content' 
-    
-    console.log(this.props, lection)
-    
+        
     return (
       <div className="row">
         <div className={lectionsSectionClass}>
           <div className="lections-section-header">
-            <h3>Table of content</h3>
+            <h4>{ window.t('course_viewer.table_of_content') }</h4>
           </div>
           <div className="lections-section-body">
-            { course.sections.map(section => (
+            { course.sections.map((section, index) => (
               <CourseSection 
-                section={section} 
+                section={section}
+                index={index} 
                 course={course} 
                 locale={locale} 
                 currentLection={lection}
@@ -94,7 +93,7 @@ class CourseViewer extends React.Component {
               }  
             </a>
             <h4 className="ml-3 ml-sm-0">{ course.title }</h4>
-            <CourseTopMenuPopover course={course} /> 
+            <CourseTopMenuPopover course={course} locale={locale} /> 
           </div>
           <div className="course-content-body">
             { this.renderLectionContent() }

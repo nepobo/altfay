@@ -14,7 +14,7 @@ const CourseTabs = (props) => {
       onSelect={(k) => setKey(k)}
     >
       { (fullWidth || window.innerWidth <= 575) && 
-        <Tab eventKey="modules" title="Modules">
+        <Tab eventKey="modules" title={window.t('course_viewer.table_of_content')}>
           <div className="row">
             <div className="col-12 col-md-8 offset-md-2">
               <div className="lections-section">
@@ -33,13 +33,10 @@ const CourseTabs = (props) => {
           </div>
         </Tab>
       }
-      <Tab eventKey="description" title="Description">
+      <Tab eventKey="description" title={ window.t('course_viewer.course_description') }>
         <div className="pd-15">
           <div dangerouslySetInnerHTML={{ __html: course.description }}></div>
         </div>
-      </Tab>
-      <Tab eventKey="author" title="About Author">
-        About Author
       </Tab>
     </Tabs>
   )
