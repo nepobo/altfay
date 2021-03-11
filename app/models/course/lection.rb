@@ -11,7 +11,11 @@ module Course
                      
     has_many :resources, class_name: 'Course::LectionResource',
                          foreign_key: :course_lection_id,
-                         dependent: :destroy                 
+                         dependent: :destroy
+    
+    has_many :trackings, class_name: 'Course::LectionTracking',
+                         foreign_key: :lection_id,
+                         dependent: :destroy                      
                         
     validates :title, presence: true, length: { maximum: 80 }
     

@@ -1,0 +1,1 @@
+json.extract! tracking, :id, :user_id, :lection_id, :completed_at

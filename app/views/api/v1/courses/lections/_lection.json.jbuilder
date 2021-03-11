@@ -1,4 +1,4 @@
-json.extract! lection, :id, :title, :description
+json.extract! lection, :id, :title, :description, :course_section_id
 
 json.content do 
   json.id lection.content&.id

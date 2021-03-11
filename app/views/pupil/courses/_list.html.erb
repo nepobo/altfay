@@ -10,6 +10,9 @@
             </h5>
             <p class="mg-b-0"><%= course.category.name %></p>
             <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
+            <div class="progress mt-1">
+              <div class="progress-bar bg-success" role="progressbar" style="width: <%= course.progress %>%;" aria-valuenow="<%= course.progress %>" aria-valuemin="0" aria-valuemax="100"><%= course.progress %>%</div>
+            </div>
           </div>
           <div class="card-footer tx-13">
             <%= link_to t('view'), pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' %>

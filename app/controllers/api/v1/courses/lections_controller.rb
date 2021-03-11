@@ -102,4 +102,8 @@ class Api::V1::Courses::LectionsController < DashboardApiController
     params.require(:link).permit(:name, :url)
   end
   
+  def tracking_params
+    params.require(:tracking).permit(:user_id)
+  end    
+  
 end 

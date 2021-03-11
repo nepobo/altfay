@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 import { Card, Dropdown } from 'react-bootstrap'
 
-const lectionIcon = (lection, currentLection) => {
+const lectionIcon = (lection, currentLection, trackings) => {
   if (currentLection.id == lection.id) {
     return (<i className="far fa-pause-circle"></i>)
+  } else if ( trackings.filter(tracking => tracking.completed_at !== null).findIndex(tracking => tracking.lection_id == lection.id) !== -1 ) {
+    return (<i className="far fa-check-circle"></i>)
   } else if (lection.content.is_video) {
     return (<i className="fas fa-play-circle"></i>)
   } else if (lection.content.file_type == 'application/pdf') {
@@ -20,7 +22,7 @@ const lectionNumber = (lections, currentLection) => {
 
 const CourseSection = (props) => {
   const [open, setOpen] = useState(props.isOpened)
-  const { section, course, locale, currentLection, loadLection, index } = props
+  const { section, course, locale, currentLection, loadLection, index, trackings } = props
   
   return (
     <Card className="course-section">
@@ -39,11 +41,11 @@ const CourseSection = (props) => {
             { section.lections.map(lection => (
               <li key={'lection'+lection.id} className={currentLection.id == lection.id ? 'active' : ''}>
                 <a href="#" onClick={(event) => loadLection(event, lection)} className="d-flex align-items-center lection-link">
-                  { lectionIcon(lection, currentLection) }
+                  { lectionIcon(lection, currentLection, trackings) }
                   <span className="mg-l-5">{ lectionNumber(course.lections, lection) }. { lection.title }</span>
+                  <span className="ml-auto tx-10 text-secondary">{ lection.content.duration }</span>
                 </a>
-                <div className="tx-12 mg-l-20 d-flex justify-content-between align-items-center">
-                  { lection.content.duration }
+                <div className="tx-12">
                   { (lection.resources.length > 0 || lection.links.length > 0) && 
                     <Dropdown>
                       <Dropdown.Toggle size="xs" variant="white" id="dropdown-basic">

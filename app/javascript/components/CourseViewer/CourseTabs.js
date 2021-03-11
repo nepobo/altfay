@@ -5,7 +5,7 @@ import CourseSection from './CourseSection'
 const CourseTabs = (props) => {
   const activeTab = (window.innerWidth <= 575 || props.fullWidth) ? 'modules' : 'description'  
   const [key, setKey] = useState(activeTab),
-        { course, currentLection, locale, fullWidth } = props
+        { course, currentLection, locale, fullWidth, loadLection, trackings } = props
 
   return (
     <Tabs
@@ -18,12 +18,15 @@ const CourseTabs = (props) => {
           <div className="row">
             <div className="col-12 col-md-8 offset-md-2">
               <div className="lections-section">
-                { course.sections.map(section => (
+                { course.sections.map((section, index) => (
                   <CourseSection 
                     section={section} 
                     course={course} 
+                    index={index}
                     locale={locale} 
                     currentLection={currentLection}
+                    loadLection={loadLection}
+                    trackings={trackings}
                     isOpened={section.lections.find(l => l.id == currentLection.id)}
                     key={'courseSection' + section.id} 
                   />

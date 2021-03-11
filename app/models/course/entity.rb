@@ -19,7 +19,10 @@ module Course
                         foreign_key: :course_id,
                         dependent: :destroy
                         
-    has_many :lections, through: :sections                    
+    has_many :lections, through: :sections 
+    
+    has_many :lection_trackings, class_name: 'Course::LectionTracking',
+                                 foreign_key: :course_id
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
@@ -50,6 +53,11 @@ module Course
        self.id,
        ".png?t=#{self.updated_at.to_i}"].join
     end
+    
+    def progress
+      return 0 if lections.blank?
+      (lection_trackings.completed.size.to_f / lections.size.to_f * 100).round(0)
+    end  
     
     private
     

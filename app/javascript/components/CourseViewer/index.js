@@ -1,10 +1,14 @@
 import React from 'react'
+import { client } from '../Client'
 import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
 import CourseTabs from './CourseTabs'
 import VideoPlayer  from './VideoPlayer'
 import ContentPdf  from './ContentPdf'
 import ContentEmpty  from './ContentEmpty'
+import { CircularProgressbar } from 'react-circular-progressbar'
+
+import 'react-circular-progressbar/dist/styles.css'
 
 class CourseViewer extends React.Component {
   
@@ -15,9 +19,16 @@ class CourseViewer extends React.Component {
     
     this.state = {
       course: props.course,
+      trackings: props.trackings,
       lection: lection,
-      fullWidth: false
+      fullWidth: false,
+      progress: this.calculateProgress(props.trackings, props.course.lections),
     }
+  }
+  
+  calculateProgress(trackings, lections) {
+    if (lections.length == 0) { return 0 }
+    return Math.round(trackings.filter(tr => tr.completed_at !== null).length / lections.length * 100)
   }
   
   updateCourse = (updatedCourse) => {
@@ -31,12 +42,19 @@ class CourseViewer extends React.Component {
   
   loadLection = (event, lection) => {
     event.preventDefault()
-    const course = this.state.course,
+    const { course, trackings } = this.state,
           locale = this.props.match.params.locale,
           url = Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale})
     this.setState({ lection: lection }, () => {
       window.history.pushState({}, lection.title, url)
       window.scrollTo(0, 0)
+      client.markLectionStarted(course.id, lection.id)
+      .then((tracking) => {
+        if (tracking.id) {
+          this.setState({ trackings: [...this.state.trackings, tracking],
+                          progress: this.calculateProgress(trackings, course.lections) })
+        }
+      })
     })
   }
   
@@ -56,10 +74,12 @@ class CourseViewer extends React.Component {
   }
   
   render() {   
-    const { course, lection, fullWidth } = this.state,
+    const { course, lection, fullWidth, trackings, progress } = this.state,
           { locale } = this.props.match.params,
           lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
           courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content' 
+        
+    //console.log(trackings)    
         
     return (
       <div className="row">
@@ -77,6 +97,7 @@ class CourseViewer extends React.Component {
                 currentLection={lection}
                 isOpened={section.lections.find(l => l.id == lection.id)}
                 loadLection={this.loadLection}
+                trackings={trackings}
                 key={'section' + section.id} 
               />
             ))}
@@ -93,7 +114,16 @@ class CourseViewer extends React.Component {
               }  
             </a>
             <h4 className="ml-3 ml-sm-0">{ course.title }</h4>
-            <CourseTopMenuPopover course={course} locale={locale} /> 
+            <div>
+              <span>
+                <CircularProgressbar 
+                  value={progress} 
+                  text={`${progress}%`}
+                  className='course-progress'
+                />
+              </span>  
+              <CourseTopMenuPopover course={course} locale={locale} /> 
+            </div>  
           </div>
           <div className="course-content-body">
             { this.renderLectionContent() }
@@ -107,6 +137,8 @@ class CourseViewer extends React.Component {
                     locale={locale}
                     currentLection={lection}
                     fullWidth={fullWidth}
+                    loadLection={this.loadLection}
+                    trackings={trackings}
                   />
                 }
               </div>

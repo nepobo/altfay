@@ -28,7 +28,7 @@
     font-size: 18px;
   }
   .dropdown {
-    padding: 5px 0 0 43px;
+    padding: 5px;
   }
 }
 
@@ -37,7 +37,7 @@
   .course-wrapper {
     width: 100%;
     overflow-x: hidden;
-  } 
+  }
   
   .lections-section {
     padding-right: 0px;
@@ -69,8 +69,11 @@
           &.active {
             background: #e5f0ff;
             i.fa-pause-circle {
-              color: #62d76b;
+              color: #0d6efd;
             }
+          }
+          i.fa-check-circle {
+            color: #20c997;
           }
           padding: 15px 20px;
           a {
@@ -99,10 +102,20 @@
       h4 {
         color: #fff;
       }
-      svg {
+      .btn svg {
         color: #fff;
         height: 24px;
         width: 24px;
+      }
+      svg.course-progress {
+        height: 40px;
+        width: 40px;
+        .CircularProgressbar-path  {
+          stroke: #20c997;
+        }
+        .CircularProgressbar-text {
+          fill: #fff;
+        }
       }
       color: #fff;
       padding: 20px 15px;

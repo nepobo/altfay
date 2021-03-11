@@ -16,6 +16,7 @@ class Pupil::CoursesController < ApplicationController
   def lecture
     @course = @courses.find_by_slug params[:course_slug]
     @lection = @course.lections.find params[:lection_id]
+    @trackings = @course.lection_trackings.for_user(current_user)
     render layout: 'course'
   end
   
