@@ -2,7 +2,7 @@ import React from 'react'
 import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
 import CourseTabs from './CourseTabs'
-import ContentVideo  from './ContentVideo'
+import VideoPlayer  from './VideoPlayer'
 import ContentPdf  from './ContentPdf'
 import ContentEmpty  from './ContentEmpty'
 
@@ -45,7 +45,7 @@ class CourseViewer extends React.Component {
     if (!lection.content.id) {
       return (<ContentEmpty />) 
     } else if (lection.content.is_video) {
-      return (<ContentVideo lection={lection} />)
+      return (<VideoPlayer video={lection.content} />)
     } else if (lection.content.file_type == 'application/pdf') {
       return (<ContentPdf lection={lection} />)
     } else if (lection.content.file_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || lection.content.file_type == "application/msword")  {

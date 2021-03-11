@@ -35,6 +35,8 @@
     "react_ujs": "^2.6.1",
     "sweetalert2": "^10.14.0",
     "toastr": "^2.1.4",
+    "video.js": "^7.11.4",
+    "videojs": "^1.0.0",
     "yup": "^0.32.8"
   },
   "devDependencies": {
