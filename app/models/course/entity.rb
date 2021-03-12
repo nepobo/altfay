@@ -57,7 +57,12 @@ module Course
     def progress
       return 0 if lections.blank?
       (lection_trackers.completed.size.to_f / lections.size.to_f * 100).round(0)
-    end  
+    end
+    
+    def last_visited_lection_by(user)
+      return lections.ordered.first if lection_trackers.blank?
+      lection_trackers.for_user(user).visited.first.lection
+    end   
     
     private
     

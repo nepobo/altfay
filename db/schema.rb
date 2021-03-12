@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210312091151) do
+ActiveRecord::Schema.define(version: 20210312102836) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -228,6 +228,7 @@ ActiveRecord::Schema.define(version: 20210312091151) do
     t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "last_visited_at"
     t.index ["course_id"], name: "index_course_lection_trackers_on_course_id"
     t.index ["lection_id"], name: "index_course_lection_trackers_on_lection_id"
     t.index ["user_id"], name: "index_course_lection_trackers_on_user_id"

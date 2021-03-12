@@ -43,11 +43,14 @@
     padding-right: 0px;
     .lections-section-header {
       background: #f8fbff;
-      padding: 15px;
+      padding: 12px 8px;
     }
     .lections-section-body {
       height: calc(100vh - 68px);
       overflow: hidden auto;
+      .card-header {
+        padding: 12px 8px;
+      }
     }
     .course-section {
       box-shadow: none;
@@ -75,7 +78,7 @@
           i.fa-check-circle {
             color: #20c997;
           }
-          padding: 15px 20px;
+          padding: 12px 7px;
           a {
             white-space: nowrap;
             text-overflow: ellipsis;
@@ -99,7 +102,7 @@
   .course-content {
     background-color: #273444;
     .course-content-header {
-      h4 {
+      h5, h6 {
         color: #fff;
       }
       .btn svg {
@@ -116,9 +119,13 @@
         .CircularProgressbar-text {
           fill: #fff;
         }
+        @media (max-width: 576px) {
+          height: 30px;
+          width: 30px;
+        }
       }
       color: #fff;
-      padding: 20px 15px;
+      padding: 12px 8px;
       box-shadow: 0pc 1.5pt 0.375pc 0in #000;
       margin-left: -15px;
     }

@@ -3,9 +3,11 @@ import { client } from '../Client'
 import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
 import CourseTabs from './CourseTabs'
-import VideoPlayer  from './VideoPlayer'
-import ContentPdf  from './ContentPdf'
-import ContentEmpty  from './ContentEmpty'
+import VideoPlayer from './VideoPlayer'
+import ContentPdf from './ContentPdf'
+import ContentEmpty from './ContentEmpty'
+import FinishCourseMessage from './FinishCourseMessage'
+
 import { CircularProgressbar } from 'react-circular-progressbar'
 
 import 'react-circular-progressbar/dist/styles.css'
@@ -15,15 +17,23 @@ class CourseViewer extends React.Component {
   constructor(props) {
     super(props)
     const lectionId = this.props.match.params.lectionId,
-          lection = this.props.course.lections.find(lection => lection.id == lectionId)
+          lection = this.props.course.lections.find(l => l.id == lectionId)
     
     this.state = {
       course: props.course,
       trackers: props.trackers,
-      lection: lection,
+      currentLection: lection,
+      prevLection: null,
+      nextLection: null,
       fullWidth: false,
       progress: this.calculateProgress(props.trackers, props.course.lections),
+      finishCourseMessageIsActive: false
     }
+  }
+  
+  componentDidMount() {
+    this.setState({ prevLection: this.findPrevLection(),
+                    nextLection: this.findNextLection() })
   }
   
   calculateProgress(trackers, lections) {
@@ -42,28 +52,87 @@ class CourseViewer extends React.Component {
   
   loadLection = (event, lection) => {
     event.preventDefault()
+    
     const { course, trackers } = this.state,
           locale = this.props.match.params.locale,
           url = Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale})
-    this.setState({ lection: lection }, () => {
+    
+    this.setState({ currentLection: lection, finishCourseMessageIsActive: false }, () => {
       window.history.pushState({}, lection.title, url)
       window.scrollTo(0, 0)
+      this.setState({ prevLection: this.findPrevLection(),
+                      nextLection: this.findNextLection() })
+      
       client.markLectionStarted(course.id, lection.id)
       .then((tracker) => {
         if (tracker.id) {
-          this.setState({ trackers: [...this.state.trackers, tracker],
-                          progress: this.calculateProgress(trackers, course.lections) })
+          let newTrackers = []
+          if (trackers.findIndex(tr => tr.id === tracker.id) !== -1) {
+            newTrackers = trackers.map(tr => {
+              if (tr.id === tracker.id) {
+                return tracker
+              } else {
+                return tr
+              }
+            })
+          } else {
+            newTrackers = [...trackers, tracker]
+          }
+          
+          this.setState({ trackers: newTrackers,
+                          progress: this.calculateProgress(newTrackers, course.lections) })
         }
       })
     })
   }
   
+  markLectionCompleted = (lection) => {
+    client.markLectionCompleted(this.state.course.id, lection.id)
+    .then((tracker) => {
+      if (tracker.id) {
+        const newTrackers = this.state.trackers.map((tr) => {
+          if (tr.id === tracker.id) {
+            return tracker
+          } else {
+            return tr
+          }
+        })
+        this.setState({ trackers: newTrackers, 
+                        progress: this.calculateProgress(newTrackers, this.state.course.lections) })
+      }
+    })
+  }
+  
+  findPrevLection() {
+    const { currentLection, course } = this.state
+    const currentIndex = course.lections.findIndex(l => l.id === currentLection.id)
+    return currentIndex === 0 ? null : course.lections[currentIndex - 1]
+  }
+
+  findNextLection() {
+    const { currentLection, course } = this.state
+    const currentIndex = course.lections.findIndex(l => l.id === currentLection.id)
+    return currentIndex === course.lections.length - 1 ? null : course.lections[currentIndex + 1]
+  }
+  
+  showFinishCourseMessage = (event) => {
+    const course = this.state.course
+    event.preventDefault()
+    this.setState({ finishCourseMessageIsActive: true,
+                    nextLection: null,
+                    prevLection: course.lections[course.lections.length - 1] }, () => {
+      window.scrollTo(0, 0)
+    })
+  }
+  
   renderLectionContent() {
-    const lection = this.state.lection
-    if (!lection.content.id) {
+    const lection = this.state.currentLection
+    if (this.state.finishCourseMessageIsActive) {
+      return (<FinishCourseMessage course={this.state.course} />) 
+    } else if (!lection.content.id) {
       return (<ContentEmpty />) 
     } else if (lection.content.is_video) {
-      return (<VideoPlayer video={lection.content} />)
+      return (<VideoPlayer lection={lection} markLectionCompleted={this.markLectionCompleted} />)
     } else if (lection.content.file_type == 'application/pdf') {
       return (<ContentPdf lection={lection} />)
     } else if (lection.content.file_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || lection.content.file_type == "application/msword")  {
@@ -74,7 +143,8 @@ class CourseViewer extends React.Component {
   }
   
   render() {   
-    const { course, lection, fullWidth, trackers, progress } = this.state,
+    const { course, currentLection, fullWidth, trackers, progress, 
+            prevLection, nextLection, finishCourseMessageIsActive } = this.state,
           { locale } = this.props.match.params,
           lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
           courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content' 
@@ -85,19 +155,22 @@ class CourseViewer extends React.Component {
       <div className="row">
         <div className={lectionsSectionClass}>
           <div className="lections-section-header">
-            <h4>{ window.t('course_viewer.table_of_content') }</h4>
+            <h5>{ window.t('course_viewer.table_of_content') }</h5>
           </div>
           <div className="lections-section-body">
             { course.sections.map((section, index) => (
               <CourseSection 
-                section={section}
-                index={index} 
-                course={course} 
+                section={section} 
+                course={course}
+                index={index}
                 locale={locale} 
-                currentLection={lection}
-                isOpened={section.lections.find(l => l.id == lection.id)}
+                currentLection={currentLection}
                 loadLection={this.loadLection}
                 trackers={trackers}
+                isOpened={section.lections.findIndex(l => l.id === currentLection.id) !== -1}
+                showFinishCourseLink={index === course.sections.length - 1 && progress === 100}
+                showFinishCourseMessage={this.showFinishCourseMessage}
+                finishCourseMessageIsActive={finishCourseMessageIsActive}
                 key={'section' + section.id} 
               />
             ))}
@@ -113,7 +186,7 @@ class CourseViewer extends React.Component {
                 <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="css-i6dzq1"><polyline points="15 18 9 12 15 6"></polyline></svg>
               }  
             </a>
-            <h4 className="ml-3 ml-sm-0">{ course.title }</h4>
+            <h6 className="ml-3 ml-sm-0">{ course.title }</h6>
             <div>
               <span>
                 <CircularProgressbar 
@@ -127,6 +200,27 @@ class CourseViewer extends React.Component {
           </div>
           <div className="course-content-body">
             { this.renderLectionContent() }
+            <div className="row">
+              <div className="col-12 mg-t-30">
+                <div className="d-flex justify-content-center">
+                  { prevLection &&
+                    <a className="btn btn-xs btn-white mg-r-5" onClick={(event) => this.loadLection(event, prevLection)} >
+                      <i className="fas fa-chevron-left"></i> {prevLection.title}
+                    </a>
+                  }
+                  { nextLection &&
+                    <a className="btn btn-xs btn-white mg-l-5" href="#" onClick={(event) => this.loadLection(event, nextLection)} >
+                      {nextLection.title} <i className="fas fa-chevron-right"></i>
+                    </a>
+                  }
+                  { nextLection === null && progress === 100 && !finishCourseMessageIsActive &&
+                    <a className="btn btn-xs btn-white mg-l-5" href="#" onClick={(event) => this.showFinishCourseMessage(event)} >
+                      { window.t('course_viewer.finish_course') } <i className="fas fa-chevron-right"></i>
+                    </a>
+                  }  
+                </div>
+              </div>
+            </div>
           </div>
           <div className="course-content-footer">
             <div className="row">
@@ -135,10 +229,13 @@ class CourseViewer extends React.Component {
                   <CourseTabs 
                     course={course} 
                     locale={locale}
-                    currentLection={lection}
+                    currentLection={currentLection}
                     fullWidth={fullWidth}
                     loadLection={this.loadLection}
                     trackers={trackers}
+                    showFinishCourseMessage={this.showFinishCourseMessage}
+                    finishCourseMessageIsActive={finishCourseMessageIsActive}
+                    progress={progress}
                   />
                 }
               </div>

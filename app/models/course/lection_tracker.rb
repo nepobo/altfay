@@ -10,6 +10,8 @@ module Course
     
     scope :for_user, -> (user) { where(user_id: user.id) }
     scope :completed, -> { where.not(completed_at: nil) }
+    scope :visited, -> { where.not(last_visited_at: nil)
+                              .order(last_visited_at: :desc) }
     
     def complete
       update_attributes(completed_at: Time.zone.now)

@@ -5,7 +5,8 @@ import CourseSection from './CourseSection'
 const CourseTabs = (props) => {
   const activeTab = (window.innerWidth <= 575 || props.fullWidth) ? 'modules' : 'description'  
   const [key, setKey] = useState(activeTab),
-        { course, currentLection, locale, fullWidth, loadLection, trackers } = props
+        { course, currentLection, locale, fullWidth, loadLection, trackers,
+          showFinishCourseMessage, finishCourseMessageIsActive, progress} = props
 
   return (
     <Tabs
@@ -27,7 +28,10 @@ const CourseTabs = (props) => {
                     currentLection={currentLection}
                     loadLection={loadLection}
                     trackers={trackers}
-                    isOpened={section.lections.find(l => l.id == currentLection.id)}
+                    isOpened={section.lections.findIndex(l => l.id === currentLection.id) !== -1}
+                    showFinishCourseLink={index === course.sections.length - 1 && progress === 100}
+                    showFinishCourseMessage={showFinishCourseMessage}
+                    finishCourseMessageIsActive={finishCourseMessageIsActive}
                     key={'courseSection' + section.id} 
                   />
                 ))}

@@ -10,7 +10,7 @@ const playerOptions = {
     preload: 'auto',
     controls: true,
     responsive: true,
-    autoplay: true,
+    autoplay: false,
     playbackRates: [0.5, 1, 1.5, 2],
     html5: {
       hls: {
@@ -23,17 +23,16 @@ const playerOptions = {
 
 class VideoPlayer extends React.Component {
   componentDidMount() {
-    this.player = videojs(this.videoNode, playerOptions, function onPlayerReady() {
-      console.log('onPlayerReady', this)
-    })
-    this.player.src([{ type: this.props.video.file_type,
-                       src: this.props.video.url
+    const video = this.props.lection.content
+    this.player = videojs(this.videoNode, playerOptions)
+    this.player.src([{ type: video.file_type,
+                       src: video.url
                      },
                      { type: 'application/vnd.apple.mpegurl',
-                       src: this.props.video.hls_url
+                       src: video.hls_url
                      },
                      { type: 'application/dash+xml',
-                       src: this.props.video.dash_url
+                       src: video.dash_url
                      }]
                     )
     this.player.on('ended', () => {
@@ -45,18 +44,20 @@ class VideoPlayer extends React.Component {
     //if (this.player) {
     //  this.player.dispose()
     //}
+    this.props.markLectionCompleted(this.props.lection)
   }
 
   componentDidUpdate(prevProps) {
-    if (this.player && prevProps.video.id !== this.props.video.id) {
-      this.player.src([{ type: this.props.video.file_type,
-                         src: this.props.video.url
+    if (this.player && prevProps.lection.id !== this.props.lection.id) {
+      const video = this.props.lection.content
+      this.player.src([{ type: video.file_type,
+                         src: video.url
                        },
                        { type: 'application/vnd.apple.mpegurl',
-                         src: this.props.video.hls_url
+                         src: video.hls_url
                        },
                        { type: 'application/dash+xml',
-                         src: this.props.video.dash_url
+                         src: video.dash_url
                        }]
                      )
     } 

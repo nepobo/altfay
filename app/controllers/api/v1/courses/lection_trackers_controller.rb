@@ -10,14 +10,13 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
       
   def create
     lection = @course.lections.find params[:lection_id]
-    @tracker = @course.lection_trackers.new(user_id: current_user.id,
-                                            lection_id: lection.id)
-    
-    if @tracker.save
+    @tracker = update_or_create_tracker(lection)
+    if @tracker
       @tracker.complete unless lection.content.video?  
       render partial: 'tracker', locals: { tracker: @tracker }                 
     else  
-      render json: @tracker.errors, status: :unprocessable_entity 
+      render json: { success: false }
+      #render json: @tracker.errors, status: :unprocessable_entity 
     end
   end  
 
@@ -29,7 +28,8 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
     if @tracker.complete
       render partial: 'tracker', locals: { tracker: @tracker } 
     else
-      render json: @tracker.errors, status: :unprocessable_entity 
+      render json: { success: false }
+      #render json: @tracker.errors, status: :unprocessable_entity 
     end
   end
   
@@ -37,6 +37,20 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
   
   def find_course
     @course = Course::Entity.find params[:course_id]
-  end   
+  end
+  
+  def update_or_create_tracker(lection)
+    tracker = @course.lection_trackers.where(user_id: current_user.id, 
+                                             lection_id: lection.id)
+                                      .first
+    if tracker 
+      tracker.update_attributes(last_visited_at: Time.zone.now)
+      return tracker
+    end                                     
+    
+    @course.lection_trackers.create(user_id: current_user.id,
+                                    lection_id: lection.id,
+                                    last_visited_at: Time.zone.now)
+  end     
   
 end 

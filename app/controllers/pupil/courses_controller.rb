@@ -9,7 +9,7 @@ class Pupil::CoursesController < ApplicationController
     
   def show
     course = @courses.find_by_slug params[:id]
-    lection = course.sections.ordered.first.lections.ordered.first
+    lection = course.last_visited_lection_by(current_user)
     redirect_to pupil_course_lection_path(course, lection)
   end
   

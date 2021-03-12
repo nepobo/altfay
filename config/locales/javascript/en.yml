@@ -134,3 +134,6 @@ en:
       back_to_courses: Back to courses
       course_description: Course description
       section: Section
+      finish_course: Finish course
+      finish_course_title: Congratulations!
+      finish_course_text: You have successfully finished the course  
