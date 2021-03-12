@@ -6,12 +6,12 @@ import { BrowserRouter as Router, Route } from 'react-router-dom'
 document.addEventListener('DOMContentLoaded', () => {
   const viewerContainer = document.getElementById('courseViewer'),
         course = JSON.parse(viewerContainer.dataset.course),
-        trackings = JSON.parse(viewerContainer.dataset.trackings)
+        trackers = JSON.parse(viewerContainer.dataset.trackers)
   ReactDOM.render(
     <Router>
       <Route 
         path="/:locale/pupil/courses/:courseSlug/lecture/:lectionId"
-        render={(props) => <CourseViewer {...props} course={course} trackings={trackings} />} 
+        render={(props) => <CourseViewer {...props} course={course} trackers={trackers} />} 
       />
     </Router>,
     document.getElementById('courseViewer')

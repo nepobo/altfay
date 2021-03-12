@@ -13,7 +13,7 @@ module Course
                          foreign_key: :course_lection_id,
                          dependent: :destroy
     
-    has_many :trackings, class_name: 'Course::LectionTracking',
+    has_many :trackers, class_name: 'Course::LectionTracker',
                          foreign_key: :lection_id,
                          dependent: :destroy                      
                         

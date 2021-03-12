@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { Card, Dropdown } from 'react-bootstrap'
 
-const lectionIcon = (lection, currentLection, trackings) => {
+const lectionIcon = (lection, currentLection, trackers) => {
   if (currentLection.id == lection.id) {
     return (<i className="far fa-pause-circle"></i>)
-  } else if ( trackings.filter(tracking => tracking.completed_at !== null).findIndex(tracking => tracking.lection_id == lection.id) !== -1 ) {
+  } else if ( trackers.filter(tracker => tracker.completed_at !== null).findIndex(tracker => tracker.lection_id == lection.id) !== -1 ) {
     return (<i className="far fa-check-circle"></i>)
   } else if (lection.content.is_video) {
     return (<i className="fas fa-play-circle"></i>)
@@ -22,7 +22,7 @@ const lectionNumber = (lections, currentLection) => {
 
 const CourseSection = (props) => {
   const [open, setOpen] = useState(props.isOpened)
-  const { section, course, locale, currentLection, loadLection, index, trackings } = props
+  const { section, course, locale, currentLection, loadLection, index, trackers } = props
   
   return (
     <Card className="course-section">
@@ -41,7 +41,7 @@ const CourseSection = (props) => {
             { section.lections.map(lection => (
               <li key={'lection'+lection.id} className={currentLection.id == lection.id ? 'active' : ''}>
                 <a href="#" onClick={(event) => loadLection(event, lection)} className="d-flex align-items-center lection-link">
-                  { lectionIcon(lection, currentLection, trackings) }
+                  { lectionIcon(lection, currentLection, trackers) }
                   <span className="mg-l-5">{ lectionNumber(course.lections, lection) }. { lection.title }</span>
                   <span className="ml-auto tx-10 text-secondary">{ lection.content.duration }</span>
                 </a>

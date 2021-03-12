@@ -1,5 +1,5 @@
 module Course
-  class LectionTracking < ApplicationRecord
+  class LectionTracker < ApplicationRecord
     belongs_to :lection, class_name: 'Course::Lection',
                          foreign_key: :lection_id
     belongs_to :user

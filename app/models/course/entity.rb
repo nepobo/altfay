@@ -21,8 +21,8 @@ module Course
                         
     has_many :lections, through: :sections 
     
-    has_many :lection_trackings, class_name: 'Course::LectionTracking',
-                                 foreign_key: :course_id
+    has_many :lection_trackers, class_name: 'Course::LectionTracker',
+                                foreign_key: :course_id
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
@@ -56,7 +56,7 @@ module Course
     
     def progress
       return 0 if lections.blank?
-      (lection_trackings.completed.size.to_f / lections.size.to_f * 100).round(0)
+      (lection_trackers.completed.size.to_f / lections.size.to_f * 100).round(0)
     end  
     
     private

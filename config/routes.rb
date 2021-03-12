@@ -445,7 +445,7 @@ Rails.application.routes.draw do
                put :sort, on: :collection
              end 
            end
-           resources :lection_trackings, only: [:index, :create] do 
+           resources :lection_trackers, only: [:index, :create] do 
              put :complete_lection, on: :collection
            end 
          end
