@@ -11,11 +11,11 @@
         <% if video.user_id == 38 %>
           <% ['480', '720'].each do |rate| %>
             <source src="<%= video.hls_manifest_url(rate) %>" type="application/vnd.apple.mpegurl" label="<%= rate %>" >
-            <source src="<%= video.dash_manifest_url(rate) %>" type="application/dash+xml" label="<%= rate %>" >
+            <!-- <source src="<%#= video.dash_manifest_url(rate) %>" type="application/dash+xml" label="<%#= rate %>" > -->
           <% end %>  
         <% else %>
-          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
-          <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">   
+          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl" label="720" >
+          <!-- <source src="<%#= video.dash_manifest_url %>" type="application/dash+xml"> -->  
         <% end %>      
       <% end %>
       <p class='vjs-no-js'>
