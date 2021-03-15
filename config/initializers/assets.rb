@@ -37,3 +37,6 @@ Rails.application.config.assets.precompile += %w( jquery-ui/widgets/sortable.js 
 Rails.application.config.assets.precompile += %w( dashboard_custom/sort.js )
 Rails.application.config.assets.precompile += %w( viewer/viewer.min.js )
 Rails.application.config.assets.precompile += %w( viewer/jquery-viewer.min.js )
+Rails.application.config.assets.precompile += %w( videojs/video.min.js
+                                                  videojs/videojs-quality-selector.min.js
+                                                  videojs/videojs-quality-selector.css)

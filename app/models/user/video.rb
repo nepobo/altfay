@@ -88,22 +88,30 @@ class User::Video < ApplicationRecord
     [app_config.media_server_url, "videos/", self.file_uid].join
   end
   
-  def dash_manifest_url
+  def dash_manifest_url(rate=nil)
+    file_name = rate.present? ? 
+                "/#{self.file_uid}_#{rate}.mp4" :
+                "/#{self.file_uid}.mp4"
+                
     [app_config.video_stream_url, 
      "content/", 
      self.user_id, 
-     "/#{self.file_uid}.mp4",
+     file_name,
      "/manifest.mpd"].join
-  end 
-  
-  def hls_manifest_url
+  end
+    
+  def hls_manifest_url(rate=nil)
+    file_name = rate.present? ? 
+                "/#{self.file_uid}_#{rate}.mp4" :
+                "/#{self.file_uid}.mp4"
+                
     [app_config.video_stream_url, 
      "content_hls/", 
      self.user_id, 
-     "/#{self.file_uid}.mp4",
+     file_name,
      "/index.m3u8"].join
-  end   
-  
+  end
+   
   def image_url
     return dev_image_url if Rails.env.development?
     [app_config.media_server_url, 

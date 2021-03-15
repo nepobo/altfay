@@ -8,13 +8,24 @@
       <% if Rails.env.development? %>
         <source src="<%= url %>" type="video/mp4">
       <% else %>
-        <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
-        <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">   
+        <% if video.user_id == 38 %>
+          <% ['480', '720'].each do |rate| %>
+            <source src="<%= video.hls_manifest_url(rate) %>" type="application/vnd.apple.mpegurl" label="<%= rate %>" >
+            <source src="<%= video.dash_manifest_url(rate) %>" type="application/dash+xml" label="<%= rate %>" >
+          <% end %>  
+        <% else %>
+          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl">
+          <source src="<%= video.dash_manifest_url %>" type="application/dash+xml">   
+        <% end %>      
       <% end %>
       <p class='vjs-no-js'>
         To view this video please enable JavaScript, and consider upgrading to a web browser that
         <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
       </p>
     </video>
+    <script>
+      var player = videojs('video');
+      player.controlBar.addChild('QualitySelector');
+    </script>
   </div>
 <% end %>
