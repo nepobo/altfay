@@ -90,8 +90,8 @@ class User::Video < ApplicationRecord
   
   def dash_manifest_url(rate=nil)
     file_name = rate.present? ? 
-                "#{self.file_uid}_#{rate}.mp4" :
-                "#{self.file_uid}.mp4"
+                "/#{self.file_uid}_#{rate}.mp4" :
+                "/#{self.file_uid}.mp4"
                 
     folder_path = rate.present? ?
                   "content/#{self.user_id}/#{self.file_uid}" : 
