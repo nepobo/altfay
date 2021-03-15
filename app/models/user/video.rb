@@ -94,8 +94,8 @@ class User::Video < ApplicationRecord
                 "#{self.file_uid}.mp4"
                 
     folder_path = rate.present? ?
-                  "content/#{self.user_id}/#{self.file_uid}/" : 
-                  "content/#{self.user_id}/" 
+                  "content/#{self.user_id}/#{self.file_uid}" : 
+                  "content/#{self.user_id}" 
                 
     [app_config.video_stream_url, folder_path, file_name, "/manifest.mpd"].join
   end
@@ -106,8 +106,8 @@ class User::Video < ApplicationRecord
                 "/#{self.file_uid}.mp4"
     
     folder_path = rate.present? ?
-                  "content/#{self.user_id}/#{self.file_uid}/" : 
-                  "content/#{self.user_id}/"             
+                  "content_hls/#{self.user_id}/#{self.file_uid}" : 
+                  "content_hls/#{self.user_id}"             
                 
     [app_config.video_stream_url, folder_path, file_name, "/index.m3u8"].join
   end
