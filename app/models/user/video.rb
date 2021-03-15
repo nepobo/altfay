@@ -90,26 +90,26 @@ class User::Video < ApplicationRecord
   
   def dash_manifest_url(rate=nil)
     file_name = rate.present? ? 
-                "/#{self.file_uid}_#{rate}.mp4" :
-                "/#{self.file_uid}.mp4"
+                "#{self.file_uid}_#{rate}.mp4" :
+                "#{self.file_uid}.mp4"
                 
-    [app_config.video_stream_url, 
-     "content/", 
-     self.user_id, 
-     file_name,
-     "/manifest.mpd"].join
+    folder_path = rate.present? ?
+                  "content/#{self.user_id}/#{self.file_uid}/" : 
+                  "content/#{self.user_id}/" 
+                
+    [app_config.video_stream_url, folder_path, file_name, "/manifest.mpd"].join
   end
     
   def hls_manifest_url(rate=nil)
     file_name = rate.present? ? 
                 "/#{self.file_uid}_#{rate}.mp4" :
                 "/#{self.file_uid}.mp4"
+    
+    folder_path = rate.present? ?
+                  "content/#{self.user_id}/#{self.file_uid}/" : 
+                  "content/#{self.user_id}/"             
                 
-    [app_config.video_stream_url, 
-     "content_hls/", 
-     self.user_id, 
-     file_name,
-     "/index.m3u8"].join
+    [app_config.video_stream_url, folder_path, file_name, "/index.m3u8"].join
   end
    
   def image_url
