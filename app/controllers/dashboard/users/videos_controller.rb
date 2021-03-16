@@ -1,5 +1,5 @@
 class Dashboard::Users::VideosController < DashboardController
-  before_action :find_video, only: [:edit, :show, :update, :retranscode]
+  before_action :find_video, only: [:edit, :show, :update]
   
   respond_to :html, :json
   
@@ -52,6 +52,12 @@ class Dashboard::Users::VideosController < DashboardController
   end 
   
   def retranscode
+    unless current_user.admin?
+      redirect_back(fallback_location: dashboard_files_path)
+      return
+    end
+      
+    @video = User::Video.find params[:id]
     Media::RetranscodeVideo.new(@video).perform
     redirect_back(fallback_location: dashboard_files_path)
   end         
