@@ -1,21 +1,29 @@
 <% if video.failed? %>
-  <h3><%= I18n.t("video.video_transcoding_failed") %></h3>
+  <div class="pd-20 text-center">
+    <div class="spinner-border text-primary mg-b-15" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>  
+    <h4><%= I18n.t("video.video_transcoding_failed") %></h4>
+  </div>
 <% elsif video.transcoding? %>
-  <h3><%= I18n.t("video.video_transcoding_in_progress") %></h3>
+  <div class="pd-20 text-center">
+    <div class="spinner-border text-primary mg-b-15" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>  
+    <h4><%= I18n.t("video.video_transcoding_in_progress") %></h4>
+  </div>
 <% else %>
   <div class="video-js-responsive-container vjs-hd">
     <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{ "controls": true, "preload": "auto", "playbackRates": [0.5, 1, 1.5, 2] }'>
       <% if Rails.env.development? %>
-        <source src="<%= url %>" type="video/mp4">
+        <source src="<%= video.url %>" type="video/mp4">
       <% else %>
-        <% if video.user_id == 38 %>
-          <% ['480', '720'].each do |rate| %>
+        <% if video.multiformat %>
+          <% ['hd', 'sd'].each do |rate| %>
             <source src="<%= video.hls_manifest_url(rate) %>" type="application/vnd.apple.mpegurl" label="<%= rate %>" >
-            <!-- <source src="<%#= video.dash_manifest_url(rate) %>" type="application/dash+xml" label="<%#= rate %>" > -->
           <% end %>  
         <% else %>
-          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl" label="720" >
-          <!-- <source src="<%#= video.dash_manifest_url %>" type="application/dash+xml"> -->  
+          <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl" label="hd" >
         <% end %>      
       <% end %>
       <p class='vjs-no-js'>

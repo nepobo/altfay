@@ -99,6 +99,7 @@ Rails.application.routes.draw do
         resources :documents, only: [:index, :edit, :update]
         resources :videos, only: [:index, :show, :edit, :update] do 
           resources :time_stamps
+          put :retranscode, on: :member
           collection do 
             patch :sort
           end  

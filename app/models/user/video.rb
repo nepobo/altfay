@@ -87,7 +87,7 @@ class User::Video < ApplicationRecord
   def url
     [app_config.media_server_url, "videos/", self.file_uid].join
   end
-  
+    
   def dash_manifest_url(rate=nil)
     file_name = rate.present? ? 
                 "/#{self.file_uid}_#{rate}.mp4" :

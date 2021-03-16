@@ -1,5 +1,5 @@
 class Dashboard::Users::VideosController < DashboardController
-  before_action :find_video, only: [:edit, :show, :update]
+  before_action :find_video, only: [:edit, :show, :update, :retranscode]
   
   respond_to :html, :json
   
@@ -21,12 +21,10 @@ class Dashboard::Users::VideosController < DashboardController
   
   def show
     @time_stamp = @video.time_stamps.find_by_id params[:ts] if params.key?(:ts)
-    if @time_stamp.present? 
-      @video_title = [@video.title, @time_stamp.title].join(". ")
-      @url = @time_stamp.url
+    @video_title = if @time_stamp.present? 
+      [@video.title, @time_stamp.title].join(". ")
     else 
-      @video_title = @video.user_file&.name || @video.title
-      @url = @video.url
+      @video.user_file&.name || @video.title
     end
     respond_modal_with @video
   end  
@@ -51,7 +49,12 @@ class Dashboard::Users::VideosController < DashboardController
     end
 
     head :ok
-  end        
+  end 
+  
+  def retranscode
+    Media::RetranscodeVideo.new(@video).perform
+    redirect_back(fallback_location: dashboard_files_path)
+  end         
 
   private
   

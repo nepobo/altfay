@@ -1,13 +1,22 @@
 class Api::V1::VideosController < ApiBaseController
+  before_action :find_video
   
   def update_transcoding_status
-    video = User::Video.find_by_file_uid params[:id]
-    if params[:status] == "ready" 
-      video.ready!
-      video.update_attributes(duration: params[:duration]) if params[:duration].present?
+    if params[:status] == 'ready' 
+      @video.ready!
+      @video.update_attributes(multiformat: params[:multiformat] || false, 
+                               duration: params[:duration] || 0)
+    elsif params[:status] == 'transcoding'
+      @video.transcoding!  
     else 
-      video.failed!
-    end   
+      @video.failed!
+      begin
+        AdminMailer.transcode_video_error(@video).deliver_now
+      rescue => e
+        logger.error e.message
+      end    
+    end
+        
     render json: { success: true }, status: 200
   rescue => e
     logger.error e.message
@@ -16,12 +25,17 @@ class Api::V1::VideosController < ApiBaseController
   end
   
   def update_duration
-    video = User::Video.find_by_file_uid params[:id]
-    if video && video.update_attributes(duration: params[:duration])  
+    if @video && @video.update_attributes(duration: params[:duration])  
       render json: { success: true }, status: 200
     else
       render json: { success: false }, status: 500
     end  
-  end 
+  end
+  
+  private
+  
+  def find_video
+    @video = User::Video.kept.where(file_uid: params[:id]).last
+  end   
 
 end

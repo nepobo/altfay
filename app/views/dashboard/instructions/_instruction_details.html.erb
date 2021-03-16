@@ -32,7 +32,7 @@
 <% if (video = User::Video.where(file_uid: instruction.video_uid).first).present? %>
   <div class="row">
     <div class="col-md-12">
-      <%= render "dashboard/shared/video", video: video, url: video.url %>
+      <%= render "dashboard/shared/video", video: video %>
     </div>
   </div>
 <% end %>
