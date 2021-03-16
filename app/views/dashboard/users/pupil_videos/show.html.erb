@@ -4,7 +4,11 @@
 
 <% if [2, 38].include?(current_user&.id) %>
   <%= link_to 'Download', @video.url %>
-<% end %> 
+<% end %>
+
+<% if current_user&.id == 38 && !video.multiformat %>
+  <%= link_to 'Retranscode', retranscode_dashboard_video_path(@video), method: :put, class: 'mg-l-5' %>
+<% end %>
 
 <% if @video.time_stamps.not_default.any? %>
   <div class="pd-5">

@@ -43,7 +43,7 @@
             <% end %>
             <%= link_to retranscode_dashboard_video_path(video), method: :put, class: "dropdown-item" do %>
               <i data-feather="refresh-ccw"></i> Retranscode
-            <% end if current_user&.id == 38 %> 
+            <% end if current_user&.id == 38 && !video.multiformat %> 
           <% end %>
         <% elsif file.document? %>
           <% document = file.content %>
