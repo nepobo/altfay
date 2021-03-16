@@ -6,7 +6,7 @@
   <%= link_to 'Download', @video.url %>
 <% end %>
 
-<% if current_user&.id == 38 && !video.multiformat %>
+<% if current_user&.id == 38 && !@video.multiformat %>
   <%= link_to 'Retranscode', retranscode_dashboard_video_path(@video), method: :put, class: 'mg-l-5' %>
 <% end %>
 
