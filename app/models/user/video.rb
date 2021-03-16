@@ -169,11 +169,11 @@ class User::Video < ApplicationRecord
    end
   
    def destroy_video_on_media_server
-     #unless Media::DestroyVideo.new(self).perform
-     #  errors.add :base, I18n.t("video.errors.unable_to_destroy")
-     #  throw(:abort) 
-     #end
-     Media::DestroyVideo.new(self).perform
+     unless Media::DestroyVideo.new(self).perform
+       errors.add :base, I18n.t("video.errors.unable_to_destroy")
+       throw(:abort) 
+     end
+     #Media::DestroyVideo.new(self).perform
    end
    
    def create_video_on_media_server
