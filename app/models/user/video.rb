@@ -31,8 +31,7 @@ class User::Video < ApplicationRecord
   after_create :create_video_on_media_server
     
   validates :title, presence: true
-  validates :access_level, numericality: { only_integer: true }
-  validates_inclusion_of :access_level, in: 0..10
+  validates :file_uid, uniqueness: true
   validates :description, length: { maximum: 500 }
   validate :file_presence
   
@@ -40,7 +39,6 @@ class User::Video < ApplicationRecord
   scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
   scope :find_by_category, -> (category_id) { where(video_category_id: category_id) }
-  scope :free, -> { where(access_level: 0) }
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
