@@ -11,7 +11,7 @@
             <p class="mg-b-0"><%= course.category.name %></p>
             <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
             <div class="progress mt-1">
-              <div class="progress-bar bg-success" role="progressbar" style="width: <%= course.progress %>%;" aria-valuenow="<%= course.progress %>" aria-valuemin="0" aria-valuemax="100"><%= course.progress %>%</div>
+              <div class="progress-bar bg-success" role="progressbar" style="width: <%= course.progress(user: current_user) %>%;" aria-valuenow="<%= course.progress(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"><%= course.progress(user: current_user) %>%</div>
             </div>
           </div>
           <div class="card-footer tx-13">

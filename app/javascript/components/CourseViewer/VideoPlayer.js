@@ -36,7 +36,8 @@ class VideoPlayer extends React.Component {
                      }]
                     )
     this.player.on('ended', () => {
-      alert('ended')
+      //alert('ended')
+      this.props.markLectionCompleted(this.props.lection)
     })                
   }
 
@@ -44,7 +45,6 @@ class VideoPlayer extends React.Component {
     //if (this.player) {
     //  this.player.dispose()
     //}
-    this.props.markLectionCompleted(this.props.lection)
   }
 
   componentDidUpdate(prevProps) {

@@ -11,7 +11,18 @@ class Tutor::VideosController < ApplicationController
       @video_title = @video.user_file&.name || @video.title
     end
     respond_modal_with @video
-  end  
+  end
+  
+  def retranscode
+    unless current_user.admin?
+      redirect_back(fallback_location: root_path)
+      return
+    end
+      
+    @video = User::Video.find params[:id]
+    Media::RetranscodeVideo.new(@video).perform
+    redirect_back(fallback_location: root_path)
+  end   
   
   private
   

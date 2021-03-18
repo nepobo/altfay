@@ -54,13 +54,20 @@ module Course
        ".png?t=#{self.updated_at.to_i}"].join
     end
     
-    def progress
+    def progress(user:)
       return 0 if lections.blank?
-      (lection_trackers.completed.size.to_f / lections.size.to_f * 100).round(0)
+      completed_lections = lection_trackers.for_user(user)
+                                           .completed
+                                           .size
+                                           .to_f 
+      total_lections = lections.size.to_f
+      (completed_lections / total_lections * 100).round(0)
     end
     
     def last_visited_lection_by(user)
-      return lections.ordered.first if lection_trackers.blank?
+      return lections.ordered.first if lection_trackers.for_user(user)
+                                                       .visited
+                                                       .blank?
       lection_trackers.for_user(user).visited.first.lection
     end   
     
