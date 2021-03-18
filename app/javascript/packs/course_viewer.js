@@ -11,7 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     <Router>
       <Route 
         path="/:locale/pupil/courses/:courseSlug/lecture/:lectionId"
-        render={(props) => <CourseViewer {...props} course={course} trackers={trackers} />} 
+        render={(props) => <CourseViewer preview={false} {...props} course={course} trackers={trackers} />} 
+      />
+      <Route 
+        path="/:locale/tutor/courses/:courseSlug/lecture/:lectionId"
+        render={(props) => <CourseViewer preview={true} {...props} course={course} trackers={trackers} />} 
       />
     </Router>,
     document.getElementById('courseViewer')

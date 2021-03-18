@@ -47,15 +47,16 @@ class Tutor::CoursesController < ApplicationController
   def publication
   end
   
-  def preview
+  def preview    
     course = @courses.find_by_slug params[:id]
-    lection = course.sections.ordered.first.lections.ordered.first
+    lection = course.lections.ordered.first
     redirect_to tutor_course_lection_path(course, lection)
   end
   
   def lecture
-    @course = @courses.find_by_slug params[:id]
+    @course = @courses.find_by_slug params[:course_slug]
     @lection = @course.lections.find params[:lection_id]
+    @trackers = Course::LectionTracker.none
     render layout: 'course'
   end     
       

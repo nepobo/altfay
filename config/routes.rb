@@ -254,7 +254,7 @@ Rails.application.routes.draw do
       get '/courses/:id/publication', 
           to: 'courses#show', 
           as: :course_publication
-      get 'courses/:id/lecture/:lection_id', 
+      get 'courses/:course_slug/lecture/:lection_id', 
           to: 'courses#lecture',
           as: :course_lection 
     end      

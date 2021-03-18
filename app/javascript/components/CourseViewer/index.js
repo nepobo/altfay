@@ -38,6 +38,7 @@ class CourseViewer extends React.Component {
   
   calculateProgress(trackers, lections) {
     if (lections.length == 0) { return 0 }
+    if (this.props.preview) { return 0 }
     return Math.round(trackers.filter(tr => tr.completed_at !== null).length / lections.length * 100)
   }
   
@@ -54,8 +55,11 @@ class CourseViewer extends React.Component {
     event.preventDefault()
     
     const { course, trackers } = this.state,
-          locale = this.props.match.params.locale,
-          url = Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale})
+          locale = this.props.match.params.locale
+    
+    const url = this.props.preview ?
+                Routes.tutor_course_lection_path(course.slug, lection.id, {locale: locale}) :
+                Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale})
     
     this.setState({ currentLection: lection, finishCourseMessageIsActive: false }, () => {
       window.history.pushState({}, lection.title, url)
@@ -63,30 +67,34 @@ class CourseViewer extends React.Component {
       this.setState({ prevLection: this.findPrevLection(),
                       nextLection: this.findNextLection() })
       
-      client.markLectionStarted(course.id, lection.id)
-      .then((tracker) => {
-        if (tracker.id) {
-          let newTrackers = []
-          if (trackers.findIndex(tr => tr.id === tracker.id) !== -1) {
-            newTrackers = trackers.map(tr => {
-              if (tr.id === tracker.id) {
-                return tracker
-              } else {
-                return tr
-              }
-            })
-          } else {
-            newTrackers = [...trackers, tracker]
+      if (!this.props.preview) {
+        client.markLectionStarted(course.id, lection.id)
+        .then((tracker) => {
+          if (tracker.id) {
+            let newTrackers = []
+            if (trackers.findIndex(tr => tr.id === tracker.id) !== -1) {
+              newTrackers = trackers.map(tr => {
+                if (tr.id === tracker.id) {
+                  return tracker
+                } else {
+                  return tr
+                }
+              })
+            } else {
+              newTrackers = [...trackers, tracker]
+            }
+            
+            this.setState({ trackers: newTrackers,
+                            progress: this.calculateProgress(newTrackers, course.lections) })
           }
-          
-          this.setState({ trackers: newTrackers,
-                          progress: this.calculateProgress(newTrackers, course.lections) })
-        }
-      })
+        })
+      }
     })
   }
   
   markLectionCompleted = (lection) => {
+    if (this.props.preview) { return }
+    
     client.markLectionCompleted(this.state.course.id, lection.id)
     .then((tracker) => {
       if (tracker.id) {
@@ -195,7 +203,7 @@ class CourseViewer extends React.Component {
                   className='course-progress'
                 />
               </span>  
-              <CourseTopMenuPopover course={course} locale={locale} /> 
+              <CourseTopMenuPopover course={course} locale={locale} preview={this.props.preview} /> 
             </div>  
           </div>
           <div className="course-content-body">
