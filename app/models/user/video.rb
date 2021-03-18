@@ -39,6 +39,7 @@ class User::Video < ApplicationRecord
   scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
   scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
   scope :find_by_category, -> (category_id) { where(video_category_id: category_id) }
+  scope :free, -> { where(access_level: 0) }
   scope :ready_for_sharing, -> { where(status: "ready") }
                                              
   def self.accessible_for(user)
