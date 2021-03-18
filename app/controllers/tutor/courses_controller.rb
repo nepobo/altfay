@@ -47,6 +47,9 @@ class Tutor::CoursesController < ApplicationController
   def publication
   end
   
+  def users
+  end  
+  
   def preview    
     course = @courses.find_by_slug params[:id]
     lection = course.lections.ordered.first

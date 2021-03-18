@@ -3,6 +3,7 @@ import Details from './Details'
 import Price from './Price'
 import Curriculum from './Curriculum'
 import Publication from './Publication'
+import Users from './Users'
 import CourseCreatorHeader from './CourseCreatorHeader'
 import { Route, Switch } from 'react-router-dom'
 
@@ -22,13 +23,14 @@ class CourseCreator extends React.Component {
   }
   
   render() {   
-    const { course, categories } = this.state
-    const { locale } = this.props.match.params
+    const { course, categories } = this.state,
+          { locale } = this.props.match.params,
+          pathname = this.props.location.pathname
     
     return (
       <div>
         <div>
-          <CourseCreatorHeader course={ course } locale={ locale } />
+          <CourseCreatorHeader course={course} locale={locale} pathname={pathname} />
         </div>
         
         <Switch>
@@ -51,6 +53,11 @@ class CourseCreator extends React.Component {
             exact 
             path="/:locale/tutor/courses/:courseId/publication" 
             render={(props) => <Publication {...props} course={course} onUpdateCourse={this.updateCourse} />}
+          />
+          <Route 
+            exact 
+            path="/:locale/tutor/courses/:courseId/users" 
+            render={(props) => <Users {...props} course={course} />}
           />
         </Switch>
       </div>
