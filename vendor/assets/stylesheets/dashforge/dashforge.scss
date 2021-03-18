@@ -12649,7 +12649,7 @@ textarea.parsley-success:focus {
     order: 1; }
     @media (min-width: 992px) {
       .navbar-header .navbar-brand {
-        width: 300px;
+        width: 120px;
         padding: 0 0 0 20px; } }
   .navbar-header .burger-menu {
     margin-left: 18px;
@@ -12884,7 +12884,7 @@ textarea.parsley-success:focus {
       align-items: center;
       flex-direction: row;
       padding: 0;
-      width: 100%;
+      width: auto;
       max-width: 780px;
       margin-top: -3px; } }
   .navbar-menu .nav-item + .nav-item {
