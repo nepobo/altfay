@@ -8,7 +8,8 @@ class AdminMailer < ApplicationMailer
   
   def transcode_video_error(video)
     @video = video
-    mail(subject: 'Transcode video error')
+    mail(to: 'ivfefilov@gmail.com',
+         subject: 'Transcode video error')
   end
   
 end
