@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210312102836) do
+ActiveRecord::Schema.define(version: 20210316083229) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -1080,6 +1080,7 @@ ActiveRecord::Schema.define(version: 20210312102836) do
     t.boolean "is_free", default: false
     t.datetime "discarded_at"
     t.bigint "duration"
+    t.boolean "multiformat", default: false
     t.index ["discarded_at"], name: "index_user_videos_on_discarded_at"
     t.index ["user_id"], name: "index_user_videos_on_user_id"
   end

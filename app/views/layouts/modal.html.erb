@@ -1,3 +1,6 @@
+<%= javascript_include_tag 'videojs/video.min', 'videojs/videojs-quality-selector.min' %>
+<%= stylesheet_link_tag 'videojs/videojs-quality-selector' %>
+
 <div class="modal" id="mainModal" tabindex="-1" role="dialog" aria-labelledby="mainModalLabel" aria-hidden="true">
   <div class="modal-dialog <%= yield :modal_size if content_for? :modal_size %>">
     <div class="modal-content">
@@ -9,12 +12,12 @@
       </div>
             
       <%= yield %>
+      
     </div>
   </div>
 </div>
 
-<script src="https://vjs.zencdn.net/7.6.5/video.js"></script>
-<%= javascript_include_tag 'modal' %>
+<%= javascript_include_tag 'dashboard_modal' %>
 
 <script type="text/javascript">
   <% if flash.now[:success] %>

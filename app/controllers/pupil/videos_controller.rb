@@ -6,10 +6,8 @@ class Pupil::VideosController < ApplicationController
   def show
     if @time_stamp.present? 
       @video_title = [@video.title, @time_stamp.title].join(". ")
-      @url = @time_stamp.url
     else 
       @video_title = @video.user_file&.name || @video.title
-      @url = @video.url
     end
     respond_modal_with @video
   end  

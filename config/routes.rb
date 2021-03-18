@@ -126,7 +126,7 @@ Rails.application.routes.draw do
               get :open_description_modal
               put :update_description
               delete :destroy_attachment
-            end  
+            end
           end  
         end   
       end
@@ -135,7 +135,7 @@ Rails.application.routes.draw do
           as: :pupil_homeworks_subject
           
       resources :videos, only: :show
-            
+                  
       resources :courses, only: [:index, :show]
       get 'courses/:course_slug/lecture/:lection_id', 
           to: 'courses#lecture',
@@ -236,7 +236,8 @@ Rails.application.routes.draw do
       end
       
       resources :videos, only: :show do 
-        resources :time_stamps 
+        resources :time_stamps
+        put :retranscode, on: :member 
       end
       
       resources :events, only: :index

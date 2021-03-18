@@ -49,6 +49,9 @@
             <%= link_to tutor_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
+            <%= link_to retranscode_tutor_video_path(video), method: :put, class: "dropdown-item" do %>
+              <i data-feather="refresh-ccw"></i> Retranscode
+            <% end if current_user&.id == 38 && !video.multiformat %>
           <% end %>
         <% elsif file.document? %>
           <% document = file.content %>

@@ -31,8 +31,7 @@ class User::Video < ApplicationRecord
   after_create :create_video_on_media_server
     
   validates :title, presence: true
-  validates :access_level, numericality: { only_integer: true }
-  validates_inclusion_of :access_level, in: 0..10
+  validates :file_uid, uniqueness: true
   validates :description, length: { maximum: 500 }
   validate :file_presence
   
@@ -87,23 +86,31 @@ class User::Video < ApplicationRecord
   def url
     [app_config.media_server_url, "videos/", self.file_uid].join
   end
-  
-  def dash_manifest_url
-    [app_config.video_stream_url, 
-     "content/", 
-     self.user_id, 
-     "/#{self.file_uid}.mp4",
-     "/manifest.mpd"].join
-  end 
-  
-  def hls_manifest_url
-    [app_config.video_stream_url, 
-     "content_hls/", 
-     self.user_id, 
-     "/#{self.file_uid}.mp4",
-     "/index.m3u8"].join
-  end   
-  
+    
+  def dash_manifest_url(rate=nil)
+    file_name = rate.present? ? 
+                "/#{self.file_uid}_#{rate}.mp4" :
+                "/#{self.file_uid}.mp4"
+                
+    folder_path = rate.present? ?
+                  "content/#{self.user_id}/#{self.file_uid}" : 
+                  "content/#{self.user_id}" 
+                
+    [app_config.video_stream_url, folder_path, file_name, "/manifest.mpd"].join
+  end
+    
+  def hls_manifest_url(rate=nil)
+    file_name = rate.present? ? 
+                "/#{self.file_uid}_#{rate}.mp4" :
+                "/#{self.file_uid}.mp4"
+    
+    folder_path = rate.present? ?
+                  "content_hls/#{self.user_id}/#{self.file_uid}" : 
+                  "content_hls/#{self.user_id}"             
+                
+    [app_config.video_stream_url, folder_path, file_name, "/index.m3u8"].join
+  end
+   
   def image_url
     return dev_image_url if Rails.env.development?
     [app_config.media_server_url, 
@@ -161,11 +168,11 @@ class User::Video < ApplicationRecord
    end
   
    def destroy_video_on_media_server
-     #unless Media::DestroyVideo.new(self).perform
-     #  errors.add :base, I18n.t("video.errors.unable_to_destroy")
-     #  throw(:abort) 
-     #end
-     Media::DestroyVideo.new(self).perform
+     unless Media::DestroyVideo.new(self).perform
+       errors.add :base, I18n.t("video.errors.unable_to_destroy")
+       throw(:abort) 
+     end
+     #Media::DestroyVideo.new(self).perform
    end
    
    def create_video_on_media_server
