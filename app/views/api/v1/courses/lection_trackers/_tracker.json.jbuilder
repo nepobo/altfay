@@ -1,2 +1,1 @@
-json.extract! tracker, :id, :user_id, :lection_id, :completed_at,
-                       :last_visited_at
+json.extract! tracker, :id, :license_id, :completed_at, :lection_id, :last_visited_at

@@ -127,6 +127,12 @@ ru:
       publish_info: Опубликованный курс будет доступен для покупки в разделе 'Курсы'
       users: Пользователи
       editor: Редактор курса
+      license:
+        start_date: Дата начала
+        expire_date: Активен до
+        order_date: Дата покупки
+        user_name: Имя
+        progress: Прогресс
     course_viewer:
       unable_to_render: Невозможно воспроизвести содержимое лекции
       page: Страница

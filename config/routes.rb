@@ -137,7 +137,7 @@ Rails.application.routes.draw do
       resources :videos, only: :show
                   
       resources :courses, only: [:index, :show]
-      get 'courses/:course_slug/lecture/:lection_id', 
+      get 'courses/:id/lecture/:lection_id', 
           to: 'courses#lecture',
           as: :course_lection 
     end
@@ -451,7 +451,8 @@ Rails.application.routes.draw do
            end
            resources :lection_trackers, only: [:index, :create] do 
              put :complete_lection, on: :collection
-           end 
+           end
+           resources :licenses, only: :index 
          end
        end 
      end

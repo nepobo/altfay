@@ -126,6 +126,12 @@ en:
       less_then_price: Must be less then main price
       users: Users
       editor: Course Editor
+      license:
+        start_date: Start Date
+        expire_date: Expire Date
+        order_date: Order Date
+        user_name: User Name
+        progress: Progress
     course_viewer:
       unable_to_render: Unable to render lecture content
       page: Page

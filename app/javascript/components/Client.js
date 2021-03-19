@@ -258,6 +258,14 @@ class Client {
       });        
   }
   
+  getCourseLicenses(courseId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/licenses.json')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(window.base_url + url, {
       method: method,

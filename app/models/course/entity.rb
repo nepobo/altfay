@@ -20,9 +20,10 @@ module Course
                         dependent: :destroy
                         
     has_many :lections, through: :sections 
-    
-    has_many :lection_trackers, class_name: 'Course::LectionTracker',
-                                foreign_key: :course_id
+                                
+    has_many :licenses, class_name: 'Course::License',
+                        foreign_key: :course_id,
+                        dependent: :destroy            
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
@@ -53,23 +54,6 @@ module Course
        self.id,
        ".png?t=#{self.updated_at.to_i}"].join
     end
-    
-    def progress(user:)
-      return 0 if lections.blank?
-      completed_lections = lection_trackers.for_user(user)
-                                           .completed
-                                           .size
-                                           .to_f 
-      total_lections = lections.size.to_f
-      (completed_lections / total_lections * 100).round(0)
-    end
-    
-    def last_visited_lection_by(user)
-      return lections.ordered.first if lection_trackers.for_user(user)
-                                                       .visited
-                                                       .blank?
-      lection_trackers.for_user(user).visited.first.lection
-    end   
     
     private
     

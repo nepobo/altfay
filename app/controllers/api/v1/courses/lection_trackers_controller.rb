@@ -1,11 +1,10 @@
 class Api::V1::Courses::LectionTrackersController < DashboardApiController
   respond_to :json
   
-  before_action :find_course
+  before_action :find_course_license
   
   def index
-    lection = Course::Lection.find params[:lection_id]
-    @trackers = lection.trackers.for_user(current_user)
+    @trackers = @license.lection_trackers
   end
       
   def create
@@ -16,41 +15,37 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
       render partial: 'tracker', locals: { tracker: @tracker }                 
     else  
       render json: { success: false }
-      #render json: @tracker.errors, status: :unprocessable_entity 
     end
   end  
 
   def complete_lection
-    @tracker = @course.lection_trackers.where(user_id: current_user.id, 
-                                              lection_id: params[:lection_id])
-                                       .first      
+    @tracker = @license.lection_trackers.where(lection_id: params[:lection_id])
+                                        .first      
     
     if @tracker.complete
       render partial: 'tracker', locals: { tracker: @tracker } 
     else
       render json: { success: false }
-      #render json: @tracker.errors, status: :unprocessable_entity 
     end
   end
   
   private
   
-  def find_course
+  def find_course_license
     @course = Course::Entity.find params[:course_id]
+    @license = current_user.course_licenses.find_by_course_id @course.id
   end
   
   def update_or_create_tracker(lection)
-    tracker = @course.lection_trackers.where(user_id: current_user.id, 
-                                             lection_id: lection.id)
-                                      .first
+    tracker = @license.lection_trackers.where(lection_id: lection.id)
+                                       .first
     if tracker 
       tracker.update_attributes(last_visited_at: Time.zone.now)
       return tracker
     end                                     
     
-    @course.lection_trackers.create(user_id: current_user.id,
-                                    lection_id: lection.id,
-                                    last_visited_at: Time.zone.now)
+    @license.lection_trackers.create(lection_id: lection.id,
+                                     last_visited_at: Time.zone.now)
   end     
   
 end 

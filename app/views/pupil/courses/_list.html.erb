@@ -10,9 +10,11 @@
             </h5>
             <p class="mg-b-0"><%= course.category.name %></p>
             <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
-            <div class="progress mt-1">
-              <div class="progress-bar bg-success" role="progressbar" style="width: <%= course.progress(user: current_user) %>%;" aria-valuenow="<%= course.progress(user: current_user) %>" aria-valuemin="0" aria-valuemax="100"><%= course.progress(user: current_user) %>%</div>
-            </div>
+            <% if (license = course.licenses.where(user_id: current_user.id).first).present? %>
+              <div class="progress mt-1">
+                <div class="progress-bar bg-success" role="progressbar" style="width: <%= license.progress %>%;" aria-valuenow="<%= license.progress %>" aria-valuemin="0" aria-valuemax="100"><%= license.progress %>%</div>
+              </div>
+            <% end %>  
           </div>
           <div class="card-footer tx-13">
             <%= link_to t('view'), pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' %>
