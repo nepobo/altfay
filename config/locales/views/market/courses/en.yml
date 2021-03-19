@@ -11,7 +11,24 @@ en:
         category: Category
         description: Description
         content: Table of content
-        buy: Buy       
+        buy: Buy
+        it_includes: This course includes
+        video: video
+        lections:
+          zero: 0 lectures
+          one: "%{count} lecture"
+          few: "%{count} lectures"
+          many: "%{count} lectures"
+          other: "%{count} lectures"
+        resources: resources for download
+        lifetime_access: Lifetime access
+        mobile_device_access: Available on mobile devices
+        sections: 
+          zero: 0 sections
+          one: "%{count} section"
+          few: "%{count} sections"
+          many: "%{count} sections"
+          other: "%{count} sections"     
       categories_list:
         categories: Categories
         all_categories: All categories

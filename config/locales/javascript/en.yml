@@ -126,6 +126,7 @@ en:
       less_then_price: Must be less then main price
       users: Users
       editor: Course Editor
+      no_users: There are no users attending this course
       license:
         start_date: Start Date
         expire_date: Expire Date

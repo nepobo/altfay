@@ -55,6 +55,16 @@ module Course
        ".png?t=#{self.updated_at.to_i}"].join
     end
     
+    def total_video_duration
+      video_files = User::File.where(id: lections.map(&:content_id),
+                                     content_type: "User::Video") 
+      video_files.map(&:duration).sum                               
+    end
+    
+    def total_lection_resources
+      lections.map { |l| l.resources.size }.sum
+    end    
+    
     private
     
     def dev_image_url

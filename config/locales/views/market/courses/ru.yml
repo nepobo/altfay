@@ -12,6 +12,23 @@ ru:
         description: Описание
         content: Материалы курса
         buy: Купить
+        it_includes: Этот курс включает
+        video: видео
+        lections:
+          zero: 0 лекций
+          one: "%{count} лекция"
+          few: "%{count} лекции"
+          many: "%{count} лекций"
+          other: "%{count} лекций"
+        resources: ресурсов для скачивания
+        lifetime_access: Пожизненный доступ к курсу
+        mobile_device_access: Доступ на мобильных устройствах
+        sections: 
+          zero: 0 разделов
+          one: "%{count} раздел"
+          few: "%{count} раздела"
+          many: "%{count} разделов"
+          other: "%{count} разделов"
       categories_list:
         categories: Категории
         all_categories: Все категории

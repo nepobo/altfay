@@ -59,7 +59,7 @@ class Users extends React.Component {
           { isFetching && <Loader /> }
           { !isFetching && licenses.length === 0 &&
             <div className="text-center">
-              No licenses
+              { window.t('course.no_users') }
             </div>
           }
           { !isFetching && licenses.length > 0 &&
