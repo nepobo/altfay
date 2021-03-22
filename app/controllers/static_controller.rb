@@ -35,6 +35,9 @@ class StaticController < ApplicationController
   
   def reload_location
     @alert = I18n.t("warn_session_reset")
-  end 
+  end
+  
+  def data_policy
+  end  
 
 end

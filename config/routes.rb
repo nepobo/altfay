@@ -385,6 +385,7 @@ Rails.application.routes.draw do
     get :agreement, to: 'static#agreement'
     get 'android-app', to: 'static#android_app'
     match '/terms', to: 'users#terms', via: [:get, :post]
+    get 'data-policy', to: 'static#data_policy'
     get :reload_location, to: 'static#reload_location'
     get :schools, to: 'static#schools'
     get :organizations, to: 'static#organizations'

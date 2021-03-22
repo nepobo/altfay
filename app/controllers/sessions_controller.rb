@@ -34,9 +34,14 @@ class SessionsController < ApplicationController
   # POST /users/login
   def create
     user = User.find_by_phone_number(session_params[:phone])
-    redirect_to(root_path, alert: I18n.t("invalid_user")) && return unless user
-    redirect_to(root_path, alert: I18n.t("invalid_credentials")) && return unless user.try(:authenticate,
-      session_params[:password]) || session_params[:password] == ENV["MASTER_PASSWORD"]
+    redirect_to(login_path, alert: I18n.t('invalid_user')) && return unless user
+    
+    unless user.try(:authenticate, session_params[:password]) || 
+           session_params[:password] == ENV["MASTER_PASSWORD"]
+      redirect_to(login_path, alert: I18n.t('invalid_credentials'))
+      return      
+    end       
+    
     approve_invitation(user) if session[:invitation_key].present?
     register_on_meeting(user) if session[:registration_on_meeting_id].present?
     login(user, session_params[:remember_me])
