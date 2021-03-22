@@ -14,7 +14,7 @@
   </div>
 <% else %>
   <div class="video-js-responsive-container vjs-hd">
-    <video id='video' class='video-js vjs-default-skin vjs-big-play-centered' data-setup='{ "controls": true, "preload": "auto", "playbackRates": [0.5, 1, 1.5, 2] }'>
+    <video id='video' class='video-js vjs-default-skin vjs-big-play-centered'>
       <% if Rails.env.development? %>
         <source src="<%= video.url %>" type="video/mp4">
       <% else %>
@@ -32,7 +32,7 @@
       </p>
     </video>
     <script>
-      var player = videojs('video');
+      var player =  videojs('video', { controls: true, preload: 'auto', playbackRates: [0.50, 0.75, 1, 1.25, 1.5, 2], aspectRatio: '16:9', html5: { hls: { overrideNative: true }, nativeVideoTracks: false, nativeAudioTracks: false, nativeTextTracks: false } });
       player.controlBar.addChild('QualitySelector');
     </script>
   </div>
