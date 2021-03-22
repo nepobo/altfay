@@ -58,7 +58,7 @@ module Course
     def total_video_duration
       video_files = User::File.where(id: lections.map(&:content_id),
                                      content_type: "User::Video") 
-      video_files.map(&:duration).sum                               
+      video_files.map(&:duration).compact.sum                               
     end
     
     def total_lection_resources
