@@ -1,26 +1,35 @@
 <header class="navbar navbar-header navbar-header-fixed">
-  <a href="" id="mainMenuOpen" class="burger-menu">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-  </a>
+  <% unless personal_page_company&.school? %>
+    <a href="" id="mainMenuOpen" class="burger-menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </a>
+  <% end %>  
   <% if layout == "chat" %>
     <a href="" id="chatContentClose" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
   <% end %>
-  <%= yield :mobile_back_button %>
   <div class="navbar-brand">
     <%= link_to root_path, class: "df-logo" do %>
-      Alt<span>fay</span>
+      <% if personal_page_company.present? %>
+        <span><%= personal_page_company.name %></span>
+      <% else %>
+        Alt<span>fay</span>
+      <% end %>  
     <% end %>
   </div>
   
   <div id="navbarMenu" class="navbar-menu-wrapper">
     <div class="navbar-menu-header">
       <%= link_to root_path, class: "df-logo" do %>
-        Alt<span>fay</span>
+        <% if personal_page_company.present? %>
+          <span><%= personal_page_company.name %></span>
+        <% else %>
+          Alt<span>fay</span>
+        <% end %>
       <% end %>
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div>
-    <%= render 'shared/menu/main_nav' %>
-    <%= render 'shared/menu/main_nav_mobile' %>
+    <%= render 'shared/menu/main_nav' unless personal_page_company&.school? %>
+    <%= render 'shared/menu/main_nav_mobile' unless personal_page_company&.school? %>
   </div>
   
   <div class="navbar-right">
@@ -69,8 +78,16 @@
         </div>
       </div>
     <% else %>
-      <%= link_to login_path, class: 'btn btn-buy' do %>
-        <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
+      <% if personal_page_company.present? && 
+            personal_page_company.school? 
+      %>
+        <%= link_to school_login_url(subdomain: personal_page&.subdomain), class: 'btn btn-buy' do %>
+          <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
+        <% end %>
+      <% else %>
+        <%= link_to login_path, class: 'btn btn-buy' do %>
+          <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
+        <% end %>
       <% end %>
     <% end %>
   </div>

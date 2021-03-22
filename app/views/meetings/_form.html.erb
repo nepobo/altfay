@@ -60,10 +60,12 @@
                 <%= f.label :access_mode, t("meeting.access_mode.for_pupils"), class: "custom-control-label", for: "meetingAccessModePupils" %>
               </div>
             <% end %>
-            <div class="custom-control custom-switch">
-              <%= f.radio_button :access_mode, :registration, class: "custom-control-input", id: "meetingAccessRegistration" %>
-              <%= f.label :access_mode, t("meeting.access_mode.registration"), class: "custom-control-label", for: "meetingAccessRegistration" %>
-            </div>
+            <% unless current_user.school_member? %>
+              <div class="custom-control custom-switch">
+                <%= f.radio_button :access_mode, :registration, class: "custom-control-input", id: "meetingAccessRegistration" %>
+                <%= f.label :access_mode, t("meeting.access_mode.registration"), class: "custom-control-label", for: "meetingAccessRegistration" %>
+              </div>
+            <% end %>
           </div>
         </div>
       </div>
