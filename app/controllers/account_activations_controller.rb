@@ -6,8 +6,6 @@ class AccountActivationsController < ApplicationController
   before_action :ensure_unauthenticated
   skip_before_action :ensure_user_activated?
   
-  layout "application_nosidebar"
-
   def new
     unless current_user.allowed_to_send_new_pin_for_action?("activate_account")
       render :verify_code

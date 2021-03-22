@@ -10,8 +10,8 @@ class ApplicationController < ActionController::Base
   before_action :check_subdomain
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
-  #around_action :set_time_zone, if: :current_user
   before_action :set_locale
+  around_action :set_time_zone, if: :current_user
   
   helper_method :current_user
   helper_method :current_company
@@ -63,10 +63,10 @@ class ApplicationController < ActionController::Base
     redirect_to login_path 
   end
   
-  #def set_time_zone(&block)
-  #  return unless current_user.present?
-  #  Time.use_zone(current_user.time_zone, &block)
-  #end
+  def set_time_zone(&block)
+    return unless current_user.present?
+    Time.use_zone(current_user.time_zone, &block)
+  end
   
   protected
   
@@ -94,23 +94,7 @@ class ApplicationController < ActionController::Base
   def current_company
     @current_company ||= current_user&.company 
   end
-    
-  #def find_current_order
-  #  if session[:order_id]
-  #    order = ::Shop::Order.cart.find_by_id session[:order_id]
-  #    if order.present?
-  #      @current_order = order
-  #    else
-  #      session.delete(:order_id)
-  #    end
-  #  end
-  #
-  #  if session[:order_id].blank?
-  #    @current_order = ::Shop::Order.create
-  #    session[:order_id] = @current_order.id
-  #  end
-  #end
-  
+      
   def personal_page
     @personal_page ||= ::PersonalPage.find_by_subdomain(request.subdomain)
   end
