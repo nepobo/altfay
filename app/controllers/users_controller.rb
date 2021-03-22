@@ -73,8 +73,6 @@ class UsersController < ApplicationController
       current_user.update_attributes(accepted_terms: true)
       login(current_user)
     end
-    
-    render layout: "login"
   end
   
   def update_language

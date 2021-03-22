@@ -5,8 +5,6 @@ class PasswordResetsController < ApplicationController
   before_action :find_user,  only: [:edit, :update]
   before_action :authenticated?, only: [:edit, :update]
   
-  layout "login"
-
   def index
     redirect_to new_password_reset_path
   end

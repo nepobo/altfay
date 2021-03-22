@@ -1,11 +1,13 @@
-<div class="container d-flex flex-column">
-  <div class="row align-items-center justify-content-center no-gutters min-vh-100">
+<% content_for :content_body_class, 'content-fixed content-auth' %>
+
+<div class="d-flex flex-column">
+  <div class="row align-items-center justify-content-center no-gutters">
 
 
       <div class="col-12 col-md-5 col-lg-4 py-8 py-md-11">
         
           <!-- Heading -->
-          <h1 class="font-bold text-center"><%= t("verify.password_reset.title") %></h1>
+          <h1 class="font-bold text-center tx-24"><%= t("verify.password_reset.title") %></h1>
 
           <!-- Text -->
           <p class="text-center mb-6"><%= t("verify.submit_code_title") %></p>

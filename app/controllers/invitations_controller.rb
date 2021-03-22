@@ -17,7 +17,6 @@ class InvitationsController < ApplicationController
       redirect_to(root_path) && return
     end
     session[:invitation_key] = params[:id]
-    render layout: "login"
   end
   
   def create

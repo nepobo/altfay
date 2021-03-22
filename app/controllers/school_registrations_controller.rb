@@ -2,9 +2,7 @@ class SchoolRegistrationsController < ApplicationController
   before_action :init_school
   before_action :ensure_unauthenticated
   skip_before_action :ensure_user_logged_in
-  
-  layout "login"
-  
+    
   def new
     @registration = SchoolRegistration.new(company_role: 'pupil')
   end
