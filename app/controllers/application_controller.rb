@@ -29,12 +29,10 @@ class ApplicationController < ActionController::Base
   
   # Default, unconfigured meeting options.
   def default_meeting_options
-    #invite_msg = I18n.t("invite_message")
     {
       user_is_moderator: false,
       meeting_logout_url: request.base_url + logout_meeting_path(@meeting),
       meeting_recorded: true,
-      #moderator_message: "#{invite_msg}\n\n#{request.base_url + meeting_path(@meeting)}",
       join_via_html5: true
     }
   end
@@ -76,7 +74,7 @@ class ApplicationController < ActionController::Base
   end
   
   def set_time_zone(&block)
-    Time.use_zone(current_user.time_zone, &block)
+    Time.use_zone((current_user&.time_zone || app_config.time_zone), &block)
   end
   
   def current_user
