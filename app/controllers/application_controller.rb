@@ -43,7 +43,7 @@ class ApplicationController < ActionController::Base
   end
   
   def ensure_user_logged_in
-    return if current_user
+    return if current_user.present?
     session[:return_to] = request.url if request.get?
     redirect_to login_path 
   end

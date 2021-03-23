@@ -327,6 +327,8 @@ GEM
     pundit (2.0.0)
       activesupport (>= 3.0.0)
     rack (2.0.7)
+    rack-cors (1.1.1)
+      rack (>= 2.0.0)
     rack-proxy (0.6.5)
       rack
     rack-test (1.1.0)
@@ -572,6 +574,7 @@ DEPENDENCIES
   pry-rails
   puma (~> 3.7)
   pundit
+  rack-cors
   rails (~> 5.1.6)
   rails-controller-testing
   rails-i18n (~> 5.1)

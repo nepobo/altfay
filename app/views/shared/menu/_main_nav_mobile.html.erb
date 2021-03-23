@@ -1,17 +1,19 @@
 <ul class="nav navbar-menu d-flex d-lg-none">
-  <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
-    <%= active_link_to courses_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
-      <i data-feather="shopping-bag"></i> <%= t('nav.marketplace') %>
-    <% end %>
-    <div class="navbar-menu-sub">
-      <div class="d-lg-flex">
-        <ul>
-          <%= active_link_to t('nav.courses'), courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
-          <%= active_link_to t('nav.trainers'), tutors_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] %>
-        </ul>
+  <% unless (current_user&.school_member? || personal_page_company&.school?) %>
+    <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
+      <%= active_link_to courses_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
+        <i data-feather="shopping-bag"></i> <%= t('nav.marketplace') %>
+      <% end %>
+      <div class="navbar-menu-sub">
+        <div class="d-lg-flex">
+          <ul>
+            <%= active_link_to t('nav.courses'), courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
+            <%= active_link_to t('nav.trainers'), tutors_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] %>
+          </ul>
+        </div>
       </div>
-    </div>
-  </li>
+    </li>
+  <% end %>
   
   <% if current_user %>
     <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
@@ -31,7 +33,6 @@
               <% if policy(User::Homework).show_menu_link_for_tutor? %>
                 <%= active_link_to t('nav.tutor.homeworks'), tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
               <% end %>
-              <%#= active_link_to t('nav.tutor.recordings'), tutor_recordings_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
             </ul>
           </div>
         </div>
@@ -39,12 +40,14 @@
     
       <li class="nav-item with-sub <%= ['tutor/contacts', 'tutor/groups'].include?(params[:controller]) ? 'active' : '' %>">
         <%= active_link_to tutor_contacts_path, class: 'nav-link' do %>
-          <i data-feather="users"></i> <%= t('nav.users') %>
+          <i data-feather="users"></i> <%= current_user.school_member? ? t('nav.pupils') : t('nav.users') %>
         <% end %>
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
-              <%= active_link_to t('nav.tutor.contacts'), tutor_contacts_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
+              <%= active_link_to tutor_contacts_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= current_user.school_member? ? t('nav.pupils_list') : t('nav.users') %>
+              <% end %>
               <% if policy(User::Group).index? %>
                 <%= active_link_to t('nav.tutor.groups'), tutor_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' %>
               <% end %>
@@ -56,34 +59,40 @@
         
     <li class="nav-item with-sub <%= ['meetings', 'recordings'].include?(params[:controller]) ? 'active' : '' %>">
       <%= active_link_to meetings_path, class: 'nav-link', wrap_class: 'nav-item' do %>
-        <i data-feather="video"></i> <%= t('nav.meetings') %>
+        <i data-feather="video"></i> <%= current_user.school_member? ? t('nav.lessons') : t('nav.meetings') %>
       <% end %>
       <div class="navbar-menu-sub">
         <div class="d-lg-flex">
           <ul>
-            <%= active_link_to t('nav.meetings'), meetings_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
-            <%= active_link_to t('nav.recordings'), recordings_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
+            <%= active_link_to meetings_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+              <%= current_user.school_member? ? t('nav.lessons_schedule') : t('nav.meetings') %>
+            <% end %>
+            <%= active_link_to recordings_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+              <%= current_user.school_member? ? t('nav.lessons_recordings') : t('nav.recordings') %>
+            <% end %>
           </ul>
         </div>
       </div>
     </li>
     
-    <li class="nav-item with-sub <%= inside_pupil_module? ? 'active' : '' %>">
-      <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_class: 'nav-item' do %>
-        <i data-feather="bookmark"></i> <%= t('nav.my_learning') %>
-      <% end %>
-      <div class="navbar-menu-sub">
-        <div class="d-lg-flex">
-          <ul>
-            <%= active_link_to t('nav.pupil.courses'), pupil_courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
-            <%= active_link_to t('nav.pupil.files'), pupil_shared_files_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
-            <% if policy(User::Homework).show_menu_link_for_pupil? %>
-              <%= active_link_to t('nav.pupil.homeworks'), pupil_homeworks_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
-            <% end %>  
-          </ul>
+    <% unless current_user.school_tutor?  %>
+      <li class="nav-item with-sub <%= inside_pupil_module? ? 'active' : '' %>">
+        <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_class: 'nav-item' do %>
+          <i data-feather="bookmark"></i> <%= t('nav.my_learning') %>
+        <% end %>
+        <div class="navbar-menu-sub">
+          <div class="d-lg-flex">
+            <ul>
+              <%= active_link_to t('nav.pupil.courses'), pupil_courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
+              <%= active_link_to t('nav.pupil.files'), pupil_shared_files_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
+              <% if policy(User::Homework).show_menu_link_for_pupil? %>
+                <%= active_link_to t('nav.pupil.homeworks'), pupil_homeworks_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' %>
+              <% end %>  
+            </ul>
+          </div>
         </div>
-      </div>
-    </li>
+      </li>
+    <% end %>
     
     <% if current_user.company_admin? %>
       <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>

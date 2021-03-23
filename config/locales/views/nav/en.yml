@@ -25,7 +25,9 @@ en:
     content: Content
     marketplace: Marketplace
     lessons: Lessons
+    lessons_schedule: Lessons schedule
     pupils: Pupils
+    pupils_list: Pupils list
     pupil:
       tutors: Trainers
       events: Events

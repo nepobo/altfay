@@ -20,7 +20,8 @@ class User::HomeworkPolicy < ApplicationPolicy
   end  
 
   def show_menu_link_for_pupil?
-    user.tutors.with_role(:teacher).any?
+    user.tutors.with_role(:teacher).any? || 
+    user.school_pupil?
   end      
 
   class Scope < Scope

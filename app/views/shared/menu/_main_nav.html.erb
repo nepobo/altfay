@@ -17,7 +17,7 @@
     <% end %>
     <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
       <i data-feather="video"></i> <%= t('nav.my_learning') %>
-    <% end unless current_user.school_member? %>
+    <% end unless current_user.school_tutor? %>
     <% if current_user.company_admin? %>
       <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>
       <%= active_link_to link, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_company_module? do %>

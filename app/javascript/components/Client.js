@@ -267,8 +267,9 @@ class Client {
   }
   
   callApi(url, headers = {}, method = 'get', body = null) {
-    return fetch(window.base_url + url, {
+    return fetch(url, {
       method: method,
+      credentials: 'same-origin',
       headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json', 
                               'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') }, headers),
       body: (body ? JSON.stringify(body): null)

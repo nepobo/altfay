@@ -25,7 +25,9 @@ ru:
     content: Материалы
     marketplace: Каталог
     lessons: Уроки
+    lessons_schedule: Расписание уроков
     pupils: Ученики
+    pupils_list: Список учеников
     pupil:
       tutors: Тренеры
       events: События

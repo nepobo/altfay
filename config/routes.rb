@@ -130,9 +130,9 @@ Rails.application.routes.draw do
           end  
         end   
       end
-      get 'pupil/homeworks/subject/:subject_id', 
-          to: 'pupil/homeworks#subject',
-          as: :pupil_homeworks_subject
+      get 'homeworks/subject/:subject_id', 
+          to: 'homeworks#subject',
+          as: :homeworks_subject
           
       resources :videos, only: :show
                   
