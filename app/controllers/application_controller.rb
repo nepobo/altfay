@@ -8,19 +8,11 @@ class ApplicationController < ActionController::Base
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   
   #before_action :check_subdomain
-  before_action :set_locale
   before_action :ensure_user_logged_in
-  before_action :ensure_user_activated?, if: :current_user
-  #around_action :set_time_zone, if: :current_user
-  
-  helper_method :current_user
-  helper_method :current_company
-  helper_method :personal_page
-  helper_method :personal_page_company
-  helper_method :current_user_default_url
-  helper_method :redirect_back_url
-  helper_method :form_is_invalid?
-  
+  before_action :ensure_user_activated?, if: -> { current_user.present? }
+  before_action :set_locale
+  around_action :set_time_zone, if: -> { current_user.present? }
+
   protect_from_forgery with: :exception, prepend: true
   #protect_from_forgery with: :null_session, prepend: true
   rescue_from ActionController::InvalidAuthenticityToken, with: :warn_session_reset
@@ -33,11 +25,6 @@ class ApplicationController < ActionController::Base
   
   def admin_access_denied(exception)
     redirect_to root_path, alert: exception.message
-  end
-  
-  # Determines if a form field needs the is-invalid class.
-  def form_is_invalid?(obj, key)
-    'is-invalid' unless obj.errors.messages[key].empty?
   end
   
   # Default, unconfigured meeting options.
@@ -63,9 +50,11 @@ class ApplicationController < ActionController::Base
     redirect_to login_path 
   end
   
-  #def set_time_zone(&block)
-  #  Time.use_zone(current_user.time_zone, &block) if current_user.present?
-  #end
+  # Determines if a form field needs the is-invalid class.
+  def form_is_invalid?(obj, key)
+    'is-invalid' unless obj.errors.messages[key].empty?
+  end
+  helper_method :form_is_invalid?
   
   protected
   
@@ -86,22 +75,30 @@ class ApplicationController < ActionController::Base
     find_or_set_locale                             
   end
   
+  def set_time_zone(&block)
+    Time.use_zone(current_user.time_zone, &block)
+  end
+  
   def current_user
     return nil if cookies[:remember_token].blank?
     @current_user ||= ::User.find_by_remember_token(cookies[:remember_token])
   end
+  helper_method :current_user
   
   def current_company
     @current_company ||= current_user&.company 
   end
+  helper_method :current_company
       
   def personal_page
     @personal_page ||= ::PersonalPage.find_by_subdomain(request.subdomain)
   end
+  helper_method :personal_page
   
   def personal_page_company
     personal_page&.company
   end
+  helper_method :personal_page_company
   
   def current_user_default_url
     return path unless current_user
@@ -114,12 +111,14 @@ class ApplicationController < ActionController::Base
       tutor_contacts_path  
     end   
   end
+  helper_method :current_user_default_url
   
   def redirect_back_url(fallback_url:)
     referer = request.headers["Referer"]
     redirect_to_referer = referer && URI(referer.to_s).host == request.host
     redirect_to_referer ? referer : fallback_url
-  end 
+  end
+  helper_method :redirect_back_url
   
   private 
   

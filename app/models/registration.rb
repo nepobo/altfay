@@ -25,7 +25,7 @@ class Registration
     return false if invalid?
     ActiveRecord::Base.transaction do
       create_user
-      set_time_zone
+      set_user_time_zone
       create_default_meeting
       #activate pupil role by default for new users
       @user.add_role :pupil
@@ -76,7 +76,7 @@ class Registration
 		@user.save!
   end
       
-  def set_time_zone
+  def set_user_time_zone
     user_time_zone = ActiveSupport::TimeZone::MAPPING.key(time_zone)
     return unless user_time_zone
     @user.time_zone = user_time_zone 
