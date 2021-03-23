@@ -2,6 +2,7 @@ en:
   meetings:
     index:
       meetings: Meetings
+      lessons: Lessons
       new_lesson: New lesson
       new_meeting: New meeting
     list:  

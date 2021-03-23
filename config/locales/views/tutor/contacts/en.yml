@@ -2,7 +2,8 @@ en:
   tutor:
     contacts:
       index:
-        contacts: Contacts
+        contacts: Users
+        pupils_list: Pupils list
         invite_user: Invite user
         no_contacts: You don't have any contacts yet
         find_contacts: To add new contact click on the 'Invite user' button and put his phone number there.
@@ -10,6 +11,7 @@ en:
         write_message: Write a message
         no_contacts_with_name: Unable to find contacts with name `%{name}` 
       show:
-        contacts: Contacts
+        contacts: Users
+        pupils_list: Pupils list
         write_message: Write a message
         manage_groups: Manage groups

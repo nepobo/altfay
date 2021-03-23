@@ -18,11 +18,14 @@ ru:
     login: Войти
     meetings: Конференции
     recordings: Записи конференций
+    lessons_recordings: Записи уроков
     calendar: Календарь
     my_learning: Мое обучение
     users: Пользователи
     content: Материалы
     marketplace: Каталог
+    lessons: Уроки
+    pupils: Ученики
     pupil:
       tutors: Тренеры
       events: События

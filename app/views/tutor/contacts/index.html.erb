@@ -1,5 +1,5 @@
 <% content_for :page_title do %>
-  <%= t('.contacts') %> <span class="badge badge-secondary"><%= @total_contacts %></span>
+  <%= current_user.school_member? ? t('.pupils_list') : t('.contacts') %> <span class="badge badge-secondary"><%= @total_contacts %></span>
 <% end %>
 
 <% content_for :page_actions do %>

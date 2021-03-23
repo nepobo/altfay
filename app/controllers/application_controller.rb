@@ -7,10 +7,10 @@ class ApplicationController < ActionController::Base
   include Pundit
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   
-  before_action :check_subdomain
+  #before_action :check_subdomain
+  before_action :set_locale
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
-  before_action :set_locale
   around_action :set_time_zone, if: :current_user
   
   helper_method :current_user
@@ -64,7 +64,6 @@ class ApplicationController < ActionController::Base
   end
   
   def set_time_zone(&block)
-    return unless current_user.present?
     Time.use_zone(current_user.time_zone, &block)
   end
   

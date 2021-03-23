@@ -34,21 +34,9 @@ module Fay
     
     config.active_job.queue_adapter = :sucker_punch
 
-    # Default credentials (test-install.blindsidenetworks.com/bigbluebutton).
-    config.bigbluebutton_endpoint_default = "http://test-install.blindsidenetworks.com/bigbluebutton/"
-    config.bigbluebutton_secret_default = "8cd8ef52e8e101574e400365b55e11a6"
-
     # Use standalone BigBlueButton server.
-    config.bigbluebutton_endpoint = ENV["BIGBLUEBUTTON_ENDPOINT"] || 
-                                    config.bigbluebutton_endpoint_default
-    config.bigbluebutton_secret = ENV["BIGBLUEBUTTON_SECRET"] || 
-                                  config.bigbluebutton_secret_default
-
-    # bbb for schools
-    config.bigbluebutton_school_endpoint = ENV["BIGBLUEBUTTON_SCHOOL_ENDPOINT"] || 
-                                           config.bigbluebutton_endpoint_default
-    config.bigbluebutton_school_secret = ENV["BIGBLUEBUTTON_SCHOOL_SECRET"] || 
-                                         config.bigbluebutton_secret_default 
+    config.bigbluebutton_endpoint = ENV["BIGBLUEBUTTON_ENDPOINT"]
+    config.bigbluebutton_secret = ENV["BIGBLUEBUTTON_SECRET"]
 
     # Fix endpoint format if required.
     config.bigbluebutton_endpoint += 
@@ -56,16 +44,9 @@ module Fay
     config.bigbluebutton_endpoint += 
       "api/" if config.bigbluebutton_endpoint.ends_with?('bigbluebutton/')
     config.bigbluebutton_endpoint +=
-      "bigbluebutton/api/" unless config.bigbluebutton_endpoint.ends_with?('bigbluebutton/api/')
+      "bigbluebutton/api/" unless config.bigbluebutton_endpoint
+                                        .ends_with?('bigbluebutton/api/')
     
-    config.bigbluebutton_school_endpoint += 
-      "/" unless config.bigbluebutton_school_endpoint.ends_with?('/')
-    config.bigbluebutton_school_endpoint += 
-      "api/" if config.bigbluebutton_school_endpoint.ends_with?('bigbluebutton/')
-    config.bigbluebutton_school_endpoint +=
-      "bigbluebutton/api/" unless config.bigbluebutton_school_endpoint.ends_with?('bigbluebutton/api/')  
-
-
     # Specify the email address that all mail is sent from
     config.smtp_sender = ENV['SMTP_SENDER'] || "noreply@altfay.com"
 
@@ -75,7 +56,9 @@ module Fay
     config.enable_sms_verification = (ENV['ALLOW_SMS_NOTIFICATIONS'] == "true")
 
     # The maximum number of rooms included in one bbbapi call
-    config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 25 : ENV['PAGINATION_NUMBER'].to_i
+    config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 
+                               25 : 
+                               ENV['PAGINATION_NUMBER'].to_i
 
     config.assets.paths << Rails.root.join("app", "assets", "fonts")
 

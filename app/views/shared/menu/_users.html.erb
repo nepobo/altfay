@@ -7,7 +7,9 @@
     </a>
     <div class="collapse" id="collapseSubMenu">
       <nav class="nav flex-column">
-        <%= active_link_to t('nav.tutor.contacts'), tutor_contacts_path, class: "nav-link" %>
+        <%= active_link_to tutor_contacts_path, class: "nav-link" do %>
+          <%= current_user.school_member? ? t('nav.pupils') : t('nav.tutor.contacts') %>
+        <% end %>
         <%= active_link_to t('nav.tutor.groups'), tutor_groups_path, class: "nav-link" %>
       </nav>
     </div>
@@ -17,7 +19,9 @@
 <div class="row d-none d-sm-flex">
   <div class="col-12">
     <ul class="nav nav-line nav-line-profile d-flex justify-content-left">
-      <%= active_link_to t('nav.tutor.contacts'), tutor_contacts_path, class: "nav-link" %>
+      <%= active_link_to tutor_contacts_path, class: "nav-link" do %>
+        <%= current_user.school_member? ? t('nav.pupils') : t('nav.tutor.contacts') %>
+      <% end %>
       <%= active_link_to t('nav.tutor.groups'), tutor_groups_path, class: "nav-link" %>
     </ul>
   </div>

@@ -18,11 +18,14 @@ en:
     login: Login
     meetings: Meetings
     recordings: Recordings
+    lessons_recordings: Lesson recordings
     calendar: Calendar
     my_learning: My learning
     users: Users
     content: Content
     marketplace: Marketplace
+    lessons: Lessons
+    pupils: Pupils
     pupil:
       tutors: Trainers
       events: Events

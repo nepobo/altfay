@@ -2,6 +2,7 @@ ru:
   meetings:
     index:
       meetings: Конференции
+      lessons: Расписание уроков
       new_lesson: Новый урок
       new_meeting: Новая конференция
     list:  

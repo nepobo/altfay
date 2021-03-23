@@ -16,7 +16,7 @@ class User::HomeworkPolicy < ApplicationPolicy
   end
 
   def show_menu_link_for_tutor?
-    user.tutor? && user.teacher?
+    user.tutor? && (user.teacher? || user.school_member?)
   end  
 
   def show_menu_link_for_pupil?
