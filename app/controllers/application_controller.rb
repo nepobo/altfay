@@ -64,8 +64,7 @@ class ApplicationController < ActionController::Base
   end
   
   def set_time_zone(&block)
-    return unless current_user.present?
-    Time.use_zone(current_user.time_zone, &block)
+    Time.use_zone(current_user.time_zone, &block) if current_user.present?
   end
   
   protected
@@ -88,7 +87,8 @@ class ApplicationController < ActionController::Base
   end
   
   def current_user
-    @current_user ||= ::User.find_by_remember_token(cookies[:remember_token]) if cookies[:remember_token]
+    return nil if cookies[:remember_token].blank?
+    @current_user ||= ::User.find_by_remember_token(cookies[:remember_token])
   end
   
   def current_company
