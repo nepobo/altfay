@@ -64,6 +64,7 @@ class ApplicationController < ActionController::Base
   end
   
   def set_time_zone(&block)
+    return unless current_user.present?
     Time.use_zone(current_user.time_zone, &block)
   end
   
