@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
   before_action :set_locale
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: :current_user
-  around_action :set_time_zone, if: :current_user
+  #around_action :set_time_zone, if: :current_user
   
   helper_method :current_user
   helper_method :current_company
@@ -63,9 +63,9 @@ class ApplicationController < ActionController::Base
     redirect_to login_path 
   end
   
-  def set_time_zone(&block)
-    Time.use_zone(current_user.time_zone, &block) if current_user.present?
-  end
+  #def set_time_zone(&block)
+  #  Time.use_zone(current_user.time_zone, &block) if current_user.present?
+  #end
   
   protected
   
