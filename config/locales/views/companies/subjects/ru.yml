@@ -1,0 +1,11 @@
+ru:
+  companies:
+    subjects:
+      index:
+        subjects: Предметы
+        add_subject: Добавить предмет
+        destroy_confirm_text: Вы действительно хотите удалить предмет?
+      new: 
+        new_subject: Новый предмет
+      edit:
+        edit: Изменить предмет  

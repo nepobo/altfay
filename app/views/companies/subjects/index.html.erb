@@ -1,8 +1,8 @@
-<%= content_for :page_title, t('subject.subjects') %>
+<%= content_for :page_title, t('.subjects') %>
 
 <%= content_for :page_actions do %>
-  <%= link_to new_company_subject_path(@company), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
-    <i data-feather="plus"></i> <%= t('subject.new_subject_title') %>
+  <%= link_to new_company_subject_path(@company), class: "btn btn-sm btn-primary mg-r-5 mg-t-15 mg-sm-t-0", data: { modal: true } do %>
+    <i data-feather="plus"></i> <%= t('.add_subject') %>
   <% end %> 
 <% end %>
 
@@ -10,12 +10,19 @@
   <% @subjects.each do |subject| %>
     <div class="col-lg-3 col-md-4 col-sm-4 col-12">
       <div class="card group-member-card mb-3">
+        <div class="dropdown-file">
+          <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+          <div class="dropdown-menu dropdown-menu-right">
+            <%= link_to edit_company_subject_path(subject.company, subject), class: "dropdown-item rename", data: { modal: true } do %>
+              <i data-feather="edit"></i> <%= t('edit') %>
+            <% end %>
+            <%= link_to company_subject_path(subject.company, subject), method: :delete, class: "dropdown-item rename", data: { confirm: t('.destroy_confirm_text') } do %>
+              <i data-feather="trash"></i> <%= t('delete') %>
+            <% end %>
+          </div>
+        </div>
         <div class="card-body text-center">
-          <%= link_to company_subject_path(subject.company, subject), method: :delete, class: "close", data: { confirm: t('subject.destroy_confirm_text') } do %>
-            <span aria-hidden="true">&times;</span>
-          <% end %>
           <h4><%= subject.title %></h4>
-          <%= link_to t('edit'), edit_company_subject_path(subject.company, subject), class: "card-link", data: { modal: true }  %>
         </div>
       </div>
     </div>   

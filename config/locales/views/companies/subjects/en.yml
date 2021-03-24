@@ -1,0 +1,11 @@
+en:
+  companies:
+    subjects:
+      index:
+        subjects: Subjects
+        add_subject: Add subject
+        destroy_confirm_text: Are you sure you want to delete this subject?
+      new: 
+        new_subject: New subject
+      edit:
+        edit: Edit subject    
