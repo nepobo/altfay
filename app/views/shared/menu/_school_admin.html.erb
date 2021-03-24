@@ -1,28 +1,49 @@
 <%= active_link_to tutors_company_contacts_path(current_company), 
-    class: "nav-link", 
+    class: "nav-sub-link",
+    wrap_tag: :li, 
+    wrap_class: 'nav-sub-item', 
     active: [['companies/contacts', 'companies/contacts/subjects'], 
              ['tutors', 'index', 'show']] do 
 %>
-  <i data-feather="user"></i>
-  <div><%= t("school.tutors") %></div>
+  <i data-feather="user"></i> <%= t("school.tutors") %>
 <% end %>
-<%= active_link_to pupils_company_contacts_path(current_company), class: "nav-link" do %>
-  <i data-feather="user"></i>
-  <div><%= t("school.pupils") %></div>
+
+<%= active_link_to pupils_company_contacts_path(current_company), 
+  class: "nav-sub-link", 
+  wrap_tag: :li, 
+  wrap_class: 'nav-sub-item' do
+%>
+  <i data-feather="user"></i> <%= t("school.pupils") %>
 <% end %>
-<%= active_link_to company_groups_path(current_company), class: "nav-link" do %>
-  <i data-feather="users"></i>
-  <div><%= t("group.groups") %></div>
+
+<%= active_link_to company_groups_path(current_company), 
+  class: "nav-sub-link", 
+  wrap_tag: :li,
+  wrap_class: 'nav-sub-item' do 
+%>
+  <i data-feather="users"></i> <%= t("group.groups") %>
 <% end %>
-<%= active_link_to company_subjects_path(current_company), class: "nav-link" do %>
-  <i data-feather="list"></i>
-  <div><%= t("subject.subjects") %></div>
+
+<%= active_link_to company_subjects_path(current_company), 
+  class: "nav-sub-link",
+  wrap_tag: :li,
+  wrap_class: 'nav-sub-item' do 
+%>
+  <i data-feather="list"></i> <%= t("subject.subjects") %>
 <% end %>
-<%= active_link_to company_meetings_path(current_company), class: "nav-link" do %>
-  <i data-feather="video"></i>
-  <div><%= t("school.lessons") %></div>
+
+<%= active_link_to company_meetings_path(current_company), 
+  class: "nav-sub-link",
+  wrap_tag: :li,
+  wrap_class: 'nav-sub-item' do 
+%>
+  <i data-feather="video"></i> <%= t("school.lessons") %>
 <% end %>
-<%= active_link_to company_reports_path(current_company), class: "nav-link" do %>
-  <i data-feather="bar-chart-2"></i>
-  <div><%= t("school.report") %></div>
+
+<%= active_link_to company_reports_path(current_company), 
+  class: "nav-sub-link",
+  wrap_tag: :li,
+  wrap_class: 'nav-sub-item' do 
+%>
+  <i data-feather="bar-chart-2"></i> <%= t("school.report") %>
 <% end %>

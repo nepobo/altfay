@@ -1,0 +1,91 @@
+<% content_for :page_title do %>
+  <%= current_user.school_member? ? t('.pupils_list') : t('.contacts') %> <span class="badge badge-secondary"><%= @total_contacts %></span>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="mg-t-10 mg-sm-t-0 d-flex align-items-baseline justify-content-between">
+    <div class="search-form" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <% if policy(User).add_to_contacts? %>
+      <%= link_to "#", class: "btn btn-sm btn-primary mg-l-10", data: { toggle: "modal", target: "#inviteModal" } do %>
+        <i data-feather="user-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t '.invite_user' %></span>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+
+<% content_for :sub_menu do %>
+  <%= render 'shared/menu/users' %>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "invite_modal" %>
+  <div class="modal fade" id="deleteContactModal" tabindex="-1" role="dialog">
+    <%= render "delete_contact_modal", contact: @contact if @contact.present? %>
+  </div>
+<% end %>
+
+<% if @contacts.any? %>
+  <div class="row">
+    <div class="col-12" data-content="searchable">
+      <%= render "contacts_list", contacts: @contacts, search: @search %>
+    </div>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_contacts') %>
+<% end %>
+
+
+
+<% content_for :body_class, "app-contact no-right-sidebar" %>  
+
+<% content_for :left_sidebar_header do %>
+  <i data-feather="search"></i>
+  <div class="search-form" data-target="search">
+    <input type="search" class="form-control" placeholder="<%= t("search") %>">
+  </div>
+  <%= link_to new_company_user_path(@company, role: 'tutor'), class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
+    <span data-toggle="tooltip" title="<%= t("school.add_tutor") %>"><i data-feather="plus"></i></span>
+  <% end if policy(User).create? %>
+<% end %>
+
+<% content_for :left_sidebar do %>
+  <% if @grouped_contacts.any? %>
+    <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
+  <% else %>
+    <div class="d-lg-none">
+      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("contact.there_are_no_contacts") %></label>
+    </div>
+  <% end %>  
+<% end %>
+
+<%= content_for :content_header do %>
+  <nav class="nav">
+    <%= active_link_to t("contact.contact_information"), company_contact_path(@company, @contact), class: "nav-link" if @contact %>
+  </nav>
+<% end %>
+
+<% content_for :content_body do %>
+  <% if @contact %>
+    <div class="d-flex align-items-center justify-content-between mg-b-25">
+      <h6 class="mg-b-15"><%= @contact.full_name %> </h6>
+      <div class="d-flex">
+        <%= link_to new_company_contact_subject_path(@company, @contact), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+          <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("subject.new_subject_title") %></span>
+        <% end if @contact.tutor? %>
+        <%= link_to new_company_contact_assignment_path(@company, @contact), class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
+          <i data-feather="users"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group.appoint_to_group") %></span>
+        <% end if @contact.tutor? %>
+      </div>
+    </div>
+    <%= render "contact_information", contact: @contact %>
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <h2 class="mt-5"><%= t("contact.there_are_no_contacts") %></h2>
+      </div>
+    </div>
+  <% end %>  
+<% end %>

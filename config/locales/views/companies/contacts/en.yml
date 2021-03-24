@@ -1,0 +1,9 @@
+en:
+  companies:
+    contacts:
+      tutors:
+        tutors: Teachers
+        no_tutors: There are no teachers yet
+      list:
+        write_message: Write message
+        no_users_with_name: Unable to find users with name `%{name}`

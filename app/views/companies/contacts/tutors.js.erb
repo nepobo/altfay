@@ -1,1 +1,3 @@
-$("#leftSidebar").html("<%= j render(partial: 'contacts_list', locals: {grouped_contacts: @grouped_contacts}) %>");
+$('[data-content~="searchable"]').html("<%= j render(partial: 'list', locals: {users: @tutors, company: @company, search: @search}) %>");
+
+feather.replace();

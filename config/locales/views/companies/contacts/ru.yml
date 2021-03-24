@@ -1,0 +1,9 @@
+ru:
+  companies:
+    contacts:
+      tutors:
+        tutors: Учителя
+        no_tutors: Учителя еще не были добавлены
+      list:
+        write_message: Написать сообщение
+        no_users_with_name: Люди с именем `%{name}` не найдены

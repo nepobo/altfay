@@ -18,12 +18,21 @@
     <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_pupil_module? do %>
       <i data-feather="video"></i> <%= t('nav.my_learning') %>
     <% end unless current_user.school_tutor? %>
+    
     <% if current_user.company_admin? %>
-      <% link = current_user.default_company_admin? ? company_subscriptions_path(current_user.company) : tutors_company_contacts_path(current_user.company) %>
-      <%= active_link_to link, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_company_module? do %>
-        <i data-feather="home"></i> <%= current_user.company.name %>
-      <% end %>
+      <li class="nav-item with-sub <%= inside_company_module? ? 'active' : '' %>">
+        <a href="" class="nav-link">
+          <%= current_user.company.name %>
+        </a>
+        <ul class="navbar-menu-sub">
+          <% if current_user.company.school? %>
+            <%= render 'shared/menu/school_admin' %>  
+          <% else %>
+          <% end %>
+        </ul>
+      </li>
     <% end %> 
+    
   <% else %>
     <% if personal_page_company.present? %>
       <% if personal_page_company.school? %>

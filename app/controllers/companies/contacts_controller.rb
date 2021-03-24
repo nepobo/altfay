@@ -6,26 +6,23 @@ class Companies::ContactsController < ApplicationController
       redirect_to tutors_company_tutor_contacts_path(@company)
     else
       redirect_to company_employees_path(@company)
-    end    
-    #@contact = @company.users.ordered.first                                      
+    end                                        
   end
   
   def tutors
-    tutors = @company.tutors.includes(:company, :page).ordered
-    tutors = tutors.search_by_full_name(params[:search]) if params[:search]
-    @contact = tutors.first  
-    @grouped_contacts = tutors.group_by { |c| c.full_name.first } 
+    base_scope = @company.tutors.includes(:company, :page).ordered
+    @total_tutors = base_scope.size
+    @search = params[:search]
+    @tutors= if @search.present?
+      base_scope.search_by_full_name(@search).ordered
+    else
+      base_scope.ordered.page(params[:page] || 1).per(24)
+    end
   end
   
   def pupils
-    pupils = @company.pupils.includes(:company, :page).ordered
-    pupils = pupils.search_by_full_name(params[:search]) if params[:search]
-    @contact = if params[:pupil_id].present? 
-      pupils.find_by_uid params[:pupil_id]
-    else  
-      pupils.first  
-    end
-    @grouped_contacts = pupils.group_by { |c| c.full_name.first } 
+    @pupils = @company.pupils.includes(:company, :page).ordered
+    @pupils = @pupils.search_by_full_name(params[:search]) if params[:search]
   end    
   
   def show
