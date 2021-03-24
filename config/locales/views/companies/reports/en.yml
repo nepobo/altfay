@@ -1,0 +1,22 @@
+en:
+  companies:
+    reports:
+      index:
+        report: Report
+      create:
+        report_params: Report parameters
+        all_teachers: All teachers
+        all_employees: All employees
+        teacher: Teacher
+        employee: Employee
+        lesson_date: Date
+        lesson: Lesson
+        meeting: Meeting
+        participants: Participants
+      export:
+        teacher: Teacher
+        employee: Employee
+        lesson_date: Date
+        lesson: Lesson
+        meeting: Meeting
+        participants: Participants  

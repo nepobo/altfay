@@ -1,9 +1,7 @@
 class Companies::MeetingsController < ApplicationController
   before_action :find_meetings
   #before_action :find_subject, only: [:show, :edit, :update, :destroy]
-  
-  layout 'application_nosidebar'
-    
+      
   respond_to :html, :json, :xlsx
   
   def index

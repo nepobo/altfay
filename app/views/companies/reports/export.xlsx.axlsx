@@ -7,10 +7,10 @@ wb.styles do |style|
   wb.add_worksheet(name: truncate(@report_name, length: 15)) do |sheet|
     sheet.add_row [t("downloaded_at"), Time.now.strftime("%b %-d, %Y")]
     sheet.add_row [[l(@date_from), l(@date_to)].join(' - ')]
-    sheet.add_row [t('_date'), 
-                   @company.school? ? t('school.teacher') : t('employee.employee'),    
-                   @company.school? ? t('school.lesson') : t('meeting.name'), 
-                   t('meeting.participants')], style: heading
+    sheet.add_row [t('.lesson_date'), 
+                   @company.school? ? t('.teacher') : t('.employee'),    
+                   @company.school? ? t('.lesson') : t('.meeting'), 
+                   t('.participants')], style: heading
     @meetings.each do |meeting|
       lesson_date = l(meeting.last_session, format: :long)
       participants = if meeting.access_for_groups?

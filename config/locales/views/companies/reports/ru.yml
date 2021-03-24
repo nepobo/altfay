@@ -1,0 +1,22 @@
+ru:
+  companies:
+    reports:
+      index:
+        report: Отчет о проведенных занятиях
+      create:
+        report_params: Параметры отчета
+        all_teachers: Все учителя
+        all_employees: Все сотрудники
+        teacher: Учитель
+        employee: Сотрудник
+        lesson_date: Дата
+        lesson: Урок
+        meeting: Конференция
+        participants: Участники
+      export:
+        teacher: Учитель
+        employee: Сотрудник
+        lesson_date: Дата
+        lesson: Урок
+        meeting: Конференция
+        participants: Участники  

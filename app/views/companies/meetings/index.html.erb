@@ -3,18 +3,24 @@
   <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
 <% end %>
 
-<% content_for :body_class, "app-calendar no-right-sidebar" %>
-
 <% content_for :content_body_class, "calendar-content-body" %>
+
+<% content_for :page_title, 'Уроки' %>
+
+<% content_for :page_actions do %>
+  <div class="mg-t-15 mg-sm-t-0">
+    <%= form_tag company_meetings_path(@company), method: :get, id: 'companyMeetingsFilter' do %>
+      <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
+      <div class="form-group mg-b-0">
+        <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("school.all_teachers"), class: "form-control custom-select multiselect", "data-live-search": "true", "data-dropdown-align-right": "true" %>
+      </div>   
+    <% end %>
+  </div>
+<% end %>
 
 <div class="row">
   <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
-    <%= form_tag company_meetings_path(@company), method: :get, id: 'companyMeetingsFilter' do %>
-      <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
-      <div class="form-group">
-        <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("school.all_teachers"), class: "form-control custom-select multiselect", "data-live-search": "true" %>
-      </div>   
-    <% end %>
+    
   </div>
 </div>
 

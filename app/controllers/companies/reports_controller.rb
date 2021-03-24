@@ -1,8 +1,6 @@
 class Companies::ReportsController < ApplicationController
   before_action :find_company
   
-  layout 'application_nosidebar'
-  
   respond_to :html, :xlsx
     
   def index
