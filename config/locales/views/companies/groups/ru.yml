@@ -1,0 +1,11 @@
+ru:
+  companies:
+    groups:
+      index:
+        groups: Группы
+        new_group: Новая группа
+        no_groups: Группы не найдены
+      new:
+        new_group: Новая группа
+      edit:
+        edit_group: Изменить группу    

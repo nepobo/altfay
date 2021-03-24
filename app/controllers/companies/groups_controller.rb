@@ -5,9 +5,13 @@ class Companies::GroupsController < ApplicationController
   respond_to :html, :json, :xlsx
   
   def index
-    @groups = @groups.with_name(params[:search]) if params.key?(:search)
-    #don't want to show wrong group as active so for a search action there is no need to find current group
-    @group = @groups.first unless request.xhr?
+    @search = params[:search]
+    @total_groups = @groups.size
+    @groups = if @search.present?
+      @groups.with_name(@search)
+    else
+      @groups.page(params[:page] || 1).per(18)
+    end
   end
   
   def new
@@ -20,10 +24,6 @@ class Companies::GroupsController < ApplicationController
   end
   
   def show
-    #respond_to do |format|
-    #  format.html { redirect_to tutor_groups_path }
-    #  format.js
-    #end 
   end  
   
   def create

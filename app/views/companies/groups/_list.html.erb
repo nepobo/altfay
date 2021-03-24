@@ -1,10 +1,29 @@
-<% groups.each do |group| %>
-  <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
-  <div class="<%= container_class %>" data-groupid="<%= group.id %>">
-    <div class="media-body mg-l-10">
-      <h6 class="tx-13 mg-b-3">
-        <%= link_to group.name, company_group_path(@company, group) %>
-      </h6>
+<% if groups.any? %>
+  <div class="row">
+    <% groups.each do |group| %>
+      <div class="col-xl-2 col-lg-3 col-sm-3 col-6">
+        <div class="card group-card mb-2">
+          <div class="card-body text-center">
+            <div class="tx-16">
+              <%= link_to group.name, company_group_path(company, group), class: 'text-body' %>
+            </div>
+            <div class="text-center">
+              <span class="badge badge-secondary"><%= group.members.size %></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="row">
+    <div class="col-12 mg-t-30">
+      <div class="d-flex justify-content-center">
+        <%= paginate(groups) if groups.respond_to?(:total_pages) %>
+      </div>
     </div>
   </div>
+  
+<% else %>  
+  <%= render 'shared/components/no_records_message', message: t('.no_groups_with_name', name: search) if search.present? %>
 <% end %>

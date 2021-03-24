@@ -1,4 +1,3 @@
-$("#leftSidebar").html("<%= j render(partial: 'list', locals: {groups: @groups}) %>");
+$('[data-content~="searchable"]').html("<%= j render(partial: 'list', locals: {groups: @groups, company: @company, search: @search}) %>");
 
-var elemTop = $('.media').first().position().top;
-$('.contact-sidebar-body').animate({scrollTop: elemTop});
+feather.replace();

@@ -1,8 +1,8 @@
 <%= content_for :page_title, t('homework.homeworks') %>
 
-<% content_for :sub_menu do %>
-  <%= render 'shared/menu/pupil' %>
-<% end %>
+<%# content_for :sub_menu do %>
+  <%#= render 'shared/menu/pupil' %>
+<%# end %>
 
 <% if current_user.school_pupil? && @subjects.any? %>
   <div class="row">

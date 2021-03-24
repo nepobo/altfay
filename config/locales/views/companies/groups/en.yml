@@ -1,0 +1,11 @@
+en:
+  companies:
+    groups:
+      index:
+        groups: Groups
+        new_group: New group
+        no_groups: There are no groups yet
+      new:
+        new_group: New group
+      edit:
+        edit_group: Edit group    
