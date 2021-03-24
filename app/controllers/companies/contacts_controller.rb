@@ -21,25 +21,20 @@ class Companies::ContactsController < ApplicationController
   end
   
   def pupils
-    @pupils = @company.pupils.includes(:company, :page).ordered
-    @pupils = @pupils.search_by_full_name(params[:search]) if params[:search]
+    base_scope = @company.pupils.includes(:company, :page).ordered
+    @total_pupils = base_scope.size
+    @search = params[:search]
+    @pupils= if @search.present?
+      base_scope.search_by_full_name(@search).ordered
+    else
+      base_scope.ordered.page(params[:page] || 1).per(24)
+    end
   end    
   
   def show
-    @contact = @company.users.find_by_uid params[:id]
-    base_scope = if @contact.school_pupil? 
-      @company.pupils.includes(:company, :page).ordered
-    else
-      @company.tutors.includes(:company, :page).ordered
-    end
-    base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]
-    @grouped_contacts = base_scope.group_by { |c| c.full_name.first }
+    @user= @company.users.find_by_uid params[:id]
   end
-  
-  def show_pupil
-    @contact = @company.users.find_by_uid params[:id]
-  end  
-  
+    
   private 
   
   def find_company

@@ -1,42 +1,94 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %>  
+<% content_for :page_title, @user.full_name %>
 
-<% content_for :left_sidebar_header do %>
-  <i data-feather="search"></i>
-  <div class="search-form" data-target="search">
-    <input type="search" class="form-control" placeholder="<%= t("search") %>">
-  </div>
-  <%= link_to new_company_user_path(@company, role: (@contact.tutor? ? 'tutor' : 'pupil')), class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
-    <span data-toggle="tooltip" title="<%= t("school.add_tutor") %>"><i data-feather="plus"></i></span>
-  <% end if policy(User).create? %>
-<% end %>
+<% content_for :page_title_class, 'd-lg-flex' %>
 
-<% content_for :left_sidebar do %>
-  <% if @grouped_contacts.any? %>
-    <%= render "contacts_list", grouped_contacts: @grouped_contacts %>
-  <% else %>
-    <div class="d-lg-none">
-      <label class="tx-sans tx-uppercase tx-medium tx-10 tx-spacing-1 tx-color-03 pd-l-10"><%= t("contact.there_are_no_contacts") %></label>
-    </div>
-  <% end %>  
-<% end %>
-
-<%= content_for :content_header do %>
-  <nav class="nav">
-    <%= active_link_to t("contact.contact_information"), company_contact_path(@company, @contact), class: "nav-link" %>
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <% if @user.tutor? %>
+        <li class="breadcrumb-item"><%= link_to t('.tutors'), tutors_company_contacts_path(@company) %></li>
+      <% else %>
+        <li class="breadcrumb-item"><%= link_to t('.pupils'), pupils_company_contacts_path(@company) %></li>
+      <% end %>  
+      <li class="breadcrumb-item active" aria-current="page"><%= @user.full_name %></li>
+    </ol>
   </nav>
 <% end %>
 
-<% content_for :content_body do %>
-  <div class="d-flex align-items-center justify-content-between mg-b-25">
-    <h6 class="mg-b-15"><%= @contact.full_name %> </h6>
-    <div class="d-flex">
-      <%= link_to new_company_contact_subject_path(@company, @contact), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
-        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("subject.new_subject_title") %></span>
-      <% end if @contact.tutor? %>
-      <%= link_to new_company_contact_assignment_path(@company, @contact), class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
-        <i data-feather="users"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group.appoint_to_group") %></span>
-      <% end if @contact.tutor? %>
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline mg-t-10 mg-lg-t-0">
+    <%= button_to create_direct_conversation_conversations_path(user_id: @user.id), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <span class="d-none d-sm-inline mg-l-5"><%= t('.write_message') %></span>
+    <% end %> 
+    <%= link_to new_company_contact_subject_path(@company, @user), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t(".add_subject") %></span>
+    <% end if @user.tutor? %>
+    <%= link_to new_company_contact_assignment_path(@company, @user), class: "btn btn-sm btn-white d-flex align-items-center", data: { modal: true } do %>
+      <i data-feather="users"></i> <span class="d-none d-sm-inline mg-l-5"><%= t(".appoint_to_group") %></span>
+    <% end if @user.tutor? %>
+  </div>  
+<% end %>
+
+<div class="row">
+  <div class="col-lg-8 offset-lg-2 col-md-8 offset-md-2">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mg-b-15">
+          <div class="avatar avatar-xl mg-b-0">
+            <%= user_avatar(user: @user, size: "lg") %>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-4">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("username") %></label>
+            <p class="mg-b-0"><%= @user.username %></p>
+          </div>
+          
+          <div class="col-sm-4">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.mobile_phone") %></label>
+            <p class="mg-b-0"><%= @user.phone_e164 %></p>
+          </div>
+
+          <div class="col-sm-4">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.email") %></label>
+            <p class="mg-b-0"><%= @user.email %></p>
+          </div>
+        </div>
+        
+        <% if @user.company_groups.any? && @user.pupil? %>
+          <div class="row mg-t-15">
+            <div class="col-12">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
+              <p class="mg-b-0" id="contactGroupsList"><%= @user.company_groups.map(&:name).join(", ") %></p>
+            </div>
+          </div>
+        <% end %>
+        
+        <% if @user.company_subjects.any? && @user.tutor? %>
+          <div class="row mg-t-15">
+            <div class="col-12">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("subject.subjects") %></label>
+              <p class="mg-b-0" id="contactSubjectsList">
+                <%= render "companies/contacts/subjects/list", contact: @user %>
+              </p>
+            </div>
+          </div>
+        <% end %>
+        
+        <% if @user.company_assignments.any? %>
+          <div class="row">
+            <div class="col-12">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
+              <p class="mg-b-0">
+                <%= render "companies/contacts/assignments/list", contact: @user %>
+              </p>
+            </div>
+          </div>
+        <% end %>
+        
+      </div>
     </div>
   </div>
-  <%= render "contact_information", contact: @contact if @contact %>  
-<% end %>
+</div>
