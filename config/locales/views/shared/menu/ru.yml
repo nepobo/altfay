@@ -1,2 +1,9 @@
 ru:
+  shared:
+    menu:
+      default_company_admin:
+        clients: Клиенты
+        employees: Сотрудники
+        meetings: Конференции
+        report: Отчет
         

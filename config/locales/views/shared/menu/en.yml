@@ -1,2 +1,9 @@
 en:
+  shared:
+    menu:
+      default_company_admin:
+        clients: Clients
+        employees: Employees
+        meetings: Meetings
+        report: Report
         

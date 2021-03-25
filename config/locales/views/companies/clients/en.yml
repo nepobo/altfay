@@ -1,0 +1,14 @@
+en:
+  companies:
+    clients:
+      index:
+        clients: Clients
+        no_clients: There are no clients
+      list:
+        write_message: Write message
+        no_clients_with_name: Unable to find clients with name `%{name}`
+      show:
+        clients: Clients
+        write_message: Write message
+        email: Email
+        phone: Phone

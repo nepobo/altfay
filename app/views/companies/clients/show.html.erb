@@ -1,0 +1,48 @@
+<% content_for :page_title, @client.full_name %>
+
+<% content_for :page_title_class, 'd-lg-flex' %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.clients'), company_clients_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @client.full_name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline mg-t-10 mg-lg-t-0">
+    <%= button_to create_direct_conversation_conversations_path(user_id: @client.id), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <span class="d-none d-sm-inline mg-l-5"><%= t('.write_message') %></span>
+    <% end %>
+  </div>  
+<% end %>
+
+<div class="row">
+  <div class="col-lg-8 offset-lg-2 col-md-8 offset-md-2">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mg-b-15">
+          <div class="avatar avatar-xl mg-b-0">
+            <%= user_avatar(user: @client, size: "lg") %>
+          </div>
+        </div>
+
+        <div class="row">          
+          <div class="col-sm-6">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t(".phone") %></label>
+            <p class="mg-b-0"><%= @client.phone_e164 %></p>
+          </div>
+
+          <div class="col-sm-6">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t(".email") %></label>
+            <p class="mg-b-0"><%= @client.email %></p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>

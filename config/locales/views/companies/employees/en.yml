@@ -1,0 +1,14 @@
+en:
+  companies:
+    employees:
+      index:
+        employees: Employees
+        no_employees: There are no employees
+      list:
+        write_message: Write message
+        no_employees_with_name: Unable to find employees with name `%{name}`
+      show:
+        employees: Employees
+        write_message: Write message
+        email: Email
+        phone: Phone

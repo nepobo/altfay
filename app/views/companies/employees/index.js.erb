@@ -1,1 +1,4 @@
-$("#leftSidebar").html("<%= j render(partial: 'employees_list', locals: {grouped_employees: @grouped_employees}) %>");
+$('[data-content~="searchable"]').html("<%= j render(partial: 'list', locals: {employees: @employees, company: @company, search: @search}) %>");
+
+feather.replace();
+

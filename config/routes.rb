@@ -317,7 +317,7 @@ Rails.application.routes.draw do
     
     resources :companies do 
       scope module: 'companies' do
-        resources :subscriptions, only: [:index, :destroy, :create, :show]
+        resources :clients, only: [:index, :destroy, :create, :show]
         resources :employees, only: [:index, :show]
         resources :subjects
         resources :meetings, only: [:index, :show]

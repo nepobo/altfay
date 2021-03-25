@@ -3,17 +3,17 @@ class Companies::EmployeesController < ApplicationController
     
   def index
     base_scope = @company.users.ordered
-    base_scope = base_scope.search_by_full_name(params[:search]) if params[:search]  
-    @employee = base_scope.first
-    @grouped_employees = base_scope.group_by { |e| e.full_name.first }                                        
+    @total_employees = base_scope.size
+    @search = params[:search]
+    @employees = if @search.present?
+      base_scope.search_by_full_name(@search).ordered
+    else
+      base_scope.ordered.page(params[:page] || 1).per(24)
+    end                                  
   end
   
   def show
     @employee = @company.users.find_by_uid params[:id]
-    respond_to do |format|
-      format.html { redirect_to company_employees_path(@company) }
-      format.js
-    end  
   end
   
   private 

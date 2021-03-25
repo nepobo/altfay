@@ -123,6 +123,7 @@
               <% if current_user.company.school? %>
                 <%= render 'shared/menu/school_admin' %>  
               <% else %>
+                <%= render 'shared/menu/default_company_admin' %> 
               <% end %>
             </ul>
           </div>

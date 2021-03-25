@@ -1,0 +1,14 @@
+ru:
+  companies:
+    clients:
+      index:
+        clients: Клиенты
+        no_clients: Клиенты не найдены
+      list:
+        write_message: Написать сообщение
+        no_clients_with_name: Клиенты с именем `%{name}` не найдены
+      show:
+        clients: Клиенты
+        write_message: Написать сообщение
+        email: Email
+        phone: Номер телефона

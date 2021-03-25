@@ -1,0 +1,14 @@
+ru:
+  companies:
+    employees:
+      index:
+        employees: Сотрудники
+        no_employees: Сотрудники не найдены
+      list:
+        write_message: Написать сообщение
+        no_employees_with_name: Сотрудники с именем `%{name}` не найдены
+      show:
+        employees: Сотрудники
+        write_message: Написать сообщение
+        email: Email
+        phone: Номер телефона
