@@ -1,9 +1,22 @@
-<%= active_link_to company_group_path(@company, @group), class: "nav-link", active: [['companies/groups'], ['show', 'index']] do %>
-  <%= t("group.main_settings") %>
-<% end %>
-<%= active_link_to company_group_members_path(@company, @group), class: "nav-link" do %>
-  <%= t("group_member.members") %>
-<% end %>
-<%= active_link_to company_group_meetings_path(@company, @group), class: "nav-link" do %>
-  <%= t("schedule.schedule") %>
-<% end %>
+<div class="row">
+  <div class="col-md-12 mg-t-10">
+    <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
+      <li class="nav-item">
+        <%= active_link_to company_group_path(company, group), class: "nav-link", active: [['companies/groups'], ['show', 'index']] do %>
+          <%= t("group.main_settings") %>
+        <% end %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to company_group_members_path(company, group), class: "nav-link" do %>
+          <%= t("group_member.members") %>
+          <span class="badge badge-light"><%= group.members.size %></span>
+        <% end %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to company_group_meetings_path(company, group), class: "nav-link" do %>
+          <%= t("schedule.schedule") %>
+        <% end %>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -131,16 +131,18 @@
     <% end %> 
     
   <% else %>
-    <%= active_link_to schools_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-      <i data-feather="home"></i> <%= t('nav.schools') %>
-    <% end %>
-    
-    <%= active_link_to organizations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-      <i data-feather="home"></i> <%= t('nav.organizations') %>
-    <% end %>
-    
-    <%= active_link_to about_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
-      <i data-feather="info"></i> <%= t('nav.contacts') %>
+    <% unless personal_page_company&.school? %>
+      <%= active_link_to schools_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="home"></i> <%= t('nav.schools') %>
+      <% end %>
+      
+      <%= active_link_to organizations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="home"></i> <%= t('nav.organizations') %>
+      <% end %>
+      
+      <%= active_link_to about_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+        <i data-feather="info"></i> <%= t('nav.contacts') %>
+      <% end %>
     <% end %>
   <% end %>  
 </ul>

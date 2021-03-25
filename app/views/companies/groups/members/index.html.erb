@@ -1,52 +1,34 @@
-<% content_for :body_class, "app-contact no-right-sidebar" %>  
+<% content_for :page_title, @group.name %>
 
-<% content_for :left_sidebar_header do %>
-  <i data-feather="search"></i>
-  <div class="search-form" data-target="search" data-url="<%= company_groups_path(@company) %>">
-    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
-  </div>
-  <%= link_to new_company_group_path(@company), class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
-    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
-  <% end if policy(User::Group).create? %>
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.groups'), company_groups_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @group.name %></li>
+    </ol>
+  </nav>
 <% end %>
 
-<% content_for :left_sidebar do %>
-  <%  @groups.each do |group| %>
-    <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
-    <div class="<%= container_class %>" data-groupid="<%= group.id %>">
-      <div class="media-body mg-l-10">
-        <h6 class="tx-13 mg-b-3">
-          <%= link_to group.name, company_group_members_path(@company, group) %>
-        </h6>
-      </div>
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline mg-t-15 mg-md-t-0">
+    <div class="search-form mg-r-10" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>" data-url="<%= company_group_members_path(@company, @group) %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-  <% end %>
-<% end %>  
-
-<% content_for :content_header do %>
-  <%= render "companies/groups/menu", group: @group %>
-<% end %>
-
-<% content_for :content_body do %>
-  <div class="row">
-    <div class="col-md-12">
-      <h6 class="mg-b-15"><%= @group.name %></h6>
-    </div>
-  </div>
-  <div class="d-flex align-items-center justify-content-between mg-b-25">
-    <div class="mg-r-5" data-target="search" data-url="<%= company_group_members_path(@company, @group) %>">
-      <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    </div>
-    <div class="d-flex">
-      <%= link_to get_applicants_company_group_members_path(@company, @group), 
-          class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", 
-          data: { modal: true } do 
-      %>
-        <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("group_member.add_members") %></span>
-      <% end %>
-    </div>
-  </div>
-  <div id="groupMembers">
-    <%= render "list", members: @members, group: @group, company: @company %>
+    <%= link_to get_applicants_company_group_members_path(@company, @group), 
+        class: "btn btn-sm btn-icon btn-primary", 
+        data: { modal: true } do 
+    %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t(".add_members") %></span>
+    <% end %>
   </div>
 <% end %>
+
+<% content_for :page_sub_menu do %>
+  <%= render "companies/groups/menu", group: @group, company: @company %>
+<% end %>
+
+<div data-content="searchable">
+  <%= render "list", members: @members, group: @group, company: @company %>
+</div>
+

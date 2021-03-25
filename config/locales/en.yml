@@ -767,8 +767,6 @@ en:
     destroy_error: Unable to delete 
     add_members: Add members
     delete_members: Delete members
-    no_members: There are no members in the group
-    no_members_found_for_query: Members matching `%{query}` aren't found
     find_member_by_phone_or_name: Search by name or phone number
     import_members: Import
     successfully_imported: Members have been successfully imported

@@ -1,12 +1,9 @@
 class Companies::Groups::MeetingsController < ApplicationController
   before_action :find_company
-  before_action :find_groups
   before_action :find_group
   #before_action :find_meeting, only: :destroy
   
   def index
-    #@tutors = @group.tutors
-    #@subjects = @tutors.map(&:company_subjects).flatten.uniq.sort
     find_meetings
   end
   
@@ -48,11 +45,7 @@ class Companies::Groups::MeetingsController < ApplicationController
   def find_company
     @company = Company.find params[:company_id]
   end  
-  
-  def find_groups
-    @groups = @company.groups.ordered 
-  end   
-  
+    
   def find_group
     @group = @company.groups.find params[:group_id]
   end

@@ -1,1 +1,1 @@
-$("#groupMembers").html("<%= j render(partial: 'list', locals: { members: @members, group: @group, company: @company }) %>");
+$('[data-content~="searchable"]').html("<%= j render(partial: 'list', locals: { members: @members, group: @group, company: @company }) %>");

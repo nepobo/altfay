@@ -3,58 +3,33 @@
   <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
 <% end %>
 
-<% content_for :body_class, "app-calendar no-right-sidebar" %>
-
 <% content_for :content_body_class, "calendar-content-body" %>
 
-<% content_for :left_sidebar_header do %>
-  <i data-feather="search"></i>
-  <div class="search-form" data-target="search" data-url="<%= company_groups_path(@company) %>">
-    <input type="search" class="form-control" placeholder="<%= t("group.search_groups") %>">
-  </div>
-  <%= link_to new_company_group_path(@company), class: "btn btn-xs btn-icon btn-primary", data: {modal: true} do %>
-    <span data-toggle="tooltip" title="<%= t("group.new_group_title") %>"><i data-feather="plus"></i></span>
-  <% end if policy(User::Group).create? %>
+<% content_for :page_title, @group.name %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.groups'), company_groups_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @group.name %></li>
+    </ol>
+  </nav>
 <% end %>
 
-<% content_for :left_sidebar do %>
-  <% @groups.each do |group| %>
-    <% container_class = (@group.present? && @group == group) ? "media active" : "media" %>
-    <div class="<%= container_class %>" data-groupid="<%= group.id %>">
-      <div class="media-body mg-l-10">
-        <h6 class="tx-13 mg-b-3">
-          <%= link_to group.name, company_group_meetings_path(@company, group) %>
-        </h6>
+<% content_for :page_sub_menu do %>
+  <%= render "companies/groups/menu", group: @group, company: @company %>
+<% end %>
+
+<%= week_calendar events: @meetings do |day, events| %>
+  <div><%= l(day, format: :short) %></div>
+  <% events = events.sort_by{ |e| e.start_time } %>
+  <% events.each do |event| %>
+    <%= link_to company_meeting_path(@company, event, date: event.start_time.to_date), data: { modal: true }, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
+      <div class="fc-content">
+        <span class="fc-time"><%= event_time(event) %></span> 
+        <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
       </div>
-    </div>
-  <% end %>
-<% end %>  
-
-<% content_for :content_header do %>
-  <%= render "companies/groups/menu", group: @group %>
-<% end %>
-
-<% content_for :content_body do %>
-  <%= week_calendar events: @meetings do |day, events| %>
-    <div><%= l(day, format: :short) %></div>
-    <% events = events.sort_by{ |e| e.start_time } %>
-    <% events.each do |event| %>
-      <%= link_to company_meeting_path(@company, event, date: event.start_time.to_date), data: { modal: true }, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
-        <div class="fc-content">
-          <span class="fc-time"><%= event_time(event) %></span> 
-          <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
-        </div>
-      <% end %>
     <% end %>
   <% end %>
-  <!--
-  <div id="timetable" data-group="<%#= @group.id %>" data-company="<%#= @company.id %>">
-    <%#= render "timetable", group: @group, meetings: @meetings %>
-  </div>
-  -->
 <% end %>
-
-<%# content_for :modals do %>
-  <%#= render "meeting_options", company: @company, group: @group, tutors: @tutors, subjects: @subjects %>
-<%# end %>
 

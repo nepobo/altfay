@@ -8,4 +8,18 @@ ru:
       new:
         new_group: Новая группа
       edit:
-        edit_group: Изменить группу    
+        edit_group: Изменить группу
+      show:
+        groups: Группы
+      members:
+        index:
+          groups: Группы
+          add_members: Добавить участников 
+        list:
+          no_members: В данной группе ещё нет участников
+          no_members_found_for_query: Участники по запросу `%{query}` не найдены
+        get_applicants:
+          add_members: Добавить участников
+      meetings:
+        index:
+          groups: Группы                  

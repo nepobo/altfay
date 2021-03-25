@@ -8,4 +8,18 @@ en:
       new:
         new_group: New group
       edit:
-        edit_group: Edit group    
+        edit_group: Edit group
+      show:
+        groups: Groups
+      members:
+        index:
+          groups: Groups
+          add_members: Add members
+        list:
+          no_members: There are no members in the group
+          no_members_found_for_query: Members matching `%{query}` aren't found
+        get_applicants:
+          add_members: Add members
+      meetings:
+        index:
+          groups: Groups           

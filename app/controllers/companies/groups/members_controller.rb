@@ -1,6 +1,5 @@
 class Companies::Groups::MembersController < ApplicationController
   before_action :find_company
-  before_action :find_groups
   before_action :find_group
   before_action :find_member, only: :destroy
   
@@ -46,11 +45,7 @@ class Companies::Groups::MembersController < ApplicationController
     @company = Company.find params[:company_id]
     authorize @company, :manage?
   end  
-  
-  def find_groups
-    @groups = @company.groups.ordered 
-  end   
-  
+    
   def find_group
     @group = @company.groups.find params[:group_id]
   end

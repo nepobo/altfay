@@ -2,9 +2,14 @@
 <div class="col-xl-2 col-lg-3 col-sm-3 col-6" id="memberName<%= member.id %>">
   <div class="card group-member-card mb-2">
     <div class="card-body text-center">
-      <%= link_to company_group_member_path(company, group, member), method: :delete, class: "close" do %>
-        <span aria-hidden="true">&times;</span>
-      <% end %>
+      <div class="dropdown-file">
+        <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <%= link_to company_group_member_path(company, group, member), method: :delete, class: "dropdown-item" do %>
+            <i data-feather="delete"></i> <%= t 'delete' %>
+          <% end %>
+        </div>
+      </div>
       <div class="d-flex justify-content-center mb-2">
         <%= user_avatar(user: member.user, size: "md") %>
       </div>
