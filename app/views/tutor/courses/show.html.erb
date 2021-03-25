@@ -21,6 +21,7 @@
 
 <div 
   id="courseCreator" 
+  class="mg-lg-t-50 mg-t-0"
   data-course="<%= ApplicationController.render(partial: 'api/v1/courses/course', locals: {course: @course}) %>"
   data-categories="<%= ApplicationController.render(partial: 'api/v1/course_categories/categories', locals: {categories: Course::Category.ordered}) %>"
 ></div>
