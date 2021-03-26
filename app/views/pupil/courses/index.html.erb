@@ -1,9 +1,5 @@
 <% content_for :page_title, t('.courses') %>
 
-<%# content_for :sub_menu do %>
-  <%#= render 'shared/menu/pupil' %>
-<%# end %>
-
 <% content_for :page_actions do %>
   <div class="search-form" data-target="search" data-url="<%= pupil_courses_path %>">
     <input type="search" class="form-control" placeholder="<%= t('search') %>">

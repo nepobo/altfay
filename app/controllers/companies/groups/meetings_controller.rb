@@ -66,7 +66,7 @@ class Companies::Groups::MeetingsController < ApplicationController
   def find_meetings
     authorize @company, :manage? 
     
-    base_scope = current_user.school_meetings
+    base_scope = current_user.company_meetings
                              .for_groups(@group.user_group_ids)
     start = params.fetch(:start_date, Time.zone.now).to_date
     @meetings = base_scope.flat_map{ |m| m.calendar_events(start, start + 2.weeks) }  

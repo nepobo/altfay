@@ -1,8 +1,6 @@
 class Pupil::TutorsController < ApplicationController
   before_action :find_tutor, except: :index
-  
-  layout 'application_nosidebar'
-  
+    
   respond_to :html, :json
     
   def index

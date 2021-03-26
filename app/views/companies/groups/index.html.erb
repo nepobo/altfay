@@ -2,6 +2,15 @@
   <%= t('.groups') %> <span class="badge badge-secondary"><%= @total_groups %></span>
 <% end %>
 
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_groups_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.groups') %></li>
+    </ol>
+  </nav>
+<% end %>
+
 <% content_for :page_actions do %>
   <div class="d-flex align-items-baseline mg-t-15 mg-md-t-0">
     <div class="search-form mg-r-10" data-target="search">

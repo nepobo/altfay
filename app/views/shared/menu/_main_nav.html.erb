@@ -71,7 +71,7 @@
         
     <li class="nav-item with-sub <%= ['meetings', 'recordings'].include?(params[:controller]) ? 'active' : '' %>">
       <%= active_link_to meetings_path, class: 'nav-link', wrap_class: 'nav-item' do %>
-        <i data-feather="video"></i> <%= current_user.school_member? ? t('nav.lessons') : t('nav.meetings') %>
+        <i data-feather="calendar"></i> <%= current_user.school_member? ? t('nav.lessons') : t('nav.meetings') %>
       <% end %>
       <div class="navbar-menu-sub">
         <div class="d-lg-flex">

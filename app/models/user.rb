@@ -260,22 +260,6 @@ class User < ApplicationRecord
   
   def company_meetings
     return Meeting.none unless company_admin?
-    tutor_ids = company.users.pluck(:id)
-    company_pupil_ids = company.pupils.pluck(:id)
-    pupils_and_tutors = tutor_ids + company_pupil_ids
-    Meeting.left_outer_joins(:meeting_participants)
-     .owned_by(tutor_ids)
-     .where("meeting_participants.user_id IN (?) AND access_mode = ?", 
-            pupils_and_tutors, Meeting.access_modes[:for_pupils])
-     .or(Meeting.left_outer_joins(:meeting_participants)
-                .owned_by(tutor_ids)
-                .where(access_mode: Meeting.access_modes[:public]))          
-     .ordered
-     .distinct
-  end
-  
-  def school_meetings
-    return Meeting.none unless school_admin?
     tutor_ids = company.tutors.pluck(:id)
     Meeting.left_outer_joins(:meeting_participants)
            .owned_by(tutor_ids)         
@@ -284,7 +268,6 @@ class User < ApplicationRecord
   end
   
   def accessible_meetings
-    #return company_meetings if company_admin? && interface_admin?
     Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
   end
   

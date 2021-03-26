@@ -12,4 +12,14 @@ ru:
   recordings:
     update:
       updated: Запись успешно изменена
-      not_updated: Невозможно изменить запись      
+      not_updated: Невозможно изменить запись
+  companies:
+    meetings:
+      create:
+        success: Успешно создано
+        error: При создании произошли ошибки
+      update:
+        success: Успешно изменено
+        error: При изменении произошли ошибки
+      destroy:
+        error: Невозможно удалить

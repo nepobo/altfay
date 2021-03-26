@@ -1,3 +1,6 @@
 <%= content_for :title, @meeting.name %>
 
-<%= render 'meeting_details_modal', meeting: @meeting, date: @date, recordings: @recordings %>
+<%= render 'shared/meeting/details', meeting: @meeting, 
+                                     date: @date, 
+                                     recordings: @recordings,
+                                     company: @company %>

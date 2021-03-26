@@ -1,0 +1,17 @@
+ru:
+  companies:
+    meetings:
+      index:
+        lessons: Уроки
+        meetings: Конференции
+        all_teachers: Все учителя
+        all_employees: Все сотрудники
+        show_for: Показать для
+        new_lesson: Новый урок
+        new_meeting: Новая конференция
+      new:
+        new_lesson: Новый урок
+        new_meeting: Новая конференция
+      edit:
+        edit_lesson: Изменить урок
+        edit_meeting: Изменить параметры конференции      

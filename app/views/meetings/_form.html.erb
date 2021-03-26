@@ -12,18 +12,7 @@
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:name).first %></div>
         </div>
       </div>
-      <% if false# company_admin_interface? %>
-        <div class="row">
-          <div class="col-md-12">
-            <br/>
-            <%= f.label :user_id, class: "form-label" %>
-            <%= f.select :user_id, options_for_select(@employees.collect {|e| [ e.full_name, e.id ] }, @meeting.user_id), {include_blank: false}, {class: "form-control multiselect", "data-live-search": "true"} %>
-            <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:user_id).first %></div>
-          </div>  
-        </div>
-      <% else %>
-        <%= f.hidden_field :user_id, value: current_user.id %>
-      <% end %>
+      <%= f.hidden_field :user_id, value: current_user.id %>
       <br/>
       <div class="row">
         <div class="col-md-12">
@@ -48,7 +37,7 @@
                 <%= f.label :access_mode, t("meeting.access_mode.public"), class: "custom-control-label", for: "meetingAccessModePublic" %>
               </div>
             <% end %>  
-            <% if current_user.groups.any? #&& !company_admin_interface? %>
+            <% if current_user.groups.any? %>
               <div class="custom-control custom-switch">
                 <%= f.radio_button :access_mode, :for_groups, class: "custom-control-input", id: "meetingAccessModeGroups" %>
                 <%= f.label :access_mode, t("meeting.access_mode.for_groups"), class: "custom-control-label", for: "meetingAccessModeGroups" %>

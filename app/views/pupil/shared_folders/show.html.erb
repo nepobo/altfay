@@ -22,10 +22,6 @@
   </div>
 <% end %>
 
-<%# content_for :sub_menu do %>
-  <%#= render 'shared/menu/pupil' %>
-<%# end %>
-
 <div class="row">
   <div class="col-12" id="sharedFiles" data-content="searchable">
     <%= render "pupil/shared_files/list", files: @files, folders: @folders, show_folder_full_name: false %>

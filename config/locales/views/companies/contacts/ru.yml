@@ -14,6 +14,7 @@ ru:
         no_users_with_name: Люди с именем `%{name}` не найдены
       show:
         tutors: Учителя
+        pupils: Ученики
         write_message: Написать сообщение
         add_subject: Добавить предмет
         appoint_to_group: Назначить в группу  

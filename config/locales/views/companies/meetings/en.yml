@@ -1,0 +1,17 @@
+en:
+  companies:
+    meetings:
+      index:
+        lessons: Lessons
+        meetings: Meetings
+        all_teachers: All teachers
+        all_employees: All employees
+        show_for: Show for
+        new_lesson: New lesson
+        new_meeting: New meeting
+      new:
+        new_lesson: New lesson
+        new_meeting: New meeting
+      edit:
+        edit_lesson: Edit lesson
+        edit_meeting: Edit meeting   

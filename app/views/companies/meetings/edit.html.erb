@@ -1,0 +1,3 @@
+<%= content_for :title, current_user.school_admin? ? t('.edit_lesson') : t('.edit_meeting') %>
+
+<%= render 'form', meeting: @meeting %>

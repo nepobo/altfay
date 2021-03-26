@@ -6,8 +6,10 @@
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
       <% if @user.tutor? %>
+        <li class="breadcrumb-item"><%= link_to @company.name, tutors_company_contacts_path(@company) %></li>
         <li class="breadcrumb-item"><%= link_to t('.tutors'), tutors_company_contacts_path(@company) %></li>
       <% else %>
+        <li class="breadcrumb-item"><%= link_to @company.name, pupils_company_contacts_path(@company) %></li>
         <li class="breadcrumb-item"><%= link_to t('.pupils'), pupils_company_contacts_path(@company) %></li>
       <% end %>  
       <li class="breadcrumb-item active" aria-current="page"><%= @user.full_name %></li>

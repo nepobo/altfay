@@ -17,7 +17,6 @@ class MeetingsController < ApplicationController
                                                     :edit, 
                                                     :create, 
                                                     :update]
-  before_action :init_company_employees, only: [:new, :edit, :create]
   
   def index
   end
@@ -243,21 +242,9 @@ class MeetingsController < ApplicationController
     end
     
     def init_possible_participants
-      @possible_participants = if false #company_admin_interface?
-      #  current_user.company.contacts
-      else 
-        current_user.pupils.ordered
-      end  
+      @possible_participants = current_user.pupils.ordered  
     end
-    
-    def init_company_employees
-      #@employees = if company_admin_interface?
-      #  current_user.company.users.ordered
-    #  else 
-        User.none
-    #  end    
-    end
-        
+            
     def find_meetings
       return unless current_user
       meetings = current_user.accessible_meetings

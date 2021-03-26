@@ -12,5 +12,15 @@ en:
   recordings:
     update:
       updated: Recording is successfully updated
-      not_update: Unable to update recording        
+      not_update: Unable to update recording
+  companies:
+    meetings:
+      create:
+        success: Has been successfully created
+        error: Unable to create
+      update:
+        success: Has been successfully updated
+        error: Unable to update
+      destroy:
+        error: Unable to delete                   
   

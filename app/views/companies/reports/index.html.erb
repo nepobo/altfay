@@ -1,5 +1,14 @@
 <% content_for :page_title, t('.report') %>
 
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_reports_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.report') %></li>
+    </ol>
+  </nav>
+<% end %>
+
 <div class="row">
   <div class="col-lg-6 offset-lg-3 col-md-8 offset-md-2 col-12 mb-3">
     <div class="card">

@@ -320,7 +320,7 @@ Rails.application.routes.draw do
         resources :clients, only: [:index, :destroy, :create, :show]
         resources :employees, only: [:index, :show]
         resources :subjects
-        resources :meetings, only: [:index, :show]
+        resources :meetings
         resources :reports, only: [:index, :create] do
           post :export, on: :collection
         end

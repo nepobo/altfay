@@ -3,6 +3,7 @@
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_groups_path(@company) %></li>
       <li class="breadcrumb-item"><%= link_to t('.groups'), company_groups_path(@company) %></li>
       <li class="breadcrumb-item active" aria-current="page"><%= @group.name %></li>
     </ol>

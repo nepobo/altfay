@@ -2,6 +2,15 @@
   <%= t('.clients') %> <span class="badge badge-secondary"><%= @total_clients %></span>
 <% end %>
 
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_clients_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.clients') %></li>
+    </ol>
+  </nav>
+<% end %>
+
 <% content_for :page_actions do %>
   <div class="mg-t-10 mg-sm-t-0 d-flex align-items-baseline justify-content-between">
     <div class="search-form" data-target="search">

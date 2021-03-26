@@ -5,34 +5,62 @@
 
 <% content_for :content_body_class, "calendar-content-body" %>
 
-<% content_for :page_title, 'Уроки' %>
+<% content_for :page_title_class, 'd-md-flex' %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_meetings_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        <%= @company.school? ? t('.lessons') : t('.meetings') %>
+      </li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_title, @company.school? ? t('.lessons') : t('.meetings') %>
 
 <% content_for :page_actions do %>
-  <div class="mg-t-15 mg-sm-t-0">
-    <%= form_tag company_meetings_path(@company), method: :get, id: 'companyMeetingsFilter' do %>
-      <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
-      <div class="form-group mg-b-0">
-        <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: t("school.all_teachers"), class: "form-control custom-select multiselect", "data-live-search": "true", "data-dropdown-align-right": "true" %>
-      </div>   
-    <% end %>
+  <div class="d-flex align-items-center mg-t-15 mg-md-t-0">
+    <div class="d-flex align-items-center mg-r-10">
+      <div class="mg-r-10"><%= t('.show_for') %>:</div>
+      <%= form_tag company_meetings_path(@company), method: :get, id: 'companyMeetingsFilter' do %>
+        <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
+        <div class="form-group mg-b-0">
+          <%= select_tag :tutor_id, options_for_select(@company.tutors.ordered.map { |t| [t.full_name, t.id] }, params[:tutor_id]), include_blank: (@company.school? ? t('.all_teachers') : t('.all_employees')), class: "form-control custom-select multiselect", "data-live-search": "true", "data-dropdown-align-right": "true" %>
+        </div>   
+      <% end %>
+    </div>
+    <%= link_to new_company_meeting_path(@company), class: "btn btn-sm btn-primary", data: {modal: true} do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= current_user.school_admin? ? t('.new_lesson') : t('.new_meeting') %></span>
+    <% end unless @company.school? %>
   </div>
 <% end %>
 
-<div class="row">
-  <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
-    
-  </div>
-</div>
-
-<%= week_calendar events: @meetings do |day, events| %>
-  <div><%= l(day, format: :short) %></div>
-  <% events = events.sort_by{ |e| e.start_time } %>
-  <% events.each do |event| %>
-    <%= link_to company_meeting_path(@company, event, date: event.start_time.to_date), data: { modal: true }, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
-      <div class="fc-content">
-        <span class="fc-time"><%= event_time(event) %></span> 
-        <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
-      </div>
+<% if @company.school? %>
+  <%= week_calendar events: @meetings do |day, events| %>
+    <div><%= l(day, format: :short) %></div>
+    <% events = events.sort_by{ |e| e.start_time } %>
+    <% events.each do |event| %>
+      <%= link_to company_meeting_path(@company, event, date: event.start_time.to_date), data: { modal: true }, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
+        <div class="fc-content">
+          <span class="fc-time"><%= event_time(event) %></span> 
+          <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
+        </div>
+      <% end %>
     <% end %>
   <% end %>
-<% end %> 
+<% else %>
+  <%= month_calendar events: @meetings do |day, events| %>
+    <div class="text-right"><%= day.day %></div>
+    <% events = events.sort_by{ |e| e.start_time } %>
+    <% events.each do |event| %>
+      <%= link_to company_meeting_path(@company, event, date: event.start_time.to_date), data: {modal: true}, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable #{event.user_id == current_user.id ? 'authored' : ''}" do %>
+        <div class="fc-content">
+          <span class="fc-time"><%= event_time(event) %></span> 
+          <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %> 
+<% end %>      
