@@ -1,0 +1,16 @@
+ru:
+  organizations:
+    menu:
+      info: Информация
+      events: События
+      employees: Сотрудники
+    events:
+      events: События
+      organizations: Организации
+    employees: 
+      employees: Сотрудники
+      organizations: Организации
+    employees_list:
+      write_message: Написать сообщение    
+      
+      

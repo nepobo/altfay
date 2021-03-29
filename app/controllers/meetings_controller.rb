@@ -6,7 +6,8 @@ class MeetingsController < ApplicationController
   
   respond_to :html, :json, :xlsx
   
-  skip_before_action :ensure_user_logged_in, only: [:show, 
+  skip_before_action :ensure_user_logged_in, only: [:show,
+                                                    :details,
                                                     :join, 
                                                     :join_lesson, 
                                                     :logout,
@@ -65,10 +66,10 @@ class MeetingsController < ApplicationController
     
     if current_user.blank?
       if @meeting.access_public?
-        render :join_public, layout: 'login'
+        render :join_public
         return
       elsif @meeting.access_registration?
-        render :meeting_registration_form_public, layout: 'login'
+        render :meeting_registration_form_public
         return  
       else 
         redirect_to(login_path) && return
@@ -115,12 +116,12 @@ class MeetingsController < ApplicationController
     @join_name = if current_user
       current_user.full_name
     else 
-      params[:meeting][:join_name]  
+      params[:meeting] ? params[:meeting][:join_name] : nil 
     end
     
     unless @join_name
-      flash[:alert] = I18n.t("meeting.please_write_your_name")
-      redirect_to meeting_path(@meeting) 
+      #flash[:alert] = I18n.t("meeting.please_write_your_name")
+      redirect_to meeting_path(@meeting, date: params[:date]) 
       return
     end  
     

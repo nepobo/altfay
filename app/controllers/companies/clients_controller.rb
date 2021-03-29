@@ -1,7 +1,9 @@
 class Companies::ClientsController < ApplicationController
+  skip_before_action :ensure_user_logged_in, only: :create
   before_action :find_company
   
   def index
+    authorize @company, :manage?
     base_scope = @company.subscribers.ordered
     @total_clients = base_scope.size
     @search = params[:search]
@@ -13,11 +15,13 @@ class Companies::ClientsController < ApplicationController
   end
   
   def show
+    authorize @company, :manage?
     @client = @company.subscribers.find_by_uid params[:id]
   end
   
+  #subscription from organizations page
   def create
-    @subscription = @company.add_subscriber(current_user)
+    @subscription = @company.add_subscriber(current_user) if current_user
     respond_to do |format|
       format.js
     end 
@@ -27,7 +31,6 @@ class Companies::ClientsController < ApplicationController
   
     def find_company
       @company = Company.find_by_id params[:company_id]
-      authorize @company, :manage?
     end  
 
 end  

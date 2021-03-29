@@ -22,5 +22,14 @@ en:
         success: Has been successfully updated
         error: Unable to update
       destroy:
-        error: Unable to delete                   
+        error: Unable to delete
+    clients:
+      create:
+        login_or_register: Please login or register to make an appointment
+        unable_to_make_an_appointment: Unable to make an appointment
+        you_successfully_made_an_appointment: You successfully made an appointment
+        administrator_will_call_you_soon: We will call you soon     
+  conversations:
+    create_direct_conversation:
+      need_to_login: Please login in or register to write a message                        
   

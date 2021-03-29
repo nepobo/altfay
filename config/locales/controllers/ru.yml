@@ -23,3 +23,12 @@ ru:
         error: При изменении произошли ошибки
       destroy:
         error: Невозможно удалить
+    clients:
+      create:
+        login_or_register: Пожалуйста, войдите или зарегистрируйтесь, чтобы записаться на прием
+        unable_to_make_an_appointment: Невозможно записаться попробуйте позже
+        you_successfully_made_an_appointment: Вы успешно записались на прием
+        administrator_will_call_you_soon: Администратор свяжется с вами в ближайшее время.   
+  conversations:
+    create_direct_conversation:
+      need_to_login: Пожалуйста войдите или зарегистрируйтесь, чтобы написать сообщение     

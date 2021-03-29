@@ -1,0 +1,34 @@
+<% content_for :page_title, @company.name %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to 'Организации', organizations_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @company.name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <%= link_to company_clients_path(@company.id), method: :post, remote: true, class: "btn btn-white btn-sm mg-t-15 mg-sm-t-0", id: "subscribeBtn" do %>
+    <i data-feather='edit'></i> Make an appointment
+  <% end unless @company.has_subscriber?(current_user) %>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <% render 'menu', company: @company %>
+<% end %>
+
+<div class="row">
+  <div class="col-12">
+    <h1 class="text-center mg-b-20">
+      Муниципальное бюджетное учреждение «Центр психолого-педагогической, медицинской и социальной помощи» г. Перми 
+    </h1>
+    <p>
+      Организация была создана в 2005 году. В настоящее время в структуре Центра 6 территориальных подразделений (по Индустриальному, Кировскому, Мотовилихинскому, Орджоникидзевскому, Свердловскому, Ленинскому и Дзержинскому районам), подразделение экстренной социально-психологической помощи, организационно-методический отдел.
+    </p>
+    <p>
+      Основная деятельность Центра - оказание помощи детям от 0 до 18 лет, испытывающим трудности в освоении основных общеобразовательных программ, развитии и социальной адаптации. Специалисты Центра осуществляют разные виды психолого-педагогической диагностики, проводят коррекционную и консультативную работу с детьми и семьями. Кроме того, реализует дополнительные общеобразовательные и дополнительные профессиональные образовательные программы. Также Центр оказывает методическую помощь организациям, осуществляющим образовательную и комплексную психолого-педагогическую помощь детям.
+    </p>
+  </div>
+</div>

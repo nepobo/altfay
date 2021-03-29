@@ -1,3 +1,5 @@
+<% time_zone = current_user ? current_user.time_zone : meeting.time_zone %>
+
 <div class="modal-body">
   <div class="row row-sm">
     <div class="col-sm-6">
@@ -6,19 +8,19 @@
         <% if meeting.start_time.present? %>
           <%= l(params[:date].try(:to_date) || meeting.start_time.to_date, format: :long) %>
           , <%= meeting.start_time.strftime("%H:%M") %>
-          <%= ActiveSupport::TimeZone[current_user.time_zone] %>
+          <%= ActiveSupport::TimeZone[time_zone] %>
         <% end %>
       </p>
     </div>
     <div class="col-sm-6">
-      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= current_user.school_member? ? t('school.teacher') : t('meeting.tutor') %></label>
+      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= current_user&.school_member? ? t('school.teacher') : t('meeting.tutor') %></label>
       <p>
         <%= meeting.owner.full_name %>
       </p>
     </div>
   </div>
 
-  <% if meeting.can_managed_by?(current_user) %>
+  <% if current_user && meeting.can_managed_by?(current_user) %>
     <div class="row row-sm">
       <div class="col-sm-6">
         <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.access_mode.title") %></label>
@@ -53,13 +55,13 @@
     </p>
   <% end %>
   
-  <% if current_user.school_pupil? %>
+  <% if current_user&.school_pupil? %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03 mg-b-20"><%= t("school.attended_lesson") %></label>: 
     <%= meeting.has_attendee?(current_user) ? t('_yes') : t('_no') %>
     <br/> 
   <% end %>
   
-  <% if recordings.any? %>
+  <% if current_user && recordings.any? %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.records") %></label>
     <p class="event-desc tx-gray-900 mg-b-20">
       <% recordings.each do |recording| %>
@@ -77,7 +79,7 @@
     </p>  
   <% end %>
   
-  <% if meeting.can_managed_by?(current_user) %>
+  <% if current_user && meeting.can_managed_by?(current_user) %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.link") %></label>
     <form class="form-inline invite-form row">
       <div class="col-sm-8">

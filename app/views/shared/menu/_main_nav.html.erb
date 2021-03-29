@@ -1,5 +1,5 @@
 <ul class="nav navbar-menu d-flex">
-  <% unless (current_user&.school_member? || personal_page_company&.school?) %>
+  <% unless current_user&.school_member? %>
     <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
       <%= active_link_to courses_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
         <i data-feather="shopping-bag"></i> <%= t('nav.marketplace') %>
@@ -165,10 +165,11 @@
           </div>
         </div>
       </li>
-    <% end %> 
-    
+    <% end %>
+        
   <% else %>
-    <% unless personal_page_company&.school? %>
+    <% if personal_page_company.present? %>
+    <% else %>
       <%= active_link_to schools_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
         <i data-feather="home"></i> <%= t('nav.schools') %>
       <% end %>

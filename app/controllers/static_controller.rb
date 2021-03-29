@@ -10,9 +10,6 @@ class StaticController < ApplicationController
     render layout: 'landing'
   end
   
-  def organizations
-  end
-  
   def about
   end  
   

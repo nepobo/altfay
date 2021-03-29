@@ -1,0 +1,37 @@
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'libs/fullcalendar.min', media: 'all'  %>
+  <%= stylesheet_link_tag 'dashforge/dashforge.calendar', media: 'all'  %>
+<% end %>
+
+<% content_for :content_body_class, "calendar-content-body" %>
+
+<% content_for :page_title do %>
+  <%= t('.events') %>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.organizations'), organizations_path %></li>
+      <li class="breadcrumb-item"><%= link_to @company.name, organization_path(@company.subdomain) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.events') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <% render 'menu', company: @company %>
+<% end %>
+
+<%= month_calendar events: @meetings do |day, events| %>
+  <div class="text-right"><%= day.day %></div>
+  <% events = events.sort_by{ |e| e.start_time } %>
+  <% events.each do |event| %>
+    <%= link_to details_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable" do %>
+      <div class="fc-content">
+        <span class="fc-time"><%= event_time(event) %></span> 
+        <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

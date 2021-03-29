@@ -1,7 +1,7 @@
 <% if tutors.any? %>
   <div class="row">
     <% tutors.each do |tutor| %>
-      <div class="<%= search ? 'col-lg-3 col-md-4 col-sm-6 tutor-cols' : 'col-lg-4 col-md-4 col-sm-6 tutor-cols' %>">
+      <div class="col-lg-4 col-md-4 col-sm-6 tutor-cols">
           <div class="card card-profile card-tutor">
               <a href="<%= personal_page_url(tutor.page) %>">
                   <%= image_tag tutor.page.user_avatar.thumb.url, class: "card-img-top", alt: tutor.full_name %>

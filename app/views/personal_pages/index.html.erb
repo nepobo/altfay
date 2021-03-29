@@ -4,6 +4,5 @@
   <% if @personal_page.company.school? %>
     <%= render "personal_pages/schools/#{@personal_page.subdomain}" %>
   <% else %>
-    <%= render "company_page", company: @personal_page.company %>
   <% end %>  
 <% end %>  

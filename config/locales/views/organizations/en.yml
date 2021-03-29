@@ -1,0 +1,15 @@
+en:
+  organizations:
+    menu:
+      info: Info
+      events: Events
+      employees: Employees
+    events:
+      events: Events
+      organizations: Organizations
+    employees: 
+      employees: Employees
+      organizations: Organizations
+    employees_list:
+      write_message: Write message    
+      

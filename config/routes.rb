@@ -315,6 +315,11 @@ Rails.application.routes.draw do
       end  
     end
     
+    resources :organizations do 
+      get :employees
+      get :events
+    end 
+    
     resources :companies do 
       scope module: 'companies' do
         resources :clients, only: [:index, :destroy, :create, :show]
@@ -388,7 +393,6 @@ Rails.application.routes.draw do
     get 'data-policy', to: 'static#data_policy'
     get :reload_location, to: 'static#reload_location'
     get :schools, to: 'static#schools'
-    get :organizations, to: 'static#organizations'
     get :about, to: 'static#about'
     
     root to: 'static#index', as: :root

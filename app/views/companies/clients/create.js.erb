@@ -1,15 +1,19 @@
-<% unless current_user.present? && @subscription.present? %>
+<% if current_user.blank? %>
   swal({
-    title: "<%= t("frontend.company.unable_to_make_an_appointment") %>",
+    title: "<%= t('.login_or_register') %>",
     type: "warning",
     confirmButtonClass: "btn btn-color"
-  })
-<% end %>
-
-<% if @subscription.present? %>
+  });
+<% elsif current_user.present? && @subscription.blank? %>
   swal({
-    title: "<%= t("frontend.company.you_successfully_made_an_appointment") %>",
-    text: "<%= t("frontend.company.administrator_will_call_you_soon") %>",
+    title: "<%= t('.unable_to_make_an_appointment') %>",
+    type: "warning",
+    confirmButtonClass: "btn btn-color"
+  });
+<% else %>
+  swal({
+    title: "<%= t('.you_successfully_made_an_appointment') %>",
+    text: "<%= t('.administrator_will_call_you_soon') %>",
     type: "success",
     confirmButtonClass: "btn btn-color"
   });

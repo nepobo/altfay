@@ -1,6 +1,7 @@
 class ConversationsController < ApplicationController
   layout 'chat'
 
+  skip_before_action :ensure_user_logged_in, only: :create_direct_conversation
   before_action :find_conversation, only: [:edit, 
                                            :update, 
                                            :destroy, 
@@ -8,8 +9,6 @@ class ConversationsController < ApplicationController
                                            :toggle_favorite,
                                            :open_delete_modal]
   before_action :init_conversations, only: [:index, :show, :destroy, :search]
-  #TODO think how to avoid it
-  skip_before_action :verify_authenticity_token, only: :create_direct_conversation
   
   respond_to :html, :json, :xlsx
     
@@ -52,7 +51,15 @@ class ConversationsController < ApplicationController
   end
   
   def create_direct_conversation
-    @conversation = current_user.chat.find_or_create_direct_conversation(user_id: params[:user_id])
+    unless current_user.present?
+      flash[:notice] = t('.need_to_login')
+      redirect_back(fallback_location: root_path)
+      return
+    end  
+    
+    @conversation = current_user
+                    .chat
+                    .find_or_create_direct_conversation(user_id: params[:user_id])
     respond_modal_with @conversation, location: conversation_path(@conversation)
   end
   

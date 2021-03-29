@@ -1,0 +1,36 @@
+<% content_for :page_title do %>
+  <%= t('.employees') %>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.organizations'), organizations_path %></li>
+      <li class="breadcrumb-item"><%= link_to @company.name, organization_path(@company.subdomain) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.employees') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="mg-t-10 mg-sm-t-0 d-flex align-items-baseline justify-content-between">
+    <div class="search-form" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <% render 'menu', company: @company %>
+<% end %>
+
+<% if @employees.any? %>
+  <div class="row">
+    <div class="col-12" data-content="searchable">
+      <%= render "employees_list", employees: @employees, search: @search, company: @company %>
+    </div>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_employees') %>
+<% end %>

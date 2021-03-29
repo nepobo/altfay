@@ -27,6 +27,8 @@ class Company < ApplicationRecord
   
   accepts_nested_attributes_for :page, allow_destroy: false
   
+  delegate :subdomain, to: :page, allow_nil: true
+  
   bitfield :global_config,
     1 => :disable_sending_files_in_chat_for_pupils
     
@@ -63,6 +65,14 @@ class Company < ApplicationRecord
   
   def pupils
     User.with_role(:pupil).where(company_id: self.id)
+  end
+  
+  def public_meetings
+    Meeting.left_outer_joins(:meeting_participants)
+           .owned_by(tutors.pluck(:id))
+           .access_public         
+           .ordered
+           .distinct
   end  
 
   private 

@@ -1,0 +1,15 @@
+<div class="row">
+  <div class="col-md-12">
+    <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
+      <li class="nav-item">
+        <%= active_link_to t('.info'), organization_path(company.subdomain), class: "nav-link",  active: :exact %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to t('.events'), organization_events_path(company.subdomain), class: "nav-link" %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to t('.employees'), organization_employees_path(company.subdomain), class: "nav-link" %>
+      </li>
+    </ul>
+  </div>
+</div>
