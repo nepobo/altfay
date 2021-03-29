@@ -1,5 +1,12 @@
-<% content_for :sub_menu do %>
-  <%= render 'shared/menu/marketplace' %>
+<% content_for :page_title, t('.tutors') %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline mg-t-15 mg-sm-t-0">
+    <div class="search-form mg-r-10" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+  </div>
 <% end %>
 
 <div data-content="searchable">

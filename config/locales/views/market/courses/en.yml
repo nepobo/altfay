@@ -3,6 +3,7 @@ en:
     courses:
       index:
         courses: Courses
+        no_courses: No courses found. Please return later.
       category:
         courses: Courses
       show:

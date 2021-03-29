@@ -1,19 +1,24 @@
-<%# content_for :sub_menu do %>
-  <%#= render 'shared/menu/marketplace' %>
-<%# end %>
+<% content_for :page_title, t('.courses') %>
 
-<div data-content="searchable">
-  <div class="row">
-    <div class="col-12 mg-b-10">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-          <li class="breadcrumb-item"><%= link_to t('.courses'), courses_path %></li>
-          <li class="breadcrumb-item active" aria-current="page"><%= @category.name %></li>
-        </ol>
-      </nav>
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.courses'), courses_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @category.name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline mg-t-15 mg-sm-t-0">
+    <div class="search-form mg-r-10" data-target="search" data-url="<%= courses_path %>">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
   </div>
+<% end %>
 
+<div data-content="searchable">
   <div class="row">
     <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
       <div class="card">
@@ -22,7 +27,7 @@
         </div>
       </div> 
     </div>
-    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12 mg-t-15 mg-sm-t-0">
       <div class="row row-xs mg-b-25">
         <div class="col-12" id="coursesList" data-content="searchable">
           <%= render 'list', courses: @courses, search: false %>

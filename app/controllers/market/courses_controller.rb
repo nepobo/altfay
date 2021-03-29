@@ -4,6 +4,8 @@ class Market::CoursesController < ApplicationController
   before_action :init_categories
 
   def index
+    @search = params[:search]
+    @courses = @courses.with_title(@search).ordered if @search
   end
   
   def category

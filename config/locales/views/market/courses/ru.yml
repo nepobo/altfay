@@ -3,6 +3,7 @@ ru:
     courses:
       index:
         courses: Курсы
+        no_courses: Курсы не найдены.
       category:
         courses: Курсы
       show:

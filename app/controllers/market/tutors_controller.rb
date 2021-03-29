@@ -4,10 +4,12 @@ class Market::TutorsController < ApplicationController
   respond_to :html, :json
   
   def index
+    @search = params[:search]
     @tutors = User.with_role(:tutor)
                   .with_published_page_for_locale(I18n.locale)
                   .order(:created_at)
                   #.ordered
+    @tutors = @tutors.with_name_or_occupation(@search) if @search
     @occupations = Occupation.includes(children: :users).ordered.root
   end
   

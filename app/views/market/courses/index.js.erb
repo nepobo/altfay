@@ -1,0 +1,7 @@
+<% if @search.blank? %>
+  window.location.reload();
+<% else %>
+  $('[data-content~="searchable"]').html("<%= j render(partial: 'market/search/search_result', locals: {courses: @courses, tutors: [], search: @search}) %>");
+<% end %>
+
+feather.replace();
