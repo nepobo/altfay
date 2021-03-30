@@ -116,6 +116,8 @@ gem 'discard', '~> 1.2'
 
 gem 'rack-cors'
 
+gem 'recaptcha'
+
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'

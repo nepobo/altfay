@@ -12,4 +12,9 @@ class AdminMailer < ApplicationMailer
          subject: 'Transcode video error')
   end
   
+  def new_inquiry(inquiry)
+    @inquiry = inquiry
+    mail(subject: 'New request from Altfay contacts page')
+  end
+  
 end

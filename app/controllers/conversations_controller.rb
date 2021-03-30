@@ -2,6 +2,7 @@ class ConversationsController < ApplicationController
   layout 'chat'
 
   skip_before_action :ensure_user_logged_in, only: :create_direct_conversation
+  skip_before_action :verify_authenticity_token, only: :create_direct_conversation
   before_action :find_conversation, only: [:edit, 
                                            :update, 
                                            :destroy, 
@@ -78,7 +79,7 @@ class ConversationsController < ApplicationController
   
   def destroy
     current_user.chat.exit_from_conversation(id: @conversation.id)  
-    redirect_to conversations_path
+    redirect_to conversations_path(sidebar: true)
   end
   
   def select_contact

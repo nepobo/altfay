@@ -31,5 +31,9 @@ en:
         administrator_will_call_you_soon: We will call you soon     
   conversations:
     create_direct_conversation:
-      need_to_login: Please login in or register to write a message                        
+      need_to_login: Please login in or register to write a message 
+  inquiries:
+    create:
+      successfully_sent: The message was successfully sent
+      prove_you_are_human: Please prove you are human                         
   

@@ -8,9 +8,6 @@ class StaticController < ApplicationController
   
   def schools
     render layout: 'landing'
-  end
-  
-  def about
   end  
   
   def agreement

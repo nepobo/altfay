@@ -30,11 +30,12 @@ $(document).ready(function() {
     }
   });
     
-  if (controller == "users/conversations" && action == "show" && !showSidebar) {
+  if (controller == "conversations" && action == "show" && !showSidebar) {
     if(window.matchMedia('(max-width: 991px)').matches) {
       $('body').addClass('chat-content-show');
       $('body').removeClass('chat-content-visible');
       $('#chatContentClose').removeClass('d-none');
+      $('#mainMenuOpen').addClass('d-none');
     }
     
     $('#chatContentClose').on('click touch', function(e){

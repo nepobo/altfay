@@ -369,6 +369,8 @@ Rails.application.routes.draw do
     
     resources :potential_tutors, only: :create
     
+    resources :inquiries, only: :create
+    
     resources :meetings, param: :meeting_uid do
       member do
         post '/', to: 'meetings#join', as: :join
@@ -393,7 +395,7 @@ Rails.application.routes.draw do
     get 'data-policy', to: 'static#data_policy'
     get :reload_location, to: 'static#reload_location'
     get :schools, to: 'static#schools'
-    get :about, to: 'static#about'
+    get :contacts, to: 'inquiries#new'
     
     root to: 'static#index', as: :root
   end

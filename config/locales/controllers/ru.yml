@@ -31,4 +31,8 @@ ru:
         administrator_will_call_you_soon: Администратор свяжется с вами в ближайшее время.   
   conversations:
     create_direct_conversation:
-      need_to_login: Пожалуйста войдите или зарегистрируйтесь, чтобы написать сообщение     
+      need_to_login: Пожалуйста войдите или зарегистрируйтесь, чтобы написать сообщение
+  inquiries:
+    create:
+      successfully_sent: Сообщение было успешно отправлено
+      prove_you_are_human: Пожалуйста подтвердите, что вы не робот       

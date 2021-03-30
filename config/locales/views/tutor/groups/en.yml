@@ -12,6 +12,8 @@ en:
       members:
         index:
           groups: Groups
+        member:
+          write_message: Write message  
       files:
         index:
           groups: Groups     

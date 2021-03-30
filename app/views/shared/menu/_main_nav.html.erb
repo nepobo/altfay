@@ -21,7 +21,7 @@
   
   <% if current_user %>
   
-    <%= active_link_to conversations_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+    <%= active_link_to conversations_path(sidebar: true), class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
       <i data-feather="message-square"></i> <%= t('nav.chat') %>
     <% end %>
     
@@ -178,7 +178,7 @@
         <i data-feather="home"></i> <%= t('nav.organizations') %>
       <% end %>
       
-      <%= active_link_to about_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+      <%= active_link_to contacts_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
         <i data-feather="info"></i> <%= t('nav.contacts') %>
       <% end %>
     <% end %>

@@ -12,6 +12,8 @@ ru:
       members:
         index:
           groups: Группы
+        member:
+          write_message: Написать сообщение  
       files:
         index:
           groups: Группы        
