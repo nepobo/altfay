@@ -4,6 +4,7 @@ class OrganizationsController < ApplicationController
   
   def index
     @companies = Company.default
+    render layout: 'landing'
   end
   
   def show

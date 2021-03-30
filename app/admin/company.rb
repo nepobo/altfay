@@ -1,5 +1,5 @@
 ActiveAdmin.register Company do
-  permit_params :name, :content_page_slug, :user_id, :company_type,
+  permit_params :name, :full_name, :content_page_slug, :user_id, :company_type,
                 :disable_sending_files_in_chat_for_pupils,
                 :record_all_meetings, :allow_listen_only_mode,  
                 page_attributes: [:id, :subdomain]
@@ -24,6 +24,7 @@ ActiveAdmin.register Company do
     f.semantic_errors *f.object.errors.keys
     f.inputs do
       f.input :name
+      f.input :full_name
       f.input :content_page_slug
       f.input :admin, collection: User.where(company_id: object&.id)
       f.has_many :page, heading: 'Personal page', allow_destroy: false, new_record: true do |p|

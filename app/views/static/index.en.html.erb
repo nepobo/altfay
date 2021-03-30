@@ -7,42 +7,122 @@
   <div class="container">
     <div class="row">
       <div class="col-xl-9 mx-auto">
-        <h1 class="mb-5">Welcome to Altfay!</h1>
+        <h1 class="mb-5">Платформа для проведения обучения</h1>
+        <%= link_to 'Бесплатная регистрация', signup_path, class: 'btn btn-lg btn-primary tx-18' %>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Icons Grid -->
 <section class="features-icons bg-light text-center">
   <div class="container">
     <div class="row">
       <div class="col-lg-4">
         <div class="features-icons-item mx-auto mb-5 mb-lg-0 mb-lg-3">
           <div class="features-icons-icon d-flex">
-            <i class="icon-screen-desktop m-auto text-primary"></i>
+            <i class="fas fa-chalkboard-teacher m-auto text-primary"></i>
           </div>
-          <h3>Fully Responsive</h3>
-          <p class="lead mb-0">This theme will look great on any device, no matter the size!</p>
+          <h3>Онлайн конференции</h3>
+          <p class="lead mb-0">Интерактивные семинары с возможностью показа экрана, презентаций, документов и проигрывания видео файлов.</p>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="features-icons-item mx-auto mb-5 mb-lg-0 mb-lg-3">
-          <div class="features-icons-icon d-flex">
-            <i class="icon-layers m-auto text-primary"></i>
+          <div class="features-icons-icon d-flex">  
+            <i class="fas fa-box m-auto text-primary"></i>
           </div>
-          <h3>Bootstrap 4 Ready</h3>
-          <p class="lead mb-0">Featuring the latest build of the new Bootstrap 4 framework!</p>
+          <h3>Курсы</h3>
+          <p class="lead mb-0">Создание и продажа онлайн курсов.</p>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="features-icons-item mx-auto mb-0 mb-lg-3">
           <div class="features-icons-icon d-flex">
-            <i class="icon-check m-auto text-primary"></i>
+            <i class="fas fa-users m-auto text-primary"></i>
           </div>
-          <h3>Easy to Use</h3>
-          <p class="lead mb-0">Ready to use with your own content, or customize the source files!</p>
+          <h3>CRM система</h3>
+          <p class="lead mb-0">Онлайн CRM система позволяет вести историю активностей, напомнит Вам о предстоящих мероприятиях, организует процесс обучения.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Image Showcases -->
+<section class="showcase">
+  <div class="container-fluid p-0">
+    <div class="row no-gutters">
+
+      <div class="col-lg-6 order-lg-2 text-white showcase-img" style="background-image: url(<%= image_path('landing/bg-showcase-1.jpg') %>);"></div>
+      <div class="col-lg-6 order-lg-1 my-auto showcase-text">
+        <h2>Для тренеров и инфобизнесменов</h2>
+        <p class="lead mb-0">When you use a theme created by Start Bootstrap, you know that the theme will look great on any device, whether it's a phone, tablet, or desktop the page will behave responsively!</p>
+      </div>
+    </div>
+    <div class="row no-gutters">
+      <div class="col-lg-6 text-white showcase-img" style="background-image: url(<%= image_path('landing/bg-showcase-2.jpg') %>);"></div>
+      <div class="col-lg-6 my-auto showcase-text">
+        <h2>Для школ</h2>
+        <p class="lead mb-0">Здесь набор функций для школ</p>
+      </div>
+    </div>
+    <div class="row no-gutters">
+      <div class="col-lg-6 order-lg-2 text-white showcase-img" style="background-image: url(<%= image_path('landing/bg-showcase-3.jpg') %>);"></div>
+      <div class="col-lg-6 order-lg-1 my-auto showcase-text">
+        <h2>Для организаций</h2>
+        <p class="lead mb-0">Что altfay может предложить организациям</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials text-center bg-light">
+  <div class="container">
+    <h2 class="mb-3">Эксперты из различных отраслей</h2>
+    <div class="mb-5 tx-16 text-center">Готовы помочь в решении практически любых Ваших задач- дистанционно!</div>
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+          <%= link_to 'https://molochnaya.altfay.com/' do %>
+            <%= image_tag "landing/tatiana.jpg", class: "img-fluid rounded-circle mb-3", alt: 'Татьяна Молочная' %>
+            <h5>Татьяна Молочная</h5>
+          <% end %>
+          <p class="font-weight-light mb-0">Групповые онлайн тренировки в домашних условиях. Пробная бесплатная тренировка по расписанию.</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+          <%= link_to 'https://sipchenko.altfay.com/' do %>
+            <%= image_tag "landing/aleksander.jpg", class: "img-fluid rounded-circle mb-3", alt: 'Сипченко Александр' %>
+            <h5>Сипченко Александр</h5>
+          <% end %>
+          <p class="font-weight-light mb-0">Юридические услуги онлайн. Бесплатная первичная юридическая консультация в удобное для Вас время.</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+          <%= link_to 'https://svetlana.altfay.com/' do %>
+            <%= image_tag "landing/svetlana.jpg", class: "img-fluid rounded-circle mb-3", alt: 'Козырева Светлана' %>
+            <h5>Козырева Светлана</h5>
+          <% end %>
+          <p class="font-weight-light mb-0">Ваш личный психолог. Бесплатная первичная консультация ежедневно в удобное для Вас время.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="call-to-action text-white text-center">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-9 mx-auto">
+        <h2 class="mb-4">Готовы начать обучение?</h2>
+      </div>
+      <div class="col-md-10 col-lg-8 col-xl-7 mx-auto">
+        <%= link_to 'Бесплатная регистрация', signup_path, class: 'btn btn-lg btn-primary tx-18' %>
       </div>
     </div>
   </div>

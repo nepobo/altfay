@@ -1,19 +1,36 @@
-<% content_for :page_title, 'Организации' %>
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'landing-page', media: 'all'  %>
+<% end %>
 
-<div class="row">
-  <div class="col-12">
-    <p>
-      На данной странице Вы сможете найти организации, использующие данный портал со своими сотрудниками для решения своих задач- удалённо. Это позволяет компаниям и организациям более качественно организовывать командную онлайн работу- предоставлять клиентам расписание онлайн мероприятий компаний, управлять администратором организации событиями и подписчиками, оповещать о предстоящих мероприятиях, и многое другое.
-    </p>
-    <p>
-      Пожалуйста, выберите интересующую Вас компанию из списка ниже:
-    </p>
-  </div>
-  <div class="col-12">
-    <% @companies.each do |company| %>
-      <div class="tx-16">
-        <%= link_to company.name, organization_path(company.subdomain) %>
+<div class="masthead text-white text-center organizations-page">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-9 mx-auto">
+        <h1 class="mb-5">Altfay для организаций</h1>
       </div>
-    <% end %>
+    </div>
   </div>
 </div>
+
+<section class="mg-t-50 mg-b-100"> 
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <p>
+          На данной странице Вы сможете найти организации, использующие данный портал со своими сотрудниками для решения своих задач- удалённо. Это позволяет компаниям и организациям более качественно организовывать командную онлайн работу- предоставлять клиентам расписание онлайн мероприятий компаний, управлять администратором организации событиями и подписчиками, оповещать о предстоящих мероприятиях, и многое другое.
+        </p>
+        <p>
+          Пожалуйста, выберите интересующую Вас компанию из списка ниже:
+        </p>
+      </div>
+      <div class="col-12">
+        <% @companies.each do |company| %>
+          <div class="tx-18">
+            <%= link_to (company&.full_name || company.name), organization_path(company.subdomain) %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

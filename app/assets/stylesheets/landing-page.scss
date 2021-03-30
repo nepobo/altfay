@@ -1,3 +1,5 @@
+@import "font-awesome";
+
 h1,
 h2,
 h3,
@@ -10,12 +12,15 @@ h6 {
 .masthead {
   position: relative;
   background-color: #343a40;
-  background: asset-url("bg-masthead.jpg") no-repeat center center;
+  background: asset-url("landing/bg-masthead.jpg") no-repeat center center;
   background-size: cover;
   padding-top: 8rem;
   padding-bottom: 8rem;
   &.schools-page {
     background: asset-url("pages/schools/schools-page-banner.jpg") no-repeat center center;
+  }
+  &.organizations-page {
+    background: asset-url("pages/organizations/banner.png") no-repeat center center;
   }
   h1 { color: #fff; }
 }
@@ -97,7 +102,7 @@ h6 {
 .call-to-action {
   position: relative;
   background-color: #343a40;
-  background: asset-url("bg-masthead.jpg")  no-repeat center center;
+  background: asset-url("landing/bg-masthead.jpg")  no-repeat center center;
   background-size: cover;
   padding-top: 7rem;
   padding-bottom: 7rem;
