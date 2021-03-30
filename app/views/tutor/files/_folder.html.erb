@@ -18,9 +18,11 @@
         <%= link_to edit_tutor_folder_path(folder), class: "dropdown-item rename", data: { modal: true } do %>
           <i data-feather="edit"></i> <%= t("edit") %>
         <% end %>
-        <%= link_to show_share_dialog_tutor_folder_path(folder), class: "dropdown-item copy", data: { modal: true } do %>
-          <i data-feather="share"></i> <%= t("share") %>
-        <% end %>
+        <!--
+        <%#= link_to show_share_dialog_tutor_folder_path(folder), class: "dropdown-item copy", data: { modal: true } do %>
+          <i data-feather="share"></i> <%#= t("share") %>
+        <%# end %>
+        -->
         <%= link_to show_move_dialog_tutor_folder_path(folder), class: "dropdown-item move", data: { modal: true } do %>
           <i data-feather="folder"></i> <%= t("move") %>
         <% end %>

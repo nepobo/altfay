@@ -1,5 +1,4 @@
 class Tutor::Groups::MembersController < ApplicationController
-  before_action :find_groups
   before_action :find_group
   before_action :find_member, only: :destroy
   
@@ -68,11 +67,7 @@ class Tutor::Groups::MembersController < ApplicationController
   end   
     
   private
-  
-  def find_groups
-    @groups = current_user.groups.ordered 
-  end   
-  
+    
   def find_group
     @group = current_user.groups.find params[:group_id]
   end

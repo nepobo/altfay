@@ -15,10 +15,12 @@
     <div class="col-4"><%= t("file.created") %>:</div>
     <div class="col-8"><%= @file.created_at.strftime("%d.%m.%Y %H:%M") %></div>
   </div>
+  <!--
   <div class="row mg-b-10">
-    <div class="col-4"><%= t("file.shared_with_groups") %>:</div>
-    <div class="col-8"><%= @file.groups.map(&:name).join(", ") %></div>
+    <div class="col-4"><%#= t("file.shared_with_groups") %>:</div>
+    <div class="col-8"><%#= @file.groups.map(&:name).join(", ") %></div>
   </div>
+  -->
   <div class="row mg-b-10">
     <div class="col-4"><%= t("file.description") %>:</div>
     <div class="col-8"><%= @file.description %></div>

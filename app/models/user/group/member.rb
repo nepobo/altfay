@@ -1,8 +1,11 @@
 class User::Group::Member < ApplicationRecord
-  self.table_name = "user_group_members"
+  self.table_name = 'user_group_members'
 
   belongs_to :user, required: false
-  belongs_to :group, class_name: "User::Group"
+  belongs_to :group, class_name: 'User::Group'
+  
+  after_create :generate_course_licenses
+  before_destroy :delete_course_licenses
   
   scope :ordered, -> { includes(:user).order("users.first_name, users.last_name") }
  
@@ -21,5 +24,19 @@ class User::Group::Member < ApplicationRecord
       .where("lower(CONCAT_WS(' ', users.first_name, users.last_name)) LIKE ?", 
               "%#{query.try(:downcase)}%")      
     end  
-  end    
+  end
+  
+  private 
+  
+  def generate_course_licenses
+    group.courses.each do |course|
+      Course::GenerateUserLicense.new(course, group, user).perform
+    end  
+  end
+  
+  def delete_course_licenses
+    group.courses.each do |course|
+      Course::DeleteUserLicense.new(course, group, user).perform
+    end
+  end       
 end  

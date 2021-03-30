@@ -71,7 +71,7 @@
     <% end %>
     
     <% if current_user.tutor? && !current_user.school_member? %>
-      <li class="nav-item with-sub <%= ['tutor/courses', 'tutor/files', 'tutor/folders', 'tutor/recordings', 'tutor/homework_groups', 'tutor/homeworks', 'tutor/homeworks/submissions', 'tutor/contacts', 'tutor/groups'].include?(params[:controller]) ? 'active' : '' %>">
+      <li class="nav-item with-sub <%= ['tutor/courses', 'tutor/files', 'tutor/folders', 'tutor/recordings', 'tutor/homework_groups', 'tutor/homeworks', 'tutor/homeworks/submissions', 'tutor/contacts', 'tutor/groups', 'tutor/groups/members', 'tutor/groups/courses'].include?(params[:controller]) ? 'active' : '' %>">
         <%= active_link_to tutor_courses_path, class: 'nav-link' do %>
           <i data-feather="package"></i> <%= t('nav.im_tutor') %>
         <% end %>

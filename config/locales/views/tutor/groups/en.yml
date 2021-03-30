@@ -16,4 +16,16 @@ en:
           write_message: Write message  
       files:
         index:
-          groups: Groups     
+          groups: Groups
+      menu:
+        settings: Settings
+        members: Members
+        courses: Courses
+      courses:
+        index:
+          add_courses: Add courses
+          groups: Groups
+        add_group_courses_modal:
+          select_courses: Select courses
+        list:
+          no_courses: There are no courses in this group          

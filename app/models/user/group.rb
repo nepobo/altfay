@@ -25,7 +25,13 @@ class User::Group < ApplicationRecord
                    source_type: 'User::File'
   has_many :folders, through: :contents, 
                      source: :contentable,
-                     source_type: 'User::FileFolder'  
+                     source_type: 'User::FileFolder'
+  has_many :courses, through: :contents, 
+                     source: :contentable,
+                     source_type: 'Course::Entity'
+  has_many :course_liceses, class_name: 'Course::License',
+                            foreign_key: :group_id,
+                            dependent: :destroy                
   has_many :members_imports, class_name: 'User::Group::MembersImport', 
                              foreign_key: :group_id,
                              dependent: :destroy  
@@ -49,37 +55,6 @@ class User::Group < ApplicationRecord
   def applicants
     return [] unless owner.tutor?
     owner.pupils.where.not(id: members.pluck(:user_id)).ordered
-  end
-  
-  def not_added_owner_documents
-    return [] unless owner.tutor?
-    owner.documents.where.not(id: documents.pluck(:id)).ordered
-  end
-  
-  def owner_videos_without_categories
-    return [] unless owner.tutor?
-    owner.videos
-         .left_joins(:category)
-         .where("user_video_categories.id IS NULL")
-         .ordered
-  end
-  
-  def added_videos
-    cat_ids = video_categories.map(&:id).compact
-    video_categories.map { |cat| cat_ids << cat.descendant_ids }
-    User::Video.left_joins(:category, :owner)
-      .where("user_video_categories.id IN (?) OR user_videos.id IN (?) AND user_videos.user_id = ?", 
-              cat_ids.flatten.uniq, videos.pluck(:id), owner.id)
-      .uniq
-  end
-  
-  def added_documents
-    cat_ids = document_categories.map(&:id).compact
-    document_categories.map { |cat| cat_ids << cat.descendant_ids }
-    User::Document.left_joins(:category, :owner)
-      .where("user_document_categories.id IN (?) OR user_documents.id IN (?) AND user_documents.user_id = ?", 
-              cat_ids.flatten.uniq, documents.pluck(:id), owner.id)
-      .uniq
   end
   
   def added_files
@@ -125,41 +100,21 @@ class User::Group < ApplicationRecord
                       contentable_type: "User::Document")
     end  
   end
-    
-  def add_videos(video_ids)
-    existing_video_ids = videos.pluck(:id)
-    video_ids.each do |video_id|
-      next if existing_video_ids.include?(video_id)
-      contents.create(contentable_id: video_id, 
-                      contentable_type: "User::Video")
-    end  
-  end
-  
+      
   def add_files(file_ids)
     (file_ids - files.pluck(:id)).each do |file_id|
       contents.create(contentable_id: file_id, 
                       contentable_type: "User::File")
     end  
   end
-    
-  def add_video_categories(category_ids)
-    existing_category_ids = video_categories.pluck(:id)
-    category_ids.each do |category_id|
-      next if existing_category_ids.include?(category_id)
-      contents.create(contentable_id: category_id, 
-                      contentable_type: "User::VideoCategory")
+  
+  def add_courses(course_ids)
+    (course_ids - courses.pluck(:id)).each do |course_id|
+      contents.create(contentable_id: course_id, 
+                      contentable_type: "Course::Entity")
     end  
   end
-  
-  def add_document_categories(category_ids)
-    existing_category_ids = document_categories.pluck(:id)
-    category_ids.each do |category_id|
-      next if existing_category_ids.include?(category_id)
-      contents.create(contentable_id: category_id, 
-                      contentable_type: "User::DocumentCategory")
-    end  
-  end
-  
+      
   def add_folders(new_folder_ids)
     (new_folder_ids - folder_ids).each do |folder_id|
       contents.create(contentable_id: folder_id, 
@@ -173,16 +128,10 @@ class User::Group < ApplicationRecord
                     find_deletable_content(content_item_ids, content_type)).destroy_all
   end
   
-  def video_categories_with_descendants
-    cat_ids = video_categories.map(&:id)
-    video_categories.map { |cat| cat_ids << cat.descendant_ids }
-    User::VideoCategory.where(id: cat_ids.flatten.uniq) 
-  end
-  
-  def document_categories_with_descendants
-    cat_ids = document_categories.map(&:id)
-    document_categories.map { |cat| cat_ids << cat.descendant_ids }
-    User::DocumentCategory.where(id: cat_ids.flatten.uniq) 
+  def delete_courses(course_ids)
+    contents.where("contentable_id IN (?) AND 
+                    contentable_type = 'Course::Entity'", course_ids)
+            .destroy_all
   end
   
   def folders_with_descendants

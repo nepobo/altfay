@@ -36,9 +36,9 @@ $(document).ready(function() {
     });
   };
   
-  if (controller == "tutor/groups/files" && action == "index" ) {
+  if (controller == "tutor/groups/courses" && action == "index" ) {
     var search_input = $("input[name='search']");
-    var modal = $('#addGroupFilesModal');
+    var modal = $('#addGroupCoursesModal');
     
     $(modal).on('shown.bs.modal', function () {
       search_input.val("");

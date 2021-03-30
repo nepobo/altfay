@@ -1,0 +1,30 @@
+<% content_for :page_title, @group.name %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.groups'), tutor_groups_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @group.name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <%= render "tutor/groups/menu", group: @group %>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-baseline">
+    <%= link_to "#", class: "btn btn-sm btn-white d-flex align-items-center", data: { toggle: "modal", target: "#addGroupCoursesModal" } do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t(".add_courses") %></span>
+    <% end %>
+  </div>
+<% end %>
+
+<% content_for :modals do %>
+  <%= render "add_group_courses_modal", group_courses: @group_courses, courses: @courses %>
+<% end %>
+
+<div data-content="searchable">
+  <%= render "list", courses: @group_courses, group: @group  %> 
+</div>  

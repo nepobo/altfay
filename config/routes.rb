@@ -175,6 +175,12 @@ Rails.application.routes.draw do
               delete :destroy_folder
             end  
           end
+          resources :courses, only: [:index, :destroy] do 
+            collection do
+              post :bulk_create
+              post :bulk_destroy
+            end
+          end
         end  
       end
       

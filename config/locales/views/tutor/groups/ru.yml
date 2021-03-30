@@ -16,4 +16,16 @@ ru:
           write_message: Написать сообщение  
       files:
         index:
-          groups: Группы        
+          groups: Группы
+      menu:
+        settings: Параметры
+        members: Участники
+        courses: Курсы
+      courses:
+        index:
+          add_courses: Добавить курсы
+          groups: Группы
+        add_group_courses_modal:
+          select_courses: Выберите курсы
+        list:
+          no_courses: Курсы в данную группу еще не добавлены              

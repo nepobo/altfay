@@ -3,18 +3,19 @@
     <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
       <li class="nav-item">
         <%= active_link_to tutor_group_path(group), class: "nav-link", active: [['tutor/groups'], ['show', 'index']] do %>
-          <%= t("group.main_settings") %>
+          <%= t(".settings") %>
         <% end %>
       </li>
       <li class="nav-item">
         <%= active_link_to tutor_group_members_path(group), class: "nav-link" do %>
-          <%= t("group_member.members") %>
+          <%= t(".members") %>
           <span class="badge badge-light"><%= group.members.size %></span>
         <% end %>
       </li>
       <li class="nav-item">
-        <%= active_link_to tutor_group_files_path(group), class: "nav-link" do %>
-          <%= t("group_content.files") %>
+        <%= active_link_to tutor_group_courses_path(group), class: "nav-link" do %>
+          <%= t(".courses") %>
+          <span class="badge badge-light"><%= group.courses.size %></span>
         <% end %>
       </li>
     </ul>

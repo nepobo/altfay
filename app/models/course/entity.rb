@@ -23,7 +23,12 @@ module Course
                                 
     has_many :licenses, class_name: 'Course::License',
                         foreign_key: :course_id,
-                        dependent: :destroy            
+                        dependent: :destroy
+                        
+    has_many :group_contents, as: :contentable, 
+                              class_name: "User::Group::Content",
+                              dependent: :destroy
+    has_many :groups, through: :group_contents                          
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
@@ -38,7 +43,11 @@ module Course
     scope :with_title, 
      -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }
     
-    scope :ordered, -> { order(:title) } 
+    scope :ordered, -> { order(:title) }
+    
+    def ready_for_distribution
+      where(status: [1,2])
+    end  
     
     def total_price
       return discount_price if discount_price > 0
@@ -63,7 +72,7 @@ module Course
     
     def total_lection_resources
       lections.map { |l| l.resources.size }.sum
-    end    
+    end   
     
     private
     
