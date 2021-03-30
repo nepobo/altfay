@@ -134,9 +134,6 @@
               <%= active_link_to pupil_courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="package"></i> <%= t('nav.pupil.courses') %>
               <% end %>
-              <%= active_link_to pupil_shared_files_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
-                <i data-feather="file"></i> <%= t('nav.pupil.files') %>
-              <% end %>
               <% if policy(User::Homework).show_menu_link_for_pupil? %>
                 <%= active_link_to pupil_homeworks_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.pupil.homeworks') %>
