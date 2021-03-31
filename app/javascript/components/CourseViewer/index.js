@@ -6,6 +6,7 @@ import CourseTabs from './CourseTabs'
 import VideoPlayer from './VideoPlayer'
 import ContentPdf from './ContentPdf'
 import ContentEmpty from './ContentEmpty'
+import ContentError from './ContentError'
 import FinishCourseMessage from './FinishCourseMessage'
 
 import { CircularProgressbar } from 'react-circular-progressbar'
@@ -146,7 +147,7 @@ class CourseViewer extends React.Component {
     } else if (lection.content.file_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || lection.content.file_type == "application/msword")  {
       return (<iframe src={`https://docs.google.com/gview?url=${lection.content.url}&embedded=true`} frameBorder="0" width="100%" height="500px"></iframe>)
     } else {
-      return (<div>{ window.t('course_viewer.unable_to_render') }</div>)
+      return (<ContentError/>)
     }
   }
   

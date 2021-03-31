@@ -73,7 +73,7 @@ class GroupFilesTree extends React.Component {
       }
       
       if (checked.length > 1) {
-        toastrNotification({ type: 'warning', title: 'Select only one file please'})
+        toastrNotification({ type: 'warning', title: window.t('course.only_one_file')})
         return
       }
       
@@ -130,9 +130,9 @@ class GroupFilesTree extends React.Component {
         }    
         <Modal show={this.state.open} onHide={this.handleClose}>
           <Modal.Header closeButton>
-            <Modal.Title>
+            <Modal.Title className="modal-title tx-16">
               { target === 'lection' 
-                ? window.t('course.select_video_file')
+                ? window.t('course.select_lecture_content')
                 : window.t('chat.conversation.choose_files') 
               }
             </Modal.Title>

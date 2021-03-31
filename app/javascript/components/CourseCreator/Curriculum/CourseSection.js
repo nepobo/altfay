@@ -119,12 +119,14 @@ class CourseSection extends React.Component {
           
           <div className="ml-auto">
             { (section.lections.length == 0 || open) &&
-              <CourseLectionForm
-                sectionId={section.id}
-                courseId={courseId}
-                onAddLection={this.props.onAddLection}
-                mode="new"
-              />
+              <span className="d-none d-md-inline-block">
+                <CourseLectionForm
+                  sectionId={section.id}
+                  courseId={courseId}
+                  onAddLection={this.props.onAddLection}
+                  mode="new"
+                />
+              </span>
             }  
             <a href="#" className="ml-3 text-body" onClick={this.handleChevronClick}>
               { open 
@@ -138,6 +140,15 @@ class CourseSection extends React.Component {
         </Card.Header>
         { open &&
           <Card.Body>
+            <div className="d-block d-md-none mg-b-15 text-right">
+              <CourseLectionForm
+                sectionId={section.id}
+                courseId={courseId}
+                onAddLection={this.props.onAddLection}
+                mode="new"
+              />
+            </div>
+            
             <SortableLectionsList 
               lections={section.lections}
               courseId={courseId}

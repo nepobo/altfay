@@ -99,7 +99,7 @@ en:
       delete_course_confirm: Are you sure you want to delete this course?
       unable_to_delete: Unable to delete the course
       new_lection: New lection
-      add_lection_content: Add video
+      add_lection_content: Add content
       change_lection_content: Change content
       lection_title: Title
       lection_title_placeholder: Lection title
@@ -110,11 +110,11 @@ en:
       lection_links: External resources
       lection_add_resource: Resource for download
       lection_add_link: External resource
-      lection_content_hint: Add a video as the main lection content. Files and links may be added like resources.
+      lection_content_hint: Add lecture content. It can be video, pdf and Microsoft Word documents. Other files and links may be added like resources.
       new_link: New link
       link_title: Title
       link_title_description: Link title
-      select_video_file: Choose a video file
+      select_lecture_content: Choose a video, pdf or doc/docx file
       price: Price
       price_placeholder: Course price
       discount_price: Discount price
@@ -126,6 +126,7 @@ en:
       editor: Course Editor
       no_users: There are no users attending this course
       contract_is_needed: To set a price and publish the course  on the marketplace you need to make a contract so you'll be able to be paid from marketplace purchases. Please contact support for more details.
+      only_one_file: Select only one file please
       license:
         start_date: Start Date
         expire_date: Expire Date

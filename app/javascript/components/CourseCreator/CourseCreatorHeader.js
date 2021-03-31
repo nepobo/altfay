@@ -43,7 +43,7 @@ const CourseCreatorHeader = (props) => {
     
   return (
     <div>
-      <div className="d-flex align-items-center justify-content-between mg-b-10">
+      <div className="d-md-flex d-block align-items-center justify-content-between mg-b-10">
         <div>
           <nav aria-label="breadcrumb">
             <ol className="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
@@ -56,7 +56,7 @@ const CourseCreatorHeader = (props) => {
             { courseBadge(course.status) }
           </div>
         </div>
-        <div className="d-flex">
+        <div className="d-flex mg-t-10 mg-md-t-0">
           { course.show_preview_btn && 
             <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.preview_tutor_course_path(locale, course.slug) }>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
