@@ -72,7 +72,18 @@ module Course
     
     def total_lection_resources
       lections.map { |l| l.resources.size }.sum
-    end   
+    end 
+  
+    def free?
+      self.price.zero? && for_sale?
+    end
+    
+    def generate_license_for(user:)
+      return false unless user 
+      return true if user.licensed_courses.include?(self)
+      license = user.course_licenses.new(course_id: self.id)
+      license.save
+    end
     
     private
     

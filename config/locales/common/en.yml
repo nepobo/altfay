@@ -33,6 +33,7 @@ en:
   copy: Copy
   delete: Delete
   start: Start
+  continue: Continue
   start_lesson: Start lesson
   join_lesson: Join lesson
   join: Join
@@ -68,6 +69,7 @@ en:
   time_zone: Time zone
   minutes: min
   hours: h
+  price_free: Free
   course_status:
     internal: Internal
     for_sale: For sale

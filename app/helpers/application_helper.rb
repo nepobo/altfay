@@ -70,6 +70,10 @@ module ApplicationHelper
   end
   
   def display_price(course, text_size = 16)
+    if course.price.zero?
+      return content_tag(:span, t('price_free'), class: "tx-#{text_size}")
+    end  
+    
     if course.discount_price.zero?
       content_tag(:span, 
                   [course.price, '&#8381;'].join(' ').html_safe, 

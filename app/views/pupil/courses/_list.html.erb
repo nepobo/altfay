@@ -1,6 +1,7 @@
 <div class="row">
   <% if courses.any? %>
     <% courses.each do |course| %>
+      <% license = course.licenses.where(user_id: current_user.id).first %>
       <div class="col-lg-3 col-md-4 col-sm-6">
         <div class="card card-event mg-b-20">
           <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
@@ -10,14 +11,16 @@
             </h5>
             <p class="mg-b-0"><%= course.category.name %></p>
             <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
-            <% if (license = course.licenses.where(user_id: current_user.id).first).present? %>
+            <% if license.present? %>
               <div class="progress mt-1">
                 <div class="progress-bar bg-success" role="progressbar" style="width: <%= license.progress %>%;" aria-valuenow="<%= license.progress %>" aria-valuemin="0" aria-valuemax="100"><%= license.progress %>%</div>
               </div>
             <% end %>  
           </div>
           <div class="card-footer tx-13">
-            <%= link_to t('view'), pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' %>
+            <%= link_to pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' do %>
+              <i data-feather="play"></i> <%= license.started? ? t('continue') : t('start') %>
+            <% end %>
           </div>
         </div>
       </div>

@@ -99,6 +99,7 @@ Rails.application.routes.draw do
       resources :orders, only: [:show, :create] do 
         post :process_payment, on: :member
         get :complete, on: :member
+        post :create_free, on: :collection
       end
       
       resources :search, only: :index, as: :market_search 

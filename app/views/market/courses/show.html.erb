@@ -108,9 +108,15 @@
             <%= display_price(@course, 26) %>
           </div>
           <div class="mg-t-15">
-            <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-block btn-primary' do %>
-              <i data-feather="shopping-cart"></i> <%= t('.buy') %>
-            <% end %>  
+            <% if @course.free? %>
+              <%= link_to create_free_orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-success btn-block' do %>
+                <i data-feather="play"></i> <%= t('.start') %>
+              <% end %>
+            <% else %>
+              <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-white btn-block' do %>
+                <i data-feather="shopping-cart"></i> <%= t('.buy') %>
+              <% end %>
+            <% end %>   
           </div>
           <div class="mg-t-20">
             <div class="tx-16"><strong><%= t '.it_includes' %>:</strong></div>

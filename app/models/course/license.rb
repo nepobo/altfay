@@ -33,6 +33,10 @@ module Course
                                            .to_f 
       total_lections = course.lections.size.to_f
       (completed_lections / total_lections * 100).round(0)
-    end                              
+    end 
+    
+    def started?
+      start_date.present?
+    end                               
   end  
 end  

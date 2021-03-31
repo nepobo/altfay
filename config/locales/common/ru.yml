@@ -35,6 +35,7 @@ ru:
   copy: Копировать
   delete: Удалить
   start: Начать
+  continue: Продолжить
   start_lesson: Начать урок
   join_lesson: Зайти на урок
   join: Присоединиться
@@ -70,6 +71,7 @@ ru:
   copy_of: Копия
   minutes: мин.
   hours: час.
+  price_free: Бесплатно
   course_status:
     internal: Внутрений
     for_sale: Для продажи
