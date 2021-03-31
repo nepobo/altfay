@@ -101,10 +101,10 @@ class CourseLection extends React.Component {
           <div>
             <DragHandle />
             { lection.content.id && lection.content.is_video && 
-              <i class="far fa-play-circle"></i>
+              <i className="far fa-play-circle"></i>
             }
             { lection.content.id && !lection.content.is_video &&
-              <i class="far fa-file"></i>
+              <i className="far fa-file"></i>
             }
             <h6 className="d-inline mg-l-5 mg-r-10">
               { lection.title }
@@ -151,7 +151,7 @@ class CourseLection extends React.Component {
                   ?
                   <img src={lection.content.image_url} className="mr-3" width="50px" height="auto"/>
                   :
-                  <i class="far fa-file mg-r-10"></i>
+                  <i className="far fa-file mg-r-10"></i>
                 }
                 <div className="media-body d-flex">
                   <h6 className="mt-0">{ lection.content.name }</h6>

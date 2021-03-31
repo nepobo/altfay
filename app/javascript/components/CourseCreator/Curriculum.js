@@ -162,8 +162,10 @@ class Curriculum extends React.Component {
   }
   
   render() {
-    const { locale, courseId } = this.props.match.params
-    const { isLoading, sections } = this.state
+    const { locale, courseId } = this.props.match.params,
+          { isLoading, sections } = this.state,
+          course = this.props.course
+    
     //console.log(this.props)
     
     return (
@@ -172,7 +174,7 @@ class Curriculum extends React.Component {
             <div className="card">
               <div className="card-header">
                 <CourseCreatorNav 
-                  courseId={courseId} 
+                  course={course} 
                   currentForm={'curriculum'}
                   locale={locale}
                 />

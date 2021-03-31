@@ -17,7 +17,7 @@ class Publication extends React.Component {
             <div className="card">
               <div className="card-header">
                 <CourseCreatorNav 
-                  courseId={courseId} 
+                  course={course} 
                   currentForm={'publication'}
                   locale={locale}
                 />
@@ -25,71 +25,69 @@ class Publication extends React.Component {
               <div className="card-body">
                 <div className="row">
                   <div className="col-12 offset-md-3 col-md-6">
-                    <Formik
-                      initialValues={{ status: course.status.toString() }}
-                      onSubmit={(values, { setSubmitting }) => {
-                        client.updateCourse(course.id, values)
-                        .then((course) => {
-                          if (course.id) {
-                            toastrNotification({ type: 'success', title: window.t('updated') })
-                            this.props.onUpdateCourse(course)
-                          } else {
-                            toastrNotification({ type: 'error', title:  window.t('not_updated') })
-                          }
-                          setSubmitting(false)
-                        })
-                      }}
-                    >
-                      {({
-                        values,
-                        errors,
-                        touched,
-                        handleChange,
-                        handleBlur,
-                        handleSubmit,
-                        isValid,
-                        isSubmitting,
-                      }) => (
-                        <form onSubmit={handleSubmit}>
-                          <div className="form-row">
-                            <div className="form-group col-md-12">
-                              <label>{ window.t('course.select_publish_mode') }</label>
-                              <div role="group" aria-labelledby="my-radio-group">
-                                <div className="custom-control custom-switch">
-                                  <Field type="radio" name="status" value="draft" className="custom-control-input" id="statusDraft" />
-                                  <label className="custom-control-label" htmlFor="statusDraft">{ window.t('course.draft') }</label>
-                                </div>
-                                <div className="mg-b-10">
-                                  <small>{ window.t('course.draft_description') }</small>
-                                </div>
-                                <div className="custom-control custom-switch">
-                                  <Field type="radio" name="status" value="internal" className="custom-control-input" id="statusInternal" />
-                                  <label className="custom-control-label" htmlFor="statusInternal">{ window.t('course.internal') }</label>
-                                </div>
-                                <div className="mg-b-10">
-                                  <small>{ window.t('course.internal_description') }</small>
-                                </div>
-                                <div className="custom-control custom-switch">
-                                  <Field type="radio" name="status" value="for_sale" className="custom-control-input" id="statusForSale" />
-                                  <label className="custom-control-label" htmlFor="statusForSale">{ window.t('course.for_sale') }</label>
-                                </div>
-                                <div className="mg-b-10">
-                                  <small>{ window.t('course.for_sale_description') }</small>
+                      <Formik
+                        initialValues={{ status: course.status ? course.status.toString() : 'internal' }}
+                        onSubmit={(values, { setSubmitting }) => {
+                          client.updateCourse(course.id, values)
+                          .then((course) => {
+                            if (course.id) {
+                              toastrNotification({ type: 'success', title: window.t('updated') })
+                              this.props.onUpdateCourse(course)
+                            } else {
+                              toastrNotification({ type: 'error', title:  window.t('not_updated') })
+                            }
+                            setSubmitting(false)
+                          })
+                        }}
+                      >
+                        {({
+                          values,
+                          errors,
+                          touched,
+                          handleChange,
+                          handleBlur,
+                          handleSubmit,
+                          isValid,
+                          isSubmitting,
+                        }) => (
+                          <form onSubmit={handleSubmit}>
+                            <div className="form-row">
+                              <div className="form-group col-md-12">
+                                <label>{ window.t('course.select_publish_mode') }</label>
+                                <div role="group" aria-labelledby="my-radio-group">
+                                  <div className="custom-control custom-switch">
+                                    <Field type="radio" name="status" value="internal" className="custom-control-input" id="statusInternal" />
+                                    <label className="custom-control-label" htmlFor="statusInternal">{ window.t('course.internal') }</label>
+                                  </div>
+                                  <div className="mg-b-10">
+                                    <small>{ window.t('course.internal_description') }</small>
+                                  </div>
+                                  <div className="custom-control custom-switch">
+                                    <Field type="radio" name="status" value="for_sale" disabled={!course.ready_for_publication} className="custom-control-input" id="statusForSale" />
+                                    <label className="custom-control-label" htmlFor="statusForSale">
+                                      { window.t('course.for_sale') }
+                                    </label>
+                                  </div>
+                                  <div className="mg-b-10">
+                                    { course.ready_for_publication ? 
+                                      <small>{ window.t('course.for_sale_description') }</small> : 
+                                      <small className="tx-danger">{ window.t('course.contract_is_needed') }</small>
+                                    }  
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
 
-                          <div className="row">
-                            <div className="col-12 text-right">
-                              <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid}>
-                                { window.t('save') }
-                              </button>
-                            </div>
-                          </div>  
-                        </form>
-                      )}
-                    </Formik>
+                            <div className="row">
+                              <div className="col-12 text-right">
+                                <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid}>
+                                  { window.t('save') }
+                                </button>
+                              </div>
+                            </div>  
+                          </form>
+                        )}
+                      </Formik>
                   </div>
                 </div>
               </div>

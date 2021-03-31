@@ -73,8 +73,6 @@ en:
       select_publish_mode: Select a publication mode
       internal: Internal
       internal_description: Course is disabled for sale but you are able to distribute it to your students
-      draft: Draft
-      draft_description: Course is not published and accessible only for you
       for_sale: For sale
       for_sale_description: Course is published on the marketplace
       details: Details
@@ -127,6 +125,7 @@ en:
       users: Users
       editor: Course Editor
       no_users: There are no users attending this course
+      contract_is_needed: To set a price and publish the course  on the marketplace you need to make a contract so you'll be able to be paid from marketplace purchases. Please contact support for more details.
       license:
         start_date: Start Date
         expire_date: Expire Date

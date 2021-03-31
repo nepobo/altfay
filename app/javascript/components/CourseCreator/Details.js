@@ -45,9 +45,9 @@ class Details extends React.Component {
             <div className="card">
               <div className="card-header">
                 <CourseCreatorNav 
-                  courseId={courseId} 
                   currentForm={'details'}
                   locale={locale}
+                  course={course}
                 />
               </div>
               <div className="card-body">

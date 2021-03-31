@@ -28,7 +28,7 @@ class Price extends React.Component {
             <div className="card">
               <div className="card-header">
                 <CourseCreatorNav 
-                  courseId={courseId} 
+                  course={course} 
                   currentForm={'price'}
                   locale={locale}
                 />
@@ -36,92 +36,99 @@ class Price extends React.Component {
               <div className="card-body">
                 <div className="row">
                   <div className="col-12 offset-md-3 col-md-6">
-                    <Formik
-                      initialValues={{ price: course.price, 
-                                       discount_price: course.discount_price }}
-                      validationSchema={validationSchema}
-                      onSubmit={(values, { setSubmitting }) => {
-                        let data = {}
-                        data['course_price_attributes'] = values
-                        client.updateCourse(course.id, data)
-                        .then((course) => {
-                          if (course.id) {
-                            toastrNotification({ type: 'success', title: window.t('updated') })
-                            this.props.onUpdateCourse(course)
-                          } else {
-                            toastrNotification({ type: 'error', title:  window.t('not_updated') })
-                          }
-                          setSubmitting(false)
-                        })
-                      }}
-                    >
-                      {({
-                        values,
-                        errors,
-                        touched,
-                        handleChange,
-                        handleBlur,
-                        handleSubmit,
-                        isValid,
-                        isSubmitting,
-                      }) => (
-                        <form onSubmit={handleSubmit}>
-                          <div className="form-row">
-                            <div className="form-group col-md-12">
-                              <label>{ window.t('course.price') }</label>
+                    { course.ready_for_publication &&
+                      <Formik
+                        initialValues={{ price: course.price, 
+                                         discount_price: course.discount_price }}
+                        validationSchema={validationSchema}
+                        onSubmit={(values, { setSubmitting }) => {
+                          let data = {}
+                          data['course_price_attributes'] = values
+                          client.updateCourse(course.id, data)
+                          .then((course) => {
+                            if (course.id) {
+                              toastrNotification({ type: 'success', title: window.t('updated') })
+                              this.props.onUpdateCourse(course)
+                            } else {
+                              toastrNotification({ type: 'error', title:  window.t('not_updated') })
+                            }
+                            setSubmitting(false)
+                          })
+                        }}
+                      >
+                        {({
+                          values,
+                          errors,
+                          touched,
+                          handleChange,
+                          handleBlur,
+                          handleSubmit,
+                          isValid,
+                          isSubmitting,
+                        }) => (
+                          <form onSubmit={handleSubmit}>
+                            <div className="form-row">
+                              <div className="form-group col-md-12">
+                                <label>{ window.t('course.price') }</label>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  step="1"
+                                  name="price"
+                                  className={"form-control " + (errors.price && touched.price ? 'is-invalid' : '')}
+                                  onChange={handleChange}
+                                  onBlur={handleBlur}
+                                  value={values.price}
+                                  placeholder={ window.t('course.price_placeholder') }
+                                />
+                                {errors.price && touched.price && 
+                                  <div className="invalid-feedback">{errors.price}</div>
+                                }
+                              </div>
+                            </div>
+                            
+                            <div className="form-group">
+                              <label>{ window.t('course.discount_price') }</label>
                               <input
                                 type="number"
                                 min="0"
                                 step="1"
-                                name="price"
-                                className={"form-control " + (errors.price && touched.price ? 'is-invalid' : '')}
+                                name="discount_price"
+                                className={"form-control " + (errors.discount_price && touched.discount_price ? 'is-invalid' : '')}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
-                                value={values.price}
-                                placeholder={ window.t('course.price_placeholder') }
+                                value={values.discount_price}
+                                placeholder={ window.t('course.discount_price_placeholder') }
                               />
-                              {errors.price && touched.price && 
-                                <div className="invalid-feedback">{errors.price}</div>
+                              {errors.discount_price && touched.discount_price && 
+                                <div className="invalid-feedback">{errors.discount_price}</div>
                               }
+                              <div>
+                                { values.discount_price === 0 &&
+                                  <small>{ window.t('course.discount_price_hint') }</small>
+                                }
+                                { values.discount_price > 0 && values.price > 0 &&
+                                  <small>{ window.t('course.has_discount') } <span className="text-danger">{ Math.round((values.price - values.discount_price) / values.price * 100) }%</span></small>
+                                }
+                              </div>
                             </div>
-                          </div>
-                          
-                          <div className="form-group">
-                            <label>{ window.t('course.discount_price') }</label>
-                            <input
-                              type="number"
-                              min="0"
-                              step="1"
-                              name="discount_price"
-                              className={"form-control " + (errors.discount_price && touched.discount_price ? 'is-invalid' : '')}
-                              onChange={handleChange}
-                              onBlur={handleBlur}
-                              value={values.discount_price}
-                              placeholder={ window.t('course.discount_price_placeholder') }
-                            />
-                            {errors.discount_price && touched.discount_price && 
-                              <div className="invalid-feedback">{errors.discount_price}</div>
-                            }
-                            <div>
-                              { values.discount_price === 0 &&
-                                <small>{ window.t('course.discount_price_hint') }</small>
-                              }
-                              { values.discount_price > 0 && values.price > 0 &&
-                                <small>{ window.t('course.has_discount') } <span className="text-danger">{ Math.round((values.price - values.discount_price) / values.price * 100) }%</span></small>
-                              }
-                            </div>
-                          </div>
 
-                          <div className="row">
-                            <div className="col-12 text-right">
-                              <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid}>
-                                { window.t('save') }
-                              </button>
-                            </div>
-                          </div>  
-                        </form>
-                      )}
-                    </Formik>
+                            <div className="row">
+                              <div className="col-12 text-right">
+                                <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid}>
+                                  { window.t('save') }
+                                </button>
+                              </div>
+                            </div>  
+                          </form>
+                        )}
+                      </Formik>
+                    }
+                    { !course.ready_for_publication && 
+                      <div className="text-center">
+                        { window.t('course.contract_is_needed') }
+                      </div>
+                    }  
                   </div>
                 </div>
               </div>

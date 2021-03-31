@@ -6,8 +6,6 @@ import { toastrNotification } from '../../helpers/Toastr'
 
 const courseBadge = (status) => {
   switch (status) {
-    case 'draft':
-      return <span className="badge bg-secondary text-white mg-l-10" style={{alignSelf: 'baseline'}}>{ window.t('course.draft') }</span>
     case 'internal':
       return <span className="badge bg-primary text-white mg-l-10" style={{alignSelf: 'baseline'}}>{ window.t('course.internal') }</span>
     case 'for_sale':

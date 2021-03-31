@@ -4,28 +4,30 @@
 
     <div class="col-12 col-md-5 col-lg-4 py-8 py-md-11">
 
-        <!-- Heading -->
-        <h1 class="font-bold text-center tx-24"><%= t("forgot_password.title") %></h1>
+        <div class="card">
+          <div class="card-body">
+            <h1 class="font-bold text-center tx-24"><%= t("forgot_password.title") %></h1>
 
-        <!-- Text -->
-        <p class="text-center mb-6"><%= t("forgot_password.subtitle") %></p>
+            <p class="text-center mb-6"><%= t("forgot_password.subtitle") %></p>
 
-        <%= form_for(:password_reset, url: password_resets_path, html: {class: "mb-6"}) do |f| %>
-          
-          <div class="form-group">
-            <%= f.label t("phone"), class: "sr-only" %>
-            <%#= f.text_field :phone, class: "form-control form-control-lg", placeholder: true %>
-            <%= phone_field_tag :phone, nil, class: "form-control form-control-lg phone-input", placeholder: true, required: true, data: {input: "password_reset[phone]", script: asset_url('libphonenumber/utils.js')} %>
+            <%= form_for(:password_reset, url: password_resets_path, html: {class: "mb-6"}) do |f| %>
+              
+              <div class="form-group">
+                <%= f.label t("phone"), class: "sr-only" %>
+                <%#= f.text_field :phone, class: "form-control form-control-lg", placeholder: true %>
+                <%= phone_field_tag :phone, nil, class: "form-control form-control-lg phone-input", placeholder: true, required: true, data: {input: "password_reset[phone]", script: asset_url('libphonenumber/utils.js')} %>
+              </div>
+              
+              <div class="form-group">
+                <%= f.submit t("forgot_password.submit"), class: "btn btn-lg btn-block btn-primary" %>
+              </div>
+            <% end %>
+
+            <p class="text-center mt-4">
+                <%= t("already_have_account") %> <%= link_to t("login") , login_path %>.
+            </p>
           </div>
-          
-          <div class="form-group">
-            <%= f.submit t("forgot_password.submit"), class: "btn btn-lg btn-block btn-primary" %>
-          </div>
-        <% end %>
-
-        <p class="text-center mt-4">
-            <%= t("already_have_account") %> <%= link_to t("login") , login_path %>.
-        </p>
+        </div>
 
     </div>
 </div>

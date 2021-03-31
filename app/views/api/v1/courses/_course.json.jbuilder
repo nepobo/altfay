@@ -19,3 +19,5 @@ json.price course.price
 json.discount_price course.discount_price
 
 json.show_preview_btn course.lections.any?
+
+json.ready_for_publication course.user&.profile&.bank_mid.present?

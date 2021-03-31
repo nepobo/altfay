@@ -4,7 +4,7 @@ module Course
     
     friendly_id :title, use: :slugged
     
-    enum status: { draft: 0, internal: 1, for_sale: 2 }
+    enum status: { internal: 0, for_sale: 1 }
     
     belongs_to :user
     belongs_to :category, class_name: 'Course::Category',
