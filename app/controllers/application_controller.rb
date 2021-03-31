@@ -106,7 +106,7 @@ class ApplicationController < ActionController::Base
     elsif user.pupil?
       pupil_courses_path
     else
-      tutor_contacts_path  
+      tutor_courses_path  
     end   
   end
   helper_method :current_user_default_url
