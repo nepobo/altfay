@@ -73,7 +73,7 @@
                         <% section.lections.each do |lection| %>
                           <div class="mg-b-10 tx-14 d-flex justify-content-between">
                             <div class="d-flex align-items-center">
-                              <% if lection.content.video? %>
+                              <% if lection.content&.video? %>
                                 <i class="fas fa-play-circle"></i>
                               <% else %>
                                 <i class="fas fa-file"></i>
@@ -83,7 +83,7 @@
                               </span>
                             </div>
                             <div class="tx-12">
-                              <% if lection.content.video? %>
+                              <% if lection.content&.video? %>
                                 <%= distance_of_time_in_words(lection.content&.content&.duration || 0) %>
                               <% end %>
                             </div>
@@ -113,7 +113,7 @@
                 <i data-feather="play"></i> <%= t('.start') %>
               <% end %>
             <% else %>
-              <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-white btn-block' do %>
+              <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-primary btn-block' do %>
                 <i data-feather="shopping-cart"></i> <%= t('.buy') %>
               <% end %>
             <% end %>   
