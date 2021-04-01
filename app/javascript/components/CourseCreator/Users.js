@@ -15,6 +15,11 @@ const columns = [
     sortable: true
   },
   {
+    name: window.t('course.license.group'),
+    selector: 'group_name',
+    sortable: true
+  },
+  {
     name: window.t('course.license.expire_date'),
     selector: 'expire_date',
     sortable: true

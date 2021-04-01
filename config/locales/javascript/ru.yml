@@ -134,6 +134,7 @@ ru:
         order_date: Дата покупки
         user_name: Имя
         progress: Прогресс
+        group: Группа
     course_viewer:
       unable_to_render: Невозможно воспроизвести содержимое лекции
       page: Страница

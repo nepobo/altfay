@@ -133,6 +133,7 @@ en:
         order_date: Order Date
         user_name: User Name
         progress: Progress
+        group: Group
     course_viewer:
       unable_to_render: Unable to render lecture content
       page: Page

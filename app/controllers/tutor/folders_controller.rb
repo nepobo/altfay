@@ -112,7 +112,42 @@ class Tutor::FoldersController < ApplicationController
   
   def details
     respond_modal_with @folder
-  end 
+  end
+  
+  def convert_to_course
+    category = Course::Category.first #find_by_slug 'psychology'
+    
+    ActiveRecord::Base.transaction do 
+      course = Course::Entity.new(title: @folder.name,
+                                  course_category_id: category&.id,
+                                  user_id: current_user.id)
+      course.save!
+      
+      i = 1
+      
+      @folder.children.ordered.each do |sub_folder|
+        next if sub_folder.files.blank?
+        
+        section = course.sections.new(title: sub_folder.name)
+        section.save!
+        
+        sub_folder.files.ordered.each do |file|
+          lection = section.lections.new(title: "Часть #{i}",
+                                         description: file.description,
+                                         content_id: file.id,
+                                         content_type: 'User::File')
+          lection.save! 
+          i += 1                               
+        end
+      end                            
+      
+      @folder.groups.each do |group|
+        course.groups << group
+      end
+    end  
+    
+    redirect_back(fallback_location: tutor_files_path)
+  end  
 
   private
   

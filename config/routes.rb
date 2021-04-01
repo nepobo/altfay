@@ -212,6 +212,7 @@ Rails.application.routes.draw do
           post :move
           get :show_share_dialog
           post :share
+          post :convert_to_course
         end
       end
       
