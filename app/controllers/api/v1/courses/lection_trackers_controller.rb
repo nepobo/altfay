@@ -22,7 +22,7 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
     @tracker = @license.lection_trackers.where(lection_id: params[:lection_id])
                                         .first      
     
-    if @tracker.complete
+    if @tracker && @tracker.complete
       render partial: 'tracker', locals: { tracker: @tracker } 
     else
       render json: { success: false }

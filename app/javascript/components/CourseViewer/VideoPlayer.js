@@ -2,6 +2,10 @@ import React from 'react'
 import videojs from 'video.js'
 import 'video.js/dist/video-js.css'
 
+// The following registers the plugin with `videojs`
+require('@silvermine/videojs-quality-selector')(videojs)
+
+import '@silvermine/videojs-quality-selector/dist/css/quality-selector.css'
 // video.js player from the docs: https://github.com/videojs/video.js/blob/master/docs/guides/react.md
 
 const playerOptions = {
@@ -11,13 +15,17 @@ const playerOptions = {
     controls: true,
     responsive: true,
     autoplay: false,
-    playbackRates: [0.5, 1, 1.5, 2],
+    aspectRatio: '16:9',
+    playbackRates: [0.50, 0.75, 1, 1.25, 1.5, 2],
     html5: {
       hls: {
         enableLowInitialPlaylist: true,
         smoothQualityChange: true,
         overrideNative: true,
       },
+      nativeVideoTracks: false,
+      nativeAudioTracks: false, 
+      nativeTextTracks: false,
     },
 }
 
@@ -25,20 +33,18 @@ class VideoPlayer extends React.Component {
   componentDidMount() {
     const video = this.props.lection.content
     this.player = videojs(this.videoNode, playerOptions)
+    this.player.controlBar.addChild('QualitySelector')
     this.player.src([{ type: video.file_type,
                        src: video.url
                      },
                      { type: 'application/vnd.apple.mpegurl',
-                       src: video.hls_url
-                     },
-                     { type: 'application/dash+xml',
-                       src: video.dash_url
+                       src: video.hls_url,
+                       label: 'hd'
                      }]
                     )
     this.player.on('ended', () => {
-      //alert('ended')
       this.props.markLectionCompleted(this.props.lection)
-    })                
+    })       
   }
 
   componentWillUnmount() {
@@ -50,16 +56,26 @@ class VideoPlayer extends React.Component {
   componentDidUpdate(prevProps) {
     if (this.player && prevProps.lection.id !== this.props.lection.id) {
       const video = this.props.lection.content
-      this.player.src([{ type: video.file_type,
-                         src: video.url
-                       },
-                       { type: 'application/vnd.apple.mpegurl',
-                         src: video.hls_url
-                       },
-                       { type: 'application/dash+xml',
-                         src: video.dash_url
-                       }]
-                     )
+      if (process.env.NODE_ENV === 'development') {
+        this.player.src( [{ type: video.file_type, src: video.url, label: 'hd' }] )
+      } else {
+        if (video.multiformat) {
+          this.player.src([{ type: 'application/vnd.apple.mpegurl',
+                             src: video.hls_sd_url,
+                             label: 'sd'
+                           },
+                           { type: 'application/vnd.apple.mpegurl',
+                             src: video.hls_hd_url,
+                             label: 'hd',
+                             selected: "true",
+                          }])
+        } else {
+          this.player.src([{ type: 'application/vnd.apple.mpegurl',
+                             src: video.hls_url,
+                             label: 'hd'
+                         }])
+        }
+      }
     } 
   }
 

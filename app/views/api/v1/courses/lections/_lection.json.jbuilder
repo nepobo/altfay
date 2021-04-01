@@ -7,10 +7,12 @@ json.content do
   json.url lection.content&.url
   json.file_type lection.content&.file_type
   if lection.content&.video?
-    json.dash_url lection.content&.content.dash_manifest_url
     json.hls_url lection.content&.content.hls_manifest_url
+    json.hls_sd_url lection.content&.content.hls_manifest_url('sd')
+    json.hls_hd_url lection.content&.content.hls_manifest_url('hd')
     json.image_url lection.content.image_url
     json.duration distance_of_time_in_words(lection.content.duration || 0)
+    json.multiformat lection.content.content.multiformat
   end  
 end
 

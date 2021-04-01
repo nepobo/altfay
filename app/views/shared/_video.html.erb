@@ -18,7 +18,7 @@
         <% if video.multiformat %>
           <% ['hd', 'sd'].each do |rate| %>
             <source src="<%= video.hls_manifest_url(rate) %>" type="application/vnd.apple.mpegurl" label="<%= rate %>" >
-          <% end %>  
+          <% end %>
         <% else %>
           <source src="<%= video.hls_manifest_url %>" type="application/vnd.apple.mpegurl" label="hd" >
         <% end %>      
