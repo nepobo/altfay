@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import CourseSection from './CourseSection'
+import DescriptionTab from './DescriptionTab'
 
 const CourseTabs = (props) => {
   const activeTab = (window.innerWidth <= 575 || props.fullWidth) ? 'modules' : 'description'  
@@ -41,8 +42,11 @@ const CourseTabs = (props) => {
         </Tab>
       }
       <Tab eventKey="description" title={ window.t('course_viewer.course_description') }>
-        <div className="pd-15">
-          <div dangerouslySetInnerHTML={{ __html: course.description }}></div>
+        <div>
+          <DescriptionTab 
+            course={course} 
+            currentLection={currentLection}
+          />
         </div>
       </Tab>
     </Tabs>

@@ -13,7 +13,14 @@ end
 
 json.lections course.lections.ordered do |lection|
   json.partial! 'api/v1/courses/lections/lection', lection: lection
-end 
+end
+
+json.author do
+  json.name course.user.full_name
+  json.image_url course.user&.page.user_avatar.thumb.url
+  json.short_description course.user&.page.short_description
+  json.description course.user&.page.description
+end  
 
 json.price course.price
 json.discount_price course.discount_price
