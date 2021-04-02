@@ -393,6 +393,9 @@ Rails.application.routes.draw do
       get :search, on: :collection
     end
     
+    #redirect for old meetings path
+    get 'dashboard/meetings/:meeting_uid', to: 'meetings#show'
+    
     resources :recordings, only: [:index, :update, :destroy] 
           
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
