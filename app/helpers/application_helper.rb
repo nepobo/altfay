@@ -8,7 +8,7 @@ module ApplicationHelper
 
   # Returns language selection options
   def language_options
-    locales = I18n.available_locales
+    locales = [:ru, :en]
     language_opts = [['<<<< ' + t("language_default") + ' >>>>', "default"]]
     locales.each do |locale|
       language_name = t("language_name", locale: locale)
