@@ -41,6 +41,7 @@ Rails.application.routes.draw do
     get '/signup', to: 'registrations#new', as: :signup
     post '/signup', to: 'registrations#create', as: :create_user
     get '/login', to: 'sessions#new', as: :login
+    get '/dashboard/login', to: 'sessions#new'
     get '/schools/login', to: 'school_sessions#new', 
                               as: :school_login
     get '/schools/:school_id/signup', to: 'school_registrations#new', 
