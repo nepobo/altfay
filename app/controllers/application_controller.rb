@@ -7,7 +7,7 @@ class ApplicationController < ActionController::Base
   include Pundit
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   
-  #before_action :check_subdomain
+  before_action :check_subdomain
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: -> { current_user.present? }
   before_action :set_locale
@@ -57,9 +57,9 @@ class ApplicationController < ActionController::Base
   protected
   
   def check_subdomain
-    unless params[:controller] == 'personal_pages'
+    unless personal_page_company&.school?
       return if request.subdomain.blank?
-      redirect_to subdomain: nil
+      redirect_to(subdomain: nil) unless params[:controller] == 'personal_pages'
     end  
   end
   
