@@ -41,7 +41,9 @@ module Course
     delegate :price, :discount_price, to: :course_price
     
     scope :with_title, 
-     -> (query) { where("lower(title) LIKE ?", "%#{query.try(:downcase)}%") }
+     -> (query) { where( "lower(title) LIKE ? OR lower(sub_title) LIKE ?", 
+                         "%#{query.try(:downcase)}%", 
+                         "%#{query.try(:downcase)}%" ) }
     
     scope :ordered, -> { order(:title) }
     

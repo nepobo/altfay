@@ -9,8 +9,15 @@
             <h5 class="text-truncate">
               <%= link_to course.title, pupil_course_path(course) %>
             </h5>
-            <p class="mg-b-0"><%= course.category.name %></p>
-            <span class="tx-12 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></span>
+            <% if course.sub_title.present? %>
+              <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
+              <p class="mg-b-0 tx-12 tx-color-03"><%= t('.category') %>: <%= course.category.name %></p>
+              <p class="tx-12 mg-b-0 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></p>
+            <% else %>
+              <p class="mg-b-0 tx-12 tx-color-03"><%= t('.category') %>: <%= course.category.name %></p>
+              <p class="tx-12 mg-b-0 tx-color-03"><%= t '.author' %>: <%= course.user.full_name %></p>
+              <p class="mg-b-0 tx-12 text-truncate" style="height: 15px;"></p>
+            <% end %>
             <% if license.present? %>
               <div class="progress mt-1">
                 <div class="progress-bar bg-success" role="progressbar" style="width: <%= license.progress %>%;" aria-valuenow="<%= license.progress %>" aria-valuemin="0" aria-valuemax="100"><%= license.progress %>%</div>

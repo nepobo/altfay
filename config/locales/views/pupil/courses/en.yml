@@ -8,6 +8,7 @@ en:
         courses_not_found: Courses are not found
         courses_with_title_not_found: Courses with title `%{title}` are not found
         find_courses: Find courses
+        category: Category
       lecture:
         content: Tables of content
         resources: Resources

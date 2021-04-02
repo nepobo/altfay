@@ -8,8 +8,15 @@
             <h5 class="text-truncate">
               <%= link_to course.title, tutor_course_path(course.id) %>
             </h5>
-            <p class="mg-b-0"><%= course.category.name %></p>
-            <%= course_badge(course) %> 
+            <% if course.sub_title.present? %>
+              <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
+              <p class="mg-b-0 tx-12 tx-color-03"><%= t('.category') %>: <%= course.category.name %></p>
+              <%= course_badge(course) %> 
+            <% else %>
+              <p class="mg-b-0 tx-12 tx-color-03"><%= t('.category') %>: <%= course.category.name %></p>
+              <%= course_badge(course) %>
+              <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"></p>
+            <% end %>
           </div>
           <div class="card-footer tx-13">
             <span class="tx-color-03"><%= display_price(course) if course.for_sale? %></span>
