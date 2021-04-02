@@ -485,6 +485,7 @@ class User < ApplicationRecord
   def show_become_tutor_link?
     return false if tutor?
     return false if school_pupil?
+    return false unless activated?
     PotentialTutor.find_by_user_id(self.id).blank?
   end
 
