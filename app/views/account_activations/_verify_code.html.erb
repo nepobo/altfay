@@ -1,0 +1,15 @@
+<div class="pt-5">
+  <div class="col-md-8 offset-md-2 col-12">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><%= t("verify.title") %></h3>
+      </div>
+      <div class="card-body">
+        <p><%= t("verify.submit_code_title") %></p>
+        <%= form_tag(account_activation_submit_code_path(current_user), method: :post) do %>
+          <%= render "shared/sms_handler" %> 
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
