@@ -34,14 +34,29 @@ class VideoPlayer extends React.Component {
     const video = this.props.lection.content
     this.player = videojs(this.videoNode, playerOptions)
     this.player.controlBar.addChild('QualitySelector')
-    this.player.src([{ type: video.file_type,
-                       src: video.url
-                     },
-                     { type: 'application/vnd.apple.mpegurl',
-                       src: video.hls_url,
-                       label: 'hd'
-                     }]
-                    )
+    
+    if (process.env.NODE_ENV === 'development') {
+      this.player.src( [{ type: video.file_type, src: video.url, label: 'hd' }] )
+    } else {
+      if (video.multiformat) {
+        this.player.src([{ type: 'application/vnd.apple.mpegurl',
+                           src: video.hls_sd_url,
+                           label: 'sd'
+                         },
+                         { type: 'application/vnd.apple.mpegurl',
+                           src: video.hls_hd_url,
+                           label: 'hd',
+                           selected: "true",
+                        }])
+      } else {
+        this.player.src([{ type: 'application/vnd.apple.mpegurl',
+                           src: video.hls_url,
+                           label: 'hd'
+                       }])
+      }
+    }
+                    
+                    
     this.player.on('ended', () => {
       this.props.markLectionCompleted(this.props.lection)
     })       
