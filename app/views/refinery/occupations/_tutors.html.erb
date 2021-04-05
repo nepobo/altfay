@@ -1,9 +1,0 @@
-<% if tutors.any? %> 
-  <% tutors.each do |tutor| %>
-    <%= render "refinery/tutors/tutor", tutor: tutor, grid_classes: "col-lg-4 col-md-4 col-sm-6 col-xs-12" %>
-  <% end %>
-<% else %>
-  <div class="col-md-12 text-center">
-    <h3><%= I18n.t("tutor.no_tutors_for_occupation")  %></h3>
-  </div>
-<% end %>  

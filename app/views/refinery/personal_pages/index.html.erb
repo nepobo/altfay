@@ -1,5 +1,0 @@
-<% if @personal_page.owner.present? %>
-  <%= render "tutor_page", tutor: @personal_page.owner %>
-<% else %>
-  <%= render "company_page", company: @personal_page.company %>
-<% end %>  
