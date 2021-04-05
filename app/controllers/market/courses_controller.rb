@@ -25,7 +25,11 @@ class Market::CoursesController < ApplicationController
   end
   
   def init_categories
-    @categories = Course::Category.joins(:courses).distinct.ordered
+    @categories = Course::Category
+                  .joins(:courses)
+                  .where(course_entities: { status: Course::Entity.statuses[:for_sale] })
+                  .distinct
+                  .ordered
   end  
         
 end

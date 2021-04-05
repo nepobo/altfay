@@ -115,7 +115,7 @@ class Tutor::FoldersController < ApplicationController
   end
   
   def convert_to_course
-    category = Course::Category.first #find_by_slug 'psychology'
+    category = Course::Category.find_by_slug 'medicine'
     
     ActiveRecord::Base.transaction do 
       course = Course::Entity.new(title: @folder.name,
