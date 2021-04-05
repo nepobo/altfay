@@ -11,7 +11,9 @@ class Api::V1::ConversationMessagesController < DashboardApiController
   end
   
   def get_unread_messages
-    @messages = Chat::Message.unread_by(current_user).page(params[:page]).per(10)
+    @messages = Chat::Message.unread_by(current_user)
+                             .page(params[:page])
+                             .per(10)
   end  
 
 end    
