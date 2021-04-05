@@ -115,7 +115,7 @@ class Tutor::FoldersController < ApplicationController
   end
   
   def convert_to_course
-    category = Course::Category.find_by_slug 'medicine'
+    category = Course::Category.first #find_by_slug 'medicine'
     
     ActiveRecord::Base.transaction do 
       course = Course::Entity.new(title: @folder.name,
@@ -126,24 +126,37 @@ class Tutor::FoldersController < ApplicationController
       i = 1
       
       @folder.children.ordered.each do |sub_folder|
-        next if sub_folder.files.blank?
+        #next if sub_folder.children.blank?
         
         section = course.sections.new(title: sub_folder.name)
         section.save!
         
-        sub_folder.files.ordered.each do |file|
-          lection = section.lections.new(title: "Часть #{i}",
-                                         description: file.description,
-                                         content_id: file.id,
-                                         content_type: 'User::File')
-          lection.save! 
-          i += 1                               
-        end
+        if sub_folder.children.any?
+          sub_folder.children.ordered.each do |sub_sub_folder|
+            sub_sub_folder.files.ordered.each do |file|
+              lection = section.lections.new(title: "Часть #{i}",
+                                             description: file.description,
+                                             content_id: file.id,
+                                             content_type: 'User::File')
+              lection.save! 
+              i += 1                               
+            end
+          end  
+        else
+          sub_folder.files.ordered.each do |file|
+            lection = section.lections.new(title: "Часть #{i}",
+                                           description: file.description,
+                                           content_id: file.id,
+                                           content_type: 'User::File')
+            lection.save! 
+            i += 1                               
+          end
+        end  
       end                            
       
-      @folder.groups.each do |group|
-        course.groups << group
-      end
+      #@folder.groups.each do |group|
+      #  course.groups << group
+      #end
     end  
     
     redirect_back(fallback_location: tutor_files_path)
