@@ -10,32 +10,37 @@ class User::File < ApplicationRecord
               LEFT OUTER JOIN user_documents ON user_documents.id = user_files.content_id
               AND user_files.content_type = 'User::Document'"
   
-  belongs_to :owner, class_name: "User", 
+  belongs_to :owner, class_name: 'User', 
                      foreign_key: :user_id
-  belongs_to :creator, class_name: "User", 
+  belongs_to :creator, class_name: 'User', 
                        foreign_key: :creator_id,
                        required: false                      
   belongs_to :content, polymorphic: true
-  belongs_to :folder, class_name: "User::FileFolder", 
+  belongs_to :folder, class_name: 'User::FileFolder', 
                       foreign_key: :folder_id,
                       required: false
+                      
   has_many :group_contents, as: :contentable, 
-                            class_name: "User::Group::Content",
+                            class_name: 'User::Group::Content',
                             dependent: :destroy
   has_many :groups, through: :group_contents
   has_many :chat_message_attachments, 
            as: :attachment,
-           class_name: "Chat::MessageAttachment",
+           class_name: 'Chat::MessageAttachment',
            dependent: :nullify
   has_many :user_homework_attachments, 
            as: :attachable,
-           class_name: "User::Homework::Attachment",
+           class_name: 'User::Homework::Attachment',
            dependent: :destroy
   has_many :user_homework_submission_attachments, 
            as: :attachable,
-           class_name: "User::Homework::SubmissionAttachment",
-           dependent: :destroy                                     
-  
+           class_name: 'User::Homework::SubmissionAttachment',
+           dependent: :destroy
+  has_many :course_lections,
+           as: :content,
+           class_name: 'Course::Lection',
+           dependent: :restrict_with_error
+           
   before_destroy :destroy_content
   
   validates :name, presence: true

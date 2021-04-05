@@ -70,7 +70,7 @@ class Tutor::CoursesController < ApplicationController
   end
   
   def init_courses
-    @courses = current_user.courses.all
-  end      
+    @courses = current_user.courses.includes(:category)
+  end
 
 end  

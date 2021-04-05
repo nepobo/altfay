@@ -1,6 +1,8 @@
 json.extract! section, :id, :title, :description
 
-json.lections section.lections do |lection|
+lections = section.lections
+Course::LectionPreloader.preload(lections)
+json.lections lections do |lection|
   json.partial! 'api/v1/courses/lections/lection', lection: lection
 end 
 

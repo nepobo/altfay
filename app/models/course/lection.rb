@@ -3,8 +3,8 @@ module Course
     belongs_to :section, class_name: 'Course::Section',
                          foreign_key: :course_section_id 
     belongs_to :content, polymorphic: true,
-                         required: false  
-    
+                         required: false
+                                            
     has_many :links, class_name: 'Course::LectionLink',
                      foreign_key: :course_lection_id,
                      dependent: :destroy
@@ -24,7 +24,7 @@ module Course
     scope :ordered, -> { includes(:section).
                          order('course_sections.position ASC, 
                                 course_lections.position ASC') }
-    
+        
     def add_resources(file_ids:)
       return false if file_ids.blank?
       

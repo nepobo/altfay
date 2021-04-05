@@ -125,7 +125,6 @@ class Notifications extends Component {
                 loader={<div className="text-center spinner-border text-primary" role="status"><span className="sr-only">Loading...</span></div>}
                 endMessage={<div></div>}
                 scrollableTarget="#unreadMessagesContainer"
-                height="300px"
               >
                 { unreadMessages.length > 0 && unreadMessages.map(message => (
                   <a href={ Routes.conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
