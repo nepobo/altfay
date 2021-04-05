@@ -37,11 +37,11 @@ class Notifications extends Component {
           _this.addNewUnreadMessage(data)
           break  
         }
-        console.log("received, channel:" + _this.channelName, data)
+        //console.log("received, channel:" + _this.channelName, data)
       }
     }
 
-    ActionCable.debugging = true
+    ActionCable.debugging = process.env.NODE_ENV === 'development'
     window.cable = ActionCable.createConsumer("/cable")
     this.subscription = window.cable.subscriptions.create({ channel: this.channelName }, listener)
     if ( this.subscription ) { this.setState({ subscriptionActive: true }) }
@@ -82,7 +82,6 @@ class Notifications extends Component {
   }
   
   addNewUnreadMessage(data) {
-    console.log(data)
     const newMessage = JSON.parse(data.message)
     this.setState({ unreadMessages: [newMessage].concat(this.state.unreadMessages), 
                     unreadMessagesCount: this.state.unreadMessagesCount + 1 })
@@ -118,13 +117,15 @@ class Notifications extends Component {
             { unreadMessages.length === 0 &&
               <p className="dropdown-item" >{ window.t("message.no_messages") }</p>
             }
-            <div className="unread-messages-container">
+            <div className="unread-messages-container" id="unreadMessagesContainer">
               <InfiniteScroll
                 dataLength={this.state.unreadMessages.length}
                 next={this.getUnreadMessages.bind(this)}
                 hasMore={this.state.hasMoreUnreaMessages}
                 loader={<div className="text-center spinner-border text-primary" role="status"><span className="sr-only">Loading...</span></div>}
                 endMessage={<div></div>}
+                scrollableTarget="#unreadMessagesContainer"
+                height="300px"
               >
                 { unreadMessages.length > 0 && unreadMessages.map(message => (
                   <a href={ Routes.conversation_path(message.chat_conversation_id) } className="dropdown-item" key={message.id} >
