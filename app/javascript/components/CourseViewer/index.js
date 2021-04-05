@@ -96,6 +96,14 @@ class CourseViewer extends React.Component {
   markLectionCompleted = (lection) => {
     if (this.props.preview) { return }
     
+    const trackers = this.state.trackers
+    
+    //return if lection is already completed
+    const lectionTracker = trackers.find(tr => tr.lection_id === lection.id)
+    if (lectionTracker && lectionTracker.completed_at !== null) {
+      return
+    }
+    
     client.markLectionCompleted(this.state.course.id, lection.id)
     .then((tracker) => {
       if (tracker.id) {

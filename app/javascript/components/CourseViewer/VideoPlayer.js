@@ -57,15 +57,24 @@ class VideoPlayer extends React.Component {
     }
                     
                     
-    this.player.on('ended', () => {
+    //this.player.on('ended', () => {
+    //  this.props.markLectionCompleted(this.props.lection)
+    //})
+    
+    this.intervalID = setInterval(this.checkPlayerProgress.bind(this), 3000)       
+  }
+  
+  checkPlayerProgress() {
+    let percentComplete = this.player.currentTime() / this.player.duration() * 100
+    if (percentComplete >= 90) {
       this.props.markLectionCompleted(this.props.lection)
-    })       
+    }
   }
 
   componentWillUnmount() {
-    //if (this.player) {
-    //  this.player.dispose()
-    //}
+    if (this.intervalID) {
+      clearInterval(this.intervalID)
+    }
   }
 
   componentDidUpdate(prevProps) {
