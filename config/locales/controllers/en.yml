@@ -4,6 +4,11 @@ en:
       has_been_bought: The course has been already bought
       unable_to_find: Unable to find a course
       unable_to_create_order: Unable to create an order
+    tutors:
+      subscribe:
+        success: You have successfully subscribed on the trainer
+        error: Unable to subscribe on the trainer
+        need_to_login: Please login or sign up to subscribe on the tutor
   tutor:
     courses:
       create:

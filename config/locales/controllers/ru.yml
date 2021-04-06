@@ -4,6 +4,11 @@ ru:
       has_been_bought: Данный курс уже есть в вашем списке
       unable_to_find: Курс не найден
       unable_to_create_order: Произошли проблемы при создании заказа
+    tutors:
+      subscribe:
+        success: Вы успешно подписались на тренера
+        error: Невозможно подписаться на тренера
+        need_to_login: Пожалуйста войдите или зарегестрируйтесь, чтобы подписаться на тренера
   tutor:
     courses:
       create:

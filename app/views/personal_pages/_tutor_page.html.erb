@@ -10,9 +10,17 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <%= button_to create_direct_conversation_conversations_url(user_id: tutor.id, subdomain: nil), class: "btn btn-white mg-t-15 mg-md-t-0" do %>
-    <i data-feather="message-square"></i> <%= t(".write_message") %>
-  <% end %> 
+  <% if current_user && tutor.has_subscriber?(current_user) %>
+    <%= button_to create_direct_conversation_conversations_url(user_id: tutor.id, subdomain: nil), class: "btn btn-white mg-t-15 mg-md-t-0" do %>
+      <i data-feather="message-square"></i> <%= t(".write_message") %>
+    <% end %>  
+  <% elsif tutor == current_user %>
+    <div></div>
+  <% else %>
+    <%= button_to subscribe_tutor_path(tutor.id, subdomain: nil), class: "btn btn-white mg-t-15 mg-md-t-0" do %>
+      <i data-feather="user-plus"></i> <%= t('.subscribe') %>
+    <% end %>  
+  <% end %>
 <% end %>
 
 <div class="row">

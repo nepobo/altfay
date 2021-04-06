@@ -4,3 +4,7 @@ en:
       index:
         categories: Categories
         tutors: Tutors
+      subscribe:
+        warning_modal_title: You are no authorized
+        warning_modal_text: Login or sign up to subscribe to trainer
+        success_modal_title: You have successfully subscribed to trainer  

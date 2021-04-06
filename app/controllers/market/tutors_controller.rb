@@ -1,5 +1,6 @@
 class Market::TutorsController < ApplicationController
   skip_before_action :ensure_user_logged_in
+  skip_before_action :check_subdomain, only: :subscribe
   
   respond_to :html, :json
   
@@ -16,21 +17,22 @@ class Market::TutorsController < ApplicationController
   def show
   end  
   
-  #def subscribe
-  #  return unless current_user
-  #  tutor = User.find_by_id params[:id]
-  #  @subscription = tutor.add_subscriber(current_user)
-  #  respond_to do |format|
-  #    format.html do
-  #      if @subscription 
-  #        flash[:success] = t("frontend.personal_page.subscription.success_modal_title")
-  #        redirect_to tutor_contact_path(tutor)
-  #      else
-  #        redirect_back(fallback_location: tutor_contacts_path)
-  #      end    
-  #    end  
-  #    format.js
-  #  end  
-  #end
+  def subscribe
+    tutor = User.find_by_id params[:id]
+    
+    unless current_user.present?
+      flash[:notice] = t('.need_to_login')
+      redirect_to root_url(subdomain: tutor.page&.subdomain)
+      return
+    end
+    
+    @subscription = tutor.add_subscriber(current_user) if current_user
+    if @subscription
+      flash[:success] = t('.success')
+    else
+      flash[:alert] = t('.error')
+    end    
+    redirect_to root_url(subdomain: tutor.page&.subdomain)
+  end
   
 end
