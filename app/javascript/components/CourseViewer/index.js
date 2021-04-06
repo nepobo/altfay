@@ -7,6 +7,7 @@ import VideoPlayer from './VideoPlayer'
 import ContentPdf from './ContentPdf'
 import ContentEmpty from './ContentEmpty'
 import ContentError from './ContentError'
+import CourseTransformationSurveyForm from './CourseTransformationSurveyForm'
 import FinishCourseMessage from './FinishCourseMessage'
 
 import { CircularProgressbar } from 'react-circular-progressbar'
@@ -143,7 +144,8 @@ class CourseViewer extends React.Component {
   }
   
   renderLectionContent() {
-    const lection = this.state.currentLection
+    const lection = this.state.currentLection,
+          course = this.state.course
     if (this.state.finishCourseMessageIsActive) {
       return (<FinishCourseMessage course={this.state.course} />) 
     } else if (!lection.content.id) {
@@ -154,6 +156,8 @@ class CourseViewer extends React.Component {
       return (<ContentPdf lection={lection} />)
     } else if (lection.content.file_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || lection.content.file_type == "application/msword")  {
       return (<iframe src={`https://docs.google.com/gview?url=${lection.content.url}&embedded=true`} frameBorder="0" width="100%" height="500px"></iframe>)
+    } else if (lection.content_type === 'Course::Transformation::Survey') {
+      return (<CourseTransformationSurveyForm lection={lection} course={course} />)
     } else {
       return (<ContentError/>)
     }
@@ -165,9 +169,7 @@ class CourseViewer extends React.Component {
           { locale } = this.props.match.params,
           lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
           courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content' 
-        
-    //console.log(trackers)    
-        
+                
     return (
       <div className="row">
         <div className={lectionsSectionClass}>

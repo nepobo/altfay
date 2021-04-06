@@ -75,12 +75,13 @@ class CourseLection extends React.Component {
   }
     
   render() {
-    const { lection, courseId, sectionId } = this.props
-    const { open } = this.state
+    const { lection, courseId, sectionId } = this.props,
+          { open } = this.state,
+          lectionHasContent = lection.content.id !== null
         
     const addVideoBtn = (
       <button className="btn btn-xs mg-r-5 btn-white" onClick={() => this.refs.filesSelector.handleOpen()} >
-        { lection.content.id 
+        { lectionHasContent
           ? 
           <span>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
@@ -100,10 +101,10 @@ class CourseLection extends React.Component {
         <Card.Header className="d-flex">
           <div>
             <DragHandle />
-            { lection.content.id && lection.content.is_video && 
+            { lectionHasContent && lection.content.is_video && 
               <i className="far fa-play-circle"></i>
             }
-            { lection.content.id && !lection.content.is_video &&
+            { lectionHasContent && !lection.content.is_video &&
               <i className="far fa-file"></i>
             }
             <h6 className="d-inline mg-l-5 mg-r-10">
@@ -116,13 +117,15 @@ class CourseLection extends React.Component {
               onUpdateLection={this.props.onUpdateLection}
               mode="edit"  
             />
-            <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteLectionConfirmation(event, lection)} style={{padding: '3px 7px'}}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            </button>
+            { lection.editable && 
+              <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteLectionConfirmation(event, lection)} style={{padding: '3px 7px'}}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              </button>
+            }  
           </div>
           
           <div className="ml-auto">
-            { !lection.content.id && addVideoBtn }
+            { !lectionHasContent && lection.editable && addVideoBtn }
             
             <a href="#" className="ml-3 text-body" onClick={this.handleChevronClick}>
               { open 
@@ -145,7 +148,7 @@ class CourseLection extends React.Component {
         </Card.Header>
         { open &&
           <Card.Body>
-            { lection.content.id &&
+            { lectionHasContent &&
               <div className="media">
                 {lection.content.is_video
                   ?
@@ -156,13 +159,13 @@ class CourseLection extends React.Component {
                 <div className="media-body d-md-flex d-block">
                   <h6 className="mt-0">{ lection.content.name }</h6>
                   <div className="ml-auto">
-                    { addVideoBtn }
+                    { lection.editable && addVideoBtn }
                   </div>
                 </div>
               </div>
             }
              
-            { !lection.content.id &&
+            { !lectionHasContent &&
               <div className="row">
                 <div className="col-12 text-center">
                   { window.t('course.lection_content_hint') }

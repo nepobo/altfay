@@ -1,12 +1,15 @@
-json.extract! lection, :id, :title, :description, :course_section_id
+json.extract! lection, :id, :title, :description, :course_section_id,
+                       :content_type, :content_id
 
 json.content do 
   json.id lection.content&.id
-  json.is_video lection.content&.video?
+  json.is_video lection.video?
   json.name lection.content&.name
-  json.url lection.content&.url
-  json.file_type lection.content&.file_type
-  if lection.content&.video?
+  if lection.document_or_video?
+    json.url lection.content&.url
+    json.file_type lection.content&.file_type
+  end  
+  if lection.video?
     json.hls_url lection.content&.content.hls_manifest_url
     json.hls_sd_url lection.content&.content.hls_manifest_url('sd')
     json.hls_hd_url lection.content&.content.hls_manifest_url('hd')
@@ -15,6 +18,8 @@ json.content do
     json.multiformat lection.content.content.multiformat
   end  
 end
+
+json.editable lection.editable?
 
 json.resources lection.resources do |resource| 
   json.partial! 'api/v1/courses/lections/resource', resource: resource

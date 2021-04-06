@@ -35,7 +35,20 @@ module Course
           resources.create!(content_id: file.id, content_type: file.class.name)
         end
       end    
-    end                   
+    end
+    
+    def video?
+      return false if self.content_type == 'Course::Transformation::Survey'
+      content && content.video? 
+    end
+    
+    def document_or_video?
+      content && content.class.name == 'User::File'
+    end
+    
+    def editable?
+      self.content_type != 'Course::Transformation::Survey'
+    end                        
   
     private 
     

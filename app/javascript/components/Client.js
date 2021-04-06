@@ -266,6 +266,14 @@ class Client {
       });    
   }
   
+  createTransformationCourseSurveyInstance(courseId, data) {
+    return this.callApi('/api/v1/courses/' + courseId + '/transformation_course_survey_instances.json', {}, 'POST', {survey_instance: data})
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
   callApi(url, headers = {}, method = 'get', body = null) {
     return fetch(url, {
       method: method,
