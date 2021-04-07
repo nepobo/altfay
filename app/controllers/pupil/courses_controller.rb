@@ -27,6 +27,12 @@ class Pupil::CoursesController < ApplicationController
   
   def init_course_license
     @course = current_user.licensed_courses.find_by_slug params[:id]
+    
+    unless @course
+      redirect_to pupil_courses_path, alert: t('.unable_find_course')
+      return
+    end  
+    
     @license = @course.licenses.where(user_id: current_user.id).first
   end  
    

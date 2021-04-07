@@ -14,6 +14,12 @@ en:
       create:
         success: Course has been successfully created
         error: Unable to create a course
+  pupil:
+    courses:
+      show:
+        unable_find_course: Unable find the course
+      lecture:
+        unable_find_course: Unable find the course        
   recordings:
     update:
       updated: Recording is successfully updated

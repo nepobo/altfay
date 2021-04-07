@@ -9,12 +9,12 @@ class Market::CoursesController < ApplicationController
   end
   
   def category
-    @category = @categories.find_by_slug params[:category_id]
+    @category = Course::Category.find_by_slug params[:category_id]
     @courses = @category.courses.for_sale.ordered
   end  
   
   def show
-    @category = @categories.find_by_slug params[:category_id]
+    @category = Course::Category.find_by_slug params[:category_id]
     @course = @category.courses.for_sale.find_by_slug params[:id]
   end
   
