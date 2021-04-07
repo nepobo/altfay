@@ -274,7 +274,7 @@ class Client {
                                'Content-Type': 'application/json', 
                                'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') 
                               }, headers),
-      body: (body ? JSON.stringify(body): null),
+      data: body,
       withCredentials: true
     })
     .then(this.checkStatus)
