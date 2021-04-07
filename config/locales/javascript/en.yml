@@ -125,7 +125,8 @@ en:
       users: Users
       editor: Course Editor
       no_users: There are no users attending this course
-      contract_is_needed: To set a price and publish the course  on the marketplace you need to make a contract so you'll be able to be paid from marketplace purchases. Please contact support for more details.
+      contract_is_needed: To set the price and publish the course on the marketplace you need to make a contract so you'll be able to be paid from marketplace purchases. Please contact support for more details.
+      will_be_published_for_free: The course will be published FOR FREE. To set the price you need to make a contract. Please contact support for more details.
       only_one_file: Select only one file please
       lecture_review: Current lecture review
       course_review: Course review
