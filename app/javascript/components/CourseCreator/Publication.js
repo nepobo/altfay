@@ -63,17 +63,17 @@ class Publication extends React.Component {
                                     <small>{ window.t('course.internal_description') }</small>
                                   </div>
                                   <div className="custom-control custom-switch">
-                                    <Field type="radio" name="status" value="for_sale" disabled={!course.ready_for_publication} className="custom-control-input" id="statusForSale" />
-                                    <label className="custom-control-label" htmlFor="statusForSale">
-                                      { window.t('course.for_sale') }
-                                    </label>
+                                    <Field type="radio" name="status" value="for_sale" className="custom-control-input" id="statusForSale" />
+                                    <label className="custom-control-label" htmlFor="statusForSale">{ window.t('course.for_sale') }</label>
                                   </div>
                                   <div className="mg-b-10">
-                                    { course.ready_for_publication ? 
-                                      <small>{ window.t('course.for_sale_description') }</small> : 
-                                      <small className="tx-danger">{ window.t('course.contract_is_needed') }</small>
-                                    }  
+                                    <small>{ window.t('course.for_sale_description') }</small>
                                   </div>
+                                  { !course.ready_for_publication && values.status === 'for_sale' && 
+                                    <div className="mg-b-10 mg-t-10 text-warning">
+                                      { window.t('course.will_be_published_for_free') }
+                                    </div>
+                                  }  
                                 </div>
                               </div>
                             </div>

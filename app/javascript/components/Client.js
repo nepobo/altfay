@@ -1,4 +1,4 @@
-import fetch from 'isomorphic-fetch'
+import axios from 'axios'
 
 class Client {
   
@@ -275,15 +275,18 @@ class Client {
   }
   
   callApi(url, headers = {}, method = 'get', body = null) {
-    return fetch(url, {
+    return axios({
       method: method,
-      credentials: 'same-origin',
-      headers: Object.assign({ accept: 'application/json', 'Content-Type': 'application/json', 
-                              'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') }, headers),
-      body: (body ? JSON.stringify(body): null)
+      url: url,
+      headers: Object.assign({ accept: 'application/json', 
+                               'Content-Type': 'application/json', 
+                               'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') 
+                              }, headers),
+      data: body,
+      withCredentials: true
     })
     .then(this.checkStatus)
-    .then(this.parseJson)
+    .then(this.getResponseData)
     .then(this.checkSessionExpiration)
   }
   
@@ -299,12 +302,12 @@ class Client {
     }
   }
   
-  parseJson(response) {
-    return response.json();
+  getResponseData(response) {
+    return response.data
   }
   
-  checkSessionExpiration(parsedResponse) {
-    if ( parsedResponse.session_expired ) {
+  checkSessionExpiration(responseData) {
+    if ( responseData.session_expired ) {
       swal({
         title: window.t("session.expired"),
         text: window.t("session.page_will_be_reloaded"),
@@ -314,7 +317,7 @@ class Client {
       });
       window.location.reload();
     } else {
-      return parsedResponse;
+      return responseData;
     }  
   }
   
