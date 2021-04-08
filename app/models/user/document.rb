@@ -64,17 +64,10 @@ class User::Document < ApplicationRecord
   
   def url
     return attachment.url if attachment.present?
-    if Rails.env.development?
-      [app_config.media_server_url, 
-       "documents/", 
-       self.file_uid, 
-       "?t=#{self.title}"].join
-    else
-      [app_config.media_server_url, 
-       "docs/",
-       "#{self.user_id}/",
-       self.file_uid].join
-    end    
+    [app_config.media_server_url, 
+     "documents/", 
+     self.file_uid, 
+     "?t=#{self.title}"].join
   end
       
   def ready?
