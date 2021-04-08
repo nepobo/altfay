@@ -15,7 +15,7 @@ module Fay
     config.load_defaults 5.1
 
     # Use custom error routes.
-    #config.exceptions_app = routes
+    config.exceptions_app = routes
 
     config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}')]
 
