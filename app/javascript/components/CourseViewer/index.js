@@ -4,7 +4,8 @@ import CourseTopMenuPopover from './CourseTopMenuPopover'
 import CourseSection from './CourseSection'
 import CourseTabs from './CourseTabs'
 import VideoPlayer from './VideoPlayer'
-import ContentPdf from './ContentPdf'
+//import ContentPdf from './ContentPdf'
+import ContentDocument from './ContentDocument'
 import ContentEmpty from './ContentEmpty'
 import ContentError from './ContentError'
 import FinishCourseMessage from './FinishCourseMessage'
@@ -54,7 +55,7 @@ class CourseViewer extends React.Component {
   
   loadLection = (event, lection) => {
     event.preventDefault()
-    
+        
     const { course, trackers } = this.state,
           locale = this.props.match.params.locale
     
@@ -150,15 +151,11 @@ class CourseViewer extends React.Component {
       return (<ContentEmpty />) 
     } else if (lection.content.is_video) {
       return (<VideoPlayer lection={lection} markLectionCompleted={this.markLectionCompleted} />)
-    } else if (lection.content.file_type == 'application/pdf') {
-      return (<ContentPdf lection={lection} />)
-    } else if (lection.content.file_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || lection.content.file_type == "application/msword")  {
-      return (<iframe src={`https://docs.google.com/gview?url=${lection.content.url}&embedded=true`} frameBorder="0" width="100%" height="500px"></iframe>)
     } else {
-      return (<ContentError/>)
+      return (<ContentDocument lection={lection} />)
     }
   }
-  
+    
   render() {   
     const { course, currentLection, fullWidth, trackers, progress, 
             prevLection, nextLection, finishCourseMessageIsActive } = this.state,
