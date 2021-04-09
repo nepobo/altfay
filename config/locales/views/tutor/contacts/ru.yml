@@ -10,8 +10,12 @@ ru:
       contacts_list:
         write_message: Написать сообщение
         no_contacts_with_name: Контакты с именем `%{name}` не найдены
+        manage_groups: Управление группами
       show:
         contacts: Пользователи
         pupils_list: Список учеников
         write_message: Написать сообщение
         manage_groups: Управление группами
+      groups_list:
+        user_groups: Группы пользователя
+        no_groups: Пользователь не состоит ни в одной группе   

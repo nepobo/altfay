@@ -1,6 +1,6 @@
 class Tutor::Groups::MembersController < ApplicationController
   before_action :find_group
-  before_action :find_member, only: :destroy
+  before_action :find_member, only: [:show, :destroy]
   
   respond_to :html, :json
        
@@ -9,6 +9,10 @@ class Tutor::Groups::MembersController < ApplicationController
     @members = @members.with_name_or_phone_number(params[:search]) if params[:search].present?
     @members = @members.ordered
   end
+  
+  def show
+    @user = @member.user
+  end  
   
   def get_applicants
     @applicants = current_user.pupils

@@ -13,7 +13,15 @@ en:
         index:
           groups: Groups
         member:
-          write_message: Write message  
+          write_message: Write message
+          delete_from_group: Delete from group
+        get_applicants:
+          add_members: Add group members
+        show:
+          groups: Groups
+          members: Members
+          write_message: Write message
+          delete_from_group: Delete from group  
       files:
         index:
           groups: Groups

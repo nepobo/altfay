@@ -1,6 +1,19 @@
 <%= content_for :title, t("group.manage_groups") %>
 
-<div class="modal-body pd-20 pd-sm-30">
+<div class="modal-body">
+  <div class="row">
+    <div class="col-12 mg-b-10">
+      <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t('.user_groups') %>:</label>
+      <p class="mg-b-0" id="contactGroupsList">
+        <% if groups_list_for(@contact, current_user).blank? %>
+          <%= t('.no_groups') %>
+        <% else %>
+          <%= groups_list_for(@contact, current_user) %>
+        <% end %>
+      </p>
+    </div>
+  </div>
+  
   <div class="bd" id="groupsModalList">
     <div class="d-flex ht-45 pd-x-15 align-items-center bd-b" data-target="modal-search" data-url="<%= search_groups_tutor_contact_path(@contact) %>">
       <input type="search" class="form-control bd-0 pd-0 shadow-none-f" placeholder="<%= t("search") %>">
