@@ -472,7 +472,6 @@ Rails.application.routes.draw do
              put :complete_lection, on: :collection
            end
            resources :licenses, only: :index
-           resources :transformation_course_survey_instances
          end
        end 
      end

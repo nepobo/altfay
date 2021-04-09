@@ -8,7 +8,6 @@ import VideoPlayer from './VideoPlayer'
 import ContentDocument from './ContentDocument'
 import ContentEmpty from './ContentEmpty'
 import ContentError from './ContentError'
-import CourseTransformationSurveyForm from './CourseTransformationSurveyForm'
 import FinishCourseMessage from './FinishCourseMessage'
 
 import { CircularProgressbar } from 'react-circular-progressbar'

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210406084742) do
+ActiveRecord::Schema.define(version: 20210409110110) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -199,6 +199,7 @@ ActiveRecord::Schema.define(version: 20210406084742) do
     t.datetime "updated_at", null: false
     t.integer "status", default: 0, null: false
     t.string "slug"
+    t.string "type"
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
     t.index ["user_id"], name: "index_course_entities_on_user_id"
   end
@@ -276,32 +277,6 @@ ActiveRecord::Schema.define(version: 20210406084742) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["course_id"], name: "index_course_sections_on_course_id"
-  end
-
-  create_table "course_transformation_survey_instances", force: :cascade do |t|
-    t.integer "survey_id", null: false
-    t.integer "user_id", null: false
-    t.string "email"
-    t.string "full_name"
-    t.string "birthdate"
-    t.string "birthtime"
-    t.string "city"
-    t.string "mother_name"
-    t.string "mother_birthdate"
-    t.string "father_name"
-    t.string "father_birthdate"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["survey_id"], name: "index_course_transformation_survey_instances_on_survey_id"
-    t.index ["user_id"], name: "index_course_transformation_survey_instances_on_user_id"
-  end
-
-  create_table "course_transformation_surveys", force: :cascade do |t|
-    t.integer "user_id", null: false
-    t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_course_transformation_surveys_on_user_id"
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|

@@ -2,9 +2,13 @@ module Course
   class Entity < ApplicationRecord
     extend FriendlyId
     
+    INTERNAL = 0
+    FOR_SALE = 1
+    
     friendly_id :title, use: :slugged
     
-    enum status: { internal: 0, for_sale: 1 }
+    enum status: { internal: INTERNAL, 
+                   for_sale: FOR_SALE }
     
     belongs_to :user
     belongs_to :category, class_name: 'Course::Category',
@@ -46,11 +50,7 @@ module Course
                          "%#{query.try(:downcase)}%" ) }
     
     scope :ordered, -> { order(:title) }
-    
-    def ready_for_distribution
-      where(status: [1,2])
-    end  
-    
+        
     def total_price
       return discount_price if discount_price > 0
       price

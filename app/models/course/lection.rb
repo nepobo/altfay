@@ -38,7 +38,6 @@ module Course
     end
     
     def video?
-      return false if self.content_type == 'Course::Transformation::Survey'
       content && content.video? 
     end
     
@@ -47,7 +46,7 @@ module Course
     end
     
     def editable?
-      self.content_type != 'Course::Transformation::Survey'
+      true
     end                        
   
     private 
