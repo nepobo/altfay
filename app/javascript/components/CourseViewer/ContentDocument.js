@@ -9,6 +9,7 @@ const ContentDocument = (props) => {
       <DocViewer 
         pluginRenderers={DocViewerRenderers} 
         documents={[{uri: lection.content.url}]}
+        style={{minHeight: '400px'}}
         config={{
           header: {
             disableHeader: true,
