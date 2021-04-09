@@ -1,0 +1,54 @@
+class Pupil::TransformationCoursesController < ApplicationController
+  before_action :init_course_license
+    
+  def show
+    @intro_lection = @course.lections.ordered.first
+  end
+  
+  def survey_form
+    @survey = if @license.course_transformation_survey.present?
+      @license.course_transformation_survey
+    else
+      @license.build_course_transformation_survey
+    end    
+  end
+  
+  def submit_survey
+    @survey = @license.build_course_transformation_survey(survey_params)
+                          
+    if @survey.save
+      flash[:success] = t('.success')
+      redirect_to book_pupil_transformation_course_path(@course)
+    else
+      flash.now[:alert] = t('.errors')
+      render :survey_form
+    end 
+  end  
+  
+  def book
+  end
+  
+  def tasks
+  end      
+  
+  private
+  
+  def init_course_license
+    @course = current_user.licensed_courses.find_by_slug params[:id]
+    
+    unless @course
+      redirect_to pupil_courses_path, alert: t('.unable_find_course')
+      return
+    end  
+    
+    @license = @course.licenses.where(user_id: current_user.id).first
+  end
+  
+  def survey_params
+    params.require(:survey)
+          .permit(:email, :full_name, :birthdate, :birthtime, :city, 
+                  :mother_name, :mother_birthdate, :father_name, 
+                  :father_birthdate, :time_per_day)
+  end 
+   
+end  

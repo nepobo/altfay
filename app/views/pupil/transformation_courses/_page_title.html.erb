@@ -1,0 +1,12 @@
+<% content_for :page_title, course.title %>
+
+<% content_for :after_page_title, course.sub_title %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.courses'), pupil_courses_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= course.title %></li>
+    </ol>
+  </nav>
+<% end %>

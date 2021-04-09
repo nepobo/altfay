@@ -141,7 +141,14 @@ Rails.application.routes.draw do
       resources :courses, only: [:index, :show]
       get 'courses/:id/lecture/:lection_id', 
           to: 'courses#lecture',
-          as: :course_lection 
+          as: :course_lection
+          
+      resources :transformation_courses, only: :show do
+        get :survey_form, on: :member
+        post :submit_survey, on: :member
+        get :book, on: :member
+        get :tasks, on: :member
+      end  
     end
     
     namespace :tutor do 

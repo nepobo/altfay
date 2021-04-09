@@ -12,7 +12,12 @@ module Course
                        required: false                 
     
     has_many :lection_trackers, class_name: 'Course::LectionTracker',
-                                foreign_key: :license_id 
+                                foreign_key: :license_id,
+                                dependent: :destroy
+                                
+    has_one :course_transformation_survey, class_name: 'Course::Transformation::Survey',
+                                           foreign_key: :license_id,
+                                           dependent: :destroy
     
     validates :course, uniqueness: { scope: :user }                                                    
     
