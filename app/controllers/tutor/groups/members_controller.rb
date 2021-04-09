@@ -15,7 +15,7 @@ class Tutor::Groups::MembersController < ApplicationController
   end  
   
   def get_applicants
-    @applicants = current_user.pupils
+    @applicants = current_user.contacts
                               .includes(:company_group_memberships, 
                                         :company_groups,
                                         :company)

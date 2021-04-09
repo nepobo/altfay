@@ -243,7 +243,7 @@ class MeetingsController < ApplicationController
     end
     
     def init_possible_participants
-      @possible_participants = current_user.pupils.ordered  
+      @possible_participants = current_user.contacts.ordered  
     end
             
     def find_meetings

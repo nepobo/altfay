@@ -53,7 +53,7 @@ module Chat
     
     def candidates
       return User.none unless admin.present?
-      admin.pupils
+      admin.contacts
            .where
            .not(id: conversation_participants.pluck(:user_id))
            .ordered

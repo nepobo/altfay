@@ -349,7 +349,7 @@ class Meeting < ApplicationRecord
   end 
   
   def current_participants
-     return owner.pupils if access_public?
+     return owner.contacts if access_public?
      return participants if access_for_pupils?
      User.members_of_groups(groups.pluck(:id))
   end
