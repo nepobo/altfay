@@ -272,7 +272,7 @@ class User < ApplicationRecord
   end
   
   def contacts
-    contact_ids = [tutors.pluck(:id) + pupils.pluck(:id)].flatten.uniq
+    contact_ids = pupils.pluck(:id)
     contact_ids = contact_ids + colleagues.pluck(:id) unless school_pupil?
     User.where(id: contact_ids.flatten.uniq).ordered
   end

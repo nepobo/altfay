@@ -156,7 +156,7 @@ Rails.application.routes.draw do
       
       resources :groups do 
         scope module: 'groups' do
-          resources :members, only: [:index, :destroy] do 
+          resources :members, only: [:index, :show, :destroy] do 
             collection do 
               post :bulk_create
               post :bulk_destroy

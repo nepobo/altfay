@@ -54,7 +54,7 @@ class User::Group < ApplicationRecord
   
   def applicants
     return [] unless owner.tutor?
-    owner.pupils.where.not(id: members.pluck(:user_id)).ordered
+    owner.contacts.where.not(id: members.pluck(:user_id)).ordered
   end
   
   def added_files

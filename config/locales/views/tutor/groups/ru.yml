@@ -13,7 +13,15 @@ ru:
         index:
           groups: Группы
         member:
-          write_message: Написать сообщение  
+          write_message: Написать сообщение
+          delete_from_group: Удалить из группы
+        get_applicants:
+          add_members: Добавить участников
+        show:
+          groups: Группы
+          members: Участники
+          write_message: Написать сообщение
+          delete_from_group: Удалить из группы   
       files:
         index:
           groups: Группы

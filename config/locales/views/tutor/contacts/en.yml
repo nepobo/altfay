@@ -10,8 +10,12 @@ en:
       contacts_list:
         write_message: Write a message
         no_contacts_with_name: Unable to find contacts with name `%{name}` 
+        manage_groups: Manage groups
       show:
         contacts: Users
         pupils_list: Pupils list
         write_message: Write a message
         manage_groups: Manage groups
+      groups_list:
+        user_groups: User groups
+        no_groups: User is not a member of any group

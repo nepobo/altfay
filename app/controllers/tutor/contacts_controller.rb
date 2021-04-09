@@ -4,7 +4,7 @@ class Tutor::ContactsController < ApplicationController
   respond_to :html, :json
       
   def index
-    base_scope = current_user.pupils
+    base_scope = current_user.contacts
     @total_contacts = base_scope.size
     @search = params[:search]
     @contacts = if @search.present?
@@ -46,7 +46,7 @@ class Tutor::ContactsController < ApplicationController
   private 
   
     def find_contact
-      @contact = current_user.pupils.find_by_uid params[:id]
+      @contact = current_user.contacts.find_by_uid params[:id]
     end  
   
 end

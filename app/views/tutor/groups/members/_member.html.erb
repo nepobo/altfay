@@ -9,16 +9,20 @@
               <i data-feather="message-square"></i> <%= t '.write_message' %>
             <% end %>
             <%= link_to tutor_group_member_path(group, member), method: :delete, class: "dropdown-item rename" do %>
-              <i data-feather="delete"></i> <%= t 'delete' %>
+              <i data-feather="delete"></i> <%= t '.delete_from_group' %>
             <% end %>
           </div>
         </div>
       <% end %>
       <div class="d-flex justify-content-center mb-2">
-        <%= user_avatar(user: member.user, size: "md") %>
+        <%= link_to tutor_group_member_path(group, member) do %>
+          <%= user_avatar(user: member.user, size: "md") %>
+        <% end %>  
       </div>
       <div class="member-name">
-        <text><%= member.user.full_name %></text>
+        <%= link_to tutor_group_member_path(group, member), class: 'text-body' do %>
+          <text><%= member.user.full_name %></text>
+        <% end %>  
       </div>
     </div>
   </div>

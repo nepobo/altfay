@@ -1,6 +1,6 @@
 class Tutor::Groups::MembersController < ApplicationController
   before_action :find_group
-  before_action :find_member, only: :destroy
+  before_action :find_member, only: [:show, :destroy]
   
   respond_to :html, :json
        
@@ -10,8 +10,12 @@ class Tutor::Groups::MembersController < ApplicationController
     @members = @members.ordered
   end
   
+  def show
+    @user = @member.user
+  end  
+  
   def get_applicants
-    @applicants = current_user.pupils
+    @applicants = current_user.contacts
                               .includes(:company_group_memberships, 
                                         :company_groups,
                                         :company)

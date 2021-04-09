@@ -37,7 +37,7 @@ class User::Group::MembersImport < ApplicationRecord
       
       user = User.find_by_phone_e164(phone.e164)
       if user  
-        if tutor.pupils.where(phone_e164: phone.e164).present?
+        if tutor.contacts.where(phone_e164: phone.e164).present?
           group.add_members([user.id])
           added << {item: number, message: ""}
         else
