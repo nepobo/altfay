@@ -1,0 +1,10 @@
+ru:
+  pupil:
+    transformation_courses:
+      page_title:
+        courses: Курсы
+      course_menu:
+        introduction: Введение
+        survey: Анкета
+        book: Книга
+        tasks: Задания

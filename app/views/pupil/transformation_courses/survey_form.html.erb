@@ -22,73 +22,75 @@
                 </div>
               <% end %>  
               
-              <div className="form-row">
-                <div className="form-group col-12">
+              <div class="form-row">
+                <div class="form-group col-12">
                   <%= f.label :email, 'Адрес электронной почты:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.email_field :email, class: "form-control #{form_is_invalid?(@survey, :email)}", required: true, placeholder: "ivanov@example.com" %>
+                  <%= f.email_field :email, class: "form-control #{form_is_invalid?(@survey, :email)}", required: true, placeholder: "ivanov@example.com", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:email).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :full_name, 'Ваше ФИО (как в паспорте):', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :full_name, class: "form-control #{form_is_invalid?(@survey, :full_name)}", required: true, placeholder: "Кунгуров Егор Дмитриевич" %>
+                  <%= f.text_field :full_name, class: "form-control #{form_is_invalid?(@survey, :full_name)}", required: true, placeholder: "Кунгуров Егор Дмитриевич", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:full_name).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :birthdate, 'Полная дата Вашего рождения: дата/месяц/год:', class: "form-label" %>
                   <span class="form-required"></span>
-                  <%= f.text_field :birthdate, class: "form-control #{form_is_invalid?(@survey, :birthdate)}", required: true, placeholder: "30.10.1990" %>
+                  <%= f.text_field :birthdate, class: "form-control #{form_is_invalid?(@survey, :birthdate)}", required: true, placeholder: "30.10.1990", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:birthdate).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :birthtime, 'В какое время Вы родились:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :birthtime, class: "form-control #{form_is_invalid?(@survey, :birthtime)}", required: true, placeholder: "19:30" %>
+                  <%= f.text_field :birthtime, class: "form-control #{form_is_invalid?(@survey, :birthtime)}", required: true, placeholder: "19:30", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:birthtime).first %></div>
                 </div>
               
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :city, 'В каком городе Вы родились?:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :city, class: "form-control #{form_is_invalid?(@survey, :city)}", required: true, placeholder: "Самарская область, г. Тольятти" %>
+                  <%= f.text_field :city, class: "form-control #{form_is_invalid?(@survey, :city)}", required: true, placeholder: "Самарская область, г. Тольятти", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:city).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :mother_name, 'Имя Вашей Мамы:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :mother_name, class: "form-control #{form_is_invalid?(@survey, :mother_name)}", required: true, placeholder: "Ирина" %>
+                  <%= f.text_field :mother_name, class: "form-control #{form_is_invalid?(@survey, :mother_name)}", required: true, placeholder: "Ирина", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:mother_name).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :mother_birthdate, 'Дата рождения Вашей мамы:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :mother_birthdate, class: "form-control #{form_is_invalid?(@survey, :mother_birthdate)}", required: true, placeholder: "06.03.1972" %>
+                  <%= f.text_field :mother_birthdate, class: "form-control #{form_is_invalid?(@survey, :mother_birthdate)}", required: true, placeholder: "06.03.1972", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:mother_birthdate).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :father_name, 'Имя Вашего Папы:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :father_name, class: "form-control #{form_is_invalid?(@survey, :father_name)}", required: true, placeholder: "Дмитрий" %>
+                  <%= f.text_field :father_name, class: "form-control #{form_is_invalid?(@survey, :father_name)}", required: true, placeholder: "Дмитрий", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:father_name).first %></div>
                 </div>
                 
-                <div className="form-group col-12">
+                <div class="form-group col-12">
                   <%= f.label :father_birthdate, 'Дата рождения Вашего папы:', class: "form-label" %>
-                  <span class="form-required"></span>
-                  <%= f.text_field :father_birthdate, class: "form-control #{form_is_invalid?(@survey, :father_birthdate)}", required: true, placeholder: "06.03.1972" %>
+                  <%= f.text_field :father_birthdate, class: "form-control #{form_is_invalid?(@survey, :father_birthdate)}", required: true, placeholder: "06.03.1972", disabled: @survey.persisted? %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:father_birthdate).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :time_per_day, 'Сколько вы готовы уделять времени в день на выполнение заданий:', class: "form-label" %>
+                  <%= f.select :time_per_day, options_for_select([["30 минут", "30"], ["1 час", "60"], ["1.5 часа", "90"]]), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:time_per_day).first %></div>
                 </div>
               </div>  
               
               <div class="actions d-flex justify-content-end mg-t-30">
-                <%= submit_tag t('next'), class: 'btn btn-primary' %>
+                <% if @survey.persisted? %>
+                  <%= link_to t('next'), book_pupil_transformation_course_path(@course), class: 'btn btn-primary' %>
+                <% else %>
+                  <%= submit_tag t('next'), class: 'btn btn-primary' %>
+                <% end %>  
               </div>
             </div>
           </div>  

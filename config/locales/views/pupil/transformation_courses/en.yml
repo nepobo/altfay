@@ -1,0 +1,10 @@
+en:
+  pupil:
+    transformation_courses:
+      page_title:
+        courses: Courses
+      course_menu:
+        introduction: Introduction
+        survey: Survey
+        book: Book
+        tasks: Tasks
