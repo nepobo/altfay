@@ -11,6 +11,13 @@ module Course
                            
       before_destroy :destroy_on_media_server
       
+      def url
+        [ app_config.media_server_url, 
+          'transformation_course_books/', 
+          self.id,
+          "?t=#{self.license&.user&.full_name}" ].join
+      end  
+      
       private
       
       def destroy_on_media_server

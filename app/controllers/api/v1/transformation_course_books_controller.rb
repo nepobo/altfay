@@ -4,8 +4,14 @@ class Api::V1::TransformationCourseBooksController < ApiBaseController
     book = Course::Transformation::Book.find params[:id]
     if params[:status] == 'ready' 
       book.ready!
+      NotificationsChannelBroadcast
+      .new(user: book.license&.user)
+      .send_transformation_book_generation_success
     else 
       book.failed!
+      NotificationsChannelBroadcast
+      .new(user: book.license&.user)
+      .send_transformation_book_generation_error
     end    
     render json: { success: true }, status: 200
   rescue => e

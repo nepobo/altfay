@@ -1,3 +1,11 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'transformation_course_book' %>
+<% end %>
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_packs_with_chunks_tag 'transformation_course_book' %>
+<% end %>
+
 <%= render 'page_title', course: @course %>
 
 <div class="row">
@@ -7,8 +15,10 @@
         <%= render 'course_menu', course: @course %>
         
         <div class="row">
-          <div class="col-12">
-            Book status: <%= @book.status %>
+          <div 
+            class="col-12" 
+            id="transformationBook" 
+            data-book="<%= ApplicationController.render(partial: 'api/v1/transformation_course_books/book', locals: {book: @book}) %>">
           </div>
         </div>
         

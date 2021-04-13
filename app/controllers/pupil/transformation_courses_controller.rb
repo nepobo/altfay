@@ -28,6 +28,7 @@ class Pupil::TransformationCoursesController < ApplicationController
   def book
     @book = Course::Transformation::Book.find_or_create_by(license_id: @license.id)
     unless @book.ready? || @book.generating?
+      @book.generating!
       Media::GenerateTransformationCourseBook.new(@book).perform
     end  
   end
