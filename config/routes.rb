@@ -434,6 +434,12 @@ Rails.application.routes.draw do
          end 
        end
        
+       resources :transformation_course_books, only: [] do
+         member do 
+           post :update_status
+         end
+       end 
+       
        resources :notifications
        
        resources :files, only: [:index, :create] do 

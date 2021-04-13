@@ -14,10 +14,16 @@ module Course
     has_many :lection_trackers, class_name: 'Course::LectionTracker',
                                 foreign_key: :license_id,
                                 dependent: :destroy
-                                
+    
+    # transformation course                            
     has_one :course_transformation_survey, class_name: 'Course::Transformation::Survey',
                                            foreign_key: :license_id,
                                            dependent: :destroy
+                                           
+    has_one :course_transformation_book, class_name: 'Course::Transformation::Book',
+                                         foreign_key: :license_id,
+                                         dependent: :destroy
+    # end transformation course                                                                            
     
     validates :course, uniqueness: { scope: :user }                                                    
     
