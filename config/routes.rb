@@ -440,6 +440,7 @@ Rails.application.routes.draw do
        resources :transformation_course_books, only: [] do
          member do 
            post :update_status
+           get :get_status
          end
        end 
        

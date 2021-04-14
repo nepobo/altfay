@@ -1,5 +1,7 @@
 import React, { Component } from 'react'
+import { client } from './../Client'
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer'
+import Loader  from '../../helpers/Loader'
 
 class TransformationBook extends Component { 
   
@@ -11,7 +13,26 @@ class TransformationBook extends Component {
     }
   }
   
-  componentDidMount() {
+  componentDidMount() {    
+    this.intervalId = setInterval(() => this.getBookStatus(), 3000)
+  }
+  
+  getBookStatus() {
+    if (this.state.book.status === 'generating') {
+      client.getTransformationBookStatus(this.state.book.id)
+      .then((response) => {
+        console.log(response.status)
+        
+        if (response.status !== 'generating') {
+          const book = this.state.book
+          book.status = response.status
+          this.setState({ book })
+        
+          if (this.intervalId) { clearInterval(this.intervalId) }
+        }
+        
+      })
+    }
   }
   
   render() {
@@ -22,10 +43,8 @@ class TransformationBook extends Component {
         { book && book.status === 'generating' && 
           <div className="row">
             <div className="col-12 text-center">
-              <div>Book is generating</div>
-              <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
-              </div>
+              <div className="mg-y-20">Book is generating</div>
+              <Loader />
             </div>
           </div>
         }

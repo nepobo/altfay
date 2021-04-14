@@ -1,4 +1,5 @@
 class Api::V1::TransformationCourseBooksController < ApiBaseController
+  skip_before_action :authorize, only: :get_status
   
   def update_status
     book = Course::Transformation::Book.find params[:id]
@@ -19,5 +20,10 @@ class Api::V1::TransformationCourseBooksController < ApiBaseController
     logger.error e.backtrace
     render json: { success: false }, status: 500   
   end
+  
+  def get_status
+    book = Course::Transformation::Book.find params[:id]
+    render json: {status: book.status}
+  end  
 
 end

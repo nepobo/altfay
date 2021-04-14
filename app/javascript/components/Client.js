@@ -265,6 +265,14 @@ class Client {
         return {}
       });    
   }
+  
+  getTransformationBookStatus(bookId) {
+    return this.callApi('/api/v1/transformation_course_books/' + bookId + '/get_status.json')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });
+  }
     
   callApi(url, headers = {}, method = 'get', body = null) {
     return axios({
