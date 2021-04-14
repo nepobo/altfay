@@ -5,7 +5,7 @@ require 'subdomain_route'
 Rails.application.routes.draw do
   
   mount Ckeditor::Engine => '/ckeditor'
-  
+    
   # Redirect www to root
   constraints subdomain: 'www' do
     get ':any', to: redirect(subdomain: nil, path: '/%{any}'), any: /.*/
@@ -26,7 +26,10 @@ Rails.application.routes.draw do
         resources :recordings, only: :index
         resources :meeting_attendees
       end  
-    end  
+    end
+    resources :exceptions, only: [:index, :show] do 
+      delete :all, on: :collection
+    end    
   end
   
   scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do

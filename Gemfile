@@ -118,6 +118,8 @@ gem 'rack-cors'
 
 gem 'recaptcha'
 
+gem 'exception-track'
+
 group :production do
   # Use a postgres database in production.
   gem 'pg', '~> 0.18'

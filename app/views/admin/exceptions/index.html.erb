@@ -1,0 +1,62 @@
+<script type="text/javascript">
+  function confirmDestroyAll() {
+    if (!confirm('Are you sure want destroy selected Exceptions?')) {
+      return false;
+    }
+  }
+</script>
+<%= form_tag(all_admin_exceptions_path, method: 'delete') do %>
+<div class="toolbar">
+  <%= @logs.total_count %> exceptions
+
+  <div class="pull-right">
+      <button type="submit" class="btn btn-danger" onclick="return confirmDestroyAll()">Delete Selected</button>
+  </div>
+</div>
+
+<% if @logs.blank? %>
+  <div class="no-record">No exceptions.</div>
+<% else %>
+  <%= paginate @logs %>
+
+  <table class="table table-borded tabl">
+    <thead>
+      <tr>
+        <th></th>
+        <th>#</th>
+        <th>Summary</th>
+        <th class="date"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @logs.each do |log| %>
+        <tr>
+          <td><%= check_box_tag 'ids[]', log.id %></td>
+          <td><%= log.id %></td>
+          <td><%= link_to log.title, admin_exception_path(log) %></td>
+          <td class="date"><%= log.created_at.to_s %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @logs %>
+<% end %>
+<% end %>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
