@@ -1,4 +1,3 @@
-<% meeting_date = @date.try(:to_date) || @meeting.start_time.to_date %>
 <% time_zone = current_user ? current_user.time_zone : @meeting.time_zone %>
 <% Time.zone = time_zone %>
 
@@ -14,7 +13,7 @@
     <%= render 'shared/meeting_event', meeting: @meeting do %>
       <div class="col-12 text-center">
         <div class="text-muted">
-          <%= t("meeting.wait.start_time_message", start_date: l(meeting_date, format: :long), start_time: @meeting.start_time.strftime("%H:%M")) %>
+          <%= t("meeting.wait.start_time_message", start_date: l(@meeting_date, format: :long), start_time: @meeting.start_time.strftime("%H:%M")) %>
           <%= ActiveSupport::TimeZone[time_zone] %>
         </div>
       </div>

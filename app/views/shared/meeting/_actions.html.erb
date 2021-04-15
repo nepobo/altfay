@@ -29,7 +29,6 @@
   <% end %>
     
 <% else %>
-  <% meeting_date = date || meeting.start_time.to_date %>
   <%= button_to join_meeting_path(meeting, date: date), class: "btn btn-primary btn-xs btn-block" do %>
     <i data-feather="log-in"></i> <%= t("join") %>
   <% end %>    
