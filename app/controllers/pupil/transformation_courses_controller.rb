@@ -2,6 +2,15 @@ class Pupil::TransformationCoursesController < ApplicationController
   before_action :init_course_license
     
   def show
+    if @license.course_transformation_survey.present? &&
+       @license.course_transformation_book.blank?
+      redirect_to survey_form_pupil_transformation_course_path(@course) 
+    end
+    
+    if @license.course_transformation_book.present?
+      redirect_to book_pupil_transformation_course_path(@course) 
+    end          
+    
     @intro_lection = @course.lections.ordered.first
   end
   

@@ -28,7 +28,8 @@ module Course
     validates :course, uniqueness: { scope: :user }                                                    
     
     def start_date
-      lection_trackers.visited.first&.created_at
+      #lection_trackers.visited.first&.created_at
+      self.started_at
     end  
     
     def last_visited_lection
@@ -38,16 +39,35 @@ module Course
     end
     
     def progress
+      course.transformation? ?
+      transformation_course_progress :
+      general_course_progress
+    end 
+    
+    def started?
+      self.started_at.present?
+    end
+    
+    def start
+      return if started?
+      update_attributes(started_at: Time.zone.now)
+    end  
+    
+    private 
+    
+    def general_course_progress
       return 0 if course.lections.blank?
       completed_lections = lection_trackers.completed
                                            .size
                                            .to_f 
       total_lections = course.lections.size.to_f
       (completed_lections / total_lections * 100).round(0)
-    end 
+    end
     
-    def started?
-      start_date.present?
-    end                               
+    def transformation_course_progress
+      return 0 unless started?
+      return 10 if started? && course_transformation_survey.blank?
+      return 20 if course_transformation_book.present?
+    end                                   
   end  
 end  
