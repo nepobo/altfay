@@ -46,5 +46,8 @@ en:
   inquiries:
     create:
       successfully_sent: The message was successfully sent
-      prove_you_are_human: Please prove you are human                         
+      prove_you_are_human: Please prove you are human
+  meetings:
+    show:
+      invalid_link: Invalid meeting link                             
   

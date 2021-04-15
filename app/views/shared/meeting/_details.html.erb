@@ -6,7 +6,7 @@
       <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.start_time") %></label>
       <p>
         <% if meeting.start_time.present? %>
-          <%= l(params[:date].try(:to_date) || meeting.start_time.to_date, format: :long) %>
+          <%= l(date, format: :long) %>
           , <%= meeting.start_time.strftime("%H:%M") %>
           <%= ActiveSupport::TimeZone[time_zone] %>
         <% end %>

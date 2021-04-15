@@ -46,4 +46,7 @@ ru:
   inquiries:
     create:
       successfully_sent: Сообщение было успешно отправлено
-      prove_you_are_human: Пожалуйста подтвердите, что вы не робот       
+      prove_you_are_human: Пожалуйста подтвердите, что вы не робот
+  meetings:
+    show:
+      invalid_link: Неправильная ссылка на конференцию            

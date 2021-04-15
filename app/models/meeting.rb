@@ -137,9 +137,9 @@ class Meeting < ApplicationRecord
     
   # Determines the invite path for the meeting.
   def invite_path(date=nil)
-    path = "#{Rails.configuration.relative_url_root}/meetings/#{CGI.escape(uid)}?locale=ru"
-    return path if date.blank?
-    path.concat("&date=#{date}")
+    path = "#{Rails.configuration.relative_url_root}/meetings/#{CGI.escape(uid)}"
+    return path if date.blank? || self.recurring.blank?
+    path.concat("?date=#{date}")
   end
   
   def invite_url

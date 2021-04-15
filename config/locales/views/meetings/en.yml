@@ -10,4 +10,4 @@ en:
       you_participant: You participant
       presenter: Presenter
       no_lessons: Unable to find lessons with title `%{title}` 
-      no_meetings: Unable to find meetings with title `%{title}` 
+      no_meetings: Unable to find meetings with title `%{title}`   

@@ -18,6 +18,7 @@ class MeetingsController < ApplicationController
                                                     :edit, 
                                                     :create, 
                                                     :update]
+  before_action :init_meeting_date, only: [:show, :join]                                                  
   
   def index
   end
@@ -61,9 +62,8 @@ class MeetingsController < ApplicationController
 
   def show
     @is_running = @meeting.running?
-    @date = params[:date]
     @mode = params[:mode]
-    
+        
     if current_user.blank?
       if @meeting.access_public?
         render :join_public
@@ -101,7 +101,17 @@ class MeetingsController < ApplicationController
   end
   
   def details
-    @date = params[:date]
+    @date = if params[:date].present?
+      begin
+        Date.parse(params[:date])
+      rescue => e
+        flash[:alert] = t('.invalid_link')
+        redirect_to(meetings_path) && return
+      end
+    else
+      @meeting.start_time.to_date
+    end
+    
     @recordings = @meeting.recordings
     respond_modal_with @meeting
   end  
@@ -109,7 +119,7 @@ class MeetingsController < ApplicationController
   def join
     if current_user.blank? && !@meeting.access_public?
       redirect_to login_path && return 
-    end
+    end 
         
     opts = default_meeting_options
     
@@ -120,8 +130,7 @@ class MeetingsController < ApplicationController
     end
     
     unless @join_name
-      #flash[:alert] = I18n.t("meeting.please_write_your_name")
-      redirect_to meeting_path(@meeting, date: params[:date]) 
+      redirect_to meeting_path(@meeting, date: @meeting_date) 
       return
     end  
     
@@ -129,8 +138,6 @@ class MeetingsController < ApplicationController
       @meeting.owner.add_subscriber(current_user)
     end
     
-    @date = params[:date]
-
     if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
       opts[:user_is_moderator] = @meeting.owned_by?(current_user)
@@ -257,7 +264,20 @@ class MeetingsController < ApplicationController
       @meeting = Meeting.find_by_uid params[:meeting_uid]
       unless @meeting
         flash[:alert] = I18n.t("meeting.unable_to_find_meeting")
-        redirect_to(meetings_path) && return 
+        redirect_to(root_path) && return 
       end  
     end
+    
+    def init_meeting_date
+      @meeting_date = if params[:date].present? 
+        begin
+          Date.parse(params[:date])
+        rescue => e
+          flash[:alert] = t('.invalid_link')
+          redirect_to(meetings_path) && return
+        end  
+      else
+        @meeting.start_time.to_date
+      end
+    end  
 end
