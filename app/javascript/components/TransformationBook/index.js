@@ -43,7 +43,7 @@ class TransformationBook extends Component {
         { book && book.status === 'generating' && 
           <div className="row">
             <div className="col-12 text-center">
-              <div className="mg-y-20">Book is generating</div>
+              <div className="mg-y-20">{ window.t('transformation_course.book_is_generating') }</div>
               <Loader />
             </div>
           </div>
@@ -67,7 +67,7 @@ class TransformationBook extends Component {
         { book && book.status === 'failed' && 
           <div className="row">
             <div className="col-12 text-center">
-              <div className="alert alert-danger">Unable to generate a book</div>
+              <div className="alert alert-danger">{ window.t('transformation_course.unable_to_generate_the_book') }</div>
             </div>
           </div>
         }

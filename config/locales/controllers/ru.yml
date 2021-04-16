@@ -19,7 +19,11 @@ ru:
       show:
         unable_find_course: Курс не найден
       lecture:
-        unable_find_course: Курс не найден  
+        unable_find_course: Курс не найден 
+    transformation_courses:
+      submit_survey:
+        success: Благодарим вас за ответы!
+        error: Произошли ошибка при сохранении анкеты.     
   recordings:
     update:
       updated: Запись успешно изменена

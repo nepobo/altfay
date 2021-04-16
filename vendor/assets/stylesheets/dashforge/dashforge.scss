@@ -11877,7 +11877,8 @@ table.dataTable {
           .wizard-tab > .steps > ul > li + li::before {
             display: none; }
     .wizard-tab > .steps a {
-      padding: 7px 10px; }
+      padding: 7px 10px;
+      border: 1px solid rgba(72, 94, 144, 0.16); }
       @media (min-width: 768px) {
         .wizard-tab > .steps a {
           padding: 10px 20px; } }

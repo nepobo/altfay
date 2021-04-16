@@ -1,0 +1,30 @@
+<%= javascript_include_tag 'videojs/video.min', 'videojs/videojs-quality-selector.min' %>
+<%= stylesheet_link_tag 'videojs/videojs-quality-selector' %>
+
+<%= render 'page_title', course: @course %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="tx-14 mg-b-25">
+      <div id="courseSteps" class="wizard-tab wizard clearfix">
+        <%= render 'course_menu', course: @course, license: @license %>
+        
+        <div class="row">
+          <div class="col-12 mg-b-30">
+            <% if @intro_lection.present? && @intro_lection.video? %>
+              <%= render 'shared/video', video: @intro_lection.content.content %>
+            <% else %>
+              <div class="text-center">
+                <%= t('.unable_to_find_intro') %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="actions d-flex justify-content-end">
+          <%= link_to t('next'), survey_form_pupil_transformation_course_path(@course), class: 'btn btn-primary' %>
+        </div>
+      </div>      
+    </div>    
+  </div>
+</div>

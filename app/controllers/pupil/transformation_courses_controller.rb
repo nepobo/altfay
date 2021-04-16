@@ -5,14 +5,20 @@ class Pupil::TransformationCoursesController < ApplicationController
     if @license.course_transformation_survey.present? &&
        @license.course_transformation_book.blank?
       redirect_to survey_form_pupil_transformation_course_path(@course) 
+      return
     end
     
     if @license.course_transformation_book.present?
       redirect_to book_pupil_transformation_course_path(@course) 
+      return
     end          
     
-    @intro_lection = @course.lections.ordered.first
+    redirect_to intro_pupil_transformation_course_path(@course)
   end
+  
+  def intro
+    @intro_lection = @course.lections.ordered.first
+  end  
   
   def survey_form
     @survey = if @license.course_transformation_survey.present?
@@ -35,6 +41,11 @@ class Pupil::TransformationCoursesController < ApplicationController
   end  
   
   def book
+    unless @license.course_transformation_survey.present?
+      redirect_to survey_form_pupil_transformation_course_path(@course)
+      return
+    end  
+    
     @book = Course::Transformation::Book.find_or_create_by(license_id: @license.id)
     unless @book.ready? || @book.generating?
       @book.generating!
@@ -43,6 +54,15 @@ class Pupil::TransformationCoursesController < ApplicationController
   end
   
   def tasks
+    unless @license.course_transformation_survey.present?
+      redirect_to survey_form_pupil_transformation_course_path(@course)
+      return
+    end
+    
+    unless @license.course_transformation_book.present?
+      redirect_to book_pupil_transformation_course_path(@course)
+      return
+    end
   end      
   
   private

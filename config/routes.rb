@@ -147,6 +147,7 @@ Rails.application.routes.draw do
           as: :course_lection
           
       resources :transformation_courses, only: :show do
+        get :intro, on: :member
         get :survey_form, on: :member
         post :submit_survey, on: :member
         get :book, on: :member

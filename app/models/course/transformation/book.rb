@@ -15,16 +15,24 @@ module Course
         license.user&.full_name
       end
       
-      def code1
-        return 1 if survey.blank?
+      def code_day
+        return 0 if survey.blank?
+        day_of_birth = survey.day_of_birth
+        return day_of_birth if day_of_birth <= 22
+        day_of_birth.digits.sum
       end
       
-      def code2
-        return 1 if survey.blank?
+      def code_month
+        return 0 if survey.blank?
+        survey.month_of_birth
       end
       
-      def code3
-        return 1 if survey.blank?
+      def code_year
+        return 0 if survey.blank?
+        year_of_birth = survey.year_of_birth
+        sum_of_digits = year_of_birth.digits.sum
+        return sum_of_digits if sum_of_digits <= 22
+        sum_of_digits.digits.sum
       end      
       
       def url
@@ -41,7 +49,7 @@ module Course
       end
       
       def survey
-        license.survey
+        license.course_transformation_survey
       end                    
     end
   end
