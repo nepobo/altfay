@@ -23,6 +23,10 @@ module Course
     has_one :course_transformation_book, class_name: 'Course::Transformation::Book',
                                          foreign_key: :license_id,
                                          dependent: :destroy
+                                         
+    has_many :course_transformation_tasks, class_name: 'Course::Transformation::Task',
+                                           foreign_key: :license_id,
+                                           dependent: :destroy
     # end transformation course                                                                            
     
     validates :course, uniqueness: { scope: :user }                                                    
