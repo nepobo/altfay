@@ -152,7 +152,8 @@ Rails.application.routes.draw do
         post :submit_survey, on: :member
         get :book, on: :member
         get :tasks, on: :member
-      end  
+        post :complete_task, on: :member
+      end 
     end
     
     namespace :tutor do 

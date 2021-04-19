@@ -12,7 +12,7 @@
       <span class="number">3</span> <span class="title"><%= t('.book') %></span>
     <% end %>
     
-    <%= active_link_to tasks_pupil_transformation_course_path(course), wrap_tag: :li, wrap_class: params[:action] == 'last', class_active: 'current' do %>
+    <%= active_link_to tasks_pupil_transformation_course_path(course), wrap_tag: :li, wrap_class: @is_completed ? 'last done' : 'last', class_active: 'current' do %>
       <span class="number">4</span> <span class="title"><%= t('.tasks') %></span>
     <% end %>
   </ul>

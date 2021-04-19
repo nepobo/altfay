@@ -7,6 +7,14 @@ module Course
       before_create :set_position                  
                         
       scope :ordered, -> { order(:position) }
+      scope :not_completed, -> { where(completed_at: nil) }
+      
+      def complete
+        update_attributes(completed_at: Time.zone.now)
+        if task.items.not_completed.blank?
+          task.complete
+        end  
+      end  
       
       private
       

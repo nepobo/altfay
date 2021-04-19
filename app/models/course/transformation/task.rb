@@ -16,6 +16,13 @@ module Course
       before_create :set_position
       
       scope :ordered, -> { order(:position) }
+      scope :not_completed, -> { where(completed_at: nil) }
+      scope :completed, -> { where.not(completed_at: nil) }
+      scope :completed_today, -> { where("DATE(completed_at) = ?", Date.today) }
+      
+      def complete
+        update_attributes(completed_at: Time.zone.now)
+      end  
       
       private
       

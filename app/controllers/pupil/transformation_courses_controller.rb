@@ -8,10 +8,16 @@ class Pupil::TransformationCoursesController < ApplicationController
       return
     end
     
-    if @license.course_transformation_book.present?
+    if @license.course_transformation_book.present? &&
+       @license.course_transformation_tasks.blank?
       redirect_to book_pupil_transformation_course_path(@course) 
       return
-    end          
+    end
+    
+    if @license.course_transformation_tasks.present? 
+      redirect_to tasks_pupil_transformation_course_path(@course) 
+      return
+    end        
     
     redirect_to intro_pupil_transformation_course_path(@course)
   end
@@ -54,15 +60,25 @@ class Pupil::TransformationCoursesController < ApplicationController
   end
   
   def tasks
-    unless @license.course_transformation_survey.present?
-      redirect_to survey_form_pupil_transformation_course_path(@course)
-      return
-    end
+    before_tasks_show_controls
     
-    unless @license.course_transformation_book.present?
-      redirect_to book_pupil_transformation_course_path(@course)
-      return
-    end
+    @survey = @license.course_transformation_survey
+    
+    @task = @license.course_transformation_tasks
+                    .not_completed
+                    .ordered
+                    .first
+                    
+    @task_item = @task.items
+                      .not_completed
+                      .ordered
+                      .first if @task.present?              
+  end
+  
+  def complete_task
+    task_item = Course::Transformation::TaskItem.find params[:task_item_id]
+    task_item.complete if task_item
+    redirect_to tasks_pupil_transformation_course_path
   end      
   
   private
@@ -77,6 +93,26 @@ class Pupil::TransformationCoursesController < ApplicationController
     
     @license = @course.licenses.where(user_id: current_user.id).first
   end
+  
+  def before_tasks_show_controls
+    unless @license.course_transformation_survey.present?
+      redirect_to survey_form_pupil_transformation_course_path(@course)
+      return
+    end
+    
+    unless @license.course_transformation_book.present?
+      redirect_to book_pupil_transformation_course_path(@course)
+      return
+    end
+    
+    unless @license.course_transformation_tasks.present?
+      TransformationCourse::GenerateTasks.new(@license).perform
+    end
+    
+    @is_completed = @license.course_transformation_tasks.not_completed.blank?
+    
+    #@no_today_tasks = @license.course_transformation_tasks.completed_today.present?
+  end  
   
   def survey_params
     params.require(:survey)

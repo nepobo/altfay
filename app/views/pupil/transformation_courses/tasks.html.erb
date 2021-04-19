@@ -8,7 +8,21 @@
         
         <div class="row">
           <div class="col-12">
-            tasks
+            <% if @is_completed %>
+              <%= render "completed_message" %>
+            <% elsif @no_today_tasks %>
+              <%= render "pupil/transformation_courses/tasks/no_today_tasks" %>
+            <% else %>
+              <%= form_tag complete_task_pupil_transformation_course_path(@course), method: :post do %>
+                <%= hidden_field_tag :task_item_id, @task_item.id %>
+                <%= render "pupil/transformation_courses/tasks/#{@task_item.template_name}", survey: @survey %>
+                <div class="row">
+                  <div class="col-12 text-center mg-t-40">
+                    <%= submit_tag 'Далее', class: 'btn btn-primary btn-lg' %>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>  
           </div>
         </div>
         

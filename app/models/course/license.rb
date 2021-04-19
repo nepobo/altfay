@@ -71,7 +71,10 @@ module Course
     def transformation_course_progress
       return 0 unless started?
       return 10 if started? && course_transformation_survey.blank?
-      return 20 if course_transformation_book.present?
+      return 20 if course_transformation_book.present? && 
+                   course_transformation_tasks.completed.blank? 
+      tasks = course_transformation_tasks                         
+      (20 + 80.0 / tasks.size * tasks.completed.size).round(0)            
     end                                   
   end  
 end  

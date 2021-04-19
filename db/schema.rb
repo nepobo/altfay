@@ -320,6 +320,7 @@ ActiveRecord::Schema.define(version: 20210419074504) do
   create_table "course_transformation_tasks", force: :cascade do |t|
     t.integer "license_id", null: false
     t.integer "position", default: 0
+    t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["license_id"], name: "index_course_transformation_tasks_on_license_id"

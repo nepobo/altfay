@@ -18,6 +18,11 @@ module Course
       
       def year_of_birth
         date_of_birth.year
+      end
+      
+      def first_name
+        name_words = self.full_name.split
+        name_words.size >= 2 ? name_words[1] : self.full_name
       end  
                 
       private
