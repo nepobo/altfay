@@ -8,3 +8,11 @@ en:
         survey: Survey
         book: Book
         tasks: Tasks
+      intro:
+        go_to_survey: Go to survey
+      survey_form:
+        save_survey: Save survey
+      book:
+        go_to_tasks: Go to tasks
+      tasks:
+        next_task: Next task    

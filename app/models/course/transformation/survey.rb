@@ -6,7 +6,7 @@ module Course
             
       validates :email, :full_name, :birthdate, :birthtime, 
                 :city, :mother_name, :mother_birthdate, :time_per_day,
-                :father_name, :father_birthdate, presence: true
+                :father_name, :father_birthdate, :gender, presence: true
       
       def day_of_birth
         date_of_birth.day

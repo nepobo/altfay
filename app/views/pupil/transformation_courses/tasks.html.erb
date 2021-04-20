@@ -18,7 +18,9 @@
                 <%= render "pupil/transformation_courses/tasks/#{@task_item.template_name}", survey: @survey %>
                 <div class="row">
                   <div class="col-12 text-center mg-t-40">
-                    <%= submit_tag 'Далее', class: 'btn btn-primary btn-lg' %>
+                    <button type="submit" class='btn btn-primary btn-lg'>
+                      <%= t('.next_task') %> <i data-feather="arrow-right"></i>
+                    </button>
                   </div>
                 </div>
               <% end %>

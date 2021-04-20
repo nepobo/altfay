@@ -118,7 +118,7 @@ class Pupil::TransformationCoursesController < ApplicationController
     params.require(:survey)
           .permit(:email, :full_name, :birthdate, :birthtime, :city, 
                   :mother_name, :mother_birthdate, :father_name, 
-                  :father_birthdate, :time_per_day)
+                  :father_birthdate, :time_per_day, :gender)
   end 
    
 end  

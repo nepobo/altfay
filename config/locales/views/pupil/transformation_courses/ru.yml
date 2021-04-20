@@ -8,3 +8,12 @@ ru:
         survey: Анкета
         book: Книга
         tasks: Задания
+      intro:
+        go_to_survey: Перейти к анкете
+      survey_form:
+        save_survey: Сохранить анкету
+      book:
+        go_to_tasks: Перейти к заданиям
+      tasks:
+        next_task: Следующее задание  
+            
