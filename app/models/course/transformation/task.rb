@@ -5,7 +5,13 @@ module Course
       LETTING_GO_OF_SOULS  = 'letting_go_of_souls' #Отпускание душ постановление 
       GENERIC_DECREE_FATHER = 'generic_decree_father' #Родовое постановление
       GENERIC_DECREE_MOTHER = 'generic_decree_mother' #Родовое постановление
-      
+      FAMILY_TREE_INTRO = 'family_tree_intro' #Древо рода введение
+      FAMILY_TREE_PSALM90 = 'family_tree_psalm90' #псалом 90
+      FAMILY_TREE_PSALM39 = 'family_tree_psalm39' #псалом 39
+      FAMILY_TREE_SYMBOL_OF_FAITH = 'family_tree_symbol_of_faith' #символ веры
+      FAMILY_TREE_APPEAL = 'family_tree_appeal' #обращение к роду
+      FAMILY_TREE_APPEAL2 = 'family_tree_appeal2' #обращение к роду 2
+       
       belongs_to :license, class_name: 'Course::License',
                            foreign_key: :license_id
                            

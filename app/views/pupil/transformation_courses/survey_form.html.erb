@@ -42,7 +42,7 @@
                 
                 <div class="form-group col-12">
                   <%= f.label :gender, 'Пол:', class: "form-label" %>
-                  <%= f.select :gender, options_for_select([["Мужчина", "male"], ["Женщина", "female"]]), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
+                  <%= f.select :gender, options_for_select([["Мужчина", "male"], ["Женщина", "female"]], @survey.gender), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:gender).first %></div>
                 </div>
                 
@@ -91,7 +91,7 @@
                 
                 <div class="form-group col-12">
                   <%= f.label :time_per_day, 'Сколько вы готовы уделять времени в день на выполнение заданий:', class: "form-label" %>
-                  <%= f.select :time_per_day, options_for_select([["30 минут", "30"], ["1 час", "60"], ["1.5 часа", "90"]]), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
+                  <%= f.select :time_per_day, options_for_select([["30 минут", "30"], ["1 час", "60"], ["1.5 часа", "90"]], @survey.time_per_day), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
                   <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:time_per_day).first %></div>
                 </div>
               </div>  

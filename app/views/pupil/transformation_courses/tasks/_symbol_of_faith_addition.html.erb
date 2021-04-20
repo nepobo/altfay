@@ -1,0 +1,20 @@
+<% gender_title = ['father', 'grandfather', 'great_grandfather'].include?(task_item.ancestor_name) ? 'моего' : 'моей' %>
+
+<p>
+  <% case task_item.generation_number %>
+  <% when 2 %>
+    Господи, прошу исцели душу <%= gender_title %> <%= t(task_item.ancestor_name, count: 2) %> (имя), очисти наш Род
+  <% when 3 %>
+    Господи, прошу исцели душу <%= gender_title %> <%= t(task_item.ancestor_name, count: 2) %> (имя) по <%= task_item.gender_line %> линии, очисти наш Род
+  <% when 4 %>
+    Господи, прошу исцели душу <%= gender_title %> <%= t(task_item.ancestor_name, count: 2) %> (имя) по <%= task_item.gender_line %> линии, очисти наш Род
+  <% when 5 %>
+    Господи, прошу исцели душу <%= gender_title %> <%= t(task_item.ancestor_name, count: 2) %> (имя) из пятого поколения по <%= task_item.gender_line %> линии, очисти наш Род
+  <% when 6 %>
+    Господи, прошу исцели душу <%= gender_title %> <%= t(task_item.ancestor_name, count: 2) %> (имя) из шестого поколения по <%= task_item.gender_line %> линии, очисти наш Род
+  <% when 7 %>
+    Господи, прошу исцели душу <%= gender_title %> <%= t(task_item.ancestor_name, count: 2) %> (имя) из седьмого поколения по <%= task_item.gender_line %> линии, очисти наш Род
+  <% else %>
+    ''
+  <% end %> 
+</p>

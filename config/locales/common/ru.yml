@@ -76,4 +76,40 @@ ru:
   course_status:
     internal: Внутрений
     for_sale: Для продажи
+  father:
+    zero: Отец
+    one: Отец
+    few: Отца
+    many: Отцов
+    other: Отцов
+  mother:
+    zero: Мать
+    one: Мать
+    few: Матери
+    many: Матерей
+    other: Матерей
+  grandfather:
+    zero: Дедушка
+    one: Дедушку
+    few: Дедушки
+    many: Дедушек
+    other: Дедушек
+  grandmother:
+    zero: Бабушка
+    one: Бабушку
+    few: Бабушки
+    many: Бабушек
+    other: Бабушек   
+  great_grandfather:
+    zero: Прадедушка
+    one: Прадедушку
+    few: Прадедушки
+    many: Прадедушек
+    other: Прадедушек
+  great_grandmother:
+    zero: Прабабушка
+    one: Прабабушку
+    few: Прабабушки
+    many: Прабабушек
+    other: Прабабушек  
   
