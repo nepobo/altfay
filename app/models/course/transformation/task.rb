@@ -11,6 +11,11 @@ module Course
       FAMILY_TREE_SYMBOL_OF_FAITH = 'family_tree_symbol_of_faith' #символ веры
       FAMILY_TREE_APPEAL = 'family_tree_appeal' #обращение к роду
       FAMILY_TREE_APPEAL2 = 'family_tree_appeal2' #обращение к роду 2
+      PRACTICE_3_INTRO = 'practice_3_intro' #практика 3 введение
+      CANDLE_AFFIRMATION = 'candle_affirmation' #аффирмации со свечей
+      PRAYER_WITH_ICON_FOR_MAN = 'prayer_with_icon_for_man' #молитва для мужчин
+      PRAYER_WITH_ICON_FOR_WOMAN = 'prayer_with_icon_for_woman' #молитва для женщин
+      PRAYER_PURIFICATION_OF_RACE = 'prayer_purification_of_race' #молитва очищение всего рода
        
       belongs_to :license, class_name: 'Course::License',
                            foreign_key: :license_id

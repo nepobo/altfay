@@ -12,17 +12,20 @@ class TransformationCourse::GenerateTasks
     
     ActiveRecord::Base.transaction do 
       if survey.time_per_day == 30
-        #create_30_min_practice_1_program
-        #create_practice2_common_program
+        create_30_min_practice_1_program
+        create_practice2_common_program
         create_30_min_practice_2_program
+        create_practice_3_program
       elsif survey.time_per_day == 60
-        #create_60_min_practice_1_program
-        #create_practice2_common_program
+        create_60_min_practice_1_program
+        create_practice2_common_program
         create_60_min_practice_2_program
+        create_practice_3_program
       else
-        #create_90_min_practice_1_program
-        #create_practice2_common_program
+        create_90_min_practice_1_program
+        create_practice2_common_program
         create_90_min_practice_2_program
+        create_practice_3_program
       end
     end  
   end
@@ -188,5 +191,24 @@ class TransformationCourse::GenerateTasks
       i += 4
     end
     indexes
+  end
+  
+  def create_practice_3_program
+    survey = @license.course_transformation_survey
+    40.times do |n|
+      task = @license.course_transformation_tasks.create!
+      
+      if n.zero?
+        item = task.items.create!(template_name: Course::Transformation::Task::PRACTICE_3_INTRO)
+      end
+      
+      item = task.items.create!(template_name: Course::Transformation::Task::CANDLE_AFFIRMATION)
+      if survey.gender == 'male'
+        item = task.items.create!(template_name: Course::Transformation::Task::PRAYER_WITH_ICON_FOR_MAN)
+      else
+        item = task.items.create!(template_name: Course::Transformation::Task::PRAYER_WITH_ICON_FOR_WOMAN)
+      end
+      item = task.items.create!(template_name: Course::Transformation::Task::PRAYER_PURIFICATION_OF_RACE)
+    end
   end           
 end  

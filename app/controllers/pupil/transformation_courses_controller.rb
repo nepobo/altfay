@@ -56,6 +56,10 @@ class Pupil::TransformationCoursesController < ApplicationController
     unless @book.ready? || @book.generating?
       @book.generating!
       Media::GenerateTransformationCourseBook.new(@book).perform
+      
+      unless @license.course_transformation_tasks.present?
+        GenerateTransformationCourseTasksJob.perform_async(@license)
+      end
     end  
   end
   
@@ -111,7 +115,7 @@ class Pupil::TransformationCoursesController < ApplicationController
     
     @is_completed = @license.course_transformation_tasks.not_completed.blank?
     
-    #@no_today_tasks = @license.course_transformation_tasks.completed_today.present?
+    @no_today_tasks = @license.course_transformation_tasks.completed_today.present?
   end  
   
   def survey_params
