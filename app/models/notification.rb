@@ -11,10 +11,10 @@ class Notification < ApplicationRecord
   
   def avatar_url
     case self.notificatable_type
-    when "Invitation"
-      notificatable.tutor.avatar.url
+    when 'Invitation'
+      notificatable.tutor.present? ? notificatable.tutor.avatar.url : ''
     else 
-      ""
+      ''
     end
   end  
   
