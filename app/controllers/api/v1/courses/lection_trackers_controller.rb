@@ -19,8 +19,8 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
   end  
 
   def complete_lection
-    @tracker = @license.lection_trackers.where(lection_id: params[:lection_id])
-                                        .first      
+    lection = @course.lections.find params[:lection_id]
+    @tracker = update_or_create_tracker(lection)
     
     if @tracker && @tracker.complete
       render partial: 'tracker', locals: { tracker: @tracker } 
