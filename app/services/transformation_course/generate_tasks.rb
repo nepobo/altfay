@@ -129,28 +129,12 @@ class TransformationCourse::GenerateTasks
     end
   end
   
-  def man_family_tree
-    list = ['father', 'mother', 'grandfather', 'grandmother', 'grandfather', 'grandmother']
-    60.times do
-      list << 'great_grandfather' << 'great_grandmother'
-    end
-    list  
-  end
-  
-  def woman_family_tree
-    list = ['father', 'mother', 'grandfather', 'grandmother', 'grandfather', 'grandmother']
-    60.times do
-      list << 'great_grandfather' << 'great_grandmother'
-    end
-    list  
-  end
-  
   def family_tree
-    if @license.course_transformation_survey.gender == 'male'
-      man_family_tree
-    else
-      woman_family_tree
-    end    
+    list = ['father', 'mother', 'grandfather', 'grandmother', 'grandfather', 'grandmother']
+    60.times do
+      list << 'great_grandfather' << 'great_grandmother'
+    end
+    list  
   end
   
   def create_family_tree_task_item(task, ancestor_name, ancestor_index)
@@ -190,14 +174,19 @@ class TransformationCourse::GenerateTasks
   end
   
   def calculate_gender_line(ancestor_index)
-    survey = @license.course_transformation_survey
-    gender_line = if [0,2,3,6,7,8,9].include?(ancestor_index) ||
-                     (14..21).include?(ancestor_index) || 
-                     (30..45).include?(ancestor_index) ||
-                     (62..93).include?(ancestor_index)
-      survey.gender == 'male' ? 'мужской' : 'женской'
-    else
-      survey.gender == 'male' ? 'женской' : 'мужской'
-    end    
+    return 'мужской' if [2,3].include?(ancestor_index) || 
+                        father_line_indexes.include?(ancestor_index)
+    'женской'   
+  end
+  
+  def father_line_indexes
+    indexes = []
+    i = 6
+    while i < 126 do
+      indexes << i 
+      indexes << i + 1
+      i += 4
+    end
+    indexes
   end           
 end  
