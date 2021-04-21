@@ -115,7 +115,7 @@ class Tutor::FoldersController < ApplicationController
   end
   
   def convert_to_course
-    category = Course::Category.first #find_by_slug 'medicine'
+    category = Course::Category.find_by_slug 'medicine'
     
     ActiveRecord::Base.transaction do 
       course = Course::Entity.new(title: @folder.name,
@@ -154,9 +154,9 @@ class Tutor::FoldersController < ApplicationController
         end  
       end                            
       
-      #@folder.groups.each do |group|
-      #  course.groups << group
-      #end
+      @folder.groups.each do |group|
+        course.groups << group
+      end
     end  
     
     redirect_back(fallback_location: tutor_files_path)
