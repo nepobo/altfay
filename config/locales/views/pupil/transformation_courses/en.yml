@@ -14,5 +14,6 @@ en:
         save_survey: Save survey
       book:
         go_to_tasks: Go to tasks
+        download: Download book
       tasks:
         next_task: Next task    

@@ -14,6 +14,7 @@ ru:
         save_survey: Сохранить анкету
       book:
         go_to_tasks: Перейти к заданиям
+        download: Скачать книгу
       tasks:
         next_task: Следующее задание  
             

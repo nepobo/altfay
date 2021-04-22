@@ -39,7 +39,7 @@ module Course
         [ app_config.media_server_url, 
           'transformation_course_books/', 
           self.id,
-          "?t=#{self.license&.user&.full_name}" ].join
+          "?t=Осознанная трансформация #{self.license&.user&.full_name}" ].join
       end  
       
       private
