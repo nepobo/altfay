@@ -9,8 +9,8 @@
   <% end %>
   <div class="navbar-brand">
     <%= link_to root_path, class: "df-logo" do %>
-      <% if personal_page_company.present? %>
-        <span><%= personal_page_company.name %></span>
+      <% if current_user&.company&.school? %>
+        <span><%= current_user.company.name %></span>
       <% else %>
         Alt<span>fay</span>
       <% end %>  
@@ -20,8 +20,8 @@
   <div id="navbarMenu" class="navbar-menu-wrapper">
     <div class="navbar-menu-header">
       <%= link_to root_path, class: "df-logo" do %>
-        <% if personal_page_company.present? %>
-          <span><%= personal_page_company.name %></span>
+        <% if current_user&.company&.school? %>
+          <span><%= current_user.company.name %></span>
         <% else %>
           Alt<span>fay</span>
         <% end %>
