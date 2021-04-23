@@ -67,6 +67,7 @@ class Pupil::TransformationCoursesController < ApplicationController
     before_tasks_show_controls
     
     @survey = @license.course_transformation_survey
+    @book = @license.course_transformation_book
     
     @task = @license.course_transformation_tasks
                     .not_completed
@@ -115,7 +116,7 @@ class Pupil::TransformationCoursesController < ApplicationController
     
     @is_completed = @license.course_transformation_tasks.not_completed.blank?
     
-    @no_today_tasks = @license.course_transformation_tasks.completed_today.present?
+    #@no_today_tasks = @license.course_transformation_tasks.completed_today.present?
   end  
   
   def survey_params
