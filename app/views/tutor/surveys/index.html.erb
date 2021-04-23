@@ -1,0 +1,13 @@
+<% content_for :page_title, t('.sureys') %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex align-items-center justify-content-between mg-t-10 mg-sm-t-0">
+    <div class="search-form" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+    <%= link_to new_tutor_survey_path, class: "btn btn-sm btn-primary mg-l-5" do %>
+      <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t '.new_survey' %></span>
+    <% end %>
+  </div>
+<% end %>

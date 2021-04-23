@@ -1,0 +1,12 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'survey_creator' %>
+<% end %>
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_packs_with_chunks_tag 'survey_creator' %>
+<% end %>
+
+<% content_for :page_title, t('.new_survey') %>
+
+<div id="surveyCreator">
+</div>

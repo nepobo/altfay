@@ -271,7 +271,9 @@ Rails.application.routes.draw do
           as: :course_users    
       get 'courses/:course_slug/lecture/:lection_id', 
           to: 'courses#lecture',
-          as: :course_lection 
+          as: :course_lection
+          
+      resources :surveys
     end      
     
     scope module: 'users' do
