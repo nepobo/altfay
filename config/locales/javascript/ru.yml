@@ -153,4 +153,7 @@ ru:
       section: Раздел
       finish_course: Завершение курса
       finish_course_title: Поздравляем!
-      finish_course_text: Вы успешно прошли курс 
+      finish_course_text: Вы успешно прошли курс
+    transformation_course:
+      book_is_generating: Книга генерируется, пожалуйста, подождите. 
+      unable_to_generate_the_book: Произошли ошибки при генерации книги.  

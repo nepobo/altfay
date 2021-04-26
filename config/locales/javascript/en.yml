@@ -152,4 +152,7 @@ en:
       section: Section
       finish_course: Finish course
       finish_course_title: Congratulations!
-      finish_course_text: You have successfully finished the course  
+      finish_course_text: You have successfully finished the course
+    transformation_course:
+      book_is_generating: Please wait, we generating the book.
+      unable_to_generate_the_book: Unable to generate the book.

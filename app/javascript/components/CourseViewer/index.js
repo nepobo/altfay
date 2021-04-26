@@ -162,9 +162,7 @@ class CourseViewer extends React.Component {
           { locale } = this.props.match.params,
           lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
           courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content' 
-        
-    //console.log(trackers)    
-        
+                
     return (
       <div className="row">
         <div className={lectionsSectionClass}>

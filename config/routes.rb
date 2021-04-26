@@ -144,7 +144,16 @@ Rails.application.routes.draw do
       resources :courses, only: [:index, :show]
       get 'courses/:id/lecture/:lection_id', 
           to: 'courses#lecture',
-          as: :course_lection 
+          as: :course_lection
+          
+      resources :transformation_courses, only: :show do
+        get :intro, on: :member
+        get :survey_form, on: :member
+        post :submit_survey, on: :member
+        get :book, on: :member
+        get :tasks, on: :member
+        post :complete_task, on: :member
+      end 
     end
     
     namespace :tutor do 
@@ -430,6 +439,13 @@ Rails.application.routes.draw do
          end 
        end
        
+       resources :transformation_course_books, only: [] do
+         member do 
+           post :update_status
+           get :get_status
+         end
+       end 
+       
        resources :notifications
        
        resources :files, only: [:index, :create] do 
@@ -474,7 +490,7 @@ Rails.application.routes.draw do
            resources :lection_trackers, only: [:index, :create] do 
              put :complete_lection, on: :collection
            end
-           resources :licenses, only: :index 
+           resources :licenses, only: :index
          end
        end 
      end

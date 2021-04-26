@@ -1,0 +1,20 @@
+<% slave_title = ['father', 'grandfather', 'great_grandfather'].include?(task_item.ancestor_name) ? 'раба Божьего' : 'рабу Божью' %>
+
+<p>
+  <% case task_item.generation_number %>
+  <% when 2 %>
+    Я отдаю свой голос за <%= slave_title %> <%= t(task_item.ancestor_name, count: 1) %> (имя).
+  <% when 3 %>
+    Я отдаю свой голос за <%= slave_title %> <%= t(task_item.ancestor_name, count: 1) %> (имя) по <%= task_item.gender_line %> линии.
+  <% when 4 %>
+    Я отдаю свой голос за <%= slave_title %> <%= t(task_item.ancestor_name, count: 1) %> (имя) по <%= task_item.gender_line %> линии.
+  <% when 5 %>
+    Я отдаю свой голос за <%= slave_title %> <%= t(task_item.ancestor_name, count: 1) %> из пятого поколения по <%= task_item.gender_line %> линии.
+  <% when 6 %>
+    Я отдаю свой голос за <%= slave_title %> <%= t(task_item.ancestor_name, count: 1) %> из шестого поколения по <%= task_item.gender_line %> линии.
+  <% when 7 %>
+    Я отдаю свой голос за <%= slave_title %> <%= t(task_item.ancestor_name, count: 1) %> из седьмого поколения по <%= task_item.gender_line %> линии.
+  <% else %>
+    ''
+  <% end %> 
+</p>

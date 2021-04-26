@@ -29,4 +29,16 @@ class NotificationsChannelBroadcast
                       locals: {message: message})
     )
   end
+  
+  def send_transformation_book_generation_success
+    ActionCable.server.broadcast(channel,
+      action: 'transformation_book_generate_success'
+    )
+  end
+  
+  def send_transformation_book_generation_error
+    ActionCable.server.broadcast(channel,
+      action: 'transformation_book_generate_error'
+    )
+  end
 end

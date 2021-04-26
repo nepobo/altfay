@@ -1,0 +1,19 @@
+en:
+  pupil:
+    transformation_courses:
+      page_title:
+        courses: Courses
+      course_menu:
+        introduction: Introduction
+        survey: Survey
+        book: Book
+        tasks: Tasks
+      intro:
+        go_to_survey: Go to survey
+      survey_form:
+        save_survey: Save survey
+      book:
+        go_to_tasks: Go to tasks
+        download: Download book
+      tasks:
+        next_task: Next task    

@@ -22,7 +22,9 @@ class Tutor::CoursesController < ApplicationController
   end  
   
   def create
-    @course = current_user.courses.new(course_params)
+    @course = current_user
+              .courses
+              .new(course_params.merge(type: Course::GeneralCourse.name))
     #authorize @meeting, :create?
 
     if @course.save
