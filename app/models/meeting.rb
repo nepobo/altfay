@@ -61,7 +61,8 @@ class Meeting < ApplicationRecord
   scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
   scope :ordered_by_last_session, -> { order(last_session: :desc) }
   scope :with_name, 
-        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }       
+        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }
+  scope :not_default, -> { where.not(default: true) }             
   
   alias_method :meeting_attendees, :attendees
   
