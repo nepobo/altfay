@@ -1,7 +1,7 @@
 class Tutor::SurveysController < ApplicationController
   #before_action :init_courses
   
-  #respond_to :html, :json
+  respond_to :html, :json
   
   def index
   end
