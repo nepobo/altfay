@@ -31,9 +31,11 @@
         <li class="nav-item" role="presentation">
           <a class="nav-link active" id="home-tab" data-toggle="tab" href="#description" role="tab" aria-controls="home" aria-selected="true"><%= t '.description' %></a>
         </li>
-        <li class="nav-item" role="presentation">
-          <a class="nav-link" id="profile-tab" data-toggle="tab" href="#content" role="tab" aria-controls="profile" aria-selected="false"><%= t '.content' %></a>
-        </li>
+        <% unless @course.transformation? %>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#content" role="tab" aria-controls="profile" aria-selected="false"><%= t '.content' %></a>
+          </li>
+        <% end %>  
       </ul>
       
       <div class="tab-content" id="myTabContent">
@@ -120,17 +122,26 @@
           </div>
           <div class="mg-t-20">
             <div class="tx-16"><strong><%= t '.it_includes' %>:</strong></div>
-            <div class="mg-t-10">
-              <i class="far fa-list-alt"></i>  <span class="mg-l-10"><%= t '.lections', count: @course.lections.size %></span>
-            </div>
-            <div class="mg-t-5">
-              <i class="fab fa-youtube"></i>  <span class="mg-l-10"><%= distance_of_time_in_words(@course.total_video_duration) %> <%= t '.video' %></span>
-            </div>
-            <% if @course.total_lection_resources > 0 %>
-              <div class="mg-t-5">
-                <i class="fas fa-download"></i>  <span class="mg-l-10"><%= @course.total_lection_resources %> <%= t '.resources' %></span>
+            <% if @course.transformation? %>
+              <div class="mg-t-10">
+                <i class="fas fa-book"></i>  <span class="mg-l-10">Книга личной трансформации</span>
               </div>
-            <% end %>
+              <div class="mg-t-10">
+                <i class="fas fa-tasks"></i>  <span class="mg-l-10">Задания для повседневного выполнения</span>
+              </div>
+            <% else %>
+              <div class="mg-t-10">
+                <i class="far fa-list-alt"></i>  <span class="mg-l-10"><%= t '.lections', count: @course.lections.size %></span>
+              </div>
+              <div class="mg-t-5">
+                <i class="fab fa-youtube"></i>  <span class="mg-l-10"><%= distance_of_time_in_words(@course.total_video_duration) %> <%= t '.video' %></span>
+              </div>
+              <% if @course.total_lection_resources > 0 %>
+                <div class="mg-t-5">
+                  <i class="fas fa-download"></i>  <span class="mg-l-10"><%= @course.total_lection_resources %> <%= t '.resources' %></span>
+                </div>
+              <% end %>
+            <% end %>  
             <div class="mg-t-5">
               <i class="fas fa-infinity"></i>  <span class="mg-l-10"><%= t '.lifetime_access' %></span>
             </div>

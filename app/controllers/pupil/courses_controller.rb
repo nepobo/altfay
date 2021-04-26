@@ -9,6 +9,15 @@ class Pupil::CoursesController < ApplicationController
   end
     
   def show
+    @license.start unless @license.started?
+    
+    puts @license.errors.full_messages
+    
+    if @course.transformation?
+      redirect_to pupil_transformation_course_path(@course)
+      return
+    end
+    
     lection = @license.last_visited_lection
     redirect_to pupil_course_lection_path(@course, lection)
   end

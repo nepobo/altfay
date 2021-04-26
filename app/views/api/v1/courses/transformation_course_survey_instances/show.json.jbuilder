@@ -1,0 +1,1 @@
+json.partial! 'survey_instance', survey_instance: @survey_instance

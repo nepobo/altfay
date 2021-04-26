@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210414054906) do
+ActiveRecord::Schema.define(version: 20210420081701) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -255,6 +255,7 @@ ActiveRecord::Schema.define(version: 20210414054906) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "group_id"
+    t.datetime "started_at"
     t.index ["course_id"], name: "index_course_licenses_on_course_id"
     t.index ["user_id"], name: "index_course_licenses_on_user_id"
   end
@@ -301,7 +302,31 @@ ActiveRecord::Schema.define(version: 20210414054906) do
     t.integer "time_per_day"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "gender"
     t.index ["license_id"], name: "index_course_transformation_surveys_on_license_id"
+  end
+
+  create_table "course_transformation_task_items", force: :cascade do |t|
+    t.integer "task_id", null: false
+    t.string "template_name", null: false
+    t.datetime "completed_at"
+    t.integer "position", default: 0
+    t.boolean "family_tree", default: false
+    t.string "ancestor_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "generation_number"
+    t.string "gender_line"
+    t.index ["task_id"], name: "index_course_transformation_task_items_on_task_id"
+  end
+
+  create_table "course_transformation_tasks", force: :cascade do |t|
+    t.integer "license_id", null: false
+    t.integer "position", default: 0
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["license_id"], name: "index_course_transformation_tasks_on_license_id"
   end
 
   create_table "exception_tracks", id: :serial, force: :cascade do |t|

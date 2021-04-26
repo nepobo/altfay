@@ -1,0 +1,113 @@
+<%= render 'page_title', course: @course %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="tx-14 mg-b-25">
+      <div id="courseSteps" class="wizard-tab wizard clearfix">
+        <%= render 'course_menu', course: @course, license: @license %>
+        
+        <%= form_for @survey, as: :survey, url: submit_survey_pupil_transformation_course_path(@course), method: :post do |f|  %>
+          <div class="row">
+            <div class="col-md-6 offset-md-3">
+              <div class="row">
+                <div class="col-12 mg-b-15">
+                  <div class="tx-18 text-center mg-b-10">Анкета для Осознанной Трансформации</div>
+                  <% unless @survey.persisted? %>
+                    <div class="border border-secondary pd-5">
+                      <div>Данная информация необходима для составления Вашей индивидуальной матрицы.</div>
+                      <div>Пожалуйста, заполните анкету аккуратно. После сохранения анкеты исправления будут не возможны.</div>
+                    </div>
+                  <% end %>  
+                </div>
+              </div>
+              
+              <% if @survey.errors.any? %>
+                <div class="alert alert-danger" role="alert">
+                  <%= @survey.errors.full_messages  %>
+                </div>
+              <% end %>  
+              
+              <div class="form-row">
+                <div class="form-group col-12">
+                  <%= f.label :email, 'Адрес электронной почты:', class: "form-label" %>
+                  <%= f.email_field :email, class: "form-control #{form_is_invalid?(@survey, :email)}", required: true, placeholder: "ivanov@example.com", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:email).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :full_name, 'Ваше ФИО (как в паспорте):', class: "form-label" %>
+                  <%= f.text_field :full_name, class: "form-control #{form_is_invalid?(@survey, :full_name)}", required: true, placeholder: "Кунгуров Егор Дмитриевич", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:full_name).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :gender, 'Пол:', class: "form-label" %>
+                  <%= f.select :gender, options_for_select([["Мужчина", "male"], ["Женщина", "female"]], @survey.gender), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:gender).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :birthdate, 'Полная дата Вашего рождения: дата/месяц/год:', class: "form-label" %>
+                  <span class="form-required"></span>
+                  <%= f.text_field :birthdate, class: "form-control #{form_is_invalid?(@survey, :birthdate)}", required: true, placeholder: "30.10.1990", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:birthdate).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :birthtime, 'В какое время Вы родились:', class: "form-label" %>
+                  <%= f.text_field :birthtime, class: "form-control #{form_is_invalid?(@survey, :birthtime)}", required: true, placeholder: "19:30", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:birthtime).first %></div>
+                </div>
+              
+                <div class="form-group col-12">
+                  <%= f.label :city, 'В каком городе Вы родились?:', class: "form-label" %>
+                  <%= f.text_field :city, class: "form-control #{form_is_invalid?(@survey, :city)}", required: true, placeholder: "Самарская область, г. Тольятти", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:city).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :mother_name, 'Имя Вашей Мамы:', class: "form-label" %>
+                  <%= f.text_field :mother_name, class: "form-control #{form_is_invalid?(@survey, :mother_name)}", required: true, placeholder: "Ирина", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:mother_name).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :mother_birthdate, 'Дата рождения Вашей мамы:', class: "form-label" %>
+                  <%= f.text_field :mother_birthdate, class: "form-control #{form_is_invalid?(@survey, :mother_birthdate)}", required: true, placeholder: "06.03.1972", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:mother_birthdate).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :father_name, 'Имя Вашего Папы:', class: "form-label" %>
+                  <%= f.text_field :father_name, class: "form-control #{form_is_invalid?(@survey, :father_name)}", required: true, placeholder: "Дмитрий", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:father_name).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :father_birthdate, 'Дата рождения Вашего папы:', class: "form-label" %>
+                  <%= f.text_field :father_birthdate, class: "form-control #{form_is_invalid?(@survey, :father_birthdate)}", required: true, placeholder: "06.03.1972", disabled: @survey.persisted? %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:father_birthdate).first %></div>
+                </div>
+                
+                <div class="form-group col-12">
+                  <%= f.label :time_per_day, 'Сколько вы готовы уделять времени в день на выполнение заданий:', class: "form-label" %>
+                  <%= f.select :time_per_day, options_for_select([["30 минут", "30"], ["1 час", "60"], ["1.5 часа", "90"]], @survey.time_per_day), {include_blank: false}, {class: "form-control", disabled: @survey.persisted?} %>
+                  <div class="invalid-feedback d-block"><%= @survey.errors.full_messages_for(:time_per_day).first %></div>
+                </div>
+              </div>  
+              
+              <div class="actions d-flex justify-content-end mg-t-30">
+                <% if @survey.persisted? %>
+                  <%= link_to t('next'), book_pupil_transformation_course_path(@course), class: 'btn btn-primary' %>
+                <% else %>
+                  <%= submit_tag t('.save_survey'), class: 'btn btn-primary' %>
+                <% end %>  
+              </div>
+            </div>
+          </div>  
+        <% end %>
+      
+      </div>      
+    </div>    
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'transformation_course_book' %>
+<% end %>
+
+<%= render 'page_title', course: @course %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="tx-14 mg-b-25">
+      <div id="courseSteps" class="wizard-tab wizard clearfix">
+        <%= render 'course_menu', course: @course, license: @license %>
+        
+        <div class="row">
+          <div 
+            class="col-12" 
+            id="transformationBook" 
+            data-book="<%= ApplicationController.render(partial: 'api/v1/transformation_course_books/book', locals: {book: @book}) %>">
+          </div>
+        </div>
+        
+        <div class="actions d-flex justify-content-between">
+          <%= link_to t('.download'), @book.url, class: 'btn btn-primary' %>
+          <%= link_to t('.go_to_tasks'), tasks_pupil_transformation_course_path(@course), class: 'btn btn-primary' %>
+        </div>
+      </div>      
+    </div>    
+  </div>
+</div>

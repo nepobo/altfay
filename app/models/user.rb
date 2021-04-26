@@ -268,7 +268,8 @@ class User < ApplicationRecord
   end
   
   def accessible_meetings
-    Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
+    Meeting.not_default
+           .where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
   end
   
   def contacts

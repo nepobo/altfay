@@ -19,7 +19,11 @@ en:
       show:
         unable_find_course: Unable find the course
       lecture:
-        unable_find_course: Unable find the course        
+        unable_find_course: Unable find the course
+    transformation_courses:
+      submit_survey:
+        success: Thank you! Your answers have been successfully saved.
+        error: Unable to save answers.          
   recordings:
     update:
       updated: Recording is successfully updated
@@ -49,5 +53,5 @@ en:
       prove_you_are_human: Please prove you are human
   meetings:
     show:
-      invalid_link: Invalid meeting link                             
+      invalid_link: Invalid meeting link                                
   
