@@ -1,10 +1,10 @@
 export default class Question {
   static TYPES = Object.freeze({
-    SINGLE: "Options: Pick One",
-    MULTIPLE: "Options: Pick Any Number",
-    TEXT: "Short Answer"
+    TEXT: 0,
+    SINGLE: 1,
+    MULTIPLE: 2,
   })
-
+  
   static DEFAULTS = Object.freeze({
     text: "New Question",
     type: Question.TYPES.SINGLE,
@@ -31,7 +31,7 @@ export default class Question {
     if (this.type === Question.TYPES.MULTIPLE) return "checkbox"
     throw new Error("This question does not have an input type.")
   }
-
+  
   merge(patch) {
     return new Question({ ...this, ...patch })
   }

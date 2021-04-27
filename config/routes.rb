@@ -499,7 +499,13 @@ Rails.application.routes.draw do
          end
        end
        
-       resources :surveys, only: [:show, :update, :destroy]
+       resources :surveys, only: [:show, :update, :destroy] do
+         scope module: 'surveys' do   
+           resources :questions do
+             put :sort, on: :collection
+           end
+         end    
+       end 
      end
   end
         

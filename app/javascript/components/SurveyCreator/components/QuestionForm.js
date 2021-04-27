@@ -14,6 +14,21 @@ export default function QuestionForm({ question, setQuestion }) {
   function setOptions(options) {
     setQuestion(question.merge({ options }))
   }
+  
+  function inputNameByCode(code) {
+    let inputName
+    switch (code) {
+      case Question.TYPES.TEXT:
+        inputName = "Short Answer"
+        break;
+      case Question.TYPES.SINGLE:
+        inputName = "Options: Pick One"
+        break;  
+      default:
+        inputName = "Options: Pick Many"
+    }
+    return inputName
+  }
 
   const listController = new ListController(question.options, setOptions)
 
@@ -35,7 +50,7 @@ export default function QuestionForm({ question, setQuestion }) {
           >
             {Object.values(Question.TYPES).map(type => (
               <option key={type} value={type}>
-                {type}
+                { inputNameByCode(type) }
               </option>
             ))}
           </select>

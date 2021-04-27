@@ -1,0 +1,1 @@
+json.extract! question, :id, :name, :qtype, :options, :required

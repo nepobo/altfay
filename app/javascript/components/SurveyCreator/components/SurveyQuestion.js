@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import QuestionForm from './QuestionForm'
+import { client } from '../../Client'
 
 export default function SurveyQuestion({
+  survey,
   question,
   setQuestion,
   removeQuestion,
@@ -12,6 +14,22 @@ export default function SurveyQuestion({
 
   function toggleEditing() {
     setEditing(!editing)
+  }
+  
+  function saveQuestion() {
+    console.log(question)
+    const data = { name: question.text,
+                   qtype: question.type,
+                   required: true,
+                   options: question.options }
+    client.createSurveyQuestion(survey.id, data)
+    .then(response => {
+      if (response.id) {
+        setEditing(false)
+      } else {
+        alert('error')  
+      }
+    })
   }
 
   return (
@@ -45,23 +63,23 @@ export default function SurveyQuestion({
         
         <div className="row">
           <div className="col-12 mg-t-15">
-            <button onClick={toggleEditing} className="btn btn-white btn-xs mg-r-5">
-              {editing ? (
-                <>
-                  <i className="fas fa-save icon" />
-                  Save Question
-                </>
-              ) : (
-                <>
-                  <i className="fas fa-pen icon" />
-                  Edit Question
-                </>
-              )}
-            </button>
-            <button onClick={removeQuestion} className="btn btn-white btn-xs">
-              <i className="fas fa-trash-alt icon" />
-              Delete Question
-            </button>
+            {editing ? (
+              <button onClick={e => saveQuestion()} className="btn btn-white btn-xs mg-r-5">
+                <i className="fas fa-save icon" />
+                Save Question
+              </button>
+            ) : (
+              <button onClick={e => setEditing(true)} className="btn btn-white btn-xs mg-r-5">
+                <i className="fas fa-pen icon" />
+                Edit Question
+              </button>
+            )}
+            { !editing &&
+              <button onClick={removeQuestion} className="btn btn-white btn-xs">
+                <i className="fas fa-trash-alt icon" />
+                Delete Question
+              </button>
+            } 
           </div>
         </div>
         

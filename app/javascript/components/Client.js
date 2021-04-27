@@ -281,6 +281,14 @@ class Client {
         return {}
       })  
   }
+  
+  createSurveyQuestion(surveyId, data) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/questions.json', {}, 'POST', { question: data })
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
     
   callApi(url, headers = {}, method = 'get', body = null) {
     return axios({

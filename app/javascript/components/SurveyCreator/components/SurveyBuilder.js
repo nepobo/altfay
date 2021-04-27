@@ -27,6 +27,7 @@ export default function SurveyBuilder({ survey, updateSurveyName }) {
           {questions.map((question, i) => (
             <SurveyQuestion
               key={question.id}
+              survey={survey}
               question={question}
               setQuestion={question => listController.set(i, question)}
               removeQuestion={() => listController.remove(i)}
