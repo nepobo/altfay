@@ -1,0 +1,14 @@
+<% content_for :javascripts do %>
+  <%= javascript_packs_with_chunks_tag 'survey_creator' %>
+<% end %>
+
+<% content_for :stylesheets do %>
+  <%= stylesheet_packs_with_chunks_tag 'survey_creator' %>
+<% end %>
+
+<div 
+  id="surveyCreator" 
+  class="mg-lg-t-50 mg-t-0"
+  data-survey="<%= ApplicationController.render(partial: 'api/v1/surveys/survey', locals: {survey: @survey}) %>"
+>
+</div>

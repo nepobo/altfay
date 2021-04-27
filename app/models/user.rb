@@ -103,6 +103,9 @@ class User < ApplicationRecord
                              dependent: :destroy
   has_many :licensed_courses, through: :course_licenses,
                               source: :course
+                              
+  has_many :surveys, class_name: 'Survey::Entity',
+                     dependent: :destroy                     
                      
   has_many :orders, class_name: 'Shop::Order',
                     foreign_key: :user_id,

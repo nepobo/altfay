@@ -8,7 +8,7 @@ export default function SurveyQuestion({
   moveQuestionUp,
   moveQuestionDown
 }) {
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(true)
 
   function toggleEditing() {
     setEditing(!editing)
@@ -65,6 +65,7 @@ export default function SurveyQuestion({
           </div>
         </div>
         
+        { /*
         <div className="row">
           <div className="col-12 mg-t-15">
             Move Question:{" "}
@@ -78,6 +79,7 @@ export default function SurveyQuestion({
             </button>
           </div>
         </div>
+        */ }
       </div>
     </div>
   )

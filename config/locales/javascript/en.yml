@@ -156,3 +156,9 @@ en:
     transformation_course:
       book_is_generating: Please wait, we generating the book.
       unable_to_generate_the_book: Unable to generate the book.
+    survey:
+      surveys: Surveys
+      delete_confirm: Are you sure you want to delete this survey?
+      delete: Delete
+      editor: Editor
+      report: Survey Report

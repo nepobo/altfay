@@ -283,6 +283,9 @@ Rails.application.routes.draw do
           as: :course_lection
           
       resources :surveys
+      get '/surveys/:id/report', 
+          to: 'surveys#show', 
+          as: :survey_report  
     end      
     
     scope module: 'users' do
@@ -494,7 +497,9 @@ Rails.application.routes.draw do
            end
            resources :licenses, only: :index
          end
-       end 
+       end
+       
+       resources :surveys, only: [:show, :update, :destroy]
      end
   end
         
