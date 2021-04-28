@@ -42,6 +42,18 @@ export default function SurveyQuestion({
       })  
     }
   }
+  
+  function handleQuestionRemove() {
+    if (!question.persisted) {
+      removeQuestion()
+      return
+    }
+    
+    client.deleteSurveyQuestion(survey.id, question.id)
+    .then(response => {
+      removeQuestion()
+    })
+  }
 
   return (
     <div className="card mg-b-15">
@@ -86,7 +98,7 @@ export default function SurveyQuestion({
               </button>
             )}
             { !editing &&
-              <button onClick={removeQuestion} className="btn btn-white btn-xs">
+              <button onClick={e => handleQuestionRemove()} className="btn btn-white btn-xs">
                 <i className="fas fa-trash-alt icon" />
                 Delete Question
               </button>

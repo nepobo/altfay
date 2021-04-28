@@ -15,6 +15,7 @@ export default class ListController {
   }
 
   remove(index) {
+    console.log('removing')
     this.callback(helpers.remove(this.array, index))
   }
 
