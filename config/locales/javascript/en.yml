@@ -175,3 +175,6 @@ en:
       enter_option: Enter option
       enter_options: You need to enter options for this type of question
       unable_to_delete: Unable to delete the survey
+      move_question: Move question
+      up: Up
+      down: Down

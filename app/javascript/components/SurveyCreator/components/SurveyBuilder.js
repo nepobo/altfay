@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import SurveyQuestion from './SurveyQuestion'
 import Question from '../models/Question'
 import ListController from '../controllers/ListController'
+import { client } from '../../Client'
 
 import '../styles.css'
 
@@ -17,7 +18,26 @@ export default function SurveyBuilder({ survey }) {
     })
   })
   const [questions, setQuestions] = useState(surveyQuestions)
+  const [sorted, setSorted] = useState(false)
   const listController = new ListController(questions, setQuestions)
+  
+  function handleQuestionsSort(direction, i) {
+    if (direction === 'up') {
+      listController.moveUp(i)
+    } else {
+      listController.moveDown(i)
+    }
+    setSorted(true)
+  }
+  
+  useEffect(() => {
+    if (sorted) {
+      console.log('questions got sorted')
+      const questionIds = questions.map(question => question.id)
+      client.sortSurveyQuestions(survey.id, questionIds)
+      setSorted(false)  
+    }
+  })
   
   return (
     <div className="small-container">
@@ -31,8 +51,8 @@ export default function SurveyBuilder({ survey }) {
               question={question}
               setQuestion={question => listController.set(i, question)}
               removeQuestion={() => listController.remove(i)}
-              moveQuestionUp={() => listController.moveUp(i)}
-              moveQuestionDown={() => listController.moveDown(i)}
+              moveQuestionUp={() => handleQuestionsSort('up', i)}
+              moveQuestionDown={() => handleQuestionsSort('down', i)}
             />
           ))}
           <button onClick={() => listController.add(new Question())} className="btn btn-white btn-xs mg-t-15">

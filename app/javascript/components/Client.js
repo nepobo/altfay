@@ -313,6 +313,14 @@ class Client {
         return {}
       });    
   }
+  
+  sortSurveyQuestions(surveyId, questionIds) {
+    return client.callApi('/api/v1/surveys/' + surveyId + '/questions/sort.json', {}, 'PUT', { questions: questionIds })
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
     
   callApi(url, headers = {}, method = 'get', body = null) {
     return axios({

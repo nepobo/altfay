@@ -106,7 +106,7 @@ export default function SurveyQuestion({
         )}
         
         <div className="row">
-          <div className="col-12 mg-t-15">
+          <div className="col-12 mg-t-20">
             {editing ? (
               <button onClick={e => saveQuestion()} disabled={submitting} className="btn btn-white btn-xs mg-r-5">
                 <i className="fas fa-save icon" />
@@ -132,21 +132,19 @@ export default function SurveyQuestion({
           </div>
         </div>
         
-        { /*
         <div className="row">
           <div className="col-12 mg-t-15">
-            Move Question:{" "}
+            { window.t('survey.move_question') }:{" "}
             <button onClick={moveQuestionUp} className="btn btn-white mg-r-5 mg-l-5 btn-xs">
               <i className="fas fa-angle-up icon" />
-              Up
+              { window.t('survey.up') }
             </button>
             <button onClick={moveQuestionDown} className="btn btn-white btn-xs">
               <i className="fas fa-angle-down icon" />
-              Down
+              { window.t('survey.down') }
             </button>
           </div>
         </div>
-        */ }
       </div>
     </div>
   )
