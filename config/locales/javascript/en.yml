@@ -162,3 +162,16 @@ en:
       delete: Delete
       editor: Editor
       report: Survey Report
+      add_question: Add question
+      no_questions_yet: There are no questions in this survey yet
+      question_text: Question Text
+      question_type: Question Type
+      add_option: Add option
+      options: Options
+      new_question_text: New question
+      short_answer: Short Answer
+      options_pick_one: 'Options: Pick One'
+      options_pick_many: 'Options: Pick Many'
+      enter_option: Enter option
+      enter_options: You need to enter options for this type of question
+      unable_to_delete: Unable to delete the survey

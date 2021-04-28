@@ -282,6 +282,14 @@ class Client {
       })  
   }
   
+  deleteSurvey(surveyId) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '.json', {}, 'DELETE')
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
+  
   createSurveyQuestion(surveyId, data) {
     return this.callApi('/api/v1/surveys/' + surveyId + '/questions.json', {}, 'POST', { question: data })
       .catch((error) => {

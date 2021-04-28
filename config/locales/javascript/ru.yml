@@ -163,3 +163,16 @@ ru:
       delete: Удалить
       editor: Редактор
       report: Результаты опроса
+      add_question: Добавить вопрос
+      no_questions_yet: Вопросы еще не были добавлены
+      question_text: Текст вопроса
+      question_type: Тип вопроса
+      add_option: Добавить вариант
+      options: Варианты
+      new_question_text: Новый вопрос
+      short_answer: Короткий ответ
+      options_pick_one: Выбор одного варианта
+      options_pick_many: Выбор нескольких вариантов
+      enter_option: Введите вариант
+      enter_options: Пожалуйста, добавьте варианты для данного типа вопроса
+      unable_to_delete: Невозможно удалить опрос

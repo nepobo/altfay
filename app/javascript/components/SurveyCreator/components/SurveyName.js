@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useInputValue } from '../hooks'
 import { client } from '../../Client'
+import { toastrNotification } from '../../../helpers/Toastr'
 
 export default function SurveyName({ survey, updateSurveyName }) {
   const [name, setName] = useInputValue(survey.name)
@@ -12,8 +13,9 @@ export default function SurveyName({ survey, updateSurveyName }) {
       if (response.id) {
         updateSurveyName(name)
         setEditing(false)
+        toastrNotification({ type: 'success', title: window.t('updated') })
       } else {
-        alert('error')
+        toastrNotification({ type: 'error', title:  window.t('not_updated') })
       }
     })
   }
@@ -33,12 +35,12 @@ export default function SurveyName({ survey, updateSurveyName }) {
             {editing ? (
               <button onClick={e => saveName()} className="btn btn-white btn-xs mg-l-10">
                 <i className="fas fa-save icon" />
-                Save Title
+                { window.t('save') }
               </button>
             ) : (
               <button onClick={e => setEditing(true)} className="btn btn-white btn-xs mg-l-10">
                 <i className="fas fa-pen icon" />
-                Edit Title
+                { window.t('edit') }
               </button>
             )}
           </div>

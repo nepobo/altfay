@@ -16,14 +16,14 @@ const showDeleteSurveyConfirmation = (event, survey, locale) => {
     cancelButtonText: window.t('_no')
   }).then((result) => {
     if (result.value) {
-      //client.deleteCourse(course.id)
-      //.then((result) => {
-      //  if ( result.success ) {
-      //    window.location = Routes.tutor_courses_path(locale)
-      //  } else {
-      //    toastrNotification({ type: 'error', title:  window.t('course.unable_to_delete') })
-      //  }
-      //})
+      client.deleteSurvey(survey.id)
+      .then((result) => {
+        if ( result.success ) {
+          window.location = Routes.tutor_surveys_path(locale)
+        } else {
+          toastrNotification({ type: 'error', title:  window.t('survey.unable_to_delete') })
+        }
+      })
     }
   })
 }

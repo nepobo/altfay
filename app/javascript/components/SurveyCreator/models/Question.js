@@ -6,7 +6,7 @@ export default class Question {
   })
   
   static DEFAULTS = Object.freeze({
-    text: "New Question",
+    text: window.t('survey.new_question_text'),
     type: Question.TYPES.TEXT,
     options: [],
     persisted: false

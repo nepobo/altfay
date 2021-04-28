@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import QuestionForm from './QuestionForm'
 import { client } from '../../Client'
+import { toastrNotification } from '../../../helpers/Toastr'
 
 export default function SurveyQuestion({
   survey,
@@ -10,8 +11,10 @@ export default function SurveyQuestion({
   moveQuestionUp,
   moveQuestionDown
 }) {
+  const [prevQuestion, setPrevQuestion] = useState(question)
   const [editing, setEditing] = useState(!question.persisted)
-  
+  const [submitting, setSubmitting] = useState(false)
+    
   function toggleEditing() {
     setEditing(!editing)
   }
@@ -21,6 +24,13 @@ export default function SurveyQuestion({
                    qtype: question.type,
                    required: true,
                    options: question.options }
+                   
+    if (question.hasOptions && question.options.length === 0) {
+      toastrNotification({ type: 'warning', title:  window.t('survey.enter_options') })
+      return
+    }               
+    
+    setSubmitting(true)               
     
     if (question.persisted) {
       client.updateSurveyQuestion(survey.id, question.id, data)
@@ -28,8 +38,9 @@ export default function SurveyQuestion({
         if (response.id) {
           setEditing(false)
         } else {
-          alert('error')  
+          toastrNotification({ type: 'error', title:  window.t('not_updated') })  
         }
+        setSubmitting(false)
       }) 
     } else {
       client.createSurveyQuestion(survey.id, data)
@@ -37,10 +48,20 @@ export default function SurveyQuestion({
         if (response.id) {
           setEditing(false)
         } else {
-          alert('error')  
+          toastrNotification({ type: 'error', title:  window.t('not_updated') })  
         }
+        setSubmitting(false) 
       })  
     }
+  }
+  
+  function handleCancelChanges() {
+    setQuestion(question.merge({ text: prevQuestion.text,
+                                 type: prevQuestion.type,
+                                 options: prevQuestion.options
+                               })
+               )
+    setEditing(false)              
   }
   
   function handleQuestionRemove() {
@@ -87,22 +108,27 @@ export default function SurveyQuestion({
         <div className="row">
           <div className="col-12 mg-t-15">
             {editing ? (
-              <button onClick={e => saveQuestion()} className="btn btn-white btn-xs mg-r-5">
+              <button onClick={e => saveQuestion()} disabled={submitting} className="btn btn-white btn-xs mg-r-5">
                 <i className="fas fa-save icon" />
-                Save Question
+                { window.t('save') }
               </button>
             ) : (
               <button onClick={e => setEditing(true)} className="btn btn-white btn-xs mg-r-5">
                 <i className="fas fa-pen icon" />
-                Edit Question
+                { window.t('edit') }
               </button>
             )}
-            { !editing &&
-              <button onClick={e => handleQuestionRemove()} className="btn btn-white btn-xs">
-                <i className="fas fa-trash-alt icon" />
-                Delete Question
+            {editing ? (
+              <button onClick={e => handleCancelChanges()} disabled={submitting} className="btn btn-white btn-xs">
+                <i className="fas fa-undo icon" />
+                { window.t('cancel') }
               </button>
-            } 
+            ) : (
+              <button onClick={e => handleQuestionRemove()} disabled={submitting} className="btn btn-white btn-xs">
+                <i className="fas fa-trash-alt icon" />
+                { window.t('delete') }
+              </button>
+            )}
           </div>
         </div>
         

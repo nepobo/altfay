@@ -19,13 +19,13 @@ export default function QuestionForm({ question, setQuestion }) {
     let inputName
     switch (code) {
       case Question.TYPES.TEXT:
-        inputName = "Short Answer"
+        inputName = window.t('survey.short_answer')
         break;
       case Question.TYPES.SINGLE:
-        inputName = "Options: Pick One"
+        inputName = window.t('survey.options_pick_one')
         break;  
       default:
-        inputName = "Options: Pick Many"
+        inputName = window.t('survey.options_pick_many')
     }
     return inputName
   }
@@ -36,12 +36,12 @@ export default function QuestionForm({ question, setQuestion }) {
     <div>
       <div className="row">
         <div className="col-12">
-          <label>Question Text:</label>
+          <label>{ window.t('survey.question_text') }:</label>
           <input type="text" className="form-control" value={question.text} onChange={handleChangeText} />
         </div>
 
         <div className="col-12 mg-t-10">
-          <label htmlFor="question-type">Question Type:</label>
+          <label htmlFor="question-type">{ window.t('survey.question_type') }:</label>
           <select
             id="question-type"
             value={question.type}
@@ -61,13 +61,13 @@ export default function QuestionForm({ question, setQuestion }) {
         <div className="col-12 mg-t-10">
           {question.hasOptions && (
             <fieldset>
-              <legend>Options</legend>
+              <div className="mg-b-10">{ window.t('survey.options') }:</div>
 
               {question.options.map((option, i) => (
                 <div className="d-flex mg-b-10" key={i}>
                   <input
                     type="text"
-                    placeholder="Enter option"
+                    placeholder={window.t('survey.enter_option')}
                     name={option}
                     value={option}
                     className="form-control mg-r-5"
@@ -89,7 +89,7 @@ export default function QuestionForm({ question, setQuestion }) {
               <p>
                 <button onClick={() => listController.add("")} className="btn btn-white btn-xs">
                   <i className="fas fa-plus icon" />
-                  Add Option
+                  { window.t('survey.add_option') }
                 </button>
               </p>
             </fieldset>

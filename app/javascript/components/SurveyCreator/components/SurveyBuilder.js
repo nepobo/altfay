@@ -37,16 +37,16 @@ export default function SurveyBuilder({ survey }) {
           ))}
           <button onClick={() => listController.add(new Question())} className="btn btn-white btn-xs mg-t-15">
             <i className="fas fa-plus icon" />
-            Add Question
+            { window.t('survey.add_question') }
           </button>
         </div> :
         <div className="text-center">
           <div>
-            There are no question in this survey
+            { window.t('survey.no_questions_yet') }
           </div>
           <button onClick={() => listController.add(new Question())} className="btn btn-white btn-xs mg-t-15">
             <i className="fas fa-plus icon" />
-            Add Question
+            { window.t('survey.add_question') }
           </button>
         </div>
       }  
