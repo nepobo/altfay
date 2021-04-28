@@ -898,7 +898,7 @@ ActiveRecord::Schema.define(version: 20210426122529) do
     t.integer "survey_id", null: false
     t.string "name"
     t.integer "qtype", default: 0, null: false
-    t.string "options"
+    t.string "options", array: true
     t.boolean "required"
     t.integer "position", default: 0
     t.index ["survey_id"], name: "index_survey_questions_on_survey_id"

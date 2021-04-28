@@ -54,7 +54,9 @@ en:
         video_uid: Link
         role_ids: Roles
       course_entity:
-        title: Title       
+        title: Title
+      survey_entity:
+        name: Name         
     label:
       document:
         title: Title
@@ -119,7 +121,9 @@ en:
         video_uid: Link
         role_ids: Roles
       course_entity:
-        title: Title      
+        title: Title
+      survey_entity:
+        name: Name         
   activemodel:
     attributes:
       registration:
@@ -203,7 +207,9 @@ en:
         role_ids: Roles
       course_entity:
         title: Title
-        course_category_id: Category  
+        course_category_id: Category
+      survey_entity:
+        name: Name    
   date:
     abbr_day_names:
     - Sun

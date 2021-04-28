@@ -12,21 +12,21 @@ export default function SurveyCreator(props) {
   function updateSurveyName(newName) {
     setSurvey({ ...survey, name: newName })
   }
-        
+
   return (
     <>
-      <SurveyCreatorHeader survey={survey} locale={locale} pathname={pathname} />
+      <SurveyCreatorHeader 
+        survey={survey} 
+        locale={locale} 
+        pathname={pathname}  
+        updateSurveyName={updateSurveyName}
+      />
       
       <Switch>
         <Route 
           exact 
           path="/:locale/tutor/surveys/:surveyId" 
-          render={(props) => <SurveyBuilder 
-                                {...props} 
-                                survey={survey} 
-                                updateSurveyName={updateSurveyName} 
-                              />
-                  }
+          render={(props) => <SurveyBuilder {...props} survey={survey} />}
         />
         <Route 
           exact 

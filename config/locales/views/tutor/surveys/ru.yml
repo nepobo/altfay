@@ -1,0 +1,8 @@
+ru:
+  tutor:
+    surveys:
+      index:
+        surveys: Опросы
+        new_survey: Новый опрос
+      new:
+        new_survey: Новый опрос  

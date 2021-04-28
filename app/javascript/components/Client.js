@@ -289,6 +289,14 @@ class Client {
         return {}
       });    
   }
+  
+  updateSurveyQuestion(surveyId, questionId, data) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/questions/' + questionId + '.json', {}, 'PUT', { question: data })
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
     
   callApi(url, headers = {}, method = 'get', body = null) {
     return axios({

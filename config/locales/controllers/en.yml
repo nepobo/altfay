@@ -14,6 +14,10 @@ en:
       create:
         success: Course has been successfully created
         error: Unable to create a course
+    surveys:
+      create:
+        success: Survey has been successfully created
+        error: Unable to create survey    
   pupil:
     courses:
       show:

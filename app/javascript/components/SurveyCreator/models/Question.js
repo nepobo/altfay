@@ -1,21 +1,23 @@
 export default class Question {
   static TYPES = Object.freeze({
-    TEXT: 0,
-    SINGLE: 1,
-    MULTIPLE: 2,
+    TEXT: 'short_answer',
+    SINGLE: 'options_pick_one',
+    MULTIPLE: 'options_pick_many',
   })
   
   static DEFAULTS = Object.freeze({
     text: "New Question",
-    type: Question.TYPES.SINGLE,
-    options: []
+    type: Question.TYPES.TEXT,
+    options: [],
+    persisted: false
   })
 
   constructor(params = {}) {
-    const { text, type, options, id } = { ...Question.DEFAULTS, ...params }
+    const { text, type, options, id, persisted } = { ...Question.DEFAULTS, ...params }
     this.text = text
     this.type = type
     this.options = options
+    this.persisted = persisted
     this.id = id || Math.random()
   }
 

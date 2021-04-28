@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import Swal from 'sweetalert2'
+import SurveyName from './SurveyName'
 import { client } from '../../Client'
 import { toastrNotification } from '../../../helpers/Toastr'
 
@@ -28,7 +29,7 @@ const showDeleteSurveyConfirmation = (event, survey, locale) => {
 }
   
 const SurveyCreatorHeader = (props) => {
-  const { survey, locale, pathname } = props
+  const { survey, locale, pathname, updateSurveyName } = props
     
   return (
     <div>
@@ -41,7 +42,7 @@ const SurveyCreatorHeader = (props) => {
             </ol>
           </nav>
           <div className="d-flex">
-            <h4>{ survey.name }</h4>
+            <SurveyName survey={survey} updateSurveyName={updateSurveyName} />
           </div>
         </div>
         <div className="d-flex mg-t-10 mg-md-t-0">

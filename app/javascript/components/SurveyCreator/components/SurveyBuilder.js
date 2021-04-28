@@ -1,27 +1,27 @@
 import React, { useState } from 'react'
-import SurveyName from './SurveyName'
 import SurveyQuestion from './SurveyQuestion'
 import Question from '../models/Question'
 import ListController from '../controllers/ListController'
 
 import '../styles.css'
 
-export default function SurveyBuilder({ survey, updateSurveyName }) {
-  const [questions, setQuestions] = useState([])
-  
-  //new Question({
-  //  text: "What's your favorite color?",
-  //  options: ["Blue", "Orange", "White", "Purple"]
-  //})
-
+export default function SurveyBuilder({ survey }) {
+  const surveyQuestions = survey.questions.map(question => {
+    return new Question({
+      id: question.id,
+      text: question.name,
+      type: question.qtype,
+      options: question.options,
+      required: question.required,
+      persisted: true
+    })
+  })
+  const [questions, setQuestions] = useState(surveyQuestions)
   const listController = new ListController(questions, setQuestions)
   
-  //console.log(listController)
-
   return (
     <div className="small-container">
-      <SurveyName survey={survey} updateSurveyName={updateSurveyName} />
-
+      
       { questions.length > 0 ? 
         <div>
           {questions.map((question, i) => (
@@ -40,7 +40,7 @@ export default function SurveyBuilder({ survey, updateSurveyName }) {
             Add Question
           </button>
         </div> :
-        <div>
+        <div className="text-center">
           <div>
             There are no question in this survey
           </div>

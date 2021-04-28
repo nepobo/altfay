@@ -14,6 +14,10 @@ ru:
       create:
         success: Курс успешно создан 
         error: Произошли ошибки при создании курса
+    surveys:
+      create:
+        success: Опрос выл успешно создан 
+        error: Произошли ошибки при создании опроса    
   pupil:
     courses:
       show:

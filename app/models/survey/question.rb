@@ -14,12 +14,21 @@ module Survey
     has_many :answers, class_name: 'Survey::Answer', 
                        foreign_key: :question_id,
                        dependent: :destroy
+                       
+    before_create :set_position                   
     
     validates :name, presence: true
     
     scope :with_name, 
      -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }
     
-    scope :ordered, -> { order(:name) }
+    scope :ordered, -> { order(:position, :name) }
+    
+    private 
+    
+    def set_position
+      p = survey.questions.ordered.last&.position || 0
+      self.position = p + 1 
+    end
   end  
 end    

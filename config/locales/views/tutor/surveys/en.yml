@@ -1,0 +1,8 @@
+en:
+  tutor:
+    surveys:
+      index:
+        surveys: Surveys
+        new_survey: New survey
+      new:
+        new_survey: New survey

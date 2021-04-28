@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Question from '../models/Question'
 import ListController from '../controllers/ListController'
 
-export default function QuestionForm({ question, setQuestion }) {
+export default function QuestionForm({ question, setQuestion }) {  
   function handleChangeText(e) {
     setQuestion(question.merge({ text: e.target.value }))
   }

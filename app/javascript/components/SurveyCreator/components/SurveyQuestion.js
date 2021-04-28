@@ -10,30 +10,41 @@ export default function SurveyQuestion({
   moveQuestionUp,
   moveQuestionDown
 }) {
-  const [editing, setEditing] = useState(true)
-
+  const [editing, setEditing] = useState(!question.persisted)
+  
   function toggleEditing() {
     setEditing(!editing)
   }
   
   function saveQuestion() {
-    console.log(question)
     const data = { name: question.text,
                    qtype: question.type,
                    required: true,
                    options: question.options }
-    client.createSurveyQuestion(survey.id, data)
-    .then(response => {
-      if (response.id) {
-        setEditing(false)
-      } else {
-        alert('error')  
-      }
-    })
+    
+    if (question.persisted) {
+      client.updateSurveyQuestion(survey.id, question.id, data)
+      .then(response => {
+        if (response.id) {
+          setEditing(false)
+        } else {
+          alert('error')  
+        }
+      }) 
+    } else {
+      client.createSurveyQuestion(survey.id, data)
+      .then(response => {
+        if (response.id) {
+          setEditing(false)
+        } else {
+          alert('error')  
+        }
+      })  
+    }
   }
 
   return (
-    <div className="card">
+    <div className="card mg-b-15">
       <div className="card-body">
         {editing ? (
           <QuestionForm question={question} setQuestion={setQuestion} />

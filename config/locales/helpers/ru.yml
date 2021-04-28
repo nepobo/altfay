@@ -56,7 +56,9 @@ ru:
         video_uid: Ссылка на видео
         role_ids: Роли
       course_entity:
-        title: Название курса   
+        title: Название курса
+      survey_entity:
+        name: Название    
     label:
       document:
         title: Название
@@ -116,7 +118,9 @@ ru:
         role_ids: Роли
       course_entity:
         title: Название курса
-        course_category_id: Категория              
+        course_category_id: Категория
+      survey_entity:
+        name: Название опроса               
   activemodel:
     attributes:
       registration:
@@ -194,7 +198,9 @@ ru:
         role_ids: Роли
       course_entity:
         title: Название курса
-        course_category_id: Категория 
+        course_category_id: Категория
+      survey_entity:
+        name: Название  
   date:
     abbr_day_names:
     - Вс

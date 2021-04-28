@@ -48,7 +48,7 @@ class Api::V1::Surveys::QuestionsController < DashboardApiController
   end  
   
   def question_params
-    params.require(:question).permit(:name, :qtype, :options, :required)
+    params.require(:question).permit(:name, :qtype, :required, options: [])
   end
   
 end 

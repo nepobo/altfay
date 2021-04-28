@@ -1,0 +1,34 @@
+<% if surveys.any? %>
+  <div class="row">
+    <% surveys.each do |survey| %>
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card card-event mg-b-20">
+          <%= image_tag 'survey.png', class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
+          <div class="card-body tx-13">
+            <h5 class="text-truncate">
+              <%= link_to survey.name, tutor_survey_path(survey.id) %>
+            </h5>
+          </div>
+          <div class="card-footer tx-13">
+            <%= link_to t('change'), tutor_survey_path(survey.id), class: 'btn btn-xs btn-white' %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="row">
+    <div class="col-12 text-center">
+      <div class="card">
+        <div class="card-body">
+          <% if @search.blank? %>
+            <div class="tx-16 mg-b-20"><%= t '.no_surveys' %></div>
+            <%= link_to t('.add_first'), new_tutor_survey_path, class: 'btn btn-sm btn-primary', data: { modal: true } %>
+          <% else %>
+            <div class="tx-16 mg-b-20"><%= t '.no_surveys_with_title', title: @search %></div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
