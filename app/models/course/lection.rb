@@ -38,8 +38,15 @@ module Course
     end
     
     def video?
-      content && content.video? 
+      content && 
+      content.class.name == 'User::File' &&
+      content.video? 
     end
+    
+    def survey?
+      content && 
+      content.class.name == 'Survey::Entity'
+    end  
     
     def document_or_video?
       content && content.class.name == 'User::File'

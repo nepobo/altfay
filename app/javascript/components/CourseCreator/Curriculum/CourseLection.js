@@ -5,11 +5,12 @@ import { client } from '../../Client'
 import CourseLectionForm from './CourseLectionForm'
 import GroupFilesTree from '../../GroupFilesTree'
 import LectionLinkForm  from './LectionLinkForm'
+import SurveysModalList from './SurveysModalList'
 import { sortableHandle } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
   <span className="mg-r-10">
-    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3" y2="6"></line><line x1="3" y1="12" x2="3" y2="12"></line><line x1="3" y1="18" x2="3" y2="18"></line></svg>
+    <i className="fas fa-grip-vertical"></i>
   </span>
 ))
 
@@ -73,27 +74,41 @@ class CourseLection extends React.Component {
       }
     })
   }
+  
+  renderLectionIcon = () => {
+    const lection = this.props.lection
+    if (lection.content.is_video) {
+      return (<i className="far fa-play-circle"></i>)
+    } else if (lection.content.is_survey) {
+      return (<i className="far fa-check-square"></i>)
+    } else {
+      return (<i className="far fa-file"></i>)
+    }
+  }
     
   render() {
-    const { lection, courseId, sectionId } = this.props,
+    const { lection, courseId, sectionId, surveys } = this.props,
           { open } = this.state,
           lectionHasContent = lection.content.id !== null
         
-    const addVideoBtn = (
-      <button className="btn btn-xs mg-r-5 btn-white" onClick={() => this.refs.filesSelector.handleOpen()} >
-        { lectionHasContent
-          ? 
-          <span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
-            &#160;{ window.t('course.change_lection_content') }
-          </span>
-          : 
-          <span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            &#160;{ window.t('course.add_lection_content') }
-          </span>
-        }
-      </button>
+    const addContentBtn = (
+      <Dropdown>
+        <Dropdown.Toggle variant="white" size="xs" id="dropdown-basic">
+          { lectionHasContent ? window.t('course.change_lection_content') : window.t('course.add_lection_content') }
+        </Dropdown.Toggle>
+
+        <Dropdown.Menu>
+          <Dropdown.Item as="button" onClick={() => this.refs.filesSelector.handleOpen()}>{ window.t('course.select_file') }</Dropdown.Item>
+          <SurveysModalList 
+            handleSurveySelect={this.handleSurveySelect} 
+            lection={lection} 
+            courseId={courseId} 
+            sectionId={sectionId} 
+            surveys={surveys}
+            handleSurveyAdding={this.props.onUpdateLection}
+          />
+        </Dropdown.Menu>
+      </Dropdown>
     )
     
     return (
@@ -101,12 +116,6 @@ class CourseLection extends React.Component {
         <Card.Header className="d-flex">
           <div>
             <DragHandle />
-            { lectionHasContent && lection.content.is_video && 
-              <i className="far fa-play-circle"></i>
-            }
-            { lectionHasContent && !lection.content.is_video &&
-              <i className="far fa-file"></i>
-            }
             <h6 className="d-inline mg-l-5 mg-r-10">
               { lection.title }
             </h6>  
@@ -124,8 +133,8 @@ class CourseLection extends React.Component {
             }  
           </div>
           
-          <div className="ml-auto">
-            { !lectionHasContent && lection.editable && addVideoBtn }
+          <div className="ml-auto d-flex">
+            { !lectionHasContent && lection.editable && addContentBtn }
             
             <a href="#" className="ml-3 text-body" onClick={this.handleChevronClick}>
               { open 
@@ -150,16 +159,11 @@ class CourseLection extends React.Component {
           <Card.Body>
             { lectionHasContent &&
               <div className="media">
-                {lection.content.is_video
-                  ?
-                  <img src={lection.content.image_url} className="mr-3" width="50px" height="auto"/>
-                  :
-                  <i className="far fa-file mg-r-10"></i>
-                }
-                <div className="media-body d-md-flex d-block">
+                { this.renderLectionIcon() }
+                <div className="media-body d-md-flex d-block mg-l-10">
                   <h6 className="mt-0">{ lection.content.name }</h6>
                   <div className="ml-auto">
-                    { lection.editable && addVideoBtn }
+                    { lection.editable && addContentBtn }
                   </div>
                 </div>
               </div>

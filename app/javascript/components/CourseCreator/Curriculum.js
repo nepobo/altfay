@@ -10,7 +10,8 @@ import arrayMove from 'array-move'
 
 
 const SortableCourseSection = SortableElement(({section, 
-                                                courseId, 
+                                                courseId,
+                                                surveys, 
                                                 onUpdateSection,
                                                 onDeleteSection,
                                                 onAddLection,
@@ -23,6 +24,7 @@ const SortableCourseSection = SortableElement(({section,
       section={section} 
       key={section.id} 
       courseId={courseId}
+      surveys={surveys}
       onUpdateSection={onUpdateSection}
       onDeleteSection={onDeleteSection}
       onAddLection={onAddLection} 
@@ -34,7 +36,8 @@ const SortableCourseSection = SortableElement(({section,
 })
 
 const SortableSectionsList = SortableContainer(({sections,
-                                                 courseId, 
+                                                 courseId,
+                                                 surveys, 
                                                  onUpdateSection,
                                                  onDeleteSection,
                                                  onAddLection,
@@ -50,6 +53,7 @@ const SortableSectionsList = SortableContainer(({sections,
           key={`item-${section.id}`}
           index={index} 
           courseId={courseId}
+          surveys={surveys}
           onUpdateSection={onUpdateSection}
           onDeleteSection={onDeleteSection}
           onAddLection={onAddLection} 
@@ -66,6 +70,7 @@ class Curriculum extends React.Component {
   
   state = {
     sections: [],
+    surveys: [],
     isLoading: false
   }
   
@@ -77,6 +82,11 @@ class Curriculum extends React.Component {
     client.getCourseSections(courseId).
     then((sections) => {
       this.setState({ sections: sections, isLoading: false })
+    })
+    
+    client.getSurveys().
+    then(surveys => {
+      this.setState({ surveys })
     })
   }
   
@@ -163,10 +173,8 @@ class Curriculum extends React.Component {
   
   render() {
     const { locale, courseId } = this.props.match.params,
-          { isLoading, sections } = this.state,
+          { isLoading, sections, surveys } = this.state,
           course = this.props.course
-    
-    //console.log(this.props)
     
     return (
         <div className="row">
@@ -189,6 +197,7 @@ class Curriculum extends React.Component {
                       <SortableSectionsList 
                         sections={sections}
                         courseId={courseId}
+                        surveys={surveys}
                         onUpdateSection={this.updateSection}
                         onDeleteSection={this.deleteSection}
                         onAddLection={this.addLection} 

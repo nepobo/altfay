@@ -486,6 +486,7 @@ Rails.application.routes.draw do
                  put :add_content
                  put :add_resources
                  put :add_link
+                 put :add_survey
                  delete :remove_resource
                  delete :remove_link
                end 
@@ -499,7 +500,7 @@ Rails.application.routes.draw do
          end
        end
        
-       resources :surveys, only: [:show, :update, :destroy] do
+       resources :surveys, only: [:index, :show, :update, :destroy] do
          scope module: 'surveys' do   
            resources :questions do
              put :sort, on: :collection

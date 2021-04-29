@@ -9,13 +9,14 @@ import { sortableHandle, SortableContainer, SortableElement } from 'react-sortab
 
 const DragHandle = sortableHandle(() => (
   <span className="mg-r-10">
-    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3" y2="6"></line><line x1="3" y1="12" x2="3" y2="12"></line><line x1="3" y1="18" x2="3" y2="18"></line></svg>
+    <i className="fas fa-grip-vertical"></i>
   </span>
 ))
 
 const SortableLection = SortableElement(({lection, 
                                           courseId, 
                                           sectionId,
+                                          surveys,
                                           onUpdateLection,
                                           onDeleteLection
                                         }) => {
@@ -23,6 +24,7 @@ const SortableLection = SortableElement(({lection,
     <CourseLection 
       lection={lection}
       courseId={courseId}
+      surveys={surveys}
       sectionId={sectionId}
       onUpdateLection={onUpdateLection}
       onDeleteLection={onDeleteLection}
@@ -32,7 +34,8 @@ const SortableLection = SortableElement(({lection,
 
 const SortableLectionsList = SortableContainer(({lections,
                                                  lection, 
-                                                 courseId, 
+                                                 courseId,
+                                                 surveys, 
                                                  sectionId,
                                                  onUpdateLection,
                                                  onDeleteLection  
@@ -45,6 +48,7 @@ const SortableLectionsList = SortableContainer(({lections,
           key={`lection-${lection.id}`}
           index={index} 
           courseId={courseId}
+          surveys={surveys}
           sectionId={sectionId}
           onUpdateLection={onUpdateLection}
           onDeleteLection={onDeleteLection}
@@ -94,7 +98,7 @@ class CourseSection extends React.Component {
   }
     
   render() {
-    const { section, courseId } = this.props
+    const { section, courseId, surveys } = this.props
     const { open } = this.state
     
     return (
@@ -153,6 +157,7 @@ class CourseSection extends React.Component {
               lections={section.lections}
               courseId={courseId}
               sectionId={section.id}
+              surveys={surveys}
               onUpdateLection={this.props.onUpdateLection}
               onDeleteLection={this.props.onDeleteLection}
               onSortEnd={({oldIndex, newIndex}) => this.props.onLectionsSortEnd(section, oldIndex, newIndex)}

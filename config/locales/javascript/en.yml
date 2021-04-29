@@ -132,6 +132,9 @@ en:
       course_review: Course review
       about_author: About author
       no_description: This course doesn't have a description
+      select_file: File
+      survey: Survey
+      select_survey: Select survey
       license:
         start_date: Start Date
         expire_date: Expire Date

@@ -1,7 +1,11 @@
 class Api::V1::SurveysController < DashboardApiController
   respond_to :json
 
-  before_action :init_survey
+  before_action :init_survey, except: :index
+  
+  def index
+    @surveys = current_user.surveys.ordered
+  end  
   
   def show
   end

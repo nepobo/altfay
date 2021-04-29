@@ -4,6 +4,7 @@ json.extract! lection, :id, :title, :description, :course_section_id,
 json.content do 
   json.id lection.content&.id
   json.is_video lection.video?
+  json.is_survey lection.survey?
   json.name lection.content&.name
   if lection.document_or_video?
     json.url lection.content&.url

@@ -110,11 +110,11 @@ ru:
       lection_links: Внешние ресурсы
       lection_add_resource: Скачиваемый ресурс
       lection_add_link: Внешний ресурс
-      lection_content_hint: Добавьте содержимое лекции. Это может быть видео, pdf и Microsoft Word документы. Другие файлы и ссылки можно добавить в качестве ресурсов. 
+      lection_content_hint: Добавьте содержимое лекции. Это может быть опрос, видео, изображение, pdf или Microsoft Word документы. Другие файлы и ссылки можно добавить в качестве ресурсов. 
       new_link: Новая ссылка
       link_title: Название
       link_title_description: Описательный заголовок 
-      select_lecture_content: Выберите видео, pdf или doc/docx файл
+      select_lecture_content: Выберите видео, изображение, pdf или Microsoft Office файл
       price: Цена
       price_placeholder: Цена курса
       discount_price: Цена со скидкой
@@ -133,6 +133,9 @@ ru:
       course_review: Обзор курса
       about_author: Об авторе
       no_description: У данного курса нет описания
+      select_file: Файл
+      survey: Опрос
+      select_survey: Выберите опрос
       license:
         start_date: Дата начала
         expire_date: Активен до

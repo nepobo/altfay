@@ -124,6 +124,7 @@ class Notifications extends Component {
                 hasMore={this.state.hasMoreUnreaMessages}
                 loader={<div className="text-center spinner-border text-primary" role="status"><span className="sr-only">Loading...</span></div>}
                 endMessage={<div></div>}
+                height={this.state.unreadMessages.length > 0 ? '300px' : '50px'}
                 scrollableTarget="#unreadMessagesContainer"
               >
                 { unreadMessages.length > 0 && unreadMessages.map(message => (

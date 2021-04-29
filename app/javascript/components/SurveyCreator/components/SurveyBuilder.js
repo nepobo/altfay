@@ -32,7 +32,6 @@ export default function SurveyBuilder({ survey }) {
   
   useEffect(() => {
     if (sorted) {
-      console.log('questions got sorted')
       const questionIds = questions.map(question => question.id)
       client.sortSurveyQuestions(survey.id, questionIds)
       setSorted(false)  
