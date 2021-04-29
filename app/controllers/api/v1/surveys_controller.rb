@@ -8,6 +8,7 @@ class Api::V1::SurveysController < DashboardApiController
   end  
   
   def show
+    render partial: 'survey', locals: { survey: @survey }
   end
   
   def update    

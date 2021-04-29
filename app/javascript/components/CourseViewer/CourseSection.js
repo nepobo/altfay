@@ -8,6 +8,8 @@ const lectionIcon = (lection, currentLection, trackers, finishCourseMessageIsAct
     return (<i className="far fa-check-circle"></i>)
   } else if (lection.content.is_video) {
     return (<i className="fas fa-play-circle"></i>)
+  } else if (lection.content.is_survey) {
+    return (<i className="far fa-check-square"></i>)
   } else if (lection.content.file_type == 'application/pdf') {
     return (<i className="fas fa-file-pdf"></i>)
   } else {
