@@ -345,6 +345,22 @@ class Client {
         return {};
       });        
   }
+  
+  getSurveyAnswers(surveyId) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/answers.json')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  createSurveyAnswers(surveyId, data) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/answers.json', {}, 'POST', { answers: data })
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
     
   callApi(url, headers = {}, method = 'get', body = null) {
     return axios({

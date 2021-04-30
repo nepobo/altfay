@@ -6,5 +6,7 @@ module Survey
     belongs_to :user                    
     
     validates :data, presence: true
+    
+    scope :by_user, -> (user) { where(user_id: user.id) }
   end  
 end    

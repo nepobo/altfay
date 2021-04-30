@@ -16,6 +16,7 @@ class CreateSurveyTables < ActiveRecord::Migration[5.1]
     #add_index :survey_questions, :options, using: 'gin'
     
     create_table :survey_answers do |t|
+      t.integer :survey_id, null: false, index: true
       t.integer :question_id, null: false, index: true
       t.integer :user_id, null: false, index: true
       t.string :data

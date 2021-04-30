@@ -6,10 +6,32 @@ import * as Yup from 'yup'
 import { toastrNotification } from '../../helpers/Toastr'
 
 export default function ContentSurvey({ lection, markLectionCompleted }) {
+  const [completed, setCompleted] = useState(false)
+  const [answers, setAnswers] = useState([])
   const [survey, setSurvey] = useState(null)
+  const [loading, setLoading] = useState(false)
   
   useEffect(() => {
-    client.getSurvey(lection.content.id).then(survey => setSurvey(survey))
+    setLoading(true)
+    
+    const getSurvey = client.getSurvey(lection.content.id)
+    .then(survey => {
+      if (survey.id) {
+        setSurvey(survey)  
+      }
+    }) 
+    
+    const getAnswers = client.getSurveyAnswers(lection.content.id)
+    .then(answers => {
+      if (answers.length > 0) {
+        setCompleted(true)
+        setAnswers(answers)
+      }
+    })
+    
+    Promise.all([getSurvey, getAnswers]).then(() => {
+      setLoading(false)
+    })
   }, [])
   
   function getInitialValues() {
@@ -31,31 +53,61 @@ export default function ContentSurvey({ lection, markLectionCompleted }) {
     })
     return fieldsToValidate 
   }
-  
+    
   return (
     <div className="row">
       <div className="col-12">
         <div className="card">
           <div className="card-body">
-            { !survey && <Loader /> }
-            { survey && 
+            { loading && <Loader /> }
+            
+            { !loading && !survey && !completed &&
+              <div className='row'>
+                <div className='col-12 text-center alert alert-danger'>
+                  Unable to find survey
+                </div>
+              </div>
+            }
+            
+            { !loading && completed && survey && 
+              <div className='row'>
+                <div className='col-12'>
+                  <h5 className="card-title">{ survey.name }</h5>
+                  { answers.map(answer => (
+                      <div key={answer.id} className="form-group col-12">
+                        <label>{answer.question.name}</label>
+                        <p>{ answer.data }</p>
+                      </div>  
+                    ))  
+                  }    
+                </div>
+              </div>
+            }
+            
+            { survey && !loading && !completed &&
               <div>
                 <h5 className="card-title">{ survey.name }</h5>
                 <Formik
                   initialValues={getInitialValues()}
                   validationSchema={Yup.object().shape(getValidationSchema())}
                   onSubmit={(values, { setSubmitting }) => {
-                    console.log(values)
-                    //client.createTransformationCourseSurveyInstance(course.id, values)
-                    //.then((survey_instance) => {
-                    //  if (survey_instance.id) {
-                    //    toastrNotification({ type: 'success', title: window.t('updated') })
-                    //    console.log(survey_instance)
-                    //  } else {
-                    //    toastrNotification({ type: 'error', title:  window.t('not_updated') })
-                    //  }
-                    //  setSubmitting(false)
-                    //})
+                    client.createSurveyAnswers(survey.id, values)
+                    .then(response => {
+                       if (response.success) {
+                         markLectionCompleted(lection)
+                         client.getSurveyAnswers(lection.content.id)
+                         .then(answers => {
+                           if (answers.length > 0) {
+                             setCompleted(true)
+                             setAnswers(answers)
+                             toastrNotification({ type: 'success', title: window.t('updated') })
+                           }
+                         })
+                       } else {
+                         toastrNotification({ type: 'error', title:  window.t('not_updated') })
+                       }
+                       setSubmitting(false)
+                    })
                   }}
                 >
                   {({

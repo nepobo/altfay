@@ -5,6 +5,9 @@ module Survey
     has_many :questions, class_name: 'Survey::Question', 
                          foreign_key: :survey_id,
                          dependent: :destroy
+                         
+    has_many :answers, class_name: 'Survey::Answer', 
+                       foreign_key: :survey_id                 
     
     validates :name, presence: true
     

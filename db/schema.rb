@@ -881,10 +881,12 @@ ActiveRecord::Schema.define(version: 20210426122529) do
   end
 
   create_table "survey_answers", force: :cascade do |t|
+    t.integer "survey_id", null: false
     t.integer "question_id", null: false
     t.integer "user_id", null: false
     t.string "data"
     t.index ["question_id"], name: "index_survey_answers_on_question_id"
+    t.index ["survey_id"], name: "index_survey_answers_on_survey_id"
     t.index ["user_id"], name: "index_survey_answers_on_user_id"
   end
 

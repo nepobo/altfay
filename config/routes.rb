@@ -505,6 +505,7 @@ Rails.application.routes.draw do
            resources :questions do
              put :sort, on: :collection
            end
+           resources :answers, only: [:index, :create]
          end    
        end 
      end

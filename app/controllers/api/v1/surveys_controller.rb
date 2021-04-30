@@ -1,13 +1,14 @@
 class Api::V1::SurveysController < DashboardApiController
   respond_to :json
 
-  before_action :init_survey, except: :index
+  before_action :init_survey, except: [:index, :show]
   
   def index
     @surveys = current_user.surveys.ordered
   end  
   
   def show
+    @survey = Survey::Entity.find params[:id]
     render partial: 'survey', locals: { survey: @survey }
   end
   
