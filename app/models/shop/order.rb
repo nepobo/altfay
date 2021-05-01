@@ -37,7 +37,7 @@ module Shop
     end
     
     def signature
-      str = ['1LsLNYeg',
+      str = [ app_config.payment_signature_password,
               content_author.profile.bank_mid,
               app_config.bank_aid,
               self.number,

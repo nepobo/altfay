@@ -91,4 +91,5 @@ Rails.application.configure do
   config.video_stream_url = "http://localhost:4000/"
   config.media_server_upload_endpoint = "http://localhost:4000/files/"
   config.payment_url = "https://mpi.mkb.ru:9443/MPI_payment/"
+  config.payment_signature_password = '1LsLNYeg'
 end
