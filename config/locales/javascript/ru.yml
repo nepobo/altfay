@@ -133,6 +133,13 @@ ru:
       course_review: Обзор курса
       about_author: Об авторе
       no_description: У данного курса нет описания
+      expiry_period: Период доступа к курсу
+      lifetime_access: Пожизненный доступ
+      month: месяц
+      months: месяцев
+      few_months: месяца
+      year: год
+      years: года
       license:
         start_date: Дата начала
         expire_date: Активен до

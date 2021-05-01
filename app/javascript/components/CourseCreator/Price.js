@@ -19,7 +19,7 @@ class Price extends React.Component {
       discount_price: Yup.number()
       .min(0)
       .integer()
-      .lessThan(Yup.ref('price'), window.t('course.less_then_price'))
+      //.lessThan(Yup.ref('price'), window.t('course.less_then_price'))
     })
     
     return (

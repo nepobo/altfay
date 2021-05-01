@@ -23,6 +23,7 @@ ru:
           other: "%{count} лекций"
         resources: ресурсов для скачивания
         lifetime_access: Пожизненный доступ к курсу
+        time_access: доступ к курсу
         mobile_device_access: Доступ на мобильных устройствах
         sections: 
           zero: 0 разделов
@@ -30,6 +31,12 @@ ru:
           few: "%{count} раздела"
           many: "%{count} разделов"
           other: "%{count} разделов"
+        months:
+          zero: 0 месяцев
+          one: "%{count} месяц"
+          few: "%{count} месяца"
+          many: "%{count} месяцев"
+          other: "%{count} месяцев"  
       categories_list:
         categories: Категории
         all_categories: Все категории

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210420081701) do
+ActiveRecord::Schema.define(version: 20210501051440) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -200,6 +200,7 @@ ActiveRecord::Schema.define(version: 20210420081701) do
     t.integer "status", default: 0, null: false
     t.string "slug"
     t.string "type"
+    t.integer "expiry_period"
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
     t.index ["user_id"], name: "index_course_entities_on_user_id"
   end
@@ -878,6 +879,32 @@ ActiveRecord::Schema.define(version: 20210420081701) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "access_level", default: 0
+  end
+
+  create_table "survey_answers", force: :cascade do |t|
+    t.integer "survey_id", null: false
+    t.integer "question_id", null: false
+    t.integer "user_id", null: false
+    t.string "data"
+    t.index ["question_id"], name: "index_survey_answers_on_question_id"
+    t.index ["survey_id"], name: "index_survey_answers_on_survey_id"
+    t.index ["user_id"], name: "index_survey_answers_on_user_id"
+  end
+
+  create_table "survey_entities", force: :cascade do |t|
+    t.string "user_id", null: false
+    t.string "name"
+    t.index ["user_id"], name: "index_survey_entities_on_user_id"
+  end
+
+  create_table "survey_questions", force: :cascade do |t|
+    t.integer "survey_id", null: false
+    t.string "name"
+    t.integer "qtype", default: 0, null: false
+    t.string "options", array: true
+    t.boolean "required"
+    t.integer "position", default: 0
+    t.index ["survey_id"], name: "index_survey_questions_on_survey_id"
   end
 
   create_table "taggings", id: :serial, force: :cascade do |t|

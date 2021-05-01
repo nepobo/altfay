@@ -39,6 +39,7 @@ class Api::V1::CoursesController < DashboardApiController
                                    :description,
                                    :image,
                                    :status,
+                                   :expiry_period,
                                    course_price_attributes: {})
   end
   
