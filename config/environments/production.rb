@@ -136,4 +136,5 @@ Rails.application.configure do
   config.video_stream_url = "https://video.altfay.com/"
   config.media_server_upload_endpoint = "https://storage.altfay.com/files/"
   config.payment_url = "https://mpi.mkb.ru/MPI_payment/"
+  config.payment_signature_password = 'b0C2xgqm'
 end
