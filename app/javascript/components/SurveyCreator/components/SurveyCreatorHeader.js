@@ -23,6 +23,12 @@ const SurveyCreatorHeader = (props) => {
           </div>
         </div>
         <div className="d-flex mg-t-10 mg-md-t-0">
+          { survey.lection_id && 
+            <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.tutor_course_lection_path(locale, course.slug, survey.lection_id) } target="_blank" >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              &#160;{ window.t('course.preview') }
+            </a>
+          }
         </div>      
       </div>
       <div className="row">

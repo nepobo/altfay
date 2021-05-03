@@ -5,7 +5,7 @@ import { Formik, Field } from 'formik'
 import * as Yup from 'yup'
 import { toastrNotification } from '../../helpers/Toastr'
 
-export default function ContentSurvey({ lection, markLectionCompleted }) {
+export default function ContentSurvey({ lection, markLectionCompleted, preview }) {
   const [completed, setCompleted] = useState(false)
   const [answers, setAnswers] = useState([])
   const [survey, setSurvey] = useState(null)
@@ -179,7 +179,7 @@ export default function ContentSurvey({ lection, markLectionCompleted }) {
                       </div>
                       <div className="row">
                         <div className="col-12 text-right">
-                          <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid}>
+                          <button type="submit" className="btn btn-primary bnt-lg" disabled={isSubmitting || !isValid || preview}>
                             { window.t('save') }
                           </button>
                         </div>

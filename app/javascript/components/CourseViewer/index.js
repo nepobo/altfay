@@ -153,7 +153,7 @@ class CourseViewer extends React.Component {
     } else if (lection.content.is_video) {
       return (<VideoPlayer lection={lection} markLectionCompleted={this.markLectionCompleted} />)
     } else if (lection.content.is_survey) {
-      return (<ContentSurvey lection={lection} markLectionCompleted={this.markLectionCompleted} />)
+      return (<ContentSurvey lection={lection} markLectionCompleted={this.markLectionCompleted} preview={this.props.preview} />)
     } else {
       return (<ContentDocument lection={lection} />)
     }
