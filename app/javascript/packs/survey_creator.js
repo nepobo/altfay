@@ -5,12 +5,13 @@ import { BrowserRouter as Router, Route } from 'react-router-dom'
 
 document.addEventListener('DOMContentLoaded', () => {
   const surveyContainer = document.getElementById('surveyCreator'),
-        survey = JSON.parse(surveyContainer.dataset.survey)
+        survey = JSON.parse(surveyContainer.dataset.survey),
+        course = JSON.parse(surveyContainer.dataset.course)
   ReactDOM.render(
     <Router>
       <Route 
-        path="/:locale/tutor/surveys/:surveyId"
-        render={(props) => <SurveyCreator {...props} survey={survey} />} 
+        path="/:locale/tutor/courses/:courseId/surveys/:surveyId"
+        render={(props) => <SurveyCreator {...props} survey={survey} course={course} />} 
       />
     </Router>,
     document.getElementById('surveyCreator'),

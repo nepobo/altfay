@@ -44,18 +44,7 @@ class Api::V1::Courses::LectionsController < DashboardApiController
       render json: { success: false }
     end
   end
-  
-  def add_survey
-    if params[:survey_id] &&
-       (survey = current_user.surveys.find_by_id params[:survey_id]).present? && 
-        @lection.update_attributes(content_id: survey.id, 
-                                   content_type: survey.class.name)
-      render partial: 'lection', locals: { lection: @lection }                            
-    else  
-      render json: { success: false }
-    end
-  end
-  
+    
   def add_link
     if params[:link] &&
       (link = @lection.links.new(link_params)) &&

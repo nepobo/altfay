@@ -37,10 +37,18 @@ const columns = [
 ]
 
 const FilterComponent = ({ filterText, onFilter, onClear }) => (
-  <>
-    <input id="search" type="text" className="form-control" placeholder="Filter By Name" aria-label="Search Input" value={filterText} onChange={onFilter} />
-    <button type="button" className="btn btn-primary" onClick={onClear}>X</button>
-  </>
+  <div className="row">
+    <div className="col-12">
+      <div className="input-group mb-3">
+        <input id="search" type="text" className="form-control" placeholder={window.t('course.filter_by_name')} value={filterText} onChange={onFilter} aria-label="Recipient's username" />
+        <div className="input-group-append">
+          <button type="button" className="btn btn-primary" onClick={onClear}>
+            <i className="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 )
 
 export default function Users({ course }) {

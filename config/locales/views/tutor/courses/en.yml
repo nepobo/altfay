@@ -17,4 +17,7 @@ en:
         content: Tables of content
         resources: Resources
         description: Description
-        about_author: Author 
+        about_author: Author
+      surveys:
+        new:
+          new_survey: New survey  

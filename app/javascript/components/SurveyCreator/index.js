@@ -7,6 +7,7 @@ import { Route, Switch } from 'react-router-dom'
 export default function SurveyCreator(props) {
   const locale = props.match.params.locale
   const pathname = props.location.pathname
+  const course = props.course
   const [survey, setSurvey] = useState(props.survey)
         
   function updateSurveyName(newName) {
@@ -16,7 +17,8 @@ export default function SurveyCreator(props) {
   return (
     <>
       <SurveyCreatorHeader 
-        survey={survey} 
+        survey={survey}
+        course={course}
         locale={locale} 
         pathname={pathname}  
         updateSurveyName={updateSurveyName}
@@ -25,13 +27,13 @@ export default function SurveyCreator(props) {
       <Switch>
         <Route 
           exact 
-          path="/:locale/tutor/surveys/:surveyId" 
-          render={(props) => <SurveyBuilder {...props} survey={survey} />}
+          path="/:locale/tutor/courses/:courseId/surveys/:surveyId" 
+          render={(props) => <SurveyBuilder {...props} survey={survey} course={course} />}
         />
         <Route 
           exact 
-          path="/:locale/tutor/surveys/:surveyId/report" 
-          render={(props) => <SurveyReport {...props} survey={survey} />}
+          path="/:locale/tutor/courses/:courseId/surveys/:surveyId/report" 
+          render={(props) => <SurveyReport {...props} survey={survey} course={course} />}
         />
       </Switch>
     </>  

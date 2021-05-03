@@ -10,5 +10,6 @@
   id="surveyCreator" 
   class="mg-lg-t-50 mg-t-0"
   data-survey="<%= ApplicationController.render(partial: 'api/v1/surveys/survey', locals: {survey: @survey}) %>"
+  data-course="<%= ApplicationController.render(partial: 'api/v1/courses/course_basic', locals: {course: @course}) %>"
 >
 </div>

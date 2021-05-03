@@ -5,7 +5,6 @@ import { client } from '../../Client'
 import CourseLectionForm from './CourseLectionForm'
 import GroupFilesTree from '../../GroupFilesTree'
 import LectionLinkForm  from './LectionLinkForm'
-import SurveysModalList from './SurveysModalList'
 import { sortableHandle } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
@@ -87,7 +86,7 @@ class CourseLection extends React.Component {
   }
     
   render() {
-    const { lection, courseId, sectionId, surveys } = this.props,
+    const { lection, courseId, sectionId, locale } = this.props,
           { open } = this.state,
           lectionHasContent = lection.content.id !== null
         
@@ -99,18 +98,11 @@ class CourseLection extends React.Component {
 
         <Dropdown.Menu>
           <Dropdown.Item as="button" onClick={() => this.refs.filesSelector.handleOpen()}>{ window.t('course.select_file') }</Dropdown.Item>
-          <SurveysModalList 
-            handleSurveySelect={this.handleSurveySelect} 
-            lection={lection} 
-            courseId={courseId} 
-            sectionId={sectionId} 
-            surveys={surveys}
-            handleSurveyAdding={this.props.onUpdateLection}
-          />
+          <Dropdown.Item data-modal="true" href={Routes.new_tutor_course_survey_path(locale, courseId, {lection_id: lection.id})}>{ window.t('course.survey') }</Dropdown.Item>
         </Dropdown.Menu>
       </Dropdown>
     )
-    
+        
     return (
       <Card style={{marginBottom: '15px'}}>
         <Card.Header className="d-flex">
@@ -161,9 +153,19 @@ class CourseLection extends React.Component {
               <div className="media">
                 { this.renderLectionIcon() }
                 <div className="media-body d-md-flex d-block mg-l-10">
-                  <h6 className="mt-0">{ lection.content.name }</h6>
+                  <h6 className="mt-0">
+                    { lection.content.is_survey 
+                      ? <a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} >{ lection.content.name }</a>
+                      : <span>{ lection.content.name }</span>
+                    }
+                  </h6>
                   <div className="ml-auto">
-                    { lection.editable && addContentBtn }
+                    { lection.editable && 
+                      ( lection.content.is_survey 
+                        ? <a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} className="btn btn-white btn-xs"><i className="far fa-edit"></i> { window.t('course.edit_survey') }</a> 
+                        : addContentBtn 
+                      ) 
+                    }
                   </div>
                 </div>
               </div>

@@ -265,6 +265,11 @@ Rails.application.routes.draw do
       
       resources :courses do 
         get :preview, on: :member
+        scope module: 'courses' do
+          resources :surveys do
+            get :report, on: :member
+          end  
+        end
       end  
       get '/courses/:id/curriculum', 
           to: 'courses#show', 
@@ -281,11 +286,7 @@ Rails.application.routes.draw do
       get 'courses/:course_slug/lecture/:lection_id', 
           to: 'courses#lecture',
           as: :course_lection
-          
-      resources :surveys
-      get '/surveys/:id/report', 
-          to: 'surveys#show', 
-          as: :survey_report  
+       
     end      
     
     scope module: 'users' do
@@ -486,7 +487,6 @@ Rails.application.routes.draw do
                  put :add_content
                  put :add_resources
                  put :add_link
-                 put :add_survey
                  delete :remove_resource
                  delete :remove_link
                end 
@@ -505,7 +505,9 @@ Rails.application.routes.draw do
            resources :questions do
              put :sort, on: :collection
            end
-           resources :answers, only: [:index, :create]
+           resources :answers, only: [:index, :create] do
+             get :user_answers, on: :collection
+           end 
          end    
        end 
      end

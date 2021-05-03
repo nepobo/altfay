@@ -11,39 +11,39 @@ import arrayMove from 'array-move'
 
 const SortableCourseSection = SortableElement(({section, 
                                                 courseId,
-                                                surveys, 
                                                 onUpdateSection,
                                                 onDeleteSection,
                                                 onAddLection,
                                                 onUpdateLection,
                                                 onDeleteLection,
-                                                onLectionsSortEnd
+                                                onLectionsSortEnd,
+                                                locale
                                               }) => {
   return (
     <CourseSection 
       section={section} 
       key={section.id} 
       courseId={courseId}
-      surveys={surveys}
       onUpdateSection={onUpdateSection}
       onDeleteSection={onDeleteSection}
       onAddLection={onAddLection} 
       onUpdateLection={onUpdateLection}
       onDeleteLection={onDeleteLection}
       onLectionsSortEnd={onLectionsSortEnd}
+      locale={locale}
     />
   )
 })
 
 const SortableSectionsList = SortableContainer(({sections,
                                                  courseId,
-                                                 surveys, 
                                                  onUpdateSection,
                                                  onDeleteSection,
                                                  onAddLection,
                                                  onUpdateLection,
                                                  onDeleteLection,
-                                                 onLectionsSortEnd
+                                                 onLectionsSortEnd,
+                                                 locale
                                                }) => {
   return (
     <div>
@@ -53,13 +53,13 @@ const SortableSectionsList = SortableContainer(({sections,
           key={`item-${section.id}`}
           index={index} 
           courseId={courseId}
-          surveys={surveys}
           onUpdateSection={onUpdateSection}
           onDeleteSection={onDeleteSection}
           onAddLection={onAddLection} 
           onUpdateLection={onUpdateLection}
           onDeleteLection={onDeleteLection}
           onLectionsSortEnd={onLectionsSortEnd}
+          locale={locale}
         />
       ))}
     </div>
@@ -70,7 +70,6 @@ class Curriculum extends React.Component {
   
   state = {
     sections: [],
-    surveys: [],
     isLoading: false
   }
   
@@ -82,11 +81,6 @@ class Curriculum extends React.Component {
     client.getCourseSections(courseId).
     then((sections) => {
       this.setState({ sections: sections, isLoading: false })
-    })
-    
-    client.getSurveys().
-    then(surveys => {
-      this.setState({ surveys })
     })
   }
   
@@ -173,7 +167,7 @@ class Curriculum extends React.Component {
   
   render() {
     const { locale, courseId } = this.props.match.params,
-          { isLoading, sections, surveys } = this.state,
+          { isLoading, sections } = this.state,
           course = this.props.course
     
     return (
@@ -197,7 +191,6 @@ class Curriculum extends React.Component {
                       <SortableSectionsList 
                         sections={sections}
                         courseId={courseId}
-                        surveys={surveys}
                         onUpdateSection={this.updateSection}
                         onDeleteSection={this.deleteSection}
                         onAddLection={this.addLection} 
@@ -206,6 +199,7 @@ class Curriculum extends React.Component {
                         onLectionsSortEnd={this.lectionsSortEnd}
                         onSortEnd={this.onSortEnd}
                         useDragHandle
+                        locale={locale}
                       />
                       
                       <div className="row">

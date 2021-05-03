@@ -142,6 +142,8 @@ en:
       few_months: months
       year: year
       years: years
+      filter_by_name: Filter by name
+      edit_survey: Edit survey
       license:
         start_date: Start Date
         expire_date: Expire Date

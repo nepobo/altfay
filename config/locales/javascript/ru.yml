@@ -143,6 +143,8 @@ ru:
       few_months: месяца
       year: год
       years: года
+      filter_by_name: Фильтр по имени
+      edit_survey: Изменить опрос
       license:
         start_date: Дата начала
         expire_date: Активен до

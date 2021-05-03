@@ -17,4 +17,7 @@ ru:
         content: Материалы курса
         resources: Ресурсы
         description: Обзор
-        about_author: Об авторе  
+        about_author: Об авторе
+      surveys:
+        new:
+          new_survey: Новый опрос    

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210501051440) do
+ActiveRecord::Schema.define(version: 20210503100054) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -894,6 +894,7 @@ ActiveRecord::Schema.define(version: 20210501051440) do
   create_table "survey_entities", force: :cascade do |t|
     t.string "user_id", null: false
     t.string "name"
+    t.integer "course_id", null: false
     t.index ["user_id"], name: "index_survey_entities_on_user_id"
   end
 

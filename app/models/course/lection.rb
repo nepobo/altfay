@@ -20,6 +20,7 @@ module Course
     validates :title, presence: true, length: { maximum: 80 }
     
     before_create :set_position
+    before_destroy :destroy_content
     
     scope :ordered, -> { includes(:section).
                          order('course_sections.position ASC, 
@@ -38,22 +39,25 @@ module Course
     end
     
     def video?
-      content && 
+      content.present? && 
       content.class.name == 'User::File' &&
       content.video? 
     end
     
     def survey?
-      content && 
+      content.present? && 
       content.class.name == 'Survey::Entity'
     end  
     
     def document_or_video?
-      content && content.class.name == 'User::File'
+      content.present? && 
+      content.class.name == 'User::File'
     end
     
     def document?
-      content && content.class.name == 'User::File' && content.document?
+      content.present? && 
+      content.class.name == 'User::File' && 
+      content.document?
     end  
     
     def editable?
@@ -66,5 +70,9 @@ module Course
       p = section.lections.ordered.last&.position || 0
       self.position = p + 1 
     end
+    
+    def destroy_content
+      content.destroy if survey?
+    end  
   end
 end

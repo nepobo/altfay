@@ -30,9 +30,12 @@ module Course
                         dependent: :destroy
                         
     has_many :group_contents, as: :contentable, 
-                              class_name: "User::Group::Content",
+                              class_name: 'User::Group::Content',
                               dependent: :destroy
-    has_many :groups, through: :group_contents                          
+    has_many :groups, through: :group_contents
+    
+    has_many :surveys, class_name: 'Survey::Entity',
+                       foreign_key: :course_id
     
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }

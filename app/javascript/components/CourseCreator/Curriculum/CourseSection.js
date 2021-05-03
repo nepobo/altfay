@@ -16,18 +16,18 @@ const DragHandle = sortableHandle(() => (
 const SortableLection = SortableElement(({lection, 
                                           courseId, 
                                           sectionId,
-                                          surveys,
                                           onUpdateLection,
-                                          onDeleteLection
+                                          onDeleteLection,
+                                          locale
                                         }) => {
   return (
     <CourseLection 
       lection={lection}
       courseId={courseId}
-      surveys={surveys}
       sectionId={sectionId}
       onUpdateLection={onUpdateLection}
       onDeleteLection={onDeleteLection}
+      locale={locale}
     />
   )
 })
@@ -35,10 +35,10 @@ const SortableLection = SortableElement(({lection,
 const SortableLectionsList = SortableContainer(({lections,
                                                  lection, 
                                                  courseId,
-                                                 surveys, 
                                                  sectionId,
                                                  onUpdateLection,
-                                                 onDeleteLection  
+                                                 onDeleteLection,
+                                                 locale
                                                }) => {
   return (
     <div>
@@ -48,10 +48,10 @@ const SortableLectionsList = SortableContainer(({lections,
           key={`lection-${lection.id}`}
           index={index} 
           courseId={courseId}
-          surveys={surveys}
           sectionId={sectionId}
           onUpdateLection={onUpdateLection}
           onDeleteLection={onDeleteLection}
+          locale={locale}
         />
       ))}
     </div>
@@ -98,7 +98,7 @@ class CourseSection extends React.Component {
   }
     
   render() {
-    const { section, courseId, surveys } = this.props
+    const { section, courseId, locale } = this.props
     const { open } = this.state
     
     return (
@@ -157,11 +157,11 @@ class CourseSection extends React.Component {
               lections={section.lections}
               courseId={courseId}
               sectionId={section.id}
-              surveys={surveys}
               onUpdateLection={this.props.onUpdateLection}
               onDeleteLection={this.props.onDeleteLection}
               onSortEnd={({oldIndex, newIndex}) => this.props.onLectionsSortEnd(section, oldIndex, newIndex)}
               useDragHandle
+              locale={locale}
             />
           </Card.Body>
         }

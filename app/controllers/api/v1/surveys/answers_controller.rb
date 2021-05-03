@@ -4,6 +4,11 @@ class Api::V1::Surveys::AnswersController < DashboardApiController
   before_action :find_survey
   
   def index
+    @answers = @survey.answers.group_by(&:user)
+    @questions = @survey.questions.ordered
+  end
+  
+  def user_answers
     @answers = @survey.answers.by_user(current_user)
   end  
   

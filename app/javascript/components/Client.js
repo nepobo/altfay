@@ -201,15 +201,7 @@ class Client {
         return {}
       });    
   }
-  
-  addCourseLectionSurvey(courseId, sectionId, lectionId, surveyId) {
-    return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '/add_survey.json', {}, 'PUT', {survey_id: surveyId})
-      .catch((error) => {
-        this.handleApiError(error)
-        return {}
-      }); 
-  }
-  
+    
   addCourseLectionResources(courseId, sectionId, lectionId, fileIds) {
     return this.callApi('/api/v1/courses/' + courseId + '/sections/' + sectionId + '/lections/' + lectionId + '/add_resources.json', {}, 'PUT', {file_ids: fileIds})
       .catch((error) => {
@@ -348,6 +340,14 @@ class Client {
   
   getSurveyAnswers(surveyId) {
     return this.callApi('/api/v1/surveys/' + surveyId + '/answers.json')
+      .catch((error) => {
+        this.handleApiError(error)
+        return {}
+      });    
+  }
+  
+  getSurveyUserAnswers(surveyId) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/answers/user_answers.json')
       .catch((error) => {
         this.handleApiError(error)
         return {}
