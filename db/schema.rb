@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210426122529) do
+ActiveRecord::Schema.define(version: 20210501051440) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -200,6 +200,7 @@ ActiveRecord::Schema.define(version: 20210426122529) do
     t.integer "status", default: 0, null: false
     t.string "slug"
     t.string "type"
+    t.integer "expiry_period"
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
     t.index ["user_id"], name: "index_course_entities_on_user_id"
   end

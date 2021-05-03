@@ -9,6 +9,7 @@ ru:
         courses_with_title_not_found: Курсы с названием `%{title}` не найдены
         find_courses: Найти курсы
         category: Категория
+        access_period: Доступно до
       lecture:
         content: Материалы курса
         resources: Ресурсы

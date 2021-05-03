@@ -23,13 +23,20 @@ en:
           other: "%{count} lectures"
         resources: resources for download
         lifetime_access: Lifetime access
+        time_access: time access
         mobile_device_access: Available on mobile devices
         sections: 
           zero: 0 sections
           one: "%{count} section"
           few: "%{count} sections"
           many: "%{count} sections"
-          other: "%{count} sections"     
+          other: "%{count} sections"
+        months:
+          zero: 0 months
+          one: "%{count} month"
+          few: "%{count} months"
+          many: "%{count} months"
+          other: "%{count} months"        
       categories_list:
         categories: Categories
         all_categories: All categories

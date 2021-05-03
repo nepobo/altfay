@@ -52,6 +52,10 @@ module Course
       content && content.class.name == 'User::File'
     end
     
+    def document?
+      content && content.class.name == 'User::File' && content.document?
+    end  
+    
     def editable?
       true
     end                        

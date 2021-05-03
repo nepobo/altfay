@@ -48,14 +48,16 @@ module Shop
     end
     
     def generate_license
-      content = line_item.content
-      #if content && content.class.name == 'Course::Entity'
-      license = user.course_licenses.new(course_id: content.id, 
+      course = line_item.content
+
+      license = user.course_licenses.new(course_id: course.id, 
                                          order_id: self.id)
-      license.save
-      #else
-      #  false
-      #end    
+      
+      if course.expiry_period.present? && course.expiry_period > 0                                   
+        license.expires_at = Time.current + course.expiry_period.months                                   
+      end
+      
+      license.save  
     end
     
     def complete!

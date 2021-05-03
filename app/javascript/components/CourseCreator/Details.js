@@ -1,6 +1,6 @@
 import React from 'react'
 import { client } from '../Client'
-import { Formik } from 'formik'
+import { Formik, Field } from 'formik'
 import * as Yup from 'yup'
 import CourseCreatorNav from './CourseCreatorNav'
 import { toastrNotification } from '../../helpers/Toastr'
@@ -36,7 +36,10 @@ class Details extends React.Component {
       .max(60, window.t('form.too_long'))
       .required(window.t('form.required')),
       sub_title: Yup.string()
-      .max(120, window.t('form.too_long'))
+      .max(120, window.t('form.too_long')),
+      expiry_period: Yup.number()
+      .min(0)
+      .integer()
     })
     
     return (
@@ -55,6 +58,7 @@ class Details extends React.Component {
                   initialValues={{ title: course.title, 
                                    sub_title: course.sub_title || "",
                                    course_category_id: course.category.id,
+                                   expiry_period: course.expiry_period,
                                    description: descriptionEditorContent
                                 }}
                   validationSchema={validationSchema}
@@ -145,6 +149,19 @@ class Details extends React.Component {
                              <div className="invalid-feedback">{errors.sub_title}</div>
                            }
                         </div>
+                      </div>
+                      <div className="form-group">
+                        <label>{ window.t('course.expiry_period') }</label>
+                        <Field as="select" name="expiry_period" className="form-control">
+                          <option value="0">{ window.t('course.lifetime_access') }</option>
+                          <option value="1">1 { window.t('course.month') }</option>
+                          <option value="3">3 { window.t('course.few_months') }</option>
+                          <option value="6">6 { window.t('course.months') }</option>
+                          <option value="9">9 { window.t('course.months') }</option>
+                          <option value="12">1 { window.t('course.year') }</option>
+                          <option value="24">2 { window.t('course.years') }</option>
+                          <option value="36">3 { window.t('course.years') }</option>
+                        </Field>
                       </div>
                       <div className="form-group">
                         <label>{ window.t('course.descritpion') }</label>

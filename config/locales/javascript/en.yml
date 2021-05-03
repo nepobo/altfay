@@ -135,6 +135,13 @@ en:
       select_file: File
       survey: Survey
       select_survey: Select survey
+      expiry_period: Expire period
+      lifetime_access: Lifetime access
+      month: month
+      months: months
+      few_months: months
+      year: year
+      years: years
       license:
         start_date: Start Date
         expire_date: Expire Date
