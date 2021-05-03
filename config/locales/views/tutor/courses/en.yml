@@ -20,4 +20,6 @@ en:
         about_author: Author
       surveys:
         new:
-          new_survey: New survey  
+          new_survey: New survey
+        export_answers:
+          name: User name  

@@ -268,6 +268,7 @@ Rails.application.routes.draw do
         scope module: 'courses' do
           resources :surveys do
             get :report, on: :member
+            get :export_answers, on: :member
           end  
         end
       end  

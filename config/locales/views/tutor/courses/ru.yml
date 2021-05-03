@@ -20,4 +20,6 @@ ru:
         about_author: Об авторе
       surveys:
         new:
-          new_survey: Новый опрос    
+          new_survey: Новый опрос
+        export_answers:
+          name: Имя    

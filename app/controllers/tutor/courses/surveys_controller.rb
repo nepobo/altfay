@@ -41,6 +41,20 @@ class Tutor::Courses::SurveysController < ApplicationController
   
   def report
     @survey = @surveys.find_by_id params[:id]
+  end
+  
+  def export_answers
+    @survey = @surveys.find_by_id params[:id]
+    @user_answers = @survey.answers.group_by(&:user)
+    @questions = @survey.questions.ordered
+    respond_to do |format|
+      format.xlsx {
+        response.headers[
+          'Content-Disposition'
+        ] = "attachment; filename=#{@survey.name}.xlsx"
+      }
+    format.html { redirect_to tutor_course_survey_path(@course.id, survey) }
+    end
   end  
       
   private

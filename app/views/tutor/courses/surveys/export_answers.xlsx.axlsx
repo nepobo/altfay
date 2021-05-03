@@ -1,0 +1,21 @@
+wb = xlsx_package.workbook
+
+wb.styles do |style|
+  wb.add_worksheet(name: truncate(@survey.name, length: 30)) do |sheet|
+    header_row = [t('.name')]
+    @questions.each { |q| header_row << q.name }
+    sheet.add_row header_row
+    
+    @user_answers.each do |user, answers|
+      row = [user.full_name]
+      
+      @questions.each do |question|
+        answer = answers.find { |a| a.question_id == question.id }
+        answer_data = answer.present? ? answer.data : ''
+        row << answer_data
+      end 
+    
+      sheet.add_row row
+    end
+  end
+end
