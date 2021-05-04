@@ -30,7 +30,7 @@ class RecordingsController < ApplicationController
   end
 
   def destroy
-    @meeting.delete_recording(params[:record_id])
+    @meeting.delete_recording(params[:id])
     redirect_to recordings_path
   end
 
