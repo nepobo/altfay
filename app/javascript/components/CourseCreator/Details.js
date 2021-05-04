@@ -58,7 +58,7 @@ class Details extends React.Component {
                   initialValues={{ title: course.title, 
                                    sub_title: course.sub_title || "",
                                    course_category_id: course.category.id,
-                                   expiry_period: course.expiry_period,
+                                   expiry_period: course.expiry_period || 0,
                                    description: descriptionEditorContent
                                 }}
                   validationSchema={validationSchema}
