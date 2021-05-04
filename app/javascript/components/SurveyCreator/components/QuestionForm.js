@@ -10,6 +10,10 @@ export default function QuestionForm({ question, setQuestion }) {
   function handleChangeType(e) {
     setQuestion(question.merge({ type: e.target.value }))
   }
+  
+  function handleChangeRequired(e) {
+    setQuestion(question.merge({ required: !question.required }))
+  }
 
   function setOptions(options) {
     setQuestion(question.merge({ options }))
@@ -94,6 +98,17 @@ export default function QuestionForm({ question, setQuestion }) {
               </p>
             </fieldset>
           )}
+        </div>
+      </div>
+      
+      <div className="row">
+        <div className="col-12">
+          <div className="form-check">
+            <input className="form-check-input" type="checkbox" checked={question.required} onChange={handleChangeRequired} id="requiredCheck" />
+            <label className="form-check-label" for="requiredCheck">
+              { window.t('survey.required') }
+            </label>
+          </div>
         </div>
       </div>
     </div>

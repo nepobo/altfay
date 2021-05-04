@@ -9,15 +9,17 @@ export default class Question {
     text: window.t('survey.new_question_text'),
     type: Question.TYPES.TEXT,
     options: [],
+    required: true,
     persisted: false
   })
 
   constructor(params = {}) {
-    const { text, type, options, id, persisted } = { ...Question.DEFAULTS, ...params }
+    const { text, type, options, id, persisted, required } = { ...Question.DEFAULTS, ...params }
     this.text = text
     this.type = type
     this.options = options
     this.persisted = persisted
+    this.required = required
     this.id = id || Math.random()
   }
 

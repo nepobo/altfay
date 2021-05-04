@@ -22,7 +22,7 @@ export default function SurveyQuestion({
   function saveQuestion() {
     const data = { name: question.text,
                    qtype: question.type,
-                   required: true,
+                   required: question.required,
                    options: question.options }
                    
     if (question.hasOptions && question.options.length === 0) {
@@ -58,7 +58,8 @@ export default function SurveyQuestion({
   function handleCancelChanges() {
     setQuestion(question.merge({ text: prevQuestion.text,
                                  type: prevQuestion.type,
-                                 options: prevQuestion.options
+                                 options: prevQuestion.options,
+                                 required: prevQuestion.required
                                })
                )
     setEditing(false)              
@@ -102,6 +103,7 @@ export default function SurveyQuestion({
             ) : (
               <textarea disabled className="form-control" />
             )}
+            <p className="mg-t-10">{ window.t('survey.required') }: { question.required ? window.t('_yes') : window.t('_no') }</p>
           </>
         )}
         
