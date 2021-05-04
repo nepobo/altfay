@@ -23,12 +23,10 @@ class ContentVideo extends React.Component {
 
   handleSeekMouseUp = e => {
     this.setState({ seeking: false })
-    console.log(parseFloat(e.target.value))
     this.player.seekTo(parseFloat(e.target.value))
   }
   
   handleProgress = state => {
-    console.log('onProgress', state)
     // We only want to update time slider if we are not currently seeking
     if (!this.state.seeking) {
       this.setState(state)
@@ -58,7 +56,6 @@ class ContentVideo extends React.Component {
             playing={playing}
             controls={false}
             playbackRate={playbackRate}
-            onSeek={e => console.log('onSeek', e)}
             onProgress={this.handleProgress}
           />
         </div>

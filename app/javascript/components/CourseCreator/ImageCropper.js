@@ -63,7 +63,6 @@ class ImageCropper extends Component {
     e.preventDefault()
     this.setState({ canSubmit: false })
     const cropped_photo = this.state.cropResult
-    console.log(cropped_photo)
     this.props.onUpdateImage(this.state.cropResult)
     this.close()
   }

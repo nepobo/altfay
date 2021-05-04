@@ -76,7 +76,6 @@ class CourseTransformationSurveyForm extends React.Component {
                   .then((survey_instance) => {
                     if (survey_instance.id) {
                       toastrNotification({ type: 'success', title: window.t('updated') })
-                      console.log(survey_instance)
                     } else {
                       toastrNotification({ type: 'error', title:  window.t('not_updated') })
                     }

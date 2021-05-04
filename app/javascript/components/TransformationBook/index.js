@@ -20,9 +20,7 @@ class TransformationBook extends Component {
   getBookStatus() {
     if (this.state.book.status === 'generating') {
       client.getTransformationBookStatus(this.state.book.id)
-      .then((response) => {
-        console.log(response.status)
-        
+      .then((response) => {        
         if (response.status !== 'generating') {
           const book = this.state.book
           book.status = response.status

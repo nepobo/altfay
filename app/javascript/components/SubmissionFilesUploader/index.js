@@ -40,7 +40,6 @@ class SubmissionFilesUploader extends React.Component {
     })
         
     this.uppy.on('file-removed', (file, reason) => {
-      console.log('Removed file', file)
       if (file.uploadURL) {
         client.deleteFile(file.uploadURL)  
       }

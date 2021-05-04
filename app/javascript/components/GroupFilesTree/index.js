@@ -40,8 +40,6 @@ class GroupFilesTree extends React.Component {
   }
   
   onCheck = (checked) => {
-    console.log(this.state.nodes)
-    
     this.setState({ checked })
   }
 
