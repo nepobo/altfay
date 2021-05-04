@@ -17,6 +17,7 @@ json.content do
     json.image_url lection.content.image_url
     json.duration distance_of_time_in_words(lection.content.duration || 0)
     json.multiformat lection.content.content.multiformat
+    json.video_id  lection.content.content.id
   end  
 end
 

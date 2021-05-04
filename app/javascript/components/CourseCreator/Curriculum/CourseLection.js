@@ -5,6 +5,7 @@ import { client } from '../../Client'
 import CourseLectionForm from './CourseLectionForm'
 import GroupFilesTree from '../../GroupFilesTree'
 import LectionLinkForm  from './LectionLinkForm'
+import LectionDocumentPreview from './LectionDocumentPreview'
 import { sortableHandle } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
@@ -84,6 +85,17 @@ class CourseLection extends React.Component {
       return (<i className="far fa-file"></i>)
     }
   }
+  
+  renderLectionContentLink = () => {
+    const { lection, courseId, locale } = this.props
+    if (lection.content.is_video) {
+      return (<a href={Routes.tutor_video_path(locale, lection.content.video_id)} data-modal="true">{ lection.content.name }</a>)
+    } else if (lection.content.is_survey) {
+      return (<a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} >{ lection.content.name }</a>)
+    } else {
+      return (<LectionDocumentPreview lection={lection} />)
+    }
+  }
     
   render() {
     const { lection, courseId, sectionId, locale } = this.props,
@@ -153,12 +165,7 @@ class CourseLection extends React.Component {
               <div className="media">
                 { this.renderLectionIcon() }
                 <div className="media-body d-md-flex d-block mg-l-10">
-                  <h6 className="mt-0">
-                    { lection.content.is_survey 
-                      ? <a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} >{ lection.content.name }</a>
-                      : <span>{ lection.content.name }</span>
-                    }
-                  </h6>
+                  { this.renderLectionContentLink() }
                   <div className="ml-auto">
                     { lection.editable && 
                       ( lection.content.is_survey 
