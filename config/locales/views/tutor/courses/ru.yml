@@ -18,6 +18,13 @@ ru:
         resources: Ресурсы
         description: Обзор
         about_author: Об авторе
+      export_users:
+        name: Имя
+        order_date: Дата покупки
+        group: Группа
+        expire_date: Активен до
+        start_date: Дата начала
+        progress: Прогресс
       surveys:
         new:
           new_survey: Новый опрос

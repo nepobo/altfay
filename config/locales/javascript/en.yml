@@ -144,6 +144,7 @@ en:
       years: years
       filter_by_name: Filter by name
       edit_survey: Edit survey
+      survey_report: Survey report
       license:
         start_date: Start Date
         expire_date: Expire Date

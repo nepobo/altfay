@@ -53,7 +53,7 @@ class Tutor::Courses::SurveysController < ApplicationController
           'Content-Disposition'
         ] = "attachment; filename=#{@survey.name}.xlsx"
       }
-    format.html { redirect_to tutor_course_survey_path(@course.id, survey) }
+      format.html { redirect_to tutor_course_survey_path(@course.id, survey) }
     end
   end  
       

@@ -63,6 +63,19 @@ class Tutor::CoursesController < ApplicationController
     @lection = @course.lections.find params[:lection_id]
     @trackers = Course::LectionTracker.none
     render layout: 'course'
+  end
+  
+  def export_users
+    @course = @courses.find_by_id params[:id]
+    @licenses = @course.licenses
+    respond_to do |format|
+      format.xlsx {
+        response.headers[
+          'Content-Disposition'
+        ] = "attachment; filename=#{@course.title}.xlsx"
+      }
+      format.html { redirect_to tutor_course_users_path(@course.id) }
+    end
   end     
       
   private 

@@ -18,6 +18,13 @@ en:
         resources: Resources
         description: Description
         about_author: Author
+      export_users:
+        name: User name
+        order_date: Order date
+        group: Group
+        expire_date: Expire date
+        start_date: Start date
+        progress: Progress 
       surveys:
         new:
           new_survey: New survey

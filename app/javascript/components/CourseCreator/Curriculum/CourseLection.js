@@ -169,7 +169,15 @@ class CourseLection extends React.Component {
                   <div className="ml-auto">
                     { lection.editable && 
                       ( lection.content.is_survey 
-                        ? <a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} className="btn btn-white btn-xs"><i className="far fa-edit"></i> { window.t('course.edit_survey') }</a> 
+                        ? 
+                        <>
+                          <a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} className="btn btn-white btn-xs mg-t-5 mg-sm-t-0">
+                            <i className="far fa-edit"></i> { window.t('course.edit_survey') }
+                          </a>
+                          <a href={Routes.report_tutor_course_survey_path(locale, courseId, lection.content.id)} className="btn btn-white btn-xs mg-l-0 mg-sm-l-5 mg-t-5 mg-sm-t-0">
+                            <i class="fas fa-table"></i> { window.t('course.survey_report') }
+                          </a>
+                        </> 
                         : addContentBtn 
                       ) 
                     }

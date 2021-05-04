@@ -1,0 +1,28 @@
+wb = xlsx_package.workbook
+
+wb.styles do |style|
+  wb.add_worksheet(name: truncate(@course.title, length: 30)) do |sheet|
+    sheet.add_row [t('.name'),
+                   t('.order_date'),
+                   t('.group'),
+                   t('.expire_date'),
+                   t('.start_date'),
+                   t('.progress')]
+    
+    @licenses.each do |license|
+      order_date = license.order&.completed_at&.strftime("%d.%m.%Y") || '-'
+      expire_date = license.expires_at&.strftime("%d.%m.%Y") || '-'
+      start_date = license.start_date&.strftime("%d.%m.%Y") || '-'
+      progress = [license.progress, '%'].join
+      
+      row = [license.user.full_name,
+             order_date,
+             license.group&.name,
+             expire_date,
+             start_date,
+             progress]
+             
+      sheet.add_row row
+    end
+  end
+end

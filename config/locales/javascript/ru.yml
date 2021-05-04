@@ -145,6 +145,7 @@ ru:
       years: года
       filter_by_name: Фильтр по имени
       edit_survey: Изменить опрос
+      survey_report: Результаты
       license:
         start_date: Дата начала
         expire_date: Активен до
