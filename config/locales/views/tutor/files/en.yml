@@ -7,7 +7,10 @@ en:
          storage_status: Storage Status
        list:
          no_files: Files are not found
-         no_files_with_name: Files with name `%{name}` are not found   
+         no_files_with_name: Files with name `%{name}` are not found 
+       destroy:
+         unable_to_delete: Unable to delete this file
+         belongs_to_courses: "File belongs to courses: %{courses}"
      folders:
        show:
          files: Files

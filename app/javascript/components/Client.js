@@ -34,6 +34,14 @@ class Client {
       });            
   }
   
+  getFile(fileId) {
+    return this.callApi('/api/v1/files/' + fileId + '.json')
+      .catch((error) => {
+        client.handleApiError(error)
+        return {}
+      })
+  }
+  
   createFile(fileData) {
     return this.callApi('/api/v1/files.json', {}, 'POST', {file: fileData})
       .catch((error) => {

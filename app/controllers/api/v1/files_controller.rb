@@ -12,6 +12,11 @@ class Api::V1::FilesController < DashboardApiController
                    file_id: file&.id  }
   end
   
+  def show
+    @file = User::File.find params[:id]
+    puts @file.inspect
+  end  
+  
   def create_conversation_file
     conversation = Chat::Conversation.available_for(current_user)
                                      .find params[:conversation_id]                                   
@@ -30,7 +35,7 @@ class Api::V1::FilesController < DashboardApiController
   end
   
   def get_file_structure
-    @only_video = false #params[:only_video]
+    @only_video = params[:only_video]
     @folders = current_user.file_folders.ordered.arrange
     @files = @only_video ? current_user.files.videos : current_user.files
     render json: { file_structure: file_structure_json_list(files: @files.roots, 

@@ -456,7 +456,7 @@ Rails.application.routes.draw do
        
        resources :notifications
        
-       resources :files, only: [:index, :create] do 
+       resources :files, only: [:index, :create, :show] do 
          post :destroy_file, on: :collection
          post :create_conversation_file, on: :collection
          get :get_file_structure, on: :collection

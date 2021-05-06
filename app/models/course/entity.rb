@@ -11,8 +11,13 @@ module Course
                    for_sale: FOR_SALE }
     
     belongs_to :user
+    
     belongs_to :category, class_name: 'Course::Category',
                           foreign_key: :course_category_id
+                          
+    belongs_to :promo_video, class_name: 'User::File',
+                             foreign_key: :promo_video_id,
+                             required: false
     
     has_one :course_price, class_name: 'Course::Price', 
                            foreign_key: :course_id,

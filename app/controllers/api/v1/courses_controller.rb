@@ -40,6 +40,7 @@ class Api::V1::CoursesController < DashboardApiController
                                    :image,
                                    :status,
                                    :expiry_period,
+                                   :promo_video_id,
                                    course_price_attributes: {})
   end
   

@@ -35,8 +35,14 @@ class Tutor::FilesController < ApplicationController
   
   def destroy
     authorize @file
-    @file.destroy
-    redirect_back(fallback_location: tutor_files_path)
+    
+    if @file.can_be_destroyed?
+      @used_in_courses = false
+      @file.destroy
+    else    
+      @courses = @file.course_titles.uniq.join(', ')                
+      @used_in_courses = true
+    end
   end
   
   def sort 

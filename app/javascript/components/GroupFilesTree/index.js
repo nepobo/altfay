@@ -24,7 +24,7 @@ class GroupFilesTree extends React.Component {
   }
   
   componentDidMount() {
-    const onlyVideo = false //= this.props.target === 'lection'
+    const onlyVideo = this.props.target === 'coursePromoVideo'
     client.getFileStructure(onlyVideo).
     then((response) => {
       this.setState({ nodes: JSON.parse(response.file_structure), isLoading: false })
@@ -49,6 +49,8 @@ class GroupFilesTree extends React.Component {
   
   sendFiles = () => {
     const { target, courseId, sectionId, lectionId } = this.props
+    
+    console.log(this.state.checked)
     
     if ( target === "group") { 
       this.setState({ buttonDisabled: true })
@@ -107,6 +109,31 @@ class GroupFilesTree extends React.Component {
           toastrNotification({ type: 'error', title: 'Unable to attach resources' })
         }
       })
+    } else if ( target === "coursePromoVideo" ) {
+      const checked = this.state.checked
+      
+      if (checked.length === 0) {
+        toastrNotification({ type: 'warning', title: 'Select a file please'})
+        return
+      }
+      
+      if (checked.length > 1) {
+        toastrNotification({ type: 'warning', title: window.t('course.only_one_file')})
+        return
+      }
+      
+      this.setState({ buttonDisabled: true })
+      
+      client.getFile(this.state.checked[0])
+      .then(file => {
+        this.setState({ buttonDisabled: false })
+        if (file.id) {
+          this.props.onFileSelect(file)
+          this.handleClose()
+        } else {
+          toastrNotification({ type: 'error', title: 'Unable to select video file' })
+        }
+      })
     } else {
       return false
     } 
@@ -118,7 +145,7 @@ class GroupFilesTree extends React.Component {
     
     return (
       <>
-        { target !== 'lection' && target !== 'lection_resource' &&  
+        { target !== 'lection' && target !== 'lection_resource' && target !== 'coursePromoVideo' && 
           <a className="btn btn-sm btn-white d-flex align-items-center mg-r-5" href="#" onClick={() => this.handleOpen()}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-paperclip"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
             <span className="d-none d-sm-inline mg-l-5">

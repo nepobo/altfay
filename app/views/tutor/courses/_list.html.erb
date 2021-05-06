@@ -10,10 +10,10 @@
             </h5>
             <% if course.sub_title.present? %>
               <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
-              <p class="mg-b-0 tx-12 tx-color-03"><%= t('.category') %>: <%= course.category.name %></p>
+              <p class="mg-b-0 tx-12 tx-color-03 text-truncate"><%= t('.category') %>: <%= course.category.name %></p>
               <%= course_badge(course) %> 
             <% else %>
-              <p class="mg-b-0 tx-12 tx-color-03"><%= t('.category') %>: <%= course.category.name %></p>
+              <p class="mg-b-0 tx-12 tx-color-03 text-truncate"><%= t('.category') %>: <%= course.category.name %></p>
               <%= course_badge(course) %>
               <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"></p>
             <% end %>

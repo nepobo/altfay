@@ -8,6 +8,9 @@ ru:
        list:
          no_files: Файлы не найдены
          no_files_with_name: Файлы с именем `%{name}` не найдены
+       destroy:
+         unable_to_delete: Невозможно удалить файл 
+         belongs_to_courses: "Данный файл принадлежит курсам: %{courses}."
      folders:
        show:
          files: Файлы 

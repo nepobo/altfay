@@ -40,6 +40,10 @@ class User::File < ApplicationRecord
            as: :content,
            class_name: 'Course::Lection',
            dependent: :restrict_with_error
+  has_many :courses,
+           class_name: 'Course::Entity',
+           foreign_key: :promo_video_id,
+           dependent: :restrict_with_error         
            
   before_destroy :destroy_content
   
@@ -121,6 +125,16 @@ class User::File < ApplicationRecord
     self.group_ids = g_ids
     save
   end
+  
+  def course_titles
+    course_lections.map { |l| l.section&.course&.title }
+                   .compact + courses.map(&:title)
+  end  
+  
+  def can_be_destroyed?
+    return false if courses.any? || course_lections.any?
+    true
+  end  
   
   private
   

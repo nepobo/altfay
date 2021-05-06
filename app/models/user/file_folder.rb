@@ -1,21 +1,23 @@
 class User::FileFolder < ApplicationRecord
-  self.table_name = "user_folders"
+  self.table_name = 'user_folders'
   
   has_ancestry
   
-  belongs_to :owner, class_name: "User", 
+  belongs_to :owner, class_name: 'User', 
                      foreign_key: :user_id
-  belongs_to :conversation, class_name: "Chat::Conversation",
+  belongs_to :conversation, class_name: 'Chat::Conversation',
                             foreign_key: :chat_conversation_id,
                             required: false
   belongs_to :belongable, polymorphic: true, required: false                          
                                                       
-  has_many :files, class_name: "User::File",
+  has_many :files, class_name: 'User::File',
                    foreign_key: :folder_id,
-                   dependent: :destroy  
+                   dependent: :destroy
+                     
   has_many :group_contents, as: :contentable, 
-                            class_name: "User::Group::Content",
+                            class_name: 'User::Group::Content',
                             dependent: :destroy
+                            
   has_many :groups, through: :group_contents 
   
   before_destroy :destroy_descendants
@@ -75,7 +77,13 @@ class User::FileFolder < ApplicationRecord
   
   def total_files_size
     descendants.map { |d| d.files.count }.sum + files.count  
-  end  
+  end 
+  
+  def can_be_destroyed?
+    all_folder_files = [files + descendants.map { |d| d.files }].flatten
+    return true if all_folder_files.all? { |file| file.can_be_destroyed? }
+    false
+  end   
   
   private 
   

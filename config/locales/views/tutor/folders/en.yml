@@ -1,0 +1,6 @@
+en:
+  tutor:
+     folders:
+       destroy:
+         unable_to_delete: Unable to delete the folder
+         belongs_to_courses: Folder files belong to courses

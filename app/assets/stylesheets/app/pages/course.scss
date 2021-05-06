@@ -162,3 +162,29 @@
     cursor: move;
   }
 }
+
+.course-promo-video {
+  .promo-video-wrap {
+    position: relative;
+    width: 100%;
+    
+    .play-btn {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      
+      svg {
+        transition: all .2s ease;
+        fill: #fff;
+      }
+      
+      &:hover svg, &:focus svg {
+        cursor: pointer;
+        fill: #0168fa;
+      }
+    }
+  }
+}

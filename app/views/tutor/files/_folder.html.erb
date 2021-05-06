@@ -26,7 +26,7 @@
         <%= link_to show_move_dialog_tutor_folder_path(folder), class: "dropdown-item move", data: { modal: true } do %>
           <i data-feather="folder"></i> <%= t("move") %>
         <% end %>
-        <%= link_to tutor_folder_path(folder), method: :delete, class: "dropdown-item delete", data: { confirm: t("folder.destroy_confirm") } do %>
+        <%= link_to tutor_folder_path(folder), method: :delete, remote: :true, class: "dropdown-item delete", data: { confirm: t("folder.destroy_confirm") } do %>
           <i data-feather="trash"></i> <%= t("destroy") %>
         <% end %>
         <%= link_to convert_to_course_tutor_folder_path(folder), method: :post, class: "dropdown-item" do %>

@@ -145,6 +145,10 @@ en:
       filter_by_name: Filter by name
       edit_survey: Edit survey
       survey_report: Survey report
+      promo_video: Promo video
+      select_promo_video: Select video
+      curriculum_intro: The structure of the course consists of sections, which in turn can contain as many lectures as you like. Think about the structure, group the lectures into sections, and start creating the curriculum for your course.
+      promo_video_description: Add a video with brief course description. After watching a high-quality promotional video, the likelihood that students will enroll in your course can increase several times.
       license:
         start_date: Start Date
         expire_date: Expire Date

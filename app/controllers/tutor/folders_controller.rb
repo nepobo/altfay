@@ -49,12 +49,12 @@ class Tutor::FoldersController < ApplicationController
   end  
   
   def destroy
-    if @folder.destroy
-      flash[:success] = I18n.t("folder.destroyed")
-    else
-      flash[:alert] = I18n.t("folder.not_destroyed")
+    if @folder.can_be_destroyed?
+      @used_in_courses = false
+      @folder.destroy
+    else               
+      @used_in_courses = true
     end
-    redirect_to redirect_url
   end
   
   def sort 

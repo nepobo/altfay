@@ -41,19 +41,19 @@
             <%#= link_to show_copy_dialog_tutor_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
               <i data-feather="copy"></i> <%#= t("copy") %>
             <%# end %>
+            <%#= link_to tutor_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
+               <i data-feather="clock"></i> <%#= t("video.time_stamps.time_stamps") %>
+            <%# end %>
             -->
             <%= link_to show_move_dialog_tutor_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>
-            <%= link_to tutor_video_time_stamps_path(video), class: "dropdown-item", data: { modal: true } do %>
-              <i data-feather="clock"></i> <%= t("video.time_stamps.time_stamps") %>
-            <% end %>
-            <%= link_to tutor_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+            <%= link_to tutor_file_path(file), method: :delete, remote: true, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
             <%= link_to retranscode_tutor_video_path(video), method: :put, class: "dropdown-item" do %>
               <i data-feather="refresh-ccw"></i> Retranscode
-            <% end if current_user&.id == 38 && !video.multiformat %>
+            <% end if false %>
           <% end %>
         <% elsif file.document? %>
           <% document = file.content %>
@@ -75,7 +75,7 @@
             <%= link_to show_move_dialog_tutor_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>
-            <%= link_to tutor_file_path(file), method: :delete, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
+            <%= link_to tutor_file_path(file), method: :delete, remote: true, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
           <% end %>

@@ -187,31 +187,48 @@ class Curriculum extends React.Component {
                 }
                 { !isLoading && 
                   <div className="row">
-                    <div className="col-12">
-                      <SortableSectionsList 
-                        sections={sections}
-                        courseId={courseId}
-                        onUpdateSection={this.updateSection}
-                        onDeleteSection={this.deleteSection}
-                        onAddLection={this.addLection} 
-                        onUpdateLection={this.updateLection}
-                        onDeleteLection={this.deleteLection}
-                        onLectionsSortEnd={this.lectionsSortEnd}
-                        onSortEnd={this.onSortEnd}
-                        useDragHandle
-                        locale={locale}
-                      />
-                      
-                      <div className="row">
-                        <div className="col-md-12 text-right">
+                    { sections.length > 0 && 
+                      <div className="col-12">
+                        <SortableSectionsList 
+                          sections={sections}
+                          courseId={courseId}
+                          onUpdateSection={this.updateSection}
+                          onDeleteSection={this.deleteSection}
+                          onAddLection={this.addLection} 
+                          onUpdateLection={this.updateLection}
+                          onDeleteLection={this.deleteLection}
+                          onLectionsSortEnd={this.lectionsSortEnd}
+                          onSortEnd={this.onSortEnd}
+                          useDragHandle
+                          locale={locale}
+                        />
+                        
+                        <div className="row">
+                          <div className="col-md-12 text-right">
+                            <CourseSectionForm 
+                              courseId={courseId} 
+                              onAddSection={this.addSection}
+                              mode="new"  
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    }
+                    
+                    { sections.length === 0 &&
+                      <>
+                       <div className="col-12 text-center mg-b-20">
+                         { window.t('course.curriculum_intro') }
+                       </div>
+                       <div className="col-12 text-center">
                           <CourseSectionForm 
                             courseId={courseId} 
                             onAddSection={this.addSection}
                             mode="new"  
                           />
-                        </div>
-                      </div>
-                    </div>
+                       </div>  
+                      </>
+                    }  
                   </div>
                 }
               </div>

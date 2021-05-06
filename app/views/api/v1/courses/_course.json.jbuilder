@@ -1,5 +1,5 @@
 json.extract! course, :id, :title, :sub_title, :description, :status,
-                      :slug, :expiry_period
+                      :slug, :expiry_period, :promo_video_id
 
 json.category do
   json.id course.category.id
@@ -22,6 +22,10 @@ json.author do
   json.short_description course.user&.page.short_description
   json.description course.user&.page.description
 end  
+
+json.promo_video do
+  json.partial! 'api/v1/files/file', file: course.promo_video
+end if course.promo_video.present? 
 
 json.price course.price
 json.discount_price course.discount_price

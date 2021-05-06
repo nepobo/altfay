@@ -3,9 +3,11 @@ import { client } from '../Client'
 import { Formik, Field } from 'formik'
 import * as Yup from 'yup'
 import CourseCreatorNav from './CourseCreatorNav'
+import GroupFilesTree from '../GroupFilesTree'
 import { toastrNotification } from '../../helpers/Toastr'
 import { Editor } from '@tinymce/tinymce-react'
 import ImageCropper from './ImageCropper'
+import noimage from '../../images/noimage.png'
   
 class Details extends React.Component {
   
@@ -14,6 +16,7 @@ class Details extends React.Component {
     
     this.state = {
       descriptionEditorContent: props.course.description,
+      promoVideo: props.course.promo_video,
       imageSrc: null
     }
   }
@@ -25,11 +28,19 @@ class Details extends React.Component {
   updateImageSrc = (src) => {
     this.setState({ imageSrc: src })
   }
+  
+  handlePromoVideoSelect = (selectedFile) => {
+    this.setState({ promoVideo: selectedFile })
+  }
+  
+  openPromoVideoSelector = () => {
+    this.refs.promoVideoSelector.handleOpen()
+  }
     
   render() {
     const { locale, courseId } = this.props.match.params,
           { course, categories } = this.props,
-          { descriptionEditorContent, imageSrc }  = this.state
+          { descriptionEditorContent, imageSrc, promoVideo }  = this.state
     
     const validationSchema = Yup.object().shape({
       title: Yup.string()
@@ -59,13 +70,15 @@ class Details extends React.Component {
                                    sub_title: course.sub_title || "",
                                    course_category_id: course.category.id,
                                    expiry_period: course.expiry_period || 0,
-                                   description: descriptionEditorContent
+                                   description: descriptionEditorContent,
+                                   promo_video_id: course.promo_video_id
                                 }}
                   validationSchema={validationSchema}
                   onSubmit={(values, { setSubmitting }) => {
                     let data = values
                     data['description'] = this.state.descriptionEditorContent
                     if (imageSrc) { data['image'] = imageSrc }
+                    if (promoVideo && promoVideo.id) { data['promo_video_id'] = promoVideo.id }
                     client.updateCourse(course.id, values)
                     .then((course) => {
                       if (course.id) {
@@ -179,18 +192,37 @@ class Details extends React.Component {
                       <div className="form-group">
                         <label>{ window.t('course.image') }</label>
                         <div className="row">
-                          <div className="col-12">
-                            <div className="d-flex">
-                              <div>
-                                <figure className="pos-relative mg-b-0">
-                                  <img src={imageSrc || course.image_url} className="img-fit-cover" style={{maxWidth: '350px', height: 'auto'}} />
-                                </figure>
-                              </div>
-                              <div className="mg-l-30">
-                                { window.t('course.image_requirements') }
-                                <ImageCropper onUpdateImage={this.updateImageSrc} />
-                              </div>
-                            </div>
+                          <div className="col-sm-6 col-md-3">
+                            <figure className="pos-relative mg-b-0">
+                              <img src={imageSrc || course.image_url} className="img-fit-cover" style={{maxWidth: '250px', height: 'auto'}} />
+                            </figure>
+                          </div>
+                          <div className="col-sm-6 col-md-9">
+                            <div className="mg-b-10">{ window.t('course.image_requirements') }</div>
+                            <ImageCropper onUpdateImage={this.updateImageSrc} />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="form-group">
+                        <label>{ window.t('course.promo_video') }</label>
+                        <div className="row">
+                          <div className="col-sm-6 col-md-3">
+                            <figure className="pos-relative mg-b-0">
+                              { promoVideo && promoVideo.image_url 
+                                ?
+                                <a href={ Routes.tutor_video_path(promoVideo.content_id) } data-modal="true" >
+                                  <img src={promoVideo.image_url} className="img-fit-cover" style={{width: '100%', height: 'auto'}} />
+                                </a>
+                                :
+                                <img src={noimage} className="img-fit-cover" style={{width: '100%', height: 'auto'}} />
+                              }  
+                            </figure>
+                          </div>
+                          <div className="col-sm-6 col-md-9">
+                            <div>{ window.t('course.promo_video_description') }</div>
+                            <button className="btn btn-xs btn-white mg-t-10" type="button" onClick={() => this.openPromoVideoSelector()}>
+                              { window.t('course.select_promo_video') }
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -204,6 +236,12 @@ class Details extends React.Component {
                     </form>
                   )}
                 </Formik>
+                <GroupFilesTree 
+                  ref="promoVideoSelector" 
+                  target="coursePromoVideo" 
+                  courseId={courseId}
+                  onFileSelect={this.handlePromoVideoSelect}
+                />
               </div>
             </div>
           </div>

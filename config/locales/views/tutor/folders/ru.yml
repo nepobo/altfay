@@ -1,0 +1,6 @@
+ru:
+  tutor:
+     folders:
+       destroy:
+         unable_to_delete: Невозможно удалить папку
+         belongs_to_courses: Файлы, содержащиеся в папке были добавлены в курсы
