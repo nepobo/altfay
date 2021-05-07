@@ -138,6 +138,8 @@ class MeetingsController < ApplicationController
       @meeting.owner.add_subscriber(current_user)
     end
     
+    session = @meeting.sessions.ordered.last
+    
     if @meeting.running? || (current_user && @meeting.owned_by?(current_user))
       # Determine if the user needs to join as a moderator.
       opts[:user_is_moderator] = @meeting.owned_by?(current_user)
@@ -146,7 +148,7 @@ class MeetingsController < ApplicationController
       settings = JSON.parse(@meeting[:settings])
       opts[:join_via_html5] = true
             
-      @meeting.add_attendee(current_user) if current_user
+      session.add_attendee(current_user) if current_user
 
       @meeting_join_url = @meeting.join_path(@join_name, opts, current_user&.uid)
       
@@ -163,7 +165,7 @@ class MeetingsController < ApplicationController
   def destroy
     @meeting.destroy if @meeting.can_managed_by?(current_user)
   rescue => exception
-    flash[:alert] = I18n.t("meeting.destroy_meeting_error")
+    flash[:alert] = I18n.t('meeting.destroy_meeting_error')
   ensure 
     redirect_to meetings_path
   end
@@ -175,14 +177,13 @@ class MeetingsController < ApplicationController
 
     # Include the user's choices for the meeting settings
     settings = JSON.parse(@meeting[:settings])
-    opts[:mute_on_start] = settings["muteOnStart"] if settings["muteOnStart"]
-    
-    @meeting.add_attendee(current_user)
-    
+    opts[:mute_on_start] = settings['muteOnStart'] if settings['muteOnStart']
+        
     begin
       redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
     rescue BigBlueButton::BigBlueButtonException => exc
-      redirect_to meeting_path(@meeting), alert: I18n.t(exc.key.to_s.underscore, default: I18n.t("bigbluebutton_exception"))
+      error = I18n.t(exc.key.to_s.underscore, default: I18n.t('bigbluebutton_exception'))
+      redirect_to meeting_path(@meeting), alert: error
     end
 
     # Notify users that the room has started.
@@ -195,7 +196,7 @@ class MeetingsController < ApplicationController
   end
   
   def notify
-    flash[:success] = I18n.t("meeting.notifications_were_successfully_sent")
+    flash[:success] = I18n.t('meeting.notifications_were_successfully_sent')
     @meeting.send_new_meeting_notifications
     redirect_back(fallback_location: root_path)
   end

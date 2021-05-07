@@ -592,7 +592,7 @@ class User < ApplicationRecord
       return unless cphone.valid?
       users_scope = User.where(phone_e164: cphone.e164)
       users_scope = users_scope.where.not(id: self.id) unless new_record?
-      errors.add(:phone, I18n.t("user.phone.has_already_been_taken")) if users_scope.any?
+      errors.add(:phone, I18n.t('user.phone.has_already_been_taken')) if users_scope.any?
     end
 
     def get_recordings(meetings, only_public=false)

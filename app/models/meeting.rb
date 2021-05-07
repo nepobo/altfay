@@ -17,35 +17,47 @@ class Meeting < ApplicationRecord
                       :for_groups,
                       :registration ], _prefix: :access
       
-  belongs_to :owner, class_name: "User", foreign_key: :user_id
-  belongs_to :creator, class_name: "User", required: false
-  belongs_to :group, class_name: "User::Group", required: false
-  belongs_to :conversation, class_name: "Chat::Conversation", 
+  belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  belongs_to :creator, class_name: 'User', required: false
+  belongs_to :group, class_name: 'User::Group', required: false
+  belongs_to :conversation, class_name: 'Chat::Conversation', 
                             foreign_key: :chat_conversation_id,
                             required: false
                             
-  belongs_to :company_group, class_name: "Company::Group", 
+  belongs_to :company_group, class_name: 'Company::Group', 
                              foreign_key: :company_group_id,
                              required: false
 
   has_many :meeting_participants, 
-           class_name: "Meeting::Participant", 
+           class_name: 'Meeting::Participant', 
            dependent: :destroy
+           
   has_many :participants, 
            through: :meeting_participants, 
            source: :user
+           
   has_many :meeting_groups, 
-           class_name: "Meeting::Group", 
+           class_name: 'Meeting::Group', 
            dependent: :destroy
+           
   has_many :groups, through: :meeting_groups
+  
   has_many :attendees, 
-           class_name: "Meeting::Attendee", 
+           class_name: 'Meeting::Attendee', 
            dependent: :destroy
+           
+  has_many :sessions,
+           class_name: 'Meeting::Session',
+           dependent: :nullify
+           
+  has_many :meeting_recordings,
+           class_name: 'Meeting::Recording',
+           dependent: :nullify  
   
   before_save :set_start_time
   before_create :setup
   after_save :check_subscriptions
-  before_destroy :delete_all_recordings
+  #before_destroy :delete_all_recordings
 
   validates :name, presence: true
   validates :bbb_id, uniqueness: true
@@ -97,7 +109,7 @@ class Meeting < ApplicationRecord
   end
   
   def schedule_rule_title
-    return I18n.t("meeting.one_time_meeting") if recurring.empty?
+    return I18n.t('meeting.one_time_meeting') if recurring.empty?
     rule.to_s
   rescue => e 
     logger.error e
@@ -156,18 +168,18 @@ class Meeting < ApplicationRecord
       attendeePW: attendee_pw,
       moderatorOnlyMessage: options[:moderator_message],
       muteOnStart: options[:mute_on_start] || false,
-      welcome: I18n.t("meeting.wellcome_text", meeting_name: self.name),
+      welcome: I18n.t('meeting.wellcome_text', meeting_name: self.name),
       autoStartRecording: owner.school_tutor? && owner.company&.record_all_meetings,
-      "meta_#{META_LISTED}": false, #by default visible only for author and participants
+      "meta_#{META_LISTED}": false,
     }
     
     # Send the create request.
     begin
       meeting = bbb.create_meeting(name, bbb_id, create_options)
-      # Update session info.
-      unless meeting[:messageKey] == 'duplicateWarning'
-        update_attributes(sessions: sessions + 1, last_session: DateTime.now)
-      end
+      unless sessions.exists?(bbb_meeting_id: meeting[:internalMeetingID])
+        session = sessions.create(bbb_meeting_id: meeting[:internalMeetingID])
+        session.add_attendee(owner)
+      end  
     rescue BigBlueButton::BigBlueButtonException => exc
       puts "BigBlueButton failed on create: #{exc.key}: #{exc.message}"
       raise exc
@@ -249,12 +261,7 @@ class Meeting < ApplicationRecord
   def public_meeting?
     access_public?
   end  
-    
-  def add_attendee(user)
-    #return false if user == owner
-    attendees.create(user_id: user.id)
-  end
-  
+      
   def has_attendee?(user)
     return false unless user
     attendees.exists?(user_id: user.id)
@@ -295,7 +302,7 @@ class Meeting < ApplicationRecord
     participant = meeting_participants.new(user_id: candidate.id)
     owner.add_subscriber(candidate)
     participant.save
-  end  
+  end
     
   private
   

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210506071853) do
+ActiveRecord::Schema.define(version: 20210507155423) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -393,6 +393,7 @@ ActiveRecord::Schema.define(version: 20210506071853) do
     t.integer "meeting_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "session_id"
     t.index ["meeting_id"], name: "index_meeting_attendees_on_meeting_id"
     t.index ["user_id"], name: "index_meeting_attendees_on_user_id"
   end
@@ -411,6 +412,31 @@ ActiveRecord::Schema.define(version: 20210506071853) do
     t.datetime "updated_at", null: false
     t.index ["meeting_id"], name: "index_meeting_participants_on_meeting_id"
     t.index ["user_id"], name: "index_meeting_participants_on_user_id"
+  end
+
+  create_table "meeting_recordings", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "meeting_id", null: false
+    t.integer "session_id", null: false
+    t.string "bbb_meeting_id", null: false
+    t.string "bbb_recording_id", null: false
+    t.string "name"
+    t.string "url"
+    t.datetime "start_time"
+    t.integer "visibility", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_recordings_on_meeting_id"
+    t.index ["session_id"], name: "index_meeting_recordings_on_session_id"
+    t.index ["user_id"], name: "index_meeting_recordings_on_user_id"
+  end
+
+  create_table "meeting_sessions", force: :cascade do |t|
+    t.integer "meeting_id", null: false
+    t.string "bbb_meeting_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_sessions_on_meeting_id"
   end
 
   create_table "meetings", force: :cascade do |t|
