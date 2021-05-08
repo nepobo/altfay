@@ -1,7 +1,7 @@
 import React from 'react'
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer'
 
-const ContentDocument = (props) => {
+const ContentDocument = React.memo(props => {
   const lection = props.lection
   
   return (
@@ -20,6 +20,6 @@ const ContentDocument = (props) => {
       />
     </div>
   )
-}
+})
 
 export default ContentDocument

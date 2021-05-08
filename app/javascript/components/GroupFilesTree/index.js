@@ -24,7 +24,7 @@ class GroupFilesTree extends React.Component {
   }
   
   componentDidMount() {
-    const onlyVideo = this.props.target === 'coursePromoVideo'
+    const onlyVideo = (this.props.target === 'coursePromoVideo')
     client.getFileStructure(onlyVideo).
     then((response) => {
       this.setState({ nodes: JSON.parse(response.file_structure), isLoading: false })
