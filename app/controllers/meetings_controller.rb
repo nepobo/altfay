@@ -150,7 +150,7 @@ class MeetingsController < ApplicationController
             
       session.add_attendee(current_user) if current_user
 
-      @meeting_join_url = @meeting.join_path(@join_name, opts, current_user&.uid)
+      @meeting_join_url = @meeting.join_path(@join_name, opts, current_user)
       
       respond_to do |format|
         format.html { redirect_to @meeting_join_url }
@@ -180,7 +180,7 @@ class MeetingsController < ApplicationController
     opts[:mute_on_start] = settings['muteOnStart'] if settings['muteOnStart']
         
     begin
-      redirect_to @meeting.join_path(current_user.full_name, opts, current_user.uid)
+      redirect_to @meeting.join_path(current_user.full_name, opts, current_user)
     rescue BigBlueButton::BigBlueButtonException => exc
       error = I18n.t(exc.key.to_s.underscore, default: I18n.t('bigbluebutton_exception'))
       redirect_to meeting_path(@meeting), alert: error

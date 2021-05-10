@@ -419,11 +419,15 @@ ActiveRecord::Schema.define(version: 20210507155423) do
     t.integer "meeting_id", null: false
     t.integer "session_id", null: false
     t.string "bbb_meeting_id", null: false
+    t.string "bbb_internal_meeting_id", null: false
     t.string "bbb_recording_id", null: false
     t.string "name"
     t.string "url"
     t.datetime "start_time"
+    t.datetime "end_time"
     t.integer "visibility", default: 0
+    t.bigint "length", default: 0
+    t.bigint "size", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["meeting_id"], name: "index_meeting_recordings_on_meeting_id"
@@ -434,6 +438,7 @@ ActiveRecord::Schema.define(version: 20210507155423) do
   create_table "meeting_sessions", force: :cascade do |t|
     t.integer "meeting_id", null: false
     t.string "bbb_meeting_id", null: false
+    t.string "bbb_internal_meeting_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["meeting_id"], name: "index_meeting_sessions_on_meeting_id"

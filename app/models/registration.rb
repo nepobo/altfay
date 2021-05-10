@@ -26,7 +26,6 @@ class Registration
     ActiveRecord::Base.transaction do
       create_user
       set_user_time_zone
-      create_default_meeting
       #activate pupil role by default for new users
       @user.add_role :pupil
       subscribe_user
@@ -80,14 +79,6 @@ class Registration
     user_time_zone = ActiveSupport::TimeZone::MAPPING.key(time_zone)
     return unless user_time_zone
     @user.time_zone = user_time_zone 
-    @user.save!
-  end
-  
-  def create_default_meeting
-    meeting = Meeting.create!(owner: @user,
-                              default: true,
-                              name: I18n.t("default_meeting", name: @user.full_name))
-    @user.default_meeting = meeting
     @user.save!
   end
   

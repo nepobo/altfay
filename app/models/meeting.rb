@@ -73,8 +73,7 @@ class Meeting < ApplicationRecord
   scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
   scope :ordered_by_last_session, -> { order(last_session: :desc) }
   scope :with_name, 
-        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }
-  scope :not_default, -> { where(default: nil) }             
+        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }         
   
   alias_method :meeting_attendees, :attendees
   
@@ -160,7 +159,7 @@ class Meeting < ApplicationRecord
   end  
   
   # Creates a meeting on the BigBlueButton server.
-  def start_session(options = {})
+  def start_session(options = {}, user)
     create_options = {
       record: options[:meeting_recorded].to_s,
       logoutURL: options[:meeting_logout_url] || '',
@@ -176,10 +175,10 @@ class Meeting < ApplicationRecord
     # Send the create request.
     begin
       meeting = bbb.create_meeting(name, bbb_id, create_options)
-      unless sessions.exists?(bbb_meeting_id: meeting[:internalMeetingID])
-        session = sessions.create(bbb_meeting_id: meeting[:internalMeetingID])
-        session.add_attendee(owner)
-      end  
+      session = sessions.
+                find_or_create_by(bbb_internal_meeting_id: meeting[:internalMeetingID],
+                                  bbb_meeting_id: meeting[:meetingID])
+      session.add_attendee(user) if user  
     rescue BigBlueButton::BigBlueButtonException => exc
       puts "BigBlueButton failed on create: #{exc.key}: #{exc.message}"
       raise exc
@@ -187,9 +186,9 @@ class Meeting < ApplicationRecord
   end
 
   # Returns a URL to join a user into a meeting.
-  def join_path(name, options = {}, uid = nil)
+  def join_path(name, options = {}, user)
     # Create the meeting, even if it's running
-    start_session(options)
+    start_session(options, user)
 
     # Set meeting options.
     options[:meeting_logout_url] ||= nil
@@ -211,7 +210,7 @@ class Meeting < ApplicationRecord
 
     # Generate the join URL.
     join_opts = {}
-    join_opts[:userID] = uid if uid
+    join_opts[:userID] = user&.uid
     join_opts[:joinViaHtml5] = true
     if owner.school_tutor?
       join_opts["userdata-bbb_listen_only_mode"] = owner.company.allow_listen_only_mode 

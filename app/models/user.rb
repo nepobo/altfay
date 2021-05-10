@@ -15,10 +15,6 @@ class User < ApplicationRecord
     
   attr_accessor :reset_token
     
-  belongs_to :default_meeting, 
-             class_name: 'Meeting', 
-             foreign_key: :meeting_id, 
-             required: false
   belongs_to :main_tutor, 
              class_name: 'User', 
              foreign_key: :main_tutor_id, 
@@ -271,8 +267,7 @@ class User < ApplicationRecord
   end
   
   def accessible_meetings
-    Meeting.not_default
-           .where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
+    Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
   end
   
   def contacts
