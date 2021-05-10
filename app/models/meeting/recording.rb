@@ -1,4 +1,8 @@
+require 'bbb_api'
+
 class Meeting::Recording < ApplicationRecord
+  include ::BbbApi
+  
   self.table_name = 'meeting_recordings'
   
   enum visibility: [ :private, :public ], _prefix: :visibility
@@ -18,6 +22,8 @@ class Meeting::Recording < ApplicationRecord
             :bbb_recording_id,
             presence: true
             
+  before_destroy :delete_bbb_recording          
+            
   scope :ordered, -> { order(start_time: :desc) }          
             
   def self.available_for(user)
@@ -31,5 +37,16 @@ class Meeting::Recording < ApplicationRecord
   
   def owned_by?(user)
     owner == user
-  end           
+  end
+  
+  private
+  
+  def delete_bbb_recording
+    bbb.delete_recordings(self.bbb_recording_id)
+  end
+  
+  def update_bbb_recording(meta)
+    meta[:recordID] = self.bbb_recording_id
+    bbb.send_api_request("updateRecordings", meta)
+  end         
 end

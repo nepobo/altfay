@@ -31,7 +31,7 @@ en:
   recordings:
     update:
       updated: Recording is successfully updated
-      not_update: Unable to update recording
+      not_updated: Unable to update recording
   companies:
     meetings:
       create:

@@ -4,7 +4,7 @@
       <div class="dropdown-file">
         <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
         <div class="dropdown-menu dropdown-menu-right">
-          <%= link_to "#", class: "dropdown-item rename", data: { toggle: "modal", target: "#recordingModal#{ recording.id }" } do %> 
+          <%= link_to edit_recording_path(recording), class: "dropdown-item rename", data: { modal: true } do %> 
             <i data-feather="edit"></i> <%= t("edit") %>
           <% end %>
           <%= link_to recording_path(recording), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>

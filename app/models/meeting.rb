@@ -58,7 +58,6 @@ class Meeting < ApplicationRecord
   before_save :set_start_time
   before_create :setup
   after_save :check_subscriptions
-  #before_destroy :delete_all_recordings
 
   validates :name, presence: true
   validates :bbb_id, uniqueness: true
@@ -232,16 +231,6 @@ class Meeting < ApplicationRecord
     format_recordings(res, [self])
   end
 
-  def update_recording(record_id, meta)
-    meta[:recordID] = record_id
-    bbb.send_api_request("updateRecordings", meta)
-  end
-
-  # Deletes a recording from a room.
-  def delete_recording(record_id)
-    bbb.delete_recordings(record_id)
-  end
-  
   def public_meeting?
     access_public?
   end  
@@ -317,13 +306,7 @@ class Meeting < ApplicationRecord
     self.time_zone = owner.time_zone
     self.start_time = Time.zone.local_to_utc(self.start_time)
   end  
-  
-  # Deletes all recordings associated with the meeting.
-  def delete_all_recordings
-    record_ids = recordings.map { |r| r[:recordID] }
-    delete_recording(record_ids) unless record_ids.empty?
-  end
-  
+    
   def check_subscriptions
     return unless participants.any?
     participants_without_subscription = participants.where.not(id: owner.pupils.pluck(:id))

@@ -14,27 +14,24 @@ class RecordingsController < ApplicationController
   
   def show
     render layout: 'recording'
-  end  
+  end 
+  
+  def edit
+    respond_modal_with @recording
+  end   
     
-  def update 
-    meta = {
-      "meta_#{META_LISTED}" => (params[:state] == "public"),
-      "meta_name" => params[:name]
-    }
-
-    res = @meeting.update_recording(@recording_id , meta)
-
-    if res[:updated] 
-      flash[:success] = t('updated')
+  def update
+    if @recording.update(recording_params)
+      flash[:success] = t('.updated')
     else 
-      flash[:alert] = t('not_updated')
+      flash[:alert] = t('.not_updated')
     end         
-      
-    redirect_to recordings_path
+
+    respond_modal_with @recording, location: redirect_back_url(fallback_url: recordings_path)
   end
 
   def destroy
-    @meeting.delete_recording(params[:id])
+    @recording.destroy
     redirect_to recordings_path
   end
 
@@ -44,7 +41,11 @@ class RecordingsController < ApplicationController
     @recording = Meeting::Recording.find params[:id]
   end
 
-  def verify_meeting_ownership
+  def verify_ownership
     redirect_to recordings_path unless @recording.owned_by?(current_user)
   end
+  
+  def recording_params
+    params.require(:recording).permit(:name, :visibility)
+  end  
 end
