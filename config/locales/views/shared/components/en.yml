@@ -7,3 +7,9 @@ en:
           title: Visibility
           public: Public
           unlisted: Visible only for participants
+      recording:
+        recorded_on: Recorded on %{date}
+        visibility:
+          title: Visibility
+          public: Public
+          unlisted: Visible only for participants    

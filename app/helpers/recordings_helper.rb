@@ -1,24 +1,17 @@
 # frozen_string_literal: true
 
 module RecordingsHelper
-  # Helper for converting BigBlueButton dates into the desired format.
   def recording_date(date)
-    l(date, format: :long)#.strftime("%B #{date.day.ordinalize}, %Y.")
+    l(date, format: :long)
   end
 
-  # Helper for converting BigBlueButton dates into a nice length string.
-  def recording_length(playbacks)
-    # Stats format currently doesn't support length.
-    valid_playbacks = playbacks.reject { |p| p[:type] == "statistics" }
-    return "0 #{I18n.t("minutes")}" if valid_playbacks.empty?
-
-    len = valid_playbacks.first[:length]
-    if len > 60
-      "#{(len / 60).to_i} #{I18n.t("hours")} #{len % 60} #{I18n.t("minutes")}"
-    elsif len == 0
+  def recording_length(length)
+    if length > 60
+      "#{(length / 60).to_i} #{I18n.t("hours")} #{length % 60} #{I18n.t("minutes")}"
+    elsif length == 0
       "< 1 #{I18n.t("minutes")}"
     else
-      "#{len} #{I18n.t("minutes")}"
+      "#{length} #{I18n.t("minutes")}"
     end
   end
 
@@ -31,7 +24,8 @@ module RecordingsHelper
     Meeting.find_by(bbb_id: bbb_id)&.uid#[:uid]
   end
   
-  def recording_url(url)
+  def recording_bbb_url(url)
+    url.strip!
     if url.include?('online.altfay.com')
       url.gsub('online.altfay.com', 'meeting.altfay.com')
     elsif url.include?('conference.altfay.com')

@@ -64,16 +64,16 @@ class Meeting < ApplicationRecord
   validates :participant_ids, presence: true, if: :need_participants_validation
   validates :group_ids, presence: true, if: :need_groups_validation
   
-  scope :upcoming, -> { where("start_time >= ? OR recurring IS NOT NULL", 
+  scope :upcoming, -> { where('start_time >= ? OR recurring IS NOT NULL', 
                                Date.current.beginning_of_month) }
-  scope :previous, -> { where("start_time < ?", Time.current) }
+  scope :previous, -> { where('start_time < ?', Time.current) }
   scope :owned_by, -> (tutor_ids) { where(user_id: tutor_ids) }
   scope :ordered, -> { order(start_time: :asc) }
   scope :descending, -> { order(start_time: :desc) }
   scope :started_today, -> { where(last_session: (Time.current.beginning_of_day..Time.current.end_of_day)) }
   scope :ordered_by_last_session, -> { order(last_session: :desc) }
   scope :with_name, 
-        -> (query) { where("lower(name) LIKE ?", "%#{query.try(:downcase)}%") }         
+        -> (query) { where('lower(name) LIKE ?', "%#{query.try(:downcase)}%") }         
   
   alias_method :meeting_attendees, :attendees
   
@@ -224,17 +224,6 @@ class Meeting < ApplicationRecord
     ActionCable.server.broadcast("#{uid}_waiting_channel", action: "started")
   end
 
-  # Retrieves all the users in a room.
-  def bbb_participants
-    res = bbb.get_meeting_info(bbb_id, nil)
-    res[:attendees].map do |att|
-      User.find_by(uid: att[:userID])
-    end
-  rescue BigBlueButton::BigBlueButtonException
-    # The meeting is most likely not running.
-    []
-  end
-
   # Fetches all recordings for a meeting.
   def recordings
     res = bbb.get_recordings(meetingID: bbb_id)
@@ -320,7 +309,7 @@ class Meeting < ApplicationRecord
   end  
   
   def dont_send_notifications
-    self.default? #|| !self.send_email
+    self.default?
   end  
   
   # Generates a uid for the meeting and BigBlueButton.  

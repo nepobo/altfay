@@ -11,6 +11,13 @@ class Meeting::Session < ApplicationRecord
   
   scope :ordered, -> { order(:created_at) }
   
+  def self.attended_by(user)
+    return none unless user
+    
+    joins(:attendees)
+    .where('meeting_attendees.user_id = ?', user.id)
+  end  
+  
   def add_attendee(user)
     attendees.create(user_id: user.id, meeting_id: meeting.id)
   end

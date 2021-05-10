@@ -1,16 +1,20 @@
 # frozen_string_literal: true
 
 class RecordingsController < ApplicationController
-  before_action :find_meeting, only: [:update, :destroy]
-  before_action :verify_meeting_ownership, only: [:update, :destroy]
+  before_action :find_recording, except: :index
+  before_action :verify_ownership, only: [:update, :destroy]
 
   META_LISTED = "gl-listed"
     
   respond_to :html, :json
   
   def index 
-    @recordings = current_user.all_recordings
+    @recordings = Meeting::Recording.available_for(current_user)
   end
+  
+  def show
+    render layout: 'recording'
+  end  
     
   def update 
     meta = {
@@ -36,13 +40,11 @@ class RecordingsController < ApplicationController
 
   private
 
-  def find_meeting
-    @recording_id = params[:id]
-    @meeting = Meeting.find_by!(bbb_id: params[:meetingID])
+  def find_recording
+    @recording = Meeting::Recording.find params[:id]
   end
 
   def verify_meeting_ownership
-    redirect_to recordings_path unless ( @meeting.owned_by?(current_user) ||
-                                             current_user.admin? )
+    redirect_to recordings_path unless @recording.owned_by?(current_user)
   end
 end

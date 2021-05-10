@@ -7,3 +7,9 @@ ru:
           title: Видимость
           public: Общедоступно
           unlisted: Доступно только для участников
+      recording:
+        recorded_on: "Записано %{date}"
+        visibility:
+          title: Видимость
+          public: Общедоступно
+          unlisted: Доступно только для участников    

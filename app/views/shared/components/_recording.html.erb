@@ -1,0 +1,45 @@
+<div class="col-6 col-sm-4 col-md-3 col-lg-3 file-recording">
+  <div class="card card-file">
+    <% if recording.owner == current_user %>
+      <div class="dropdown-file">
+        <a href="" class="dropdown-link" data-toggle="dropdown"><i data-feather="more-vertical"></i></a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <%= link_to "#", class: "dropdown-item rename", data: { toggle: "modal", target: "#recordingModal#{ recording.id }" } do %> 
+            <i data-feather="edit"></i> <%= t("edit") %>
+          <% end %>
+          <%= link_to recording_path(recording), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+            <i data-feather="trash"></i> <%= t("destroy") %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <div class="card-file-thumb tx-pink" >
+      <%= link_to recording_path(recording), target: "_blank" do %>
+        <i class="far fa-file-video"></i>
+      <% end %>  
+    </div>
+    <div class="card-body">
+      <h6><text><%= link_to recording.name, recording_url(recording.url), class: "link-02", target: "_blank" %></text></h6>
+      <p class="text-truncate recording-date">
+        <%= t(".recorded_on", date: recording_date(recording.start_time)) %>
+      </p>
+      <% if recording.owner == current_user %>
+        <p class="text-truncate recording-visibility">
+          <%= t(".visibility.title") %>: 
+          <% if recording.visible_for_all? %> 
+            <%= t(".visibility.public") %>
+          <% else %>
+            <%= t(".visibility.unlisted") %>
+          <% end %> 
+        </p>
+      <% else %>
+        <p class="text-truncate recording-visibility">
+          <%= t("tutor.tutor") %>: <%= recording.owner.full_name %> 
+        </p>
+      <% end %>  
+    </div>
+    <div class="card-footer">
+      <%= recording_length(recording.length) %>
+    </div>
+  </div>
+</div>

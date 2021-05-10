@@ -1,0 +1,50 @@
+<% content_for :page_title, t('.recordings') %>
+
+<% content_for :page_actions do %>
+  <div class="search-form mg-t-20 mg-sm-t-0" id="search_bar">
+    <input type="search" class="form-control" placeholder="<%= t('search') %>">
+    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+  </div>
+<% end %>
+
+<!--
+<div class="">
+  <iframe src="https://meeting.altfay.com/playback/presentation/2.3/5277b7388c4fd8c61a82b4a8397917a6542d351d-1615359656966" frameborder="0" width="100%" height="600px">
+  </iframe>
+</div>
+-->
+
+<div id="recordings" class="mg-t-20">
+  <div id="no_recordings_found" class="row" style="display: none;">
+    <div class="col-md-12 text-center" >
+      <div class="card">
+        <div class="card-body tx-16">
+          <%= t(".no_matched_recordings") %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <% if @recordings && @recordings.any? %>
+    <div class="row">
+      <% @recordings.each do |recording| %>
+        <%= render "shared/components/recording_row", recording: recording %>
+      <% end %>
+    </div>
+    <% content_for :modals do %>
+      <% @recordings.each do |recording| %>
+        <%= render "form_modal", recording: recording %>
+      <% end %>  
+    <% end %>  
+  <% else %>
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <div class="card">
+          <div class="card-body tx-16">
+            <%= t(".no_user_recordings") %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %> 
+</div>
