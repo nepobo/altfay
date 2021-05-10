@@ -15,6 +15,12 @@ class Meeting::Recording < ApplicationRecord
              foreign_key: :session_id
   belongs_to :meeting
   
+  has_many :recording_users,
+           class_name: 'Meeting::RecordingUser',
+           foreign_key: :recording_id
+  
+  has_many :users, through: :recording_users         
+  
   validates :name, 
             :url, 
             :bbb_meeting_id,
@@ -29,9 +35,9 @@ class Meeting::Recording < ApplicationRecord
   def self.available_for(user)
     return none unless user
     
-    attended_sessions = Meeting::Session.attended_by(user)
-    
-    where('user_id = ? OR session_id IN (?)', user.id, attended_sessions.pluck(:id))
+    joins(:recording_users)
+    .where('meeting_recordings.user_id = ? OR 
+            meeting_recording_users.user_id = ?', user.id, user.id)
     .ordered    
   end
   

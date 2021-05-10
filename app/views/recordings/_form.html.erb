@@ -18,6 +18,13 @@
           <%= f.select :visibility, options_for_select([[t('.visibility_private'), 'private'], [t('.visibility_public'), 'public']], recording.visibility), {include_blank: false}, {class: "form-control"} %>
         </div>
       </div>
+      <br/>
+      <div class="row">
+        <div class="col-md-12">
+          <%= f.label :user_ids, t('.users'), class: "form-label" %>
+          <%= f.select :user_ids, options_for_select(current_user.contacts.collect { |c| [c.full_name, c.id] }, recording.user_ids),  {include_blank: false}, {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 4", "data-live-search": "true"} %>
+        </div>
+      </div>
     </div>
   </div>  
   <div class="card-footer text-right">

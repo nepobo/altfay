@@ -72,6 +72,9 @@ namespace :recordings do
         
         if session_recording.save 
           puts "success #{session_recording.name}"
+          session.attendees.each do |attendee|
+            session_recording.recording_users.create!(user_id: attendee.user_id)
+          end
         else
           puts "error #{session_recording.name}"
           puts session_recording.errors.full_messages
@@ -80,6 +83,18 @@ namespace :recordings do
       end
     end  
   end
+  
+  desc 'copy users from attendees to recording users'
+  task copy_users: :environment do
+    Meeting::Recording.find_each do |recording|
+      next if recording.session.blank?
+      next if recording.session.attendees.blank?
+      
+      recording.session.attendees.each do |attendee|
+        recording.recording_users.create!(user_id: attendee.user_id)
+      end  
+    end  
+  end  
   
   desc 'sync new recordings with bbb'
   task sync: :environment do
@@ -141,6 +156,9 @@ namespace :recordings do
         
         if session_recording.save 
           puts "success #{session_recording.name}"
+          session.attendees.each do |attendee|
+            session_recording.recording_users.create!(user_id: attendee.user_id)
+          end
         else
           puts "error #{session_recording.name}"
           puts session_recording.errors.full_messages

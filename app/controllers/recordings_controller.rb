@@ -46,6 +46,6 @@ class RecordingsController < ApplicationController
   end
   
   def recording_params
-    params.require(:recording).permit(:name, :visibility)
+    params.require(:recording).permit(:name, :visibility, user_ids: [])
   end  
 end

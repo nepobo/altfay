@@ -1,5 +1,5 @@
 class Meeting::Participant < ApplicationRecord
-  self.table_name = "meeting_participants"
+  self.table_name = 'meeting_participants'
   
   belongs_to :user
   belongs_to :meeting  
