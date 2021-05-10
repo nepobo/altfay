@@ -1,7 +1,7 @@
 class Meeting::Recording < ApplicationRecord
   self.table_name = 'meeting_recordings'
   
-  enum visibility: [ :attendees, :all ], _prefix: :visible_for
+  enum visibility: [ :private, :public ], _prefix: :visibility
   
   belongs_to :owner, 
              class_name: 'User', 

@@ -1,4 +1,5 @@
 namespace :recordings do
+  
   desc 'pull bbb recordings and save them to db'
   task initial_sync: :environment do
     logger = Logger.new("log/sync_recordings.log")
@@ -41,8 +42,8 @@ namespace :recordings do
         end
         
         visibility = recording[:metadata]["gl-listed"] == "false" ? 
-                     Meeting::Recording::visibilities[:attendees] : 
-                     Meeting::Recording::visibilities[:all]
+                     Meeting::Recording::visibilities[:private] : 
+                     Meeting::Recording::visibilities[:public]
                      
         valid_playbacks = sorted_formats.reject { |p| p[:type] == "statistics" }
         if valid_playbacks.empty?
@@ -79,4 +80,74 @@ namespace :recordings do
       end
     end  
   end
+  
+  desc 'sync new recordings with bbb'
+  task sync: :environment do
+    Meeting::Session
+    .where('created_at >= ? AND created_at <= ?', 
+          Time.current - 2.hours, Time.current)
+    .each do |session|
+      next if session.recordings.any?
+      
+      meeting = session.meeting
+      next unless meeting
+      
+      recordings = meeting.bbb_recordings
+      next if recordings.blank?
+      
+      session_recordings = recordings.select do |r| 
+        r[:internalMeetingID] == session.bbb_internal_meeting_id
+      end
+        
+      session_recordings.each do |recording|
+        start_time = recording[:startTime]         
+        
+        sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]}
+        playback = sorted_formats.first
+        recording_name = if recording[:metadata][:name]
+          recording[:metadata][:meetingName]
+        else
+          recording[:name]
+        end
+        
+        visibility = recording[:metadata]["gl-listed"] == "false" ? 
+                     Meeting::Recording::visibilities[:private] : 
+                     Meeting::Recording::visibilities[:public]
+                     
+        valid_playbacks = sorted_formats.reject { |p| p[:type] == "statistics" }
+        if valid_playbacks.empty?
+          recording_length = 0
+          recording_size = 0
+        else  
+          recording_length = valid_playbacks.first[:length]
+          recording_size = valid_playbacks.first[:size]
+        end        
+        
+        session_recording = Meeting::Recording.new(
+          user_id: meeting.owner.id,
+          meeting_id: meeting.id,
+          session_id: session.id,
+          bbb_meeting_id: session.bbb_meeting_id,
+          bbb_internal_meeting_id: recording[:internalMeetingID],
+          bbb_recording_id: recording[:recordID],
+          name: recording_name,
+          url: playback[:url],
+          start_time: recording[:startTime],
+          end_time: recording[:endTime],
+          visibility: visibility,
+          length: recording_length,
+          size: recording_size
+        )
+        
+        if session_recording.save 
+          puts "success #{session_recording.name}"
+        else
+          puts "error #{session_recording.name}"
+          puts session_recording.errors.full_messages
+          logger.error "Error saving recording #{session_recording.meeting_id}"
+        end
+      end  
+      
+    end  
+  end  
 end

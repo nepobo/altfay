@@ -26,7 +26,7 @@
       <% if recording.owner == current_user %>
         <p class="text-truncate recording-visibility">
           <%= t(".visibility.title") %>: 
-          <% if recording.visible_for_all? %> 
+          <% if recording.visibility_public? %> 
             <%= t(".visibility.public") %>
           <% else %>
             <%= t(".visibility.unlisted") %>

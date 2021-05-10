@@ -50,8 +50,9 @@ class Meeting < ApplicationRecord
            class_name: 'Meeting::Session',
            dependent: :nullify
            
-  has_many :meeting_recordings,
+  has_many :recordings,
            class_name: 'Meeting::Recording',
+           foreign_key: :meeting_id,
            dependent: :nullify  
   
   before_save :set_start_time
@@ -218,22 +219,17 @@ class Meeting < ApplicationRecord
 
     bbb.join_meeting_url(bbb_id, name, password, join_opts)
   end
-
+  
   # Notify waiting users that a meeting has started.
   def notify_waiting
-    ActionCable.server.broadcast("#{uid}_waiting_channel", action: "started")
+    ActionCable.server.broadcast("#{uid}_waiting_channel", action: 'started')
   end
 
   # Fetches all recordings for a meeting.
-  def recordings
+  def bbb_recordings
     res = bbb.get_recordings(meetingID: bbb_id)
 
     format_recordings(res, [self])
-  end
-
-  # Fetches a meeting public recordings.
-  def public_recordings
-    recordings.select { |r| r[:metadata][:"gl-listed"] == "true" }
   end
 
   def update_recording(record_id, meta)
@@ -264,13 +260,7 @@ class Meeting < ApplicationRecord
                                                         access_registration?)
     User.members_of_groups(groups.pluck(:id)).include?(user)
   end
-  
-  #def can_be_edited_by?(user)
-  #  return true if user == owner
-  #  return true if user.company_admin? && 
-  #                   user.curated_company_employees.include?(owner)
-  #end
-  
+    
   def send_new_meeting_notifications
     return if dont_send_notifications
     SendNewMeetingEmailJob.perform_async(current_participants, self)
@@ -325,9 +315,7 @@ class Meeting < ApplicationRecord
   def set_start_time
     @start_time_changed = !new_record? && start_time_changed?
     self.time_zone = owner.time_zone
-    #Time.zone = self.time_zone
     self.start_time = Time.zone.local_to_utc(self.start_time)
-    #Time.zone = owner.time_zone
   end  
   
   # Deletes all recordings associated with the meeting.

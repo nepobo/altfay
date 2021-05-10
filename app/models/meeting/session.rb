@@ -6,6 +6,11 @@ class Meeting::Session < ApplicationRecord
   has_many :attendees, 
            class_name: 'Meeting::Attendee', 
            dependent: :destroy
+           
+  has_many :recordings,
+           class_name: 'Meeting::Recording',
+           foreign_key: :session_id,
+           dependent: :nullify
   
   validates :bbb_meeting_id, presence: true
   
