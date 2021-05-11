@@ -12,6 +12,10 @@ const lectionIcon = (lection, currentLection, trackers, finishCourseMessageIsAct
     return (<i className="far fa-check-square"></i>)
   } else if (lection.content.file_type == 'application/pdf') {
     return (<i className="fas fa-file-pdf"></i>)
+  } else if (lection.content.file_type && lection.content.file_type.includes('image/')) {
+    return (<i class="fas fa-image"></i>)  
+  } else if (lection.content.is_recording) {
+    return (<i className="fas fa-video"></i>)
   } else {
     return (<i className="fas fa-file"></i>)
   }

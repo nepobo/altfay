@@ -511,7 +511,9 @@ Rails.application.routes.draw do
              get :user_answers, on: :collection
            end 
          end    
-       end 
+       end
+       
+       resources :recordings, only: :index
      end
   end
         

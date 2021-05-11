@@ -49,9 +49,7 @@ class GroupFilesTree extends React.Component {
   
   sendFiles = () => {
     const { target, courseId, sectionId, lectionId } = this.props
-    
-    console.log(this.state.checked)
-    
+        
     if ( target === "group") { 
       this.setState({ buttonDisabled: true })
       client.createGroupFiles(this.state.checked, window.group_id).
@@ -79,7 +77,7 @@ class GroupFilesTree extends React.Component {
       
       this.setState({ buttonDisabled: true })
       
-      client.addCourseLectionContent(courseId, sectionId, lectionId, this.state.checked[0])
+      client.addCourseLectionContent(courseId, sectionId, lectionId, this.state.checked[0], 'file')
       .then((lection) => {
         this.setState({ buttonDisabled: false })
         if (lection.id) {

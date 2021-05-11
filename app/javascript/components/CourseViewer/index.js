@@ -7,6 +7,7 @@ import VideoPlayer from './VideoPlayer'
 //import ContentPdf from './ContentPdf'
 import ContentDocument from './ContentDocument'
 import ContentSurvey from './ContentSurvey'
+import ContentRecording from './ContentRecording'
 import ContentEmpty from './ContentEmpty'
 import ContentError from './ContentError'
 import FinishCourseMessage from './FinishCourseMessage'
@@ -154,6 +155,8 @@ class CourseViewer extends React.Component {
       return (<VideoPlayer lection={lection} markLectionCompleted={this.markLectionCompleted} />)
     } else if (lection.content.is_survey) {
       return (<ContentSurvey lection={lection} markLectionCompleted={this.markLectionCompleted} preview={this.props.preview} />)
+    } else if (lection.content.is_recording) {
+      return (<ContentRecording lection={lection} />)
     } else {
       return (<ContentDocument lection={lection} />)
     }

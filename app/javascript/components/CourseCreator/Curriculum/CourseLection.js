@@ -6,6 +6,7 @@ import CourseLectionForm from './CourseLectionForm'
 import GroupFilesTree from '../../GroupFilesTree'
 import LectionLinkForm  from './LectionLinkForm'
 import LectionDocumentPreview from './LectionDocumentPreview'
+import RecordingSelector from './RecordingSelector'
 import { sortableHandle } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
@@ -81,6 +82,8 @@ class CourseLection extends React.Component {
       return (<i className="far fa-play-circle"></i>)
     } else if (lection.content.is_survey) {
       return (<i className="far fa-check-square"></i>)
+    } else if (lection.content.is_recording) {
+      return (<i className="fas fa-video"></i>)
     } else {
       return (<i className="far fa-file"></i>)
     }
@@ -92,6 +95,8 @@ class CourseLection extends React.Component {
       return (<a href={Routes.tutor_video_path(locale, lection.content.video_id)} data-modal="true">{ lection.content.name }</a>)
     } else if (lection.content.is_survey) {
       return (<a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} >{ lection.content.name }</a>)
+    } else if (lection.content.is_recording) {
+      return (<a href={Routes.recording_path(locale, lection.content.id)} target="_blank">{ lection.content.name }</a>)
     } else {
       return (<LectionDocumentPreview lection={lection} />)
     }
@@ -111,6 +116,12 @@ class CourseLection extends React.Component {
         <Dropdown.Menu>
           <Dropdown.Item as="button" onClick={() => this.refs.filesSelector.handleOpen()}>{ window.t('course.select_file') }</Dropdown.Item>
           <Dropdown.Item data-modal="true" href={Routes.new_tutor_course_survey_path(locale, courseId, {lection_id: lection.id})}>{ window.t('course.survey') }</Dropdown.Item>
+          <RecordingSelector 
+            lection={lection}
+            courseId={courseId}
+            sectionId={sectionId}
+            onRecordingSelect={this.props.onUpdateLection}
+          />
         </Dropdown.Menu>
       </Dropdown>
     )

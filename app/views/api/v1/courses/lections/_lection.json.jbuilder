@@ -5,6 +5,7 @@ json.content do
   json.id lection.content&.id
   json.is_video lection.video?
   json.is_survey lection.survey?
+  json.is_recording lection.recording?
   json.name lection.content&.name
   if lection.document_or_video?
     json.url lection.content&.url
@@ -18,6 +19,9 @@ json.content do
     json.duration distance_of_time_in_words(lection.content.duration || 0)
     json.multiformat lection.content.content.multiformat
     json.video_id  lection.content.content.id
+  end
+  if lection.recording?
+    json.url recording_bbb_url(lection.content.url)
   end  
 end
 

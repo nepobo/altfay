@@ -35,10 +35,10 @@ class Api::V1::Courses::LectionsController < DashboardApiController
   end 
   
   def add_content
-    if params[:file_id] &&
-       (file = current_user.files.find_by_id params[:file_id]).present? && 
-        @lection.update_attributes(content_id: file.id, 
-                                   content_type: 'User::File')
+    content_type = params[:content_type] == 'file' ? 'User::File' : 'Meeting::Recording'
+    if params[:content_id] &&
+      @lection.update_attributes(content_id: params[:content_id], 
+                                 content_type: content_type)
       render partial: 'lection', locals: { lection: @lection }                            
     else  
       render json: { success: false }

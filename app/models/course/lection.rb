@@ -58,7 +58,12 @@ module Course
       content.present? && 
       content.class.name == 'User::File' && 
       content.document?
-    end  
+    end
+    
+    def recording?
+      content.present? &&
+      content.class.name == 'Meeting::Recording'
+    end
     
     def editable?
       true

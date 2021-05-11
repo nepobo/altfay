@@ -11,7 +11,7 @@ class Api::V1::Courses::LectionTrackersController < DashboardApiController
     lection = @course.lections.find params[:lection_id]
     @tracker = update_or_create_tracker(lection)
     if @tracker
-      @tracker.complete if lection.document?
+      @tracker.complete if lection.document? || lection.recording?
       render partial: 'tracker', locals: { tracker: @tracker }                 
     else  
       render json: { success: false }
