@@ -65,20 +65,13 @@
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.records") %></label>
     <p class="event-desc tx-gray-900 mg-b-20">
       <% recordings.each do |recording| %>
-        <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
-        <% playback = sorted_formats.first %>
-        <% recording_name = if recording[:metadata][:name] %>
-          <% recording[:metadata][:name] %>
-        <% else %>
-          <% recording[:name] %>
-        <% end %>
-        <%= link_to recording_url(playback[:url]), target: "_blank" do %>
-          <i class="far fa-file-video"></i> <%= recording_name %>
+        <%= link_to recording_path(recording), target: "_blank" do %>
+          <i class="far fa-file-video"></i> <%= recording.name %>
         <% end %>
       <% end %>
     </p>  
   <% end %>
-  
+    
   <% if current_user && meeting.can_managed_by?(current_user) %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.link") %></label>
     <form class="form-inline invite-form row">

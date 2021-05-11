@@ -8,8 +8,7 @@ class MeetingsController < ApplicationController
   
   skip_before_action :ensure_user_logged_in, only: [:show,
                                                     :details,
-                                                    :join, 
-                                                    :join_lesson, 
+                                                    :join,
                                                     :logout,
                                                     :register]
   before_action :find_meetings, only: :index
@@ -37,7 +36,7 @@ class MeetingsController < ApplicationController
   end  
   
   def new
-    access_mode = current_user.school_tutor? ? "for_groups" : "public"
+    access_mode = current_user.school_tutor? ? 'for_groups' : 'public'
     @meeting = Meeting.new(access_mode: access_mode, send_email: true)
     authorize @meeting, :new?
     @meeting.time_zone = current_user.time_zone
@@ -49,9 +48,9 @@ class MeetingsController < ApplicationController
     authorize @meeting, :create?
 
     if @meeting.save
-      flash[:success] = I18n.t("meeting.create_meeting_success")
+      flash[:success] = t('meeting.create_meeting_success')
     else
-      flash[:alert] = I18n.t("meeting.create_meeting_error")
+      flash[:alert] = t('meeting.create_meeting_error')
     end
     respond_modal_with @meeting, location: meetings_path
   end
@@ -83,7 +82,7 @@ class MeetingsController < ApplicationController
     end
     
     unless @meeting.accessible_for?(current_user)
-      flash[:alert] = I18n.t("meeting.you_dont_have_access")
+      flash[:alert] = t('meeting.you_dont_have_access')
       redirect_to meetings_path
       return
     end  
@@ -93,9 +92,9 @@ class MeetingsController < ApplicationController
   
   def update
     if @meeting.update_attributes(meeting_params)
-      flash[:success] = I18n.t("meeting.update_meeting_success")
+      flash[:success] = t('meeting.update_meeting_success')
     else
-      flash.now[:alert] = I18n.t("meeting.update_meeting_error")
+      flash.now[:alert] = t('meeting.update_meeting_error')
     end
     respond_modal_with @meeting, location: meetings_path
   end
@@ -112,7 +111,7 @@ class MeetingsController < ApplicationController
       @meeting.start_time.to_date
     end
     
-    @recordings = @meeting.recordings
+    @recordings = @meeting.recordings.available_for(current_user)
     respond_modal_with @meeting
   end  
   
@@ -148,8 +147,6 @@ class MeetingsController < ApplicationController
       settings = JSON.parse(@meeting[:settings])
       opts[:join_via_html5] = true
             
-      session.add_attendee(current_user) if current_user
-
       @meeting_join_url = @meeting.join_path(@join_name, opts, current_user)
       
       respond_to do |format|
@@ -165,7 +162,7 @@ class MeetingsController < ApplicationController
   def destroy
     @meeting.destroy if @meeting.can_managed_by?(current_user)
   rescue => exception
-    flash[:alert] = I18n.t('meeting.destroy_meeting_error')
+    flash[:alert] = t('meeting.destroy_meeting_error')
   ensure 
     redirect_to meetings_path
   end
@@ -196,7 +193,7 @@ class MeetingsController < ApplicationController
   end
   
   def notify
-    flash[:success] = I18n.t('meeting.notifications_were_successfully_sent')
+    flash[:success] = t('meeting.notifications_were_successfully_sent')
     @meeting.send_new_meeting_notifications
     redirect_back(fallback_location: root_path)
   end
@@ -207,23 +204,23 @@ class MeetingsController < ApplicationController
       format.xlsx {
         response.headers[
           'Content-Disposition'
-        ] = "attachment; filename=#{I18n.t('meeting.attendees')}.xlsx"
+        ] = "attachment; filename=#{t('meeting.attendees')}.xlsx"
       }
-    format.html { redirect_to meeting_path(@meeting) }
+      format.html { redirect_to meeting_path(@meeting) }
     end
   end
   
   def register
     unless current_user
       session[:registration_on_meeting_id] = @meeting.id
-      flash[:notice] = I18n.t('meeting.registration.login_required_notification')
+      flash[:notice] = t('meeting.registration.login_required_notification')
       redirect_to(login_path) && return
     end
     
     if @meeting.register(candidate: current_user)
-      flash[:success] = I18n.t('meeting.registration.success')
+      flash[:success] = t('meeting.registration.success')
     else
-      flash[:alert] = I18n.t('meeting.registration.error')
+      flash[:alert] = t('meeting.registration.error')
     end
     redirect_to meeting_path(@meeting)
   end  

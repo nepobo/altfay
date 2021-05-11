@@ -15,17 +15,15 @@
     <button type="submit" class="btn btn-white btn-xs btn-block mt-2">
       <i data-feather="mail"></i> <%= t("meeting.notify_users") %>
     </button>
-  <% end %>
+  <% end if date && date >= Date.current %>
   
   <%= link_to export_attendees_meeting_path(meeting, format: :xlsx), class: "btn btn-white btn-xs btn-block mt-2" do %>
     <i data-feather="download"></i> <%= t("meeting.export_to_excel") %>
   <% end %>
   
-  <% unless meeting.default? %>
-    <% delete_link = company.present? ? company_meeting_path(company, meeting) : meeting_path(meeting) %>
-    <%= link_to delete_link, method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-white btn-xs btn-block" do %>
-      <i data-feather="trash"></i> <%= t("destroy") %>
-    <% end %>
+  <% delete_link = company.present? ? company_meeting_path(company, meeting) : meeting_path(meeting) %>
+  <%= link_to delete_link, method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-white btn-xs btn-block mt-2" do %>
+    <i data-feather="trash"></i> <%= t("destroy") %>
   <% end %>
     
 <% else %>
