@@ -14,8 +14,19 @@ class Companies::MeetingsController < ApplicationController
   end
   
   def show
-    @date = params[:date]
     @meeting = @base_meetings_scope.find_by_uid params[:id]
+    
+    @date = if params[:date].present?
+      begin
+        Date.parse(params[:date])
+      rescue => e
+        flash[:alert] = t('.invalid_link')
+        redirect_to(company_meetings_path(@company)) && return
+      end
+    else
+      @meeting.start_time.to_date
+    end
+    
     @recordings = @meeting.recordings
     respond_modal_with @meeting
   end

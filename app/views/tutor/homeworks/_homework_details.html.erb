@@ -13,9 +13,7 @@
         <%= event_name_with_date(homework.meeting) %>
         <% if meeting_recordings.any? %>
           <% meeting_recordings.each do |recording| %>
-            <% sorted_formats =  recording[:playbacks].sort_by! {|p| p[:type]} %>
-            <% playback = sorted_formats.first %>
-            (<%= link_to recording_url(playback[:url]), target: "_blank" do %>
+            (<%= link_to recording_path(recording), target: "_blank" do %>
               <i class="far fa-file-video"></i> <%= t('homework.lesson_recording') %>
              <% end %>)
           <% end %>
