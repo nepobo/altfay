@@ -10,6 +10,6 @@ ru:
       recording:
         recorded_on: "Записано %{date}"
         visibility:
-          title: Видимость
-          public: Общедоступно
-          unlisted: Доступно только для участников    
+          title: Доступно
+          public: Всем из списка контактов
+          unlisted: Только определенным пользователям   

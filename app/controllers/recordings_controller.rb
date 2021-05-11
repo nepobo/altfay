@@ -9,7 +9,13 @@ class RecordingsController < ApplicationController
   respond_to :html, :json
   
   def index 
-    @recordings = Meeting::Recording.available_for(current_user)
+    base_scope = Meeting::Recording.available_for(current_user)
+    @search = params[:search]
+    @recordings = if @search.present?
+      base_scope.with_name(@search)
+    else
+      base_scope.page(params[:page] || 1).per(12)
+    end
   end
   
   def show

@@ -2,8 +2,10 @@ ru:
   recordings:
     index:
       recordings: Записи
+    list:  
       no_user_recordings: Нет доступных записей.
       no_matched_recordings: "Не удалось найти записей соответствующих запросу."
     form:
       visibility_public: Всем из списка контактов
       visibility_private: Только определенным пользователям
+      users: Пользователи кому доступна запись

@@ -2,8 +2,7 @@ $(document).ready(function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if ( controller == "meetings" && action == "show" || 
-       controller == "recordings" ) {
+  if ( controller == "meetings" && action == "show" ) {
     var search_input = $('#search_bar');
 
     search_input.bind("keyup", function(){

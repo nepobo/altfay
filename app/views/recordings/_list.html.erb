@@ -1,0 +1,32 @@
+<% if recordings.any? %>
+  <div class="row">
+    <% recordings.each do |recording| %>
+      <%= render "shared/components/recording", recording: recording %>
+    <% end %>
+  </div>
+  <div class="row">
+    <div class="col-12 mg-t-30">
+      <div class="d-flex justify-content-center">
+        <%= paginate(recordings) if recordings.respond_to?(:total_pages) %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div class="row">
+    <div class="col-12 text-center">
+      <div class="card">
+        <div class="card-body">
+          <% if @search.blank? %>
+            <div class="tx-16 mg-b-20">
+              <%= t('.no_user_recordings') %>
+            </div>
+          <% else %>
+            <div class="tx-16 mg-b-20">
+              <%= t('.no_matched_recordings') %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

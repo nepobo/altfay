@@ -28,9 +28,12 @@ class Meeting::Recording < ApplicationRecord
             :bbb_recording_id,
             presence: true
             
-  before_destroy :delete_bbb_recording          
+  before_destroy :delete_bbb_recording    
             
-  scope :ordered, -> { order(start_time: :desc) }          
+  scope :ordered, -> { order(start_time: :desc) }
+  
+  scope :with_name, 
+   -> (query) { where( 'lower(name) LIKE ?', "%#{query.try(:downcase)}%" ) }          
             
   def self.available_for(user)
     return none unless user
@@ -38,6 +41,7 @@ class Meeting::Recording < ApplicationRecord
     joins(:recording_users)
     .where('meeting_recordings.user_id = ? OR 
             meeting_recording_users.user_id = ?', user.id, user.id)
+    .distinct        
     .ordered    
   end
   

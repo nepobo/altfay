@@ -2,8 +2,10 @@ en:
   recordings:
     index:
       recordings: Recordings
+    list:
       no_user_recordings: You currently have no recordings.
       no_matched_recordings: No recordings match your search.
     form:
       visibility_public: All contacts
-      visibility_private: Participants and users you specify
+      visibility_private: Only selected users
+      users: Users with access to recording
