@@ -22,12 +22,8 @@ namespace :recordings do
                   find_or_create_by(bbb_internal_meeting_id: recording[:internalMeetingID],
                                     bbb_meeting_id: recording[:meetingID])
                                     
-        if (record = Meeting::Recording.find_by(session_id: session.id)).present?
+        if Meeting::Recording.exists?(session_id: session.id)
           puts "Skiping #{meeting.name} recording"
-          visibility = recording[:metadata]["gl-listed"] == "false" ? 
-                       'private' : 
-                       'public'
-          record.update_attributes(visibility: visibility)
           next
         end                              
         
@@ -46,8 +42,8 @@ namespace :recordings do
         end
         
         visibility = recording[:metadata]["gl-listed"] == "false" ? 
-                     'private' : 
-                     'public'
+                     Meeting::Recording::visibilities[:private] : 
+                     Meeting::Recording::visibilities[:public]
                      
         valid_playbacks = sorted_formats.reject { |p| p[:type] == "statistics" }
         if valid_playbacks.empty?
@@ -130,8 +126,8 @@ namespace :recordings do
         end
         
         visibility = recording[:metadata]["gl-listed"] == "false" ? 
-                     'private' : 
-                     'public'
+                     Meeting::Recording::visibilities[:private] : 
+                     Meeting::Recording::visibilities[:public]
                      
         valid_playbacks = sorted_formats.reject { |p| p[:type] == "statistics" }
         if valid_playbacks.empty?
