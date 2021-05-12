@@ -22,9 +22,15 @@
   <% end %>
   
   <% delete_link = company.present? ? company_meeting_path(company, meeting) : meeting_path(meeting) %>
-  <%= link_to delete_link, method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-white btn-xs btn-block mt-2" do %>
-    <i data-feather="trash"></i> <%= t("destroy") %>
-  <% end %>
+  <% if meeting.recordings.any? && company.blank? %>
+    <%= link_to delete_modal_meeting_path(meeting), class: "btn btn-white btn-xs btn-block mt-2", data: { modal: true } do %>
+      <i data-feather="trash"></i> <%= t("destroy") %>
+    <% end %>
+  <% else %>  
+    <%= link_to delete_link, method: :delete, data: { confirm: t("meeting.destroy_confirm_text") }, class: "btn btn-white btn-xs btn-block mt-2" do %>
+      <i data-feather="trash"></i> <%= t("destroy") %>
+    <% end %>
+  <% end %>  
     
 <% else %>
   <%= button_to join_meeting_path(meeting, date: date), class: "btn btn-primary btn-xs btn-block" do %>

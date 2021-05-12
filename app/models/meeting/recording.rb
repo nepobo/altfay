@@ -12,12 +12,15 @@ class Meeting::Recording < ApplicationRecord
              foreign_key: :user_id
   belongs_to :session, 
              class_name: 'Meeting::Session',
-             foreign_key: :session_id
-  belongs_to :meeting
+             foreign_key: :session_id,
+             required: false
+  belongs_to :meeting,
+             required: false
   
   has_many :recording_users,
            class_name: 'Meeting::RecordingUser',
-           foreign_key: :recording_id
+           foreign_key: :recording_id,
+           dependent: :destroy
   
   has_many :users, through: :recording_users         
   

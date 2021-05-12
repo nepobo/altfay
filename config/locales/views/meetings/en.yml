@@ -10,4 +10,15 @@ en:
       you_participant: You participant
       presenter: Presenter
       no_lessons: Unable to find lessons with title `%{title}` 
-      no_meetings: Unable to find meetings with title `%{title}`   
+      no_meetings: Unable to find meetings with title `%{title}`
+    delete_modal:
+      delete_meeting: Delete %{name}
+      delete_meeting_confirm: This meeting has %{recordings}. Do you want to delete them as well?
+      delete_without_recordings: Delete it and keep recordings
+      delete_with_recordings: Delete it with recordings
+      recording:
+        zero: no recordings
+        one: "%{count} recording"
+        few: "%{count} recordings"
+        many: "%{count} recordings"
+        other: "%{count} recordings"     

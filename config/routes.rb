@@ -410,6 +410,7 @@ Rails.application.routes.draw do
         get 'export_attendees', as: :export_attendees
         get 'details', as: :details
         post :register
+        get :delete_modal
       end
       get :search, on: :collection
     end

@@ -159,8 +159,19 @@ class MeetingsController < ApplicationController
     end
   end
   
+  def delete_modal
+    respond_modal_with @meeting
+  end  
+  
   def destroy
-    @meeting.destroy if @meeting.can_managed_by?(current_user)
+    redirect_to meetings_path unless @meeting.can_managed_by?(current_user)
+    
+    if params[:with_recordings]
+      @meeting.recordings.destroy_all
+      @meeting.destroy
+    else
+      @meeting.destroy
+    end
   rescue => exception
     flash[:alert] = t('meeting.destroy_meeting_error')
   ensure 
@@ -223,7 +234,7 @@ class MeetingsController < ApplicationController
       flash[:alert] = t('meeting.registration.error')
     end
     redirect_to meeting_path(@meeting)
-  end  
+  end
 
   private
     

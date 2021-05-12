@@ -43,17 +43,15 @@ class Meeting < ApplicationRecord
   has_many :groups, through: :meeting_groups
   
   has_many :attendees, 
-           class_name: 'Meeting::Attendee', 
-           dependent: :destroy
+           class_name: 'Meeting::Attendee'
            
   has_many :sessions,
            class_name: 'Meeting::Session',
-           dependent: :nullify
+           dependent: :destroy
            
   has_many :recordings,
            class_name: 'Meeting::Recording',
-           foreign_key: :meeting_id,
-           dependent: :nullify  
+           foreign_key: :meeting_id
   
   before_save :set_start_time
   before_create :setup

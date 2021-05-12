@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210510141418) do
+ActiveRecord::Schema.define(version: 20210512092902) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -425,8 +425,8 @@ ActiveRecord::Schema.define(version: 20210510141418) do
 
   create_table "meeting_recordings", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.integer "meeting_id", null: false
-    t.integer "session_id", null: false
+    t.integer "meeting_id"
+    t.integer "session_id"
     t.string "bbb_meeting_id", null: false
     t.string "bbb_internal_meeting_id", null: false
     t.string "bbb_recording_id", null: false

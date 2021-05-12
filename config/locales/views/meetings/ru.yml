@@ -11,3 +11,14 @@ ru:
       presenter: Ведущий
       no_lessons: Уроки с названием `%{title}` не найдены
       no_meetings: Конференции с названием `%{title}` не найдены
+    delete_modal:
+      delete_meeting: Удалить %{name}
+      delete_meeting_confirm: У данной конференции есть %{recordings}. Удалить также все записи данной конференции?
+      delete_without_recordings: Удалить только конференцию
+      delete_with_recordings: Удалить конференцию и все записи
+      recording:
+        zero: 0 записей
+        one: "%{count} запись"
+        few: "%{count} записи"
+        many: "%{count} записей"
+        other: "%{count} записей" 
