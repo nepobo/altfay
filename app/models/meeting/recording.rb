@@ -43,7 +43,14 @@ class Meeting::Recording < ApplicationRecord
     
     joins(:recording_users)
     .where('meeting_recordings.user_id = ? OR 
-            meeting_recording_users.user_id = ?', user.id, user.id)
+            meeting_recording_users.user_id = ? OR
+            (meeting_recordings.user_id IN (?) AND 
+             meeting_recordings.visibility = ?)', 
+             user.id, 
+             user.id, 
+             user.tutors.pluck(:id),
+             visibilities[:public]
+           )    
     .distinct        
     .ordered    
   end
