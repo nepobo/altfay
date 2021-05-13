@@ -37,8 +37,13 @@ class RecordingsController < ApplicationController
   end
 
   def destroy
-    @recording.destroy
-    redirect_to recordings_path
+    if @recording.can_be_destroyed?
+      @used_in_courses = false
+      @recording.destroy
+    else    
+      @courses = @recording.course_titles.join(', ')                
+      @used_in_courses = true
+    end
   end
 
   private

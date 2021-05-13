@@ -9,3 +9,6 @@ ru:
       visibility_public: Всем из списка контактов
       visibility_private: Только определенным пользователям
       users: Пользователи кому доступна запись
+    destroy:
+      unable_to_delete: Невозможно удалить
+      belongs_to_courses: "Запись добавлена в курсы: %{courses}."  

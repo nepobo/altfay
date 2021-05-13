@@ -22,7 +22,12 @@ class Meeting::Recording < ApplicationRecord
            foreign_key: :recording_id,
            dependent: :destroy
   
-  has_many :users, through: :recording_users         
+  has_many :users, through: :recording_users
+  
+  has_many :course_lections,
+           as: :content,
+           class_name: 'Course::Lection',
+           dependent: :restrict_with_error      
   
   validates :name, 
             :url, 
@@ -58,6 +63,16 @@ class Meeting::Recording < ApplicationRecord
   def owned_by?(user)
     owner == user
   end
+  
+  def can_be_destroyed?
+    course_lections.blank?
+  end
+  
+  def course_titles
+    course_lections.map { |l| l.section&.course&.title }
+                   .compact
+                   .uniq
+  end 
   
   private
   

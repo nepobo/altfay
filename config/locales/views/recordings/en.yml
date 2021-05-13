@@ -9,3 +9,6 @@ en:
       visibility_public: All contacts
       visibility_private: Only selected users
       users: Users with access to recording
+    destroy:
+      unable_to_delete: Unable to delete the recording
+      belongs_to_courses: "This recording belongs to courses: %{courses}"  

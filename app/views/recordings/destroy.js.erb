@@ -1,0 +1,10 @@
+<% if @used_in_courses %>
+  swal({
+    title: "<%= t('.unable_to_delete') %>",
+    text: "<%= t('.belongs_to_courses', courses: @courses)  %>",
+    type: 'warning',
+    confirmButtonClass: "btn btn-primary"
+  });
+<% else %>
+  window.location.reload();
+<% end %>   

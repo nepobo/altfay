@@ -7,7 +7,7 @@
           <%= link_to edit_recording_path(recording), class: "dropdown-item rename", data: { modal: true } do %> 
             <i data-feather="edit"></i> <%= t("edit") %>
           <% end %>
-          <%= link_to recording_path(recording), method: :delete, class: "dropdown-item delete", data: { confirm: t("video.destroy_confirm_text") } do %>
+          <%= link_to recording_path(recording), method: :delete, class: "dropdown-item delete", remote: true, data: { confirm: t("video.destroy_confirm_text") } do %>
             <i data-feather="trash"></i> <%= t("destroy") %>
           <% end %>
         </div>
