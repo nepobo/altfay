@@ -105,7 +105,10 @@ class User < ApplicationRecord
                      
   has_many :orders, class_name: 'Shop::Order',
                     foreign_key: :user_id,
-                    dependent: :destroy    
+                    dependent: :destroy
+                    
+  has_many :recordings, class_name: 'Meeting::Recording',
+                        foreign_key: :user_id
            
   has_and_belongs_to_many :occupations
   has_and_belongs_to_many :company_subjects, 
@@ -338,7 +341,7 @@ class User < ApplicationRecord
     I18n.transliterate(fname)
   end
       
-  def authored_recordings
+  def authored_bbb_recordings
     return [] unless tutor?
     rec_list = get_recordings(meetings)
     rec_list.each { |rec| rec[:isAdmin] = true }

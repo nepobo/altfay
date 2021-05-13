@@ -5,7 +5,7 @@ namespace :recordings do
     logger = Logger.new("log/sync_recordings.log")
     
     User.with_role(:tutor).each do |tutor|
-      recordings = tutor.authored_recordings
+      recordings = tutor.authored_bbb_recordings
       next if recordings.blank?
       
       puts "Getting recordings for #{tutor.full_name}..."
@@ -159,13 +159,10 @@ namespace :recordings do
         )
         
         if session_recording.save 
-          puts "success #{session_recording.name}"
           session.attendees.each do |attendee|
             session_recording.recording_users.create!(user_id: attendee.user_id)
           end
         else
-          puts "error #{session_recording.name}"
-          puts session_recording.errors.full_messages
           logger.error "Error saving recording #{session_recording.meeting_id}"
         end
       end  
