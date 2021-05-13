@@ -1,5 +1,6 @@
 class Market::CoursesController < ApplicationController
-  skip_before_action :ensure_user_logged_in 
+  skip_before_action :ensure_user_logged_in
+  skip_before_action :ensure_user_activated?
   before_action :init_courses, only: :index
   before_action :init_categories
 

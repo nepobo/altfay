@@ -1,5 +1,6 @@
 class Market::TutorsController < ApplicationController
   skip_before_action :ensure_user_logged_in
+  skip_before_action :ensure_user_activated?
   skip_before_action :check_subdomain, only: :subscribe
   
   respond_to :html, :json
