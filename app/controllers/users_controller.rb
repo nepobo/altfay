@@ -9,7 +9,7 @@ class UsersController < ApplicationController
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in, only: [:terms, :update_language]
   skip_before_action :verify_authenticity_token, only: :update_language
-  skip_before_action :ensure_user_activated?, only: [:edit, :update]
+  skip_before_action :ensure_user_activated?, only: [:edit, :update, :destroy]
 
   def edit
   end

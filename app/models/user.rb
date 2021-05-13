@@ -126,8 +126,8 @@ class User < ApplicationRecord
   end   
 
   with_options presence: true do
-    validates :first_name, length: { maximum: 256 }
-    validates :last_name, length: { maximum: 256 }
+    validates :first_name, length: { maximum: 256, minimum: 3 }
+    validates :last_name, length: { maximum: 256, minimum: 3 }
     validates :time_zone
     validates :phone, if: :not_simple_user
     validates :email, length: { maximum: 256 },

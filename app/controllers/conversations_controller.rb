@@ -3,6 +3,7 @@ class ConversationsController < ApplicationController
 
   skip_before_action :ensure_user_logged_in, only: :create_direct_conversation
   skip_before_action :verify_authenticity_token, only: :create_direct_conversation
+  skip_before_action :ensure_user_activated?
   before_action :find_conversation, only: [:edit, 
                                            :update, 
                                            :destroy, 
@@ -10,7 +11,6 @@ class ConversationsController < ApplicationController
                                            :toggle_favorite,
                                            :open_delete_modal]
   before_action :init_conversations, only: [:index, :show, :destroy, :search]
-  skip_before_action :ensure_user_activated?, only: :create_support_conversation
   
   respond_to :html, :json, :xlsx
     

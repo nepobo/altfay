@@ -1,5 +1,6 @@
 class Market::SearchController < ApplicationController
-  skip_before_action :ensure_user_logged_in 
+  skip_before_action :ensure_user_logged_in
+  skip_before_action :ensure_user_activated?
 
   def index
     @search = params[:search]

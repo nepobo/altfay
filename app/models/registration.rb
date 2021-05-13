@@ -9,7 +9,10 @@ class Registration
   
   attr_reader :user
       
-  validates :first_name, :last_name, length: { maximum: 256 }, presence: true
+  validates :first_name, 
+            :last_name, 
+            length: { maximum: 256, minimum: 3 }, 
+            presence: true
   validates :phone, :email, presence: true
   validates :email, length: { maximum: 256 },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
