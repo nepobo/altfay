@@ -41,7 +41,7 @@ class Meeting::Recording < ApplicationRecord
   def self.available_for(user)
     return none unless user
     
-    joins(:recording_users)
+    left_joins(:recording_users)
     .where('meeting_recordings.user_id = ? OR 
             meeting_recording_users.user_id = ? OR
             (meeting_recordings.user_id IN (?) AND 
