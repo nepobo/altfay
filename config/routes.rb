@@ -163,6 +163,7 @@ Rails.application.routes.draw do
           get :search_groups
           post :add_to_group
           post :delete_from_group
+          get :details
         end
       end
       

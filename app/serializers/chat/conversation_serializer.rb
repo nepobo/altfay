@@ -14,4 +14,14 @@ class Chat::ConversationSerializer < ActiveModel::Serializer
           .where(favorite: true)
           .map(&:user_id)
   end
+  
+  attributes :admin_id
+  def admin_id
+    object.admin&.id
+  end
+  
+  attributes :admin_is_tutor
+  def admin_is_tutor
+    object.admin&.tutor?
+  end 
 end

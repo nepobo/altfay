@@ -142,6 +142,7 @@ class ConversationMessages extends Component {
   render() {
     
     const { messages } = this.state
+    const { can_update_conversation, conversation, current_user_id } = this.props
     
     return (
       <div className="chat-content-body" id="chat">
@@ -163,8 +164,17 @@ class ConversationMessages extends Component {
                 }
                 <div className="media-body">
                   <h6>
-                    { message.user.school_member ? message.user.full_name : message.user.first_name } <small>{ message.created_date }</small>
-                    { message.user.id == this.props.current_user_id &&
+                    { conversation.admin_id == current_user_id && 
+                      conversation.admin_is_tutor &&
+                      message.user.id !== current_user_id 
+                      ?
+                      <a href={ Routes.details_tutor_contact_path(message.user.uid) } data-modal="true" className="text-body">
+                        { message.user.school_member ? message.user.full_name : message.user.first_name }
+                      </a>
+                      :
+                      <span>{ message.user.school_member ? message.user.full_name : message.user.first_name }</span>
+                    } <small>{ message.created_date }</small>
+                    { message.user.id == current_user_id &&
                       <Dropdown className="d-inline ml-1">
                         <Dropdown.Toggle as={CustomToggle}>
                           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg>

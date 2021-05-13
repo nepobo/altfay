@@ -41,7 +41,11 @@ class Tutor::ContactsController < ApplicationController
   def delete_from_group
     @group = current_user.groups.find params[:group_id]
     @group.delete_members([@contact.id])
-  end    
+  end
+  
+  def details
+    respond_modal_with @contact
+  end     
   
   private 
   

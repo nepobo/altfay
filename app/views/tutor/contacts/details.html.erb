@@ -1,0 +1,35 @@
+<%= content_for :title do %>
+  <div class="d-flex">
+    <%= user_avatar(user: @contact, size: "sm") %>
+    <div class="mg-l-15"><%= @contact.full_name %></div>
+  </div>
+<% end %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <% if @contact.phone_e164.present? %>
+            <div class="col-6 col-sm-6">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.mobile_phone") %></label>
+              <p class="mg-b-0"><%= @contact.phone_e164 %></p>
+            </div>
+          <% end %>
+          <% if @contact.email.present? %>
+            <div class="col-6 col-sm-6">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.email") %></label>
+              <p class="mg-b-0"><%= @contact.email %></p>
+            </div>
+          <% end %>
+          
+          <div class="col-12 mg-t-10 mg-sm-t-20">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
+            <p class="mg-b-0" id="contactGroupsList"><%= groups_list_for(@contact, current_user) %></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

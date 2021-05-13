@@ -144,8 +144,9 @@ class Conversation extends Component {
 
         <ConversationMessages 
           subscription={ this.subscription }  
-          conversation={ this.props.conversation }
-          current_user_id={ this.props.current_user_id }
+          conversation={ conversation }
+          current_user_id={ current_user_id }
+          can_update_conversation={ can_update_conversation }
           search={ this.state.search }
           ref="messagesList" 
         />
