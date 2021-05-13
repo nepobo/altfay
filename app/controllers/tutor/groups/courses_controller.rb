@@ -3,7 +3,9 @@ class Tutor::Groups::CoursesController < ApplicationController
        
   def index
     @group_courses = @group.courses.ordered
-    @courses = current_user.courses.ordered
+    @courses = current_user.courses
+                           .enabled_for_distribution
+                           .ordered
   end
       
   def bulk_create

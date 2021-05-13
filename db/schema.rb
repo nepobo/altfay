@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210512092902) do
+ActiveRecord::Schema.define(version: 20210513111536) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -202,6 +202,7 @@ ActiveRecord::Schema.define(version: 20210512092902) do
     t.string "type"
     t.integer "expiry_period"
     t.integer "promo_video_id"
+    t.boolean "enabled_for_distribution", default: true
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
     t.index ["user_id"], name: "index_course_entities_on_user_id"
   end

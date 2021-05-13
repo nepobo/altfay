@@ -58,6 +58,8 @@ module Course
                          "%#{query.try(:downcase)}%" ) }
     
     scope :ordered, -> { order(:title) }
+    
+    scope :enabled_for_distribution, -> { where(enabled_for_distribution: true) }
         
     def total_price
       return discount_price if discount_price > 0
