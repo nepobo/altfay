@@ -535,6 +535,10 @@ class User < ApplicationRecord
     country = Phonelib.parse(self.phone_e164).country
     return true if ["BY", "KZ"].include?(country)
     false
+  end
+  
+  def avatar_full_url
+    [app_config.base_url, avatar.url(:thumb)].join
   end  
    
   private

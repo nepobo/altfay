@@ -210,6 +210,11 @@ class Meeting < ApplicationRecord
     join_opts = {}
     join_opts[:userID] = user&.uid
     join_opts[:joinViaHtml5] = true
+    
+    if user && user.avatar.present? && !Rails.env.development?
+      join_opts[:avatarURL] = user.avatar_full_url
+    end
+    
     if owner.school_tutor?
       join_opts["userdata-bbb_listen_only_mode"] = owner.company.allow_listen_only_mode 
     end                                             
