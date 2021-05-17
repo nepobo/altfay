@@ -1,9 +1,9 @@
 require 'bbb_api'
 
 class Meeting < ApplicationRecord
-  include ::APIConcern
-  include ::UidConcern
-  include ::BbbApi
+  include ApiConcern
+  include UidConcern
+  include BbbApi
   include ActiveModel::Dirty
   
   META_LISTED = "gl-listed"

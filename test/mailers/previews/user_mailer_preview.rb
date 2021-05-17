@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+
 
 class UserMailerPreview < ActionMailer::Preview
   # Preview this email at

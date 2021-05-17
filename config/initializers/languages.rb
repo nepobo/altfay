@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Load available languages.
 
 configured_languages = []

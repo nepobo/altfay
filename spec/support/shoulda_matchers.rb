@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+
 
 # Configure Shoulda-Matchers.
 Shoulda::Matchers.configure do |config|

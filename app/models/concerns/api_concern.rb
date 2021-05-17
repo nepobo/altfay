@@ -1,6 +1,4 @@
-# frozen_string_literal: true
-
-module APIConcern
+module ApiConcern
   extend ActiveSupport::Concern
 
   # Format recordings to match their current use in the app

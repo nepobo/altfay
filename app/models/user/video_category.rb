@@ -3,8 +3,8 @@ class User::VideoCategory < ApplicationRecord
   
   has_ancestry
   
-  belongs_to :owner, class_name: User, foreign_key: :user_id
-  has_many :videos, class_name: User::Video, dependent: :nullify
+  belongs_to :owner, class_name: 'User', foreign_key: :user_id
+  has_many :videos, class_name: 'User::Video', dependent: :nullify
   has_many :group_contents, as: :contentable, class_name: "User::Group::Content"
   has_many :groups, through: :group_contents 
   

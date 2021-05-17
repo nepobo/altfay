@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module MeetingsHelper
   
   def event_time(event)

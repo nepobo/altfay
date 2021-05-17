@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+
 
 source 'https://rubygems.org'
 
@@ -8,7 +8,7 @@ git_source(:github) do |repo_name|
 end
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 5.2.3'
+gem 'rails', '~> 6.0.0'
 
 # Use Puma as the app server
 gem 'puma', '~> 3.7'
@@ -19,13 +19,10 @@ group :development, :test do
 end
 
 # Use SCSS for stylesheets
-gem 'sass-rails', '~> 5.0'
+gem 'sass-rails', '~> 5'
 
 # Use Uglifier as compressor for JavaScript assets
 gem 'uglifier', '>= 1.3.0'
-
-# Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.2'
 
 # See https://github.com/rails/execjs#readme for more supported runtimes
 gem 'mini_racer', platforms: :ruby
@@ -34,9 +31,10 @@ gem 'mini_racer', platforms: :ruby
 gem 'jquery-rails'
 gem 'jquery-ui-rails'
 
-gem 'bootsnap', require: false
+gem 'bootsnap', '>= 1.4.4', require: false
 
-#gem 'turbolinks', '~> 5'
+# Use Active Storage variant
+#gem 'image_processing', '~> 1.2'
 
 # Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
 # to manage application-like JavaScript in Rails.
@@ -61,7 +59,7 @@ gem 'bigbluebutton-api-ruby'
 
 # Front-end.
 gem 'bootstrap', '~> 4.3.1'
-gem "simple_calendar", "~> 2.0"
+gem 'simple_calendar', '~> 2.0'
 gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
@@ -79,8 +77,8 @@ gem 'mini_magick'
 gem 'file_validators'
 
 #globalization
-gem 'friendly_id', '~> 5.2.4'
-gem 'globalize', '~> 5.2.0'
+gem 'friendly_id'
+gem 'globalize', '~> 5.3.1'
 gem 'friendly_id-globalize'
 gem 'activeadmin-globalize', git: 'https://github.com/macrocoders/activeadmin-globalize', branch: 'develop' 
 gem 'babosa'
@@ -93,7 +91,7 @@ gem 'http_accept_language'
 gem 'redcarpet'
 
 # For health check endpoint
-gem "health_check"
+gem 'health_check'
 
 #superadmin dashboard
 gem 'activeadmin'
@@ -133,6 +131,8 @@ group :development, :test do
   # Adds support for Capybara system testing and selenium driver
   gem 'capybara', '~> 2.13'
   gem 'selenium-webdriver'
+  # Easy installation and use of web drivers to run system tests with browsers
+  gem 'webdrivers'
 end
 # Environment configuration.
 gem 'dotenv-rails'
@@ -144,7 +144,7 @@ gem 'rolify'
 gem 'phonelib'
 
 #authorization
-gem "pundit"
+gem 'pundit'
 
 gem 'bitfields'
 
@@ -202,6 +202,6 @@ gem 'ancestry'
 
 gem 'filters_spam', '~> 0.4'
 
-gem 'rails-i18n', '~> 5.1'
+gem 'rails-i18n', '~> 6.0.0'
 
 gem 'whenever', require: false

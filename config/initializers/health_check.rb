@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Health check to monitor the status of the rails server
 HealthCheck.setup do |config|
   # uri prefix (no leading slash)

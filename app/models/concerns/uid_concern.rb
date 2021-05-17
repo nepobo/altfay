@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module UidConcern
   extend ActiveSupport::Concern
 

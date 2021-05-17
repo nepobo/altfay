@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+
 
 class RecordingsController < ApplicationController
   before_action :find_recording, except: :index

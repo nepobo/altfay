@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require 'bbb_api'
 require 'translit'
 
@@ -8,9 +6,9 @@ class User < ApplicationRecord
   
   rolify strict: true
   
-  include ::APIConcern
-  include ::BbbApi
-  include ::UidConcern
+  include ApiConcern
+  include BbbApi
+  include UidConcern
   include ActiveModel::Dirty
     
   attr_accessor :reset_token

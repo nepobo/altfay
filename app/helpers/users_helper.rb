@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module UsersHelper
   def lesson_duration_options
     options = []

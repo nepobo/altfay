@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require 'subdomain_route'
 
 Rails.application.routes.draw do

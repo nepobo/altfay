@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
@@ -20,10 +18,15 @@ Rails.application.configure do
   # Requires an encryption key in `ENV["RAILS_MASTER_KEY"]` or
   # `config/secrets.yml.key`.
   config.read_encrypted_secrets = false
+  
+  # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
+  # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
+  # config.require_master_key = true
 
   # Disable serving static files from the `/public` folder by default since
   # Apache or NGINX already handles this.
-  config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].blank?
+  #config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].blank?
+  config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present?
 
   # Compress JavaScripts and CSS.
   config.assets.js_compressor = Uglifier.new(harmony: true)
@@ -50,6 +53,9 @@ Rails.application.configure do
   # config.action_cable.allowed_request_origins = [ 'http://example.com', /http:\/\/example.*/ ]
   #config.action_cable.allowed_request_origins = ['http://www.altfay.com', 'https://www.altfay.com', 'file://']
   #config.action_cable.url = "ws://altfay.com/cable"
+  
+  # Store uploaded files on the local file system (see config/storage.yml for options).
+  config.active_storage.service = :local
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = (ENV["ENABLE_SSL"] == "true")
@@ -89,7 +95,7 @@ Rails.application.configure do
 
   # Use a real queuing backend for Active Job (and separate queues per environment)
   # config.active_job.queue_adapter     = :resque
-  # config.active_job.queue_name_prefix = "greenlight-2_0_#{Rails.env}"
+  # config.active_job.queue_name_prefix = "fay_production"
   config.action_mailer.perform_caching = false
 
   # Ignore bad email addresses and do not raise email delivery errors.
@@ -112,7 +118,7 @@ Rails.application.configure do
   # require 'syslog/logger'
   # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
 
-  if ENV["RAILS_LOG_TO_STDOUT"] == "true"
+  if ENV["RAILS_LOG_TO_STDOUT"].present?
     logger = ActiveSupport::Logger.new(STDOUT)
     logger.formatter = config.log_formatter
     config.logger = ActiveSupport::TaggedLogging.new(logger)
@@ -130,11 +136,23 @@ Rails.application.configure do
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
   
-  config.host = "altfay.com"
-  config.base_url = "https://altfay.com"
-  config.media_server_url = "https://storage.altfay.com/"
-  config.video_stream_url = "https://video.altfay.com/"
-  config.media_server_upload_endpoint = "https://storage.altfay.com/files/"
-  config.payment_url = "https://mpi.mkb.ru/MPI_payment/"
+  # replica.
+  #
+  # By default Rails will store a last write timestamp in the session. The
+  # DatabaseSelector middleware is designed as such you can define your own
+  # strategy for connection switching and pass that into the middleware through
+  # these configuration options.
+  # config.active_record.database_selector = { delay: 2.seconds }
+  # config.active_record.database_resolver = ActiveRecord::Middleware::DatabaseSelector::Resolver
+  # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
+
+  config.hosts << 'altfay.com'
+
+  config.host = 'altfay.com'
+  config.base_url = 'https://altfay.com'
+  config.media_server_url = 'https://storage.altfay.com/'
+  config.video_stream_url = 'https://video.altfay.com/'
+  config.media_server_upload_endpoint = 'https://storage.altfay.com/files/'
+  config.payment_url = 'https://mpi.mkb.ru/MPI_payment/'
   config.payment_signature_password = 'b0C2xgqm'
 end

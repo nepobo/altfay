@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class PersonalPage < ApplicationRecord
   
   RESERVED_DOMAINS = %w(www app help admin media online)

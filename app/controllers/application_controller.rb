@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+
 require 'bigbluebutton_api'
 require 'file_type_icon'
 

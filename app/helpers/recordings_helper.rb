@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module RecordingsHelper
   def recording_date(date)
     l(date, format: :long)

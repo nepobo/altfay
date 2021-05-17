@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SessionsHelper
   def login(user, remember_me=false)
     if remember_me

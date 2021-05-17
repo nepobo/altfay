@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class ConversationChannel < ApplicationCable::Channel
   attr_accessor :conversation, :channel, :chat
   
