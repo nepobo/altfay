@@ -5,14 +5,15 @@
     <%= stylesheet_link_tag 'application', media: 'all'  %>
     <%= stylesheet_link_tag 'dashforge/dashforge.profile', media: 'all'  %>
     <%= yield :stylesheets %>
-    <%= javascript_include_tag Ckeditor.cdn_url %>
+    <%#= javascript_include_tag Ckeditor.cdn_url %>
     <%= javascript_include_tag 'application' %>
-    <%= javascript_packs_with_chunks_tag 'notifications' %>
+    <%#= javascript_packs_with_chunks_tag 'notifications' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.base_url = "<%= app_config.base_url %>"
     <% end %>
     <%= yield :javascripts %>
+    <%= turbo_include_tags %>
   </head>
 
   <body class="page-profile <%= yield :body_class %>" 
