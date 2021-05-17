@@ -8,7 +8,7 @@ git_source(:github) do |repo_name|
 end
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 5.1.6'
+gem 'rails', '~> 5.2.3'
 
 # Use Puma as the app server
 gem 'puma', '~> 3.7'
@@ -33,6 +33,8 @@ gem 'mini_racer', platforms: :ruby
 # Use jquery as the JavaScript library
 gem 'jquery-rails'
 gem 'jquery-ui-rails'
+
+gem 'bootsnap', require: false
 
 #gem 'turbolinks', '~> 5'
 
@@ -78,7 +80,7 @@ gem 'file_validators'
 
 #globalization
 gem 'friendly_id', '~> 5.2.4'
-gem 'globalize', '~> 5.1.0'
+gem 'globalize', '~> 5.2.0'
 gem 'friendly_id-globalize'
 gem 'activeadmin-globalize', git: 'https://github.com/macrocoders/activeadmin-globalize', branch: 'develop' 
 gem 'babosa'

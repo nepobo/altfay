@@ -14,3 +14,4 @@ staging:
 production: 
   adapter: redis
   url: redis://localhost:6379
+  channel_prefix: fay_production
