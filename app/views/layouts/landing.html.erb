@@ -2,18 +2,18 @@
 <html>
   <head>
     <%= render "shared/head" %>
-    <%= stylesheet_link_tag 'application', media: 'all'  %>
-    <%= stylesheet_link_tag 'dashforge/dashforge.profile', media: 'all'  %>
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
     <%= yield :stylesheets %>
-    <%#= javascript_include_tag Ckeditor.cdn_url %>
-    <%= javascript_include_tag 'application' %>
-    <%#= javascript_packs_with_chunks_tag 'notifications' %>
+    <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 
+                            'notifications', 
+                            'data-turbo-track': 'reload' 
+    %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.base_url = "<%= app_config.base_url %>"
     <% end %>
     <%= yield :javascripts %>
-    <%= turbo_include_tags %>
   </head>
 
   <body class="page-profile <%= yield :body_class %>" 

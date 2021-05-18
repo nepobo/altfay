@@ -6,6 +6,6 @@ ready = function() {
   });
 };
 
-$(document).ready(ready);
+$(document).on('turbo:load', ready);
 
-$(document).on('page:load', ready);
+//$(document).on('page:load', ready);

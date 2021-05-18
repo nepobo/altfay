@@ -72,6 +72,11 @@ module Fay
       g.fixture_replacement :factory_bot, dir: 'spec/factories/'
     end
     
+    #prevent turbo being precompiled by sprockets because webpack is doing that
+    config.after_initialize do
+      config.assets.precompile.delete('turbo')
+    end
+    
     config.bank_aid = '443222'
   end
 end

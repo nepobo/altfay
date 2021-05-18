@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(document).on('turbo:load', function() {
   var search_input = $('[data-target~="search"]');
   
   function search(element) { 

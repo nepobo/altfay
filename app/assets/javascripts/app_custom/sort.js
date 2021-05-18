@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(document).on('turbo:load', function() {
   'use strict' 
 
   $('.sortable').sortable({

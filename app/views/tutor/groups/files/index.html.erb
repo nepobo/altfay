@@ -1,12 +1,7 @@
 <% content_for :javascripts do %>
-  <%= javascript_packs_with_chunks_tag 'files_tree' %>
   <%= javascript_tag do %>
     window.group_id = "<%= @group&.id %>" 
   <% end %>  
-<% end %>
-
-<% content_for :stylesheets do %>
-  <%= stylesheet_packs_with_chunks_tag 'files_tree' %>
 <% end %>
 
 <% content_for :page_title, @group.name %>

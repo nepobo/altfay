@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(document).on('turbo:load', function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 

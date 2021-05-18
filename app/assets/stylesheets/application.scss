@@ -17,6 +17,8 @@
 @import "dashforge/dashforge.auth";
 @import "dashforge/dashforge.filemgr";
 @import "dashforge/dashforge.profile";
+@import "dashforge/dashforge.chat";
+@import "viewer";
 @import "font-awesome";
 @import "dashforge/skin.cool";
 //@import "dashforge/skin.light";
@@ -28,6 +30,7 @@
 @import "recurring_select";
 @import "intlTelInput";
 @import "toastr";
+@import "videojs/videojs-quality-selector";
 @import "app/timetable";
 @import "app/toastr";
 @import "app/pages/*";

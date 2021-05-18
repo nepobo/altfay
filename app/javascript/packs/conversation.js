@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
 import Conversation from '../components/Conversation'
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('turbo:load', () => {
   const conversation = window.conversation
   const can_update_conversation = window.can_update_conversation
   const current_user_id = window.current_user_id

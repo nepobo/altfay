@@ -2,10 +2,10 @@
 <html>
   <head>
     <%= render "shared/head" %>
-    <%= stylesheet_link_tag 'application', media: 'all'  %>
-    <%= stylesheet_packs_with_chunks_tag 'course_viewer' %>
-    <%= javascript_include_tag 'application' %>
-    <%= javascript_packs_with_chunks_tag 'course_viewer' %>
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
+    <%= stylesheet_pack_tag 'course_viewer', 'data-turbo-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'course_viewer', 'data-turbo-track': 'reload' %>
     <%= javascript_tag do %>
       window.locale = "<%= I18n.locale %>"
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 

@@ -3,12 +3,14 @@ import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
 import SubmissionFilesUploader from '../components/SubmissionFilesUploader'
 
-document.addEventListener('DOMContentLoaded', () => {
-  var element = document.getElementById('submissionFilesUploaderBtn')
-  if (element) {
+document.addEventListener('turbo:load', () => {
+  const submissionFilesUploaderBtnContainer = document.getElementById('submissionFilesUploaderBtn')
+  
+  if (submissionFilesUploaderBtnContainer) {
     ReactDOM.render(
       <SubmissionFilesUploader />,
-      element,
+      submissionFilesUploaderBtnContainer,
     )
-  }  
+  }
+    
 })

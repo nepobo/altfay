@@ -17,4 +17,5 @@
 import 'core-js/stable'
 import 'regenerator-runtime/runtime'
 
-console.log('Hello World from Webpacker')
+import { Turbo } from "@hotwired/turbo-rails"
+window.Turbo = Turbo

@@ -1,10 +1,12 @@
-$(function(){
+$(document).on('turbo:load', function() {
   'use strict'
 
   // chat sidebar body scrollbar
-  new PerfectScrollbar('.chat-sidebar-body', {
-    suppressScrollX: true
-  });
+  if ( $('.chat-sidebar-body').length > 0 ) {
+    new PerfectScrollbar('.chat-sidebar-body', {
+      suppressScrollX: true
+    });
+  }  
 
   // chat sidebar right scrollbar
   if ( $('.chat-sidebar-right').length > 0 ) {

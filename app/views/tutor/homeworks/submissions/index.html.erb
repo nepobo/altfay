@@ -4,10 +4,6 @@
   <span class="tx-12"><%= t("homework.added", date: homework_created_date(@homework)) %></span>
 <% end %>
 
-<% content_for :javascripts do %>
-  <%= javascript_include_tag 'viewer/viewer.min', 'viewer/jquery-viewer.min' %>
-<% end %>
-
 <% content_for :stylesheets do %>
   <%= stylesheet_link_tag 'dashforge/dashforge.profile', 'viewer', media: 'all'  %>
 <% end %>

@@ -1,12 +1,7 @@
 <% content_for :javascripts do %>
-  <%= javascript_packs_with_chunks_tag 'homework_files' %>
   <%= javascript_tag do %>
     window.homework_id = "<%= @homework&.id %>" 
   <% end %>
-<% end %>
-
-<% content_for :stylesheets do %>
-  <%= stylesheet_packs_with_chunks_tag 'homework_files' %>
 <% end %>
 
 <% content_for :page_header_class, 'homeworks-page-header' %>

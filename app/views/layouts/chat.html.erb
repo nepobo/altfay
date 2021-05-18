@@ -2,14 +2,15 @@
 <html>
   <head>
     <%= render "shared/head" %>
-    <%= stylesheet_link_tag 'application', media: 'all'  %>
-    <%= stylesheet_link_tag 'dashforge/dashforge.chat', media: 'all'  %>
-    <%= stylesheet_packs_with_chunks_tag 'conversation' %>
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload'  %>
+    <%= stylesheet_pack_tag 'conversation' %>
     <%= yield :stylesheets %>
-    <%= javascript_include_tag 'application' %>
-    <%= javascript_include_tag 'dashforge/dashforge.chat', defer: 'defer' %>
-    <%= javascript_packs_with_chunks_tag 'notifications' %>
-    <%= javascript_packs_with_chunks_tag 'conversation' %>
+    <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 
+                            'notifications', 
+                            'conversation', 
+                            'data-turbo-track': 'reload' 
+    %>
     <%= javascript_tag do %>
       <% if @conversation.present? %>
         window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
@@ -22,8 +23,7 @@
       window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
       window.base_url = "<%= app_config.base_url %>"
     <% end %>
-    <%= yield :javascripts %>
-    <%= turbo_include_tags %>    
+    <%= yield :javascripts %>  
   </head>
 
   <body class="app-chat" 
