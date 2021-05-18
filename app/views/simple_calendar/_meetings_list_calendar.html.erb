@@ -34,7 +34,7 @@
       <table class="fc-list-table">
         <tbody>
           <% date_range.each do |day| %> 
-            <% block.call day, sorted_events.fetch(day, []) %>
+            <% passed_block.call day, sorted_events.fetch(day, []) %>
           <% end %>
         </tbody>
       </table>

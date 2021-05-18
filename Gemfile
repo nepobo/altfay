@@ -59,7 +59,7 @@ gem 'bigbluebutton-api-ruby'
 
 # Front-end.
 gem 'bootstrap', '~> 4.3.1'
-gem 'simple_calendar', '~> 2.0'
+gem 'simple_calendar', '~> 2.4'
 gem 'sassc-rails', '>= 2.1.0'
 gem 'font-awesome-rails'
 gem 'ckeditor', github: 'galetahub/ckeditor'
