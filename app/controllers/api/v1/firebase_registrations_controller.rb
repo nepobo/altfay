@@ -3,7 +3,7 @@ class FirebaseRegistrationsController < ActionController::Base
   def create
     authorize
     
-    user = User.find_by_remember_token params[:remember_token]
+    user = User.where(remember_token: params[:remember_token]).first
     
     unless user
       render json: {success: false, message: 'user not found'}, status: 404
