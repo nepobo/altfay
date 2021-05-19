@@ -1255,6 +1255,8 @@ ActiveRecord::Schema.define(version: 2021_05_17_084404) do
     t.string "remember_token"
     t.boolean "simple_user", default: false
     t.integer "notifications_config", default: 0, null: false
+    t.string "firebase_id"
+    t.datetime "app_registered_at"
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
