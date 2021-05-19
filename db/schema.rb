@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20210513111536) do
+ActiveRecord::Schema.define(version: 20210519064623) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -1255,6 +1255,8 @@ ActiveRecord::Schema.define(version: 20210513111536) do
     t.string "remember_token"
     t.boolean "simple_user", default: false
     t.integer "notifications_config", default: 0, null: false
+    t.string "firebase_id"
+    t.datetime "app_registered_at"
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true

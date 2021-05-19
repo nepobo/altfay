@@ -516,6 +516,8 @@ Rails.application.routes.draw do
        end
        
        resources :recordings, only: :index
+       
+       resources :firebase_registrations, only: :create
      end
   end
         
