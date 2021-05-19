@@ -1,4 +1,9 @@
-class Api::V1::FirebaseRegistrationsController < ActionController::Base
+class Api::V1::FirebaseRegistrationsController < ApplicationController
+  skip_before_action :verify_authenticity_token
+  skip_before_action :ensure_user_logged_in
+  skip_before_action :ensure_user_activated?
+  skip_before_action :set_locale
+  skip_before_action :check_subdomain
     
   def create
     authorize
