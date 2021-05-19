@@ -1,12 +1,9 @@
-class FirebaseRegistrationsController < ApplicationController
+class FirebaseRegistrationsController < ActionController::Base
   skip_before_action :verify_authenticity_token
-  skip_before_action :ensure_user_logged_in
-  skip_before_action :ensure_user_activated?
-  skip_before_action :set_locale
-  
-  before_action :authorize
-  
+    
   def create
+    authorize
+    
     user = User.find_by_remember_token params[:remember_token]
     
     unless user
