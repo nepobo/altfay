@@ -1,4 +1,4 @@
-class FirebaseRegistrationsController < ActionController::Base
+class Api::V1::FirebaseRegistrationsController < ActionController::Base
     
   def create
     authorize
