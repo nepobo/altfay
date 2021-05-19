@@ -6,13 +6,16 @@ class Api::V1::FirebaseRegistrationsController < ApplicationController
   skip_before_action :check_subdomain
     
   def create
-    authorize
+    unless request.headers['Authorization'] == 'altfayFirebase'
+      render json: {success: false, message: 'not authorized'}, status: 401
+      return
+    end
     
-    user = User.where(remember_token: registrations_params[:remember_token]).first
+    user = User.where(remember_token: params[:remember_token]).first
         
     if user &&
-       registrations_params[:firebase_id].present? &&
-       user.update_attributes(firebase_id: registrations_params[:firebase_id], 
+       params[:firebase_id].present? &&
+       user.update_attributes(firebase_id: params[:firebase_id], 
                               app_registered_at: Time.current)
        render json: {success: true}, status: 200                        
     else
@@ -20,16 +23,4 @@ class Api::V1::FirebaseRegistrationsController < ApplicationController
     end
   end  
 
-  private 
-  
-  def authorize
-    unless request.headers['Authorization'] == 'altfayFirebase'
-      render(json: {success: false, message: 'not authorized'}, status: 401) && return
-    end
-  end
-  
-  def registrations_params
-    params.require(:firebase_registration).permit(:firebase_id, :remember_token)
-  end  
-  
 end   
