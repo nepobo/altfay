@@ -419,7 +419,7 @@ class Client {
         showCancelButton: false,
         showConfirmButton: true
       });
-      window.location.reload();
+      Turbo.visit(window.location);
     } else {
       return responseData;
     }  

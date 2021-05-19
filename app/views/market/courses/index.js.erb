@@ -1,5 +1,5 @@
 <% if @search.blank? %>
-  window.location.reload();
+  Turbo.visit(window.location);
 <% else %>
   $('[data-content~="searchable"]').html("<%= j render(partial: 'market/search/search_result', locals: {courses: @courses, tutors: [], search: @search}) %>");
 <% end %>

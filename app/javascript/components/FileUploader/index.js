@@ -82,7 +82,9 @@ class FileUploader extends React.Component {
     this.setState({
       modalOpen: false
     }, () => {
-      if (this.state.uploadedFiles > 0) { window.location.reload() }
+      if (this.state.uploadedFiles > 0) {
+        Turbo.visit(window.location)
+      }
     })
   }
   

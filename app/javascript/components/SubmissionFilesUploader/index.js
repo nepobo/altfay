@@ -78,8 +78,7 @@ class SubmissionFilesUploader extends React.Component {
       modalOpen: false
     }, () => {
       if (this.state.uploadedFiles > 0) { 
-        //window.location.reload() 
-        window.location = Routes.pupil_homework_submissions_path(window.homework_id, {locale: window.locale})
+        Turbo.visit(Routes.pupil_homework_submissions_path(window.homework_id, {locale: window.locale}))
       }
     })
   }

@@ -73,7 +73,11 @@ $(function() {
     const url = xhr.getResponseHeader('Location');
     if (url) {
       // Redirect to url
-      window.location = url;
+      if (Turbo) {
+        Turbo.visit(url);
+      } else {
+        window.location = url;
+      }  
     } else {
       // Remove old modal backdrop
       $('.modal-backdrop').remove();
