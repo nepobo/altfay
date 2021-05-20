@@ -27,7 +27,7 @@
   <% end %>
   <div style="display: <%= meeting_running ? 'block' : 'none' %>" id="started-conf-message">
     <div class="text-center mg-b-20"><%= t("meeting.started_message") %></div>
-    <%= form_for meeting, url: join_meeting_path(meeting), method: :post do |f| %>
+    <%= form_for meeting, url: join_meeting_path(meeting), method: :post, data: {turbo: "false"} do |f| %>
       <div class="input-group join-input">
         <% unless current_user %>
           <%= f.text_field :join_name,

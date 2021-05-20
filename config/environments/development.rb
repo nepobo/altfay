@@ -89,7 +89,7 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
   
-  config.hosts << 'altfay.local'
+  config.hosts << /[a-z0-9]+\.altfay\.local/
   
   config.host = "altfay.local"
   config.base_url = "http://altfay.local:3000"

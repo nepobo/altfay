@@ -1,7 +1,7 @@
 <% if meeting.can_managed_by?(current_user) %>
 
   <% if meeting.owned_by?(current_user) %>
-    <%= button_to start_meeting_path(meeting), class: "btn btn-primary btn-xs btn-block" do %>
+    <%= button_to start_meeting_path(meeting), class: "btn btn-primary btn-xs btn-block", data: {turbo: "false"} do %>
       <i data-feather="play"></i> <%= t("start") %>
     <% end %>
   <% end %>
@@ -33,7 +33,7 @@
   <% end %>  
     
 <% else %>
-  <%= button_to join_meeting_path(meeting, date: date), class: "btn btn-primary btn-xs btn-block" do %>
+  <%= button_to join_meeting_path(meeting, date: date), class: "btn btn-primary btn-xs btn-block", data: {turbo: "false"} do %>
     <i data-feather="log-in"></i> <%= t("join") %>
   <% end %>    
 <% end %>
