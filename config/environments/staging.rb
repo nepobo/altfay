@@ -128,6 +128,7 @@ Rails.application.configure do
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
   
+  config.hosts << 'altfay.online'
   config.hosts << /[a-z0-9]+\.altfay\.online/
   
   config.host = "altfay.online"
