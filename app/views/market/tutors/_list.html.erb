@@ -3,12 +3,12 @@
     <% tutors.each do |tutor| %>
       <div class="col-lg-4 col-md-4 col-sm-6 tutor-cols">
           <div class="card card-profile card-tutor">
-              <a href="<%= personal_page_url(tutor.page) %>">
-                  <%= image_tag tutor.page.user_avatar.thumb.url, class: "card-img-top", alt: tutor.full_name %>
+              <a href="<%= tutor_path(tutor.page&.subdomain) %>">
+                 <%= image_tag tutor.page.user_avatar.thumb.url, class: "card-img-top", alt: tutor.full_name %>
               </a>
               <div class="card-body tx-13 text-center">
                 <h5 class="name">
-                  <%= link_to personal_page_url(tutor.page) do %>
+                  <%= link_to tutor_path(tutor.page&.subdomain) do %>
                     <%= tutor.full_name %>
                   <% end %>
                 </h5>

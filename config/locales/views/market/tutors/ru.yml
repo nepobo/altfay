@@ -7,4 +7,8 @@ ru:
       subscribe:
         warning_modal_title: Вы не авторизованы
         warning_modal_text: Войдите или зарегистрируйтесь, чтобы подписаться на тренера
-        success_modal_title: Вы успешно подписались на тренера  
+        success_modal_title: Вы успешно подписались на тренера
+      show:
+        write_message: Написать сообщение
+        occupation: Направление
+        subscribe: Подписаться   

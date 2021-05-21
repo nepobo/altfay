@@ -14,7 +14,7 @@ class StaticController < ApplicationController
     send_file(
       'public/agreement.pdf',
       filename: 'agreement.pdf',
-      disposition: 'inline',
+      disposition: 'attachment',
       type: 'application/pdf'
     )
   end

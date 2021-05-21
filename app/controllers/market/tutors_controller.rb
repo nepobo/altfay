@@ -16,6 +16,12 @@ class Market::TutorsController < ApplicationController
   end
   
   def show
+    @tutor = User.joins(:page)
+                .where('personal_pages.subdomain = ?', params[:id])
+                .first
+    @page = @tutor&.page
+    
+    redirect_to(tutors_path) && return unless @tutor && @page           
   end  
   
   def subscribe
@@ -23,8 +29,7 @@ class Market::TutorsController < ApplicationController
     
     unless current_user.present?
       flash[:notice] = t('.need_to_login')
-      redirect_to root_url(subdomain: tutor.page&.subdomain)
-      return
+      redirect_to(tutor_path(tutor.page.subdomain) && return)
     end
     
     @subscription = tutor.add_subscriber(current_user) if current_user
@@ -33,7 +38,7 @@ class Market::TutorsController < ApplicationController
     else
       flash[:alert] = t('.error')
     end    
-    redirect_to root_url(subdomain: tutor.page&.subdomain)
+    redirect_to tutor_path(tutor.page.subdomain)
   end
   
 end

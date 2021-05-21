@@ -84,7 +84,7 @@ Rails.application.routes.draw do
     end
     
     scope module: 'market' do
-      resources :tutors, only: :index do 
+      resources :tutors, only: [:index, :show] do 
         post :subscribe, on: :member
       end
       

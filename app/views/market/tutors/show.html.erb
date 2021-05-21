@@ -1,0 +1,46 @@
+<% content_for :page_title, @tutor.full_name %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('tutor.tutors'), tutors_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @tutor.full_name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <% if current_user && @tutor.has_subscriber?(current_user) %>
+    <%= button_to create_direct_conversation_conversations_url(user_id: @tutor.id), class: "btn btn-white mg-t-15 mg-md-t-0" do %>
+      <i data-feather="message-square"></i> <%= t(".write_message") %>
+    <% end %>  
+  <% elsif @tutor == current_user %>
+    <div></div>
+  <% else %>
+    <%= button_to subscribe_tutor_path(@tutor.id), class: "btn btn-white mg-t-15 mg-md-t-0" do %>
+      <i data-feather="user-plus"></i> <%= t('.subscribe') %>
+    <% end %>  
+  <% end %>
+<% end %>
+
+<div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+      <%= image_tag @page.user_avatar.thumb.url, alt: @tutor.name, width: '100%', height: 'auto' %>
+    </div>
+    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12 mg-t-15 mg-sm-t-0">
+        <h5><%= t(".occupation") %>: <small><%= occupations(@tutor) %></small></h5>
+        <hr>
+        <div>
+          <%= raw @page.short_description %>
+        </div>  
+    </div>
+</div>
+
+<% if @page.description.present? %>
+  <hr>
+  <div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <%= raw @page.description %>
+    </div>
+  </div>
+<% end %> 
