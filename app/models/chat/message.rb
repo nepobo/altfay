@@ -1,17 +1,16 @@
-
-
 module Chat
   class Message < ApplicationRecord
     belongs_to :conversation, class_name: 'Chat::Conversation', 
                               foreign_key: :chat_conversation_id
     belongs_to :user
-    has_many :attachments, class_name: "Chat::MessageAttachment", 
+    has_many :attachments, class_name: 'Chat::MessageAttachment', 
                            foreign_key: :chat_message_id,
                            dependent: :destroy
     
     after_create :update_unread_messages_counter
+    after_create :send_notifications
     
-    scope :ordered, -> { order("created_at DESC") }
+    scope :ordered, -> { order('created_at DESC') }
     scope :search_by_body_or_attachment_name, 
       -> (query) { where("lower(body) LIKE ?", "%#{query.try(:downcase)}%") } 
       
@@ -44,8 +43,15 @@ module Chat
         next if participant.user_id == self.user_id
         next if participant.online
         participant.increment!(:unread_messages_size)
-        NotificationsChannelBroadcast.new(user: participant.participant).send_new_unread_message(self)
+        NotificationsChannelBroadcast.new(user: participant.participant)
+                                     .send_new_unread_message(self)
       end  
-    end   
+    end 
+    
+    def send_notifications
+      Push::NewChatMessageNotification.new(conversation.participants,
+                                           self.body)
+                                      .perform     
+    end    
   end
 end

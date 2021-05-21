@@ -103,6 +103,9 @@ gem 'browser'
 
 gem 'letter_opener'
 
+#push notifications
+gem 'rpush'
+
 #working with excel 
 gem 'axlsx'
 gem 'caxlsx_rails'

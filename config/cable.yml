@@ -4,13 +4,15 @@ redis: &redis
 
 development:
   adapter: redis
-  url: redis://localhost:6379/1
+  url: redis://localhost:6379
 
 test:
   adapter: test
   
 staging:
-  adapter: async
+  adapter: redis
+  url: redis://localhost:6379
+  channel_prefix: fay_staging
 
 production: 
   adapter: redis
