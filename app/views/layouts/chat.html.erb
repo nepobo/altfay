@@ -2,28 +2,6 @@
 <html>
   <head>
     <%= render "shared/head" %>
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload'  %>
-    <%= stylesheet_pack_tag 'conversation' %>
-    <%= yield :stylesheets %>
-    <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 
-                            'notifications', 
-                            'conversation', 
-                            'data-turbo-track': 'reload' 
-    %>
-    <%= javascript_tag do %>
-      <% if @conversation.present? %>
-        window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
-        window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
-      <% end %>
-      window.current_user_id = <%= current_user.id %>
-      window.current_user_tutor = <%= current_user.tutor? %>
-      window.disable_upload_chat_files = <%= current_user.school_pupil? && current_user.company.disable_sending_files_in_chat_for_pupils %>
-      window.locale = "<%= I18n.locale %>"
-      window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
-      window.base_url = "<%= app_config.base_url %>"
-    <% end %>
-    <%= yield :javascripts %>  
   </head>
 
   <body class="app-chat" 
@@ -85,10 +63,23 @@
     <div id="modal-holder"></div>
     
     <%= render "shared/modals/become_tutor_modal" if current_user %>
+    
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "shared/modals/update_time_zone_modal" %>
     <% end %>
+    
     <%= yield :modals %>
+    
+    <%= javascript_tag do %>
+      <% if @conversation.present? %>
+        window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
+        window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+      <% end %>
+      window.current_user_id = <%= current_user.id %>
+      window.current_user_tutor = <%= current_user.tutor? %>
+      window.disable_upload_chat_files = <%= current_user.school_pupil? && current_user.company.disable_sending_files_in_chat_for_pupils %>
+    <% end %>
+    
     <%= yield :footer_javascripts %>
   </body>
 </html>

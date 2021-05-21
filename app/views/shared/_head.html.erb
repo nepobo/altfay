@@ -1,9 +1,8 @@
 <title><%= t("altfay") %></title>
 <%= csrf_meta_tags %>
 <%= action_cable_meta_tag %>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" crossorigin="anonymous">
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <% if !Rails.env.production? %>
   <meta name="robots" content="noindex">
 <% end %>
@@ -34,20 +33,43 @@
   }
 </script>
 
-<% if Rails.env.production? %>
-  <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
-  <script>
-    window.OneSignal = window.OneSignal || [];
-    OneSignal.push(function() {
-      OneSignal.init({
-        appId: "a43674dd-3d49-4d64-9d67-25c89f38dc23",
-        notifyButton: {
-          //enable: true,
-          enable: false,
-        },
-      });
-    });
-  </script>
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" crossorigin="anonymous">
+<%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
+<%= stylesheet_pack_tag 'conversation',
+                        'homework_submission',
+                        'course_creator',
+                        'course_viewer',
+                        'survey_creator',
+                        'uploader', 
+                        'files_tree',
+                        'homework_files',
+                        media: 'all', 
+                        'data-turbo-track': 'reload' 
+%>
+<%= yield :stylesheets %>
+
+<%= javascript_include_tag Ckeditor.cdn_url %>
+<%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+<%= javascript_pack_tag 'application', 
+                        'notifications', 
+                        'homework_submission',
+                        'transformation_course_book',
+                        'course_creator',
+                        'course_viewer',
+                        'survey_creator',
+                        'uploader',
+                        'homework_files',
+                        'conversation',
+                        'data-turbo-track': 'reload' 
+%>
+<%= yield :javascripts %>
+
+<%= javascript_tag do %>
+  window.locale = "<%= I18n.locale %>"
+  window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
+  window.base_url = "<%= app_config.base_url %>"
 <% end %>
 
 <%= render "/shared/yandex_metrics" %>
+
+<%= yield :head %>
