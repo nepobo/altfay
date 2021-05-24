@@ -9,7 +9,7 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <%= link_to export_tutor_homework_group_homework_submissions_path(@group, @homework, format: :xlsx), class: "btn btn-white btn-sm" do %>
+  <%= link_to export_tutor_homework_group_homework_submissions_path(@group, @homework, format: :xlsx), class: "btn btn-white btn-sm mg-t-10 mg-t-sm-0 btn-block-xs" do %>
     <i data-feather="download"></i> <%= t("export_to_excel") %>
   <% end %>  
 <% end %>
@@ -27,7 +27,7 @@
 
 <% content_for :page_sub_menu do %>
   <div class="row">
-    <div class="col-md-12 mg-b-20">
+    <div class="col-md-12 mg-b-20 mg-t-15">
       <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
         <li class="nav-item">
           <%= active_link_to t('homework.details'), tutor_homework_group_homework_path(@group, @homework), class: "nav-link d-flex align-items-center",  active: :exact %>

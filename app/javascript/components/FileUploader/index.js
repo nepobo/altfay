@@ -106,10 +106,10 @@ class FileUploader extends React.Component {
 
   render () {
     return (
-      <div>
-        <button className="btn btn-sm btn-white mg-r-5" onClick={this.handleOpen} disabled={!this.state.isReady}>
+      <>
+        <button className="btn btn-sm btn-white btn-block" onClick={this.handleOpen} disabled={!this.state.isReady}>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          <span className="d-none d-sm-inline mg-l-5">{ window.t("add_files") }</span>
+          { window.t("add_files") }
         </button>
         <DashboardModal
           uppy={this.uppy}
@@ -122,7 +122,7 @@ class FileUploader extends React.Component {
           showRemoveButtonAfterComplete={false}
           doneButtonHandler={this.handleClose}
         />
-      </div>
+      </>
     );
   }
 }

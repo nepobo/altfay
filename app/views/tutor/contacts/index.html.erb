@@ -2,15 +2,17 @@
   <%= current_user.school_member? ? t('.pupils_list') : t('.contacts') %> <span class="badge badge-secondary"><%= @total_contacts %></span>
 <% end %>
 
+<% content_for :page_title_class, 'd-md-flex' %>
+
 <% content_for :page_actions do %>
-  <div class="mg-t-10 mg-sm-t-0 d-flex align-items-baseline justify-content-between">
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
     <div class="search-form" data-target="search">
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
     <% if policy(User).add_to_contacts? %>
-      <%= link_to "#", class: "btn btn-sm btn-primary mg-l-10", data: { toggle: "modal", target: "#inviteModal" } do %>
-        <i data-feather="user-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t '.invite_user' %></span>
+      <%= link_to "#", class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { toggle: "modal", target: "#inviteModal" } do %>
+        <i data-feather="user-plus"></i> <span class="mg-l-5"><%= t '.invite_user' %></span>
       <% end %>
     <% end %>
   </div>

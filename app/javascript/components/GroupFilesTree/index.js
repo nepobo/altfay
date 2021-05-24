@@ -54,13 +54,13 @@ class GroupFilesTree extends React.Component {
       this.setState({ buttonDisabled: true })
       client.createGroupFiles(this.state.checked, window.group_id).
       then((response) => {
-        document.location.reload()
+        Turbo.visit(window.location)
       })
     } else if ( target === "homework" ) {
       this.setState({ buttonDisabled: true })
       client.createHomeworkFiles(this.state.checked, window.homework_id).
       then((response) => {
-        document.location.reload()
+        Turbo.visit(window.location)
       })
     } else if ( target === "lection" ) {
       const checked = this.state.checked
@@ -144,12 +144,12 @@ class GroupFilesTree extends React.Component {
     return (
       <>
         { target !== 'lection' && target !== 'lection_resource' && target !== 'coursePromoVideo' && 
-          <a className="btn btn-sm btn-white d-flex align-items-center mg-r-5" href="#" onClick={() => this.handleOpen()}>
+          <button className="btn btn-sm btn-white btn-block" onClick={() => this.handleOpen()}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-paperclip"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
-            <span className="d-none d-sm-inline mg-l-5">
+            <span className="mg-l-5">
               { window.t("file.add_files") }
             </span>
-          </a>
+          </button>
         }    
         <Modal show={this.state.open} onHide={this.handleClose}>
           <Modal.Header closeButton>

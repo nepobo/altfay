@@ -2,8 +2,9 @@
 <%= stylesheet_link_tag 'videojs/videojs-quality-selector' %>
 
 <div class="modal" id="mainModal" tabindex="-1" role="dialog" aria-labelledby="mainModalLabel" aria-hidden="true">
-  <div class="modal-dialog <%= yield :modal_size if content_for? :modal_size %>">
+  <div class="modal-dialog modal-dialog-centered <%= yield :modal_size if content_for? :modal_size %>">
     <div class="modal-content">
+      
       <div class="modal-header">
         <h5 class="modal-title" id="mainModalLabel">
           <%= yield :title if content_for? :title %>

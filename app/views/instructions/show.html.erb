@@ -10,16 +10,16 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="d-flex">
-    <%= link_to edit_instruction_path(@instruction), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
-      <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("edit") %></span>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <%= link_to edit_instruction_path(@instruction), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { modal: true } do %>
+      <i data-feather="edit"></i> <span class="mg-l-5"><%= t("edit") %></span>
     <% end if policy(Instruction).edit? %> 
-    <%= link_to instruction_path(@instruction), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
-      <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
+    <%= link_to instruction_path(@instruction), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+      <i data-feather="trash"></i> <span class="mg-l-5"><%= t("destroy") %></span>
     <% end if policy(Instruction).destroy? %>
     <% unless policy(Instruction).edit? %>
-      <%= link_to create_support_conversation_conversations_path, method: :post, class: "btn btn-sm btn-primary d-flex align-items-center" do %>
-        <i data-feather="message-square"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("instruction.contact_support") %></span>
+      <%= link_to create_support_conversation_conversations_path, method: :post, class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+        <i data-feather="message-square"></i> <span class="mg-l-5"><%= t("instruction.contact_support") %></span>
       <% end %>
     <% end %>
   </div>

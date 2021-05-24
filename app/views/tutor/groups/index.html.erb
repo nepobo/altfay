@@ -3,12 +3,12 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="d-flex align-items-baseline">
-    <div class="search-form mg-r-10" data-target="search">
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <div class="search-form" data-target="search">
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_tutor_group_path, class: "btn btn-sm btn-icon btn-primary", data: {modal: true} do %>
+    <%= link_to new_tutor_group_path, class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5", data: {modal: true} do %>
       <i data-feather="plus"></i> <%= t('.new_group') %>
     <% end if policy(User::Group).create? %>
   </div>

@@ -301,15 +301,15 @@ class User < ApplicationRecord
   end
   
   def school_pupil?
-    pupil? && company&.school? 
+    pupil? && company.present? && company.school? 
   end
   
   def school_tutor?
-    tutor? && company&.school?  
+    tutor? && company.present? && company.school?  
   end
   
   def school_admin?
-    has_role?(:company_admin) && company&.school?
+    has_role?(:company_admin) && company.present? && company.school?
   end
   
   def school_member?
@@ -317,7 +317,7 @@ class User < ApplicationRecord
   end  
   
   def default_company_admin?
-    has_role?(:company_admin) && company&.default?
+    has_role?(:company_admin) && company.present? && company.default?
   end
   
   def company_admin?

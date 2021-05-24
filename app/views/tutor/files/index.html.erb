@@ -1,17 +1,17 @@
 <% content_for :page_title, t('.files') %>
 
+<% content_for :page_title_class, 'd-md-flex' %>
+
 <% content_for :page_actions do %>
-  <div class="d-flex align-items-baseline justify-content-between mg-t-10 mg-sm-t-0">
-    <div class="search-form mg-r-10" data-target="search" >
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <div class="search-form" data-target="search" >
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <div class="d-flex align-items-baseline">
-      <div id="fileUploaderBtn" class="d-inline-block"></div>
-      <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-white", data: { modal: true } do %>
-        <i data-feather="folder-plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("folder.add_folder") %></span>
-      <% end %>
-    </div>
+    <div id="fileUploaderBtn" class="d-inline-block mg-t-5 mg-sm-t-0 mg-sm-l-5"></div>
+    <%= link_to new_tutor_folder_path, class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { modal: true } do %>
+      <i data-feather="folder-plus"></i> <span class=" mg-l-5"><%= t('folder.add_folder') %></span>
+    <% end %>
   </div>
 <% end %>
 

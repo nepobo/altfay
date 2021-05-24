@@ -1,5 +1,7 @@
 <% content_for :page_title, @group.name %>
 
+<% content_for :page_title_class, 'd-md-flex' %>
+
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
@@ -10,15 +12,15 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="d-flex align-items-baseline">
-    <div class="search-form mg-r-10" data-target="search">
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <div class="search-form" data-target="search">
       <input type="search" class="form-control" placeholder="<%= t('search') %>" data-url="<%= tutor_group_members_path(@group) %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
     <% if policy(User::Group::Member).create? %>
       <div class="dropdown">
-        <button class="btn btn-sm btn-white d-flex align-items-center mg-r-5 dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          <i data-feather="plus"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("add") %></span>
+        <button class="btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5 btn-block-xs dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i data-feather="plus"></i> <span class=" mg-l-5"><%= t("add") %></span>
         </button>
         <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
           <%= link_to get_applicants_tutor_group_members_path(@group), class: "dropdown-item", data: { modal: true } do %>
@@ -38,8 +40,8 @@
         </div>
       </div>
     <% end %>  
-    <%= link_to export_tutor_group_members_path(@group, format: :xlsx), class: "btn btn-sm btn-white d-flex align-items-center" do %>
-      <i data-feather="download"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("export") %></span>
+    <%= link_to export_tutor_group_members_path(@group, format: :xlsx), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+      <i data-feather="download"></i> <span class=" mg-l-5"><%= t("export") %></span>
     <% end if policy(User::Group::Member).export? %>
   </div>
 <% end %>

@@ -12,13 +12,13 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="d-flex align-items-baseline mg-t-15 mg-sm-t-0">
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
     <%= button_to create_direct_conversation_conversations_path(user_id: @user.id), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5" do %>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-      <span class="d-none d-sm-inline mg-l-5"><%= t('.write_message') %></span>
+      <span class=" mg-l-5"><%= t('.write_message') %></span>
     <% end %>
     <%= link_to tutor_group_member_path(@group, @member), method: :delete, class: "btn btn-sm btn-white d-flex mg-l-5 align-items-center" do %>
-      <i data-feather="delete"></i> <span class="d-none d-sm-inline mg-l-5"><%= t '.delete_from_group' %></span>
+      <i data-feather="delete"></i> <span class=" mg-l-5"><%= t '.delete_from_group' %></span>
     <% end %>
   </div>
 <% end %>

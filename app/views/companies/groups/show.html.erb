@@ -11,12 +11,12 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <div class="d-flex align-items-baseline mg-t-15 mg-md-t-0">
-    <%= link_to edit_company_group_path(@company, @group), class: "btn btn-sm btn-white d-flex align-items-center mg-r-5", data: { modal: true } do %>
-      <i data-feather="edit"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("edit") %></span>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-lg-t-0">
+    <%= link_to edit_company_group_path(@company, @group), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { modal: true } do %>
+      <i data-feather="edit"></i> <span class=" mg-l-5"><%= t("edit") %></span>
     <% end %> 
-    <%= link_to tutor_group_path(@company, @group), method: :delete, data: { confirm: t("group.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
-      <i data-feather="trash"></i> <span class="d-none d-sm-inline mg-l-5"><%= t("destroy") %></span>
+    <%= link_to tutor_group_path(@company, @group), method: :delete, data: { confirm: t("group.destroy_confirm_text") }, class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+      <i data-feather="trash"></i> <span class=" mg-l-5"><%= t("destroy") %></span>
     <% end if policy(User::Group).destroy? %>
   </div>
 <% end %>

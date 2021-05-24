@@ -73,7 +73,6 @@ form .iti {
       white-space: normal;
     }
     &:hover {
-      //color: lighten(#001737, 30%);
       color: #001737;
     }
   }
@@ -85,7 +84,6 @@ form .iti {
       white-space: normal;
     }
     &:hover {
-      //color: lighten(#001737, 30%);
       color: #001737;
     }
   }
@@ -452,3 +450,7 @@ label.required:after{content:"*"}
     }
   }
 }
+
+@media all and (max-width: 575px) {
+   .btn-block-xs { width: 100%; display:block; }
+}   

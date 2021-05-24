@@ -1,11 +1,17 @@
 <title><%= t("altfay") %></title>
+
 <%= csrf_meta_tags %>
 <%= action_cable_meta_tag %>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <% if !Rails.env.production? %>
   <meta name="robots" content="noindex">
 <% end %>
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" crossorigin="anonymous">
+<%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
+<%= yield :stylesheets %>
 
 <!-- Global javascript variables and helpers. -->
 <script type="text/javascript">
@@ -33,35 +39,9 @@
   }
 </script>
 
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" crossorigin="anonymous">
-<%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
-<%= stylesheet_pack_tag 'conversation',
-                        'homework_submission',
-                        'course_creator',
-                        'course_viewer',
-                        'survey_creator',
-                        'uploader', 
-                        'files_tree',
-                        'homework_files',
-                        media: 'all', 
-                        'data-turbo-track': 'reload' 
-%>
-<%= yield :stylesheets %>
-
 <%= javascript_include_tag Ckeditor.cdn_url %>
 <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
-<%= javascript_pack_tag 'application', 
-                        'notifications', 
-                        'homework_submission',
-                        'transformation_course_book',
-                        'course_creator',
-                        'course_viewer',
-                        'survey_creator',
-                        'uploader',
-                        'homework_files',
-                        'conversation',
-                        'data-turbo-track': 'reload' 
-%>
+<%= javascript_pack_tag 'application', 'data-turbo-track': 'reload' %>
 <%= yield :javascripts %>
 
 <%= javascript_tag do %>

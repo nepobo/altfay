@@ -17,5 +17,16 @@
 import 'core-js/stable'
 import 'regenerator-runtime/runtime'
 
-import { Turbo } from "@hotwired/turbo-rails"
+import { Turbo } from '@hotwired/turbo-rails'
 window.Turbo = Turbo
+
+import './conversation'
+import './courseCreator'
+import './courseViewer'
+import './filesTree'
+import './homeworkFiles'
+import './homeworkSubmission'
+import './notifications'
+import './surveyCreator'
+import './transformationCourseBook'
+import './uploader'

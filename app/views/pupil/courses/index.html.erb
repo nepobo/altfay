@@ -1,10 +1,12 @@
 <% content_for :page_title, t('.courses') %>
 
 <% content_for :page_actions do %>
-  <div class="search-form" data-target="search" data-url="<%= pupil_courses_path %>">
-    <input type="search" class="form-control" placeholder="<%= t('search') %>">
-    <button class="btn" disabled type="button"><i data-feather="search"></i></button>
-  </div>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <div class="search-form" data-target="search" data-url="<%= pupil_courses_path %>">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+  </div>  
 <% end %>
 
 <div class="row">

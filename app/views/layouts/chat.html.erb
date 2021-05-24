@@ -72,12 +72,12 @@
     
     <%= javascript_tag do %>
       <% if @conversation.present? %>
-        window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>
-        window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>
+        window.conversation = <%= raw(Chat::ConversationSerializer.new(@conversation).to_json) %>;
+        window.can_update_conversation = <%= Chat::ConversationPolicy.new(current_user, @conversation).update? %>;
       <% end %>
-      window.current_user_id = <%= current_user.id %>
-      window.current_user_tutor = <%= current_user.tutor? %>
-      window.disable_upload_chat_files = <%= current_user.school_pupil? && current_user.company.disable_sending_files_in_chat_for_pupils %>
+      window.current_user_id = <%= current_user.id %>;
+      window.current_user_tutor = <%= current_user.tutor? %>;
+      window.disable_upload_chat_files = <%= current_user.school_pupil? && current_user.company.disable_sending_files_in_chat_for_pupils %>;
     <% end %>
     
     <%= yield :footer_javascripts %>

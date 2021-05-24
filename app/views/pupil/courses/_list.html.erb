@@ -42,11 +42,13 @@
             <%= t '.courses_with_title_not_found', title: search %>
           <% else %>
             <%= t '.courses_not_found' %>
-            <div class="mg-t-20">
-              <%= link_to courses_path, class: 'btn btn-primary btn-sm' do %>
-                <i data-feather="search"></i> <%= t('.find_courses') %>
-              <% end %>
-            </div>
+            <% unless current_user.school_pupil? %>
+              <div class="mg-t-20">
+                <%= link_to courses_path, class: 'btn btn-primary btn-sm' do %>
+                  <i data-feather="search"></i> <%= t('.find_courses') %>
+                <% end %>
+              </div>
+            <% end %>
           <% end %>
         </div>
       </div>
