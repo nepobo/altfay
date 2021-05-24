@@ -1,4 +1,5 @@
 class Push::NewChatMessageNotification
+  include ActionView::Helpers::TextHelper  
     
   def initialize(users, message)
     @users = users
@@ -6,9 +7,16 @@ class Push::NewChatMessageNotification
   end
 
   def perform
-    Push::Sender.new(@users,
-                     'New chat message',
-                     @message)
-                .perform     
+    conversation = @message.conversation
+    
+    if conversation.mode_group? 
+      Push::Sender.new(@users,
+                       conversation.name,
+                       strip_tags(@message.body),
+                       '/ru/conversations/2034')
+                  .perform
+    else
+      
+    end                
   end
 end

@@ -50,7 +50,7 @@ module Chat
     
     def send_notifications
       Push::NewChatMessageNotification.new(conversation.participants,
-                                           self.body)
+                                           self)
                                       .perform     
     end    
   end
