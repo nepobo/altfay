@@ -10,7 +10,7 @@ gem 'rails', '~> 6.0.0'
 
 # Use Puma as the app server
 #gem 'puma', '~> 3.7'
-gem 'puma', '~> 5.3', '>= 5.3.1'
+gem 'puma', '~> 4.3.8'
 
 # Use SQLite as the primary database.
 group :development, :test do
