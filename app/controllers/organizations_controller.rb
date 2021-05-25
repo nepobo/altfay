@@ -3,7 +3,7 @@ class OrganizationsController < ApplicationController
   before_action :find_company, except: :index
   
   def index
-    @companies = Company.default
+    @companies = Company.show_on_organizations_page
     render layout: 'landing'
   end
   

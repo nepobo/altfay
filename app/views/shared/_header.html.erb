@@ -1,5 +1,3 @@
-<% root_link = current_user&.company&.school? ? root_url(subdomain: current_user&.company&.page&.subdomain) : root_path %>
-
 <header class="navbar navbar-header navbar-header-fixed" data-turbo="true">
   <% unless personal_page_company&.school? && current_user.blank? %>
     <a href="" id="mainMenuOpen" class="burger-menu">
@@ -10,24 +8,12 @@
     <a href="" id="chatContentClose" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
   <% end %>
   <div class="navbar-brand">
-    <%= link_to root_link, class: "df-logo" do %>
-      <% if current_user&.company&.school? %>
-        <span><%= current_user.company.name %></span>
-      <% else %>
-        Alt<span>fay</span>
-      <% end %>  
-    <% end %>
+    <%= render 'shared/logo' %>
   </div>
   
   <div id="navbarMenu" class="navbar-menu-wrapper">
     <div class="navbar-menu-header">
-      <%= link_to root_link, class: "df-logo" do %>
-        <% if current_user&.company&.school? %>
-          <span><%= current_user.company.name %></span>
-        <% else %>
-          Alt<span>fay</span>
-        <% end %>
-      <% end %>
+      <%= render 'shared/logo' %>
       <a id="mainMenuClose" href=""><i data-feather="x"></i></a>
     </div>
     <%= render 'shared/menu/main_nav' %>

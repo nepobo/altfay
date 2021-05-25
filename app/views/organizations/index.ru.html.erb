@@ -22,8 +22,8 @@
       </div>
       <div class="col-12">
         <% @companies.each do |company| %>
-          <div class="tx-18">
-            <%= link_to (company&.full_name || company.name), organization_path(company.subdomain) %>
+          <div class="tx-18 mg-b-10">
+            <%= link_to (company&.full_name || company.name), company.default? ? organization_path(company.subdomain) : root_url(subdomain: company.subdomain), target: '_blank' %>
           </div>
         <% end %>
       </div>
