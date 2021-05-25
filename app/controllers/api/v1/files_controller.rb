@@ -36,7 +36,10 @@ class Api::V1::FilesController < DashboardApiController
   
   def get_file_structure
     @only_video = params[:only_video] && params[:only_video] == 'true'
-    @folders = current_user.file_folders.ordered.arrange
+    @folders = current_user.file_folders
+                           .not_for_homeworks
+                           .ordered
+                           .arrange
     @files = @only_video ? current_user.files.videos : current_user.files
     render json: { file_structure: file_structure_json_list(files: @files.roots, 
                                                             folders: @folders,
