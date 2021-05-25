@@ -1,7 +1,7 @@
 var controller = $("body").data('controller');
 var action = $("body").data('action');
 
-if (controller == "users/conversations" ||
+if (controller == "conversations" ||
     controller == "tutor/files" || 
     controller == "tutor/folders" ||
     controller == "companies/groups/members" || 
