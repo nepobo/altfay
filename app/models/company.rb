@@ -30,7 +30,8 @@ class Company < ApplicationRecord
   delegate :subdomain, to: :page, allow_nil: true
   
   bitfield :global_config,
-    1 => :disable_sending_files_in_chat_for_pupils
+    1 => :disable_sending_files_in_chat_for_pupils,
+    2 => :simple_login_form
     
   bitfield :bbb_config,
     1 => :record_all_meetings,
