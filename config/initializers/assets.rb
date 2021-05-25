@@ -26,8 +26,7 @@ Rails.application.config.assets.precompile += %w( dashforge/dashforge.calendar.c
                                                   dashforge/dashforge.filemgr.css
                                                   dashforge/dashforge.profile.css
                                                   libs/fullcalendar.min.css
-                                                  viewer.css 
-                                                  landing-page.css )                                            
+                                                  viewer.css )                                            
 Rails.application.config.assets.precompile += %w( wymeditor/lang/ru.js )
 Rails.application.config.assets.precompile += %w( wymeditor/lang/en.js )
 Rails.application.config.assets.precompile += %w( jquery-ui/widgets/sortable.js )

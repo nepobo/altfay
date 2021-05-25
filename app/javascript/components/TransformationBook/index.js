@@ -1,77 +1,16 @@
-import React, { Component } from 'react'
-import { client } from './../Client'
-import DocViewer, { DocViewerRenderers } from 'react-doc-viewer'
-import Loader  from '../../helpers/Loader'
+import React from 'react'
+import ReactDOM from 'react-dom'
+import TransformationBook from './TransformationBook'
 
-class TransformationBook extends Component { 
+document.addEventListener('turbo:load', () => {
+  const bookElement = document.getElementById('transformationBook')
   
-  constructor(props) {
-    super(props)
-    
-    this.state = {
-      book: props.book
-    }
-  }
-  
-  componentDidMount() {    
-    this.intervalId = setInterval(() => this.getBookStatus(), 3000)
-  }
-  
-  getBookStatus() {
-    if (this.state.book.status === 'generating') {
-      client.getTransformationBookStatus(this.state.book.id)
-      .then((response) => {        
-        if (response.status !== 'generating') {
-          const book = this.state.book
-          book.status = response.status
-          this.setState({ book })
-        
-          if (this.intervalId) { clearInterval(this.intervalId) }
-        }
-        
-      })
-    }
-  }
-  
-  render() {
-    const { book } = this.state
-        
-    return (
-      <div>
-        { book && book.status === 'generating' && 
-          <div className="row">
-            <div className="col-12 text-center">
-              <div className="mg-y-20">{ window.t('transformation_course.book_is_generating') }</div>
-              <Loader />
-            </div>
-          </div>
-        }
-        
-        { book && book.status === 'ready' &&
-          <DocViewer 
-            pluginRenderers={ DocViewerRenderers } 
-            documents={[{ uri: book.url }]}
-            style={{minHeight: '400px'}}
-            config={{
-              header: {
-                disableHeader: true,
-                disableFileName: true,
-                retainURLParams: false
-              }
-            }}
-          />
-        }
-        
-        { book && book.status === 'failed' && 
-          <div className="row">
-            <div className="col-12 text-center">
-              <div className="alert alert-danger">{ window.t('transformation_course.unable_to_generate_the_book') }</div>
-            </div>
-          </div>
-        }
-      </div>
+  if (bookElement) {
+    const book = JSON.parse(bookElement.dataset.book)
+    ReactDOM.render(
+      <TransformationBook book={ book } />,
+      document.getElementById('transformationBook'),
     )
   }
-}
-
-export default TransformationBook
+  
+})
