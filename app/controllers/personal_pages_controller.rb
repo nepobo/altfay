@@ -7,6 +7,11 @@ class PersonalPagesController < ApplicationController
   #before_action :check_page_published
   
   def index
+    if @personal_page.company &&
+       @personal_page.company.subdomain == 'nf'
+       render layout: 'landing'
+       return
+    end   
   end  
   
   private
