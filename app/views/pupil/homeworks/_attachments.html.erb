@@ -1,13 +1,7 @@
 <% attachments.each do |attachment| %>
   <% if attachment.attachable.video? %>
-    <%#= render "tutor/files/video", file: attachment.attachable, video: attachment.attachable&.content do %>
-      <%#= link_to t("view"), pupil_video_path(attachment.attachable&.content), class: "dropdown-item", data: { modal: true } %>
-    <%# end %>
     <%= render "shared/components/video", file: attachment.attachable %>
   <% else %>
-    <%#= render "tutor/files/document", file: attachment.attachable, document: attachment.attachable&.content do %>
-      <%# link_to t("view"), attachment.attachable.content&.url, target: "_blank", class: "dropdown-item" %>
-    <%# end %>
     <%= render "shared/components/document", file: attachment.attachable %>
   <% end %>
 <% end %>
