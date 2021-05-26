@@ -38,3 +38,19 @@
     </div>
   </div>
 <% end %>
+
+<% content_for :footer_javascripts do %>
+  <script type="text/javascript">    
+    $(document).on('turbo:before-visit', function() {
+      var i, len, player, ref, video;
+      ref = document.getElementsByClassName('video-js');
+      for (i = 0, len = ref.length; i < len; i++) {
+        player = ref[i];
+        if (player) {
+          video = videojs(player);
+          if (video) { video.dispose(); }  
+        }
+      }
+    })
+  </script>
+<% end %>
