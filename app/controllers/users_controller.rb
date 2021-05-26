@@ -37,14 +37,14 @@ class UsersController < ApplicationController
       else
         # Append custom errors.
         errors.each { |k, v| @user.errors.add(k, v) }
-        render :edit, params: { setting: params[:setting] }
+        render :edit, params: { setting: params[:setting] }, status: 422
       end
     else 
       if @user.update_attributes(user_params)
         flash[:success] = I18n.t("info_update_success")
         redirect_to edit_user_path(@user, setting: params[:setting])
       else 
-        render :edit, params: { setting: params[:setting] }
+        render :edit, params: { setting: params[:setting] }, status: 422
       end  
     end
   end

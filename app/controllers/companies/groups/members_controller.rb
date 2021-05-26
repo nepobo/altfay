@@ -15,7 +15,8 @@ class Companies::Groups::MembersController < ApplicationController
   end
   
   def get_applicants
-    @applicants = @company.pupils
+    @applicants = @company.users
+                          .exclude_user(@company.admin)
                           .includes(:company_group_memberships, 
                                     :company_groups,
                                     :company)

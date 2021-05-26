@@ -49,7 +49,7 @@ class Tutor::HomeworksController < ApplicationController
       redirect_to tutor_homework_group_homework_path(@group, @homework)
     else
       flash.now[:alert] = I18n.t("homework.create_homework_error")
-      render :new
+      render :new, status: 422
     end
   end
   
@@ -60,7 +60,7 @@ class Tutor::HomeworksController < ApplicationController
       redirect_to tutor_homework_group_homework_path(@group, @homework)
     else
       flash.now[:alert] = I18n.t("homework.update_homework_error")
-      render :edit
+      render :edit, status: 422
     end
   end  
   

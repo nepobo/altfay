@@ -15,7 +15,7 @@ class Users::PersonalPagesController < ApplicationController
       redirect_to edit_personal_page_path(form: params[:form])
     else
       flash.now[:alert] = I18n.t("personal_page.unable_to_update")
-      render :edit, params: { form: params[:form] }
+      render :edit, params: { form: params[:form] }, status: 422
     end 
   end
   

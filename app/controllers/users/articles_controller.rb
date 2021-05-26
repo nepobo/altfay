@@ -31,7 +31,7 @@ class Users::ArticlesController < ApplicationController
       redirect_to articles_path
     else
       flash.now[:error] = I18n.t("article.create_article_error")
-      render :new
+      render :new, status: 422
     end    
   end
   
@@ -41,7 +41,7 @@ class Users::ArticlesController < ApplicationController
       redirect_to articles_path
     else
       flash.now[:error] = I18n.t("article.update_article_error")
-      render :edit 
+      render :edit, status: 422
     end
   end  
   

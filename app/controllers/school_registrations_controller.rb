@@ -12,7 +12,7 @@ class SchoolRegistrationsController < ApplicationController
 	  if @registration.register
        login(@registration.user)
     else 
-       render :new 
+       render :new, status: 422
     end    
   end
   

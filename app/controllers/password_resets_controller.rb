@@ -19,7 +19,7 @@ class PasswordResetsController < ApplicationController
         render :verify_code
       else
         flash.now[:alert] = sms.error_message
-        render :new
+        render :new, status: 422
       end
     else
       flash[:alert] = I18n.t("no_user_phone_exists")
