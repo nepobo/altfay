@@ -4,12 +4,14 @@ import CourseViewer from './CourseViewer'
 import { BrowserRouter as Router, Route } from 'react-router-dom'
 
 document.addEventListener('turbo:load', () => {
-  const viewerContainer = document.getElementById('courseViewer')
-  
+   const viewerContainer = document.getElementById('courseViewer')
+   
    if (viewerContainer) {
      const course = JSON.parse(viewerContainer.dataset.course),
            trackers = JSON.parse(viewerContainer.dataset.trackers)
-           
+  
+     alert('turbo loaded')
+             
      ReactDOM.render(
        <Router>
          <Route 
