@@ -1,0 +1,15 @@
+en:
+  companies:
+    pupils:
+      index:
+        pupils: Pupils
+        no_pupils: There are no pupils yet
+        add_pupil: Add pupil 
+      list:
+        write_message: Write message
+        no_users_with_name: Unable to find users with name `%{name}`
+      show:
+        pupils: Pupils
+        write_message: Write message
+        add_subject: Add subject
+        appoint_to_group: Assign to group   

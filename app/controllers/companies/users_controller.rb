@@ -29,7 +29,7 @@ class Companies::UsersController < ApplicationController
       end    
     else
       flash.now[:alert] = I18n.t("user.create_error")
-      location = company_tutor_contacts_path(@company) 
+      location = tutors_company_contacts_path(@company) 
     end
     respond_modal_with @registration, location: location   
   end
@@ -58,7 +58,7 @@ class Companies::UsersController < ApplicationController
       params.require(:registration)
             .permit(:first_name, :last_name, :password, :password_confirmation,
                     :time_zone, :username, :language, :company_id, :company_group_id,
-                    :company_role, :accepted_terms, group_ids: [], 
+                    :email, :phone, :company_role, :accepted_terms, group_ids: [], 
                     company_subject_ids: [])
     end
 

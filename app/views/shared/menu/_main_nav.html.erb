@@ -147,7 +147,7 @@
     
     <% if current_user.company_admin? %>
       <li class="nav-item with-sub <%= inside_company_module? ? 'active' : '' %>">
-        <%= active_link_to tutors_company_contacts_path(current_user.company), class: 'nav-link', wrap_class: 'nav-item' do %>
+        <%= active_link_to company_tutors_path(current_user.company), class: 'nav-link', wrap_class: 'nav-item' do %>
           <i data-feather="home"></i> <%= current_user.company.name %>
         <% end %>
         <div class="navbar-menu-sub">

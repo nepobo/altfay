@@ -11,6 +11,8 @@ class Company::Assignment < ApplicationRecord
   
   after_create :create_tutor_group
   
+  scope :ordered, -> { includes(:company_group).order('company_groups.name') }
+  
   private 
   
   def create_tutor_group

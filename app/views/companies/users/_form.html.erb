@@ -1,4 +1,10 @@
-<%= form_for registration, as: :registration, url: company_users_path(company), method: :post, remote: true, html: {class: "mb-6", data: { modal: true }} do |f|  %> 
+<%= form_for registration, 
+  as: :registration, 
+  url: company_users_path(company), 
+  method: :post, 
+  remote: true, 
+  html: {class: "mb-6", data: { modal: true }} do |f|  
+%> 
   <div class="card-body">
     <%= f.hidden_field :time_zone, value: current_user.time_zone %>
     <%= f.hidden_field :language, value: I18n.locale || "default" %>
@@ -26,7 +32,33 @@
             <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:last_name).first %></div>
           </div>
         </div>    
-      </div>  
+      </div>
+      
+      <% unless @company.simple_login_form %>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <%= f.label :phone, class: "form-label" do %>
+                <%= t("phone") %>
+                <span class="form-required">*</span>
+              <% end %>
+              <%= phone_field_tag :short_phone, registration.phone, class: "form-control phone-input #{form_is_invalid?(registration, :phone)}", placeholder: t("phone"), required: true, data: {input: "registration[phone]", script: asset_url('libphonenumber/utils.js')} %>
+              <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:phone).first %></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <%= f.label :email, class: "form-label" do %>
+                <%= t("email") %>
+                <span class="form-required">*</span>
+              <% end %>
+              <%= f.email_field :email, class: "form-control #{form_is_invalid?(registration, :email)}", placeholder: t("email") %>
+              <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:email).first %></div>
+            </div>
+          </div>   
+        </div> 
+      <% end %>
+      
       <div class="row">
         <% if @role == 'pupil' %>
           <div class="col-md-12">

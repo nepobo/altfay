@@ -1,10 +1,10 @@
 <div class="col-lg-3 col-md-4 col-sm-4 col-6">
   <div class="card group-member-card mb-2">
     <div class="card-body text-center">
-      <%= link_to company_contact_subject_path(contact.company, contact, subject), method: :delete, class: "close" do %>
+      <%= link_to company_tutor_assignment_path(tutor.company, tutor, assignment), method: :delete, class: "close" do %>
         <span aria-hidden="true">&times;</span>
       <% end %>
-      <h4><%= subject.title %></h4>
+      <h4><%= assignment.company_group.name %></h4>
     </div>
   </div>
 </div>

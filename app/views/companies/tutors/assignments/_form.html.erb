@@ -1,17 +1,18 @@
-<% url = company_contact_subjects_path(@company, @contact) %>
+<% url = company_tutor_assignments_path(company, tutor) %>
 
 <%= form_tag url, 
     method: :post, 
-    html: { class: "card", data: { modal: true, remote: true } } do %>
+    remote: true,
+    class: "card", data: { modal: true } do %>
   <div class="card-body" >
     <div class="form-group">
       <div class="row">
         <div class="col-md-12">
           <div class="form-group">
-            <%= label_tag :subject_ids, class: "form-label" do %>
-              <%= t("subject.subjects") %>
+            <%= label_tag :group_ids, class: "form-label" do %>
+              <%= t("group.groups") %>
             <% end %>
-            <%= select_tag "subject_ids[]", options_for_select(subjects.collect {|s| [ s.title, s.id ] }), {include_blank: false, class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
+            <%= select_tag "group_ids[]", options_for_select(groups.collect {|g| [ g.name, g.id ] }), {include_blank: false, class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
           </div>
         </div>
       </div>

@@ -358,17 +358,13 @@ Rails.application.routes.draw do
           post :export, on: :collection
         end
         resources :users
-        resources :contacts do
-          collection do 
-            get :tutors
-            get :pupils
-          end
-          get :show_pupil, on: :member   
-          scope module: 'contacts' do 
+        resources :tutors do
+          scope module: 'tutors' do 
             resources :subjects
             resources :assignments
-          end   
+          end
         end  
+        resources :pupils
         resources :groups do 
           scope module: 'groups' do  
             resources :members, only: [:index, :destroy] do 

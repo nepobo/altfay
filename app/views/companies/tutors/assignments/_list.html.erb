@@ -1,0 +1,5 @@
+<div class="row">
+  <% tutor.company_assignments.ordered.each do |assignment| %>
+    <%= render "companies/tutors/assignments/assignment", assignment: assignment, tutor: tutor %>
+  <% end %>
+</div>

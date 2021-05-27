@@ -1,0 +1,15 @@
+ru:
+  companies:
+    tutors:
+      index:
+        tutors: Учителя
+        no_tutors: Учителя еще не были добавлены
+        add_tutor: Добавить учителя
+      list:
+        write_message: Написать сообщение
+        no_users_with_name: Люди с именем `%{name}` не найдены
+      show:
+        tutors: Учителя
+        write_message: Написать сообщение
+        add_subject: Добавить предмет
+        appoint_to_group: Назначить в группу  

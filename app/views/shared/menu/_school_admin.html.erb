@@ -1,14 +1,14 @@
-<%= active_link_to tutors_company_contacts_path(current_company), 
+<%= active_link_to company_tutors_path(current_company), 
     class: "nav-sub-link",
     wrap_tag: :li, 
     wrap_class: 'nav-sub-item', 
-    active: [['companies/contacts', 'companies/contacts/subjects'], 
-             ['tutors', 'index', 'show']] do 
+    active: [['companies/tutors', 'companies/tutors/subjects'], 
+             ['index', 'show']] do 
 %>
   <i data-feather="user"></i> <%= t("school.tutors") %>
 <% end %>
 
-<%= active_link_to pupils_company_contacts_path(current_company), 
+<%= active_link_to company_pupils_path(current_company), 
   class: "nav-sub-link", 
   wrap_tag: :li, 
   wrap_class: 'nav-sub-item' do
