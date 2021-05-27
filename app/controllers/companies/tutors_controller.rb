@@ -11,9 +11,29 @@ class Companies::TutorsController < ApplicationController
       base_scope.ordered.page(params[:page] || 1).per(24)
     end                                       
   end
-    
+  
+  def new
+    @registration = SchoolRegistration.new
+    @role = 'tutor'
+    @groups = @company.groups.ordered
+  end
+  
   def show
-    @user= @company.tutors.find_by_uid params[:id]
+    @user = @company.tutors.find_by_uid params[:id]
+  end
+  
+  def create
+    policy(User).create?
+    @registration = SchoolRegistration.new(registration_params)
+    @role = 'tutor'
+    @groups = @company.groups.ordered
+	  if @registration.register
+      flash[:success] = I18n.t("user.create_success")
+      redirect_to company_tutors_path(@company)
+    else
+      flash.now[:alert] = I18n.t("user.create_error")
+      render :new
+    end 
   end
     
   private 
@@ -21,6 +41,14 @@ class Companies::TutorsController < ApplicationController
   def find_company
     @company = Company.find_by_id params[:company_id] 
     authorize @company, :manage?
+  end
+  
+  def registration_params
+    params.require(:registration)
+          .permit(:first_name, :last_name, :password, :password_confirmation,
+                  :time_zone, :username, :language, :company_id, :company_group_id,
+                  :email, :phone, :company_role, :accepted_terms, group_ids: [], 
+                  company_subject_ids: [])
   end
 
 end  

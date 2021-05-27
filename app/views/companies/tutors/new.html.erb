@@ -1,0 +1,32 @@
+<%= content_for :page_title, t('school.add_tutor') %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_tutors_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to t('.tutors') , company_tutors_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.new_tutor') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <%= link_to company_tutors_path(@company), class: "d-none d-md-flex btn btn-sm btn-white align-items-center mg-r-5" do %>
+    <i data-feather="corner-down-left"></i> <%= t('back') %>
+  <% end %> 
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <div class="card">
+      <div class="card-body">
+        <%= render 'form', registration: @registration, company: @company, groups: @groups %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  feather.replace();
+  $('select.multiselect').selectpicker();
+</script>

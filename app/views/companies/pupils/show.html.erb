@@ -6,7 +6,7 @@
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
       <li class="breadcrumb-item"><%= link_to @company.name, company_pupils_path(@company) %></li>
-      <li class="breadcrumb-item"><%= link_to t('.pupils'), company_tutors_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to t('.pupils'), company_pupils_path(@company) %></li>
       <li class="breadcrumb-item active" aria-current="page"><%= @user.full_name %></li>
     </ol>
   </nav>

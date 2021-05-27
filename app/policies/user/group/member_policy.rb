@@ -20,7 +20,8 @@ class User::Group::MemberPolicy < ApplicationPolicy
   end
   
   def invite?
-    return false if user.school_tutor?
+    return false if user.school_tutor? && 
+                    user.company.use_simple_login
     user.tutor?
   end       
   

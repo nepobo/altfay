@@ -357,7 +357,6 @@ Rails.application.routes.draw do
         resources :reports, only: [:index, :create] do
           post :export, on: :collection
         end
-        resources :users
         resources :tutors do
           scope module: 'tutors' do 
             resources :subjects

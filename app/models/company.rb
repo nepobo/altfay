@@ -31,7 +31,7 @@ class Company < ApplicationRecord
   
   bitfield :global_config,
     1 => :disable_sending_files_in_chat_for_pupils,
-    2 => :simple_login_form,
+    2 => :use_simple_login,
     4 => :show_on_organizations_page
     
   bitfield :bbb_config,

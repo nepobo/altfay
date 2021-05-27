@@ -17,7 +17,7 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_company_user_path(@company, role: 'tutor'), class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { modal: true } do %>
+    <%= link_to new_company_tutor_path(@company), class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
       <i data-feather="plus"></i> <%= t('.add_tutor') %>
     <% end %>
   </div>

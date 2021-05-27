@@ -1,9 +1,8 @@
 <%= form_for registration, 
   as: :registration, 
-  url: company_users_path(company), 
+  url: company_pupils_path(company), 
   method: :post, 
-  remote: true, 
-  html: {class: "mb-6", data: { modal: true }} do |f|  
+  html: { class: "mb-6", data: {turbo: false} } do |f|  
 %> 
   <div class="card-body">
     <%= f.hidden_field :time_zone, value: current_user.time_zone %>
@@ -34,7 +33,7 @@
         </div>    
       </div>
       
-      <% unless @company.simple_login_form %>
+      <% unless @company.use_simple_login %>
         <div class="row">
           <div class="col-md-6">
             <div class="form-group">
@@ -60,36 +59,16 @@
       <% end %>
       
       <div class="row">
-        <% if @role == 'pupil' %>
-          <div class="col-md-12">
-            <div class="form-group">
-              <%= f.label :company_group_id, class: "form-label" do %>
-                <%= t("school_registration.select_class") %>
-                <span class="form-required">*</span>
-              <% end %>
-              <%= f.select :company_group_id, options_for_select(company.groups.collect {|g| [ g.name, g.id ] }, registration.company_group_id), {include_blank: false}, {class: "form-control"} %>
-              <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:company_group).first %></div>
-            </div>
+        <div class="col-md-12">
+          <div class="form-group">
+            <%= f.label :company_group_id, class: "form-label" do %>
+              <%= t("school_registration.select_class") %>
+              <span class="form-required">*</span>
+            <% end %>
+            <%= f.select :company_group_id, options_for_select(company.groups.collect {|g| [ g.name, g.id ] }, registration.company_group_id), {include_blank: false}, {class: "form-control"} %>
+            <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:company_group).first %></div>
           </div>
-        <% end %>
-        <% if company.subjects.any? && @role == 'tutor' %>
-          <div class="col-md-12">
-            <div class="form-group">
-              <%= f.label :company_subject_ids, t("school_registration.select_subjects"), class: "form-label" %>
-              <%= f.select :company_subject_ids, options_for_select(company.subjects.ordered.collect {|s| [ s.title, s.id ] }, registration.company_subject_ids), {include_blank: true}, {class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
-            </div>
-          </div>
-        <% end %>
-        <% if @role == 'tutor' %>
-          <div class="col-md-12">
-            <div class="form-group">
-              <%= f.label :group_ids, class: "form-label" do %>
-                <%= t("group.groups") %>
-              <% end %>
-              <%= f.select :group_ids, options_for_select(groups.collect {|g| [ g.name, g.id ] }, registration.group_ids), {include_blank: true}, {class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
-            </div>
-          </div>
-        <% end %>
+        </div>
       </div>
       <div class="row">
         <div class="col-md-6">
@@ -116,7 +95,7 @@
     </div>
     <div class="card-footer text-right">
       <div class="d-flex">
-        <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+        <%= link_to t("cancel"), company_pupils_path(company), class: "btn btn-link", data: {dismiss: "modal"} %>
         <%= f.submit t("create"), class: "btn btn-primary ml-auto" %>              
       </div>
     </div>

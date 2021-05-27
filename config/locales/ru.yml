@@ -112,7 +112,7 @@ ru:
       date: Дата
   school_registration:  
     select_a_school_role: Зарегистрироваться как 
-    select_class: Выберите класс
+    select_class: Выберите группу
     select_subjects: Выберите предметы
   school:
     all_contacts: Все

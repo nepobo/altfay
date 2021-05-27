@@ -5,6 +5,9 @@ ru:
         tutors: Учителя
         no_tutors: Учителя еще не были добавлены
         add_tutor: Добавить учителя
+      new:
+        new_tutor: Новый учитель
+        tutors: Учителя  
       list:
         write_message: Написать сообщение
         no_users_with_name: Люди с именем `%{name}` не найдены

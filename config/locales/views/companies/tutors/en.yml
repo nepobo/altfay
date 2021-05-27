@@ -5,6 +5,9 @@ en:
         tutors: Teachers
         no_tutors: There are no teachers yet
         add_tutor: Add tutor
+      new:
+        new_tutor: New tutor 
+        tutors: Tutors 
       list:
         write_message: Write message
         no_users_with_name: Unable to find users with name `%{name}`
