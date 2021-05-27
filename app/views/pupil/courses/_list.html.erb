@@ -7,7 +7,7 @@
           <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
           <div class="card-body tx-13">
             <h5 class="text-truncate">
-              <%= link_to course.title, pupil_course_path(course) %>
+              <%= link_to course.title, pupil_course_path(course), data: {turbo: "false"} %>
             </h5>
             <% if course.sub_title.present? %>
               <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
@@ -27,7 +27,7 @@
             <% end %>  
           </div>
           <div class="card-footer tx-13">
-            <%= link_to pupil_course_path(course), class: 'btn btn-xs btn-white btn-block' do %>
+            <%= link_to pupil_course_path(course), class: 'btn btn-xs btn-white btn-block', data: {turbo: "false"} do %>
               <i data-feather="play"></i> <%= license.started? ? t('continue') : t('start') %>
             <% end %>
           </div>
