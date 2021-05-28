@@ -201,3 +201,9 @@ ru:
       down: Вниз
       export_to_excel: Выгрузить в Excel
       required: Обязательный
+    invitation:
+      invite: Пригласить
+      invite_by_phone_or_email: Пригласить по номеру телефона или email
+      add_phone: Добавить номер телефона
+      add_email: Добавить email
+      close: Закрыть  

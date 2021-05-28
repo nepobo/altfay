@@ -1,9 +1,11 @@
-class InviteUser
+class Invitation::InvitingByPhone
 
   def initialize(tutor, opts)
     @tutor = tutor
     @phone = opts[:phone]
     @group_id = opts[:group_id]
+    @company_id = opts[:company_id]
+    @role = opts[:role]
   end
 
   def perform

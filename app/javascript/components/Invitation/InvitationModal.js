@@ -4,19 +4,21 @@ import Loader from '../../helpers/Loader'
 import { Modal, Button } from 'react-bootstrap'
 import { toastrNotification } from '../../helpers/Toastr'
 
+const emptyContact = { value: '', 
+                       type: 'phone', 
+                       error: '', 
+                       sending: false, 
+                       sent: false }
+
 export default function InvitationModal({ groupId, companyId, userRole }) { 
   const [open, setOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [completed, setCompleted] = useState(false)
-  const [contacts, setContacts] = useState([{ value: '', 
-                                              type: 'phone', 
-                                              error: '', 
-                                              sending: false, 
-                                              sent: false
-                                            }])
+  const [contacts, setContacts] = useState([emptyContact])
   
   const handleOpen = (e) => {
     e.preventDefault()
+    setContacts([{...emptyContact}])
     setOpen(true)
   }
   
@@ -78,13 +80,7 @@ export default function InvitationModal({ groupId, companyId, userRole }) {
   const addContactInput = (e, contactType) => {
     e.preventDefault()
     
-    const newContact = {
-      value: '',
-      type: contactType,
-      error: '',
-      sending: false,
-      sent: false
-    }
+    const newContact = {...emptyContact, type: contactType}
     
     setContacts([...contacts, newContact])
   }
@@ -116,66 +112,80 @@ export default function InvitationModal({ groupId, companyId, userRole }) {
   return (
     <>
       <a className="dropdown-item" href="#" onClick={handleOpen}>
-        Ivite by phone or email
+        { window.t('invitation.invite_by_phone_or_email') }
       </a>  
       <Modal show={open} onHide={handleClose}>
         <Modal.Header closeButton>
           <Modal.Title className="modal-title tx-16">
-             Invite user by phone or email
+             { window.t('invitation.invite_by_phone_or_email') }
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
             <div className="col-12">
               { contacts.map((contact, index) => (
-                  <div className="d-flex" key={'contact_'+index}>
-                    { contact.type === 'phone'
-                      ?
-                      <input 
-                        type="tel" 
-                        name="contacts[]" 
-                        id={'contact' + index} 
-                        className="form-control mg-b-5" 
-                        autoComplete="off" 
-                        value={contact.value}
-                        placeholder="+79123456789" 
-                        onChange={ev => handleContactChange(index, ev)}
-                      />
-                      : 
-                      <input 
-                        type="email" 
-                        name="contacts[]" 
-                        id={'contact' + index} 
-                        className="form-control mg-b-5" 
-                        autoComplete="off" 
-                        value={contact.value}
-                        placeholder="user@example.com" 
-                        onChange={ev => handleContactChange(index, ev)}
-                      />
-                    }
-                    <button disabled={contact.sending || contact.sent} className="btn btn-default" onClick={() => deleteContactInput(index)}>
-                      { renderContactButtonIcon(contact) }
-                    </button>
-                  </div>   
+                  <div key={'contact_'+index} className="mg-b-5">
+                    <div className="d-flex">
+                      { contact.type === 'phone'
+                        ?
+                        <input 
+                          type="tel" 
+                          name="contacts[]" 
+                          id={'contact' + index} 
+                          className={"form-control " + (contact.sent && contact.error.length > 0 ? 'is-invalid' : '') }
+                          autoComplete="off" 
+                          value={contact.value}
+                          placeholder="+79123456789" 
+                          onChange={ev => handleContactChange(index, ev)}
+                        />
+                        : 
+                        <input 
+                          type="email" 
+                          name="contacts[]" 
+                          id={'contact' + index} 
+                          className={"form-control " + (contact.sent && contact.error.length > 0 ? 'is-invalid' : '') }
+                          autoComplete="off" 
+                          value={contact.value}
+                          placeholder="user@example.com" 
+                          onChange={ev => handleContactChange(index, ev)}
+                        />
+                      }
+                      <button disabled={contact.sending || contact.sent} className="btn btn-default" onClick={() => deleteContactInput(index)}>
+                        { renderContactButtonIcon(contact) }
+                      </button>
+                    </div>
+                    { contact.sent && contact.error.length > 0 && 
+                      <div className="invalid-feedback d-block mg-t-2">
+                        { contact.error }
+                      </div>
+                    } 
+                  </div>  
                 ))
               }
             </div>
           </div>
           <div className="row">
-            <div className="col-12">
-              <a href="#" onClick={ev => addContactInput(ev, 'phone')}>Add phone</a>
-              <a href="#" onClick={ev => addContactInput(ev, 'email')} className="mg-l-5">Add email</a>
+            <div className="col-12 mg-t-10">
+              <a href="#" onClick={ev => addContactInput(ev, 'phone')} className="btn btn-white btn-xs">{ window.t('invitation.add_phone') }</a>
+              <a href="#" onClick={ev => addContactInput(ev, 'email')} className="btn btn-white btn-xs mg-l-5">{ window.t('invitation.add_email') }</a>
             </div>
           </div>
         </Modal.Body>
         <Modal.Footer>
           <a href="#" className="btn btn-link" onClick={handleClose}>{ window.t('cancel') }</a>
-          <Button className="btn btn-primary ml-auto" disabled={submitting || completed} onClick={() => submit()}>
-            { submitting &&
-              <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-            }
-            &#160;{ window.t('add') }
-          </Button>
+          { completed 
+            ?
+            <Button className="btn btn-primary ml-auto" onClick={handleClose}>
+              { window.t('invitation.close') }
+            </Button>
+            :
+            <Button className="btn btn-primary ml-auto" disabled={submitting} onClick={() => submit()}>
+              { submitting &&
+                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              }
+              &#160;{ window.t('invitation.invite') }
+            </Button>
+          }
         </Modal.Footer>
       </Modal>
     </>

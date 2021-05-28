@@ -20,7 +20,8 @@ class InvitationsController < ApplicationController
   end
   
   def create
-    invitation_service = InviteUser.new(current_user, invitation_params)
+    invitation_service = Invitation::InvitingByPhone.new(current_user, 
+                                                         invitation_params)
     if invitation_service.perform
       flash[:success] = I18n.t("invitation.create_invitation_success")
     else

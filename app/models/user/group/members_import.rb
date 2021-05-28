@@ -50,7 +50,7 @@ class User::Group::MembersImport < ApplicationRecord
       end
       
       if self.send_invitation
-        invitation = InviteUser.new(tutor, {phone: phone, group_id: group.id})
+        invitation = Invitation::InvitingByPhone.new(tutor, {phone: phone, group_id: group.id})
         if invitation.perform
           invited << {item: number, message: ""}
         else 
