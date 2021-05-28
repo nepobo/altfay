@@ -10,7 +10,7 @@
 
             <p class="text-center mb-6"><%= t("forgot_password.subtitle") %></p>
 
-            <%= form_for(:password_reset, url: password_resets_path, html: {class: "mb-6"}) do |f| %>
+            <%= form_for(:password_reset, url: password_resets_path, html: {class: "mb-6", data: {turbo: false}}) do |f| %>
               
               <div class="form-group">
                 <%= f.label t("phone"), class: "sr-only" %>
