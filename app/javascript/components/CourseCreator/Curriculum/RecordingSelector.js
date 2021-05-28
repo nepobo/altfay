@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { client } from '../../Client'
-import { Modal, ModalBody, ModalFooter, 
-         ModalHeader, ModalTitle, Button, Dropdown } from 'react-bootstrap'
+import { Modal, Button, Dropdown } from 'react-bootstrap'
 import Loader from '../../../helpers/Loader'
 import { toastrNotification } from '../../../helpers/Toastr'      
 

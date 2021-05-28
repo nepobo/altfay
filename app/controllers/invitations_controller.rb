@@ -1,5 +1,5 @@
 class InvitationsController < ApplicationController
-  before_action :find_pupil_invitation, only: [:approve, :refuse]
+  before_action :find_invitation, only: [:approve, :refuse]
   skip_before_action :ensure_user_logged_in, only: :show
 
   respond_to :html, :json
@@ -56,7 +56,7 @@ class InvitationsController < ApplicationController
       params.require(:invitation).permit(:phone, :group_id)
 	  end
     
-    def find_pupil_invitation
+    def find_invitation
       @invitation = Invitation.where(user_id: current_user.id).first
     end
 end

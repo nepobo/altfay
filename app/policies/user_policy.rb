@@ -7,7 +7,6 @@ class UserPolicy < ApplicationPolicy
   def add_to_contacts?
     return false if user.simple_user?
     true
-    #user.tutor?
   end
   
   def delete_from_contacts?

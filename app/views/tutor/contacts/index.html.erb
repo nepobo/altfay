@@ -11,15 +11,22 @@
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
     <% if policy(User).add_to_contacts? %>
-      <%= link_to "#", class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { toggle: "modal", target: "#inviteModal" } do %>
-        <i data-feather="user-plus"></i> <span class="mg-l-5"><%= t '.invite_user' %></span>
-      <% end %>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5 btn-block-xs dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i data-feather="plus"></i> <span class=" mg-l-5"><%= t(".invite_user") %></span>
+        </button>
+        <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
+          <div id="invitationModal"></div>
+          <%= link_to get_group_invitation_link_invitations_path(group_id: 12), class: "dropdown-item", data: { modal: true } do %>
+            <%= t(".invite_by_link") %>
+          <% end %> 
+        </div>
+      </div>
     <% end %>
   </div>
 <% end %>
 
 <% content_for :modals do %>
-  <%= render "invite_modal" %>
   <div class="modal fade" id="deleteContactModal" tabindex="-1" role="dialog">
     <%= render "delete_contact_modal", contact: @contact if @contact.present? %>
   </div>

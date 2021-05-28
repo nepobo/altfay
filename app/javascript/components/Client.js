@@ -377,6 +377,14 @@ class Client {
         return {}
       });    
   }
+  
+  createInvitation(invitationData) {
+    return this.callApi('/api/v1/invitations.json', {}, 'POST', {invitation: invitationData})
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });        
+  }
     
   callApi(url, headers = {}, method = 'get', body = null) {
     return axios({

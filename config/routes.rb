@@ -473,7 +473,9 @@ Rails.application.routes.draw do
        
        resources :settings, only: :index do
          get :get_storage_limit, on: :collection
-       end 
+       end
+       
+       resources :invitations, only: :create
        
        resources :courses do
          scope module: 'courses' do   

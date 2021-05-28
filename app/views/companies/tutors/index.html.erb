@@ -17,9 +17,22 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_company_tutor_path(@company), class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
-      <i data-feather="plus"></i> <%= t('.add_tutor') %>
-    <% end %>
+    <div class="dropdown">
+      <button class="btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5 btn-block-xs dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <i data-feather="plus"></i> <span class=" mg-l-5"><%= t(".add_tutor") %></span>
+      </button>
+      <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
+        <%= link_to new_company_tutor_path(@company), class: "dropdown-item" do %>
+          <%= t('.add_tutor') %>
+        <% end %>
+        <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
+          <%= t(".invite_by_phone") %>
+        <% end %>
+        <%= link_to get_group_invitation_link_invitations_path(group_id: 12), class: "dropdown-item", data: { modal: true } do %>
+          <%= t(".invite_by_link") %>
+        <% end %> 
+      </div>
+    </div>
   </div>
 <% end %>
 
@@ -31,4 +44,9 @@
   </div>
 <% else %>
   <%= render 'shared/components/no_records_message', message: t('.no_tutors') %>
+<% end %>
+
+<% content_for :modals do %>
+  <%#= render "import_members_modal" %>
+  <%= render "invite_by_phone_modal", company: @company %>
 <% end %>

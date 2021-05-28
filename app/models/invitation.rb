@@ -4,10 +4,14 @@ class Invitation < ApplicationRecord
   enum mode: { by_phone: 0, 
                by_link: 1 }, _prefix: :invite
   
-  belongs_to :tutor, class_name: 'User', foreign_key: :tutor_id
+  belongs_to :tutor, class_name: 'User', 
+                     foreign_key: :tutor_id
   belongs_to :user, required: false
-  belongs_to :group, class_name: 'User::Group', foreign_key: :group_id, required: false
-  has_one :notification, as: :notificatable, dependent: :destroy
+  belongs_to :group, class_name: 'User::Group', 
+                     foreign_key: :group_id, 
+                     required: false
+  has_one :notification, as: :notificatable, 
+                         dependent: :destroy
   
   before_create :init_fields
   after_create :set_phone_e164, if: :invite_by_phone?

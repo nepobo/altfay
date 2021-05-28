@@ -1,12 +1,7 @@
 import React from 'react'
 import { client } from './../Client'
 import Loader from '../../helpers/Loader'
-import ModalBody from 'react-bootstrap/ModalBody'
-import ModalFooter from 'react-bootstrap/ModalFooter'
-import ModalHeader from 'react-bootstrap/ModalHeader'
-import ModalTitle from 'react-bootstrap/ModalTitle'
-import Modal from 'react-bootstrap/Modal'
-import Button from 'react-bootstrap/Button'
+import { Modal, Button } from 'react-bootstrap'
 import CheckboxTree from 'react-checkbox-tree'
 import { toastrNotification } from '../../helpers/Toastr'
 
