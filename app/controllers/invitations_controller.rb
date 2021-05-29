@@ -10,8 +10,8 @@ class InvitationsController < ApplicationController
       flash[:alert] = I18n.t("invitation.unable_to_find_invitation")
       redirect_to(root_path) && return
     end  
-    if current_user 
-      current_user.approve_invitation(@invitation)
+    if current_user
+      Invitation::Approval.new(current_user, @invitation).perform
       flash[:success] = I18n.t("invitation.was_successfully_approved", 
                                 tutor_name: @invitation.tutor.full_name)
       redirect_to(root_path) && return
@@ -30,7 +30,7 @@ class InvitationsController < ApplicationController
     redirect_back(fallback_location: tutor_contacts_path)
   end
   
-  def get_group_invitation_link
+  def get_invitation_link
     @invitation = current_user.invitations
                               .create({group_id: params[:group_id], 
                                        mode: Invitation.modes[:by_link]})

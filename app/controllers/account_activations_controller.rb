@@ -53,7 +53,7 @@ class AccountActivationsController < ApplicationController
   def approve_invitation
     invitation = Invitation.find_by_key session[:invitation_key]
     return unless invitation
-    current_user.approve_invitation(invitation)
+    Invitation::Approval.new(current_user, invitation).perform
   rescue => e
     logger.error "Error in approving invitation: #{e}"
   ensure 

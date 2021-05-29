@@ -308,9 +308,9 @@ Rails.application.routes.draw do
           put :unpublish, as: :unpublish
         end  
       end
-       
-      resources :notifications, only: :show  
     end
+    
+    resources :notifications, only: :show  
     
     resources :conversations do
       collection do 
@@ -381,7 +381,7 @@ Rails.application.routes.draw do
     end  
     
     resources :invitations, only: [:show, :create] do 
-      get :get_group_invitation_link, on: :collection
+      get :get_invitation_link, on: :collection
       member do 
         post :approve
         post :refuse

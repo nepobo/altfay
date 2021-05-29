@@ -72,7 +72,10 @@ class SessionsController < ApplicationController
   def approve_invitation(user)
     invitation = Invitation.find_by_key session[:invitation_key]
     return unless invitation
-    flash[:success] = I18n.t("invitation.was_successfully_approved", tutor_name: invitation.tutor.name) if user.approve_invitation(invitation)
+    if Invitation::Approval.new(user, invitation).perform
+      flash[:success] = I18n.t("invitation.was_successfully_approved", 
+                               tutor_name: invitation.tutor.name)
+    end  
   rescue => e
     logger.error "Error in approving invitation: #{e}"
   ensure 

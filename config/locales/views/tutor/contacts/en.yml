@@ -7,6 +7,7 @@ en:
         invite_user: Invite user
         no_contacts: You don't have any contacts yet
         find_contacts: To add new contact click on the 'Invite user' button and put his phone number there.
+        invite_by_link: Ivite by link
       contacts_list:
         write_message: Write a message
         no_contacts_with_name: Unable to find contacts with name `%{name}` 

@@ -10,7 +10,7 @@ const emptyContact = { value: '',
                        sending: false, 
                        sent: false }
 
-export default function InvitationModal({ groupId, companyId, userRole }) { 
+export default function InvitationModal({ groupId, companyId, companyGroupId, userRole }) { 
   const [open, setOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -38,6 +38,7 @@ export default function InvitationModal({ groupId, companyId, userRole }) {
         phone: contact.value,
         group_id: groupId,
         company_id: companyId,
+        company_group_id: companyGroupId,
         role: userRole
       }
       

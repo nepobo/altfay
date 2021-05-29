@@ -17,7 +17,7 @@
         </button>
         <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
           <div id="invitationModal"></div>
-          <%= link_to get_group_invitation_link_invitations_path(group_id: 12), class: "dropdown-item", data: { modal: true } do %>
+          <%= link_to get_invitation_link_invitations_path, class: "dropdown-item", data: { modal: true } do %>
             <%= t(".invite_by_link") %>
           <% end %> 
         </div>

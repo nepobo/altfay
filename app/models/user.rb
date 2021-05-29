@@ -453,15 +453,7 @@ class User < ApplicationRecord
   def has_subscription_for?(user:)
     pupil_subscriptions.exists?(user_id: user.id) ||
     tutor_subscriptions.exists?(tutor_id: user.id)
-  end  
-
-  def approve_invitation(invitation)
-    return unless invitation
-    invitation.tutor.add_subscriber(self)
-    invitation.group.add_members([self.id]) if invitation.group.present?
-    invitation.notification&.destroy
-    invitation.destroy unless invitation.invite_by_link?
-  end
+  end    
 
   def chat
     @chat ||= Chat::Base.new(user: self)
@@ -488,6 +480,13 @@ class User < ApplicationRecord
     personal_page = build_page(subdomain: subdomain)
     personal_page.save
   end
+  
+  def assign_tutor_role
+    create_personal_page
+    create_tutor_profile
+    remove_role(:pupil)
+    add_role(:tutor)
+  end  
 
   def create_tutor_profile
     return true if profile.present?

@@ -387,6 +387,7 @@ ActiveRecord::Schema.define(version: 2021_05_27_111941) do
     t.integer "mode", default: 0
     t.integer "company_id"
     t.string "user_role"
+    t.integer "company_group_id"
     t.index ["key"], name: "index_invitations_on_key"
     t.index ["mode"], name: "index_invitations_on_mode"
   end

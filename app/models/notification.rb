@@ -21,15 +21,7 @@ class Notification < ApplicationRecord
   def message
     case self.notificatable_type
     when "Invitation"
-      notif_message = if notificatable.group.present? 
-        I18n.t("invitation.notification_text_with_group", 
-                 tutor_name: notificatable.tutor.full_name, 
-                 group_name: notificatable.group.name
-              )
-      else 
-        I18n.t("invitation.notification_text", tutor_name: notificatable.tutor.full_name)
-      end
-      notif_message          
+      invitation_notification_message       
     else 
       ""
     end    
@@ -38,4 +30,18 @@ class Notification < ApplicationRecord
   def read
     update_attributes(is_read: true)
   end
+  
+  private 
+  
+  def invitation_notification_message
+    if notificatable.group.present? 
+      I18n.t("invitation.notification_text_with_group", 
+               tutor_name: notificatable.tutor.full_name, 
+               group_name: notificatable.group.name
+            )
+    else 
+      I18n.t("invitation.notification_text", 
+             tutor_name: notificatable.tutor.full_name)
+    end
+  end  
 end  

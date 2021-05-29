@@ -6,17 +6,25 @@ class Invitation < ApplicationRecord
   
   belongs_to :tutor, class_name: 'User', 
                      foreign_key: :tutor_id
+                     
   belongs_to :user, required: false
+  
   belongs_to :group, class_name: 'User::Group', 
                      foreign_key: :group_id, 
                      required: false
+  
+  belongs_to :company, required: false
+  
+  belongs_to :company_group, class_name: 'Company::Group',
+                             foreign_key: :company_group_id,
+                             required: false
+                     
   has_one :notification, as: :notificatable, 
                          dependent: :destroy
   
   before_create :init_fields
   after_create :set_phone_e164, if: :invite_by_phone?
-  after_create :check_if_user_is_registered, if: :invite_by_phone?
-  after_create :notify_user, if: :invite_by_phone?
+  after_create :approve_if_user_is_registered, if: :invite_by_phone?
   
   validates :phone, presence: true, if: :invite_by_phone?
   validates :phone, phone: { possible: true, types: :mobile },
@@ -53,13 +61,15 @@ class Invitation < ApplicationRecord
       update_attributes(phone_e164: cphone.e164)
     end
     
-    def check_if_user_is_registered
+    def approve_if_user_is_registered
+      #automatically approve if user is registered already
       user = User.find_by_phone_e164 self.phone_e164
+      return unless user
+      
       update_attributes(user_id: user.id) if user
+      
+      if Invitation::Approval.new(user, self).perform
+        Notification::Creator.new(user, self).perform
+      end  
     end
-    
-    def notify_user
-      return false unless user
-      User::CreateNotification.new(user, self).perform
-    end  
 end  

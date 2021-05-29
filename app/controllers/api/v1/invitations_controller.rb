@@ -17,7 +17,8 @@ class Api::V1::InvitationsController < DashboardApiController
   
   def invitation_params
     params.require(:invitation)
-          .permit(:phone, :email, :group_id, :company_id, :role)
+          .permit(:phone, :email, :group_id, :company_id, 
+                  :company_group_id, :role)
   end    
 
 end  
