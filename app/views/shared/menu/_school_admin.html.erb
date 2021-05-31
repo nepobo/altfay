@@ -37,7 +37,7 @@
   wrap_tag: :li,
   wrap_class: 'nav-sub-item' do 
 %>
-  <i data-feather="calendar"></i> <%= t("school.lessons") %>
+  <i data-feather="calendar"></i> <%= current_company.school? ? t("school.lessons") : t("school.meetings") %>
 <% end %>
 
 <%= active_link_to company_reports_path(current_company), 

@@ -77,7 +77,9 @@ class User < ApplicationRecord
            class_name: 'Company::Group::Member', 
            foreign_key: :user_id,
            dependent: :destroy
-  has_many :company_groups, through: :company_group_memberships, source: :group
+           
+  has_many :company_groups, through: :company_group_memberships, 
+                            source: :group
   
   has_many :company_assignments, 
            class_name: 'Company::Assignment',
@@ -86,7 +88,8 @@ class User < ApplicationRecord
 
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
-  has_many :homeworks, class_name: 'User::Homework', dependent: :destroy 
+  has_many :homeworks, class_name: 'User::Homework', 
+                       dependent: :destroy 
   has_many :homework_submissions, 
            class_name: 'User::Homework::Submission', 
            dependent: :destroy
@@ -214,7 +217,7 @@ class User < ApplicationRecord
       joins(:tutor_groups).where("user_groups.id IN (?)", group_ids)
     end  
   end
-  
+    
   def to_param
     uid
   end
@@ -537,7 +540,7 @@ class User < ApplicationRecord
   
   def avatar_full_url
     [app_config.base_url, avatar.url(:thumb)].join
-  end  
+  end
    
   private
   

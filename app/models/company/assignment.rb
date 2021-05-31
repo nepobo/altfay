@@ -1,11 +1,15 @@
 class Company::Assignment < ApplicationRecord
-  self.table_name = "company_assignments"
+  self.table_name = 'company_assignments'
   
   belongs_to :company
-  belongs_to :tutor, class_name: "User", foreign_key: :user_id
-  belongs_to :company_group, class_name: "Company::Group",
-                             foreign_key: :company_group_id  
-  has_one :tutor_group, class_name: "User::Group", 
+  
+  belongs_to :tutor, class_name: 'User', 
+                     foreign_key: :user_id
+  
+  belongs_to :company_group, class_name: 'Company::Group',
+                             foreign_key: :company_group_id
+                             
+  has_one :tutor_group, class_name: 'User::Group', 
                         foreign_key: :company_assignment_id,
                         dependent: :destroy
   
@@ -25,4 +29,4 @@ class Company::Assignment < ApplicationRecord
     end      
   end                      
 
-end  
+end

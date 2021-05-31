@@ -51,6 +51,16 @@ module ApplicationHelper
     "<div class='spinner-border spinner-border-sm' role='status'/>".html_safe
   end
   
+  def user_login_url
+    return login_path unless personal_page_company.present?
+    url = if personal_page_company.school? && 
+             personal_page_company.use_simple_login
+      school_login_url(subdomain: personal_page&.subdomain)
+    else
+      login_url(subdomain: personal_page&.subdomain)
+    end   
+  end  
+  
   def inside_market_module?
     params[:controller].start_with?('market/')
   end

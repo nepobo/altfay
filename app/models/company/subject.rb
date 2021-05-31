@@ -1,7 +1,8 @@
 class Company::Subject < ApplicationRecord
-  self.table_name = "company_subjects"
+  self.table_name = 'company_subjects'
   
   belongs_to :company
+  
   has_and_belongs_to_many :users
   
   validates :title, presence: true

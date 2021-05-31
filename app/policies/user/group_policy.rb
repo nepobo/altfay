@@ -7,8 +7,12 @@ class User::GroupPolicy < ApplicationPolicy
     user.tutor?
   end
   
+  def add_members?
+    user.tutor? && !record.company_group?
+  end  
+  
   def update?
-    user.tutor?
+    user.tutor? && !record.company_group?
   end
   
   def destroy?

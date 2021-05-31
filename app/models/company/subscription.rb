@@ -1,7 +1,9 @@
 class Company::Subscription < ApplicationRecord 
-  self.table_name = "company_subscriptions"
+  self.table_name = 'company_subscriptions'
   
-  belongs_to :user, class_name: "User", foreign_key: :user_id
+  belongs_to :user, class_name: 'User', 
+                    foreign_key: :user_id
+                    
   belongs_to :company
   
   after_create :notify_company_admin

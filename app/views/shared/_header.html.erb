@@ -65,17 +65,8 @@
         </div>
       </div>
     <% else %>
-      <% if personal_page_company.present? && 
-            personal_page_company.school? &&
-            personal_page_company.use_simple_login
-      %>
-        <%= link_to school_login_url(subdomain: personal_page&.subdomain), class: 'btn btn-buy' do %>
-          <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
-        <% end %>
-      <% else %>
-        <%= link_to login_path, class: 'btn btn-buy' do %>
-          <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
-        <% end %>
+      <%= link_to user_login_url, class: 'btn btn-buy' do %>
+        <i data-feather="log-in"></i>&#160;<%= t('nav.login') %>
       <% end %>
     <% end %>
   </div>

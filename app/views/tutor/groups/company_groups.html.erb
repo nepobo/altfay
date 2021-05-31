@@ -1,0 +1,24 @@
+<% content_for :page_title do %>
+  <%= t('.groups', company_name: current_user.company.name) %> <span class="badge badge-secondary"><%= @total_groups %></span>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <div class="search-form" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+  </div>
+<% end %>
+
+<%= render 'groups_list_menu', groups: @all_groups %>
+
+<% if @groups.any? %>
+  <div class="row">
+    <div class="col-12" data-content="searchable">
+      <%= render "list", groups: @groups, search: @search %>
+    </div>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_groups') %>
+<% end %>

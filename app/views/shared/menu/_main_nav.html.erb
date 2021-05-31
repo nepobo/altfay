@@ -1,5 +1,8 @@
 <ul class="nav navbar-menu d-flex">
-  <% unless current_user&.school_member? || personal_page_company&.school? %>
+  <% unless current_user&.school_member? || 
+            personal_page_company&.school? ||
+            personal_page_company&.lms? 
+  %>
     <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
       <%= active_link_to courses_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
         <i data-feather="shopping-bag"></i> <%= t('nav.marketplace') %>
@@ -153,7 +156,7 @@
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
-              <% if current_user.company.school? %>
+              <% if current_user.company.school? || current_user.company.lms? %>
                 <%= render 'shared/menu/school_admin' %>  
               <% else %>
                 <%= render 'shared/menu/default_company_admin' %> 

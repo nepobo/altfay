@@ -166,6 +166,8 @@ Rails.application.routes.draw do
       end
       
       resources :groups do 
+        get :my_groups, on: :collection
+        get :company_groups, on: :collection
         scope module: 'groups' do
           resources :members, only: [:index, :show, :destroy] do 
             collection do 

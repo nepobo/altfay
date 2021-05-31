@@ -1,17 +1,23 @@
 class Company::Group < ApplicationRecord
-  self.table_name = "company_groups"
+  self.table_name = 'company_groups'
   
   belongs_to :company
-  has_many :members, class_name: "Company::Group::Member", dependent: :destroy
+  
+  has_many :members, class_name: 'Company::Group::Member', 
+                     dependent: :destroy
+                     
   has_many :users, through: :members
-  #has_many :subjects, class_name: "Company::Group::Subject", dependent: :destroy
-  has_many :assignments, class_name: "Company::Assignment",
+  
+  has_many :assignments, class_name: 'Company::Assignment',
                          foreign_key: :company_group_id,
                          dependent: :destroy
-  has_many :tutors, through: :assignments                      
-  has_many :user_groups, class_name: "User::Group", 
+                         
+  has_many :tutors, through: :assignments
+                  
+  has_many :user_groups, class_name: 'User::Group', 
                          foreign_key: :company_group_id, 
                          dependent: :destroy
+                         
   has_many :meetings, dependent: :destroy                       
   
   validates :name, presence: true

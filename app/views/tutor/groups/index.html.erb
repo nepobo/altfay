@@ -14,6 +14,8 @@
   </div>
 <% end %>
 
+<%= render 'groups_list_menu', groups: @all_groups %>
+
 <% if @groups.any? %>
   <div class="row">
     <div class="col-12" data-content="searchable">

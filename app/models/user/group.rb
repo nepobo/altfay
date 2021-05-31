@@ -1,13 +1,20 @@
 class User::Group < ApplicationRecord
   self.table_name = "user_groups"
   
-  belongs_to :owner, class_name: 'User', foreign_key: :user_id
-  belongs_to :company_group, class_name: 'Company::Group', required: false
+  belongs_to :owner, class_name: 'User', 
+                     foreign_key: :user_id
+                     
+  belongs_to :company_group, class_name: 'Company::Group', 
+                             required: false
+                             
   has_one  :meeting, dependent: :destroy
+  
   has_many :members, class_name: 'User::Group::Member',
-                     dependent: :destroy  
+                     dependent: :destroy
   has_many :users, through: :members
-  has_many :contents, class_name: 'User::Group::Content', dependent: :destroy
+  
+  has_many :contents, class_name: 'User::Group::Content', 
+                      dependent: :destroy
   has_many :documents, through: :contents, 
                        source: :contentable,
                        source_type: 'User::Document'
@@ -31,17 +38,22 @@ class User::Group < ApplicationRecord
                      source_type: 'Course::Entity'
   has_many :course_liceses, class_name: 'Course::License',
                             foreign_key: :group_id,
-                            dependent: :destroy                
+                            dependent: :destroy
+                                            
   has_many :members_imports, class_name: 'User::Group::MembersImport', 
                              foreign_key: :group_id,
-                             dependent: :destroy  
+                             dependent: :destroy
+                               
   has_many :conversation_groups, class_name: 'Chat::ConversationGroup', 
                                  foreign_key: :user_group_id,
                                  dependent: :destroy
+                                 
   has_many :conversations, through: :conversation_groups, 
                            class_name: 'Chat::Conversation'
+                           
   has_many :homework_groups, class_name: 'User::HomeworkGroup',
-                             dependent: :destroy  
+                             dependent: :destroy
+                             
   has_many :homeworks, through: :homework_groups  
 
   validates :name, presence: true
@@ -51,6 +63,8 @@ class User::Group < ApplicationRecord
   scope :ordered, -> { order(:name) }
   scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   scope :exclude_group, -> (group) { where.not(id: group&.id) }
+  scope :assigned_by_company, -> { where.not(company_group_id: nil) }
+  scope :own, -> { where(company_group_id: nil) }                                  
   
   def applicants
     return [] unless owner.tutor?

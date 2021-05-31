@@ -1,8 +1,8 @@
 class Company::Group::Member < ApplicationRecord
-  self.table_name = "company_group_members"
+  self.table_name = 'company_group_members'
 
   belongs_to :user, required: false
-  belongs_to :group, class_name: "Company::Group"
+  belongs_to :group, class_name: 'Company::Group'
   
   scope :ordered, -> { includes(:user).order("users.last_name, users.first_name") }
   scope :search_by_user_full_name, 
