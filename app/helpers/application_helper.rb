@@ -52,9 +52,9 @@ module ApplicationHelper
   end
   
   def user_login_url
-    return login_path unless personal_page_company.present?
-    url = if personal_page_company.school? && 
-             personal_page_company.use_simple_login
+    return login_path unless current_company.present?
+    url = if current_company.school? && 
+             current_company.use_simple_login
       school_login_url(subdomain: personal_page&.subdomain)
     else
       login_url(subdomain: personal_page&.subdomain)

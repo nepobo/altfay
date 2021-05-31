@@ -1,11 +1,11 @@
-<% root_link = personal_page_company.present? && personal_page_company.school? ? root_url(subdomain: personal_page_company.subdomain) : root_path %>
+<% root_link = current_company.present? && current_company.school? ? root_url(subdomain: current_company.subdomain) : root_path %>
 
 <%= link_to root_link, class: "df-logo" do %>
-  <% if personal_page_company.present? && personal_page_company.school? %>
-    <% if personal_page_company.subdomain == 'nf' %>
+  <% if current_company.present? && current_company.school? %>
+    <% if current_company.subdomain == 'nf' %>
       <%= image_tag 'schools/nf_logo.png', width: '45px', height: 'auto' %>
     <% else %>
-      <span><%= personal_page_company.name %></span>
+      <span><%= current_company.name %></span>
     <% end %>  
   <% else %>
     Alt<span>fay</span>

@@ -57,7 +57,7 @@ class ApplicationController < ActionController::Base
   protected
   
   def check_subdomain
-    unless personal_page_company&.school?
+    unless current_company&.school?
       return if request.subdomain.blank?
       redirect_to(subdomain: nil) unless params[:controller] == 'personal_pages'
     end  
@@ -84,7 +84,7 @@ class ApplicationController < ActionController::Base
   helper_method :current_user
   
   def current_company
-    @current_company ||= current_user&.company 
+    @current_company ||= personal_page&.company 
   end
   helper_method :current_company
       
@@ -92,11 +92,6 @@ class ApplicationController < ActionController::Base
     @personal_page ||= ::PersonalPage.find_by_subdomain(request.subdomain)
   end
   helper_method :personal_page
-  
-  def personal_page_company
-    personal_page&.company
-  end
-  helper_method :personal_page_company
   
   def current_user_default_url
     return path unless current_user
