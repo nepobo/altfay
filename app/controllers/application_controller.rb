@@ -57,7 +57,7 @@ class ApplicationController < ActionController::Base
   protected
   
   def check_subdomain
-    unless current_company&.school?
+    unless (current_company&.school? || current_company&.lms?)
       return if request.subdomain.blank?
       redirect_to(subdomain: nil) unless params[:controller] == 'personal_pages'
     end  
