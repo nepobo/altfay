@@ -5,6 +5,7 @@ ru:
         tutors: Учителя
         no_tutors: Учителя еще не были добавлены
         add_tutor: Добавить учителя
+        create_new_tutor_account: Создать учетную запись учителя
       new:
         new_tutor: Новый учитель
         tutors: Учителя  

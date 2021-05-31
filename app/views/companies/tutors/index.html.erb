@@ -23,14 +23,9 @@
       </button>
       <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
         <%= link_to new_company_tutor_path(@company), class: "dropdown-item" do %>
-          <%= t('.add_tutor') %>
+          <%= t('.create_new_tutor_account') %>
         <% end %>
-        <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#inviteByPhoneModal"} do %>
-          <%= t(".invite_by_phone") %>
-        <% end %>
-        <%= link_to get_invitation_link_invitations_path, class: "dropdown-item", data: { modal: true } do %>
-          <%= t(".invite_by_link") %>
-        <% end %> 
+        <div id="invitationModal" data-company="<%= @company.id %>"></div>
       </div>
     </div>
   </div>

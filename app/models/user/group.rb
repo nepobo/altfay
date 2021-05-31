@@ -71,7 +71,7 @@ class User::Group < ApplicationRecord
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |u_id|
       next if u_id == self.user_id
-      members.create(user_id: u_id) unless existing_user_ids.include?(u_id)
+      members.create!(user_id: u_id) unless existing_user_ids.include?(u_id)
       # add to conversation
       conversations.each do |conversation|
         user = User.find(u_id)

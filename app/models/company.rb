@@ -75,6 +75,14 @@ class Company < ApplicationRecord
            .access_public         
            .ordered
            .distinct
+  end
+  
+  def remove_user(user, originator)
+    user.update_attributes(company_id: nil)
+    Notification::Creator.new(user: user,
+                              originator: originator,
+                              topic: Notifications.topics[:removed_from_company])
+                         .perform
   end  
 
   private 

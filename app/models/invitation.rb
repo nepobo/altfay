@@ -44,6 +44,10 @@ class Invitation < ApplicationRecord
                          update_attributes(sent_times: self.sent_times + 1)
   end
   
+  def approved?
+    self.approved_at.present?
+  end  
+  
   def self.prune_old_records
     where("created_at <= ?", Time.zone.now - 2.weeks).destroy_all
   end  
@@ -68,8 +72,6 @@ class Invitation < ApplicationRecord
       
       update_attributes(user_id: user.id) if user
       
-      if Invitation::Approval.new(user, self).perform
-        Notification::Creator.new(user, self).perform
-      end  
+      Invitation::Approval.new(user, self).perform
     end
 end  

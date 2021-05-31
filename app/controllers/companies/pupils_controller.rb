@@ -35,6 +35,12 @@ class Companies::PupilsController < ApplicationController
       render :new
     end 
   end
+  
+  def destroy
+    @pupil = @company.pupils.find_by_uid params[:id]
+    @company.remove_user(@pupil, current_user)
+    redirect_to company_pupils_path(@company)
+  end  
     
   private 
   

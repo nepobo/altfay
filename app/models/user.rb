@@ -442,7 +442,7 @@ class User < ApplicationRecord
     return unless tutor?
     return if self == user
     return if has_subscriber?(user)
-    pupil_subscriptions.create(user_id: user.id)
+    pupil_subscriptions.create!(user_id: user.id)
   end
 
   def has_subscriber?(user)
@@ -482,8 +482,8 @@ class User < ApplicationRecord
   end
   
   def assign_tutor_role
-    create_personal_page
-    create_tutor_profile
+    create_personal_page!
+    create_tutor_profile!
     remove_role(:pupil)
     add_role(:tutor)
   end  

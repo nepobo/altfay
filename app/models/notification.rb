@@ -1,6 +1,16 @@
 class Notification < ApplicationRecord
+  enum topic: [ :added_to_company,
+                :removed_from_company,
+                :added_to_tutor_contacts,
+                :removed_from_tutor_contacts ]
+  
   belongs_to :user
-  belongs_to :notificatable, polymorphic: true
+  
+  belongs_to :originator, class_name: 'User',
+                          foreign_key: :originator_id,
+                          required: false
+  
+  belongs_to :source, polymorphic: true, required: false
   
   scope :unread, -> { where(is_read: false) }
   
@@ -10,21 +20,22 @@ class Notification < ApplicationRecord
   end  
   
   def avatar_url
-    case self.notificatable_type
-    when 'Invitation'
-      notificatable.tutor.present? ? notificatable.tutor.avatar.url : ''
-    else 
-      ''
-    end
+    originator.present? ? originator.avatar.url : ''
   end  
   
   def message
-    case self.notificatable_type
-    when "Invitation"
-      invitation_notification_message       
-    else 
-      ""
-    end    
+    case topic
+    when Notification.topics[:added_to_company]
+      added_to_company_message
+    when Notification.topics[:removed_from_company]
+      removed_from_company_message
+    when Notification.topics[:added_to_tutor_contacts]
+      added_to_tutor_contacts_message
+    when Notification.topics[:removed_from_tutor_contacts]
+      removed_from_tutor_contacts_message    
+    else
+      ''  
+    end   
   end  
   
   def read
@@ -33,15 +44,19 @@ class Notification < ApplicationRecord
   
   private 
   
-  def invitation_notification_message
-    if notificatable.group.present? 
-      I18n.t("invitation.notification_text_with_group", 
-               tutor_name: notificatable.tutor.full_name, 
-               group_name: notificatable.group.name
-            )
-    else 
-      I18n.t("invitation.notification_text", 
-             tutor_name: notificatable.tutor.full_name)
-    end
+  def added_to_company_message
+    I18n.t('notifications.added_to_company')
+  end
+  
+  def removed_from_company
+    I18n.t('notifications.removed_from_company')
+  end
+  
+  def added_to_tutor_contacts
+    I18n.t('notifications.added_to_tutor_contacts')
+  end
+  
+  def removed_from_tutor_contacts_message
+    I18n.t('notifications.removed_from_tutor_contacts')
   end  
 end  

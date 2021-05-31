@@ -5,6 +5,7 @@ class Invitation::InvitingByPhone
     @phone = opts[:phone]
     @group_id = opts[:group_id]
     @company_id = opts[:company_id]
+    @company_group_id = opts[:company_group_id]
     @role = opts[:role]
   end
 
@@ -27,7 +28,10 @@ class Invitation::InvitingByPhone
     return true if user_is_already_invited?
     
     invitation = @tutor.invitations.new(phone: @phone, 
-                                        group_id: @group_id)
+                                        group_id: @group_id,
+                                        company_id: @company_id,
+                                        company_group_id: @company_group_id,
+                                        user_role: @role)
                                             
     if invitation.save && invitation.send_invitation
       true

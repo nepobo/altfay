@@ -5,6 +5,7 @@ en:
         tutors: Teachers
         no_tutors: There are no teachers yet
         add_tutor: Add tutor
+        create_new_tutor_account: Create new tutor account
       new:
         new_tutor: New tutor 
         tutors: Tutors 

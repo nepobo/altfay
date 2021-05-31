@@ -6,6 +6,8 @@ class Invitation::Approval
   end
 
   def perform
+    return true if @invitation.approved?
+    
     if @invitation.company.present?
       approve_company_invitation
     else
@@ -16,16 +18,36 @@ class Invitation::Approval
   private
   
   def approve_company_invitation
-    @user.update_attributes(company_id: @invitation.company_id) &&
-    add_to_company_group &&
-    assign_tutor_role &&
-    @invitation.update_attributes(approved_at: Time.current)
+    ActiveRecord::Base.transaction do
+      @user.update_attributes!(company_id: @invitation.company_id)
+      add_to_company_group
+      assign_tutor_role
+      @invitation.update_attributes!(approved_at: Time.current)
+      Notification::Creator.new(user: @user,
+                                originator: @invitation.tutor,
+                                topic: Notification.topics[:added_to_company],
+                                source: @invitation)
+                           .perform    
+      true
+    rescue => e
+      false
+    end  
   end
   
   def approve_tutor_invitation
-    @invitation.tutor.add_subscriber(@user) &&
-    add_to_tutor_group &&
-    @invitation.update_attributes(approved_at: Time.current)
+    ActiveRecord::Base.transaction do
+      @invitation.tutor.add_subscriber(@user)
+      add_to_tutor_group
+      @invitation.update_attributes!(approved_at: Time.current)
+      Notification::Creator.new(user: @user,
+                                originator: @invitation.tutor,
+                                topic: Notification.topics[:added_to_tutor_contacts],
+                                source: @invitation)
+                           .perform      
+      true
+    rescue => e
+      false
+    end      
   end
   
   def add_to_company_group

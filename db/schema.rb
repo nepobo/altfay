@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_27_111941) do
+ActiveRecord::Schema.define(version: 2021_05_29_150800) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -491,12 +491,14 @@ ActiveRecord::Schema.define(version: 2021_05_27_111941) do
 
   create_table "notifications", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.string "notificatable_type"
-    t.bigint "notificatable_id"
+    t.string "source_type"
+    t.bigint "source_id"
     t.boolean "is_read", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["notificatable_type", "notificatable_id"], name: "index_notifications_on_notificatable_type_and_notificatable_id"
+    t.integer "originator_id"
+    t.integer "topic", default: 0
+    t.index ["source_type", "source_id"], name: "index_notifications_on_source_type_and_source_id"
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 

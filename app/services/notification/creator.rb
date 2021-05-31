@@ -1,13 +1,16 @@
 class Notification::Creator 
     
-  def initialize(user, notificatable)
+  def initialize(user:, originator:, topic:, source:)
     @user = user
-    @notificatable = notificatable
+    @source = source
+    @originator = originator
+    @topic = topic
   end
   
   def perform
-    return false unless @user && @notificatable
-    notification = @user.notifications.new(notificatable: @notificatable)
+    notification = @user.notifications.new(source: @source,
+                                           originator: @originator,
+                                           topic: @topic)
     if notification.save
       NotificationsChannelBroadcast.new(user: @user)
                                    .send_new_notification(notification)

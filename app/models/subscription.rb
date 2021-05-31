@@ -3,6 +3,7 @@ class Subscription < ApplicationRecord
   belongs_to :tutor, class_name: 'User', foreign_key: :tutor_id
   
   before_destroy :remove_pupil_from_groups
+  after_destroy :notify_user
   
   validates :access_level, numericality: { only_integer: true }
   validates_inclusion_of :access_level, in: 0..10
@@ -23,5 +24,11 @@ class Subscription < ApplicationRecord
   
   def remove_pupil_from_groups
     pupil.group_memberships.destroy_all
+  end
+  
+  def notify_user
+    Notification::Creator.new(user: user,
+                              originator: originator,
+                              topic: Notification.topics[:removed_from_company])
   end  
 end
