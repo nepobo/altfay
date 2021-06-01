@@ -18,18 +18,20 @@ class User < ApplicationRecord
              foreign_key: :main_tutor_id, 
              required: false     
   belongs_to :company, required: false
+  
   has_one :page, class_name: 'PersonalPage', dependent: :destroy
   has_one :profile, class_name: 'TutorProfile', dependent: :destroy
   has_one :curated_company, class_name: 'Company', dependent: :nullify
+  
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, 
            class_name: 'User::ScheduleItem', 
            dependent: :destroy
-  has_many :documents, class_name: 'User::Document', dependent: :destroy
-  has_many :videos, class_name: 'User::Video', dependent: :destroy
-  has_many :files, class_name: 'User::File', dependent: :destroy
-  has_many :created_files, class_name: 'User::File', 
+  has_many :documents, class_name: 'Storage::Document', dependent: :destroy
+  has_many :videos, class_name: 'Storage::Video', dependent: :destroy
+  has_many :files, class_name: 'Storage::File', dependent: :destroy
+  has_many :created_files, class_name: 'Storage::File', 
                            foreign_key: :creator_id,
                            dependent: :nullify
   has_many :pupil_subscriptions, class_name: 'Subscription',
@@ -47,9 +49,7 @@ class User < ApplicationRecord
                          dependent: :destroy
   has_many :incoming_invitations, class_name: 'Invitation', 
                                   dependent: :destroy
-  has_many :file_folders, 
-           class_name: 'User::FileFolder', 
-           dependent: :destroy
+  has_many :folders, class_name: 'Storage::Folder', dependent: :destroy
   has_many :meeting_attendees, 
            dependent: :destroy, 
            class_name: 'Meeting::Attendee'
@@ -59,9 +59,9 @@ class User < ApplicationRecord
            dependent: :destroy
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :destroy
-  has_many :groups, class_name: 'User::Group', dependent: :destroy
+  has_many :groups, dependent: :destroy
   has_many :group_memberships, 
-           class_name: 'User::Group::Member', 
+           class_name: 'Group::Member', 
            foreign_key: :user_id,
            dependent: :destroy
   has_many :tutor_groups, through: :group_memberships, source: :group
@@ -81,10 +81,9 @@ class User < ApplicationRecord
 
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
-  has_many :homeworks, class_name: 'User::Homework', 
-                       dependent: :destroy 
+  has_many :homeworks, dependent: :destroy 
   has_many :homework_submissions, 
-           class_name: 'User::Homework::Submission', 
+           class_name: 'Homework::Submission', 
            dependent: :destroy
   
   has_many :courses, class_name: 'Course::Entity',
@@ -153,9 +152,7 @@ class User < ApplicationRecord
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
-  
-  alias_method :user_videos, :videos
-  
+    
   delegate :file_storage_limit, to: :profile, allow_nil: true
 
   class << self
@@ -512,9 +509,9 @@ class User < ApplicationRecord
   
   def used_storage_space
     #we consider only not sent by pupils files 
-    files_to_consider = files.left_joins(:user_homework_submission_attachments)
+    files_to_consider = files.left_joins(:homework_submission_attachments)
                          .includes(:content)
-                         .where(user_homework_submission_attachments: {attachable_id: nil})
+                         .where(homework_submission_attachments: {attachable_id: nil})
     
     used_space = files_to_consider.map { |f| f.content&.file_size }.compact.sum
     #used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 

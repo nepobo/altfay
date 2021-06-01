@@ -12,7 +12,7 @@ class Homework::Submission::AddAttachment
   def perform
     return nil unless submission
     ActiveRecord::Base.transaction do
-      content = if opts[:file_type].include?("video") 
+      content = if opts[:file_type].include?('video') 
         file_owner.videos.new(opts)
       else 
         file_owner.documents.new(opts)
@@ -31,7 +31,7 @@ class Homework::Submission::AddAttachment
       file.save!
       
       submission.submission_attachments.create!(attachable_id: file.id,
-                                               attachable_type: "User::File")
+                                               attachable_type: 'Storage::File')
       
       file
     end 
@@ -44,7 +44,7 @@ class Homework::Submission::AddAttachment
     folder = submission.folders.first
     return folder if folder 
     
-    folder = file_owner.file_folders
+    folder = file_owner.folders
                        .new({name: user.full_name,
                              parent_id: find_or_create_homework_folder.id,
                              belongable_id: submission.id,
@@ -58,7 +58,7 @@ class Homework::Submission::AddAttachment
     folder = homework.folders.first
     return folder if folder
     
-    folder = file_owner.file_folders
+    folder = file_owner.folders
                        .new({name: homework.title,
                              parent_id: find_or_create_root_folder.id,
                              belongable_id: homework.id,
@@ -69,9 +69,9 @@ class Homework::Submission::AddAttachment
     
   
   def find_or_create_root_folder
-    folder = file_owner.file_folders.roots.where(homeworks_folder: true).first
+    folder = file_owner.folders.roots.where(homeworks_folder: true).first
     return folder if folder
-    folder = file_owner.file_folders.new({name: I18n.t("folder.homework_files"),
+    folder = file_owner.folders.new({name: I18n.t("folder.homework_files"),
                                           homeworks_folder: true})
     folder.save!
     folder                                 

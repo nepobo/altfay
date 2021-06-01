@@ -10,7 +10,7 @@ class Company::Group::Subject < ApplicationRecord
   
   belongs_to :company_subject, class_name: 'Company::Subject'
   
-  has_one :tutor_group, class_name: 'User::Group', 
+  has_one :tutor_group, class_name: 'Group', 
                         foreign_key: :company_group_subject_id,
                         dependent: :destroy
   

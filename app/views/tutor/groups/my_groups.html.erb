@@ -10,7 +10,7 @@
     </div>
     <%= link_to new_tutor_group_path, class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5", data: {modal: true} do %>
       <i data-feather="plus"></i> <%= t('.new_group') %>
-    <% end if policy(User::Group).create? %>
+    <% end if policy(Group).create? %>
   </div>
 <% end %>
 

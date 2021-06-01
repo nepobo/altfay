@@ -13,7 +13,7 @@ class Tutor::HomeworksController < ApplicationController
   respond_to :html, :json
   
   def index
-    authorize User::Homework, :index?
+    authorize Homework, :index?
   end
   
   def new

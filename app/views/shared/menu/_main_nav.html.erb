@@ -42,7 +42,7 @@
               <%= active_link_to tutor_files_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
-              <% if policy(User::Homework).show_menu_link_for_tutor? %>
+              <% if policy(Homework).show_menu_link_for_tutor? %>
                 <%= active_link_to tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
@@ -62,7 +62,7 @@
               <%= active_link_to tutor_contacts_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="user"></i> <%= t('nav.pupils_list') %>
               <% end %>
-              <% if policy(User::Group).index? %>
+              <% if policy(Group).index? %>
                 <%= active_link_to tutor_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                   <i data-feather="users"></i> <%= t('nav.tutor.groups') %>
                 <% end %>
@@ -88,7 +88,7 @@
               <%= active_link_to tutor_files_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
-              <% if policy(User::Homework).show_menu_link_for_tutor? %>
+              <% if policy(Homework).show_menu_link_for_tutor? %>
                 <%= active_link_to tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
@@ -137,7 +137,7 @@
               <%= active_link_to pupil_courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="package"></i> <%= t('nav.pupil.courses') %>
               <% end %>
-              <% if policy(User::Homework).show_menu_link_for_pupil? %>
+              <% if policy(Homework).show_menu_link_for_pupil? %>
                 <%= active_link_to pupil_homeworks_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.pupil.homeworks') %>
                 <% end %>

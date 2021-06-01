@@ -16,20 +16,6 @@ module ApplicationHelper
     language_opts.sort
   end
 
-  # Parses markdown for rendering.
-  def markdown(text)
-    markdown = Redcarpet::Markdown.new(Redcarpet::Render::HTML,
-      no_intra_emphasis: true,
-      fenced_code_blocks: true,
-      disable_indented_code_blocks: true,
-      autolink: true,
-      tables: true,
-      underline: true,
-      highlight: true)
-
-    markdown.render(text).html_safe
-  end
-
   # Return all the translations available in the client side through javascript
   def current_translations
     @translations ||= I18n.backend.send(:translations)

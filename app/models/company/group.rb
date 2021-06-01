@@ -14,7 +14,7 @@ class Company::Group < ApplicationRecord
                          
   has_many :tutors, through: :assignments
                   
-  has_many :user_groups, class_name: 'User::Group', 
+  has_many :user_groups, class_name: 'Group', 
                          foreign_key: :company_group_id, 
                          dependent: :destroy
                          

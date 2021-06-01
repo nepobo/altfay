@@ -2,7 +2,7 @@ class Tutor::HomeworkGroupsController < ApplicationController
   before_action :find_groups
     
   def index
-    authorize User::Homework, :index?
+    authorize Homework, :index?
     @homeworks = current_user.homeworks
                              .includes(:homework_groups, :groups, :subject)
                              .ordered

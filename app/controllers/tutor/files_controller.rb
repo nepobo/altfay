@@ -4,9 +4,9 @@ class Tutor::FilesController < ApplicationController
   respond_to :html, :json
     
   def index
-    authorize User::File, :index?
+    authorize Storage::File, :index?
     base_scope = current_user.files.includes(:content)
-    base_folders_scope = current_user.file_folders.not_for_homeworks
+    base_folders_scope = current_user.folders.not_for_homeworks
     @search = params[:search]
     if @search.present?
       base_scope = base_scope.with_name(@search)
@@ -47,14 +47,14 @@ class Tutor::FilesController < ApplicationController
   
   def sort 
     params[:file].each_with_index do |id, index|
-      User::File.where(id: id).update_all(position: index + 1)
+      Storage::File.where(id: id).update_all(position: index + 1)
     end
     
     head :ok
   end
   
   def show_copy_dialog
-    @folders = current_user.file_folders
+    @folders = current_user.folders
     respond_modal_with @folders
   end
   
@@ -68,7 +68,7 @@ class Tutor::FilesController < ApplicationController
   end  
   
   def show_move_dialog
-    @folders = current_user.file_folders
+    @folders = current_user.folders
     @current_folder_id = params[:source_folder_id]
     respond_modal_with @folders
   end

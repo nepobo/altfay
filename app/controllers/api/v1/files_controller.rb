@@ -13,7 +13,7 @@ class Api::V1::FilesController < DashboardApiController
   end
   
   def show
-    @file = User::File.find params[:id]
+    @file = Storage::File.find params[:id]
     puts @file.inspect
   end  
   
@@ -29,14 +29,14 @@ class Api::V1::FilesController < DashboardApiController
   end
   
   def destroy_file
-    file = User::File.with_file_url(params[:file_url])&.first
+    file = Storage::File.with_file_url(params[:file_url])&.first
     file.destroy if file
     head :ok
   end
   
   def get_file_structure
     @only_video = params[:only_video] && params[:only_video] == 'true'
-    @folders = current_user.file_folders
+    @folders = current_user.folders
                            .not_for_homeworks
                            .ordered
                            .arrange

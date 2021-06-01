@@ -8,7 +8,7 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
   
   attributes :name
   def name
-    if object.attachment_type == "User::File"
+    if object.attachment_type == 'Storage::File'
       object.attachment&.name
     else
       object.attachment&.title
@@ -32,10 +32,10 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
   
   attributes :is_video
   def is_video
-    if object.attachment_type == "User::File"
-      object.attachment&.content_type == "User::Video"
+    if object.attachment_type == 'Storage::File'
+      object.attachment&.content_type == 'Storage::Video'
     else   
-      object.attachment_type == "User::Video"
+      object.attachment_type == 'Storage::Video'
     end   
   end
   
@@ -46,7 +46,7 @@ class Chat::MessageAttachmentSerializer < ActiveModel::Serializer
   
   attributes :content_id
   def content_id
-    if object.attachment_type == "User::File"
+    if object.attachment_type == 'Storage::File'
       object.attachment&.content_id
     else   
       object.attachment_id

@@ -15,7 +15,7 @@ module Course
     belongs_to :category, class_name: 'Course::Category',
                           foreign_key: :course_category_id
                           
-    belongs_to :promo_video, class_name: 'User::File',
+    belongs_to :promo_video, class_name: 'Storage::File',
                              foreign_key: :promo_video_id,
                              required: false
     
@@ -35,8 +35,9 @@ module Course
                         dependent: :destroy
                         
     has_many :group_contents, as: :contentable, 
-                              class_name: 'User::Group::Content',
+                              class_name: 'Group::Content',
                               dependent: :destroy
+                              
     has_many :groups, through: :group_contents
     
     has_many :surveys, class_name: 'Survey::Entity',
@@ -77,8 +78,8 @@ module Course
     end
     
     def total_video_duration
-      video_files = User::File.where(id: lections.map(&:content_id),
-                                     content_type: "User::Video") 
+      video_files = Storage::File.where(id: lections.map(&:content_id),
+                               content_type: 'Storage::Video') 
       video_files.map(&:duration).compact.sum                               
     end
     

@@ -10,8 +10,8 @@ class Occupation < ApplicationRecord
   friendly_id :title, use: :slugged
   
   has_and_belongs_to_many :users
-  belongs_to :parent, class_name: "Occupation", required: false
-  has_many :children, class_name: "Occupation", foreign_key: :parent_id
+  belongs_to :parent, class_name: 'Occupation', required: false
+  has_many :children, class_name: 'Occupation', foreign_key: :parent_id
   
   validates :title, :slug, presence: true
   validates :slug, :title, uniqueness: true
@@ -22,9 +22,5 @@ class Occupation < ApplicationRecord
   def self.with_published_pages_for_locale(locale)
     joins(users: :page)
      .where("user_personal_pages.show_#{locale.to_s}_version IS TRUE")
-  end  
-  
-  #def should_generate_new_friendly_id?
-  #  title_changed?
-  #end
+  end
 end

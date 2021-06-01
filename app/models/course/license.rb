@@ -7,9 +7,7 @@ module Course
                        foreign_key: :order_id,
                        required: false
                        
-    belongs_to :group, class_name: 'User::Group',
-                       foreign_key: :group_id,
-                       required: false                 
+    belongs_to :group, required: false                 
     
     has_many :lection_trackers, class_name: 'Course::LectionTracker',
                                 foreign_key: :license_id,

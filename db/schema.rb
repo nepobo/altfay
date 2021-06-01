@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_01_105648) do
+ActiveRecord::Schema.define(version: 2021_06_01_113553) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -350,6 +350,94 @@ ActiveRecord::Schema.define(version: 2021_06_01_105648) do
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
     t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_uniqueness", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "group_contents", force: :cascade do |t|
+    t.integer "group_id"
+    t.bigint "contentable_id"
+    t.string "contentable_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contentable_type", "contentable_id"], name: "user_group_content_index"
+  end
+
+  create_table "group_members", force: :cascade do |t|
+    t.integer "group_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_id"], name: "index_group_members_on_group_id"
+    t.index ["user_id"], name: "index_group_members_on_user_id"
+  end
+
+  create_table "group_members_imports", force: :cascade do |t|
+    t.integer "group_id"
+    t.string "file"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "send_invitation", default: false
+  end
+
+  create_table "groups", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "company_group_id"
+    t.bigint "company_group_subject_id"
+    t.bigint "company_assignment_id"
+    t.index ["user_id"], name: "index_groups_on_user_id"
+  end
+
+  create_table "homework_attachments", force: :cascade do |t|
+    t.bigint "homework_id", null: false
+    t.bigint "attachable_id", null: false
+    t.string "attachable_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachable_id", "attachable_type"], name: "index_user_hw_att_on_attachable_id_and_attachable_type"
+    t.index ["homework_id"], name: "index_homework_attachments_on_homework_id"
+  end
+
+  create_table "homework_groups", force: :cascade do |t|
+    t.bigint "group_id", null: false
+    t.bigint "homework_id", null: false
+  end
+
+  create_table "homework_submission_attachments", force: :cascade do |t|
+    t.bigint "submission_id", null: false
+    t.bigint "attachable_id", null: false
+    t.string "attachable_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachable_id", "attachable_type"], name: "index_user_hsw_att_on_attachable_id_and_attachable_type"
+    t.index ["submission_id"], name: "index_homework_submission_attachments_on_submission_id"
+  end
+
+  create_table "homework_submissions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "homework_id", null: false
+    t.json "attachments"
+    t.integer "status", default: 0
+    t.text "comment"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "score"
+    t.datetime "accepted_at"
+    t.datetime "rejected_at"
+  end
+
+  create_table "homeworks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "subject_id"
+    t.integer "meeting_id"
+    t.index ["user_id"], name: "index_homeworks_on_user_id"
   end
 
   create_table "inquiries", force: :cascade do |t|
@@ -989,6 +1077,99 @@ ActiveRecord::Schema.define(version: 2021_06_01_105648) do
     t.text "reason_code_description"
   end
 
+  create_table "storage_documents", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "access_level"
+    t.string "title"
+    t.string "attachment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "description"
+    t.boolean "is_free", default: false
+    t.string "file_orig_name"
+    t.string "file_url"
+    t.bigint "file_size"
+    t.string "file_type", limit: 255
+    t.string "file_uid"
+    t.integer "status"
+    t.integer "document_category_id"
+    t.datetime "discarded_at"
+    t.index ["discarded_at"], name: "index_storage_documents_on_discarded_at"
+    t.index ["document_category_id"], name: "index_storage_documents_on_document_category_id"
+    t.index ["user_id"], name: "index_storage_documents_on_user_id"
+  end
+
+  create_table "storage_files", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "folder_id"
+    t.bigint "content_id", null: false
+    t.string "content_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "position", default: 0
+    t.datetime "discarded_at"
+    t.string "name"
+    t.bigint "creator_id"
+    t.text "description"
+    t.index ["content_id", "content_type"], name: "index_storage_files_on_content_id_and_content_type"
+    t.index ["discarded_at"], name: "index_storage_files_on_discarded_at"
+    t.index ["folder_id"], name: "index_storage_files_on_folder_id"
+    t.index ["user_id"], name: "index_storage_files_on_user_id"
+  end
+
+  create_table "storage_folders", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name"
+    t.string "ancestry"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "position", default: 0
+    t.bigint "chat_conversation_id"
+    t.boolean "conversation_folder", default: false
+    t.bigint "belongable_id"
+    t.string "belongable_type"
+    t.boolean "homeworks_folder", default: false
+    t.boolean "public", default: false
+    t.index ["ancestry"], name: "index_storage_folders_on_ancestry"
+    t.index ["user_id"], name: "index_storage_folders_on_user_id"
+  end
+
+  create_table "storage_video_time_stamps", force: :cascade do |t|
+    t.integer "video_id"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "default", default: false
+    t.integer "time_from_min", default: 0
+    t.integer "time_from_sec", default: 0
+    t.integer "time_to_min", default: 0
+    t.integer "time_to_sec", default: 0
+    t.index ["video_id"], name: "index_storage_video_time_stamps_on_video_id"
+  end
+
+  create_table "storage_videos", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "title"
+    t.text "description"
+    t.integer "access_level", default: 0
+    t.string "file_orig_name"
+    t.string "file_url"
+    t.bigint "file_size"
+    t.string "file_type", limit: 32
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "file_uid"
+    t.integer "status", default: 0
+    t.integer "video_category_id"
+    t.integer "position", default: 0
+    t.boolean "is_free", default: false
+    t.datetime "discarded_at"
+    t.bigint "duration"
+    t.boolean "multiformat", default: false
+    t.index ["discarded_at"], name: "index_storage_videos_on_discarded_at"
+    t.index ["user_id"], name: "index_storage_videos_on_user_id"
+  end
+
   create_table "subscriptions", force: :cascade do |t|
     t.integer "tutor_id"
     t.integer "user_id"
@@ -1052,151 +1233,6 @@ ActiveRecord::Schema.define(version: 2021_06_01_105648) do
     t.index ["user_id"], name: "index_tutor_profiles_on_user_id"
   end
 
-  create_table "user_documents", force: :cascade do |t|
-    t.integer "user_id"
-    t.integer "access_level"
-    t.string "title"
-    t.string "attachment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.text "description"
-    t.boolean "is_free", default: false
-    t.string "file_orig_name"
-    t.string "file_url"
-    t.bigint "file_size"
-    t.string "file_type", limit: 255
-    t.string "file_uid"
-    t.integer "status"
-    t.integer "document_category_id"
-    t.datetime "discarded_at"
-    t.index ["discarded_at"], name: "index_user_documents_on_discarded_at"
-    t.index ["document_category_id"], name: "index_user_documents_on_document_category_id"
-    t.index ["user_id"], name: "index_user_documents_on_user_id"
-  end
-
-  create_table "user_files", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "folder_id"
-    t.bigint "content_id", null: false
-    t.string "content_type", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "position", default: 0
-    t.datetime "discarded_at"
-    t.string "name"
-    t.bigint "creator_id"
-    t.text "description"
-    t.index ["content_id", "content_type"], name: "index_user_files_on_content_id_and_content_type"
-    t.index ["discarded_at"], name: "index_user_files_on_discarded_at"
-    t.index ["folder_id"], name: "index_user_files_on_folder_id"
-    t.index ["user_id"], name: "index_user_files_on_user_id"
-  end
-
-  create_table "user_folders", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "name"
-    t.string "ancestry"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "position", default: 0
-    t.bigint "chat_conversation_id"
-    t.boolean "conversation_folder", default: false
-    t.bigint "belongable_id"
-    t.string "belongable_type"
-    t.boolean "homeworks_folder", default: false
-    t.boolean "public", default: false
-    t.index ["ancestry"], name: "index_user_folders_on_ancestry"
-    t.index ["user_id"], name: "index_user_folders_on_user_id"
-  end
-
-  create_table "user_group_contents", force: :cascade do |t|
-    t.integer "group_id"
-    t.bigint "contentable_id"
-    t.string "contentable_type"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["contentable_type", "contentable_id"], name: "user_group_content_index"
-  end
-
-  create_table "user_group_members", force: :cascade do |t|
-    t.integer "group_id"
-    t.integer "user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["group_id"], name: "index_user_group_members_on_group_id"
-    t.index ["user_id"], name: "index_user_group_members_on_user_id"
-  end
-
-  create_table "user_group_members_imports", force: :cascade do |t|
-    t.integer "group_id"
-    t.string "file"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "send_invitation", default: false
-  end
-
-  create_table "user_groups", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "name"
-    t.text "description"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "company_group_id"
-    t.bigint "company_group_subject_id"
-    t.bigint "company_assignment_id"
-    t.index ["user_id"], name: "index_user_groups_on_user_id"
-  end
-
-  create_table "user_homework_attachments", force: :cascade do |t|
-    t.bigint "homework_id", null: false
-    t.bigint "attachable_id", null: false
-    t.string "attachable_type", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["attachable_id", "attachable_type"], name: "index_user_hw_att_on_attachable_id_and_attachable_type"
-    t.index ["homework_id"], name: "index_user_homework_attachments_on_homework_id"
-  end
-
-  create_table "user_homework_groups", force: :cascade do |t|
-    t.bigint "group_id", null: false
-    t.bigint "homework_id", null: false
-  end
-
-  create_table "user_homework_submission_attachments", force: :cascade do |t|
-    t.bigint "submission_id", null: false
-    t.bigint "attachable_id", null: false
-    t.string "attachable_type", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["attachable_id", "attachable_type"], name: "index_user_hsw_att_on_attachable_id_and_attachable_type"
-    t.index ["submission_id"], name: "index_user_homework_submission_attachments_on_submission_id"
-  end
-
-  create_table "user_homework_submissions", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "homework_id", null: false
-    t.json "attachments"
-    t.integer "status", default: 0
-    t.text "comment"
-    t.text "description"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "score"
-    t.datetime "accepted_at"
-    t.datetime "rejected_at"
-  end
-
-  create_table "user_homeworks", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "title"
-    t.text "description"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "subject_id"
-    t.integer "meeting_id"
-    t.index ["user_id"], name: "index_user_homeworks_on_user_id"
-  end
-
   create_table "user_pins", id: :serial, force: :cascade do |t|
     t.integer "user_id"
     t.string "code", limit: 5
@@ -1213,42 +1249,6 @@ ActiveRecord::Schema.define(version: 2021_06_01_105648) do
     t.datetime "end_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "user_video_time_stamps", force: :cascade do |t|
-    t.integer "video_id"
-    t.string "title"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "default", default: false
-    t.integer "time_from_min", default: 0
-    t.integer "time_from_sec", default: 0
-    t.integer "time_to_min", default: 0
-    t.integer "time_to_sec", default: 0
-    t.index ["video_id"], name: "index_user_video_time_stamps_on_video_id"
-  end
-
-  create_table "user_videos", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "title"
-    t.text "description"
-    t.integer "access_level", default: 0
-    t.string "file_orig_name"
-    t.string "file_url"
-    t.bigint "file_size"
-    t.string "file_type", limit: 32
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "file_uid"
-    t.integer "status", default: 0
-    t.integer "video_category_id"
-    t.integer "position", default: 0
-    t.boolean "is_free", default: false
-    t.datetime "discarded_at"
-    t.bigint "duration"
-    t.boolean "multiformat", default: false
-    t.index ["discarded_at"], name: "index_user_videos_on_discarded_at"
-    t.index ["user_id"], name: "index_user_videos_on_user_id"
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
@@ -1303,7 +1303,7 @@ ActiveRecord::Schema.define(version: 2021_06_01_105648) do
   end
 
   add_foreign_key "chat_conversation_groups", "chat_conversations"
-  add_foreign_key "chat_conversation_groups", "user_groups"
+  add_foreign_key "chat_conversation_groups", "groups", column: "user_group_id"
   add_foreign_key "chat_conversation_participants", "chat_conversations", on_delete: :cascade
   add_foreign_key "chat_conversation_participants", "users"
   add_foreign_key "chat_messages", "chat_conversations"

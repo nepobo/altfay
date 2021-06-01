@@ -9,7 +9,7 @@ class Company::Assignment < ApplicationRecord
   belongs_to :company_group, class_name: 'Company::Group',
                              foreign_key: :company_group_id
                              
-  has_one :tutor_group, class_name: 'User::Group', 
+  has_one :tutor_group, class_name: 'Group', 
                         foreign_key: :company_assignment_id,
                         dependent: :destroy
   

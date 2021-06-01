@@ -111,15 +111,7 @@ Rails.application.routes.draw do
       resources :tutors, only: [:index, :destroy] do 
         get :open_unsubscribe_modal, on: :member
       end
-      
-      resources :shared_files, only: :index do 
-        get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
-                                     as: :tutor_files,
-                                     on: :collection 
-      end
-      
-      resources :shared_folders, only: :show
-            
+                  
       resources :homeworks, only: [:index, :show] do
         put :change_displaying_status, on: :collection
         scope module: "homeworks" do 
@@ -176,18 +168,6 @@ Rails.application.routes.draw do
               match :import, via: [:get, :post]
               get :export
               get :get_applicants
-            end  
-          end
-          resources :files, only: :index do 
-            collection do
-              get  :show_files_list
-              get  :show_folders_list
-              post :bulk_create
-              post :bulk_destroy
-            end
-            member do 
-              delete :destroy_file
-              delete :destroy_folder
             end  
           end
           resources :courses, only: [:index, :destroy] do 

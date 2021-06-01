@@ -19,7 +19,7 @@ class Meeting < ApplicationRecord
       
   belongs_to :owner, class_name: 'User', foreign_key: :user_id
   belongs_to :creator, class_name: 'User', required: false
-  belongs_to :group, class_name: 'User::Group', required: false
+  belongs_to :group, required: false
   belongs_to :conversation, class_name: 'Chat::Conversation', 
                             foreign_key: :chat_conversation_id,
                             required: false

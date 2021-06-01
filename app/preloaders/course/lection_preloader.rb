@@ -3,6 +3,6 @@ class Course::LectionPreloader
     preloader = ActiveRecord::Associations::Preloader.new
     preloader.preload(lections, :resources)
     preloader.preload(lections, :links)
-    preloader.preload(lections.select { |l| l.content_type == 'User::File' }, content: [:content])
+    preloader.preload(lections.select { |l| l.content_type == 'Storage::File' }, content: [:content])
   end
 end

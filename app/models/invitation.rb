@@ -5,8 +5,11 @@ class Invitation < ApplicationRecord
                by_link: 1 }, _prefix: :invite
   
   belongs_to :tutor, class_name: 'User', foreign_key: :tutor_id
+  
   belongs_to :user, required: false
-  belongs_to :group, class_name: 'User::Group', foreign_key: :group_id, required: false
+  
+  belongs_to :group, required: false
+  
   has_one :notification, as: :notificatable, dependent: :destroy
   
   before_create :init_fields

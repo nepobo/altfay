@@ -31,7 +31,7 @@
   </div>
 </div>
 
-<% if (video = User::Video.where(file_uid: @instruction.video_uid).first).present? %>
+<% if (video = Storage::Video.where(file_uid: @instruction.video_uid).first).present? %>
   <div class="row">
     <div class="col-md-8 offset-md-2">
       <%= render "shared/video", video: video %>

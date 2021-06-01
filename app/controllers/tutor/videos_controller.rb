@@ -19,7 +19,7 @@ class Tutor::VideosController < ApplicationController
       return
     end
       
-    @video = User::Video.find params[:id]
+    @video = Storage::Video.find params[:id]
     Media::RetranscodeVideo.new(@video).perform
     redirect_back(fallback_location: root_path)
   end   
