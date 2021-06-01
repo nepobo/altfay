@@ -2,7 +2,7 @@
   <%= link_to t('.proceed_to_payment'), process_payment_order_path(@order), method: :post, class: 'btn btn-block btn-success' %>
 <% else %>
   <% method = Rails.env.production? ? :post : :get %>
-  <%= form_tag app_config.payment_url, method: method do %>
+  <%= form_tag app_config.payment_url, method: method, data: {turbo: false} do %>
     <%= hidden_field_tag :mid, order.line_item.content.user.profile.bank_mid %>
     <%= hidden_field_tag :aid, app_config.bank_aid %>
     <%= hidden_field_tag :oid, order.number %>
