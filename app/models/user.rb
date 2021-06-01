@@ -28,8 +28,8 @@ class User < ApplicationRecord
   has_many :schedule_items, 
            class_name: 'User::ScheduleItem', 
            dependent: :destroy
-  has_many :documents, class_name: 'Storage::Document', dependent: :destroy
-  has_many :videos, class_name: 'Storage::Video', dependent: :destroy
+  has_many :documents, class_name: 'Storage::Document'
+  has_many :videos, class_name: 'Storage::Video'
   has_many :files, class_name: 'Storage::File', dependent: :destroy
   has_many :created_files, class_name: 'Storage::File', 
                            foreign_key: :creator_id,

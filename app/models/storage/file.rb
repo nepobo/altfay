@@ -137,6 +137,7 @@ class Storage::File < ApplicationRecord
   end 
   
   def destroy_content
+    return unless content
     copies = owner.files.where(content_id: self.content_id,
                                content_type: self.content_type)
                         .where.not(id: self.id)                                  
