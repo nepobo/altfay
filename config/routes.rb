@@ -303,14 +303,7 @@ Rails.application.routes.draw do
       delete '/schedule', to: 'schedule_items#destroy'
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', 
                                             as: :set_user_lesson_duration
-      
-      resources :articles do 
-        member do 
-          put :publish, as: :publish
-          put :unpublish, as: :unpublish
-        end  
-      end
-       
+             
       resources :notifications, only: :show  
     end
     

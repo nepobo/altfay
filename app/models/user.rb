@@ -32,7 +32,6 @@ class User < ApplicationRecord
   has_many :created_files, class_name: 'User::File', 
                            foreign_key: :creator_id,
                            dependent: :nullify
-  has_many :articles, class_name: 'User::Article', dependent: :destroy
   has_many :pupil_subscriptions, class_name: 'Subscription',
                                  foreign_key: :tutor_id,
                                  dependent: :destroy
@@ -50,12 +49,6 @@ class User < ApplicationRecord
                                   dependent: :destroy
   has_many :file_folders, 
            class_name: 'User::FileFolder', 
-           dependent: :destroy
-  has_many :video_categories, 
-           class_name: 'User::VideoCategory', 
-           dependent: :destroy
-  has_many :document_categories, 
-           class_name: 'User::DocumentCategory', 
            dependent: :destroy
   has_many :meeting_attendees, 
            dependent: :destroy, 

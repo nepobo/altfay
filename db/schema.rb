@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_21_112835) do
+ActiveRecord::Schema.define(version: 2021_06_01_105648) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -385,6 +385,9 @@ ActiveRecord::Schema.define(version: 2021_05_21_112835) do
     t.integer "sent_times", default: 0
     t.integer "group_id"
     t.integer "mode", default: 0
+    t.integer "company_id"
+    t.string "user_role"
+    t.integer "company_group_id"
     t.index ["key"], name: "index_invitations_on_key"
     t.index ["mode"], name: "index_invitations_on_mode"
   end
@@ -488,12 +491,14 @@ ActiveRecord::Schema.define(version: 2021_05_21_112835) do
 
   create_table "notifications", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.string "notificatable_type"
-    t.bigint "notificatable_id"
+    t.string "source_type"
+    t.bigint "source_id"
     t.boolean "is_read", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["notificatable_type", "notificatable_id"], name: "index_notifications_on_notificatable_type_and_notificatable_id"
+    t.integer "originator_id"
+    t.integer "topic", default: 0
+    t.index ["source_type", "source_id"], name: "index_notifications_on_source_type_and_source_id"
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
@@ -1047,30 +1052,6 @@ ActiveRecord::Schema.define(version: 2021_05_21_112835) do
     t.index ["user_id"], name: "index_tutor_profiles_on_user_id"
   end
 
-  create_table "user_articles", force: :cascade do |t|
-    t.string "user_id"
-    t.string "title"
-    t.string "sub_title"
-    t.text "content"
-    t.boolean "published", default: false
-    t.datetime "published_at"
-    t.string "hero_image"
-    t.string "slug"
-    t.text "teaser"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "user_document_categories", force: :cascade do |t|
-    t.integer "user_id", null: false
-    t.string "title"
-    t.string "ancestry"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["ancestry"], name: "index_user_document_categories_on_ancestry"
-    t.index ["user_id"], name: "index_user_document_categories_on_user_id"
-  end
-
   create_table "user_documents", force: :cascade do |t|
     t.integer "user_id"
     t.integer "access_level"
@@ -1109,15 +1090,6 @@ ActiveRecord::Schema.define(version: 2021_05_21_112835) do
     t.index ["discarded_at"], name: "index_user_files_on_discarded_at"
     t.index ["folder_id"], name: "index_user_files_on_folder_id"
     t.index ["user_id"], name: "index_user_files_on_user_id"
-  end
-
-  create_table "user_folder_files", force: :cascade do |t|
-    t.bigint "file_id", null: false
-    t.bigint "folder_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["file_id"], name: "index_user_folder_files_on_file_id"
-    t.index ["folder_id"], name: "index_user_folder_files_on_folder_id"
   end
 
   create_table "user_folders", force: :cascade do |t|
@@ -1241,16 +1213,6 @@ ActiveRecord::Schema.define(version: 2021_05_21_112835) do
     t.datetime "end_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "user_video_categories", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "title"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "ancestry"
-    t.index ["ancestry"], name: "index_user_video_categories_on_ancestry"
-    t.index ["user_id"], name: "index_user_video_categories_on_user_id"
   end
 
   create_table "user_video_time_stamps", force: :cascade do |t|

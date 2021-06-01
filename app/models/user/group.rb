@@ -15,24 +15,6 @@ class User::Group < ApplicationRecord
   
   has_many :contents, class_name: 'User::Group::Content', 
                       dependent: :destroy
-  has_many :documents, through: :contents, 
-                       source: :contentable,
-                       source_type: 'User::Document'
-  has_many :document_categories, through: :contents, 
-                                 source: :contentable,
-                                 source_type: 'User::DocumentCategory'         
-  has_many :videos, through: :contents, 
-                    source: :contentable,
-                    source_type: 'User::Video'
-  has_many :video_categories, through: :contents, 
-                              source: :contentable,
-                              source_type: 'User::VideoCategory'
-  has_many :files, through: :contents, 
-                   source: :contentable,
-                   source_type: 'User::File'
-  has_many :folders, through: :contents, 
-                     source: :contentable,
-                     source_type: 'User::FileFolder'
   has_many :courses, through: :contents, 
                      source: :contentable,
                      source_type: 'Course::Entity'
@@ -139,7 +121,7 @@ class User::Group < ApplicationRecord
   def delete_content(content_item_ids, content_type)
     contents.where("contentable_id IN (?) AND 
                     contentable_type = '#{content_type}'", 
-                    find_deletable_content(content_item_ids, content_type)).destroy_all
+                    content_item_ids).destroy_all
   end
   
   def delete_courses(course_ids)
@@ -168,21 +150,4 @@ class User::Group < ApplicationRecord
   def company_group?
     self.company_group_id.present?
   end   
-      
-  private 
-  
-    def find_deletable_content(content_item_ids, content_type)
-      cat_ids = if content_type == "User::VideoCategory"
-        categories = owner.video_categories.where(id: content_item_ids)
-        categories.map { |cat| [cat.id, cat.descendant_ids] }.flatten
-      elsif content_type == "User::DocumentCategory"
-        categories = owner.document_categories.where(id: content_item_ids)
-        categories.map { |cat| [cat.id, cat.descendant_ids] }.flatten
-      elsif content_type == "User::FileFolder"
-        group_folders = owner.file_folders.where(id: content_item_ids)
-        group_folders.map { |folder| [folder.id, folder.descendant_ids] }.flatten  
-      else   
-        content_item_ids
-      end    
-    end     
 end  

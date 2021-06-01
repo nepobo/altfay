@@ -10,9 +10,6 @@ class User::Video < ApplicationRecord
   enum status: [ :uploaded, :transcoding, :ready, :failed ]
   
   belongs_to :owner, class_name: "User", foreign_key: :user_id
-  belongs_to :category, class_name: "User::VideoCategory",
-                        foreign_key: :video_category_id,
-                        required: false
   
   has_one :user_file, as: :content, class_name: 'User::File'                      
                         
@@ -37,51 +34,16 @@ class User::Video < ApplicationRecord
   
   scope :ordered, -> { order(:position, :title) }
   scope :with_title, -> (title) { where("title ILIKE ?", "%#{title}%") }
-  scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }  
-  scope :find_by_category, -> (category_id) { where(video_category_id: category_id) }
+  scope :find_by_tutor, -> (tutor_id) { where(user_id: tutor_id) }
   scope :free, -> { where(access_level: 0) }
   scope :ready_for_sharing, -> { where(status: "ready") }
-                                             
-  def self.accessible_for(user)
-    video_category_ids = User::VideoCategory.accessible_for(user).pluck(:id)   
-    video_ids = User::Group::Content.where(group_id: user.tutor_groups.pluck(:id),
-                                           contentable_type: "User::Video")
-                                    .pluck(:contentable_id)
-    
-    free_videos_sql = if user.tutor_subscriptions.any? 
-      user.tutor_subscriptions.map do |subscription|
-        "(user_videos.user_id = #{subscription.tutor_id} AND is_free IS TRUE)"
-      end.join(' OR ')
-    else 
-      "FALSE"
-    end    
-                                                                    
-    left_joins(:category, :owner)
-      .where("user_video_categories.id IN (?) OR user_videos.id IN (?)", 
-              video_category_ids, video_ids)
-      .or(left_joins(:category, :owner).where(free_videos_sql))
-      .ready_for_sharing
-      .order("users.id, user_video_categories.id, user_videos.position, user_videos.title")
-  end
-  
+                                               
   def self.find_by_time_stamp_title(title)
      joins(:time_stamps)
       .where("user_video_time_stamps.title ILIKE ?", "%#{title}%")
       .order("users.id, user_video_categories.id, 
               user_videos.position, user_videos.title")
   end
-  
-  def self.find_by_category(category_id)
-    category = User::VideoCategory.find_by_id category_id
-    return all unless category
-    cat_ids = [category.id, category.descendant_ids].flatten
-    where(video_category_id: cat_ids)
-  end  
-  
-  def related_videos
-    return User::Video.none unless category.present?
-    User::Video.find_by_category(category.id).ordered
-  end  
   
   def url
     [app_config.media_server_url, "videos/", self.file_uid].join

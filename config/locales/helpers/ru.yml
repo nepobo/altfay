@@ -60,30 +60,10 @@ ru:
       survey_entity:
         name: Название    
     label:
-      document:
-        title: Название
-        attachment: Файл
-        access_level: Уровень доступа
-        description: Описание
-        is_free: Доступно всем подписчикам по умолчанию
-        document_category_id: Категория
-      video:
-        title: Название
-        file: Файл
-        access_level: Уровень доступа
-        description: Описание
-        video_category_id: Категория
-        is_free: Доступно всем подписчикам по умолчанию 
       time_stamp:
         title: Название
         time_from: Время начала (минуты, секунды)
         time_to: Время конец (минуты, секунды)
-      article:
-        title: Заголовок
-        content: Содержание
-        published: Опубликовано
-        teaser: Краткое описание
-        hero_image: Изображение
       meeting:
         name: Название
         description: Описание
@@ -153,21 +133,6 @@ ru:
         published: Страница опубликована
         short_description: Краткое описание
         description: Описание
-      document:
-        title: Название
-        attachment: Файл
-        document_category_id: Категория
-      video:
-        title: Название
-        description: Описание
-        file: Файл
-        video_category_id: Категория  
-      article:
-        title: Заголовок
-        content: Содержание
-        published: Опубликовано
-        teaser: Краткое описание
-        hero_image: Изображение
       meeting:
         name: Название
         description: Описание
