@@ -20,7 +20,7 @@
       <% end %>
       
       <div class="tx-14 mg-b-5">
-        <strong><%= t '.author' %>:</strong> <%= link_to @course.user.full_name, root_url(subdomain: @course.user.page&.subdomain), target: '_blank' %>
+        <strong><%= t '.author' %>:</strong> <%= link_to @course.user.full_name, tutor_path(@course.user.subdomain) %>
       </div>
       
       <div class="tx-14 mg-b-40">
