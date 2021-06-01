@@ -14,7 +14,6 @@ class Api::V1::FilesController < DashboardApiController
   
   def show
     @file = Storage::File.find params[:id]
-    puts @file.inspect
   end  
   
   def create_conversation_file
