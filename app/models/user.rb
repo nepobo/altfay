@@ -154,6 +154,7 @@ class User < ApplicationRecord
   has_secure_password(validations: false)
     
   delegate :file_storage_limit, to: :profile, allow_nil: true
+  delegate :subdomain, to: :page, allow_nil: true
 
   class << self
     def find_by_phone_number(phone_number)
