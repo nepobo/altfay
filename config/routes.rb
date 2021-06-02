@@ -348,7 +348,6 @@ Rails.application.routes.draw do
                 get  :get_applicants
               end  
             end
-            resources :subjects
             resources :meetings
           end
         end

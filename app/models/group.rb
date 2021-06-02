@@ -1,12 +1,13 @@
 class Group < ApplicationRecord  
   belongs_to :owner, class_name: 'User', 
-                     foreign_key: :user_id
+                     foreign_key: :user_id,
+                     required: false
                      
+  belongs_to :company, required: false                   
+                                          
   belongs_to :company_group, class_name: 'Company::Group', 
                              required: false
-                             
-  has_one  :meeting, dependent: :destroy
-  
+                               
   has_many :members, class_name: 'Group::Member',
                      dependent: :destroy
                      
@@ -37,12 +38,14 @@ class Group < ApplicationRecord
   has_many :homework_groups, class_name: 'HomeworkGroup',
                              dependent: :destroy
                              
-  has_many :homeworks, through: :homework_groups  
+  has_many :homeworks, through: :homework_groups
+  
+  has_many :assignments, class_name: 'Group::Assignment',
+                         foreign_key: :group_id,
+                         dependent: :destroy
 
   validates :name, presence: true
-  
-  after_create :create_default_meeting
-  
+    
   scope :ordered, -> { order(:name) }
   scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
   scope :exclude_group, -> (group) { where.not(id: group&.id) }
@@ -72,10 +75,11 @@ class Group < ApplicationRecord
     members.where(user_id: user_ids).destroy_all
     return if conversations.blank?
     # remove from conversation
-    convo_participants = Chat::ConversationParticipant.where("chat_conversation_id IN (?) 
-                                                              AND user_id IN (?)", 
-                                                              conversation_ids, 
-                                                              user_ids)
+    convo_participants = Chat::ConversationParticipant
+                         .where("chat_conversation_id IN (?) 
+                                 AND user_id IN (?)", 
+                                 conversation_ids, 
+                                 user_ids)
     convo_participants.destroy_all                                                           
   end  
           
@@ -97,18 +101,7 @@ class Group < ApplicationRecord
                     contentable_type = 'Course::Entity'", course_ids)
             .destroy_all
   end
-    
-  def create_default_meeting
-    return unless owner.school_tutor?
-    group_meeting = Meeting.new(group_id: self.id,
-                                name: self.name, 
-                                user_id: owner.id,
-                                time_zone: owner.time_zone,
-                                access_mode: Meeting.access_modes[:for_groups],
-                                group_ids: [self.id])
-    throw(:abort) unless group_meeting.save                       
-  end 
-  
+      
   def company_group?
     self.company_group_id.present?
   end   

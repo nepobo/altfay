@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_01_113553) do
+ActiveRecord::Schema.define(version: 2021_06_02_104243) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -127,15 +127,6 @@ ActiveRecord::Schema.define(version: 2021_06_01_113553) do
     t.datetime "updated_at", null: false
     t.index ["group_id"], name: "index_company_group_members_on_group_id"
     t.index ["user_id"], name: "index_company_group_members_on_user_id"
-  end
-
-  create_table "company_group_subjects", force: :cascade do |t|
-    t.integer "company_subject_id", null: false
-    t.integer "group_id", null: false
-    t.integer "user_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["group_id"], name: "index_company_group_subjects_on_group_id"
   end
 
   create_table "company_groups", force: :cascade do |t|
@@ -352,6 +343,17 @@ ActiveRecord::Schema.define(version: 2021_06_01_113553) do
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
+  create_table "group_assignments", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "group_id", null: false
+    t.integer "creator_id"
+    t.integer "role", default: 0, null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["group_id"], name: "index_group_assignments_on_group_id"
+    t.index ["user_id"], name: "index_group_assignments_on_user_id"
+  end
+
   create_table "group_contents", force: :cascade do |t|
     t.integer "group_id"
     t.bigint "contentable_id"
@@ -385,8 +387,9 @@ ActiveRecord::Schema.define(version: 2021_06_01_113553) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_group_id"
-    t.bigint "company_group_subject_id"
     t.bigint "company_assignment_id"
+    t.integer "company_id"
+    t.index ["company_id"], name: "index_groups_on_company_id"
     t.index ["user_id"], name: "index_groups_on_user_id"
   end
 

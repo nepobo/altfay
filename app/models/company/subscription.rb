@@ -7,11 +7,14 @@ class Company::Subscription < ApplicationRecord
   belongs_to :company
   
   after_create :notify_company_admin
+
+  scope :ordered, -> { joins(:user).order('users.first_name, users.last_name') }
   
-  scope :search_by_user_full_name, 
-    -> (query) { joins(:pupil).where("lower(CONCAT_WS(' ', users.first_name, users.last_name)) LIKE ?", "%#{query.try(:downcase)}%") }
-  
-  scope :ordered, -> { joins(:user).order("users.first_name, users.last_name") }
+  def self.search_by_user_full_name(query)
+    joins(:pupil)
+    .where("lower(CONCAT_WS(' ', users.first_name, users.last_name)) LIKE ?", 
+           "%#{query.try(:downcase)}%") 
+  end  
     
   private 
   
