@@ -49,8 +49,7 @@ class Tutor::ContactsController < ApplicationController
   
   private 
   
-    def find_contact
-      @contact = current_user.contacts.find_by_uid params[:id]
-    end  
-  
+  def find_contact
+    @contact = current_user.contacts.find_by_uid params[:id]
+  end
 end

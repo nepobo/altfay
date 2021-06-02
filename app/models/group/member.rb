@@ -1,13 +1,24 @@
 class Group::Member < ApplicationRecord
+  MEMBER = 0
+  TEACHER = 1
+  ADMIN = 2
+  
+  enum role: { member: MEMBER, 
+               teacher: TEACHER,
+               admin: ADMIN }
+
   belongs_to :user, required: false
   belongs_to :group
   
   after_create :generate_course_licenses
   before_destroy :delete_course_licenses
-  
-  scope :ordered, -> { includes(:user).order("users.first_name, users.last_name") }
- 
+   
   class << self
+    def ordered
+      joins(:user)
+      .order('group_members.role DESC, users.last_name, users.first_name')
+    end  
+    
     def with_name_or_phone_number(query)
       joins(:user)
       .where("lower(CONCAT_WS(' ', users.first_name, users.last_name)) LIKE ? OR 

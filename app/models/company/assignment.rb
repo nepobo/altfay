@@ -6,7 +6,7 @@ class Company::Assignment < ApplicationRecord
   belongs_to :tutor, class_name: 'User', 
                      foreign_key: :user_id
   
-  belongs_to :company_group, class_name: 'Company::Group',
+  belongs_to :company_group, class_name: 'Company::CompanyGroup',
                              foreign_key: :company_group_id
                              
   has_one :tutor_group, class_name: 'Group', 

@@ -335,7 +335,6 @@ Rails.application.routes.draw do
         resources :tutors do
           scope module: 'tutors' do 
             resources :subjects
-            resources :assignments
           end
         end  
         resources :pupils

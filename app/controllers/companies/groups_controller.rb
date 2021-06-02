@@ -57,17 +57,17 @@ class Companies::GroupsController < ApplicationController
          
   private
     
-    def find_groups
-      @company = Company.find_by_id params[:company_id]
-      authorize @company, :manage? 
-      @groups = @company.groups.ordered 
-    end  
+  def find_groups
+    @company = Company.find_by_id params[:company_id]
+    authorize @company, :manage? 
+    @groups = @company.groups.ordered 
+  end  
   
-    def find_group
-      @group = @company.groups.find params[:id]
-    end
+  def find_group
+    @group = @company.groups.find params[:id]
+  end
 
-    def group_params
-      params.require(:group).permit(:name, :description)
-    end
+  def group_params
+    params.require(:group).permit(:name, :description)
+  end
 end

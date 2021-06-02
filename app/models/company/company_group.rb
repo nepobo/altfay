@@ -1,9 +1,10 @@
-class Company::Group < ApplicationRecord
+class Company::CompanyGroup < ApplicationRecord
   self.table_name = 'company_groups'
   
   belongs_to :company
   
-  has_many :members, class_name: 'Company::Group::Member', 
+  has_many :members, class_name: 'Company::CompanyGroup::Member',
+                     foreign_key: :group_id,
                      dependent: :destroy
                      
   has_many :users, through: :members

@@ -26,6 +26,6 @@ class Tutor::Groups::CoursesController < ApplicationController
   private
   
   def find_group
-    @group = current_user.groups.find params[:group_id]
+    @group = current_user.all_groups.find params[:group_id]
   end
 end

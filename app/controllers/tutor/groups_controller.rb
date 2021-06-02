@@ -5,18 +5,19 @@ class Tutor::GroupsController < ApplicationController
   respond_to :html, :json, :xlsx
     
   def index
+    @groups = @all_groups
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end
   
   def my_groups
-    @groups = @groups.own
+    @groups = @current_user.groups
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end
   
   def company_groups
-    @groups = @groups.assigned_by_company
+    @groups = @current_user.assigned_groups
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end    
@@ -73,13 +74,12 @@ class Tutor::GroupsController < ApplicationController
   private
     
   def find_groups
-    @groups = current_user.groups.ordered
-    @all_groups = @groups
+    @all_groups = current_user.all_groups.ordered
     @search = params[:search]
   end  
   
   def find_group
-    @group = current_user.groups.find params[:id]
+    @group = current_user.all_groups.find params[:id]
   end
   
   def paginate_groups(groups)

@@ -24,9 +24,9 @@ class Meeting < ApplicationRecord
                             foreign_key: :chat_conversation_id,
                             required: false
                             
-  belongs_to :company_group, class_name: 'Company::Group', 
-                             foreign_key: :company_group_id,
-                             required: false
+  #belongs_to :company_group, class_name: 'Company::Group', 
+  #                           foreign_key: :company_group_id,
+  #                           required: false
 
   has_many :meeting_participants, 
            class_name: 'Meeting::Participant', 

@@ -5,8 +5,8 @@ class Group < ApplicationRecord
                      
   belongs_to :company, required: false                   
                                           
-  belongs_to :company_group, class_name: 'Company::Group', 
-                             required: false
+  #belongs_to :company_group, class_name: 'Company::Group', 
+  #                           required: false
                                
   has_many :members, class_name: 'Group::Member',
                      dependent: :destroy
@@ -40,28 +40,23 @@ class Group < ApplicationRecord
                              
   has_many :homeworks, through: :homework_groups
   
-  has_many :assignments, class_name: 'Group::Assignment',
-                         foreign_key: :group_id,
-                         dependent: :destroy
-
   validates :name, presence: true
     
   scope :ordered, -> { order(:name) }
   scope :with_name, -> (name) { where("name ILIKE ?", "%#{name}%") }
-  scope :exclude_group, -> (group) { where.not(id: group&.id) }
-  scope :assigned_by_company, -> { where.not(company_group_id: nil) }
-  scope :own, -> { where(company_group_id: nil) }                                  
+  scope :exclude_group, -> (group) { where.not(id: group&.id) }                             
   
   def applicants
     return [] unless owner.tutor?
     owner.contacts.where.not(id: members.pluck(:user_id)).ordered
   end
     
-  def add_members(user_ids)
+  def add_members(user_ids, role = Group::Member.roles[:member])
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |u_id|
       next if u_id == self.user_id
-      members.create(user_id: u_id) unless existing_user_ids.include?(u_id)
+      members.create(user_id: u_id, 
+                     role: role) unless existing_user_ids.include?(u_id)
       # add to conversation
       conversations.each do |conversation|
         user = User.find(u_id)

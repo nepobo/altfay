@@ -5,7 +5,9 @@ class Tutor::Groups::MembersController < ApplicationController
   respond_to :html, :json
        
   def index
-    @members = @group.members.includes(user: [:company, :page])
+    @members = @group.members
+                     .includes(user: [:company, :page])
+                     .ordered
     @members = @members.with_name_or_phone_number(params[:search]) if params[:search].present?
     @members = @members.ordered
   end
@@ -16,8 +18,8 @@ class Tutor::Groups::MembersController < ApplicationController
   
   def get_applicants
     @applicants = current_user.contacts
-                              .includes(:company_group_memberships, 
-                                        :company_groups,
+                              .includes(:group_memberships, 
+                                        :groups,
                                         :company)
                               .ordered
     @group_users = @group.users.includes(:company)                                
@@ -73,7 +75,7 @@ class Tutor::Groups::MembersController < ApplicationController
   private
     
   def find_group
-    @group = current_user.groups.find params[:group_id]
+    @group = current_user.all_groups.find params[:group_id]
   end
     
   def find_member

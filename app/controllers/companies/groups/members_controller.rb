@@ -8,16 +8,16 @@ class Companies::Groups::MembersController < ApplicationController
   def index
     @members = @group.members
                      .includes(:group, user: [:company, 
-                                              :company_group_memberships, 
-                                              :company_groups])
+                                              :group_memberships, 
+                                              :groups])
     @members = @members.search_by_user_full_name(params[:search]) if params[:search].present?
     @members = @members.ordered
   end
   
   def get_applicants
     @applicants = @company.users
-                          .includes(:company_group_memberships, 
-                                    :company_groups,
+                          .includes(:group_memberships, 
+                                    :groups,
                                     :company)
                           .ordered
     @group_users = @group.users.includes(:company)                                
@@ -55,6 +55,6 @@ class Companies::Groups::MembersController < ApplicationController
   end  
 
   def member_params
-    params.require(:member).permit(:company_group_id, :user_id)
+    params.require(:member).permit(:group_id, :user_id)
   end
 end

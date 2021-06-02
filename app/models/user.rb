@@ -59,28 +59,33 @@ class User < ApplicationRecord
            dependent: :destroy
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :destroy
+  
+  #created groups
   has_many :groups, dependent: :destroy
+  
+  #member of tutor or company groups
   has_many :group_memberships, 
-           class_name: 'Group::Member', 
+           class_name: 'Group::Member',
            foreign_key: :user_id,
            dependent: :destroy
-  has_many :tutor_groups, through: :group_memberships, source: :group
+  has_many :tutor_company_groups, through: :group_memberships, source: :group
   
-  has_many :company_group_memberships, 
-           class_name: 'Company::Group::Member', 
-           foreign_key: :user_id,
-           dependent: :destroy
+  #has_many :company_group_memberships, 
+  #         class_name: 'Company::CompanyGroup::Member', 
+  #         foreign_key: :user_id,
+  #         dependent: :destroy
            
-  has_many :company_groups, through: :company_group_memberships, 
-                            source: :group
+  #has_many :company_groups, through: :company_group_memberships, 
+  #                          source: :group
   
-  has_many :company_assignments, 
-           class_name: 'Company::Assignment',
-           foreign_key: :user_id,
-           dependent: :destroy
-
+  #has_many :company_assignments, 
+  #         class_name: 'Company::Assignment',
+  #         foreign_key: :user_id,
+  #         dependent: :destroy
+  
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
+  
   has_many :homeworks, dependent: :destroy 
   has_many :homework_submissions, 
            class_name: 'Homework::Submission', 
@@ -208,16 +213,30 @@ class User < ApplicationRecord
       joins(:tutor_groups).where("user_groups.id IN (?)", group_ids)
     end  
   end
+  
+  def all_groups
+    g_ids = group_ids + assigned_groups.pluck(:id)
+    Group.where(id: g_ids).ordered
+  end  
+  
+  def tutor_groups
+    tutor_company_groups.where(company_id: nil)
+  end
+  
+  def company_groups
+    tutor_company_groups.where.not(company_id: nil)
+  end
+  
+  def assigned_groups
+    roles = [Group::Member.roles[:teacher],
+             Group::Member.roles[:admin]]
+    Group.where(id: group_memberships.where(role: roles).pluck(:group_id))
+  end  
     
   def to_param
     uid
   end
-  
-  def group_members
-    User.joins(:group_memberships)
-        .where(user_group_members: {group_id: groups.pluck(:id)})
-  end
-
+    
   def attended_meetings
     meeting_attendees.joins(:meeting)
                      .where
@@ -266,16 +285,24 @@ class User < ApplicationRecord
   end
   
   def contacts
-    contact_ids = pupils.pluck(:id)
-    contact_ids = contact_ids + colleagues.pluck(:id) unless school_pupil?
+    contact_ids = pupil_ids + tutor_ids
+    contact_ids = contact_ids + 
+                  colleagues.pluck(:id) +
+                  company_pupils.pluck(:id) unless pupil?
     User.where(id: contact_ids.flatten.uniq).ordered
   end
   
   def colleagues
     return User.none if company.blank?
     company.users.with_role(:tutor).exclude_user(self)
+  end
+  
+  def company_pupils
+    User.joins(:group_memberships)
+        .where(group_members: {group_id: assigned_groups.pluck(:id)})
+        .exclude_user(self)
   end  
-    
+  
   # this is global admin role  
   def admin? 
     has_role? :admin
