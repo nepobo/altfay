@@ -8,16 +8,16 @@ Rollbar.configure do |config|
   if Rails.env.test? || Rails.env.development?
     config.enabled = false
   end
-
+  
   # By default, Rollbar will try to call the `current_user` controller method
   # to fetch the logged-in user object, and then call that object's `id`
   # method to fetch this property. To customize:
-  #config.person_method = "current_user"
-  #config.person_id_method = "id"
+  config.person_method = "current_user"
+  config.person_id_method = "id"
 
   # Additionally, you may specify the following:
-  #config.person_username_method = "full_name"
-  #config.person_email_method = "email"
+  config.person_username_method = "full_name"
+  config.person_email_method = "email"
 
   # If you want to attach custom data to all exception and message reports,
   # provide a lambda like the following. It should return a hash.
@@ -33,6 +33,10 @@ Rollbar.configure do |config|
   #
   # You can also specify a callable, which will be called with the exception instance.
   # config.exception_level_filters.merge!('MyCriticalException' => lambda { |e| 'critical' })
+  
+  config.exception_level_filters.merge!(
+    'ActionController::RoutingError' => 'ignore',
+  )
 
   # Enable asynchronous reporting (uses girl_friday or Threading if girl_friday
   # is not installed)
@@ -43,7 +47,7 @@ Rollbar.configure do |config|
   # }
 
   # Enable asynchronous reporting (using sucker_punch)
-  # config.use_sucker_punch
+  #config.use_sucker_punch
 
   # Enable delayed reporting (using Sidekiq)
   # config.use_sidekiq
