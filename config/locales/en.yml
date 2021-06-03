@@ -351,6 +351,26 @@ en:
       has_already_been_taken: has has already been taken
     email:
       has_already_been_taken: has has already been taken
+  video:
+    browser_warning_text: Attention! Your browser doesn't support video on this page.
+    video_transcoding_failed: Unable to transcode video.
+    video_transcoding_in_progress: Please, wait. We are processing the video. It may take about 10 minutes.
+    from_begining: From begining
+    time_stamps:
+      time_stamps: Time stamps
+      title: Title
+      time_from: Starts at
+      time_to: Ends at
+      new_time_stamp_title: New time stamp
+      edit_time_stamp_title: Edit time stamp
+      no_time_stamps: Unable to find time stamps
+      create_success: Time stamp has been successfully created
+      create_error: Unable to create time stamp
+      update_success: Time stamp has been successfully updated
+      update_error: Unable to update time stamp
+      destroy_success: Time stamp has been successfully deleted
+      destroy_error: Unable to delete time stamp
+      destroy_confirm_text: Are you sure?    
   file:
     zero: no files
     one: "%{count} files"

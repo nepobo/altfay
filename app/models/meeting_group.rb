@@ -1,6 +1,4 @@
-class Meeting::Group < ApplicationRecord
-  self.table_name = 'meeting_groups'
-  
+class MeetingGroup < ApplicationRecord
   belongs_to :meeting
    
   belongs_to :group, foreign_key: :user_group_id

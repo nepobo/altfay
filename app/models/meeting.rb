@@ -36,9 +36,7 @@ class Meeting < ApplicationRecord
            through: :meeting_participants, 
            source: :user
            
-  has_many :meeting_groups, 
-           class_name: 'Meeting::Group', 
-           dependent: :destroy
+  has_many :meeting_groups, dependent: :destroy
            
   has_many :groups, through: :meeting_groups
   
