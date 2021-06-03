@@ -1,9 +1,9 @@
 class Group::Member < ApplicationRecord
-  MEMBER = 0
+  PUPIL = 0
   TEACHER = 1
   ADMIN = 2
   
-  enum role: { member: MEMBER, 
+  enum role: { pupil: PUPIL, 
                teacher: TEACHER,
                admin: ADMIN }
 
@@ -34,7 +34,7 @@ class Group::Member < ApplicationRecord
               "%#{query.try(:downcase)}%")      
     end  
   end
-  
+    
   private 
   
   def generate_course_licenses

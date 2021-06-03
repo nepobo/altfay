@@ -11,7 +11,19 @@ class Group < ApplicationRecord
   has_many :members, class_name: 'Group::Member',
                      dependent: :destroy
                      
+  has_many :pupil_members, -> { where(role: Group::Member.roles[:pupil]) },
+                           class_name: 'Group::Member'
+
+  has_many :teacher_members, -> { where(role: Group::Member.roles[:teacher]) },
+                            class_name: 'Group::Member'                           
+                     
+  has_many :admin_members, -> { where(role: Group::Member.roles[:admin]) },
+                           class_name: 'Group::Member'
+  
   has_many :users, through: :members
+  has_many :pupils, through: :pupil_members, source: :user
+  has_many :teachers, through: :teacher_members, source: :user
+  has_many :admins, through: :admin_members, source: :user
   
   has_many :contents, class_name: 'Group::Content', 
                       dependent: :destroy
@@ -36,9 +48,13 @@ class Group < ApplicationRecord
                            class_name: 'Chat::Conversation'
                            
   has_many :homework_groups, class_name: 'HomeworkGroup',
-                             dependent: :destroy
+                             dependent: :destroy                    
                              
   has_many :homeworks, through: :homework_groups
+  
+  has_many :meeting_groups, class_name: 'MeetingGroup',
+                            foreign_key: :user_group_id,
+                            dependent: :destroy       
   
   validates :name, presence: true
     
@@ -51,7 +67,7 @@ class Group < ApplicationRecord
     owner.contacts.where.not(id: members.pluck(:user_id)).ordered
   end
     
-  def add_members(user_ids, role = Group::Member.roles[:member])
+  def add_members(user_ids, role = Group::Member.roles[:pupil])
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |u_id|
       next if u_id == self.user_id

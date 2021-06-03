@@ -164,7 +164,7 @@ class GroupFilesTree extends React.Component {
             { this.state.isLoading && 
               <Loader />
             }
-            { !this.state.isLoading && 
+            { !this.state.isLoading && nodes.length > 0 &&
               <CheckboxTree
                   checked={checked}
                   expanded={expanded}
@@ -175,6 +175,14 @@ class GroupFilesTree extends React.Component {
                   onExpand={this.onExpand}
                   onlyLeafCheckboxes={this.props.target === "homework" || this.props.target === "lection"}
               />
+            }
+            { !this.state.isLoading && nodes.length == 0 &&
+              <div className="text-center">
+                { window.t('file.no_files_upladed') }
+                <div className="mg-t-10">
+                  <a href={ Routes.tutor_files_path() } >{ window.t('file.upload_files') }</a>
+                </div>
+              </div>
             }  
           </Modal.Body>
           <Modal.Footer>

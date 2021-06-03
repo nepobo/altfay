@@ -61,6 +61,8 @@ en:
     file:
       storage_limit_is_exceeded: You don't have free space in your files storage
       add_files: Add files
+      no_files_upladed: You don't have any files to select
+      upload_files: Upload files
     submission:
       new: Add submission
       add_files: Add files

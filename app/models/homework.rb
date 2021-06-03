@@ -31,7 +31,7 @@ class Homework < ApplicationRecord
   def self.assigned_to(pupil)
     return none unless pupil
     joins(:homework_groups)
-    .where(homework_groups: { group_id: pupil.tutor_groups.ids })
+    .where(homework_groups: { group_id: pupil.tutor_and_company_groups.ids })
   end  
       
   def add_files(file_ids)

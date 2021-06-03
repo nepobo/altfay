@@ -46,6 +46,7 @@ class Homework::Submission::AddAttachment
     
     folder = file_owner.folders
                        .new({name: user.full_name,
+                             homeworks_folder: true,
                              parent_id: find_or_create_homework_folder.id,
                              belongable_id: submission.id,
                              belongable_type: submission.class.name})
@@ -60,6 +61,7 @@ class Homework::Submission::AddAttachment
     
     folder = file_owner.folders
                        .new({name: homework.title,
+                             homeworks_folder: true,  
                              parent_id: find_or_create_root_folder.id,
                              belongable_id: homework.id,
                              belongable_type: homework.class.name})

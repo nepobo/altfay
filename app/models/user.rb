@@ -68,7 +68,7 @@ class User < ApplicationRecord
            class_name: 'Group::Member',
            foreign_key: :user_id,
            dependent: :destroy
-  has_many :tutor_company_groups, through: :group_memberships, source: :group
+  has_many :tutor_and_company_groups, through: :group_memberships, source: :group
   
   #has_many :company_group_memberships, 
   #         class_name: 'Company::CompanyGroup::Member', 
@@ -220,11 +220,11 @@ class User < ApplicationRecord
   end  
   
   def tutor_groups
-    tutor_company_groups.where(company_id: nil)
+    tutor_and_company_groups.where(company_id: nil)
   end
   
   def company_groups
-    tutor_company_groups.where.not(company_id: nil)
+    tutor_and_company_groups.where.not(company_id: nil)
   end
   
   def assigned_groups
@@ -250,7 +250,8 @@ class User < ApplicationRecord
                             .pluck(:id)
     tutor_ids = tutors.pluck(:id)
     
-    Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+    Meeting
+     .left_outer_joins(:meeting_participants, :meeting_groups)
      .owned_by(tutor_ids)
      .where('meeting_participants.user_id = ? AND access_mode IN (?)', 
              self.id, [ Meeting.access_modes[:for_pupils],
@@ -261,6 +262,10 @@ class User < ApplicationRecord
                 .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
                        tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
                       )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
+                       company_groups.pluck(:id), Meeting.access_modes[:for_groups])
+                      )                  
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))

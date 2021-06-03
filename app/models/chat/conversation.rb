@@ -1,5 +1,3 @@
-
-
 module Chat
   class Conversation < ApplicationRecord
     enum convo_mode: [:group, :direct], _prefix: :mode
@@ -59,7 +57,7 @@ module Chat
     
     def candidate_groups
       return Group.none unless admin.present?
-      admin.groups
+      admin.all_groups
            .where
            .not(id: conversation_groups.pluck(:user_group_id))
            .ordered

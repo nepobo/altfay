@@ -1,5 +1,3 @@
-
-
 module Chat
   class ConversationParticipant < ApplicationRecord
     include Discard::Model

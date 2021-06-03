@@ -90,7 +90,7 @@ class Tutor::Homeworks::SubmissionsController < ApplicationController
   end  
   
   def export
-    @users = @group.users
+    @users = @group.pupils
                    .includes(:homework_submissions)
                    .ordered
     respond_to do |format|
@@ -105,24 +105,25 @@ class Tutor::Homeworks::SubmissionsController < ApplicationController
          
   private
     
-    def find_group
-      @group = current_user.groups.find params[:homework_group_id]
-    end  
+  def find_group
+    @group = current_user.all_groups
+                         .find params[:homework_group_id]
+  end  
   
-    def find_homework
-      @homework = current_user.homeworks
-                              .for_group(@group)
-                              .find params[:homework_id]
-    end  
+  def find_homework
+    @homework = current_user.homeworks
+                            .for_group(@group)
+                            .find params[:homework_id]
+  end  
     
-    def find_submissions
-      @submissions = @homework.submissions 
-      @users = @homework.users_with_submission_status(@group, params[:status])
-                        .sort_by { |u| u.full_name }
-      @status = session[:submission_status] || ""
-    end  
+  def find_submissions
+    @submissions = @homework.submissions 
+    @users = @homework.users_with_submission_status(@group, params[:status])
+                      .sort_by { |u| u.full_name }
+    @status = session[:submission_status] || ""
+  end  
   
-    def find_submission
-      @submission = @submissions.find params[:id]
-    end  
+  def find_submission
+    @submission = @submissions.find params[:id]
+  end  
 end

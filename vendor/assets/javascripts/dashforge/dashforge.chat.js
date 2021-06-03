@@ -10,6 +10,7 @@ $(document).on('turbo:load', function() {
 
   // chat sidebar right scrollbar
   if ( $('.chat-sidebar-right').length > 0 ) {
+    alert('hello');
     new PerfectScrollbar('.chat-sidebar-right', {
       suppressScrollX: true
     });

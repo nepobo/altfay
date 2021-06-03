@@ -1,5 +1,3 @@
-
-
 module Chat
   class Base
     delegate :conversations, to: :user

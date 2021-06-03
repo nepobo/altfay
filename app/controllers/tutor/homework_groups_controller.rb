@@ -11,7 +11,7 @@ class Tutor::HomeworkGroupsController < ApplicationController
   private 
   
   def find_groups
-    @groups = current_user.groups.ordered
+    @groups = current_user.all_groups.ordered
   end  
 
 end  

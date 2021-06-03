@@ -37,7 +37,7 @@
                 <%= f.label :access_mode, t("meeting.access_mode.public"), class: "custom-control-label", for: "meetingAccessModePublic" %>
               </div>
             <% end %>  
-            <% if current_user.groups.any? %>
+            <% if current_user.all_groups.any? %>
               <div class="custom-control custom-switch">
                 <%= f.radio_button :access_mode, :for_groups, class: "custom-control-input", id: "meetingAccessModeGroups" %>
                 <%= f.label :access_mode, t("meeting.access_mode.for_groups"), class: "custom-control-label", for: "meetingAccessModeGroups" %>
@@ -70,7 +70,7 @@
         <div class="col-md-12">
           <br/>
           <%= f.label t("meeting.groups"), class: "form-label" %>
-          <%= select_tag("meeting[group_ids][]", options_for_select(current_user.groups.ordered.collect { |group| [group.name, group.id] }, @meeting.groups.map(&:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3"}) %>
+          <%= select_tag("meeting[group_ids][]", options_for_select(current_user.all_groups.ordered.collect { |group| [group.name, group.id] }, @meeting.groups.map(&:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3"}) %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:group_ids).first %></div>
         </div>  
       </div>
