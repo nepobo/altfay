@@ -54,13 +54,13 @@
     
       <li class="nav-item with-sub <%= ['tutor/contacts', 'tutor/groups'].include?(params[:controller]) ? 'active' : '' %>">
         <%= active_link_to tutor_contacts_path, class: 'nav-link' do %>
-          <i data-feather="users"></i> <%= t('nav.pupils') %>
+          <i data-feather="users"></i> <%= t('nav.users') %>
         <% end %>
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
               <%= active_link_to tutor_contacts_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
-                <i data-feather="user"></i> <%= t('nav.pupils_list') %>
+                <i data-feather="user"></i> <%= t('nav.users') %>
               <% end %>
               <% if policy(Group).index? %>
                 <%= active_link_to tutor_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>

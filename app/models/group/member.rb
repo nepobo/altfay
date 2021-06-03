@@ -12,6 +12,10 @@ class Group::Member < ApplicationRecord
   
   after_create :generate_course_licenses
   before_destroy :delete_course_licenses
+  
+  scope :pupils, -> { where(role: roles[:pupil]) }
+  scope :teachers, -> { where(role: roles[:teacher]) }
+  scope :admins, -> { where(role: roles[:admin]) }
    
   class << self
     def ordered

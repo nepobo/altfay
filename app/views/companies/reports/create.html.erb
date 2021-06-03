@@ -14,7 +14,7 @@
 <% end %>
 
 <% content_for :page_actions do %>
-  <%= link_to export_company_reports_path(@company, date_from: @date_from, date_to: @date_to, tutor_id: @tutor&.id, format: :xlsx), method: :post, class: "btn btn-white btn-xs mt-2" do %>
+  <%= link_to export_company_reports_path(@company, date_from: @date_from, date_to: @date_to, tutor_id: @tutor&.id, format: :xlsx), method: :post, data: {turbo: false}, class: "btn btn-white btn-xs mt-2" do %>
     <i data-feather="download"></i> <%= t("export_to_excel") %>
   <% end %>  
 <% end %>

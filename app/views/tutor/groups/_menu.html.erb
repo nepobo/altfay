@@ -9,7 +9,7 @@
       <li class="nav-item">
         <%= active_link_to tutor_group_members_path(group), class: "nav-link" do %>
           <%= t(".members") %>
-          <span class="badge badge-light"><%= group.members.size %></span>
+          <span class="badge badge-light"><%= group.members.pupils.size %></span>
         <% end %>
       </li>
       <li class="nav-item">

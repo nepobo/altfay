@@ -17,6 +17,11 @@ class GroupPolicy < ApplicationPolicy
   
   def destroy?
     user.tutor?
+  end
+  
+  def invite?
+    return false if record.company_group? && !user.company_admin?
+    user.tutor?
   end      
   
   class Scope < Scope

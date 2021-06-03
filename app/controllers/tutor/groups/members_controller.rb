@@ -6,6 +6,7 @@ class Tutor::Groups::MembersController < ApplicationController
        
   def index
     @members = @group.members
+                     .pupils
                      .includes(user: [:company, :page])
                      .ordered
     @members = @members.with_name_or_phone_number(params[:search]) if params[:search].present?
@@ -61,7 +62,7 @@ class Tutor::Groups::MembersController < ApplicationController
   end 
   
   def export
-    @members = @group.members.ordered
+    @members = @group.members.pupils.ordered
     respond_to do |format|
       format.xlsx {
         response.headers[

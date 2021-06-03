@@ -31,7 +31,10 @@ en:
           groups: Groups
           members: Members
           write_message: Write message
-          delete_from_group: Delete from group  
+          delete_from_group: Delete from group
+        list:
+          no_members: There no members in this group yet
+          no_members_found_with_name: Unable to find members with name `%{name}`   
       files:
         index:
           groups: Groups

@@ -26,7 +26,7 @@
           <%= link_to get_applicants_tutor_group_members_path(@group), class: "dropdown-item", data: { modal: true } do %>
             <%= t("group_member.add_from_contacts") %>
           <% end %>
-          <% if policy(Group::Member).invite? %>
+          <% if policy(@group).invite? %>
             <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
               <%= t("group_member.import_from_file") %>
             <% end %>

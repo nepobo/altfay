@@ -31,7 +31,10 @@ ru:
           groups: Группы
           members: Участники
           write_message: Написать сообщение
-          delete_from_group: Удалить из группы   
+          delete_from_group: Удалить из группы
+        list:
+          no_members: В этой группе еще нет участников
+          no_members_found_with_name: Участники с именем `%{name}` не найдены    
       files:
         index:
           groups: Группы

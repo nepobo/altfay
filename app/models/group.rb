@@ -114,6 +114,6 @@ class Group < ApplicationRecord
   end
       
   def company_group?
-    self.company_group_id.present?
+    company.present?
   end   
 end  
