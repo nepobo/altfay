@@ -1,0 +1,19 @@
+en:
+  companies:
+    users:
+      index:
+        no_users: There are no users yet
+        users: Users
+        add_user: Add user
+        add_pupil: Add pupil
+        add_tutor: Add tutor
+      list:
+        write_message: Write message
+        no_users_with_name: Unable to find users with name `%{name}`
+      show:
+        write_message: Write message
+        users: Users
+      company_users_roles_menu:
+        all_users: All users
+        teachers: Teachers
+        pupils: Pupils

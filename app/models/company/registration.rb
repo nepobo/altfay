@@ -1,10 +1,10 @@
-class SchoolRegistration
+class Company::Registration
   include ActiveModel::Model
   include ActiveModel::Validations::Callbacks
   
   attr_accessor(
     :first_name, :last_name, :time_zone, :language, :company_id, :accepted_terms, 
-    :password, :password_confirmation, :company_group_id, :company_subject_ids, 
+    :password, :password_confirmation, :company_subject_ids, 
     :email, :phone, :company_role, :username, :name, :group_ids
   )
   
@@ -38,8 +38,7 @@ class SchoolRegistration
       add_user_to_company
       assign_user_role
       add_company_subjects
-      create_assignments
-      add_user_to_company_group
+      add_user_to_groups
     end
     true
   rescue ActiveRecord::StatementInvalid => e
@@ -111,10 +110,15 @@ class SchoolRegistration
     @user.company_subjects << subjects if subjects.any?
   end  
   
-  def add_user_to_company_group
-    group = @company.groups.find_by_id self.company_group_id
-    return unless group
-    group.add_member(@user)
+  def add_user_to_groups
+    groups = @company.groups.where(id: self.group_ids)
+    return if groups.blank?
+    groups.each do |group|
+      role = @user.tutor? ? 
+             Group::Member.roles[:teacher] : 
+             Group::Member.roles[:pupil]
+      group.add_members([@user.id], role)
+    end  
   end 
   
   def generate_username
@@ -127,15 +131,4 @@ class SchoolRegistration
       ['pupil', @company.id, (total_pupils +1)].join
     end    
   end
-  
-  def create_assignments
-    return if @user.pupil?
-    groups = @company.groups.where(id: self.group_ids)
-    groups.each do |group|
-      next if @user.company_assignments
-                    .exists?(company_group_id: group.id)
-      @user.company_assignments
-           .create({company_id: @company.id, company_group_id: group.id})                 
-    end
-  end  
 end  

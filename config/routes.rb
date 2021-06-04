@@ -45,10 +45,6 @@ Rails.application.routes.draw do
     get '/dashboard/login', to: 'sessions#new'
     get '/schools/login', to: 'school_sessions#new', 
                               as: :school_login
-    get '/schools/:school_id/signup', to: 'school_registrations#new', 
-                                      as: :school_signup
-    post '/schools/:school_id/signup', to: 'school_registrations#create', 
-                                       as: :create_school_user
   
     # Password reset resources.
     resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
@@ -332,6 +328,10 @@ Rails.application.routes.draw do
         resources :reports, only: [:index, :create] do
           post :export, on: :collection
         end
+        resources :users do 
+          get :tutors, on: :collection
+          get :pupils, on: :collection
+        end  
         resources :tutors do
           scope module: 'tutors' do 
             resources :subjects

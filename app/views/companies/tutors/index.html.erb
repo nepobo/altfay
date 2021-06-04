@@ -5,7 +5,8 @@
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-      <li class="breadcrumb-item"><%= link_to @company.name, company_tutors_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to @company.name, company_users_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to t('.users'), company_users_path(@company) %></li>
       <li class="breadcrumb-item active" aria-current="page"><%= t('.tutors') %></li>
     </ol>
   </nav>
@@ -17,10 +18,14 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_company_tutor_path(@company), class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+    <%= link_to new_company_tutor_path(@company), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
       <i data-feather="plus"></i> <%= t('.add_tutor') %>
     <% end %>
   </div>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <%= render 'companies/users/company_users_roles_menu', company: @company %>
 <% end %>
 
 <% if @tutors.any? %>

@@ -6,4 +6,11 @@ ru:
         employees: Сотрудники
         meetings: Конференции
         report: Отчет
+      school_admin:
+        users: Пользователи
+        groups: Группы
+        subjects: Предметы
+        lessons: Уроки
+        meetings: Конференции
+        report: Отчет по занятиям
         

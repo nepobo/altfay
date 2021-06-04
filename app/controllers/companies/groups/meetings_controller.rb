@@ -53,21 +53,12 @@ class Companies::Groups::MeetingsController < ApplicationController
   def recurring_rule(date)
     "{\"interval\":1,\"until\":null,\"count\":null,\"validations\":{\"day\":[#{date.wday}]},\"rule_type\":\"IceCube::WeeklyRule\",\"week_start\":1}"
   end  
-    
-  #def find_meetings
-  #  return unless current_user
-  #  base_scope = Meeting.where(company_group_id: @group.id)
-  #  start = params.fetch(:start_date, Time.zone.now).to_date
-  #  @meetings = base_scope.flat_map{ |m| m.calendar_events(start, start + 2.weeks) }
-    #@meetings = @meetings.select { |e| e.start_time && e.start_time >= Time.zone.now }
-    #                                   .sort_by { |e| e.start_time }               
-  #end
-  
+      
   def find_meetings
     authorize @company, :manage? 
     
     base_scope = current_user.company_meetings
-                             .for_groups(@group.user_group_ids)
+                             .for_groups([@group.id])
     start = params.fetch(:start_date, Time.zone.now).to_date
     @meetings = base_scope.flat_map{ |m| m.calendar_events(start, start + 2.weeks) }  
   end   

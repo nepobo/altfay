@@ -1,19 +1,11 @@
-<%= active_link_to company_tutors_path(current_user.company), 
-    class: "nav-sub-link",
-    wrap_tag: :li, 
-    wrap_class: 'nav-sub-item', 
-    active: [['companies/tutors', 'companies/tutors/subjects'], 
-             ['index', 'show']] do 
-%>
-  <i data-feather="user"></i> <%= t("school.tutors") %>
-<% end %>
-
-<%= active_link_to company_pupils_path(current_user.company), 
+<%= active_link_to company_users_path(current_user.company), 
   class: "nav-sub-link", 
   wrap_tag: :li, 
-  wrap_class: 'nav-sub-item' do
+  wrap_class: 'nav-sub-item',
+  active: [['companies/tutors', 'companies/tutors/subjects', 'companies/users'], 
+           ['index', 'show']] do 
 %>
-  <i data-feather="user"></i> <%= t("school.pupils") %>
+  <i data-feather="user"></i> <%= t(".users") %>
 <% end %>
 
 <%= active_link_to company_groups_path(current_user.company), 
@@ -21,7 +13,7 @@
   wrap_tag: :li,
   wrap_class: 'nav-sub-item' do 
 %>
-  <i data-feather="users"></i> <%= t("group.groups") %>
+  <i data-feather="users"></i> <%= t(".groups") %>
 <% end %>
 
 <%= active_link_to company_subjects_path(current_user.company), 
@@ -29,7 +21,7 @@
   wrap_tag: :li,
   wrap_class: 'nav-sub-item' do 
 %>
-  <i data-feather="list"></i> <%= t("subject.subjects") %>
+  <i data-feather="list"></i> <%= t(".subjects") %>
 <% end %>
 
 <%= active_link_to company_meetings_path(current_user.company), 
@@ -37,7 +29,7 @@
   wrap_tag: :li,
   wrap_class: 'nav-sub-item' do 
 %>
-  <i data-feather="calendar"></i> <%= current_user.company.school? ? t("school.lessons") : t("school.meetings") %>
+  <i data-feather="calendar"></i> <%= current_user.company.school? ? t(".lessons") : t(".meetings") %>
 <% end %>
 
 <%= active_link_to company_reports_path(current_user.company), 
@@ -45,5 +37,5 @@
   wrap_tag: :li,
   wrap_class: 'nav-sub-item' do 
 %>
-  <i data-feather="bar-chart-2"></i> <%= t("school.report") %>
+  <i data-feather="bar-chart-2"></i> <%= t(".report") %>
 <% end %>

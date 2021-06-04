@@ -4,7 +4,12 @@ ru:
       index:
         pupils: Ученики
         no_pupils: Ученики еще не добавлены
-        add_pupil: Добавить ученика 
+        add_pupil: Добавить ученика
+        users: Пользователи
+      new:
+        new_pupil: Новый ученик
+        pupils: Ученики
+        users: Пользователи  
       list:
         write_message: Написать сообщение
         no_users_with_name: Люди с именем `%{name}` не найдены
@@ -12,4 +17,5 @@ ru:
         pupils: Ученики
         write_message: Написать сообщение
         add_subject: Добавить предмет
-        appoint_to_group: Назначить в группу  
+        appoint_to_group: Назначить в группу
+        users: Пользователи 

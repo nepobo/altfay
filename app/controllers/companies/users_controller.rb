@@ -1,0 +1,54 @@
+class Companies::UsersController < ApplicationController
+  before_action :find_company
+    
+  def index
+    base_scope = @company.users.includes(:company, :page).ordered
+    @total_users = base_scope.size
+    @search = params[:search]
+    @users= if @search.present?
+      base_scope.search_by_full_name(@search).ordered
+    else
+      base_scope.ordered.page(params[:page] || 1).per(24)
+    end                                       
+  end
+  
+  def new
+    @registration = Company::Registration.new
+    @role = 'tutor'
+    @groups = @company.groups.ordered
+  end
+  
+  def show
+    @user = @company.tutors.find_by_uid params[:id]
+  end
+  
+  def create
+    policy(User).create?
+    @registration = Company::Registration.new(registration_params)
+    @role = 'tutor'
+    @groups = @company.groups.ordered
+	  if @registration.register
+      flash[:success] = I18n.t("user.create_success")
+      redirect_to company_tutors_path(@company)
+    else
+      flash.now[:alert] = I18n.t("user.create_error")
+      render :new
+    end 
+  end
+    
+  private 
+  
+  def find_company
+    @company = Company.find_by_id params[:company_id] 
+    authorize @company, :manage?
+  end
+  
+  def registration_params
+    params.require(:registration)
+          .permit(:first_name, :last_name, :password, :password_confirmation,
+                  :time_zone, :username, :language, :company_id, :group_id,
+                  :email, :phone, :company_role, :accepted_terms, group_ids: [], 
+                  company_subject_ids: [])
+  end
+
+end  

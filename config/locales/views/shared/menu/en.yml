@@ -6,4 +6,11 @@ en:
         employees: Employees
         meetings: Meetings
         report: Report
+      school_admin:
+        users: Users
+        groups: Groups
+        subjects: Subjects
+        lessons: Lessons
+        meetings: Meetings
+        report: Report
         

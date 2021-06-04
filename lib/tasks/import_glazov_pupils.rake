@@ -20,7 +20,7 @@ namespace :pupils do
       password = (0...6).map { charset.to_a[rand(charset.size)] }.join
       puts "#{group.name} #{first_name} #{last_name} #{password}"
       next
-      registration = SchoolRegistration.new({
+      registration = Company::Registration.new({
           first_name: first_name,
           last_name: last_name,
           language: "ru",
