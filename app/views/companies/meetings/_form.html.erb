@@ -1,6 +1,6 @@
-<% url = @meeting.new_record? ? company_meetings_path(@company) : company_meeting_path(@company, @meeting) %>
+<% url = meeting.new_record? ? company_meetings_path(@company) : company_meeting_path(@company, meeting) %>
 
-<%= form_for @meeting, as: :meeting, url: url, remote: request.xhr?, method: @meeting.new_record? ? :post : :put, html: {class: "card", data: { modal: true }} do |f|  %>
+<%= form_for meeting, as: :meeting, url: url, remote: request.xhr?, method: meeting.new_record? ? :post : :put, html: {class: "card", data: { modal: true }} do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <%= f.hidden_field :creator_id, value: current_user.id %>
@@ -8,16 +8,16 @@
         <div class="col-md-12">
           <%= f.label :name, class: "form-label" %>
           <span class="form-required"></span>
-          <%= f.text_field :name, class: "form-control #{form_is_invalid?(@meeting, :name)}", required: false, placeholder: true %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:name).first %></div>
+          <%= f.text_field :name, class: "form-control #{form_is_invalid?(meeting, :name)}", required: false, placeholder: true %>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:name).first %></div>
         </div>
       </div>
       <div class="row">
         <div class="col-md-12">
           <br/>
           <%= f.label :user_id, class: "form-label" %>
-          <%= f.select :user_id, options_for_select(@employees.collect {|e| [ e.full_name, e.id ] }, @meeting.user_id), {include_blank: false}, {class: "form-control multiselect", "data-live-search": "true"} %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:user_id).first %></div>
+          <%= f.select :user_id, options_for_select(@employees.collect {|e| [ e.full_name, e.id ] }, meeting.user_id), {include_blank: false}, {class: "form-control multiselect", "data-live-search": "true"} %>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:user_id).first %></div>
         </div>  
       </div>
       <br/>
@@ -25,7 +25,7 @@
         <div class="col-md-12">
           <%= f.label :start_time, class: "form-label d-block" %>
           <%= f.datetime_select :start_time, { default: Time.current + 1.hour, minute_step: 10 }, { class: "form-control date-time-input" } %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:start_time).first %></div>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:start_time).first %></div>
           <p><%= t("time_zone") %>  <%= ActiveSupport::TimeZone[current_user.time_zone] %> (<%= link_to t("change"), edit_user_path(current_user) %>)</p>
         </div>
       </div>
@@ -39,7 +39,13 @@
                 <%= f.label :access_mode, t("meeting.access_mode.public"), class: "custom-control-label", for: "meetingAccessModePublic" %>
               </div>
             <% end %>
-            <% if @possible_participants.any? %>
+            <% if groups.any? %>
+              <div class="custom-control custom-switch">
+                <%= f.radio_button :access_mode, :for_groups, class: "custom-control-input", id: "meetingAccessModeGroups" %>
+                <%= f.label :access_mode, t("meeting.access_mode.for_groups"), class: "custom-control-label", for: "meetingAccessModeGroups" %>
+              </div>
+            <% end %> 
+            <% if possible_participants.any? %>
               <div class="custom-control custom-switch">
                 <%= f.radio_button :access_mode, :for_pupils, class: "custom-control-input", id: "meetingAccessModePupils" %>
                 <%= f.label :access_mode, t("meeting.access_mode.for_pupils"), class: "custom-control-label", for: "meetingAccessModePupils" %>
@@ -48,36 +54,36 @@
           </div>
         </div>
       </div>
-      <div class="row" style="display: <%= @meeting.access_for_pupils? ? 'block' : 'none' %>">
+      <div class="row" style="display: <%= meeting.access_for_pupils? ? 'block' : 'none' %>">
         <div class="col-md-12">
           <br/>
           <%= f.label t("meeting.participants"), class: "form-label" %>
-          <%= select_tag("meeting[participant_ids][]", options_for_select(@possible_participants.collect { |p| [p.full_name, p.id] }, @meeting.participants.pluck(:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3", "data-live-search": "true"}) %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:participant_ids).first %></div>
+          <%= select_tag("meeting[participant_ids][]", options_for_select(possible_participants.collect { |p| [p.full_name, p.id] }, meeting.participants.pluck(:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3", "data-live-search": "true"}) %>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:participant_ids).first %></div>
         </div> 
       </div>
-      <div class="row" style="display: <%= @meeting.access_for_groups? ? 'block' : 'none' %>">
+      <div class="row" style="display: <%= meeting.access_for_groups? ? 'block' : 'none' %>">
         <div class="col-md-12">
           <br/>
           <%= f.label t("meeting.groups"), class: "form-label" %>
-          <%= select_tag("meeting[group_ids][]", options_for_select(current_user.groups.ordered.collect { |group| [group.name, group.id] }, @meeting.groups.map(&:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3"}) %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:group_ids).first %></div>
+          <%= select_tag("meeting[group_ids][]", options_for_select(groups.ordered.collect { |group| [group.name, group.id] }, meeting.groups.map(&:id)), {class: "form-control multiselect",  multiple: "multiple", "data-selected-text-format": "count > 3"}) %>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:group_ids).first %></div>
         </div>  
       </div>
       <br/>
       <div class="row">
         <div class="col-md-12">
           <%= f.label :recurring, class: "form-label" %>
-          <%= f.select_recurring :recurring, nil, { allow_blank: true }, { class: "form-control #{form_is_invalid?(@meeting, :recurring)}" } %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:recurring).first %></div>
+          <%= f.select_recurring :recurring, nil, { allow_blank: true }, { class: "form-control #{form_is_invalid?(meeting, :recurring)}" } %>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:recurring).first %></div>
         </div>
       </div>
       <br/>
       <div class="row">
         <div class="col-md-12">
           <%= f.label :description, class: "form-label" %>
-          <%= f.text_area :description, class: "form-control #{form_is_invalid?(@meeting, :description)}",  placeholder: true %>
-          <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:description).first %></div>
+          <%= f.text_area :description, class: "form-control #{form_is_invalid?(meeting, :description)}",  placeholder: true %>
+          <div class="invalid-feedback d-block"><%= meeting.errors.full_messages_for(:description).first %></div>
         </div>
       </div>  
     </div>
@@ -85,7 +91,7 @@
   <div class="card-footer text-right">
     <div class="d-flex">
        <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
-       <%= f.submit @meeting.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+       <%= f.submit meeting.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
     </div>
   </div>
 <% end %>

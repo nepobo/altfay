@@ -56,11 +56,12 @@ class ApplicationController < ActionController::Base
   
   protected
   
+  # this type of redirect doesn't work with rails turbo
   def check_subdomain
-    unless (current_company&.school? || current_company&.lms?)
-      return if request.subdomain.blank?
-      redirect_to(subdomain: nil) unless params[:controller] == 'personal_pages'
-    end  
+    #unless (current_company&.school? || current_company&.lms?)
+    #  return if request.subdomain.blank?
+    #  redirect_to(subdomain: nil) unless params[:controller] == 'personal_pages'
+    #end  
   end
   
   # Sets the appropriate locale.

@@ -7,7 +7,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <%= form_tag import_tutor_group_members_path, multipart: true do %>
+      <%= form_tag import_tutor_group_members_path, multipart: true, data: {turbo: false} do %>
         <div class="modal-body">
           <div class="row">
             <div class="col-md-12">
