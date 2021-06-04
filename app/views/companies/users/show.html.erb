@@ -51,15 +51,6 @@
           </div>
         </div>
         
-        <% if @user.company_groups.any? && @user.pupil? %>
-          <div class="row mg-t-15">
-            <div class="col-12">
-              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
-              <p class="mg-b-0" id="contactGroupsList"><%= @user.company_groups.map(&:name).join(", ") %></p>
-            </div>
-          </div>
-        <% end %>
-        
         <% if @user.company_subjects.any? && @user.tutor? %>
           <div class="row mg-t-15">
             <div class="col-12">
