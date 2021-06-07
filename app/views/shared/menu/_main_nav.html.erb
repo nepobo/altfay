@@ -1,7 +1,6 @@
 <ul class="nav navbar-menu d-flex">
   <% unless current_user&.school_member? || 
-            current_company&.school? ||
-            current_company&.lms? 
+            current_company&.school?
   %>
     <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
       <%= active_link_to courses_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
