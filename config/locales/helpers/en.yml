@@ -58,36 +58,10 @@ en:
       survey_entity:
         name: Name        
     label:
-      document:
-        title: Title
-        attachment: File
-        access_level: Access level
-        description: Description
-        is_free: Accessible to all subscribers by default
-        document_category_id: Category
-      video:
-        title: Title
-        file: File
-        access_level: Access level
-        description: Description
-        video_category_id: Category
-        is_free: Accessible to all subscribers by default
-      video_category:
-        title: Title
-        parent_id: Parent category
-      document_category:
-        title: Title
-        parent_id: Parent category  
       time_stamp:
         title: Title
         time_from: Starts at (min., sec.)
         time_to: Ends at (min., sec.)
-      article:
-        title: Title
-        content: Content
-        published: Published
-        teaser: Teaser
-        hero_image: Hero image
       meeting:
         name: Name
         description: Description
@@ -157,27 +131,6 @@ en:
         published: Page is published
         short_description: Short description
         description: Description
-      document:
-        title: Title
-        attachment: File
-        document_category_id: Category
-      video:
-        title: Title
-        description: Description
-        file: File
-        video_category_id: Category
-      video_category:
-        title: Title
-        parent_id: Parent category
-      document_category:
-        title: Title
-        parent_id: Parent category  
-      article:
-        title: Title
-        content: Content
-        published: Published
-        teaser: Short description
-        hero_image: Hero image
       meeting:
         name: Name
         description: Description

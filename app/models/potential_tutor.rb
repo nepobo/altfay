@@ -7,7 +7,7 @@ class PotentialTutor < ApplicationRecord
 
   private 
   
-    def notify_admins
-      AdminMailer.new_potential_tutor(self).deliver_now
-    end   
+  def notify_admins
+    AdminMailer.new_potential_tutor(self).deliver_now
+  end   
 end

@@ -7,6 +7,16 @@ ru:
         no_groups: У вас еще нет групп. Добавьте первую.
       list:
         no_groups_with_name: Группы с именем `%{name}` не найдены
+      groups_list_menu:
+        all_groups: Все группы
+        my_groups: Мои группы
+        company_groups: Группы %{company_name}
+      my_groups:
+        groups: Мои группы
+        new_group: Новая группа
+        no_groups: У вас еще нет групп. Добавьте первую.
+      company_groups:
+        groups: Группы %{company_name}    
       show:
         groups: Группы
       members:
@@ -21,7 +31,10 @@ ru:
           groups: Группы
           members: Участники
           write_message: Написать сообщение
-          delete_from_group: Удалить из группы   
+          delete_from_group: Удалить из группы
+        list:
+          no_members: В этой группе еще нет участников
+          no_members_found_with_name: Участники с именем `%{name}` не найдены    
       files:
         index:
           groups: Группы

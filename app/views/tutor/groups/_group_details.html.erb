@@ -6,7 +6,7 @@
     <% end %> 
     <%= link_to tutor_group_path(group), method: :delete, data: { confirm: t("group.destroy_confirm_text") }, class: "btn btn-sm btn-white d-flex align-items-center" do %>
       <i data-feather="trash"></i> <span class=" mg-l-5"><%= t("destroy") %></span>
-    <% end if policy(User::Group).destroy? %>
+    <% end if policy(Group).destroy? %>
   </div>
 </div>
 

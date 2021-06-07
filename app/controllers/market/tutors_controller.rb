@@ -10,7 +10,6 @@ class Market::TutorsController < ApplicationController
     @tutors = User.with_role(:tutor)
                   .with_published_page_for_locale(I18n.locale)
                   .order(:created_at)
-                  #.ordered
     @tutors = @tutors.with_name_or_occupation(@search) if @search
     @occupations = Occupation.includes(children: :users).ordered.root
   end
@@ -24,12 +23,13 @@ class Market::TutorsController < ApplicationController
     redirect_to(tutors_path) && return unless @tutor && @page           
   end  
   
-  def subscribe
+  def subscribe    
     tutor = User.find_by_id params[:id]
     
-    unless current_user.present?
+    if current_user.blank?
       flash[:notice] = t('.need_to_login')
-      redirect_to(tutor_path(tutor.page.subdomain) && return)
+      redirect_to tutor_path(tutor.page.subdomain)
+      return
     end
     
     @subscription = tutor.add_subscriber(current_user) if current_user

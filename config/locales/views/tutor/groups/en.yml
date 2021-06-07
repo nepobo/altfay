@@ -7,6 +7,16 @@ en:
         no_groups: There are no groups yet
       list:
         no_groups_with_name: Unable to find groups with name `%{name}`
+      groups_list_menu:
+        all_groups: All groups
+        my_groups: My groups
+        company_groups: '%{company_name} groups'
+      my_groups:
+        groups: My groups
+        new_group: New group
+        no_groups: There are no groups yet 
+      company_groups:
+        groups: '%{company_name} groups' 
       show:
         groups: Groups
       members:
@@ -21,7 +31,10 @@ en:
           groups: Groups
           members: Members
           write_message: Write message
-          delete_from_group: Delete from group  
+          delete_from_group: Delete from group
+        list:
+          no_members: There no members in this group yet
+          no_members_found_with_name: Unable to find members with name `%{name}`   
       files:
         index:
           groups: Groups

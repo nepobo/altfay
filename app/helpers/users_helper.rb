@@ -15,7 +15,11 @@ module UsersHelper
   
   def groups_list_for(user, tutor)
     return "" unless tutor && user 
-    user.tutor_groups.where(user_id: tutor.id).map(&:name).join(", ")
+    tutor_groups = user.tutor_groups.where(user_id: tutor.id)
+    company_groups = user.company_groups.where(company_id: tutor.company_id)
+    (tutor_groups + company_groups).flatten.map(&:name).join(", ")
+  rescue => e 
+    ""  
   end
   
   def user_avatar(user:, size:, show_online_status: true)

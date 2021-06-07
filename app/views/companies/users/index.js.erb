@@ -1,0 +1,3 @@
+$('[data-content~="searchable"]').html("<%= j render(partial: 'list', locals: {users: @users, company: @company, search: @search}) %>");
+
+feather.replace();

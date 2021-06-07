@@ -1,4 +1,3 @@
-<% groups_list = member.user.company_groups.map(&:name).join(", ") %>
 <div class="col-xl-2 col-lg-3 col-sm-3 col-6" id="memberName<%= member.id %>">
   <div class="card group-member-card mb-2">
     <div class="card-body text-center">
@@ -11,18 +10,20 @@
         </div>
       </div>
       <div class="d-flex justify-content-center mb-2">
-        <%= user_avatar(user: member.user, size: "md") %>
+        <%= link_to  member.user.tutor? ? company_tutor_path(@company, member.user) : company_pupil_path(@company, member.user) do %>
+          <%= user_avatar(user: member.user, size: "md") %>
+        <% end %>  
       </div>
       <div class="member-name">
-        <text data-toggle="popover" 
-              data-placement="bottom"
-              data-container="#memberName<%= member.id %>" 
-              data-content="<%= groups_list %>"
-              style="cursor: pointer;"
-        >
-         <%= member.user.full_name %>
-        </text>
+        <%= link_to member.user.tutor? ? company_tutor_path(@company, member.user) : company_pupil_path(@company, member.user), class: 'text-body' do %>
+          <text>
+           <%= member.user.full_name %>
+          </text>
+        <% end %>
       </div>
+      <% if member.teacher? %>
+        <span class="badge badge-primary">Учитель</span>
+      <% end %>
     </div>
   </div>
 </div>

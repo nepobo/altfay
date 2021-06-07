@@ -35,7 +35,7 @@ class Api::V1::VideosController < ApiBaseController
   private
   
   def find_video
-    @video = User::Video.kept.where(file_uid: params[:id]).last
+    @video = Storage::Video.kept.where(file_uid: params[:id]).last
   end   
 
 end

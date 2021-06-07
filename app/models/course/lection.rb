@@ -2,6 +2,7 @@ module Course
   class Lection < ApplicationRecord
     belongs_to :section, class_name: 'Course::Section',
                          foreign_key: :course_section_id 
+                         
     belongs_to :content, polymorphic: true,
                          required: false
                                             
@@ -29,7 +30,7 @@ module Course
     def add_resources(file_ids:)
       return false if file_ids.blank?
       
-      files = User::File.find file_ids
+      files = Storage::File.find file_ids
       
       ActiveRecord::Base.transaction do 
         files.each do |file|
@@ -40,7 +41,7 @@ module Course
     
     def video?
       content.present? && 
-      content.class.name == 'User::File' &&
+      content.class.name == 'Storage::File' &&
       content.video? 
     end
     
@@ -51,12 +52,12 @@ module Course
     
     def document_or_video?
       content.present? && 
-      content.class.name == 'User::File'
+      content.class.name == 'Storage::File'
     end
     
     def document?
       content.present? && 
-      content.class.name == 'User::File' && 
+      content.class.name == 'Storage::File' && 
       content.document?
     end
     

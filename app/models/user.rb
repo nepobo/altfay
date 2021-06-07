@@ -18,21 +18,22 @@ class User < ApplicationRecord
              foreign_key: :main_tutor_id, 
              required: false     
   belongs_to :company, required: false
+  
   has_one :page, class_name: 'PersonalPage', dependent: :destroy
   has_one :profile, class_name: 'TutorProfile', dependent: :destroy
   has_one :curated_company, class_name: 'Company', dependent: :nullify
+  
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
   has_many :schedule_items, 
            class_name: 'User::ScheduleItem', 
            dependent: :destroy
-  has_many :documents, class_name: 'User::Document', dependent: :destroy
-  has_many :videos, class_name: 'User::Video', dependent: :destroy
-  has_many :files, class_name: 'User::File', dependent: :destroy
-  has_many :created_files, class_name: 'User::File', 
+  has_many :documents, class_name: 'Storage::Document'
+  has_many :videos, class_name: 'Storage::Video'
+  has_many :files, class_name: 'Storage::File', dependent: :destroy
+  has_many :created_files, class_name: 'Storage::File', 
                            foreign_key: :creator_id,
                            dependent: :nullify
-  has_many :articles, class_name: 'User::Article', dependent: :destroy
   has_many :pupil_subscriptions, class_name: 'Subscription',
                                  foreign_key: :tutor_id,
                                  dependent: :destroy
@@ -48,15 +49,7 @@ class User < ApplicationRecord
                          dependent: :destroy
   has_many :incoming_invitations, class_name: 'Invitation', 
                                   dependent: :destroy
-  has_many :file_folders, 
-           class_name: 'User::FileFolder', 
-           dependent: :destroy
-  has_many :video_categories, 
-           class_name: 'User::VideoCategory', 
-           dependent: :destroy
-  has_many :document_categories, 
-           class_name: 'User::DocumentCategory', 
-           dependent: :destroy
+  has_many :folders, class_name: 'Storage::Folder', dependent: :destroy
   has_many :meeting_attendees, 
            dependent: :destroy, 
            class_name: 'Meeting::Attendee'
@@ -66,29 +59,36 @@ class User < ApplicationRecord
            dependent: :destroy
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :destroy
-  has_many :groups, class_name: 'User::Group', dependent: :destroy
+  
+  #created groups
+  has_many :groups, dependent: :destroy
+  
+  #member of tutor or company groups
   has_many :group_memberships, 
-           class_name: 'User::Group::Member', 
+           class_name: 'Group::Member',
            foreign_key: :user_id,
            dependent: :destroy
-  has_many :tutor_groups, through: :group_memberships, source: :group
+  has_many :tutor_and_company_groups, through: :group_memberships, source: :group
   
-  has_many :company_group_memberships, 
-           class_name: 'Company::Group::Member', 
-           foreign_key: :user_id,
-           dependent: :destroy
-  has_many :company_groups, through: :company_group_memberships, source: :group
+  #has_many :company_group_memberships, 
+  #         class_name: 'Company::CompanyGroup::Member', 
+  #         foreign_key: :user_id,
+  #         dependent: :destroy
+           
+  #has_many :company_groups, through: :company_group_memberships, 
+  #                          source: :group
   
-  has_many :company_assignments, 
-           class_name: 'Company::Assignment',
-           foreign_key: :user_id,
-           dependent: :destroy
-
+  #has_many :company_assignments, 
+  #         class_name: 'Company::Assignment',
+  #         foreign_key: :user_id,
+  #         dependent: :destroy
+  
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
-  has_many :homeworks, class_name: 'User::Homework', dependent: :destroy 
+  
+  has_many :homeworks, dependent: :destroy 
   has_many :homework_submissions, 
-           class_name: 'User::Homework::Submission', 
+           class_name: 'Homework::Submission', 
            dependent: :destroy
   
   has_many :courses, class_name: 'Course::Entity',
@@ -157,10 +157,9 @@ class User < ApplicationRecord
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
-  
-  alias_method :user_videos, :videos
-  
+    
   delegate :file_storage_limit, to: :profile, allow_nil: true
+  delegate :subdomain, to: :page, allow_nil: true
 
   class << self
     def find_by_phone_number(phone_number)
@@ -215,15 +214,29 @@ class User < ApplicationRecord
     end  
   end
   
+  def all_groups
+    g_ids = group_ids + assigned_groups.pluck(:id)
+    Group.where(id: g_ids).ordered
+  end  
+  
+  def tutor_groups
+    tutor_and_company_groups.where(company_id: nil)
+  end
+  
+  def company_groups
+    tutor_and_company_groups.where.not(company_id: nil)
+  end
+  
+  def assigned_groups
+    roles = [Group::Member.roles[:teacher],
+             Group::Member.roles[:admin]]
+    Group.where(id: group_memberships.where(role: roles).pluck(:group_id))
+  end  
+    
   def to_param
     uid
   end
-  
-  def group_members
-    User.joins(:group_memberships)
-        .where(user_group_members: {group_id: groups.pluck(:id)})
-  end
-
+    
   def attended_meetings
     meeting_attendees.joins(:meeting)
                      .where
@@ -237,7 +250,8 @@ class User < ApplicationRecord
                             .pluck(:id)
     tutor_ids = tutors.pluck(:id)
     
-    Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+    Meeting
+     .left_outer_joins(:meeting_participants, :meeting_groups)
      .owned_by(tutor_ids)
      .where('meeting_participants.user_id = ? AND access_mode IN (?)', 
              self.id, [ Meeting.access_modes[:for_pupils],
@@ -248,6 +262,10 @@ class User < ApplicationRecord
                 .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
                        tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
                       )
+     .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
+                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
+                       company_groups.pluck(:id), Meeting.access_modes[:for_groups])
+                      )                  
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))
@@ -272,16 +290,24 @@ class User < ApplicationRecord
   end
   
   def contacts
-    contact_ids = pupils.pluck(:id)
-    contact_ids = contact_ids + colleagues.pluck(:id) unless school_pupil?
+    contact_ids = pupil_ids + tutor_ids
+    contact_ids = contact_ids + 
+                  colleagues.pluck(:id) +
+                  company_pupils.pluck(:id) unless pupil?
     User.where(id: contact_ids.flatten.uniq).ordered
   end
   
   def colleagues
     return User.none if company.blank?
     company.users.with_role(:tutor).exclude_user(self)
+  end
+  
+  def company_pupils
+    User.joins(:group_memberships)
+        .where(group_members: {group_id: assigned_groups.pluck(:id)})
+        .exclude_user(self)
   end  
-    
+  
   # this is global admin role  
   def admin? 
     has_role? :admin
@@ -515,9 +541,9 @@ class User < ApplicationRecord
   
   def used_storage_space
     #we consider only not sent by pupils files 
-    files_to_consider = files.left_joins(:user_homework_submission_attachments)
+    files_to_consider = files.left_joins(:homework_submission_attachments)
                          .includes(:content)
-                         .where(user_homework_submission_attachments: {attachable_id: nil})
+                         .where(homework_submission_attachments: {attachable_id: nil})
     
     used_space = files_to_consider.map { |f| f.content&.file_size }.compact.sum
     #used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 
@@ -536,7 +562,7 @@ class User < ApplicationRecord
   
   def avatar_full_url
     [app_config.base_url, avatar.url(:thumb)].join
-  end  
+  end
    
   private
   

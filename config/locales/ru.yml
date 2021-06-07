@@ -120,6 +120,7 @@ ru:
     pupil: Ученик
     pupils: Ученики
     lessons: Уроки
+    meetings: Конференции
     lesson: Урок
     teacher: Учитель
     lesson_date: Дата урока
@@ -352,68 +353,11 @@ ru:
       has_already_been_taken: уже занят
     email:
       has_already_been_taken: уже занят
-  document:
-    documents: Документы
-    category: Категория
-    subscription_documents: Документы по подпискам
-    no_matched_documents: Не удалось найти документы
-    no_user_documents: Документы не найдены
-    new_document_title: Добавить документ
-    edit_document_title: Изменить документ
-    create_document_success: Документ успешно создан
-    create_document_error: При создании документа произошла ошибка
-    update_document_success: Документ успешно изменён
-    update_document_error: При изменении документа произошла ошибка
-    destroy_document_success: Документ успешно удалён
-    destroy_document_error: При удалении документа произошла ошибка
-    destroy_confirm_text: Вы действительно хотите удалить документ?
-    select_category: Укажите категорию
-    whitelist_files_hint: 
-    table:
-      title: Название
-      access_level: Уровень доступа
-      attachment: Файл
-      description: Описание
-      tutor: Тренер
-      is_free: Доступно всем
-      file_size: Размер файла
-      category: Категория
   video:
-    videos: Видео
-    subscription_videos: Видео по подпискам
-    no_user_videos: Видео не найдены
-    new_video_title: Добавить видео
-    edit_video_title: Изменить видео
-    create_video_success: Видео успешно добавлено
-    create_video_error: При добавлении видео произошла ошибка
-    update_video_success: Видео успешно изменено
-    update_video_error: При изменении видео произошла ошибка
-    destroy_video_success: Видео успешно удалено
-    destroy_video_error: При удалении видео произошла ошибка
-    destroy_confirm_text: Вы действительно хотите удалить видео?
     browser_warning_text: Внимание! Ваш браузер не поддерживает загрузку видео на данной странице.
-    title: Название
-    access_level: Уровень доступа
-    attachment: Файл
-    description: Описание
-    tutor: Тренер
-    category: Категория
-    time_stamps_count: Временные метки
-    status: Статус
-    is_free: Доступно всем
-    created_at: Добавлено
     video_transcoding_failed: Ошибка при обработке видео.
     video_transcoding_in_progress: Пожалуйста, подождите. Видео находится в обработке. Это может занять до 10 минут.
     from_begining: C начала
-    select_category: Укажите категорию
-    all_access_levels: Всё уровни доступа
-    size_is_not_more_than: Размер файла не должен быть более %{size} GB
-    other_videos_from_category: Другие видео из категории %{category}
-    errors:
-      file_cant_be_blank: не может быть пустым
-      unable_to_upload: Возникли проблемы при загрузке видео
-      unable_to_destroy: Невозможно удалить видео
-      unable_to_find_video: Видео не найдено
     time_stamps:
       time_stamps: Временные метки
       title: Название
@@ -428,7 +372,7 @@ ru:
       update_error: При изменении метки проиошла ошибка
       destroy_success: Метка успешно удалена
       destroy_error: При удалении метки произошла ошибка
-      destroy_confirm_text: Вы действительно хотите удалить метку?
+      destroy_confirm_text: Вы действительно хотите удалить метку?    
   file:
     zero: нет файлов
     one: "%{count} файл"
@@ -669,28 +613,7 @@ ru:
       message_lesson: Урок еще не начался.
       auto_lesson: Пожалуйста подождите пока учитель начнет его. 
     finished:
-      message: Конференция завершена  
-  article:
-    articles: Статьи
-    no_matched_articles: Не удалось найти статьи
-    no_user_articles: Статьи не найдены
-    no_user_articles_found: Статьи по запросу `%{search}` не найдены
-    new_article_title: Создать статью
-    edit_article_title: Изменить статью
-    create_article_success: Статья успешно создана
-    create_article_error: При создании статьи произошла ошибка
-    update_article_success: Статья успешно изменена
-    update_article_error: При изменении статьи произошла ошибка
-    destroy_article_success: Статья успешно удалена
-    destroy_article_error: При удалении статьи произошла ошибка
-    destroy_confirm_text: Вы действительно хотите удалить статью?
-    publish_article_success: Статья успешно опубликована
-    publish_article_error: Ошибка при публикации статьи
-    unpublish_article_success: Статья успешно снята с публикации
-    unpublish_article_error: Ошибка
-    published: Опубликовано
-    publish: Опубликовать
-    unpublish: Снять с публикации
+      message: Конференция завершена
   group:
     zero: нет групп
     one: 1 группа
@@ -804,9 +727,6 @@ ru:
     files: Файлы
     add_files: Добавить файлы
     delete_files: Удалить
-    find_by_video_title_or_category: Найти по названию видео или категории
-    find_by_document_title_or_category: Найти по названию документа или категории
-    find_by_category_name: Поиск по названию категории
   files: Файлы
   employee:
     employee: Сотрудник

@@ -13,7 +13,7 @@ class Tutor::HomeworksController < ApplicationController
   respond_to :html, :json
   
   def index
-    authorize User::Homework, :index?
+    authorize Homework, :index?
   end
   
   def new
@@ -71,7 +71,7 @@ class Tutor::HomeworksController < ApplicationController
   end
   
   def open_copy_modal
-    @groups = current_user.groups.ordered
+    @groups = current_user.all_groups.ordered
     respond_modal_with @groups
   end
   
@@ -81,7 +81,7 @@ class Tutor::HomeworksController < ApplicationController
       return    
     end
     
-    @groups = current_user.groups.where(id: params[:group_ids])
+    @groups = current_user.all_groups.where(id: params[:group_ids])
     if @homework.copy_to(@groups)
       flash[:success] = I18n.t('homework.copy_success')
     else
@@ -101,29 +101,30 @@ class Tutor::HomeworksController < ApplicationController
          
   private
   
-    def find_group
-      @group = current_user.groups.find params[:homework_group_id]
-    end  
+  def find_group
+    @group = current_user.all_groups
+                         .find params[:homework_group_id]
+  end  
     
-    def find_homeworks
-      @homeworks = current_user.homeworks
-                               .for_group(@group)  
-                               .includes(:homework_groups, :groups, :subject)
-                               .ordered 
-    end  
+  def find_homeworks
+    @homeworks = current_user.homeworks
+                             .for_group(@group)  
+                             .includes(:homework_groups, :groups, :subject)
+                             .ordered 
+  end  
   
-    def find_homework
-      @homework = current_user.homeworks
-                              .for_group(@group)
-                              .find params[:id]
-    end  
+  def find_homework
+    @homework = current_user.homeworks
+                            .for_group(@group)
+                            .find params[:id]
+  end  
 
-    def homework_params
-      params.require(:homework).permit(:title, 
-                                       :description, 
-                                       :subject_id,
-                                       :meeting_id,
-                                       group_ids: [])
-    end
+  def homework_params
+    params.require(:homework).permit(:title, 
+                                     :description, 
+                                     :subject_id,
+                                     :meeting_id,
+                                     group_ids: [])
+  end
 
 end

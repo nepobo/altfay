@@ -61,12 +61,10 @@
       <div class="row">
         <div class="col-md-12">
           <div class="form-group">
-            <%= f.label :company_group_id, class: "form-label" do %>
-              <%= t("school_registration.select_class") %>
-              <span class="form-required">*</span>
+            <%= f.label :group_ids, class: "form-label" do %>
+              <%= t("group.groups") %>
             <% end %>
-            <%= f.select :company_group_id, options_for_select(company.groups.collect {|g| [ g.name, g.id ] }, registration.company_group_id), {include_blank: false}, {class: "form-control"} %>
-            <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:company_group).first %></div>
+            <%= f.select :group_ids, options_for_select(groups.collect {|g| [ g.name, g.id ] }, registration.group_ids), {include_blank: true}, {class: "form-control multiselect", "data-live-search": "true", multiple: "multiple"} %>
           </div>
         </div>
       </div>

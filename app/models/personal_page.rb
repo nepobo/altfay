@@ -1,6 +1,6 @@
 class PersonalPage < ApplicationRecord
   
-  RESERVED_DOMAINS = %w(www app help admin media online)
+  RESERVED_DOMAINS = %w(www app help admin video storage turn conference meeting)
   
   translates :description, :short_description
   
@@ -9,7 +9,9 @@ class PersonalPage < ApplicationRecord
   
   validates :subdomain, presence: true, uniqueness: true
   validates :subdomain, format: /\A[a-z]+[a-z\d\-]*\z/
-  validates :subdomain, exclusion: { in: RESERVED_DOMAINS, message: I18n.t("personal_page.error_messages.subdomain_exclusion") }
+  validates :subdomain, 
+   exclusion: { in: RESERVED_DOMAINS, 
+                message: I18n.t("personal_page.error_messages.subdomain_exclusion") }
   
   mount_uploader :user_avatar, UserPersonalPageAvatarUploader 
   

@@ -2,8 +2,7 @@ $(document).on('turbo:load', function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if (controller == "tutor/groups/members" || 
-      controller == "tutor/groups/files") {
+  if (controller == "tutor/groups/members") {
     $("#deleteGroupContentBtn").on("click", function(e){
       e.preventDefault();
       if ( $("#groupContentList input:checkbox:checked").length == 0 ) {

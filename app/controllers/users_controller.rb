@@ -1,5 +1,3 @@
-
-
 class UsersController < ApplicationController
   include RecordingsHelper
   include Verifier

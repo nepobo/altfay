@@ -3,24 +3,35 @@ class Company < ApplicationRecord
   
   resourcify
   
-  enum company_type: [ :default, :school ]
+  enum company_type: [:default, :school, :lms]
   
-  belongs_to :admin, class_name: "User", foreign_key: :user_id, required: false
-  has_one :page, class_name: "PersonalPage", dependent: :destroy
+  belongs_to :admin, class_name: 'User', 
+                     foreign_key: :user_id, 
+                     required: false
+  
+  has_one :page, class_name: 'PersonalPage', dependent: :destroy
+  
   has_many :users, dependent: :nullify 
-  has_many :subscriptions, class_name: "Company::Subscription",
+  
+  has_many :subscriptions, class_name: 'Company::Subscription',
                            foreign_key: :company_id,
                            dependent: :destroy
+  
   has_many :subscribers, through: :subscriptions, source: :user
-  has_many :groups, class_name: "Company::Group",
+  
+  has_many :company_groups, class_name: 'Company::CompanyGroup',
                     foreign_key: :company_id,
                     dependent: :destroy
+  
+  has_many :groups, class_name: 'Group',
+                    foreign_key: :company_id,
+                    dependent: :destroy
+                    
   has_many :subjects, dependent: :destroy
 
-  has_many :assignments, class_name: "Company::Assignment",
+  has_many :assignments, class_name: 'Company::Assignment',
                          dependent: :destroy
-  has_many :meetings, through: :groups
-    
+                             
   after_create :create_personal_page                  
   
   validates :name, presence: true
@@ -39,12 +50,7 @@ class Company < ApplicationRecord
     2 => :allow_listen_only_mode
   
   alias company_subjects subjects
-  
-  def public_meetings
-    Meeting.owned_by(users.pluck(:id))
-           .where(access_mode: Meeting.access_modes[:public])
-  end  
-  
+    
   def add_subscriber(user)
     return unless user.present?
     return if has_subscriber?(user)

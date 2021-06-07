@@ -45,10 +45,6 @@ Rails.application.routes.draw do
     get '/dashboard/login', to: 'sessions#new'
     get '/schools/login', to: 'school_sessions#new', 
                               as: :school_login
-    get '/schools/:school_id/signup', to: 'school_registrations#new', 
-                                      as: :school_signup
-    post '/schools/:school_id/signup', to: 'school_registrations#create', 
-                                       as: :create_school_user
   
     # Password reset resources.
     resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
@@ -111,15 +107,7 @@ Rails.application.routes.draw do
       resources :tutors, only: [:index, :destroy] do 
         get :open_unsubscribe_modal, on: :member
       end
-      
-      resources :shared_files, only: :index do 
-        get 'tutor_files/:tutor_id', to: "shared_files#tutor_files", 
-                                     as: :tutor_files,
-                                     on: :collection 
-      end
-      
-      resources :shared_folders, only: :show
-            
+                  
       resources :homeworks, only: [:index, :show] do
         put :change_displaying_status, on: :collection
         scope module: "homeworks" do 
@@ -166,6 +154,8 @@ Rails.application.routes.draw do
       end
       
       resources :groups do 
+        get :my_groups, on: :collection
+        get :company_groups, on: :collection
         scope module: 'groups' do
           resources :members, only: [:index, :show, :destroy] do 
             collection do 
@@ -174,18 +164,6 @@ Rails.application.routes.draw do
               match :import, via: [:get, :post]
               get :export
               get :get_applicants
-            end  
-          end
-          resources :files, only: :index do 
-            collection do
-              get  :show_files_list
-              get  :show_folders_list
-              post :bulk_create
-              post :bulk_destroy
-            end
-            member do 
-              delete :destroy_file
-              delete :destroy_folder
             end  
           end
           resources :courses, only: [:index, :destroy] do 
@@ -301,13 +279,8 @@ Rails.application.routes.draw do
       delete '/schedule', to: 'schedule_items#destroy'
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', 
                                             as: :set_user_lesson_duration
-      
-      resources :articles do 
-        member do 
-          put :publish, as: :publish
-          put :unpublish, as: :unpublish
-        end  
-      end
+             
+      resources :notifications, only: :show  
     end
     
     resources :notifications, only: :show  
@@ -357,10 +330,13 @@ Rails.application.routes.draw do
         resources :reports, only: [:index, :create] do
           post :export, on: :collection
         end
+        resources :users do 
+          get :tutors, on: :collection
+          get :pupils, on: :collection
+        end  
         resources :tutors do
           scope module: 'tutors' do 
             resources :subjects
-            resources :assignments
           end
         end  
         resources :pupils
@@ -373,7 +349,6 @@ Rails.application.routes.draw do
                 get  :get_applicants
               end  
             end
-            resources :subjects
             resources :meetings
           end
         end

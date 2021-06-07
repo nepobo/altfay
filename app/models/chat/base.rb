@@ -1,5 +1,3 @@
-
-
 module Chat
   class Base
     delegate :conversations, to: :user
@@ -134,7 +132,7 @@ module Chat
 
       return unless conversation
       
-      group = User::Group.find(group_id)
+      group = Group.find(group_id)
       
       conversation.groups << group
       
@@ -151,7 +149,7 @@ module Chat
       return unless conversation
       
       group_ids.each do |group_id|
-        group = User::Group.find group_id
+        group = Group.find group_id
         
         conversation.groups << group unless conversation.groups.include?(group)
         
@@ -170,7 +168,7 @@ module Chat
 
       return unless conversation
 
-      group = User::Group.find(group_id)
+      group = Group.find(group_id)
       
       group.users.each do |user|
         conversation.participants.delete user

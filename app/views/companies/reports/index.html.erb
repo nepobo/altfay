@@ -13,7 +13,7 @@
   <div class="col-lg-6 offset-lg-3 col-md-8 offset-md-2 col-12 mb-3">
     <div class="card">
       <div class="card-body">
-        <%= form_tag company_reports_path(@company), method: :post do %>
+        <%= form_tag company_reports_path(@company), method: :post, data: {turbo: false} do %>
           <div class="form-group">
             <%= label_tag :tutor_id, class: "form-label" do %>
               <%= @company.school? ? t('school.teacher') : t('employee.employee') %>

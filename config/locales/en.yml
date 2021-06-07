@@ -118,6 +118,7 @@ en:
     pupil: Pupil
     pupils: Pupils
     lessons: Lessons
+    meetings: Meetings
     lesson: Lesson
     teacher: Teacher
     lesson_date: Lesson date
@@ -350,68 +351,11 @@ en:
       has_already_been_taken: has has already been taken
     email:
       has_already_been_taken: has has already been taken
-  document:
-    documents: Documents
-    category: Category
-    subscription_documents: Subscription documents
-    no_matched_documents: No matched documents
-    no_user_documents: There are no documents
-    new_document_title: Add new document
-    edit_document_title: Change document
-    create_document_success: Document has been successfully created
-    create_document_error: Unable to create document
-    update_document_success: Document has been successfully updated
-    update_document_error: Unable to update document
-    destroy_document_success: Document has been successfully deleted
-    destroy_document_error: Unable to delete document
-    destroy_confirm_text: Are you sure?
-    select_category: Select category
-    whitelist_files_hint: 
-    table:
-      title: Title
-      access_level: Access level
-      attachment: File
-      description: Description
-      tutor: Trainer
-      is_free: Accessible to all
-      file_size: File size
-      category: Category
   video:
-    videos: Video
-    subscription_videos: Subscription videos
-    no_user_videos: There are no videos
-    new_video_title: Add new video
-    edit_video_title: Change video
-    create_video_success: Video has been successfully added
-    create_video_error: Unable to add video
-    update_video_success: Video has been successfully updated
-    update_video_error: Unable to update video
-    destroy_video_success: Video has been successfully deleted
-    destroy_video_error: Unable to delete video
-    destroy_confirm_text: Are you sure?
     browser_warning_text: Attention! Your browser doesn't support video on this page.
-    title: Title
-    access_level: Access level
-    attachment: File
-    description: Description
-    tutor: Trainer
-    category: Category
-    time_stamps_count: Time stamps
-    status: Status
-    is_free: Accessible to all
-    created_at: Created at
     video_transcoding_failed: Unable to transcode video.
     video_transcoding_in_progress: Please, wait. We are processing the video. It may take about 10 minutes.
     from_begining: From begining
-    select_category: Select category
-    all_access_levels: All access levels
-    size_is_not_more_than: Max allowed file size is %{size} GB
-    other_videos_from_category: Another videos for category %{category}
-    errors:
-      file_cant_be_blank: can't be blank
-      unable_to_upload: some errors occured durin upload process
-      unable_to_destroy: Unable to delete video
-      unable_to_find_video: Unable to find video
     time_stamps:
       time_stamps: Time stamps
       title: Title
@@ -426,7 +370,7 @@ en:
       update_error: Unable to update time stamp
       destroy_success: Time stamp has been successfully deleted
       destroy_error: Unable to delete time stamp
-      destroy_confirm_text: Are you sure?
+      destroy_confirm_text: Are you sure?    
   file:
     zero: no files
     one: "%{count} files"
@@ -667,28 +611,7 @@ en:
       auto: You will automatically join when the meeting starts. 
       auto_lesson: Please wait until the teacher starts it 
     finished:
-      message: Meeting is finished  
-  article:
-    articles: Articles
-    no_matched_articles: No matched articles
-    no_user_articles: Articles aren't found
-    no_user_articles_found: Articles matching `%{search}` aren't found 
-    new_article_title: Create article
-    edit_article_title: Change article
-    create_article_success: Article has been successfully created
-    create_article_error: Unable to create article
-    update_article_success: Article has been successfully updated
-    update_article_error: Unable to update article
-    destroy_article_success: Article has been successfully deleted
-    destroy_article_error: Unable to delete article
-    destroy_confirm_text: Are you sure?
-    publish_article_success: Article has been successfully published
-    publish_article_error: Unable to publish article
-    unpublish_article_success: Article has been successfully unpublished
-    unpublish_article_error: Error
-    published: Published
-    publish: Publish
-    unpublish: Unpublish  
+      message: Meeting is finished
   group:
     zero: no groups
     one: 1 group

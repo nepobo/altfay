@@ -3,7 +3,7 @@ class Invitation < ApplicationRecord
   
   enum mode: { by_phone: 0, 
                by_link: 1 }, _prefix: :invite
-  
+
   belongs_to :tutor, class_name: 'User', 
                      foreign_key: :tutor_id
                      
@@ -15,9 +15,9 @@ class Invitation < ApplicationRecord
   
   belongs_to :company, required: false
   
-  belongs_to :company_group, class_name: 'Company::Group',
-                             foreign_key: :company_group_id,
-                             required: false
+  #belongs_to :company_group, class_name: 'Company::Group',
+  #                           foreign_key: :company_group_id,
+  #                           required: false
                      
   has_one :notification, as: :notificatable, 
                          dependent: :destroy
@@ -54,24 +54,24 @@ class Invitation < ApplicationRecord
   
   private
   
-    def init_fields
-      self.phone.gsub!(/\s+/, "") if self.phone
-      self.key = SecureRandom.hex(16)
-    end
+  def init_fields
+    self.phone.gsub!(/\s+/, "") if self.phone
+    self.key = SecureRandom.hex(16)
+  end
+  
+  def set_phone_e164
+    cphone = Phonelib.parse(self.phone)
+    return unless cphone.valid?
+    update_attributes(phone_e164: cphone.e164)
+  end
+  
+  def approve_if_user_is_registered
+    #automatically approve if user is registered already
+    user = User.find_by_phone_e164 self.phone_e164
+    return unless user
     
-    def set_phone_e164
-      cphone = Phonelib.parse(self.phone)
-      return unless cphone.valid?
-      update_attributes(phone_e164: cphone.e164)
-    end
+    update_attributes(user_id: user.id) if user
     
-    def approve_if_user_is_registered
-      #automatically approve if user is registered already
-      user = User.find_by_phone_e164 self.phone_e164
-      return unless user
-      
-      update_attributes(user_id: user.id) if user
-      
-      Invitation::Approval.new(user, self).perform
-    end
+    Invitation::Approval.new(user, self).perform
+  end
 end  

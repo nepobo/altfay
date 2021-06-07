@@ -48,9 +48,9 @@ class Pupil::HomeworksController < ApplicationController
          
   private
     
-    def find_homeworks
-      @homeworks = User::Homework.assigned_to(current_user)
-                                 .includes(:subject)
-                                 .distinct
-    end  
+  def find_homeworks
+    @homeworks = Homework.assigned_to(current_user)
+                         .includes(:subject)
+                         .distinct
+  end  
 end

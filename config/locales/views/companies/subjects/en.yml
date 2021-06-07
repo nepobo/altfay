@@ -5,6 +5,7 @@ en:
         subjects: Subjects
         add_subject: Add subject
         destroy_confirm_text: Are you sure you want to delete this subject?
+        no_subjects: There are no subjects yet. Add the first one.
       new: 
         new_subject: New subject
       edit:

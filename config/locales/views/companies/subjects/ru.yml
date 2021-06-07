@@ -5,6 +5,7 @@ ru:
         subjects: Предметы
         add_subject: Добавить предмет
         destroy_confirm_text: Вы действительно хотите удалить предмет?
+        no_subjects: Предметы не найдены. Добавьте первый.
       new: 
         new_subject: Новый предмет
       edit:

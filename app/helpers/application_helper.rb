@@ -16,20 +16,6 @@ module ApplicationHelper
     language_opts.sort
   end
 
-  # Parses markdown for rendering.
-  def markdown(text)
-    markdown = Redcarpet::Markdown.new(Redcarpet::Render::HTML,
-      no_intra_emphasis: true,
-      fenced_code_blocks: true,
-      disable_indented_code_blocks: true,
-      autolink: true,
-      tables: true,
-      underline: true,
-      highlight: true)
-
-    markdown.render(text).html_safe
-  end
-
   # Return all the translations available in the client side through javascript
   def current_translations
     @translations ||= I18n.backend.send(:translations)
@@ -50,6 +36,16 @@ module ApplicationHelper
   def button_loader
     "<div class='spinner-border spinner-border-sm' role='status'/>".html_safe
   end
+  
+  def user_login_url
+    return login_path unless current_company.present?
+    url = if current_company.school? && 
+             current_company.use_simple_login
+      school_login_url(subdomain: personal_page&.subdomain)
+    else
+      login_url(subdomain: personal_page&.subdomain)
+    end   
+  end  
   
   def inside_market_module?
     params[:controller].start_with?('market/')

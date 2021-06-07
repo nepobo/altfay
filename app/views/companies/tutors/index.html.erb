@@ -5,7 +5,8 @@
 <% content_for :breadcrumbs do %>
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
-      <li class="breadcrumb-item"><%= link_to @company.name, company_tutors_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to @company.name, company_users_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to t('.users'), company_users_path(@company) %></li>
       <li class="breadcrumb-item active" aria-current="page"><%= t('.tutors') %></li>
     </ol>
   </nav>
@@ -23,12 +24,16 @@
       </button>
       <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
         <%= link_to new_company_tutor_path(@company), class: "dropdown-item" do %>
-          <%= t('.create_new_tutor_account') %>
+          <%= t('.add_tutor') %>
         <% end %>
         <div id="invitationModal" data-company="<%= @company.id %>"></div>
       </div>
     </div>
   </div>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <%= render 'companies/users/company_users_roles_menu', company: @company %>
 <% end %>
 
 <% if @tutors.any? %>

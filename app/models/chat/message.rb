@@ -3,6 +3,7 @@ module Chat
     belongs_to :conversation, class_name: 'Chat::Conversation', 
                               foreign_key: :chat_conversation_id
     belongs_to :user
+    
     has_many :attachments, class_name: 'Chat::MessageAttachment', 
                            foreign_key: :chat_message_id,
                            dependent: :destroy
@@ -16,7 +17,7 @@ module Chat
       
     def add_attachments(file_ids:)
       return unless file_ids
-      files = User::File.where(id: file_ids)
+      files = Storage::File.where(id: file_ids)
       files.each do |file|
         attachments.create(attachment_id: file.id, 
                            attachment_type: file.class.name)

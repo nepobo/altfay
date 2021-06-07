@@ -19,7 +19,7 @@
     <% end %>
     <%= link_to tutor_group_member_path(@group, @member), method: :delete, class: "btn btn-sm btn-white d-flex mg-l-5 align-items-center" do %>
       <i data-feather="delete"></i> <span class=" mg-l-5"><%= t '.delete_from_group' %></span>
-    <% end %>
+    <% end if policy(@member).destroy? %>
   </div>
 <% end %>
 

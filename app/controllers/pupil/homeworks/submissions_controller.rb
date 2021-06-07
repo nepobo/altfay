@@ -87,26 +87,25 @@ class Pupil::Homeworks::SubmissionsController < ApplicationController
          
   private
   
-    def find_homework
-      @homework = User::Homework.assigned_to(current_user)
-                                .find params[:homework_id]
-    end  
+  def find_homework
+    @homework = Homework.assigned_to(current_user)
+                        .find params[:homework_id]
+  end  
     
-    def find_submissions
-      @submissions = @homework.submissions
-                              .not_empty
-                              .includes(submission_attachments: :attachable)
-                              .sent_by_user(current_user)
-                              .ordered
-    end  
+  def find_submissions
+    @submissions = @homework.submissions
+                            .not_empty
+                            .includes(submission_attachments: :attachable)
+                            .sent_by_user(current_user)
+                            .ordered
+  end  
   
-    def find_submission
-      @submission = @submissions.find params[:id]
-    end  
+  def find_submission
+    @submission = @submissions.find params[:id]
+  end  
     
-    def submission_params
-      params.require(:submission).permit(:description, 
-                                         attachments: [])
-    end
-
+  def submission_params
+    params.require(:submission).permit(:description, 
+                                       attachments: [])
+  end
 end

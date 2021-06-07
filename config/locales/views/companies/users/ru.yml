@@ -1,0 +1,19 @@
+ru:
+  companies:
+    users:
+      index:
+        users: Пользователи
+        no_users: Пользователи еще не добавлены
+        add_user: Добавить пользователя
+        add_pupil: Добавить ученика
+        add_tutor: Добавить учителя
+      list:
+        write_message: Написать сообщение
+        no_users_with_name: Пользователи с именем `%{name}` не найдены
+      show:
+        users: Пользователи
+        write_message: Написать сообщение
+      company_users_roles_menu:
+        all_users: Все пользователи
+        teachers: Учителя
+        pupils: Ученики

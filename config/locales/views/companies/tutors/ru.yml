@@ -5,10 +5,11 @@ ru:
         tutors: Учителя
         no_tutors: Учителя еще не были добавлены
         add_tutor: Добавить учителя
-        create_new_tutor_account: Создать учетную запись учителя
+        users: Пользователи
       new:
         new_tutor: Новый учитель
-        tutors: Учителя  
+        tutors: Учителя
+        users: Пользователи
       list:
         write_message: Написать сообщение
         no_users_with_name: Люди с именем `%{name}` не найдены
@@ -16,4 +17,5 @@ ru:
         tutors: Учителя
         write_message: Написать сообщение
         add_subject: Добавить предмет
-        appoint_to_group: Назначить в группу  
+        appoint_to_group: Назначить в группу
+        users: Пользователи

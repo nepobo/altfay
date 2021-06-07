@@ -5,8 +5,7 @@ class Api::V1::HomeworkSubmissionsController < DashboardApiController
   end  
   
   def create
-    homework = User::Homework.assigned_to(current_user)
-                             .find params[:homework_id]
+    homework = Homework.assigned_to(current_user).find params[:homework_id]
     submission = homework.submissions
                          .create(user: current_user)
     render json: { submission_id: submission.id }

@@ -1,0 +1,87 @@
+<% content_for :page_title, @user.full_name %>
+
+<% content_for :page_title_class, 'd-lg-flex' %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to @company.name, company_users_path(@company) %></li>
+      <li class="breadcrumb-item"><%= link_to t('.users'), company_users_path(@company) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @user.full_name %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-lg-t-0">
+    <%= button_to create_direct_conversation_conversations_path(user_id: @user.id), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 btn-block-xs" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <span class="mg-l-5"><%= t('.write_message') %></span>
+    <% end %> 
+    <%= link_to new_company_tutor_subject_path(@company, @user), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { modal: true } do %>
+      <i data-feather="plus"></i> <span class=" mg-l-5"><%= t(".add_subject") %></span>
+    <% end if @user.tutor? %>
+  </div>  
+<% end %>
+
+<div class="row">
+  <div class="col-lg-8 offset-lg-2 col-md-8 offset-md-2">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mg-b-15">
+          <div class="avatar avatar-xl mg-b-0">
+            <%= user_avatar(user: @user, size: "lg") %>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-4">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("username") %></label>
+            <p class="mg-b-0"><%= @user.username %></p>
+          </div>
+          
+          <div class="col-sm-4">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.mobile_phone") %></label>
+            <p class="mg-b-0"><%= @user.phone_e164 %></p>
+          </div>
+
+          <div class="col-sm-4">
+            <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("contact.email") %></label>
+            <p class="mg-b-0"><%= @user.email %></p>
+          </div>
+        </div>
+        
+        <% if @user.company_subjects.any? && @user.tutor? %>
+          <div class="row mg-t-15">
+            <div class="col-12">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("subject.subjects") %></label>
+              <p class="mg-b-0" id="contactSubjectsList">
+                <%= render "companies/tutors/subjects/list", tutor: @user %>
+              </p>
+            </div>
+          </div>
+        <% end %>
+        
+        <% if @user.company_groups.any? %>
+          <div class="row">
+            <div class="col-12">
+              <label class="tx-10 tx-medium tx-spacing-1 tx-color-03 tx-uppercase tx-sans mg-b-10"><%= t("group.groups") %></label>
+              <div class="row">
+                <% @user.company_groups.ordered.each do |group| %>
+                  <div class="col-lg-3 col-md-4 col-sm-4 col-6">
+                    <div class="card group-member-card mb-2">
+                      <div class="card-body text-center">
+                        <%= link_to group.name, company_group_path(@company, group), class: "text-body" %>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        
+      </div>
+    </div>
+  </div>
+</div>

@@ -3,6 +3,8 @@
 <% else %>
   <% if @personal_page.company.school? %>
     <%= render "personal_pages/schools/#{@personal_page.subdomain}" %>
-  <% else %>
+  <% elsif @personal_page.company.lms? %>
+    <%= render "personal_pages/lms/#{@personal_page.subdomain}" %>
+  <% else %>  
   <% end %>  
 <% end %>  

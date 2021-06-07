@@ -1,7 +1,7 @@
 class Api::V1::DocumentsController < ApiBaseController
   
   def update_status
-    document = User::Document.find_by_file_uid params[:id]
+    document = Storage::Document.find_by_file_uid params[:id]
     if params[:status] == "ready" 
       document.ready!
     else 

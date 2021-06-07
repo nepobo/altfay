@@ -17,7 +17,7 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_company_group_path(@company), class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5", data: {modal: true} do %>
+    <%= link_to new_company_group_path(@company), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5", data: {modal: true} do %>
       <i data-feather="plus"></i> <span class=" mg-l-5"><%= t('.new_group') %></span>
     <% end %>
   </div>

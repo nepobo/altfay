@@ -1,5 +1,5 @@
 ActiveAdmin.register Company do
-  permit_params :name, :full_name, :content_page_slug, :user_id, :company_type,
+  permit_params :name, :full_name, :user_id, :company_type,
                 :disable_sending_files_in_chat_for_pupils,
                 :record_all_meetings, :allow_listen_only_mode,
                 :use_simple_login, :show_on_organizations_page,
@@ -11,7 +11,6 @@ ActiveAdmin.register Company do
     id_column
     column :admin
     column :name
-    column :content_page_slug
     column "subdomain" do |company|
       company.page&.subdomain
     end  
@@ -26,17 +25,16 @@ ActiveAdmin.register Company do
     f.inputs do
       f.input :name
       f.input :full_name
-      f.input :content_page_slug
       f.input :admin, collection: User.where(company_id: object&.id)
-      f.has_many :page, heading: 'Personal page', allow_destroy: false, new_record: true do |p|
-        p.input :subdomain
-      end
       f.input :company_type
       f.input :disable_sending_files_in_chat_for_pupils, as: :boolean
       f.input :use_simple_login, as: :boolean
       f.input :show_on_organizations_page, as: :boolean
       f.input :record_all_meetings, as: :boolean
       f.input :allow_listen_only_mode, as: :boolean
+      f.has_many :page, heading: 'Personal page', allow_destroy: false, new_record: true do |p|
+        p.input :subdomain
+      end
     end
     f.actions
   end

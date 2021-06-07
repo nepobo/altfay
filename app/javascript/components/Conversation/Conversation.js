@@ -72,6 +72,12 @@ class Conversation extends Component {
     e.preventDefault()
     $('#showMemberList').toggleClass('active')
     $('body').toggleClass('show-sidebar-right')
+    
+    if ( $('.chat-sidebar-right').length > 0 ) {
+      new PerfectScrollbar('.chat-sidebar-right', {
+        suppressScrollX: true
+      })
+    }
   }
   
   render() {

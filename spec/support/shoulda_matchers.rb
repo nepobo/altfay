@@ -1,5 +1,3 @@
-
-
 # Configure Shoulda-Matchers.
 Shoulda::Matchers.configure do |config|
   config.integrate do |with|

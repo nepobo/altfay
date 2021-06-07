@@ -1,17 +1,13 @@
-
-
 module Chat
   class Conversation < ApplicationRecord
     enum convo_mode: [:group, :direct], _prefix: :mode
     
-    has_one :folder,
-      class_name: 'User::FileFolder',
-      foreign_key: :chat_conversation_id,
-      dependent: :nullify
+    has_one :folder, class_name: 'Storage::Folder',
+                     foreign_key: :chat_conversation_id,
+                     dependent: :nullify
       
-    has_one :meeting, 
-            foreign_key: :chat_conversation_id,
-            dependent: :destroy  
+    has_one :meeting, foreign_key: :chat_conversation_id,
+                      dependent: :destroy  
     
     has_many :conversation_participants,
       class_name: 'Chat::ConversationParticipant',
@@ -29,7 +25,7 @@ module Chat
       dependent: :destroy
 
     has_many :participants, through: :conversation_participants
-    has_many :groups, through: :conversation_groups, class_name: 'User::Group'
+    has_many :groups, through: :conversation_groups, class_name: 'Group'
     
     validates :name, presence: true
     
@@ -60,8 +56,8 @@ module Chat
     end
     
     def candidate_groups
-      return User::Group.none unless admin.present?
-      admin.groups
+      return Group.none unless admin.present?
+      admin.all_groups
            .where
            .not(id: conversation_groups.pluck(:user_group_id))
            .ordered
