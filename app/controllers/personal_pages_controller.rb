@@ -8,7 +8,7 @@ class PersonalPagesController < ApplicationController
   
   def index
     if @personal_page.company &&
-       @personal_page.company.subdomain == 'nf'
+       ['nf', 'noosferazdrava'].include?(@personal_page.company.subdomain)
        render layout: 'landing'
        return
     end   

@@ -6,6 +6,8 @@
   %>
     <% if current_company.subdomain == 'nf' %>
       <%= image_tag 'schools/nf_logo.png', width: '45px', height: 'auto' %>
+    <% elsif current_company.subdomain == 'noosferazdrava' %>
+      <%= image_tag 'schools/noosferazdrava.jpeg', class: 'rounded-circle', width: '45px', height: 'auto' %>
     <% else %>
       <span><%= current_company.name %></span>
     <% end %>  
