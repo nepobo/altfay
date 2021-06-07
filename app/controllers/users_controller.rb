@@ -76,7 +76,7 @@ class UsersController < ApplicationController
   def update_language
     if current_user.present?
       current_user.update_language(params[:locale])
-      redirect_to redirect_back(fallback_location: root_url(locale: params[:locale]))
+      redirect_back(fallback_location: root_url(locale: params[:locale]))
     else
       redirect_to root_url(locale: params[:locale])
     end    
