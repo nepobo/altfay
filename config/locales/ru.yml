@@ -829,7 +829,7 @@ ru:
     notification_text: "%{tutor_name} хочет добавить вас в контакты."
     notification_text_with_group: "%{tutor_name} пригласил вас в группу %{group_name}."
     invitation_by_link: Приглашение по ссылке
-    invitation_by_link_text: Скопируйте ссылку и отправьте ее людям, которых вы хотите добавить в группу. Ссылка будет доступна в течение 2х недель.
+    invitation_by_link_text: Скопируйте ссылку и отправьте ее людям, которых вы хотите добавить. Ссылка будет доступна в течение 2х недель.
     show:
       title: Вы получили приглашение от %{tutor_name}
       approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}

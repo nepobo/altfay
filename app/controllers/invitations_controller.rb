@@ -32,7 +32,8 @@ class InvitationsController < ApplicationController
   
   def get_invitation_link
     @invitation = current_user.invitations
-                              .create({group_id: params[:group_id], 
+                              .create({group_id: params[:group_id],
+                                       company_id: params[:company_id],
                                        mode: Invitation.modes[:by_link]})
     respond_modal_with @invitation
   end
