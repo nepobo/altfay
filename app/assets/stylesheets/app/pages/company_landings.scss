@@ -1,0 +1,25 @@
+.noosferazdrava-banner {
+  background-image: asset_url('schools/noosferazdrava_banner.jpeg');
+  background-size: cover; 
+  height: 500px; 
+  background-repeat: no-repeat;
+  background-position-x: center;
+  background-position-y: top; 
+  background-color: #f4f5f8;
+  
+  @media (max-width: 1300px) {
+    height: 400px;
+  }
+  @media (max-width: 1050px) {
+    height: 250px;
+  } 
+  @media (max-width: 650px) {
+    background-size: contain;
+    height: 150px;
+  } 
+}
+
+.noosferazdrava-features {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}

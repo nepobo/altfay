@@ -18,6 +18,14 @@
             <li class="list-inline-item">
               <a href='/agreement' target='_blank'>Privacy Policy</a>
             </li>
+            <li class="list-inline-item">⋅</li>
+            <li class="list-inline-item">
+              <% if I18n.locale == :ru %>
+                <%= link_to update_user_language_path(locale: :en), method: :patch do %>EN<% end %>
+              <% else %>
+                <%= link_to update_user_language_path(locale: :ru), method: :patch do %>RU<% end %>  
+              <% end %>
+            </li>
           </ul>
           <p class="text-muted small mb-4 mb-lg-0">Copyright &copy; <%= Date.current.year %> Altfay.com. All rights reserved.</p>
         </div>
