@@ -13,10 +13,11 @@ class Notification < ApplicationRecord
   belongs_to :source, polymorphic: true, required: false
   
   scope :unread, -> { where(is_read: false) }
+  scope :ordered, -> { order(created_at: :desc) }
   
   def self.for_user(u)
     return none unless u
-    where(user_id: u.id).order(:created_at)
+    where(user_id: u.id)
   end  
   
   def avatar_url
@@ -24,18 +25,9 @@ class Notification < ApplicationRecord
   end  
   
   def message
-    case topic
-    when Notification.topics[:added_to_company]
-      added_to_company_message
-    when Notification.topics[:removed_from_company]
-      removed_from_company_message
-    when Notification.topics[:added_to_tutor_contacts]
-      added_to_tutor_contacts_message
-    when Notification.topics[:removed_from_tutor_contacts]
-      removed_from_tutor_contacts_message    
-    else
-      ''  
-    end   
+    send("#{self.topic}_message")
+  rescue => e
+    ''     
   end  
   
   def read
@@ -45,18 +37,22 @@ class Notification < ApplicationRecord
   private 
   
   def added_to_company_message
-    I18n.t('notifications.added_to_company')
+    I18n.t('notifications.added_to_company',
+           company_name: source.company&.name)
   end
   
-  def removed_from_company
-    I18n.t('notifications.removed_from_company')
+  def removed_from_company_message
+    I18n.t('notifications.removed_from_company',
+            company_name: source.company&.name)
   end
   
-  def added_to_tutor_contacts
-    I18n.t('notifications.added_to_tutor_contacts')
+  def added_to_tutor_contacts_message
+    I18n.t('notifications.added_to_tutor_contacts',
+           tutor_name: originator&.full_name)
   end
   
   def removed_from_tutor_contacts_message
-    I18n.t('notifications.removed_from_tutor_contacts')
+    I18n.t('notifications.removed_from_tutor_contacts', 
+            tutor_name: originator&.full_name)
   end  
 end  

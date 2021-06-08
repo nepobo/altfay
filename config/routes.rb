@@ -278,9 +278,7 @@ Rails.application.routes.draw do
       post '/schedule', to: 'schedule_items#create'
       delete '/schedule', to: 'schedule_items#destroy'
       post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration', 
-                                            as: :set_user_lesson_duration
-             
-      resources :notifications, only: :show  
+                                            as: :set_user_lesson_duration 
     end
     
     resources :notifications, only: :show  

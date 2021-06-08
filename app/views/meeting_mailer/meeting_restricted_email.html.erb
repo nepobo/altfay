@@ -1,26 +1,15 @@
-<div style="text-align:center; font-family:'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-    <div style="display:inline-block; background-color:#F5F7FB; border:1px solid #d3d3d3; padding: 25px 70px">
+<h2 style="margin-bottom:30px">
+  <%= t('mailer.meeting.meeting_restricted_email.title', name: @meeting.name) %>
+</h2>
 
-      <h2 style="margin-bottom:30px">
-        <%= t('mailer.meeting.meeting_restricted_email.title', name: @meeting.name) %>
-      </h2>
-      
-      <p>
-        <%= t('mailer.meeting.name') %>: <%= @meeting.name %>
-      </p>
-      
-      <p>
-        <%= t('mailer.meeting.tutor') %>: <%= @meeting.owner.full_name %>
-      </p>
-      
-      <p>
-        <%= t('mailer.meeting.meeting_restricted_email.sub_title') %>
-      </p>
-      
-      <p>
-        <small>
-          <%= t("mailer.footer.title_html", url: link_to("altfay.com", Rails.configuration.base_url)) %>
-        </small>  
-      </p>  
-    </div>
-</div>
+<p>
+  <%= t('mailer.meeting.name') %>: <%= @meeting.name %>
+</p>
+
+<p>
+  <%= t('mailer.meeting.tutor') %>: <%= @meeting.owner.full_name %>
+</p>
+
+<p>
+  <%= t('mailer.meeting.meeting_restricted_email.sub_title') %>
+</p>

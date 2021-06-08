@@ -87,7 +87,8 @@ class Company < ApplicationRecord
     user.update_attributes(company_id: nil)
     Notification::Creator.new(user: user,
                               originator: originator,
-                              topic: Notifications.topics[:removed_from_company])
+                              topic: Notifications.topics[:removed_from_company],
+                              source: originator)
                          .perform
   end  
 

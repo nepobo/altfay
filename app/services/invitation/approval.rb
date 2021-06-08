@@ -20,8 +20,7 @@ class Invitation::Approval
   def approve_company_invitation
     ActiveRecord::Base.transaction do
       @user.update_attributes!(company_id: @invitation.company_id)
-      add_to_company_group
-      assign_tutor_role
+      add_to_group
       @invitation.update_attributes!(approved_at: Time.current)
       Notification::Creator.new(user: @user,
                                 originator: @invitation.tutor,
@@ -37,7 +36,7 @@ class Invitation::Approval
   def approve_tutor_invitation
     ActiveRecord::Base.transaction do
       @invitation.tutor.add_subscriber(@user)
-      add_to_tutor_group
+      add_to_group
       @invitation.update_attributes!(approved_at: Time.current)
       Notification::Creator.new(user: @user,
                                 originator: @invitation.tutor,
@@ -50,19 +49,7 @@ class Invitation::Approval
     end      
   end
   
-  def add_to_company_group
-    return true if @invitation.company_group.blank?
-    @invitation.company_group.add_members([@user.id])
-  end
-  
-  def assign_tutor_role
-    return true if @invitation.user_role.blank?
-    return true if @invitation.user_role != 'tutor'
-    return true if @user.tutor?
-    @user.assign_tutor_role
-  end
-  
-  def add_to_tutor_group
+  def add_to_group
     return true if @invitation.group.blank?
     @invitation.group.add_members([@user.id])
   end    

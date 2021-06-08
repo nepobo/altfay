@@ -8,15 +8,11 @@ document.addEventListener('turbo:load', () => {
   if (invitationContainer) {
     const groupId = invitationContainer.dataset.group
     const companyId = invitationContainer.dataset.company
-    const companyGroupId = invitationContainer.dataset.companyGroupId
-    const userRole = invitationContainer.dataset.role
     
     ReactDOM.render(
       <InvitationModal 
         groupId={groupId}  
         companyId={companyId}
-        companyGroupId={companyGroupId}
-        userRole={userRole}
       />,
       invitationContainer,
     )

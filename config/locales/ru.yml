@@ -823,6 +823,7 @@ ru:
     approve_error: Невозможно принять приглашение
     new_invitations: Приглашения от тренеров
     invalid_phone: Некорректный номер телефона
+    invalid_email: Некорректный email
     user_is_already_invited: Вы уже отправляли приглашение на данный номер
     user_is_already_subscribed: Данный пользователь уже является вашим подписчиком
     notification_text: "%{tutor_name} хочет добавить вас в контакты."

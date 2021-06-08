@@ -43,5 +43,12 @@ en:
         subject: Access to meeting `%{name}` has been restricted
         title: Trainer has restricted your access to meeting `%{name}`
         sub_title: If you think it has been done by mistake please contact with the meeting admin
+    invitation:
+      new_tutor_invitation:
+        subject: New invitation from altfay.com
+        text_html: Trainer %{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation
+      new_company_invitation:
+        subject: New invitation from altfay.com
+        text_html: Trainer %{tutor_name} invited you to join %{company_name} on altfay.com. Follow the %{url} link to accept the invitation  
     footer:
       title_html: This email was generated automatically by %{url} support system, please don't reply on it.

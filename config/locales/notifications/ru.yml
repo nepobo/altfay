@@ -1,6 +1,6 @@
-en:
+ru:
   notifications:
-    added_to_company: Вы удалены из компании
-    removed_from_company: Вы были добавлены в компанию
-    added_to_tutor_contacts: Вы были добавлены в контакты тренера
-    removed_from_tutor_contacts: Вы были удалены из списка контактов
+    added_to_company: Вы удалены из компании %{company_name}
+    removed_from_company: Вы были добавлены в компанию %{company_name}
+    added_to_tutor_contacts: Вы были добавлены в контакты тренера %{tutor_name}
+    removed_from_tutor_contacts: Вы были удалены из списка контактов %{tutor_name}

@@ -1,6 +1,6 @@
 en:
   notifications:
-    added_to_company: You added to company
-    removed_from_company: You removed from company
-    added_to_tutor_contacts: You have been added to tutor contacts
-    removed_from_tutor_contacts: You have beed removed from tutor contacts
+    added_to_company: You have been added to company %{company_name}
+    removed_from_company: You have been removed from company %{company_name}
+    added_to_tutor_contacts: You have been added to %{tutor_name} contacts list
+    removed_from_tutor_contacts: You have been deleted from %{tutor_name} contacts list

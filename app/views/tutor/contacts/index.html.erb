@@ -11,11 +11,11 @@
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
     <% if policy(User).add_to_contacts? %>
-      <div class="dropdown">
+      <div class="btn-group">
         <button class="btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5 btn-block-xs dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          <i data-feather="plus"></i> <span class=" mg-l-5"><%= t(".invite_user") %></span>
+          <%= t(".invite_user") %>
         </button>
-        <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="addMembersMenuButton">
           <div id="invitationModal"></div>
           <%= link_to get_invitation_link_invitations_path, class: "dropdown-item", data: { modal: true } do %>
             <%= t(".invite_by_link") %>

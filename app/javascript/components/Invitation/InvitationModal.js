@@ -10,7 +10,7 @@ const emptyContact = { value: '',
                        sending: false, 
                        sent: false }
 
-export default function InvitationModal({ groupId, companyId, companyGroupId, userRole }) { 
+export default function InvitationModal({ groupId, companyId }) { 
   const [open, setOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -19,6 +19,7 @@ export default function InvitationModal({ groupId, companyId, companyGroupId, us
   const handleOpen = (e) => {
     e.preventDefault()
     setContacts([{...emptyContact}])
+    setCompleted(false)
     setOpen(true)
   }
   
@@ -35,11 +36,14 @@ export default function InvitationModal({ groupId, companyId, companyGroupId, us
     
     newContacts.forEach((contact, index) => {
       const invitationData = {
-        phone: contact.value,
         group_id: groupId,
-        company_id: companyId,
-        company_group_id: companyGroupId,
-        role: userRole
+        company_id: companyId
+      }
+      
+      if (contact.type === 'phone') {
+        invitationData['phone'] = contact.value
+      } else {
+        invitationData['email'] = contact.value
       }
       
       client.createInvitation(invitationData)

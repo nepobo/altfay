@@ -1,10 +1,11 @@
 class Api::V1::InvitationsController < DashboardApiController
   
-  def create
-    puts invitation_params
-    
-    invitation_service = Invitation::InvitingByPhone.new(current_user, 
-                                                         invitation_params)
+  def create    
+    invitation_service = if invitation_params[:email].present? 
+      Invitation::InvitingByEmail.new(current_user, invitation_params)
+    else
+      Invitation::InvitingByPhone.new(current_user, invitation_params)
+    end  
                                                          
     if invitation_service.perform 
       render json: {success: true}
@@ -16,9 +17,7 @@ class Api::V1::InvitationsController < DashboardApiController
   private 
   
   def invitation_params
-    params.require(:invitation)
-          .permit(:phone, :email, :group_id, :company_id, 
-                  :company_group_id, :role)
+    params.require(:invitation).permit(:phone, :email, :group_id, :company_id)
   end    
 
 end  

@@ -1,17 +1,11 @@
-<div style="text-align:center; font-family:'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-  <div style="display:inline-block; background-color:#F5F7FB; border:1px solid #d3d3d3; padding: 25px 70px">
+<h1 style="margin-bottom:30px">
+  <%= t('New user request') %>
+</h1>
 
-    <h1 style="margin-bottom:30px">
-      <%= t('New user request') %>
-    </h1>
-
-    <p>
-      <ul>
-        <li><%= @inquiry.name %></li>
-        <li><%= @inquiry.email %></li>
-        <li><%= @inquiry.message %></li>
-      </ul>
-    </p>
-
-  </div>
-</div>
+<p>
+  <ul>
+    <li><%= @inquiry.name %></li>
+    <li><%= @inquiry.email %></li>
+    <li><%= @inquiry.message %></li>
+  </ul>
+</p>

@@ -1,0 +1,6 @@
+<p>
+  <%= t('mailer.invitation.new_tutor_invitation.text_html', 
+         tutor_name: @invitation.tutor&.full_name, 
+         url: link_to(@invitation.url, @invitation.url)) 
+  %>
+</p> 

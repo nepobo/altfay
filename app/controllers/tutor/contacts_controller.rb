@@ -18,7 +18,13 @@ class Tutor::ContactsController < ApplicationController
   end
   
   def destroy
-    User::DeleteContact.new(current_user, @contact).perform
+    if User::DeleteContact.new(current_user, @contact).perform
+      Notification::Creator.new(user: @contact,
+                                originator: current_user,
+                                topic: Notification.topics[:removed_from_tutor_contacts],
+                                source: current_user)
+                           .perform      
+    end
     redirect_to tutor_contacts_path
   end
   

@@ -825,7 +825,8 @@ en:
     approve_success: Invitation has been approved
     approve_error: Unable to approve an invitation
     new_invitations: New invitations
-    invalid_phone: Incorrect phone number
+    invalid_phone: Invalid phone number
+    invalid_email: Invalid email
     user_is_already_invited: User has been already invited
     user_is_already_subscribed: This user is already subscribed to you
     notification_text: "%{tutor_name} invited you to start collaboration."
