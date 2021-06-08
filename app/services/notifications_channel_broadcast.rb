@@ -10,7 +10,9 @@ class NotificationsChannelBroadcast
     ActionCable.server.broadcast(channel,
       success: true,
       action: 'new_notification',
-      notification: NotificationSerializer.new(notification).to_json
+      notification: ApplicationController.
+                    render(partial: 'api/v1/notifications/notification', 
+                           locals: {notification: notification})
     )
   end
   

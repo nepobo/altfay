@@ -13,12 +13,12 @@ class Invitation::InvitingByPhone
       return false
     end
             
-    if user_is_already_subscribed?
-      @message = I18n.t('invitation.user_is_already_subscribed')
-      return false
-    end
+    #if user_is_already_subscribed?
+    #  @message = I18n.t('invitation.user_is_already_subscribed')
+    #  return false
+    #end
     
-    return true if user_is_already_invited?
+    #return true if user_is_already_invited?
     
     invitation = @tutor.invitations.new(phone: @phone, 
                                         group_id: @group_id,

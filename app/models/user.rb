@@ -464,10 +464,10 @@ class User < ApplicationRecord
   end
 
   def add_subscriber(user)
-    return unless user.present?
-    return unless tutor?
-    return if self == user
-    return if has_subscriber?(user)
+    return false unless user.present?
+    return false unless tutor?
+    return true if self == user
+    return true if has_subscriber?(user)
     pupil_subscriptions.create!(user_id: user.id)
   end
 

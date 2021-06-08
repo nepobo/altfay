@@ -89,7 +89,7 @@ class Notifications extends Component {
   
   addNewNotification(data) {
     const newNotification = JSON.parse(data.notification)
-    this.setState({ notifications: this.state.notifications.concat([newNotification]), 
+    this.setState({ notifications: [newNotification].concat(this.state.notifications), 
                     unreadCount: this.state.unreadCount + 1 })
   }
   
@@ -167,19 +167,24 @@ class Notifications extends Component {
             { notifications.length === 0 &&
               <p className="dropdown-item" >{ window.t("notification.no_notification") }</p>
             }
-            { notifications.length > 0 && notifications.map(notification => (
-                <a href={ Routes.notification_path(notification.id) } className="dropdown-item" key={notification.id} data-modal="true">
-                  <div className="media">
-                    <div className="avatar avatar-sm">
-                      <img src={ notification.avatar_url } className="rounded-circle" alt="" />
-                    </div>
-                    <div className="media-body mg-l-15">
-                      <p>{ notification.message }</p>
-                      <span>{ notification.date }</span>
-                    </div>
-                  </div>
-                </a>
-              ))
+            { notifications.length > 0 && 
+              <div style={{maxHeight: '300px', overflowY: 'auto'}}>
+                {
+                  notifications.map(notification => (
+                    <a href={ Routes.notification_path(notification.id) } className={'dropdown-item '} key={notification.id} data-modal="true">
+                      <div className="media">
+                        <div className="avatar avatar-sm">
+                          <img src={ notification.avatar_url } className="rounded-circle" alt="" />
+                        </div>
+                        <div className="media-body mg-l-15">
+                          <p>{ notification.message }</p>
+                          <span>{ notification.date }</span>
+                        </div>
+                      </div>
+                    </a>
+                  ))
+                }
+              </div>
             }
             {/*<div className="dropdown-footer">
               <a href="">{ window.t("notification.view_all_notifications") }</a>

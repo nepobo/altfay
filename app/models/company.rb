@@ -52,9 +52,9 @@ class Company < ApplicationRecord
   alias company_subjects subjects
     
   def add_subscriber(user)
-    return unless user.present?
-    return if has_subscriber?(user)
-    subscriptions.create(user_id: user.id)
+    return false unless user.present?
+    return true if has_subscriber?(user)
+    subscriptions.create!(user_id: user.id)
   end
   
   def has_subscriber?(user)
@@ -85,11 +85,11 @@ class Company < ApplicationRecord
   
   def remove_user(user, originator)
     user.update_attributes(company_id: nil)
-    Notification::Creator.new(user: user,
-                              originator: originator,
-                              topic: Notifications.topics[:removed_from_company],
-                              source: originator)
-                         .perform
+    #Notification::Creator.new(user: user,
+    #                          originator: originator,
+    #                          topic: Notifications.topics[:removed_from_company],
+    #                          source: originator)
+    #                     .perform
   end  
 
   private 

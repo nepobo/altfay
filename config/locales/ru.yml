@@ -816,7 +816,7 @@ ru:
     create_invitation_success: Приглашение успешно отправлено
     create_invitation_error: Произошла ошибка при отправке приглашения
     sms_text: "%{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение"
-    was_successfully_approved: Вы успешно подписаны на тренера %{tutor_name}
+    was_successfully_approved: Приглашение от %{tutor_name} успешно принято 
     unable_to_find_invitation: Приглашение не найдено или оно не активно
     refuse_confirm_text: Вы уверены что хотите отклонить приглашение?
     approve_success: Приглашение принято

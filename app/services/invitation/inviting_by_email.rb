@@ -13,10 +13,10 @@ class Invitation::InvitingByEmail
       return false
     end
             
-    if user_is_already_subscribed?
-      @message = I18n.t('invitation.user_is_already_subscribed')
-      return false
-    end
+    #if user_is_already_subscribed?
+    #  @message = I18n.t('invitation.user_is_already_subscribed')
+    #  return false
+    #end
     
     #return true if user_is_already_invited?
     

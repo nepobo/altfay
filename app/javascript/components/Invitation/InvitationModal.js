@@ -26,6 +26,7 @@ export default function InvitationModal({ groupId, companyId }) {
   const handleClose = (e) => {
     if (e) { e.preventDefault() }
     setOpen(false)
+    Turbo.visit(window.location)
   }
   
   const submit = () => {

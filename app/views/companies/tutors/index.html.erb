@@ -18,17 +18,9 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <div class="dropdown">
-      <button class="btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5 btn-block-xs dropdown-toggle" type="button" id="addMembersMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        <i data-feather="plus"></i> <span class=" mg-l-5"><%= t(".add_tutor") %></span>
-      </button>
-      <div class="dropdown-menu" aria-labelledby="addMembersMenuButton">
-        <%= link_to new_company_tutor_path(@company), class: "dropdown-item" do %>
-          <%= t('.add_tutor') %>
-        <% end %>
-        <div id="invitationModal" data-company="<%= @company.id %>"></div>
-      </div>
-    </div>
+    <%= link_to new_company_tutor_path(@company), class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+      <i data-feather="plus"></i> <%= t('.add_tutor') %>
+    <% end %>
   </div>
 <% end %>
 

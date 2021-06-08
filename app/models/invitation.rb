@@ -10,19 +10,16 @@ class Invitation < ApplicationRecord
                      
   belongs_to :user, required: false
   
-  belongs_to :group, class_name: 'User::Group', 
-                     foreign_key: :group_id, 
-                     required: false
+  belongs_to :group, required: false
   
   belongs_to :company, required: false
                      
-  has_one :notification, as: :notificatable, 
-                         dependent: :destroy
+  #has_one :notification, as: :notificatable, 
+  #                       dependent: :destroy
   
   before_create :init_fields
   after_create :set_phone_e164, if: :invite_by_phone?
-  after_create :approve_if_user_is_registered, if: :invite_by_phone?
-  after_create :approve_if_user_is_registered, if: :invite_by_email?
+  after_create :approve_if_user_is_registered
   
   validates :phone, presence: true, if: :invite_by_phone?
   validates :phone, phone: { possible: true, types: :mobile },
@@ -38,12 +35,12 @@ class Invitation < ApplicationRecord
   end
   
   def send_invitation
-    return true if user.present?
+    return true if approved?
     invite_by_phone? ? send_sms_invitation : send_email_invitation
   end
   
   def approved?
-    self.approved_at.present?
+    self.approved_at.present? && user.present?
   end  
   
   def self.prune_old_records
@@ -83,6 +80,9 @@ class Invitation < ApplicationRecord
   end
   
   def approve_if_user_is_registered
+    return if invite_by_link?
+    
+    puts 'approving'
     #automatically approve if user is registered already
     user = if invite_by_phone? 
       User.find_by_phone_e164 self.phone_e164
@@ -90,8 +90,6 @@ class Invitation < ApplicationRecord
       User.find_by_email self.email
     end  
     return unless user
-    
-    update_attributes(user_id: user.id) if user
     
     Invitation::Approval.new(user, self).perform
   end
