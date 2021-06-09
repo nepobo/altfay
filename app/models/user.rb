@@ -21,7 +21,6 @@ class User < ApplicationRecord
   
   has_one :page, class_name: 'PersonalPage', dependent: :destroy
   has_one :profile, class_name: 'TutorProfile', dependent: :destroy
-  has_one :curated_company, class_name: 'Company', dependent: :nullify
   
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy

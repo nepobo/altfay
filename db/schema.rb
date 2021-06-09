@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_08_103402) do
+ActiveRecord::Schema.define(version: 2021_06_09_102153) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -1243,14 +1243,9 @@ ActiveRecord::Schema.define(version: 2021_06_08_103402) do
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
-    t.integer "room_id"
-    t.string "provider"
     t.string "uid"
-    t.string "name"
     t.string "username"
     t.string "email"
-    t.string "social_uid"
-    t.string "image"
     t.string "password_digest"
     t.boolean "accepted_terms", default: false
     t.datetime "created_at", null: false
@@ -1268,11 +1263,8 @@ ActiveRecord::Schema.define(version: 2021_06_08_103402) do
     t.string "first_name"
     t.string "last_name"
     t.string "phone_e164"
-    t.integer "main_tutor_id"
     t.string "time_zone", default: "UTC"
-    t.integer "meeting_id"
     t.integer "company_id"
-    t.integer "interface", default: 0
     t.boolean "online", default: false
     t.string "remember_token"
     t.boolean "simple_user", default: false
@@ -1280,9 +1272,7 @@ ActiveRecord::Schema.define(version: 2021_06_08_103402) do
     t.string "firebase_id"
     t.datetime "app_registered_at"
     t.index ["company_id"], name: "index_users_on_company_id"
-    t.index ["meeting_id"], name: "index_users_on_meeting_id"
     t.index ["password_digest"], name: "index_users_on_password_digest", unique: true
-    t.index ["room_id"], name: "index_users_on_room_id"
   end
 
   create_table "users_roles", id: false, force: :cascade do |t|

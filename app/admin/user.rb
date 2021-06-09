@@ -1,5 +1,5 @@
 ActiveAdmin.register User do
-  permit_params :room_id, :first_name, :last_name, :username, :email, :social_uid,
+  permit_params :first_name, :last_name, :username, :email,
                 :accepted_terms, :phone_verified, :company_id, :simple_user,
                 :language, :time_zone, :username, 
                 role_ids: [], occupation_ids: [], company_subject_ids: [],
