@@ -204,7 +204,7 @@ en:
       required: Required
     invitation:
       invite: Invite
-      invite_by_phone_or_email: Invite by phone or email
+      invite_by_phone_or_email: Invite by email
       add_phone: Add phone
       add_email: Add email
       close: Close   

@@ -13,10 +13,6 @@ class User < ApplicationRecord
     
   attr_accessor :reset_token
     
-  belongs_to :main_tutor, 
-             class_name: 'User', 
-             foreign_key: :main_tutor_id, 
-             required: false     
   belongs_to :company, required: false
   
   has_one :page, class_name: 'PersonalPage', dependent: :destroy

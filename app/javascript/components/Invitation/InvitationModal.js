@@ -5,7 +5,7 @@ import { Modal, Button } from 'react-bootstrap'
 import { toastrNotification } from '../../helpers/Toastr'
 
 const emptyContact = { value: '', 
-                       type: 'phone', 
+                       type: 'email', 
                        error: '', 
                        sending: false, 
                        sent: false }
@@ -26,7 +26,6 @@ export default function InvitationModal({ groupId, companyId }) {
   const handleClose = (e) => {
     if (e) { e.preventDefault() }
     setOpen(false)
-    Turbo.visit(window.location)
   }
   
   const submit = () => {
@@ -172,7 +171,7 @@ export default function InvitationModal({ groupId, companyId }) {
           </div>
           <div className="row">
             <div className="col-12 mg-t-10">
-              <a href="#" onClick={ev => addContactInput(ev, 'phone')} className="btn btn-white btn-xs">{ window.t('invitation.add_phone') }</a>
+              {/*<a href="#" onClick={ev => addContactInput(ev, 'phone')} className="btn btn-white btn-xs">{ window.t('invitation.add_phone') }</a>*/}
               <a href="#" onClick={ev => addContactInput(ev, 'email')} className="btn btn-white btn-xs mg-l-5">{ window.t('invitation.add_email') }</a>
             </div>
           </div>
