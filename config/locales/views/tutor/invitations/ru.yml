@@ -1,0 +1,36 @@
+ru:
+  tutor:
+    invitations:
+      index:
+        invitations: Приглашения по ссылке
+        new: Новое приглашение
+        no_invitations: Приглашения еще не были созданы
+      list:
+        link: Ссылка
+        group: Группа
+        created: Дата создания
+        expires: Активно до
+        registered_users: Добавлено человек
+        copy: Копировать
+        active: Активно
+        expired: Неактивно
+      show:
+        invitations: Приглашения
+        active: Активно
+        expired: Неактивно
+        status: Статус
+        group: Группа
+        expiry_date: Активно до
+        copy_link_hint: Скопируйте ссылку и разошлите ее людям, которых хотите пригласить
+        destroy_confirm_text: Вы действительно хотите удалить данное приглашение?
+      new:
+        invitations: Приглашения
+        new_invitation: Новое приглашение
+      edit:
+        invitations: Приглашения
+        edit_invitation: Изменить приглашение    
+      form:
+        group: Группа
+        group_hint: Выберите группу, куда вы хотите пригласить пользователей. Вы можете оставить это поле пустым, тогда пользователи будут добавлены в общий список.  
+        expiry_date: Активно до
+        expiry_date_hint: После данной даты приглашение будет неактивно

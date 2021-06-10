@@ -23,7 +23,6 @@ $(document).on('turbo:load', function() {
       uid: $("#meetingEvent").attr("meeting")
     }, {
       received: function(data){
-        console.log(data)
         if(data.action = "started"){
           $("#not-started-conf-message").hide();
           $("#started-conf-message").show();

@@ -1,11 +1,7 @@
 class Api::V1::InvitationsController < DashboardApiController
   
-  def create    
-    invitation_service = if invitation_params[:email].present? 
-      Invitation::InvitingByEmail.new(current_user, invitation_params)
-    else
-      Invitation::InvitingByPhone.new(current_user, invitation_params)
-    end  
+  def create 
+    invitation_service = Invitation::InvitingByEmail.new(current_user, invitation_params)
                                                          
     if invitation_service.perform 
       render json: {success: true}

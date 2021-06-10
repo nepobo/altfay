@@ -1,0 +1,22 @@
+<% content_for :page_title, t('.new_invitation') %>
+
+<% content_for :page_actions do %>
+  <%= link_to :back, class: "d-none d-md-flex btn btn-sm btn-white align-items-center mg-r-5" do %>
+    <i data-feather="corner-down-left"></i> <%= t('back') %>
+  <% end %> 
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.invitations'), tutor_invitations_path(@invitation) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.new_invitation') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <%= render "form", invitation: @invitation %>
+  </div>
+</div>

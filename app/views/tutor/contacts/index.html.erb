@@ -17,7 +17,7 @@
         </button>
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="addMembersMenuButton">
           <div id="invitationModal"></div>
-          <%= link_to get_invitation_link_invitations_path, class: "dropdown-item", data: { modal: true } do %>
+          <%= link_to tutor_invitations_path, class: "dropdown-item" do %>
             <%= t(".invite_by_link") %>
           <% end %> 
         </div>

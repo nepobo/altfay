@@ -1,0 +1,22 @@
+<% content_for :page_title do %>
+  <%= t('.invitations') %>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <%= link_to new_tutor_invitation_path, class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 mg-sm-l-5" do %>
+      <i data-feather="plus"></i> <%= t('.new') %>
+    <% end if policy(Invitation).create? %>
+  </div>
+<% end %>
+
+
+<% if @invitations.any? %>
+  <div class="row">
+    <div class="col-12">
+      <%= render "list", invitations: @invitations %>
+    </div>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_invitations') %>
+<% end %>

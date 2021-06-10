@@ -1,0 +1,50 @@
+<% url = invitation.new_record? ? tutor_invitations_path : tutor_invitation_path(invitation) %>
+
+<%= form_for invitation, 
+    url: url, 
+    method: invitation.new_record? ? :post : :put, 
+    html: {class: "card"} do |f|  
+%>
+  <div class="card-body">
+    <% if invitation.errors.any? %>
+      <div class="alert alert-danger">
+        <ul>
+          <% invitation.errors.full_messages.each do |message| %>
+            <li>
+              <%= message %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    
+    <%= f.hidden_field :mode, value: invitation.mode %>
+    
+    <div class="form-group">
+      <div class="row">
+        <div class="col-12">
+          <%= f.label :group, t('.group'), class: "form-label" %>
+          <%= f.select :group_id, options_for_select(current_user.all_groups.ordered.collect { |group| [group.name, group.id] }, @invitation.group&.id), {include_blank: true}, {class: "form-control"} %>
+          <div class="invalid-feedback d-block"><%= @invitation.errors.full_messages_for(:group_id).first %></div>
+          <div class="tx-12"><%= t('.group_hint') %></div>
+        </div> 
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="row">
+        <div class="col-12">
+          <%= f.label :expires_at, t('.expiry_date'), class: "form-label d-block" %>
+          <%= f.datetime_select :expires_at, { default: Time.current + Invitation::DEFAULT_LIFETIME, minute_step: 10 }, { class: "form-control date-time-input" } %>
+          <div class="invalid-feedback d-block"><%= @invitation.errors.full_messages_for(:expires_at).first %></div>
+          <div class="tx-12"><%= t('.expiry_date_hint') %></div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card-footer text-right">
+    <div class="d-flex">
+       <%= link_to t("cancel"), :back, class: "btn btn-link" %>
+       <%= f.submit invitation.new_record? ? t("create") : t("update"), class: "btn btn-primary ml-auto" %>              
+    </div>
+  </div>
+<% end %>

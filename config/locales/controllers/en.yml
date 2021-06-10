@@ -17,7 +17,12 @@ en:
       surveys:
         create:
           success: Survey has been successfully created
-          error: Unable to create survey    
+          error: Unable to create survey
+    invitations:
+      create:
+        created: Invitation was successfully created
+      update:
+        updated: Invitation was successfully updated         
   pupil:
     courses:
       show:

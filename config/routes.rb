@@ -142,7 +142,9 @@ Rails.application.routes.draw do
       end 
     end
     
-    namespace :tutor do 
+    namespace :tutor do
+      resources :invitations
+      
       resources :contacts do 
         member do 
           get :groups_list
@@ -353,13 +355,7 @@ Rails.application.routes.draw do
       end  
     end  
     
-    resources :invitations, only: [:show, :create] do 
-      get :get_invitation_link, on: :collection
-      member do 
-        post :approve
-        post :refuse
-      end  
-    end
+    resources :invitations, only: :show
     
     resources :instructions
     

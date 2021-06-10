@@ -1,5 +1,6 @@
 class Invitation < ApplicationRecord
   SMS_SENDING_LIMIT = 2
+  DEFAULT_LIFETIME = 2.days
   
   enum mode: { by_phone: 0, 
                by_link: 1,
@@ -27,7 +28,11 @@ class Invitation < ApplicationRecord
 
   validates :email, length: { maximum: 256 },
                     format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
-                    if: :invite_by_email?                   
+                    if: :invite_by_email?
+                      
+  validates :expires_at, presence: true, if: :invite_by_link?                   
+  
+  scope :ordered, -> { order(created_at: :desc) }                                      
   
   def url
     routes = Rails.application.routes.url_helpers
@@ -35,13 +40,18 @@ class Invitation < ApplicationRecord
   end
   
   def send_invitation
-    return true if approved?
+    return true if approved? || expired?
     invite_by_phone? ? send_sms_invitation : send_email_invitation
   end
   
   def approved?
     self.approved_at.present? && user.present?
-  end  
+  end
+  
+  def expired?
+    return false if self.expires_at.blank?
+    self.expires_at < Time.current
+  end    
   
   def self.prune_old_records
     where("created_at <= ?", Time.zone.now - 2.weeks).destroy_all
@@ -71,6 +81,7 @@ class Invitation < ApplicationRecord
     self.key = SecureRandom.hex(16)
     self.email.strip! if self.email
     self.email.downcase! if self.email
+    self.expires_at = Time.current + DEFAULT_LIFETIME if self.expires_at.blank?
   end
   
   def set_phone_e164
@@ -82,7 +93,6 @@ class Invitation < ApplicationRecord
   def approve_if_user_is_registered
     return if invite_by_link?
     
-    puts 'approving'
     #automatically approve if user is registered already
     user = if invite_by_phone? 
       User.find_by_phone_e164 self.phone_e164

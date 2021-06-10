@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_09_102153) do
+ActiveRecord::Schema.define(version: 2021_06_10_115056) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -468,6 +468,7 @@ ActiveRecord::Schema.define(version: 2021_06_09_102153) do
     t.integer "mode", default: 0
     t.integer "company_id"
     t.string "email"
+    t.datetime "expires_at"
     t.index ["key"], name: "index_invitations_on_key"
     t.index ["mode"], name: "index_invitations_on_mode"
   end

@@ -17,7 +17,12 @@ ru:
       surveys:
         create:
           success: Опрос выл успешно создан 
-          error: Произошли ошибки при создании опроса    
+          error: Произошли ошибки при создании опроса
+    invitations:
+      create:
+        created: Приглашение было успешно создано
+      update:
+        updated: Приглашение было успешно изменено         
   pupil:
     courses:
       show:

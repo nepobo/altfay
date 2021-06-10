@@ -2,10 +2,6 @@ env :PATH, ENV['PATH']
 
 set :output, '/opt/rails/fay/shared/log/cron_log.log'
 
-every 2.days do 
-  runner 'Invitation.prune_old_records'
-end
-
 every 15.minutes do
   runner 'Homework::Submission.prune_empty_records'
 end
