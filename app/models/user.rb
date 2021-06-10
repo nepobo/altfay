@@ -102,6 +102,8 @@ class User < ApplicationRecord
                     
   has_many :recordings, class_name: 'Meeting::Recording',
                         foreign_key: :user_id
+                        
+  has_many :invitation_users, dependent: :destroy                      
            
   has_and_belongs_to_many :occupations
   has_and_belongs_to_many :company_subjects, 

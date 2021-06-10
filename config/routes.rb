@@ -143,7 +143,9 @@ Rails.application.routes.draw do
     end
     
     namespace :tutor do
-      resources :invitations
+      resources :invitations do
+        get :users, on: :member
+      end
       
       resources :contacts do 
         member do 

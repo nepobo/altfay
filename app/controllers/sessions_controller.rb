@@ -74,7 +74,7 @@ class SessionsController < ApplicationController
     return unless invitation
     if Invitation::Approval.new(user, invitation).perform
       flash[:success] = I18n.t("invitation.was_successfully_approved", 
-                               tutor_name: invitation.tutor.name)
+                               tutor_name: invitation.tutor.full_name)
     end  
   rescue => e
     logger.error "Error in approving invitation: #{e}"

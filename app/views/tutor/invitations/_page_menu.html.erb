@@ -1,0 +1,17 @@
+<div class="row">
+  <div class="col-md-12 mg-t-10">
+    <ul class="nav nav-line nav-line-profile d-flex justify-content-center">
+      <li class="nav-item">
+        <%= active_link_to tutor_invitation_path(invitation), class: "nav-link", active: :exact do %>
+          <%= t(".details") %>
+        <% end %>
+      </li>
+      <li class="nav-item">
+        <%= active_link_to users_tutor_invitation_path(invitation), class: "nav-link" do %>
+          <%= t(".users") %>
+          <span class="badge badge-light"><%= invitation.users.size %></span>
+        <% end %>
+      </li>
+    </ul>
+  </div>
+</div>

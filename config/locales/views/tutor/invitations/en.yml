@@ -33,4 +33,16 @@ en:
         group: Group 
         group_hint: Select group you want to invite users in. If it's empty users will be added in your general users list.  
         expiry_date: Expiry date
-        expiry_date_hint: After this date the invitation will be inactive   
+        expiry_date_hint: After this date the invitation will be inactive
+        create: Create invitation
+      page_menu:
+        details: Details
+        users: Added users
+      invitation_users:
+        name: Name
+        added_at: Date
+        no_invitation_users: There are no users accepted this invitation
+        unable_to_find: Unable to find users with name %{name}
+      users: 
+        invitations: Invitations
+        added_users: Added users         

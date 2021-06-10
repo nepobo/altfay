@@ -1,0 +1,32 @@
+<% content_for :page_title, t('.added_users') %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.invitations'), tutor_invitations_path %></li>
+      <li class="breadcrumb-item"><%= link_to truncate(@invitation.key, length: 20), tutor_invitation_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('.added_users') %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% content_for :page_actions do %>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <div class="search-form" data-target="search">
+      <input type="search" class="form-control" placeholder="<%= t('search') %>">
+      <button class="btn" disabled type="button"><i data-feather="search"></i></button>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :page_sub_menu do %>
+  <%= render 'page_menu', invitation: @invitation %>
+<% end %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2" data-content="searchable">
+    <%= render "invitation_users", invitation_users: @invitation_users, search: @search %>
+  </div>
+</div>
+
+

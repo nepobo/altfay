@@ -4,7 +4,7 @@ class InvitationsController < ApplicationController
   respond_to :html, :json
 
   def show
-    @invitation = Invitation.find_by_key params[:id]
+    @invitation = Invitation.active.find_by_key params[:id]
     unless @invitation
       flash[:alert] = t('invitation.unable_to_find_invitation')
       redirect_to(root_path) && return

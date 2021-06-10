@@ -30,8 +30,8 @@
             <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#importMembersModal"} do %>
               <%= t("group_member.import_from_file") %>
             <% end %>
-            <!-- <div id="invitationModal" data-group="<%#= @group.id %>"></div> -->
-            <%= link_to get_invitation_link_invitations_path(group_id: @group.id), class: "dropdown-item", data: { modal: true } do %>
+            <div id="invitationModal" data-group="<%= @group.id %>"></div>
+            <%= link_to new_tutor_invitation_path(group_id: @group.id), class: "dropdown-item" do %>
               <%= t("group_member.invite_by_link") %>
             <% end %>
           <% end %>  
@@ -50,7 +50,6 @@
 
 <% content_for :modals do %>
   <%= render "import_members_modal" %>
-  <%= render "invite_by_phone_modal" %>
 <% end %>
 
 <div data-content="searchable">

@@ -1,5 +1,9 @@
 class Tutor::InvitationsController < ApplicationController
-  before_action :find_invitation, only: [:show, :edit, :update, :destroy]
+  before_action :find_invitation, only: [ :show, 
+                                          :edit, 
+                                          :update, 
+                                          :destroy,
+                                          :users ]
   
   def index
     authorize Invitation, :index?
@@ -14,7 +18,9 @@ class Tutor::InvitationsController < ApplicationController
   end  
   
   def new
-    @invitation = current_user.invitations.new(mode: Invitation.modes[:by_link])
+    @invitation = current_user.invitations
+                              .new(mode: Invitation.modes[:by_link])
+    @invitation.group_id = params[:group_id] if params[:group_id].present?                          
   end
   
   def create
@@ -44,6 +50,15 @@ class Tutor::InvitationsController < ApplicationController
     authorize @invitation
     @invitation.destroy
     redirect_to tutor_invitations_path
+  end
+  
+  def users
+    @search = params[:search]
+    base_scope = @invitation.invitation_users
+                            .ordered
+                            .includes(:user)                               
+    base_scope = base_scope.search_by_user_name(@search) if @search                               
+    @invitation_users = base_scope.page(params[:page] || 1).per(8)                               
   end    
   
   private

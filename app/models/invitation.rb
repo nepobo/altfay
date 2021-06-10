@@ -18,6 +18,10 @@ class Invitation < ApplicationRecord
   #has_one :notification, as: :notificatable, 
   #                       dependent: :destroy
   
+  has_many :invitation_users, dependent: :destroy
+  
+  has_many :users, through: :invitation_users
+  
   before_create :init_fields
   after_create :set_phone_e164, if: :invite_by_phone?
   after_create :approve_if_user_is_registered
@@ -32,7 +36,11 @@ class Invitation < ApplicationRecord
                       
   validates :expires_at, presence: true, if: :invite_by_link?                   
   
-  scope :ordered, -> { order(created_at: :desc) }                                      
+  scope :ordered, -> { order(created_at: :desc) }
+  
+  def self.active
+    where('expires_at > ?', Time.current)
+  end                                    
   
   def url
     routes = Rails.application.routes.url_helpers

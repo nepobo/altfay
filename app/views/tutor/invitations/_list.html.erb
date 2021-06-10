@@ -18,7 +18,7 @@
           <td><%= invitation.group&.name || '-' %></td>
           <td><%= l(invitation.created_at, format: :short) %></td>
           <td><%= invitation.expires_at ? l(invitation.expires_at, format: :short) : '-' %></td>
-          <td><%= 0 %></td>
+          <td><%= link_to invitation.users.size, users_tutor_invitation_path(invitation) %></td>
         </tr>
       <% end %>
     </tbody>

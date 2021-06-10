@@ -1,0 +1,37 @@
+<% if invitation_users.any? %>
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th><%= t('.name') %></th>
+          <th><%= t('.added_at') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% invitation_users.each do |invitation_user| %>
+          <tr>
+            <td class="d-flex align-items-center">
+              <%= user_avatar(user: invitation_user.user, size: 'sm', show_online_status: false) %> 
+              <span class="mg-l-5"><%= link_to invitation_user.user.full_name, tutor_contact_path(invitation_user.user) %></span>
+            </td>
+            <td><%= l(invitation_user.created_at, format: :long) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row">
+    <div class="col-12 mg-t-30">
+      <div class="d-flex justify-content-center">
+        <%= paginate(invitation_users) if invitation_users.respond_to?(:total_pages) %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <% if search.present? %>
+    <%= render 'shared/components/no_records_message', message: t('.unable_to_find', name: search) %>
+  <% else %>
+    <%= render 'shared/components/no_records_message', message: t('.no_invitation_users') %>
+  <% end %>  
+<% end %>  
