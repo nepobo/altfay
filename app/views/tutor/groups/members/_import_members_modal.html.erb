@@ -22,21 +22,21 @@
               <label for="file"></label> <%= file_field_tag :file %>
             </div>
           </div>    
-          </br>
+          <!-- </br>
           <div class="row">
             <div class="col-md-12">
               <div class="form-inline">            
                 <div class="custom-control custom-switch">
-                  <%= check_box_tag :send_invitation, true, nil, class: "custom-control-input" %>
-                  <%= label_tag :send_invitation, t("group_member.send_invitation"), class: "custom-control-label" %>
+                  <%#= check_box_tag :send_invitation, true, nil, class: "custom-control-input" %>
+                  <%#= label_tag :send_invitation, t("group_member.send_invitation"), class: "custom-control-label" %>
                 </div>
               </div>
             </div>
-          </div>    
+          </div> -->    
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t("cancel") %></button>
-          <button type="submit" class="btn btn-primary"><%= t("add") %></button>
+          <%= link_to t("cancel"), "#", class: "btn btn-link", data: {dismiss: "modal"} %>
+          <%= submit_tag t("add"), class: "btn btn-primary ml-auto" %>              
         </div>
       <% end %>  
     </div>

@@ -21,28 +21,6 @@
   <div class="col-12">
       <div class="accordion" id="accordionImport">
         <div class="card">
-          <div class="card-header" id="headingOne">
-            <h5 class="mb-0">
-              <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                <%= t("group_member.import.added") %>: <%= @result[:added].size %>
-              </button>
-            </h5>
-          </div>
-
-          <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionImport">
-            <div class="card-body">
-              <ul>
-                <% @result[:added].each do |item| %>
-                  <li>
-                    <%= item[:item] %>
-                  </li>  
-                <% end %>  
-              </ul>  
-            </div>
-          </div>
-        </div>
-        
-        <div class="card">
           <div class="card-header" id="headingTwo">
             <h5 class="mb-0">
               <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">

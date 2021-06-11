@@ -8,11 +8,11 @@ class GroupPolicy < ApplicationPolicy
   end
   
   def add_members?
-    user.tutor? && !record.company_group?
+    record.can_be_managed_by?(user)
   end  
   
   def update?
-    user.tutor? && !record.company_group?
+    record.can_be_managed_by?(user)
   end
   
   def destroy?
@@ -20,8 +20,7 @@ class GroupPolicy < ApplicationPolicy
   end
   
   def invite?
-    return false if record.company_group? && !user.company_admin?
-    user.tutor?
+    record.can_be_managed_by?(user)
   end      
   
   class Scope < Scope

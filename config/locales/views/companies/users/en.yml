@@ -13,6 +13,7 @@ en:
       show:
         write_message: Write message
         users: Users
+        add_subject: Add subject
       company_users_roles_menu:
         all_users: All users
         teachers: Teachers

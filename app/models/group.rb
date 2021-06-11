@@ -115,5 +115,11 @@ class Group < ApplicationRecord
       
   def company_group?
     company.present?
-  end   
+  end
+  
+  def can_be_managed_by?(user)
+    return true if owner == user
+    return true if company && company == user.company
+    false
+  end    
 end  

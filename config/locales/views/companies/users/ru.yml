@@ -13,6 +13,7 @@ ru:
       show:
         users: Пользователи
         write_message: Написать сообщение
+        add_subject: Добавить предмет
       company_users_roles_menu:
         all_users: Все пользователи
         teachers: Учителя

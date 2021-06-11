@@ -51,10 +51,10 @@ class Tutor::Groups::MembersController < ApplicationController
     @applicants = @group.applicants
     
     import = @group.members_imports.new(file: params[:file], 
-                                        send_invitation: params[:send_invitation])
+                                        send_invitation: true)
     if import.save
       @result = import.perform
-      flash.now[:success] = I18n.t("group_member.successfully_imported")
+      flash.now[:success] = t('group_member.successfully_imported')
     else
       flash[:alert] = import.errors.full_messages.first
       redirect_to tutor_group_members_path(@group)

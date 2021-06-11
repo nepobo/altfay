@@ -695,7 +695,7 @@ en:
     successfully_imported: Members have been successfully imported
     import_step_1_text: Download a sample
     import_step_2_text: Open the file in Excel
-    import_step_3_text: Add members' phone number following the sample file
+    import_step_3_text: Add users' emails following the sample file
     import_step_4_text: Save your file in `.csv` format and add in a form bellow
     send_invitation: Send invitations to not registered users
     add_from_contacts: Add from contacts
@@ -705,11 +705,12 @@ en:
     import:
       page_title: Import members into group %{group}
       incorrect_phone_number: Incorrect phone number
+      invalid_email: Invalid email
       in_the_group_already: Is already a member of the group
       user_is_not_registered: User isn't registered, unable to send invitation
       user_has_already_invited: User has been already invited
       added: Successfully added
-      failed: Not added
+      failed: Not invited
       invited: Invited
   group_content:
     documents: Documents

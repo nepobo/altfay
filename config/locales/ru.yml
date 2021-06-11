@@ -696,7 +696,7 @@ ru:
     successfully_imported: Файл успешно обработан
     import_step_1_text: Скачайте файл образец
     import_step_2_text: Откройте данный файл в редакторе Excel
-    import_step_3_text: Добавьте номера телефонов людей в порядке, указанном в файле
+    import_step_3_text: Добавьте email людей в порядке, указанном в файле
     import_step_4_text: Сохраните файл в формате csv и укажите его в форме ниже
     send_invitation: Отправить приглашение незарегистрированным пользователям
     add_from_contacts: Добавить из списка контактов
@@ -706,11 +706,12 @@ ru:
     import:
       page_title: Импорт участников в группу %{group}
       incorrect_phone_number: Неверный номер телефона
+      invalid_email: Некорректный email
       in_the_group_already: Пользователь уже состоит в группе
       user_is_not_registered: Пользователь не зарегистрирован, приглашение не отправлено
       user_has_already_invited: Пользователь уже приглашён
       added: Успешно добавлено
-      failed: Не добавлено
+      failed: Не отправлено
       invited: Приглашений отправлено
   group_content:
     documents: Документы
