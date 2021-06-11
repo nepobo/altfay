@@ -9,7 +9,7 @@ module Chat
                            dependent: :destroy
     
     after_create :update_unread_messages_counter
-    #after_create :send_notifications
+    after_create :send_notifications
     
     scope :ordered, -> { order('created_at DESC') }
     scope :search_by_body_or_attachment_name, 
@@ -50,8 +50,7 @@ module Chat
     end 
     
     def send_notifications
-      Push::NewChatMessageNotification.new(conversation.participants,
-                                           self)
+      Push::NewChatMessageNotification.new(conversation.participants,self)
                                       .perform     
     end    
   end

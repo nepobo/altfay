@@ -12,11 +12,10 @@ class Push::NewChatMessageNotification
     if conversation.mode_group? 
       Push::Sender.new(@users,
                        conversation.name,
-                       strip_tags(@message.body),
-                       '/ru/conversations/2034')
+                       strip_tags(@message.body))
                   .perform
     else
-      
+      true
     end                
   end
 end
