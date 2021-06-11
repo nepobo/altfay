@@ -154,6 +154,9 @@ GEM
     capistrano-rbenv (2.1.4)
       capistrano (~> 3.1)
       sshkit (~> 1.3)
+    capistrano-rpush (0.2.1)
+      capistrano (~> 3.9, >= 3.9.1)
+      rpush (>= 2.7)
     capistrano-yarn (2.0.2)
       capistrano (~> 3.0)
     capistrano3-puma (5.0.4)
@@ -584,6 +587,7 @@ DEPENDENCIES
   capistrano-nvm
   capistrano-rails
   capistrano-rbenv
+  capistrano-rpush
   capistrano-yarn
   capistrano3-puma
   capybara (~> 2.13)

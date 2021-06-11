@@ -1,20 +1,22 @@
 # Load DSL and set up stages
-require "capistrano/setup"
+require 'capistrano/setup'
 
 # Include default deployment tasks
-require "capistrano/deploy"
+require 'capistrano/deploy'
 
-require "capistrano/scm/git"
+require 'capistrano/scm/git'
 install_plugin Capistrano::SCM::Git
 
-require "capistrano/rbenv"
-require "capistrano/rails"
-require "capistrano/rails/migrations"
-require "capistrano/bundler"
-require "capistrano/puma"
-require "capistrano/nvm"
-require "capistrano/yarn"
-require "whenever/capistrano"
+require 'capistrano/rbenv'
+require 'capistrano/rails'
+require 'capistrano/rails/migrations'
+require 'capistrano/bundler'
+require 'capistrano/puma'
+require 'capistrano/nvm'
+require 'capistrano/yarn'
+require 'whenever/capistrano'
+require 'capistrano/rpush'
+install_plugin Capistrano::Rpush
 install_plugin Capistrano::Puma
 install_plugin Capistrano::Puma::Daemon
 
