@@ -12,7 +12,8 @@ class Push::NewChatMessageNotification
     if conversation.mode_group? 
       Push::Sender.new(@users,
                        conversation.name,
-                       strip_tags(@message.body))
+                       strip_tags(@message.body),
+                       'https://altfay.com/conversations/2312')
                   .perform
     else
       true

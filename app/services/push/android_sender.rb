@@ -16,10 +16,13 @@ class Push::AndroidSender
     n.registration_ids = @registration_ids
     n.priority = 'high'
     n.content_available = true
-    n.notification = { body: @message,
-                       title: @title,
-                       link: @link
-                     }
+    n.notification = { 
+      body: @message,
+      title: @title
+    }
+    n.data = {
+      link: @link  
+    }                 
     n.save!
   end
 end
