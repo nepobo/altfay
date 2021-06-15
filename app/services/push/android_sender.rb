@@ -21,7 +21,7 @@ class Push::AndroidSender
       title: @title
     }
     n.data = {
-      link: @link  
+      notificationLink: @link  
     }                 
     n.save!
   end
