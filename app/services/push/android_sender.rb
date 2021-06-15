@@ -18,7 +18,8 @@ class Push::AndroidSender
     n.content_available = true
     n.notification = { 
       body: @message,
-      title: @title
+      title: @title,
+      tag: "chatMessages"
     }
     n.data = {
       notificationLink: @link  
