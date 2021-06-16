@@ -11,7 +11,11 @@ class RegistrationsController < ApplicationController
 	  if @registration.register
        login(@registration.user)
     else 
-       render :new, status: 422 
+       #render :new, status: 422 
+       respond_to do |format|
+         format.turbo_stream
+         format.html
+       end
     end    
   end
   

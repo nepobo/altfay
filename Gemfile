@@ -40,7 +40,7 @@ gem 'bootsnap', '>= 1.4.4', require: false
 # Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
 # to manage application-like JavaScript in Rails.
 gem 'webpacker', '~> 4.x'
-gem 'js-routes'
+gem 'js-routes', '2.0.0'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.5'
