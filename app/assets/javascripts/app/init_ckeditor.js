@@ -7,5 +7,3 @@ ready = function() {
 };
 
 $(document).on('turbo:load', ready);
-
-//$(document).on('page:load', ready);

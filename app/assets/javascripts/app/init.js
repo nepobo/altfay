@@ -50,33 +50,37 @@ $(document).on('turbo:load', function() {
     
   $('.toast').toast('show');
     
-  var phoneInput = document.querySelector('.phone-input');
-  if (phoneInput) {
-    var curCountry = $(".phone-input").data('country');
-    var inputName = $(".phone-input").data('input');
-    var scriptUrl = $(".phone-input").data('script');
-    var country;
-    if (curCountry) {
-      country = curCountry
-    } else {
-      country = "ru"
+  var initPhoneInput = function() {
+    var phoneInput = document.querySelector('.phone-input');
+    if (phoneInput) {
+      var curCountry = $(".phone-input").data('country');
+      var inputName = $(".phone-input").data('input');
+      var scriptUrl = $(".phone-input").data('script');
+      var country;
+      if (curCountry) {
+        country = curCountry
+      } else {
+        country = "ru"
+      };
+      window.intlTelInput(phoneInput, {
+        preferredCountries: ["ru", "us"],
+        autoPlaceholder: "aggressive",
+        formatOnDisplay: true,
+        separateDialCode: true,
+        initialCountry: country,
+        hiddenInput: inputName,
+        geoIpLookup: function(success, failure) {
+          $.get("https://api.ipdata.co?api-key=e1b3dac13fa0e600f84dcadd1963893ba4cb52af830964b0bc4f2c62", function() {}, "jsonp").always(function(resp) {
+            var countryCode = (resp && resp.country_code) ? resp.country_code : "ru";
+            success(countryCode);
+          });
+        },
+        utilsScript: scriptUrl,
+      });
     };
-    window.intlTelInput(phoneInput, {
-      preferredCountries: ["ru", "us"],
-      autoPlaceholder: "aggressive",
-      formatOnDisplay: true,
-      separateDialCode: true,
-      initialCountry: country,
-      hiddenInput: inputName,
-      geoIpLookup: function(success, failure) {
-        $.get("https://api.ipdata.co?api-key=e1b3dac13fa0e600f84dcadd1963893ba4cb52af830964b0bc4f2c62", function() {}, "jsonp").always(function(resp) {
-          var countryCode = (resp && resp.country_code) ? resp.country_code : "ru";
-          success(countryCode);
-        });
-      },
-      utilsScript: scriptUrl,
-    });
   };
+  
+  initPhoneInput();
   
   $('#sidebarCollapse').on('click', function () {
     $('#sidebar').toggleClass('active');
@@ -204,8 +208,4 @@ $(document).on('turbo:load', function() {
     locale: currentLocale,
     defaultDate: moment("12-25-1995", "MM-DD-YYYY"),
   });
-
-  $("#pupilVideoFilters select").on("change", function(){
-    $(this).closest("form").submit();
-  })
 })

@@ -31,7 +31,7 @@
 //= require js.cookie
 //= require browser_timezone_rails/set_time_zone
 //= require recurring_select
-// require js-routes
+//= require js-routes
 //= require viewer/viewer.min 
 //= require viewer/jquery-viewer.min
 //= require jquery-ui/widgets/sortable
