@@ -161,7 +161,7 @@ class CourseViewer extends React.Component {
     }
   }
     
-  render() {   
+  render() {
     const { course, currentLection, fullWidth, trackers, progress, 
             prevLection, nextLection, finishCourseMessageIsActive } = this.state,
           { locale } = this.props.match.params,
