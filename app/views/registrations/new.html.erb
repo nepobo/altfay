@@ -8,9 +8,7 @@
           <div class="card-body">
             <h1 class="font-bold text-center tx-24 mg-b-20"><%= t("signup.subtitle") %></h1>
             
-            <%= turbo_frame_tag "registration_form" do %>
-              <%= render 'form', registration: @registration %>
-            <% end %>
+            <%= render 'form', registration: @registration %>
             
             <p class="text-center mt-4">
               <%= t("already_have_account") %> <%= link_to t("login") , login_path %>.

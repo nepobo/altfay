@@ -8,7 +8,11 @@ class RegistrationsController < ApplicationController
   
   def create
     @registration = Registration.new(registration_params)
-	  login(@registration.user) && return if @registration.register 
+	  if @registration.register
+      login(@registration.user)
+    else
+      render :new, status: 422
+    end     
   end
   
   private

@@ -1,5 +1,3 @@
-
-
 class PasswordResetsController < ApplicationController
   skip_before_action :ensure_user_logged_in
   before_action :find_user,  only: [:edit, :update]
@@ -12,17 +10,19 @@ class PasswordResetsController < ApplicationController
   def create
     @user = User.find_by_phone_number(params[:password_reset][:phone])
     if @user
+      session[:pr_user_id] = @user.id
+      
       sms = SmsService.new({ user: @user,
-                             action_type: "reset_password" })
+                             action_type: 'reset_password' })
 
       if sms.perform
-        render :verify_code
+        redirect_to verify_code_password_resets_path
       else
-        flash.now[:alert] = sms.error_message
+        @error = sms.error_message
         render :new, status: 422
       end
     else
-      flash[:alert] = I18n.t("no_user_phone_exists")
+      flash[:alert] = t('no_user_phone_exists')
       redirect_to new_password_reset_path
     end
   end
@@ -30,36 +30,42 @@ class PasswordResetsController < ApplicationController
   def edit
   end
   
+  def verify_code
+    @user = User.find_by_id session[:pr_user_id]
+  end  
+  
   def verify
-    @user = User.find_by_phone_number params[:phone]
+    @user = User.find_by_id session[:pr_user_id]
+    
     v = ValidatePin.new(params[:code], @user)
 
     if v.perform
       redirect_to edit_password_reset_path(@user)
       session[:authenticated] = true
     else
-      flash.now[:alert] = v.error_message
-      render :verify_code
+      flash[:alert] = v.error_message
+      redirect_to verify_code_password_resets_path
     end
   end  
 
   def update
     if params[:user][:password].empty?
-      flash[:alert] = I18n.t("password_empty_notice")
-      render 'edit'
+      @error = t('password_empty_notice')
+      render 'edit', status: 422
     elsif params[:user][:password].length < 6
-      flash.now[:alert] = I18n.t("password_short_notice")
-      render 'edit'  
+      @error = t('password_short_notice')
+      render 'edit', status: 422  
     elsif params[:user][:password] != params[:user][:password_confirmation]
-      flash.now[:alert] = I18n.t("password_different_notice")
-      render 'edit'
+      @error = t('password_different_notice')
+      render 'edit', status: 422
     elsif @user.save_password(user_params)
       session[:authenticated] = false
-      flash[:success] = I18n.t("password_reset_success")
+      session.delete(:pr_user_id)
+      flash[:success] = t('password_reset_success')
       redirect_to root_url
     else
-      flash.now[:alert] = I18n.t("unable_to_change_password")
-      render 'edit'
+      @error = t('unable_to_change_password')
+      render 'edit', status: 422
     end
   end
 

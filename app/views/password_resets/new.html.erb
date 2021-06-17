@@ -10,11 +10,12 @@
 
             <p class="text-center mb-6"><%= t("forgot_password.subtitle") %></p>
 
-            <%= form_for(:password_reset, url: password_resets_path, html: {class: "mb-6", data: {turbo: false}}) do |f| %>
+            <%= form_for(:password_reset, url: password_resets_path, html: {class: "mb-6"}) do |f| %>
+              
+              <%= render 'shared/alert', message: @error if @error %>
               
               <div class="form-group" data-controller="phone-input">
                 <%= f.label t("phone"), class: "sr-only" %>
-                <%#= f.text_field :phone, class: "form-control form-control-lg", placeholder: true %>
                 <%= phone_field_tag :phone, nil, class: "form-control form-control-lg phone-input", placeholder: true, required: true, data: {input: "password_reset[phone]", script: asset_url('libphonenumber/utils.js'), "phone-input-target" => "input"} %>
               </div>
               

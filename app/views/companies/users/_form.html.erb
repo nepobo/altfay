@@ -2,7 +2,7 @@
   as: :registration, 
   url: company_tutors_path(company), 
   method: :post,
-  html: {class: "mb-6", data: {turbo: false}} do |f|  
+  html: {class: "mb-6"} do |f|  
 %> 
   <div class="card-body">
     <%= f.hidden_field :time_zone, value: current_user.time_zone %>

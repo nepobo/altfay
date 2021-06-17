@@ -48,6 +48,7 @@ Rails.application.routes.draw do
   
     # Password reset resources.
     resources :password_resets, only: [:index, :new, :create, :edit, :update] do 
+      get :verify_code, on: :collection
       post :verify, as: :verify, on: :member
     end  
 

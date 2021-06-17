@@ -2,7 +2,7 @@ $(document).on('turbo:load', function() {
   var controller = $("body").data('controller');
   var action = $("body").data('action');
 
-  if (controller == "password_resets" && action == "create" || 
+  if (controller == "password_resets" && action == "verify_code" || 
       controller == "account_activations" ){
     
     if ($("#resend-code").length) {
