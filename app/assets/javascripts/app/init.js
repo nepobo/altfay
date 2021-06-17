@@ -46,42 +46,10 @@ $(document).on('turbo:load', function() {
       $('#mainMenuOpen').removeClass('d-none');
       $(this).addClass('d-none');
     });
-  }
+  };
     
   $('.toast').toast('show');
-    
-  var initPhoneInput = function() {
-    var phoneInput = document.querySelector('.phone-input');
-    if (phoneInput) {
-      var curCountry = $(".phone-input").data('country');
-      var inputName = $(".phone-input").data('input');
-      var scriptUrl = $(".phone-input").data('script');
-      var country;
-      if (curCountry) {
-        country = curCountry
-      } else {
-        country = "ru"
-      };
-      window.intlTelInput(phoneInput, {
-        preferredCountries: ["ru", "us"],
-        autoPlaceholder: "aggressive",
-        formatOnDisplay: true,
-        separateDialCode: true,
-        initialCountry: country,
-        hiddenInput: inputName,
-        geoIpLookup: function(success, failure) {
-          $.get("https://api.ipdata.co?api-key=e1b3dac13fa0e600f84dcadd1963893ba4cb52af830964b0bc4f2c62", function() {}, "jsonp").always(function(resp) {
-            var countryCode = (resp && resp.country_code) ? resp.country_code : "ru";
-            success(countryCode);
-          });
-        },
-        utilsScript: scriptUrl,
-      });
-    };
-  };
-  
-  initPhoneInput();
-  
+      
   $('#sidebarCollapse').on('click', function () {
     $('#sidebar').toggleClass('active');
   });
@@ -111,72 +79,13 @@ $(document).on('turbo:load', function() {
     });
   };  
 
-  // going back to contact list
-  // for mobile interaction only
-  $('#contactContentHide').on('click touch', function(e){
-    e.preventDefault();
-
-    $('body').removeClass('contact-content-show contact-options-show');
-    //$('body').addClass('contact-content-visible');
-
-    $('#mainMenuOpen').removeClass('d-none');
-    $(this).addClass('d-none');
-  });
-
-  $("a[data-toggle='contactOptions']").on('click', function(e){
-    e.preventDefault();
-    $('body').toggleClass('contact-options-show');
-  })
-  
   $("a[data-toggle='mainContent']").on('click', function(e){
     e.preventDefault();
     //hideSidebar();
-  })
+  });
   
   $(window).resize(function(){
     $('body').removeClass('contact-options-show');
-  })
-
-  $.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {
-      icons: {
-          time: 'fa fa-clock',
-          date: 'fa fa-calendar',
-          up: 'fa fa-arrow-up',
-          down: 'fa fa-arrow-down',
-          previous: 'fa fa-chevron-left',
-          next: 'fa fa-chevron-right',
-          today: 'fa fa-calendar-check-o',
-          clear: 'fa fa-trash',
-          close: 'fa fa-times'
-      },
-      tooltips: {
-          today: 'Перейти к дате',
-          clear: 'Очистить',
-          close: 'Закрыть',
-          selectMonth: 'Выбрать месяц',
-          prevMonth: 'Пред. месяц',
-          nextMonth: 'След. месяц',
-          selectYear: 'Выбрать год',
-          prevYear: 'Пред. год',
-          nextYear: 'След. год',
-          selectDecade: 'Select Decade',
-          prevDecade: 'Previous Decade',
-          nextDecade: 'Next Decade',
-          prevCentury: 'Previous Century',
-          nextCentury: 'Next Century',
-          pickHour: 'Выбрать час',
-          incrementHour: 'Увеличить',
-          decrementHour: 'Уменьшить',
-          pickMinute: 'Выбрать минуты',
-          incrementMinute: 'Увеличить',
-          decrementMinute: 'Уменьшить',
-          pickSecond: 'Pick Second',
-          incrementSecond: 'Increment Second',
-          decrementSecond: 'Decrement Second',
-          togglePeriod: 'Toggle Period',
-          selectTime: 'Указать время',
-          selectDate: 'Указать дату'
-      }
   });
   
   if (currentLocale == "ru") {
@@ -203,9 +112,5 @@ $(document).on('turbo:load', function() {
       order: ["1ый", "2ой", "3ий", "4ый", "5ый", "Последний"]
     }
   }
-
-  $('#datetimepicker').datetimepicker({
-    locale: currentLocale,
-    defaultDate: moment("12-25-1995", "MM-DD-YYYY"),
-  });
-})
+  
+});

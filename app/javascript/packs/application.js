@@ -31,3 +31,5 @@ import '../components/SurveyCreator/index'
 import '../components/TransformationBook/index'
 import '../components/FileUploader/index'
 import '../components/Invitation/index'
+
+import 'controllers'

@@ -38,10 +38,10 @@
       <br/>
     <% end %>
     <div class="row">
-      <div class="col-12">
+      <div class="col-12" data-controller="phone-input">
         <%= f.label t("phone"), class: "form-label" %>
         <div class="input-icon">
-          <%= phone_field_tag :short_phone, @user.phone_e164, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164), input: "user[phone]", script: asset_url('libphonenumber/utils.js')} %>
+          <%= phone_field_tag :short_phone, @user.phone_e164, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164), input: "user[phone]", script: asset_url('libphonenumber/utils.js'), "phone-input-target" => "input"} %>
         </div>
         <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:phone).first %></div>
       </div> 

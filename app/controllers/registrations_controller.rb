@@ -8,15 +8,7 @@ class RegistrationsController < ApplicationController
   
   def create
     @registration = Registration.new(registration_params)
-	  if @registration.register
-       login(@registration.user)
-    else 
-       #render :new, status: 422 
-       respond_to do |format|
-         format.turbo_stream
-         format.html
-       end
-    end    
+	  login(@registration.user) && return if @registration.register 
   end
   
   private

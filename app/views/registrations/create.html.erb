@@ -1,4 +1,8 @@
-<%= turbo_stream.replace("user_registration_form", 
-                         partial: 'registrations/form', 
-                         locals: { registration: @registration }) 
-%>
+<%= turbo_frame_tag "registration_form" do %>
+  <%= render 'form', registration: @registration %>
+  
+  <script type="text/javascript">
+    alert('hello!');
+    initPhoneInput();
+  </script>
+<% end %>

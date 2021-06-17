@@ -1,4 +1,8 @@
-<%= form_for registration, url: create_user_path, method: :post, html: {class: "mb-6"} do |f|  %> 
+<%= form_for registration, 
+             url: create_user_path, 
+             method: :post, 
+             html: {class: "mb-6"} do |f|  
+%> 
   <%= f.hidden_field :time_zone, value: cookies["browser.timezone"] %>
   <%= f.hidden_field :language, value: I18n.locale || "default" %>
   <%= f.hidden_field :tutor_id, value: params[:tutor_id] || registration.tutor_id %>
@@ -28,12 +32,12 @@
     </div>  
     <div class="row">
       <div class="col-md-6">
-        <div class="form-group">
+        <div class="form-group" data-controller="phone-input">
           <%= f.label :phone, class: "form-label" do %>
             <%= t("phone") %>
             <span class="form-required">*</span>
           <% end %>
-          <%= phone_field_tag :short_phone, registration.phone, class: "form-control phone-input #{form_is_invalid?(registration, :phone)}", placeholder: t("phone"), required: true, data: {input: "registration[phone]", script: asset_url('libphonenumber/utils.js')} %>
+          <%= phone_field_tag :short_phone, registration.phone, class: "form-control phone-input #{form_is_invalid?(registration, :phone)}", placeholder: t("phone"), required: true, data: {input: "registration[phone]", script: asset_url('libphonenumber/utils.js'), "phone-input-target" => "input"} %>
           <div class="invalid-feedback d-block"><%= registration.errors.full_messages_for(:phone).first %></div>
         </div>
       </div>
