@@ -1,8 +1,8 @@
-class ValidatePin
+class PinValidator
 
   def initialize(code, user)
     @user = user
-    @pin = @user.pins.find_by_code(code)
+    @pin = @user.pins.find_by_code(code.strip)
   end
 
   def perform

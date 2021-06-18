@@ -1,5 +1,3 @@
-
-
 class AccountActivationsController < ApplicationController
   include Verifier
 
@@ -7,18 +5,18 @@ class AccountActivationsController < ApplicationController
   skip_before_action :ensure_user_activated?
   
   def new
-    unless current_user.allowed_to_send_new_pin_for_action?("activate_account")
-      render :verify_code
+    unless current_user.allowed_to_send_new_pin_for_action?('activate_account')
+      redirect_to account_activation_verify_code_path
       return
     end  
   end
   
   def request_code
     sms = SmsService.new({ user: current_user,
-                           action_type: "activate_account" })
+                           action_type: 'activate_account' })
 
     if sms.perform
-      render :verify_code
+      redirect_to account_activation_verify_code_path
     else
       flash[:alert] = sms.error_message
       redirect_to account_activation_path(current_user)
@@ -27,27 +25,29 @@ class AccountActivationsController < ApplicationController
   
   def submit_code
     unless request.post? 
-      render(:verify_code) && return
+      redirect_to account_activation_verify_code_path
+      return
     end
     
-    v = ValidatePin.new(params[:code], current_user)
+    v = PinValidator.new(params[:code], current_user)
 
     if v.perform
       current_user.activate
-      flash[:success] = I18n.t("verify.activated")
+      flash[:success] = t('verify.activated')
       approve_invitation if session[:invitation_key].present?
       register_on_meeting if session[:registration_on_meeting_id].present?
       redirect_to return_to_url(current_user)
     else
       flash[:alert] = v.error_message
-      render :verify_code
+      redirect_to account_activation_verify_code_path
     end
   end  
 
   private
   
   def ensure_unauthenticated
-    redirect_to(tutor_contacts_path) && return if current_user && current_user.activated?
+    redirect_to(tutor_contacts_path) && return if current_user && 
+                                                  current_user.activated?
   end
   
   def approve_invitation
@@ -64,21 +64,21 @@ class AccountActivationsController < ApplicationController
     meeting = Meeting.find_by_id session[:registration_on_meeting_id]
     return unless meeting
     if meeting.register(candidate: current_user)
-      flash[:success] = I18n.t('meeting.registration.success')
+      flash[:success] = t('meeting.registration.success')
     else
-      flash[:alert] = I18n.t('meeting.registration.error')
+      flash[:alert] = t('meeting.registration.error')
     end
     session[:return_to] = meetings_path
   rescue => e
     logger.error "Error on meeting registration: #{e}"
     Rollbar.error(e)
-    flash[:alert] = I18n.t('meeting.registration.error')
+    flash[:alert] = t('meeting.registration.error')
   ensure
     session.delete :registration_on_meeting_id
   end
   
   #def calculate_time_left_to_new_pin
   #  last_pin = @user.pins.last
-  #  (last_pin.created_at + User::SMS_DELIVERY_DELAY_IN_MINUTES.minutes - Time.now).round
+  #  (last_pin.created_at + 2.minutes - Time.now).round
   #end  
 end

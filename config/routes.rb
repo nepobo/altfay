@@ -71,13 +71,22 @@ Rails.application.routes.draw do
       patch '/update_language', to: 'users#update_language', 
                                 as: :update_user_language
             
-      get '/:user_uid/account_activations', to: 'account_activations#new', 
-                                            as: :account_activation
-      post '/:user_uid/account_activations', to: 'account_activations#request_code', 
-                                             as: :account_activation_request_code
-      match '/:user_uid/account_activations/submit_code', to: 'account_activations#submit_code',
-                                                          via: [:get, :post],  
-                                                          as: :account_activation_submit_code
+      get '/:user_uid/account_activations', 
+      to: 'account_activations#new', 
+      as: :account_activation
+      
+      get '/:user_uid/account_activations/verify_code', 
+      to: 'account_activations#verify_code', 
+      as: :account_activation_verify_code                                      
+      
+      post '/:user_uid/account_activations', 
+      to: 'account_activations#request_code', 
+      as: :account_activation_request_code
+      
+      match '/:user_uid/account_activations/submit_code', 
+      to: 'account_activations#submit_code',
+      via: [:get, :post],  
+      as: :account_activation_submit_code
     end
     
     scope module: 'market' do

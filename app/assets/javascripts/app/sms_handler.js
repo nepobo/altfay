@@ -3,10 +3,14 @@ $(document).on('turbo:load', function() {
   var action = $("body").data('action');
 
   if (controller == "password_resets" && action == "verify_code" || 
-      controller == "account_activations" ){
+      controller == "account_activations" && action == "verify_code"){
     
     if ($("#resend-code").length) {
       function smsTimer() {
+        if (window.timerInterval) {
+          clearInterval(window.timerInterval);
+          delete window.timerInterval;
+        };
         var timeInterval = $("#timer").data("delay");
         $("#resend-code").hide();
         var counter = timeInterval;
@@ -19,6 +23,7 @@ $(document).on('turbo:load', function() {
           };
           $('#timer').text(counter);
         }, 1000);
+        window.timerInterval = interval
       };
 
       $(function() {

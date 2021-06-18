@@ -37,7 +37,7 @@ class PasswordResetsController < ApplicationController
   def verify
     @user = User.find_by_id session[:pr_user_id]
     
-    v = ValidatePin.new(params[:code], @user)
+    v = PinValidator.new(params[:code], @user)
 
     if v.perform
       redirect_to edit_password_reset_path(@user)
