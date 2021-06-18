@@ -12,11 +12,6 @@ gem 'rails', '~> 6.0.0'
 #gem 'puma', '~> 3.7'
 gem 'puma', '~> 4.3.8'
 
-# Use SQLite as the primary database.
-group :development, :test do
-  gem 'pg', '~> 0.18'
-end
-
 # Use SCSS for stylesheets
 gem 'sass-rails', '>= 5'
 
@@ -25,6 +20,8 @@ gem 'uglifier', '>= 1.3.0'
 
 # See https://github.com/rails/execjs#readme for more supported runtimes
 gem 'mini_racer', platforms: :ruby
+
+gem 'pg', '~> 0.18'
 
 gem 'hotwire-rails'
 
@@ -40,7 +37,7 @@ gem 'bootsnap', '>= 1.4.4', require: false
 # Webpacker makes it easy to use the JavaScript pre-processor and bundler webpack 4.x.x+
 # to manage application-like JavaScript in Rails.
 gem 'webpacker', '~> 4.x'
-gem 'js-routes', '1.4.14'
+gem 'js-routes', '1.4.9'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.5'
@@ -123,11 +120,6 @@ gem 'rack-cors'
 gem 'recaptcha'
 
 gem 'exception-track'
-
-group :production do
-  # Use a postgres database in production.
-  gem 'pg', '~> 0.18'
-end
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
