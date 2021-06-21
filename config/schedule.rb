@@ -11,7 +11,7 @@ every 1.day, at: '4pm' do
 end
 
 every 1.day, at: '11pm' do
-  command "backup perform -t fay_backup"
+  command 'backup perform -t fay_backup'
 end
 
 every 15.minutes do

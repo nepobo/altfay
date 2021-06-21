@@ -21,7 +21,7 @@ tutor = User.create(
   time_zone: "Samara"
 )
 
-tutor.add_role(:tutor)
+tutor.assign_tutor_role
 
 pupil1 = User.create(
   first_name: Faker::Name.first_name,
