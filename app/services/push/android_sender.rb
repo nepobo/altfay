@@ -19,10 +19,11 @@ class Push::AndroidSender
     n.notification = { 
       body: @message,
       title: @title,
-      tag: "chatMessages"
+      tag: "chatMessages",
+      click_action: "Open_URI"
     }
     n.data = {
-      notificationLink: @link  
+      uri: @link  
     }                 
     n.save!
   end
