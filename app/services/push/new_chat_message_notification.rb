@@ -14,10 +14,12 @@ class Push::NewChatMessageNotification
       Push::Sender.new(@users,
                        conversation.name,
                        strip_tags(@message.body),
-                       conversation_url(@message.conversation))
+                       "#")
                   .perform
     else
       true
     end                
   end
 end
+
+#conversation_url(@message.conversation)
