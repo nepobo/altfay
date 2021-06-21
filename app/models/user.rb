@@ -505,8 +505,8 @@ class User < ApplicationRecord
   end
   
   def assign_tutor_role
-    create_personal_page!
-    create_tutor_profile!
+    create_personal_page
+    create_tutor_profile
     remove_role(:pupil)
     add_role(:tutor)
   end  
