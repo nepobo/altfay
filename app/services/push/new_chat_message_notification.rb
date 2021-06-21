@@ -1,5 +1,6 @@
 class Push::NewChatMessageNotification
-  include ActionView::Helpers::TextHelper  
+  include ActionView::Helpers::TextHelper
+  include Rails.application.routes.url_helpers
     
   def initialize(users, message)
     @users = users
@@ -13,7 +14,7 @@ class Push::NewChatMessageNotification
       Push::Sender.new(@users,
                        conversation.name,
                        strip_tags(@message.body),
-                       'https://altfay.com/conversations/2312')
+                       conversation_url(@message.conversation))
                   .perform
     else
       true
