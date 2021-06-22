@@ -524,11 +524,11 @@ class User < ApplicationRecord
     tutor? ? profile.document_size_limit : 0.1 # 100 MB for pupils
   end
   
-  def online!
+  def set_online
     update(online: true)
   end
   
-  def offline
+  def set_offline
     update(online: false)
   end
   
