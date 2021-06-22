@@ -11,9 +11,9 @@ document.addEventListener('turbo:load', () => {
       homeworkFilesTreeBtnContainer
     );
     
-    document.addEventListener('turbo:before-visit', () => {
-      ReactDOM.unmountComponentAtNode(homeworkFilesTreeBtnContainer)
-    })
+    //document.addEventListener('turbo:before-visit', () => {
+    //  ReactDOM.unmountComponentAtNode(homeworkFilesTreeBtnContainer)
+    //})
   }
   
 })

@@ -20,9 +20,9 @@ document.addEventListener('turbo:load', () => {
       surveyContainer,
     );
     
-    document.addEventListener('turbo:before-visit', () => {
-      ReactDOM.unmountComponentAtNode(surveyContainer)
-    })      
+    //document.addEventListener('turbo:before-visit', () => {
+    //  ReactDOM.unmountComponentAtNode(surveyContainer)
+    //})      
   }
   
 })

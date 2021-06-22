@@ -20,9 +20,9 @@ document.addEventListener('turbo:load', () => {
       document.getElementById('courseCreator'),
     );
     
-    document.addEventListener('turbo:before-visit', () => {
-      ReactDOM.unmountComponentAtNode(creatorContainer)
-    })  
+    //document.addEventListener('turbo:before-visit', () => {
+    //  ReactDOM.unmountComponentAtNode(creatorContainer)
+    //})  
   }
   
 })

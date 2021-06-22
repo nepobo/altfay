@@ -17,9 +17,9 @@ document.addEventListener('turbo:load', () => {
       invitationContainer,
     );
     
-    document.addEventListener('turbo:before-visit', () => {
-      ReactDOM.unmountComponentAtNode(invitationContainer)
-    })
+    //document.addEventListener('turbo:before-visit', () => {
+    //  ReactDOM.unmountComponentAtNode(invitationContainer)
+    //})
   }
     
 })

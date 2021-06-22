@@ -19,7 +19,7 @@
       <% end %>  
     </div>
     <div class="card-body">
-      <h6><text><%= link_to recording.name, recording_url(recording.url), class: "link-02", target: "_blank" %></text></h6>
+      <h6><text><%= link_to recording.name, recording_path(recording), class: "link-02", target: "_blank" %></text></h6>
       <p class="text-truncate recording-date">
         <%= t(".recorded_on", date: recording_date(recording.start_time)) %>
       </p>

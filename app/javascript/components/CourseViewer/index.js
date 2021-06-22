@@ -26,8 +26,8 @@ document.addEventListener('turbo:load', () => {
        viewerContainer,
      );
      
-     document.addEventListener('turbo:before-visit', () => {
-       ReactDOM.unmountComponentAtNode(viewerContainer)
-     })       
+     //document.addEventListener('turbo:before-visit', () => {
+     //  ReactDOM.unmountComponentAtNode(viewerContainer)
+     //})       
    }
 })

@@ -16,9 +16,9 @@ document.addEventListener('turbo:load', () => {
       />,
       uploaderBtnContainer
     );
-    document.addEventListener('turbo:before-visit', () => {
-      ReactDOM.unmountComponentAtNode(uploaderBtnContainer)
-    })
+    //document.addEventListener('turbo:before-visit', () => {
+    //  ReactDOM.unmountComponentAtNode(uploaderBtnContainer)
+    //})
   }
   
 })
