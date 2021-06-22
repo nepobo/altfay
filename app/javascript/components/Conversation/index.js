@@ -16,6 +16,10 @@ document.addEventListener('turbo:load', () => {
         current_user_id={current_user_id}
       />,
       conversationContainer,
-    )
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(conversationContainer)
+    })
   }  
 })

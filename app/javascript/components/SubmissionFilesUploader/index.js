@@ -9,7 +9,11 @@ document.addEventListener('turbo:load', () => {
     ReactDOM.render(
       <SubmissionFilesUploader />,
       submissionFilesUploaderBtnContainer,
-    )
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(submissionFilesUploaderBtnContainer)
+    })
   }
     
 })

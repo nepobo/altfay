@@ -9,7 +9,11 @@ document.addEventListener('turbo:load', () => {
     ReactDOM.render(
       <GroupFilesTree target="group" />,
       document.getElementById('filesTreeBtn'),
-    )
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(filesTreeBtnContainer)
+    })
   }
     
 })

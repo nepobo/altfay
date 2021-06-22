@@ -12,6 +12,10 @@ document.addEventListener('turbo:load', () => {
         current_user_id={current_user_id}
       />,
       notificationsCenterContainer,
-    )
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(notificationsCenterContainer)
+    })
   }
 })

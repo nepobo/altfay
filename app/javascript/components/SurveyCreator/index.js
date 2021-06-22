@@ -9,6 +9,7 @@ document.addEventListener('turbo:load', () => {
   if (surveyContainer) {
     const survey = JSON.parse(surveyContainer.dataset.survey),
           course = JSON.parse(surveyContainer.dataset.course)
+    
     ReactDOM.render(
       <Router>
         <Route 
@@ -16,8 +17,12 @@ document.addEventListener('turbo:load', () => {
           render={(props) => <SurveyCreator {...props} survey={survey} course={course} />} 
         />
       </Router>,
-      document.getElementById('surveyCreator'),
-    )      
+      surveyContainer,
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(surveyContainer)
+    })      
   }
   
 })

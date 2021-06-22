@@ -23,7 +23,11 @@ document.addEventListener('turbo:load', () => {
             />
          </Switch>    
        </Router>,
-       document.getElementById('courseViewer')
-     )       
+       viewerContainer,
+     );
+     
+     document.addEventListener('turbo:before-visit', () => {
+       ReactDOM.unmountComponentAtNode(viewerContainer)
+     })       
    }
 })

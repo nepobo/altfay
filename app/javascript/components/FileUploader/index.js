@@ -15,7 +15,10 @@ document.addEventListener('turbo:load', () => {
         folderId={folderId}
       />,
       uploaderBtnContainer
-    )
+    );
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(uploaderBtnContainer)
+    })
   }
   
 })

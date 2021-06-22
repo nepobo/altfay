@@ -89,7 +89,7 @@ module Chat
     
     def update_online_status_for_user(user:, online:)
       participant = conversation_participants.where(user_id: user.id).first
-      participant.update_attributes(online: online)
+      participant.update(online: online)
     end
     
     def reset_unread_messages_size(user:)

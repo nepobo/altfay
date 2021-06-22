@@ -3,8 +3,6 @@ import ReactDOM from 'react-dom'
 import CourseCreator from './CourseCreator'
 import { BrowserRouter as Router, Route } from 'react-router-dom'
 
-//DOMContentLoaded
-
 document.addEventListener('turbo:load', () => {
   const creatorContainer = document.getElementById('courseCreator')
   
@@ -20,7 +18,11 @@ document.addEventListener('turbo:load', () => {
         />
       </Router>,
       document.getElementById('courseCreator'),
-    )  
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(creatorContainer)
+    })  
   }
   
 })

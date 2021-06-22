@@ -15,7 +15,11 @@ document.addEventListener('turbo:load', () => {
         companyId={companyId}
       />,
       invitationContainer,
-    )
+    );
+    
+    document.addEventListener('turbo:before-visit', () => {
+      ReactDOM.unmountComponentAtNode(invitationContainer)
+    })
   }
     
 })

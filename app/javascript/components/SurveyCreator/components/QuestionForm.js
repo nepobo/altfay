@@ -105,7 +105,7 @@ export default function QuestionForm({ question, setQuestion }) {
         <div className="col-12">
           <div className="form-check">
             <input className="form-check-input" type="checkbox" checked={question.required} onChange={handleChangeRequired} id="requiredCheck" />
-            <label className="form-check-label" for="requiredCheck">
+            <label className="form-check-label" htmlFor="requiredCheck">
               { window.t('survey.required') }
             </label>
           </div>

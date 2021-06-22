@@ -30,7 +30,7 @@ class Conversation extends Component {
           _this.deleteMessage(data)
           break  
         }
-        console.log("received, channel:" + _this.channelName, data)
+        //console.log("received, channel:" + _this.channelName, data)
       }
     }
 
