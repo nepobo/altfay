@@ -148,7 +148,9 @@ Rails.application.configure do
 
   config.hosts << 'altfay.com'
   config.hosts << /[a-z0-9]+\.altfay\.com/
-
+  
+  Rails.application.routes.default_url_options[:host] = 'altfay.com'
+  
   config.host = 'altfay.com'
   config.base_url = 'https://altfay.com'
   config.media_server_url = 'https://storage.altfay.com/'

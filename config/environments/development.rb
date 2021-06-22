@@ -92,6 +92,8 @@ Rails.application.configure do
   config.hosts << 'altfay.local'
   config.hosts << /[a-z0-9]+\.altfay\.local/
   
+  Rails.application.routes.default_url_options[:host] = 'altfay.local'
+  
   config.host = "altfay.local"
   config.base_url = "http://altfay.local:3000"
   config.media_server_url = "http://localhost:4000/"

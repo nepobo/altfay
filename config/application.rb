@@ -23,7 +23,7 @@ module Fay
     config.i18n.available_locales.each do |locale|
       config.i18n.fallbacks[locale] = [locale, :ru]
     end
-    
+        
     config.to_prepare do
       ActionView::Base.field_error_proc = proc do |html_tag|
         html_tag.html_safe

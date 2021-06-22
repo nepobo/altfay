@@ -74,7 +74,7 @@ module Chat
     end
     
     def offline_participants
-      User.where(id: conversation_participants.offline.user_ids)
+      User.where(id: conversation_participants.offline.pluck(:user_id))
     end    
     
     def name_for(user)

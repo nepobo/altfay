@@ -131,6 +131,8 @@ Rails.application.configure do
   config.hosts << 'altfay.online'
   config.hosts << /[a-z0-9]+\.altfay\.online/
   
+  Rails.application.routes.default_url_options[:host] = 'altfay.online'
+  
   config.host = "altfay.online"
   config.base_url = "https://altfay.online"
   config.media_server_url = "https://storagebeta.altfay.com/"

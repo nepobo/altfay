@@ -10,9 +10,7 @@ class Push::SendNewChatMessageJob
     title = conversation.mode_group? ? 
             conversation.name :
             message.user&.full_name
-    
-    puts ::I18n.locale        
-    
+        
     Push::Sender.new(users,
                      title,
                      strip_tags(message.body),
