@@ -1,10 +1,11 @@
 class Push::Sender
     
-  def initialize(users, title, message, link = '')
+  def initialize(users, title, message, link, tag = '')
     @users = users
     @title = title
     @message = message
     @link = link
+    @tag = tag
   end
 
   def perform
@@ -14,7 +15,8 @@ class Push::Sender
       Push::AndroidSender.new(android_reg_ids,
                               @title,
                               @message,
-                              @link)
+                              @link,
+                              @tag)
                          .perform    
     end  
   end

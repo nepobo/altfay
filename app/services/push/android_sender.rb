@@ -1,10 +1,6 @@
 class Push::AndroidSender
     
-  def initialize(registration_ids = [], 
-                 title = '', 
-                 message = '',
-                 link = '',
-                 tag = '')
+  def initialize(registration_ids, title, message, link, tag = '')
     @registration_ids = registration_ids
     @message = message
     @title = title
