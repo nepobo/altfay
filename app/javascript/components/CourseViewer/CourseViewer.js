@@ -61,8 +61,8 @@ class CourseViewer extends React.Component {
           locale = this.props.match.params.locale
     
     const url = this.props.preview ?
-                Routes.tutor_course_path(course.slug, {locale: locale}) :
-                Routes.pupil_course_path(course.slug, {locale: locale})
+                Routes.tutor_course_lection_path(course.slug, lection.id, {locale: locale}) :
+                Routes.pupil_course_lection_path(course.slug, lection.id, {locale: locale})
     
     this.setState({ currentLection: lection, finishCourseMessageIsActive: false }, () => {
       window.history.pushState({}, lection.title, url)
