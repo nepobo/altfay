@@ -517,7 +517,7 @@ class User < ApplicationRecord
   end
   
   def update_language(language)
-    update_attributes(language: language) if I18n.available_locales.map(&:to_s).include?(language)
+    update(language: language) if I18n.available_locales.map(&:to_s).include?(language)
   end
   
   def document_file_size_limit
@@ -525,11 +525,11 @@ class User < ApplicationRecord
   end
   
   def online!
-    update_attributes(online: true)
+    update(online: true)
   end
   
-  def offline!
-    update_attributes(online: false)
+  def offline
+    update(online: false)
   end
   
   def file_storage_limit_in_bytes

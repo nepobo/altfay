@@ -71,7 +71,11 @@ module Chat
       user_ids = conversation_participants.where(is_owner: false)
                                           .pluck(:user_id)
       User.where(id: user_ids)          
-    end  
+    end
+    
+    def offline_participants
+      User.where(id: conversation_participants.offline.user_ids)
+    end    
     
     def name_for(user)
       return self.name if mode_group?
