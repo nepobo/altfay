@@ -15,7 +15,7 @@ class Push::SendNewChatMessageJob
                      title,
                      strip_tags(message.body),
                      conversation_url(::I18n.locale, message.conversation.id),
-                     conversation.id)
+                     "chatConversation#{conversation.id}")
                 .perform              
   end
 end
