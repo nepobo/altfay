@@ -3,11 +3,13 @@ class Push::AndroidSender
   def initialize(registration_ids = [], 
                  title = '', 
                  message = '',
-                 link = '')
+                 link = '',
+                 tag = '')
     @registration_ids = registration_ids
     @message = message
     @title = title
     @link = link
+    @tag = tag
   end
 
   def perform
@@ -19,9 +21,9 @@ class Push::AndroidSender
     n.notification = { 
       body: @message,
       title: @title,
-      tag: "chatMessages",
       click_action: "Open_URI"
     }
+    n.notification[:tag] = @tag unless @tag.blank?
     n.data = {
       uri: @link  
     }                 
