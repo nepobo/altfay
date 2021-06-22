@@ -15,3 +15,6 @@ ru:
         resources: Ресурсы
         description: Обзор
         about_author: Об авторе
+      show:
+        courses: Курсы
+        empty_course: Данный курс не содержит материалов для обучения.  

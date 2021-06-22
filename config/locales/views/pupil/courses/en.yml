@@ -15,3 +15,6 @@ en:
         resources: Resources
         description: Description
         about_author: Author
+      show:
+        courses: Courses
+        empty_course: This course doesn't have any content  

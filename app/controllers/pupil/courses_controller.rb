@@ -17,7 +17,7 @@ class Pupil::CoursesController < ApplicationController
     end
     
     lection = @license.last_visited_lection
-    redirect_to pupil_course_lection_path(@course, lection)
+    redirect_to pupil_course_lection_path(@course, lection) if lection
   end
   
   def lecture
