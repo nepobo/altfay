@@ -1,11 +1,10 @@
-class Push::SendNewChatMessageJob
+class Notification::SendNewChatMessageJob
   include SuckerPunch::Job
   include ActionView::Helpers::TextHelper
   include Rails.application.routes.url_helpers
 
   def perform(conversation, message)
-    users = conversation.offline_participants
-                        .exclude_user(message.user)
+    users = conversation.participants.exclude_user(message.user)
         
     title = conversation.mode_group? ? 
             conversation.name :

@@ -50,7 +50,7 @@ module Chat
     end 
     
     def send_notifications
-      Push::SendNewChatMessageJob.perform_async(conversation, self)    
+      Notification::SendNewChatMessageJob.perform_async(conversation, self)    
     end    
   end
 end
