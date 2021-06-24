@@ -6,9 +6,19 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-    <%= link_to new_tutor_course_path, class: "btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5", data: { modal: true } do %>
-      <i data-feather="plus"></i> <span class="mg-l-5"><%= t '.new_course' %></span>
-    <% end %>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-primary mg-t-5 mg-sm-t-0 mg-sm-l-5 btn-block-xs dropdown-toggle" type="button" id="addCourseMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <i data-feather="plus"></i> <%= t 'add' %>
+      </button>
+      <div class="dropdown-menu dropdown-menu-right" aria-labelledby="addCourseMenuButton">
+        <%= link_to new_tutor_course_path, class: "dropdown-item" do %>
+          <%= t '.new_course' %>
+        <% end %>
+        <%= link_to new_tutor_course_path(type: 'package'), class: "dropdown-item" do %>
+          <%= t '.new_package' %>
+        <% end %> 
+      </div>
+    </div>
   </div>
 <% end %>
 

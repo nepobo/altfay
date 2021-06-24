@@ -10,8 +10,10 @@ class Tutor::CoursesController < ApplicationController
   end
   
   def new
-    @course = current_user.courses.new
-    respond_modal_with @course
+    course_type = params[:type] == 'package' ?
+                   Course::PackageCourse.name :
+                   Course::GeneralCourse.name
+    @course = current_user.courses.new(type: course_type)
   end
   
   def edit
@@ -22,19 +24,15 @@ class Tutor::CoursesController < ApplicationController
   end  
   
   def create
-    @course = current_user
-              .courses
-              .new(course_params.merge(type: Course::GeneralCourse.name))
-    #authorize @meeting, :create?
+    @course = current_user.courses.new(course_params)
 
     if @course.save
       flash[:success] = t('.success')
-      location = tutor_course_path(@course.id)
+      redirect_to tutor_course_path(@course.id)
     else
       flash.now[:alert] = t('.error')
-      location = tutor_courses_path
+      render :new, status: 422
     end
-    respond_modal_with @course, location: location
   end
   
   def details
@@ -81,7 +79,7 @@ class Tutor::CoursesController < ApplicationController
   private 
   
   def course_params
-    params.require(:course_entity).permit(:title, :course_category_id)
+    params.require(:course_entity).permit(:title, :course_category_id, :type)
   end
   
   def init_courses

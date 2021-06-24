@@ -19,6 +19,10 @@ module Course
                              foreign_key: :promo_video_id,
                              required: false
     
+    belongs_to :package, class_name: 'Course::PackageCourse',
+                         foreign_key: :package_id,
+                         required: false
+    
     has_one :course_price, class_name: 'Course::Price', 
                            foreign_key: :course_id,
                            dependent: :destroy
