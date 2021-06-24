@@ -20,6 +20,11 @@ import 'regenerator-runtime/runtime'
 import { Turbo } from '@hotwired/turbo-rails'
 window.Turbo = Turbo
 
+import 'trix'
+import '@rails/actiontext'
+//require("trix")
+//require("@rails/actiontext")
+
 import '../components/Conversation/index'
 import '../components/CourseCreator/index'
 import '../components/CourseViewer/index'
