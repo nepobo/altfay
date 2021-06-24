@@ -20,10 +20,11 @@ import 'regenerator-runtime/runtime'
 import { Turbo } from '@hotwired/turbo-rails'
 window.Turbo = Turbo
 
-import 'trix'
-import '@rails/actiontext'
-//require("trix")
-//require("@rails/actiontext")
+//import 'trix'
+//import '@rails/actiontext'
+
+// Stimulus controllers
+import 'controllers'
 
 import '../components/Conversation/index'
 import '../components/CourseCreator/index'
@@ -36,5 +37,5 @@ import '../components/SurveyCreator/index'
 import '../components/TransformationBook/index'
 import '../components/FileUploader/index'
 import '../components/Invitation/index'
+import '../components/TrixUploader'
 
-import 'controllers'

@@ -9,7 +9,8 @@ class Api::V1::FilesController < DashboardApiController
   def create
     file = User::CreateFile.new(current_user, file_params).perform
     render json: { success: file.present?, 
-                   file_id: file&.id  }
+                   file_id: file&.id,
+                   url: file&.url }
   end
   
   def show
@@ -24,7 +25,7 @@ class Api::V1::FilesController < DashboardApiController
                                             file_params)
                                        .perform
     render json: { success: file.present?, 
-                   file_id: file&.id  }
+                   file_id: file&.id }
   end
   
   def destroy_file
