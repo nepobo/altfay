@@ -27,20 +27,20 @@ ru:
         footer: 'BigBlueButton is an open source web conferencing system. For more information on BigBlueButton, see https://bigbluebutton.org/.'
     document:
       error:
-        file_size_is_too_large: Недопустимый размер файла. Максимальный размер 
+        file_size_is_too_large: Недопустимый размер файла. Максимальный размер
         upload_error: Ошибка при загрузке файла
         do_you_want_to_continue: Вы хотите продолжить?
     notification:
       notifications: Уведомления
       view_all_notifications: Смотреть все уведомления
-      no_notification: Нет новых уведомлений    
+      no_notification: Нет новых уведомлений
     message:
       messages: Сообщения
       no_messages: Нет новых сообщений
-      view_all_messages: Смотреть все сообщения 
+      view_all_messages: Смотреть все сообщения
     group_content:
       error:
-        select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить 
+        select_category_or_video_you_want_to_delete: Пожалуйста, отметьте, что вы хотите удалить
     chat:
       conversation:
         participants_list: Список участников
@@ -52,14 +52,14 @@ ru:
         send: Отправить
         write_message: Сообщение
         attachment_deleted: Вложение удалено
-        choose_files: Выберите файлы  
+        choose_files: Выберите файлы
         choose_existing_files: Выбрать существующие
         upload_new_files: Загрузить файлы
         add_to_favorites: Добавить в избранные
         remove_from_favorites: Удалить из избранных
         user_details: Информация о собеседнике
     file:
-      storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места     
+      storage_limit_is_exceeded: В вашем хранилище нет свободного места, свяжитесь с тех. поддержкой если вам нужно больше места
       add_files: Добавить файлы
       no_files_upladed: У вас еще нет загруженных файлов для выбора
       upload_files: Загрузить файлы
@@ -74,13 +74,14 @@ ru:
       delete: Удалить
       select_publish_mode: Выберите режим публикации
       internal: Внутрений
-      internal_description: Курс не опубликован на торговой площадке, но вы можете распределить его среди ваших учеников 
+      internal_description: Курс не опубликован на торговой площадке, но вы можете распределить его среди ваших учеников
       for_sale: Для продажи
       for_sale_description: Курс опубликован на торговой площадке и доступен для покупки. Так же вы можете распределять его среди ваших учеников.
       details: Детали
       curriculum: Учебный план
       price: Цена
       publication: Публикация
+      package_items: Содержание пакета
       title: Заголовок курса
       title_placeholder: Введите заголовок курса
       subtitle: Подзаголовок курса
@@ -112,10 +113,10 @@ ru:
       lection_links: Внешние ресурсы
       lection_add_resource: Скачиваемый ресурс
       lection_add_link: Внешний ресурс
-      lection_content_hint: Добавьте содержимое лекции. Это может быть опрос, видео, изображение, pdf или Microsoft Word документы. Другие файлы и ссылки можно добавить в качестве ресурсов. 
+      lection_content_hint: Добавьте содержимое лекции. Это может быть опрос, видео, изображение, pdf или Microsoft Word документы. Другие файлы и ссылки можно добавить в качестве ресурсов.
       new_link: Новая ссылка
       link_title: Название
-      link_title_description: Описательный заголовок 
+      link_title_description: Описательный заголовок
       select_lecture_content: Выберите видео, изображение, pdf или Microsoft Office файл
       price: Цена
       price_placeholder: Цена курса
@@ -151,10 +152,15 @@ ru:
       promo_video: Рекламное видео
       select_promo_video: Выбрать видео
       promo_video_description: Добавьте видео с кратким описанием вашего курса. После просмотра качественного промовидео вероятность того, что студенты запишутся на ваш курс, может увеличиться в несколько раз.
-      curriculum_intro: Структура курса состоит из разделов, которые в свою очередь могут содержать сколько угодно лекций. Продумайте структуру, сгруппируйте лекции по разделам и начните создавать учебный план вашего курса. 
+      curriculum_intro: Структура курса состоит из разделов, которые в свою очередь могут содержать сколько угодно лекций. Продумайте структуру, сгруппируйте лекции по разделам и начните создавать учебный план вашего курса.
       recording: Запись конференции
       select_recording: Выберите запись
       no_recordings: У вас еще нет записей конференций
+      add_courses: Добавить курсы
+      select_package_courses: Выберите курсы
+      no_available_courses_for_package: Нет доступных курсов для добавления в пакет
+      no_available_package_courses: Данный пакет еще не содержит курсов. Нажмите на кнопку, чтобы добавить курсы.
+      you_need_to_select_courses: Выберите курсы, которые вы хотите удалить
       license:
         start_date: Дата начала
         expire_date: Активен до
@@ -177,7 +183,7 @@ ru:
       finish_course_title: Поздравляем!
       finish_course_text: Вы успешно прошли курс
     transformation_course:
-      book_is_generating: Книга генерируется, пожалуйста, подождите. 
+      book_is_generating: Книга генерируется, пожалуйста, подождите.
       unable_to_generate_the_book: Произошли ошибки при генерации книги.
     survey:
       surveys: Опросы
@@ -208,4 +214,4 @@ ru:
       invite_by_phone_or_email: Пригласить по email
       add_phone: Добавить номер телефона
       add_email: Добавить email
-      close: Закрыть  
+      close: Закрыть

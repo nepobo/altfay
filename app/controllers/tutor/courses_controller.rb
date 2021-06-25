@@ -48,7 +48,10 @@ class Tutor::CoursesController < ApplicationController
   end
   
   def users
-  end  
+  end
+  
+  def package_items
+  end    
   
   def preview    
     course = @courses.find_by_slug params[:id]

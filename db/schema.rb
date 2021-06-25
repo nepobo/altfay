@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_24_125413) do
+ActiveRecord::Schema.define(version: 2021_06_25_083415) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -225,7 +225,6 @@ ActiveRecord::Schema.define(version: 2021_06_24_125413) do
     t.integer "expiry_period"
     t.integer "promo_video_id"
     t.boolean "enabled_for_distribution", default: true
-    t.integer "package_id"
     t.index ["course_category_id"], name: "index_course_entities_on_course_category_id"
     t.index ["user_id"], name: "index_course_entities_on_user_id"
   end
@@ -284,6 +283,15 @@ ActiveRecord::Schema.define(version: 2021_06_24_125413) do
     t.datetime "started_at"
     t.index ["course_id"], name: "index_course_licenses_on_course_id"
     t.index ["user_id"], name: "index_course_licenses_on_user_id"
+  end
+
+  create_table "course_package_items", force: :cascade do |t|
+    t.integer "package_id", null: false
+    t.integer "course_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["course_id"], name: "index_course_package_items_on_course_id"
+    t.index ["package_id"], name: "index_course_package_items_on_package_id"
   end
 
   create_table "course_prices", force: :cascade do |t|

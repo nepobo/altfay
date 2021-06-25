@@ -22,7 +22,7 @@
     .media-body {
       padding: 8px 0;
       background-color: #f8f9fc;
-    }  
+    }
   }
   .media-body a.lection-link i {
     font-size: 18px;
@@ -38,7 +38,7 @@
     width: 100%;
     overflow-x: hidden;
   }
-  
+
   .lections-section {
     padding-right: 0px;
     .lections-section-header {
@@ -98,7 +98,7 @@
       }
     }
   }
-  
+
   .course-content {
     background-color: #273444;
     .course-content-header {
@@ -163,11 +163,21 @@
   }
 }
 
+#courseCreator {
+  .course-package-item {
+    &.checked {
+      .card {
+        border: 2px solid #0168fa;
+      }
+    }
+  }
+}
+
 .course-promo-video {
   .promo-video-wrap {
     position: relative;
     width: 100%;
-    
+
     .play-btn {
       position: absolute;
       width: 70px;
@@ -175,12 +185,12 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      
+
       svg {
         transition: all .2s ease;
         fill: #fff;
       }
-      
+
       &:hover svg, &:focus svg {
         cursor: pointer;
         fill: #0168fa;

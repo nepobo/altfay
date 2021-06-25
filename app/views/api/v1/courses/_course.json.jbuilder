@@ -1,5 +1,5 @@
 json.extract! course, :id, :title, :sub_title, :description, :status,
-                      :slug, :expiry_period, :promo_video_id
+                      :slug, :expiry_period, :promo_video_id, :type
 
 json.category do
   json.id course.category.id
@@ -21,11 +21,11 @@ json.author do
   json.image_url course.user&.page.user_avatar.thumb.url
   json.short_description course.user&.page.short_description
   json.description course.user&.page.description
-end  
+end
 
 json.promo_video do
   json.partial! 'api/v1/files/file', file: course.promo_video
-end if course.promo_video.present? 
+end if course.promo_video.present?
 
 json.price course.price
 json.discount_price course.discount_price
@@ -34,3 +34,5 @@ json.show_preview_btn course.lections.any? && course.type == 'Course::GeneralCou
 json.show_delete_btn course.licenses.blank?
 
 json.ready_for_publication course.user&.profile&.bank_mid.present?
+
+json.package course.type == 'Course::PackageCourse'

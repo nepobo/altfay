@@ -18,7 +18,7 @@ en:
       only_integer: Must be integer
     session:
       expired: Your session is expired
-      page_will_be_reloaded: This page will be reloaded 
+      page_will_be_reloaded: This page will be reloaded
     room:
       mailer:
         subject: 'has invited you to view a recording.'
@@ -27,8 +27,8 @@ en:
         footer: 'BigBlueButton is an open source web conferencing system. For more information on BigBlueButton, see https://bigbluebutton.org/.'
     document:
       error:
-        file_size_is_too_large: File size is too big. Max allowed size is 
-        upload_error: Unable to upload the file 
+        file_size_is_too_large: File size is too big. Max allowed size is
+        upload_error: Unable to upload the file
         do_you_want_to_continue: Do you want to continue?
     notification:
       notifications: Notifications
@@ -37,7 +37,7 @@ en:
     message:
       messages: Messages
       no_messages: There are no unread messages
-      view_all_messages: View all messages      
+      view_all_messages: View all messages
     group_content:
       error:
         select_category_or_video_you_want_to_delete: Please mark by checkboxes what you want to delete
@@ -46,13 +46,13 @@ en:
         participants_list: Participants list
         add_participants: Add participants
         destroy_confirm_text: Are you sure you want to delete the conversation?
-        write_message: Write message 
+        write_message: Write message
         groups_list: Groups list
         add_file: Add File
         send: Send
         write_message: Write message
         attachment_deleted: attachment is deleted
-        choose_files: Choose files 
+        choose_files: Choose files
         choose_existing_files: Choose existing files
         upload_new_files: Upload new files
         add_to_favorites: Add to favorites
@@ -81,6 +81,7 @@ en:
       curriculum: Curriculum
       price: Price
       publication: Publication
+      package_items: Package Items
       title: Title
       title_placeholder: Course title
       subtitle: Subtitle
@@ -154,6 +155,11 @@ en:
       recording: Recording
       select_recording: Select recording
       no_recordings: You don't have any meeting recordings yet
+      add_courses: Add courses to package
+      select_package_courses: Select courses
+      no_available_courses_for_package: There are no available courses
+      no_available_package_courses: There are no course added to this package. Add the first one.
+      you_need_to_select_courses: Please select courses you want to delete
       license:
         start_date: Start Date
         expire_date: Expire Date
@@ -207,4 +213,4 @@ en:
       invite_by_phone_or_email: Invite by email
       add_phone: Add phone
       add_email: Add email
-      close: Close   
+      close: Close
