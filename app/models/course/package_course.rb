@@ -21,5 +21,17 @@ module Course
       items = package_items.where(course_id: course_ids)
       items.destroy_all if items
     end
+
+    def total_video_duration
+      courses.map(&:total_video_duration).sum
+    end
+
+    def total_lection_resources
+      courses.map(&:total_lection_resources).sum
+    end
+
+    def total_lections
+      courses.map(&:total_lections).sum
+    end
   end
 end

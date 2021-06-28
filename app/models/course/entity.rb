@@ -87,6 +87,10 @@ module Course
       lections.map { |l| l.resources.size }.sum
     end
 
+    def total_lections
+      lections.size
+    end
+
     def free?
       self.price.zero? && for_sale?
     end

@@ -1,0 +1,48 @@
+<div class="tab-pane fade" id="content" role="tabpanel" aria-labelledby="profile-tab">
+  <div class="accordion mg-t-20" id="packageCourses">
+    <div class="row">
+      <div class="col-12">
+        <%= t 'market.courses.common.courses', count: package.courses.size %>
+      </div>
+    </div>
+    <% package.courses.each do |course| %>
+      <div class="card mg-t-10 mg-b-10">
+        <div class="card-header" id="sectionHeader<%= course.id %>">
+          <button class="btn btn-link btn-block collapsed d-flex align-items-center justify-content-between text-body tx-16" type="button" data-toggle="collapse" data-target="#course<%= course.id %>" aria-expanded="true" aria-controls="course<%= course.id %>">
+            <div>
+              <%= image_tag course.image_url, height: "60px", width: "auto" %>
+              <span class="mg-l-15"><%= course.title %></span>
+            </div>
+            <div class="tx-12">
+              <span class="chevron-down"><i data-feather="chevron-down"></i></span>
+              <span class="chevron-up"><i data-feather="chevron-up"></i></span>
+            </div>
+          </button>
+        </div>
+
+        <div id="course<%= course.id %>" class="collapse" aria-labelledby="sectionHeader<%= course.id %>" data-parent="#packageCourses">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-12 pd-x-30">
+                <% course.sections.each do |section| %>
+                  <div class="card mg-t-10 mg-b-10">
+                    <div class="card-header">
+                      <div class="d-flex justify-content-between text-body tx-16">
+                        <div>
+                          <%= section.title %>
+                        </div>
+                        <div class="tx-12">
+                          <%= t 'market.courses.common.lections', count: section.lections.size %>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
