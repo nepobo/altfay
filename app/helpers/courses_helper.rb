@@ -8,8 +8,4 @@ module CoursesHelper
     end
   end
 
-  def package_course?(course)
-    course.class.name == 'Course::PackageCourse'
-  end
-
 end

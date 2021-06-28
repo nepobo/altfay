@@ -9,4 +9,8 @@
   </nav>
 <% end %>
 
-<%= render 'shared/components/no_records_message', message: t('.empty_course') %>
+<%= render 'shared/components/no_records_message', message: t('.empty_course') if !@course.package? && @course.lections.blank? %>
+
+<% if @course.package? %>
+  <%= render "list", courses: @course.courses %>
+<% end %>

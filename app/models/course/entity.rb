@@ -95,19 +95,8 @@ module Course
       self.price.zero? && for_sale?
     end
 
-    def general?
-      self.type == Course::GeneralCourse.name
-    end
-
-    def transformation?
-      self.type == Course::TransformationCourse.name
-    end
-
-    def generate_license_for(user:)
-      return false unless user
-      return true if user.licensed_courses.include?(self)
-      license = user.course_licenses.new(course_id: self.id)
-      license.save
+    def package?
+      self.type == Course::PackageCourse.name
     end
 
     private

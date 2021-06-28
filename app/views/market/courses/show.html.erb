@@ -31,11 +31,9 @@
         <li class="nav-item" role="presentation">
           <a class="nav-link active" id="home-tab" data-toggle="tab" href="#description" role="tab" aria-controls="home" aria-selected="true"><%= t '.description' %></a>
         </li>
-        <% unless @course.transformation? %>
-          <li class="nav-item" role="presentation">
-            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#content" role="tab" aria-controls="profile" aria-selected="false"><%= t '.content' %></a>
-          </li>
-        <% end %>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="profile-tab" data-toggle="tab" href="#content" role="tab" aria-controls="profile" aria-selected="false"><%= t '.content' %></a>
+        </li>
       </ul>
 
       <div class="tab-content" id="myTabContent">
@@ -74,41 +72,32 @@
           </div>
           <div class="mg-t-15">
             <% if @course.free? %>
-              <%= link_to create_free_orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-success btn-block' do %>
+              <%= button_to create_free_orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-success btn-block' do %>
                 <i data-feather="play"></i> <%= t('.start') %>
               <% end %>
             <% else %>
-              <%= link_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-primary btn-block' do %>
+              <%= button_to orders_path(course_id: @course.id), method: :post, class: 'btn btn-xs btn-primary btn-block' do %>
                 <i data-feather="shopping-cart"></i> <%= t('.buy') %>
               <% end %>
             <% end %>
           </div>
           <div class="mg-t-20">
-            <div class="tx-16"><strong><%= package_course?(@course) ? t('.package_includes') : t('.it_includes') %>:</strong></div>
-            <% if @course.transformation? %>
+            <div class="tx-16"><strong><%= @course.package? ? t('.package_includes') : t('.it_includes') %>:</strong></div>
+            <% if @course.package? %>
               <div class="mg-t-10">
-                <i class="fas fa-book"></i>  <span class="mg-l-10">Книга личной трансформации</span>
+                <i class="fas fa-box"></i>  <span class="mg-l-10"><%= t 'market.courses.common.courses', count: @course.package_items.size %></span>
               </div>
-              <div class="mg-t-10">
-                <i class="fas fa-tasks"></i>  <span class="mg-l-10">Задания для повседневного выполнения</span>
-              </div>
-            <% else %>
-              <% if package_course?(@course) %>
-                <div class="mg-t-10">
-                  <i class="fas fa-box"></i>  <span class="mg-l-10"><%= t 'market.courses.common.courses', count: @course.package_items.size %></span>
-                </div>
-              <% end %>
-              <div class="mg-t-10">
-                <i class="far fa-list-alt"></i>  <span class="mg-l-10"><%= t 'market.courses.common.lections', count: @course.total_lections %></span>
-              </div>
+            <% end %>
+            <div class="mg-t-10">
+              <i class="far fa-list-alt"></i>  <span class="mg-l-10"><%= t 'market.courses.common.lections', count: @course.total_lections %></span>
+            </div>
+            <div class="mg-t-5">
+              <i class="fab fa-youtube"></i>  <span class="mg-l-10"><%= distance_of_time_in_words(@course.total_video_duration) %> <%= t '.video' %></span>
+            </div>
+            <% if @course.total_lection_resources > 0 %>
               <div class="mg-t-5">
-                <i class="fab fa-youtube"></i>  <span class="mg-l-10"><%= distance_of_time_in_words(@course.total_video_duration) %> <%= t '.video' %></span>
+                <i class="fas fa-download"></i>  <span class="mg-l-10"><%= @course.total_lection_resources %> <%= t '.resources' %></span>
               </div>
-              <% if @course.total_lection_resources > 0 %>
-                <div class="mg-t-5">
-                  <i class="fas fa-download"></i>  <span class="mg-l-10"><%= @course.total_lection_resources %> <%= t '.resources' %></span>
-                </div>
-              <% end %>
             <% end %>
             <div class="mg-t-5">
               <% if @course.expiry_period.present? && @course.expiry_period > 0 %>
