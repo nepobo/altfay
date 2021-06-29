@@ -1,28 +1,28 @@
 class Tutor::CoursesController < ApplicationController
   before_action :init_courses
-  
+
   respond_to :html, :json
-  
+
   def index
     @search = params[:search]
     @courses = @courses.with_title(@search) if @search
     @courses = @courses.ordered
   end
-  
+
   def new
     course_type = params[:type] == 'package' ?
                    Course::PackageCourse.name :
                    Course::GeneralCourse.name
     @course = current_user.courses.new(type: course_type)
   end
-  
+
   def edit
   end
-  
+
   def show
     @course = @courses.find_by_id params[:id]
-  end  
-  
+  end
+
   def create
     @course = current_user.courses.new(course_params)
 
@@ -34,38 +34,43 @@ class Tutor::CoursesController < ApplicationController
       render :new, status: 422
     end
   end
-  
+
   def details
   end
-  
+
   def curriculum
   end
-  
+
   def price
   end
-  
+
   def publication
   end
-  
+
   def users
   end
-  
+
   def package_items
-  end    
-  
-  def preview    
+  end
+
+  def preview
     course = @courses.find_by_slug params[:id]
     lection = course.lections.ordered.first
     redirect_to tutor_course_lection_path(course, lection)
   end
-  
+
+  def preview_package
+    @package = @courses.find_by_slug params[:id]
+    @package_courses = @package.courses
+  end
+
   def lecture
     @course = @courses.find_by_slug params[:course_slug]
     @lection = @course.lections.find params[:lection_id]
     @trackers = Course::LectionTracker.none
     render layout: 'course'
   end
-  
+
   def export_users
     @course = @courses.find_by_id params[:id]
     @licenses = @course.licenses
@@ -77,16 +82,16 @@ class Tutor::CoursesController < ApplicationController
       }
       format.html { redirect_to tutor_course_users_path(@course.id) }
     end
-  end     
-      
-  private 
-  
+  end
+
+  private
+
   def course_params
     params.require(:course_entity).permit(:title, :course_category_id, :type)
   end
-  
+
   def init_courses
     @courses = current_user.courses.includes(:category)
   end
 
-end  
+end

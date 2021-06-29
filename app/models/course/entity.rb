@@ -108,6 +108,10 @@ module Course
       self.type == Course::PackageCourse.name
     end
 
+    def preview_enabled?
+      lections.any?
+    end
+
     private
 
     def dev_image_url

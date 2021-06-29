@@ -30,9 +30,9 @@ end if course.promo_video.present?
 json.price course.price
 json.discount_price course.discount_price
 
-json.show_preview_btn course.lections.any? && course.type == 'Course::GeneralCourse'
+json.show_preview_btn course.preview_enabled?
 json.show_delete_btn course.licenses.blank?
 
 json.ready_for_publication course.user&.profile&.bank_mid.present?
 
-json.package course.type == 'Course::PackageCourse'
+json.package course.package?

@@ -4,7 +4,8 @@ module Course
                              foreign_key: :package_id,
                              dependent: :destroy
 
-    has_many :courses, through: :package_items
+    has_many :courses, -> { order('course_package_items.position ASC') }, 
+                       through: :package_items
 
     def add_courses(course_ids)
       course_ids.each do |course_id|
@@ -51,6 +52,10 @@ module Course
                     order_id: order_id,
                     package_license_id: license.id)
       end
+    end
+
+    def preview_enabled?
+      true
     end
   end
 end
