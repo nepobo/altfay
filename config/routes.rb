@@ -480,8 +480,9 @@ Rails.application.routes.draw do
              put :complete_lection, on: :collection
            end
            resources :licenses, only: :index
-           resources :package_courses, only: [:index, :create] do
-             post :delete_courses, on: :collection
+           resources :package_items, only: [:index, :create] do
+             post :delete_items, on: :collection
+             put :sort, on: :collection
            end
          end
        end

@@ -12,5 +12,5 @@
 <%= render 'shared/components/no_records_message', message: t('.empty_course') if !@course.package? && @course.lections.blank? %>
 
 <% if @course.package? %>
-  <%= render "package_courses", licenses: @license.children.ordered %>
+  <%= render "package_courses", licenses: @licenses %>
 <% end %>

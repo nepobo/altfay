@@ -9,6 +9,12 @@ module Course
 
     after_create :set_expiration_date
 
+    def package_licenses_for_user(user)
+      children.joins(course: :package_items)
+              .where('course_licenses.user_id = ?', user.id)
+              .order('course_package_items.position ASC')  
+    end
+
     def start_date
       self.started_at
     end

@@ -15,6 +15,8 @@ class Pupil::CoursesController < ApplicationController
       lection = @license.last_visited_lection
       redirect_to pupil_course_lection_path(@course, lection) if lection
     end
+
+    @licenses = @license.package_licenses_for_user(current_user)
   end
 
   def lecture

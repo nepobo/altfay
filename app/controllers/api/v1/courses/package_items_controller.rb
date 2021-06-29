@@ -1,10 +1,10 @@
-class Api::V1::Courses::PackageCoursesController < DashboardApiController
+class Api::V1::Courses::PackageItemsController < DashboardApiController
   respond_to :json
 
   before_action :find_package
 
   def index
-    @courses = @package.courses.ordered
+    @package_items = @package.package_items.ordered
   end
 
   def create
@@ -16,9 +16,17 @@ class Api::V1::Courses::PackageCoursesController < DashboardApiController
     end
   end
 
-  def delete_courses
+  def delete_items
     course_ids = params[:package_items].map(&:to_i)
     @package.delete_courses(course_ids) if course_ids.any?
+    render json: { success: true }
+  end
+
+  def sort
+    params[:package_items].each_with_index do |id, index|
+      package_item = @package.package_items.find_by_id id
+      package_item.update_attributes(position: index + 1) if package_item
+    end
     render json: { success: true }
   end
 

@@ -43,6 +43,10 @@ module Course
     has_many :surveys, class_name: 'Survey::Entity',
                        foreign_key: :course_id
 
+    has_many :package_items, class_name: 'Course::PackageItem',
+                             foreign_key: :course_id,
+                             dependent: :destroy
+
     validates :title, presence: true, length: { maximum: 60 }
     validates :sub_title, length: { maximum: 120 }
     validates :slug, :title, uniqueness: true

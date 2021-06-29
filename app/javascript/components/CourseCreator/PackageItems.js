@@ -5,14 +5,60 @@ import { Button } from 'react-bootstrap'
 import { toastrNotification } from '../../helpers/Toastr'
 import Loader from '../../helpers/Loader'
 import PackageItemsModal from './PackageItemsModal'
+import { sortableHandle, SortableContainer, SortableElement } from 'react-sortable-hoc'
+import arrayMove from 'array-move'
+
+const DragHandle = sortableHandle(() => (
+  <span className="mg-r-10">
+    <i className="fas fa-grip-vertical"></i>
+  </span>
+))
+
+const SortablePackageItem = SortableElement(({packageItem, checked}) => {
+  return (
+    <div className={"card mb-3 col-12 package-course-item " + (checked.includes(packageItem.course.id) ? "checked" : "")} key={packageItem.id}>
+      <div className="row no-gutters" onClick={() => handleCourseCheck(packageItem.course.id)} style={{cursor: 'pointer'}}>
+        <div className="col-sm-4">
+          <img src={packageItem.course.image_url} />
+        </div>
+        <div className="col-sm-8">
+          <div className="card-body">
+            <DragHandle />
+            <h5 className="text-truncate color-body">
+              { packageItem.course.title }
+            </h5>
+            { packageItem.course.sub_title &&
+              <p className="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;">{ packageItem.course.sub_title }</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+})
+
+const SortablePackageItemsList = SortableContainer(({packageItems, checked}) => {
+  return (
+    <div className="row mg-t-20 no-gutters">
+      { packageItems.map((packageItem, index) => (
+        <SortablePackageItem
+          key={packageItem.id}
+          index={index}
+          packageItem={packageItem}
+          checked={checked}
+        />
+      ))}
+    </div>
+  )
+})
 
 export default function PackageItems({course, history, location, match, onUpdateCourse}) {
   const [loading, setLoading] = useState(false)
-  const [courses, setCourses] = useState([])
+  const [packageItems, setPackageItems] = useState([])
   const [checked, setChecked] = useState([])
 
   useEffect(() => {
-    fetchCourses()
+    fetchPackageItems()
   }, [])
 
   const handleCourseCheck = (courseId) => {
@@ -30,16 +76,22 @@ export default function PackageItems({course, history, location, match, onUpdate
       return
     }
     client.deleteCoursePackageItems(course.id, checked).then(response => {
-      fetchCourses()
+      fetchPackageItems()
     })
   }
 
-  const fetchCourses = () => {
+  const fetchPackageItems = () => {
     setLoading(true)
-    client.getCoursePackageItems(course.id).then(courses => {
-      setCourses(courses)
+    client.getCoursePackageItems(course.id).then(items => {
+      setPackageItems(items)
       setLoading(false)
     })
+  }
+
+  const handleSortEnd = ({oldIndex, newIndex}) => {
+    const sortedPackageItems = arrayMove(packageItems, oldIndex, newIndex)
+    setPackageItems(sortedPackageItems)
+    client.sortPackageItems(course.id, sortedPackageItems.map(pi => pi.id))
   }
 
   return (
@@ -68,25 +120,16 @@ export default function PackageItems({course, history, location, match, onUpdate
 
                 { loading && <Loader /> }
 
-                { !loading && courses.length > 0 &&
-                  <div className="row mg-t-20">
-                    { courses.map(course => (
-                      <div className={"col-lg-4 col-md-6 col-sm-6 course-package-item " + (checked.includes(course.id) ? "checked" : "")}  key={course.id}>
-                        <div className="card card-event mg-b-20" onClick={() => handleCourseCheck(course.id)} style={{cursor: 'pointer'}}>
-                          <img src={course.image_url} className="card-img-top" />
-                          <div className="card-body tx-13">
-                            <h5 className="text-truncate">
-                              { course.title }
-                            </h5>
-                            <p className="mg-b-0 tx-12 tx-color-03 text-truncate">{ course.category.name }</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                { !loading && packageItems.length > 0 &&
+                  <SortablePackageItemsList
+                    packageItems={packageItems}
+                    checked={checked}
+                    onSortEnd={handleSortEnd}
+                    useDragHandle
+                  />
                 }
 
-                { !loading && courses.length == 0 &&
+                { !loading && packageItems.length == 0 &&
                   <div className="text-center mg-t-10">
                     { window.t('course.no_available_package_courses') }
                   </div>

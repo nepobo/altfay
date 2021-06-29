@@ -147,7 +147,7 @@ class Client {
   }
 
   getCoursePackageItems(courseId) {
-    return this.callApi('/api/v1/courses/' + courseId + '/package_courses.json')
+    return this.callApi('/api/v1/courses/' + courseId + '/package_items.json')
       .catch((error) => {
         this.handleApiError(error)
         return {}
@@ -155,7 +155,7 @@ class Client {
   }
 
   createCoursePackageItems(courseId, data) {
-    return this.callApi('/api/v1/courses/' + courseId + '/package_courses.json', {}, 'POST', {package_items: data})
+    return this.callApi('/api/v1/courses/' + courseId + '/package_items.json', {}, 'POST', {package_items: data})
       .catch((error) => {
         this.handleApiError(error)
         return {}
@@ -163,11 +163,19 @@ class Client {
   }
 
   deleteCoursePackageItems(courseId, data) {
-    return this.callApi('/api/v1/courses/' + courseId + '/package_courses/delete_courses.json', {}, 'POST', {package_items: data})
+    return this.callApi('/api/v1/courses/' + courseId + '/package_items/delete_items.json', {}, 'POST', {package_items: data})
       .catch((error) => {
         this.handleApiError(error)
         return {}
       })
+  }
+
+  sortPackageItems(courseId, packageItemIds) {
+    return client.callApi('/api/v1/courses/' + courseId + '/package_items/sort.json', {}, 'PUT', { package_items: packageItemIds })
+      .catch((error) => {
+        client.handleApiError(error);
+        return {};
+      });
   }
 
   getCourseSections(courseId) {
