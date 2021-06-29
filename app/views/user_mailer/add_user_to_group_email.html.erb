@@ -1,0 +1,10 @@
+<h1 style="margin-bottom:30px">
+  <%= @user.first_name + " " + @user.last_name%>
+  <%= t('mailer.user.add_user_to_group_email.welcome') %>
+
+</h1>
+
+<p>
+  <%= t('mailer.user.add_user_to_group_email.message', group: @group.name) %>
+</p>
+
