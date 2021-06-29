@@ -1,6 +1,10 @@
 ru:
   mailer:
     user:
+      add_user_to_group_email:
+        title: Добавление в группу
+        welcome: был добавлен в группу
+        message: Вы добавлены в группу %{group}
       password_reset:
         title: Сброс пароля
         welcome: Кажется Вы забыли пароль для %{altfay}

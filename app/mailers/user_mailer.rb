@@ -25,5 +25,11 @@ class UserMailer < ApplicationMailer
     @user = user
     @unread_messages_size = unread_messages_size
     mail(to: @user.email, subject: t('mailer.user.unread_chat_messages.title'))
-  end  
+  end
+
+  def add_user_to_group_email(user, group)
+    @user = user
+    @group = group
+    mail(to: @user.email, subject: t('mailer.user.add_user_to_group_email.title') + " " + @group.name)
+  end
 end
