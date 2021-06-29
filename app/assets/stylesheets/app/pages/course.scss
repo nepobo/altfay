@@ -158,7 +158,7 @@
   .rdt_TableHeader {
     min-height: 0px;
   }
-  i.fas.fa-grip-vertical:hover {
+  i.fas.fa-arrows-alt-v:hover {
     cursor: move;
   }
 }
@@ -191,16 +191,33 @@
 
 .package-course-item {
   img {
-    height: 150px;
+    height: 100px;
     -o-object-fit: cover;
     object-fit: cover;
     width: 100%;
+    @media (max-width: 575px) {
+      height: 150px;
+    }
   }
-  h5 a {
+  h5 a, h5 {
     font-size: 15px;
     color: #1b2e4b;
   }
   &.checked {
     border: 2px solid #0168fa;
+  }
+  @media (max-width: 575px) {
+    .package-item-grag-handle {
+      position: absolute;
+      right: 10px;
+      bottom: 2px;
+    }
+  }
+  @media (min-width: 576px) {
+    .package-item-grag-handle {
+      position: absolute;
+      right: 10px;
+      top: 2px;
+    }
   }
 }

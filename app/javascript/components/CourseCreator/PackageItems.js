@@ -9,19 +9,19 @@ import { sortableHandle, SortableContainer, SortableElement } from 'react-sortab
 import arrayMove from 'array-move'
 
 const DragHandle = sortableHandle(() => (
-  <span className="mg-r-10">
-    <i className="fas fa-grip-vertical"></i>
+  <span className="package-item-grag-handle">
+    <i className="fas fa-arrows-alt-v"></i>
   </span>
 ))
 
-const SortablePackageItem = SortableElement(({packageItem, checked}) => {
+const SortablePackageItem = SortableElement(({packageItem, checked, onCourseCheck}) => {
   return (
     <div className={"card mb-3 col-12 package-course-item " + (checked.includes(packageItem.course.id) ? "checked" : "")} key={packageItem.id}>
-      <div className="row no-gutters" onClick={() => handleCourseCheck(packageItem.course.id)} style={{cursor: 'pointer'}}>
-        <div className="col-sm-4">
+      <div className="row no-gutters" onClick={() => onCourseCheck(packageItem.course.id)} style={{cursor: 'pointer'}}>
+        <div className="col-sm-3">
           <img src={packageItem.course.image_url} />
         </div>
-        <div className="col-sm-8">
+        <div className="col-sm-9">
           <div className="card-body">
             <DragHandle />
             <h5 className="text-truncate color-body">
@@ -37,7 +37,7 @@ const SortablePackageItem = SortableElement(({packageItem, checked}) => {
   )
 })
 
-const SortablePackageItemsList = SortableContainer(({packageItems, checked}) => {
+const SortablePackageItemsList = SortableContainer(({packageItems, checked, onCourseCheck}) => {
   return (
     <div className="row mg-t-20 no-gutters">
       { packageItems.map((packageItem, index) => (
@@ -45,6 +45,7 @@ const SortablePackageItemsList = SortableContainer(({packageItems, checked}) => 
           key={packageItem.id}
           index={index}
           packageItem={packageItem}
+          onCourseCheck={onCourseCheck}
           checked={checked}
         />
       ))}
@@ -125,6 +126,7 @@ export default function PackageItems({course, history, location, match, onUpdate
                     packageItems={packageItems}
                     checked={checked}
                     onSortEnd={handleSortEnd}
+                    onCourseCheck={handleCourseCheck}
                     useDragHandle
                   />
                 }

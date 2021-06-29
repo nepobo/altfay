@@ -11,29 +11,29 @@ import { sortableHandle } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
   <span className="mg-r-10">
-    <i className="fas fa-grip-vertical"></i>
+    <i class="fas fa-arrows-alt-v"></i>
   </span>
 ))
 
 class CourseLection extends React.Component {
-  
+
   state = {
     open: false
   }
-  
+
   close = () => {
     this.setState({ open: false })
   }
-  
+
   open = () => {
     this.setState({ open: true })
   }
-  
+
   handleChevronClick = (event) => {
     event.preventDefault()
     this.setState({ open: !this.state.open })
   }
-  
+
   showDeleteLectionConfirmation = (event, lection) => {
     event.preventDefault()
     Swal.fire({
@@ -53,7 +53,7 @@ class CourseLection extends React.Component {
       }
     })
   }
-  
+
   deleteResource = (event, resource) => {
     event.preventDefault()
     const { lection, courseId, sectionId } = this.props
@@ -64,7 +64,7 @@ class CourseLection extends React.Component {
       }
     })
   }
-  
+
   deleteLink = (event, link) => {
     event.preventDefault()
     const { lection, courseId, sectionId } = this.props
@@ -75,7 +75,7 @@ class CourseLection extends React.Component {
       }
     })
   }
-  
+
   renderLectionIcon = () => {
     const lection = this.props.lection
     if (lection.content.is_video) {
@@ -88,7 +88,7 @@ class CourseLection extends React.Component {
       return (<i className="far fa-file"></i>)
     }
   }
-  
+
   renderLectionContentLink = () => {
     const { lection, courseId, locale } = this.props
     if (lection.content.is_video) {
@@ -101,12 +101,12 @@ class CourseLection extends React.Component {
       return (<LectionDocumentPreview lection={lection} />)
     }
   }
-    
+
   render() {
     const { lection, courseId, sectionId, locale } = this.props,
           { open } = this.state,
           lectionHasContent = lection.content.id !== null
-        
+
     const addContentBtn = (
       <Dropdown>
         <Dropdown.Toggle variant="white" size="xs" id="dropdown-basic">
@@ -116,7 +116,7 @@ class CourseLection extends React.Component {
         <Dropdown.Menu>
           <Dropdown.Item as="button" onClick={() => this.refs.filesSelector.handleOpen()}>{ window.t('course.select_file') }</Dropdown.Item>
           <Dropdown.Item data-modal="true" href={Routes.new_tutor_course_survey_path(locale, courseId, {lection_id: lection.id})}>{ window.t('course.survey') }</Dropdown.Item>
-          <RecordingSelector 
+          <RecordingSelector
             lection={lection}
             courseId={courseId}
             sectionId={sectionId}
@@ -125,7 +125,7 @@ class CourseLection extends React.Component {
         </Dropdown.Menu>
       </Dropdown>
     )
-        
+
     return (
       <Card style={{marginBottom: '15px'}}>
         <Card.Header className="d-flex">
@@ -133,36 +133,36 @@ class CourseLection extends React.Component {
             <DragHandle />
             <h6 className="d-inline mg-l-5 mg-r-10">
               { lection.title }
-            </h6>  
-            <CourseLectionForm 
-              courseId={courseId} 
+            </h6>
+            <CourseLectionForm
+              courseId={courseId}
               sectionId={sectionId}
               lection={lection}
               onUpdateLection={this.props.onUpdateLection}
-              mode="edit"  
+              mode="edit"
             />
-            { lection.editable && 
+            { lection.editable &&
               <button className="btn btn-xs mg-r-5 btn-white" onClick={event => this.showDeleteLectionConfirmation(event, lection)} style={{padding: '3px 7px'}}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
               </button>
-            }  
+            }
           </div>
-          
+
           <div className="ml-auto d-flex">
             { !lectionHasContent && lection.editable && addContentBtn }
-            
+
             <a href="#" className="ml-3 text-body" onClick={this.handleChevronClick}>
-              { open 
+              { open
                 ?
                 <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-up"><polyline points="18 15 12 9 6 15"></polyline></svg></span>
                 :
                 <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
-              }  
+              }
             </a>
-            
-            <GroupFilesTree 
-              ref="filesSelector" 
-              target="lection" 
+
+            <GroupFilesTree
+              ref="filesSelector"
+              target="lection"
               courseId={courseId}
               sectionId={sectionId}
               lectionId={lection.id}
@@ -178,9 +178,9 @@ class CourseLection extends React.Component {
                 <div className="media-body d-md-flex d-block mg-l-10">
                   { this.renderLectionContentLink() }
                   <div className="ml-auto">
-                    { lection.editable && 
-                      ( lection.content.is_survey 
-                        ? 
+                    { lection.editable &&
+                      ( lection.content.is_survey
+                        ?
                         <>
                           <a href={Routes.tutor_course_survey_path(locale, courseId, lection.content.id)} className="btn btn-white btn-xs mg-t-5 mg-sm-t-0">
                             <i className="far fa-edit"></i> { window.t('course.edit_survey') }
@@ -188,15 +188,15 @@ class CourseLection extends React.Component {
                           <a href={Routes.report_tutor_course_survey_path(locale, courseId, lection.content.id)} className="btn btn-white btn-xs mg-l-0 mg-sm-l-5 mg-t-5 mg-sm-t-0">
                             <i class="fas fa-table"></i> { window.t('course.survey_report') }
                           </a>
-                        </> 
-                        : addContentBtn 
-                      ) 
+                        </>
+                        : addContentBtn
+                      )
                     }
                   </div>
                 </div>
               </div>
             }
-             
+
             { !lectionHasContent &&
               <div className="row">
                 <div className="col-12 text-center">
@@ -204,7 +204,7 @@ class CourseLection extends React.Component {
                 </div>
               </div>
             }
-            
+
             { lection.description &&
               <div>
                 <hr/>
@@ -213,7 +213,7 @@ class CourseLection extends React.Component {
                     { lection.description }
                   </div>
                 </div>
-              </div>  
+              </div>
             }
             { lection.resources.length > 0 &&
               <div>
@@ -232,11 +232,11 @@ class CourseLection extends React.Component {
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                           </button>
                         </div>
-                      </div>  
+                      </div>
                     </div>
                   </div>
                 ))}
-              </div>  
+              </div>
             }
             { lection.links.length > 0 &&
               <div>
@@ -255,11 +255,11 @@ class CourseLection extends React.Component {
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-trash"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                           </button>
                         </div>
-                      </div>  
+                      </div>
                     </div>
                   </div>
                 ))}
-              </div>  
+              </div>
             }
             <div>
               <hr/>
@@ -271,20 +271,20 @@ class CourseLection extends React.Component {
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 &#160;{ window.t('course.lection_add_resource') }
               </button>
-              <GroupFilesTree 
-                ref="resourcesSelector" 
-                target="lection_resource" 
+              <GroupFilesTree
+                ref="resourcesSelector"
+                target="lection_resource"
                 courseId={courseId}
                 sectionId={sectionId}
                 lectionId={lection.id}
                 onFileAdd={this.props.onUpdateLection}
               />
-              <LectionLinkForm 
-                courseId={courseId} 
+              <LectionLinkForm
+                courseId={courseId}
                 sectionId={sectionId}
                 lection={lection}
                 onUpdateLection={this.props.onUpdateLection}
-                ref="linkForm" 
+                ref="linkForm"
               />
             </div>
           </Card.Body>
@@ -292,7 +292,7 @@ class CourseLection extends React.Component {
       </Card>
     )
   }
-  
-}  
+
+}
 
 export default CourseLection
