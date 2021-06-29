@@ -62,6 +62,11 @@ module Course
 
     scope :enabled_for_distribution, -> { where(enabled_for_distribution: true) }
 
+    def self.root
+      joins(:licenses)
+      .where(course_licenses: {package_license_id: nil})
+    end
+
     def total_price
       return discount_price if discount_price > 0
       price

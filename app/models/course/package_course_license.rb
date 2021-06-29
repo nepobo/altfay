@@ -15,7 +15,7 @@ module Course
 
     def progress
       return 0 if children.blank?
-      total_progress = children.map(&:progress).sum
+      total_progress = children.includes(:course).map(&:progress).sum
       (total_progress / children.size).round(0)
     end
 

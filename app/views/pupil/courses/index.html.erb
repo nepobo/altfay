@@ -6,11 +6,11 @@
       <input type="search" class="form-control" placeholder="<%= t('search') %>">
       <button class="btn" disabled type="button"><i data-feather="search"></i></button>
     </div>
-  </div>  
+  </div>
 <% end %>
 
 <div class="row">
   <div class="col-12" id="pupilCourses" data-content="searchable">
-    <%= render "list", courses: @courses, search: @search %>
+    <%= render "list", licenses: @licenses, search: @search %>
   </div>
 </div>

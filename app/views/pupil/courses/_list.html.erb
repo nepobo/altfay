@@ -1,7 +1,7 @@
 <div class="row">
-  <% if courses.any? %>
-    <% courses.each do |course| %>
-      <% license = course.licenses.where(user_id: current_user.id).first %>
+  <% if licenses.any? %>
+    <% licenses.each do |license| %>
+      <% course = license.course %>
       <div class="col-lg-3 col-md-4 col-sm-6">
         <div class="card card-event mg-b-20">
           <%= image_tag course.image_url, class: 'card-img-top', style: "border: 1px solid rgba(72, 94, 144, 0.16);" %>
@@ -20,11 +20,9 @@
               <p class="tx-12 mg-b-0 tx-color-03"><%= t '.access_period' %>: <%= license.expires_at ? license.expires_at.strftime("%d.%m.%Y") : raw('<i class="fas fa-infinity"></i>') %></p>
               <p class="mg-b-0 tx-12 text-truncate" style="height: 15px;"></p>
             <% end %>
-            <% if license.present? %>
-              <div class="progress mt-1">
-                <div class="progress-bar bg-success" role="progressbar" style="width: <%= license.progress %>%;" aria-valuenow="<%= license.progress %>" aria-valuemin="0" aria-valuemax="100"><%= license.progress %>%</div>
-              </div>
-            <% end %>  
+            <div class="progress mt-1">
+              <div class="progress-bar bg-success" role="progressbar" style="width: <%= license.progress %>%;" aria-valuenow="<%= license.progress %>" aria-valuemin="0" aria-valuemax="100"><%= license.progress %>%</div>
+            </div>
           </div>
           <div class="card-footer tx-13">
             <%= link_to pupil_course_path(course) , class: 'btn btn-xs btn-white btn-block' do %>

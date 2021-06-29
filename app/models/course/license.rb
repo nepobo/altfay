@@ -25,6 +25,20 @@ module Course
     #                                       dependent: :destroy
     # end transformation course
 
+    scope :root, -> { where(package_license_id: nil) }
+
+    def self.with_title(title)
+      joins(:course)
+      .where('lower(course_entities.title) LIKE ? OR
+              lower(course_entities.sub_title) LIKE ?',
+              "%#{title.try(:downcase)}%",
+              "%#{title.try(:downcase)}%")
+    end
+    
+    def self.ordered
+      joins(:course).order('course_entities.title')
+    end
+
     validates :course, uniqueness: { scope: :user }
   end
 end

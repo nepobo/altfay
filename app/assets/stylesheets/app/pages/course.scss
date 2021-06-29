@@ -198,3 +198,16 @@
     }
   }
 }
+
+.package-course-item {
+  img {
+    height: 150px;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%;
+  }
+  h5 a {
+    font-size: 15px;
+    color: #1b2e4b;
+  }
+}

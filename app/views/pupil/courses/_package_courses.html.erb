@@ -1,0 +1,23 @@
+<div class="row no-gutters">
+  <% licenses.each do |license| %>
+    <% course = license.course %>
+    <div class="card mb-3 col-md-8 offset-md-2 package-course-item">
+      <div class="row no-gutters">
+        <div class="col-sm-4">
+          <%= link_to image_tag(course.image_url), pupil_course_path(course) %>
+        </div>
+        <div class="col-sm-8">
+          <div class="card-body">
+            <h5 class="card-title color-body"><%= link_to course.title, pupil_course_path(course) %></h5>
+            <% if course.sub_title.present? %>
+              <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
+            <% end %>
+            <div class="progress mg-t-15">
+              <div class="progress-bar bg-success" role="progressbar" style="width: <%= license.progress %>%;" aria-valuenow="<%= license.progress %>" aria-valuemin="0" aria-valuemax="100"><%= license.progress %>%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

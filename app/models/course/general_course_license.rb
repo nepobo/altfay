@@ -11,7 +11,6 @@ module Course
     after_create :set_expiration_date
 
     def start_date
-      #lection_trackers.visited.first&.created_at
       self.started_at
     end
 
@@ -42,7 +41,7 @@ module Course
     private
 
       def set_expiration_date
-        expiry_period = package_license ?
+        expiry_period = package_license.present? ?
                         package_license.course.expiry_period :
                         course.expiry_period
 
