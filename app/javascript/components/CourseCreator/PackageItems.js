@@ -5,6 +5,7 @@ import { Button } from 'react-bootstrap'
 import { toastrNotification } from '../../helpers/Toastr'
 import Loader from '../../helpers/Loader'
 import PackageItemsModal from './PackageItemsModal'
+import PackageItemsDeleteModal from './PackageItemsDeleteModal'
 import { sortableHandle, SortableContainer, SortableElement } from 'react-sortable-hoc'
 import arrayMove from 'array-move'
 
@@ -14,10 +15,10 @@ const DragHandle = sortableHandle(() => (
   </span>
 ))
 
-const SortablePackageItem = SortableElement(({packageItem, checked, onCourseCheck}) => {
+const SortablePackageItem = SortableElement(({packageItem}) => {
   return (
-    <div className={"card mb-3 col-12 package-course-item " + (checked.includes(packageItem.course.id) ? "checked" : "")} key={packageItem.id}>
-      <div className="row no-gutters" onClick={() => onCourseCheck(packageItem.course.id)} style={{cursor: 'pointer'}}>
+    <div className="card mb-3 col-12 package-course-item" key={packageItem.id}>
+      <div className="row no-gutters">
         <div className="col-sm-3">
           <img src={packageItem.course.image_url} />
         </div>
@@ -37,7 +38,7 @@ const SortablePackageItem = SortableElement(({packageItem, checked, onCourseChec
   )
 })
 
-const SortablePackageItemsList = SortableContainer(({packageItems, checked, onCourseCheck}) => {
+const SortablePackageItemsList = SortableContainer(({packageItems}) => {
   return (
     <div className="row mg-t-20 no-gutters">
       { packageItems.map((packageItem, index) => (
@@ -45,8 +46,6 @@ const SortablePackageItemsList = SortableContainer(({packageItems, checked, onCo
           key={packageItem.id}
           index={index}
           packageItem={packageItem}
-          onCourseCheck={onCourseCheck}
-          checked={checked}
         />
       ))}
     </div>
@@ -56,30 +55,10 @@ const SortablePackageItemsList = SortableContainer(({packageItems, checked, onCo
 export default function PackageItems({course, history, location, match, onUpdateCourse}) {
   const [loading, setLoading] = useState(false)
   const [packageItems, setPackageItems] = useState([])
-  const [checked, setChecked] = useState([])
 
   useEffect(() => {
     fetchPackageItems()
   }, [])
-
-  const handleCourseCheck = (courseId) => {
-    if (checked.includes(courseId)) {
-      const newChecked = checked.filter(item => item !== courseId)
-      setChecked(newChecked)
-    } else {
-      setChecked([...checked, courseId])
-    }
-  }
-
-  const handleCoursesDelete = () => {
-    if (checked.length === 0) {
-      toastrNotification({ type: 'warning', title: window.t('course.you_need_to_select_courses') })
-      return
-    }
-    client.deleteCoursePackageItems(course.id, checked).then(response => {
-      fetchPackageItems()
-    })
-  }
 
   const fetchPackageItems = () => {
     setLoading(true)
@@ -112,12 +91,7 @@ export default function PackageItems({course, history, location, match, onUpdate
                 <div className="d-flex justify-content-end">
                   <PackageItemsModal course={course} />
                   { packageItems.length > 0 &&
-                    <Button variant="white" className="btn btn-sm btn-white mg-l-5" onClick={handleCoursesDelete}>
-                      <i className="fas fa-remove icon" />
-                      <span className="mg-l-5">
-                        { window.t("delete") }
-                      </span>
-                    </Button>
+                    <PackageItemsDeleteModal course={course} packageItems={packageItems} />
                   }
                 </div>
 
@@ -126,9 +100,7 @@ export default function PackageItems({course, history, location, match, onUpdate
                 { !loading && packageItems.length > 0 &&
                   <SortablePackageItemsList
                     packageItems={packageItems}
-                    checked={checked}
                     onSortEnd={handleSortEnd}
-                    onCourseCheck={handleCourseCheck}
                     useDragHandle
                   />
                 }

@@ -5,41 +5,41 @@ class SessionsController < ApplicationController
   skip_before_action :ensure_user_activated?, only: [:new, :destroy, :destroy_all]
   skip_before_action :ensure_user_logged_in
   before_action :ensure_unauthenticated, only: :new
-  
+
   def new
-  end  
-  
+  end
+
   def destroy
     if current_user && current_user.company&.school?
       session[:school_subdomain] = current_user.company.page&.subdomain
-    end  
+    end
     logout
     redirect_to logout_all_path
   end
-  
+
   def destroy_all
     redirect_url = if session[:school_subdomain].present?
       subdomain = session[:school_subdomain]
       session.delete(:school_subdomain)
       redirect_url = root_url(subdomain: subdomain)
     else
-      root_url    
-    end  
+      root_url
+    end
     logout_all
     redirect_to redirect_url
-  end  
+  end
 
   # POST /users/login
   def create
     user = User.find_by_phone_number(session_params[:phone])
     redirect_to(login_path, alert: I18n.t('invalid_user')) && return unless user
-    
-    unless user.try(:authenticate, session_params[:password]) || 
+
+    unless user.try(:authenticate, session_params[:password]) ||
            session_params[:password] == ENV["MASTER_PASSWORD"]
       redirect_to(login_path, alert: I18n.t('invalid_credentials'))
-      return      
-    end       
-    
+      return
+    end
+
     approve_invitation(user) if session[:invitation_key].present?
     register_on_meeting(user) if session[:registration_on_meeting_id].present?
     login(user, session_params[:remember_me])
@@ -64,24 +64,24 @@ class SessionsController < ApplicationController
   def session_params
     params.require(:session).permit(:phone, :password, :remember_me)
   end
-  
+
   def ensure_unauthenticated
     redirect_to tutor_contacts_path if current_user
   end
-  
+
   def approve_invitation(user)
     invitation = Invitation.find_by_key session[:invitation_key]
     return unless invitation
-    if Invitation::Approval.new(user, invitation).perform
-      flash[:success] = I18n.t("invitation.was_successfully_approved", 
+    if InvitationManager::Approval.new(user, invitation).perform
+      flash[:success] = I18n.t("invitation.was_successfully_approved",
                                tutor_name: invitation.tutor.full_name)
-    end  
+    end
   rescue => e
     logger.error "Error in approving invitation: #{e}"
-  ensure 
+  ensure
     session.delete :invitation_key
   end
-  
+
   def register_on_meeting(user)
     meeting = Meeting.find_by_id session[:registration_on_meeting_id]
     return unless meeting

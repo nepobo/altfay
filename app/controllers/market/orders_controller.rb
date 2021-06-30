@@ -16,7 +16,7 @@ class Market::OrdersController < ApplicationController
       flash[:notice] = t('.has_been_bought')
       redirect_to(courses_path) && return
     else
-      order = Shop::CreateCourseOrder.new(current_user, course).perform
+      order = ShopManager::CourseOrderCreator.new(current_user, course).perform
 
       unless order.present?
         redirect_to courses_path, alert: t('.unable_to_create_order')

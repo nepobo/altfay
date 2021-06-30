@@ -15,7 +15,7 @@ class Api::V1::CoursesController < DashboardApiController
 
     if @course.update(course_params.except(:image))
       if image_data
-        Media::CreateCourseImage.new(@course, image_data).perform
+        MediaManager::CourseImageCreator.new(@course, image_data).perform
         @course.touch
       end
 

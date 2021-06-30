@@ -154,16 +154,16 @@ class Client {
       })
   }
 
-  createCoursePackageItems(courseId, data) {
-    return this.callApi('/api/v1/courses/' + courseId + '/package_items.json', {}, 'POST', {package_items: data})
+  createCoursePackageItems(courseId, data, updateLicenses) {
+    return this.callApi('/api/v1/courses/' + courseId + '/package_items.json', {}, 'POST', {package_items: data, update_licenses: updateLicenses})
       .catch((error) => {
         this.handleApiError(error)
         return {}
       })
   }
 
-  deleteCoursePackageItems(courseId, data) {
-    return this.callApi('/api/v1/courses/' + courseId + '/package_items/delete_items.json', {}, 'POST', {package_items: data})
+  deleteCoursePackageItems(courseId, data, updateLicenses) {
+    return this.callApi('/api/v1/courses/' + courseId + '/package_items/delete_items.json', {}, 'POST', {package_items: data, update_licenses: updateLicenses})
       .catch((error) => {
         this.handleApiError(error)
         return {}

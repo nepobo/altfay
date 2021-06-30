@@ -159,7 +159,9 @@ en:
       select_package_courses: Select courses
       no_available_courses_for_package: There are no available courses
       no_available_package_courses: There are no course added to this package. Add the first one.
-      you_need_to_select_courses: Please select courses you want to delete
+      you_need_to_select_courses: Please select courses
+      update_course_licenses: Update this course for users passing it
+      select_package_courses_you_want_to_delete: Select package courses you want to delete
       license:
         start_date: Start Date
         expire_date: Expire Date

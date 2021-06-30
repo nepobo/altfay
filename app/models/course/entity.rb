@@ -34,6 +34,8 @@ module Course
                         foreign_key: :course_id,
                         dependent: :destroy
 
+    has_many :users, through: :licenses                    
+
     has_many :group_contents, as: :contentable,
                               class_name: 'Group::Content',
                               dependent: :destroy

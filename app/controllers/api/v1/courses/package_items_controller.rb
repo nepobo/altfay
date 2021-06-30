@@ -9,7 +9,7 @@ class Api::V1::Courses::PackageItemsController < DashboardApiController
 
   def create
     course_ids = params[:package_items].map(&:to_i)
-    if course_ids.any? && @package.add_courses(course_ids)
+    if course_ids.any? && @package.add_courses(course_ids, params[:update_licenses])
       render json: { success: true }
     else
       render json: { success: false }
@@ -18,7 +18,7 @@ class Api::V1::Courses::PackageItemsController < DashboardApiController
 
   def delete_items
     course_ids = params[:package_items].map(&:to_i)
-    @package.delete_courses(course_ids) if course_ids.any?
+    @package.delete_courses(course_ids, params[:update_licenses]) if course_ids.any?
     render json: { success: true }
   end
 

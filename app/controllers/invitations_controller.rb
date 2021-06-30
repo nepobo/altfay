@@ -8,16 +8,16 @@ class InvitationsController < ApplicationController
     unless @invitation
       flash[:alert] = t('invitation.unable_to_find_invitation')
       redirect_to(root_path) && return
-    end  
+    end
     if current_user
-      Invitation::Approval.new(current_user, @invitation).perform
-      flash[:success] = t('invitation.was_successfully_approved', 
+      InvitationManager::Approval.new(current_user, @invitation).perform
+      flash[:success] = t('invitation.was_successfully_approved',
                           tutor_name: @invitation.tutor.full_name)
       redirect_to(root_path) && return
     end
     session[:invitation_key] = params[:id]
   end
-    
+
   def get_invitation_link
     @invitation = current_user.invitations
                               .create({group_id: params[:group_id],
