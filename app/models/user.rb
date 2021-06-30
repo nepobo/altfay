@@ -3,50 +3,50 @@ require 'translit'
 
 class User < ApplicationRecord
   include Bitfields
-  
+
   rolify strict: true
-  
+
   include ApiConcern
   include BbbApi
   include UidConcern
   include ActiveModel::Dirty
-    
+
   attr_accessor :reset_token
-    
+
   belongs_to :company, required: false
-  
+
   has_one :page, class_name: 'PersonalPage', dependent: :destroy
   has_one :profile, class_name: 'TutorProfile', dependent: :destroy
-  
+
   has_many :meetings, dependent: :destroy
   has_many :pins, dependent: :destroy
-  has_many :schedule_items, 
-           class_name: 'User::ScheduleItem', 
+  has_many :schedule_items,
+           class_name: 'User::ScheduleItem',
            dependent: :destroy
   has_many :documents, class_name: 'Storage::Document'
   has_many :videos, class_name: 'Storage::Video'
   has_many :files, class_name: 'Storage::File', dependent: :destroy
-  has_many :created_files, class_name: 'Storage::File', 
+  has_many :created_files, class_name: 'Storage::File',
                            foreign_key: :creator_id,
                            dependent: :nullify
   has_many :pupil_subscriptions, class_name: 'Subscription',
                                  foreign_key: :tutor_id,
                                  dependent: :destroy
   has_many :pupils, through: :pupil_subscriptions
-  has_many :tutor_subscriptions, class_name: 'Subscription', 
+  has_many :tutor_subscriptions, class_name: 'Subscription',
                                  dependent: :destroy
   has_many :tutors, through: :tutor_subscriptions
   has_many :company_subscriptions, class_name: 'Company::Subscription',
                                    dependent: :destroy
-  has_many :companies, through: :company_subscriptions                                  
+  has_many :companies, through: :company_subscriptions
   has_many :invitations, class_name: 'Invitation',
                          foreign_key: :tutor_id,
                          dependent: :destroy
-  has_many :incoming_invitations, class_name: 'Invitation', 
+  has_many :incoming_invitations, class_name: 'Invitation',
                                   dependent: :destroy
   has_many :folders, class_name: 'Storage::Folder', dependent: :destroy
-  has_many :meeting_attendees, 
-           dependent: :destroy, 
+  has_many :meeting_attendees,
+           dependent: :destroy,
            class_name: 'Meeting::Attendee'
   has_many :conversation_participants,
            class_name: 'Chat::ConversationParticipant',
@@ -54,62 +54,62 @@ class User < ApplicationRecord
            dependent: :destroy
   has_many :conversations, through: :conversation_participants
   has_many :messages, class_name: 'Chat::Message', dependent: :destroy
-  
+
   #created groups
   has_many :groups, dependent: :destroy
-  
+
   #member of tutor or company groups
-  has_many :group_memberships, 
+  has_many :group_memberships,
            class_name: 'Group::Member',
            foreign_key: :user_id,
            dependent: :destroy
   has_many :tutor_and_company_groups, through: :group_memberships, source: :group
-  
-  #has_many :company_group_memberships, 
-  #         class_name: 'Company::CompanyGroup::Member', 
+
+  #has_many :company_group_memberships,
+  #         class_name: 'Company::CompanyGroup::Member',
   #         foreign_key: :user_id,
   #         dependent: :destroy
-           
-  #has_many :company_groups, through: :company_group_memberships, 
+
+  #has_many :company_groups, through: :company_group_memberships,
   #                          source: :group
-  
-  #has_many :company_assignments, 
+
+  #has_many :company_assignments,
   #         class_name: 'Company::Assignment',
   #         foreign_key: :user_id,
   #         dependent: :destroy
-  
+
   has_many :potential_tutors, dependent: :destroy
   has_many :notifications, dependent: :destroy
-  
-  has_many :homeworks, dependent: :destroy 
-  has_many :homework_submissions, 
-           class_name: 'Homework::Submission', 
+
+  has_many :homeworks, dependent: :destroy
+  has_many :homework_submissions,
+           class_name: 'Homework::Submission',
            dependent: :destroy
-  
+
   has_many :courses, class_name: 'Course::Entity',
                      dependent: :destroy
   has_many :course_licenses, class_name: 'Course::License',
                              dependent: :destroy
   has_many :licensed_courses, through: :course_licenses,
                               source: :course
-                              
+
   has_many :surveys, class_name: 'Survey::Entity',
-                     dependent: :destroy                     
-                     
+                     dependent: :destroy
+
   has_many :orders, class_name: 'Shop::Order',
                     foreign_key: :user_id,
                     dependent: :destroy
-                    
+
   has_many :recordings, class_name: 'Meeting::Recording',
                         foreign_key: :user_id
-                        
-  has_many :invitation_users, dependent: :destroy                      
-           
+
+  has_many :invitation_users, dependent: :destroy
+
   has_and_belongs_to_many :occupations
-  has_and_belongs_to_many :company_subjects, 
+  has_and_belongs_to_many :company_subjects,
                           class_name: 'Company::Subject',
                           association_foreign_key: :subject_id
-                                              
+
   before_create { generate_token(:remember_token) }
   before_create :set_uid
 
@@ -118,7 +118,7 @@ class User < ApplicationRecord
     before_save { email.try(:downcase!) }
     before_save :sanitize_phone
     after_save :set_phone_e164, if: :saved_change_to_phone?
-  end   
+  end
 
   with_options presence: true do
     validates :first_name, length: { maximum: 256, minimum: 3 }
@@ -129,14 +129,14 @@ class User < ApplicationRecord
                       uniqueness: { case_sensitive: false },
                       format: { with: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i },
                       if: :not_simple_user
-    validates :username, uniqueness: true, if: -> { simple_user? }                    
+    validates :username, uniqueness: true, if: -> { simple_user? }
   end
-  
+
   with_options if: :not_simple_user do
     validates :phone, phone: { possible: true, types: :mobile }
     validate :phone_uniqueness
-  end   
-  
+  end
+
   validates :password, length: { minimum: 6 }, confirmation: true, on: :create
   validates :accepted_terms, acceptance: true,
                              unless: -> { !Rails.configuration.terms }
@@ -145,16 +145,16 @@ class User < ApplicationRecord
 
   scope :ordered, -> { order(:last_name, :first_name) }
   scope :employees_of_companies, -> (company_ids) { where(company_id: company_ids) }
-  scope :exclude_user, -> (user) { where.not(id: user&.id) }  
-                               
-  mount_uploader :avatar, AvatarUploader  
-  
+  scope :exclude_user, -> (user) { where.not(id: user&.id) }
+
+  mount_uploader :avatar, AvatarUploader
+
   bitfield :notifications_config,
-    1 => :email_notifs_disabled                         
+    1 => :email_notifs_disabled
 
   # We don't want to require password validations on all accounts.
   has_secure_password(validations: false)
-    
+
   delegate :file_storage_limit, to: :profile, allow_nil: true
   delegate :subdomain, to: :page, allow_nil: true
 
@@ -164,7 +164,7 @@ class User < ApplicationRecord
       return nil unless cphone.valid?
       User.find_by(phone_e164: cphone.e164)
     end
-    
+
     def with_occupation(occupation)
       occupation_ids = [occupation.id] + occupation.children.pluck(:id)
       locale = I18n.locale
@@ -172,186 +172,186 @@ class User < ApplicationRecord
         .where("show_#{locale}_version IS TRUE")
         .where("occupations.id IN (?)", occupation_ids)
         .uniq
-    end 
-    
-    def search_by_full_name(query) 
-      where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?",
-             "%#{query.try(:downcase)}%")    
     end
-    
+
+    def search_by_full_name(query)
+      where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ?",
+             "%#{query.try(:downcase)}%")
+    end
+
     def with_name_or_occupation(query)
       joins(:page)
       .joins(:occupations)
       .joins("JOIN occupation_translations ot ON ot.occupation_id = occupations.id")
-      .where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ? OR 
+      .where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ? OR
               lower(ot.title) LIKE ?",
              "%#{query.try(:downcase)}%",
              "%#{query.try(:downcase)}%"
             )
       .where("personal_pages.show_ru_version IS TRUE OR
-              personal_pages.show_en_version IS TRUE")      
-      .distinct      
+              personal_pages.show_en_version IS TRUE")
+      .distinct
     end
-    
+
     def with_published_page_for_locale(locale)
       joins(:page)
-      .where("personal_pages.show_#{locale.to_s}_version IS TRUE")   
-    end 
-    
-    def with_name_or_phone_number(query) 
-      where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ? OR 
+      .where("personal_pages.show_#{locale.to_s}_version IS TRUE")
+    end
+
+    def with_name_or_phone_number(query)
+      where("lower(CONCAT_WS(' ', first_name, last_name)) LIKE ? OR
              phone_number_e164 LIKE ?",
              "%#{query.try(:downcase)}%",
              "%#{query.try(:downcase)}%"
-           )    
+           )
     end
-    
+
     def members_of_groups(group_ids)
-      joins(:tutor_groups).where("user_groups.id IN (?)", group_ids)
-    end  
+      joins(:tutor_and_company_groups).where('user_groups.id IN (?)', group_ids)
+    end
   end
-  
+
   def all_groups
     g_ids = group_ids + assigned_groups.pluck(:id)
     Group.where(id: g_ids).ordered
-  end  
-  
+  end
+
   def tutor_groups
     tutor_and_company_groups.where(company_id: nil)
   end
-  
+
   def company_groups
     tutor_and_company_groups.where.not(company_id: nil)
   end
-  
+
   def assigned_groups
     roles = [Group::Member.roles[:teacher],
              Group::Member.roles[:admin]]
     Group.where(id: group_memberships.where(role: roles).pluck(:group_id))
-  end  
-    
+  end
+
   def to_param
     uid
   end
-    
+
   def attended_meetings
     meeting_attendees.joins(:meeting)
                      .where
                      .not('meetings.id IN (?)', meetings.pluck(:id))
                      .map(&:meeting)
                      .uniq
-  end  
-  
+  end
+
   def subscription_meetings
     company_tutor_ids = User.employees_of_companies(companies.pluck(:id))
                             .pluck(:id)
     tutor_ids = tutors.pluck(:id)
-    
+
     Meeting
      .left_outer_joins(:meeting_participants, :meeting_groups)
      .owned_by(tutor_ids)
-     .where('meeting_participants.user_id = ? AND access_mode IN (?)', 
+     .where('meeting_participants.user_id = ? AND access_mode IN (?)',
              self.id, [ Meeting.access_modes[:for_pupils],
                         Meeting.access_modes[:registration] ]
            )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(tutor_ids)
-                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
+                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?',
                        tutor_groups.pluck(:id), Meeting.access_modes[:for_groups])
                       )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
-                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?', 
+                .where('meeting_groups.user_group_id IN (?) AND access_mode = ?',
                        company_groups.pluck(:id), Meeting.access_modes[:for_groups])
-                      )                  
+                      )
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(tutor_ids)
                 .where(access_mode: Meeting.access_modes[:public]))
      .or(Meeting.left_outer_joins(:meeting_participants, :meeting_groups)
                 .owned_by(company_tutor_ids)
-                .where(access_mode: Meeting.access_modes[:public]))                    
+                .where(access_mode: Meeting.access_modes[:public]))
      .ordered
      .uniq
   end
-  
+
   def company_meetings
     return Meeting.none unless company_admin?
     tutor_ids = company.tutors.pluck(:id)
     Meeting.left_outer_joins(:meeting_participants)
-           .owned_by(tutor_ids)         
+           .owned_by(tutor_ids)
            .ordered
            .distinct
   end
-  
+
   def accessible_meetings
-    Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))       
+    Meeting.where(id: (meetings.pluck(:id) + subscription_meetings.pluck(:id)))
   end
-  
+
   def contacts
     contact_ids = pupil_ids + tutor_ids
-    contact_ids = contact_ids + 
+    contact_ids = contact_ids +
                   colleagues.pluck(:id) +
                   company_pupils.pluck(:id) unless pupil?
     User.where(id: contact_ids.flatten.uniq).ordered
   end
-  
+
   def colleagues
     return User.none if company.blank?
     company.users.with_role(:tutor).exclude_user(self)
   end
-  
+
   def company_pupils
     User.joins(:group_memberships)
         .where(group_members: {group_id: assigned_groups.pluck(:id)})
         .exclude_user(self)
-  end  
-  
-  # this is global admin role  
-  def admin? 
+  end
+
+  # this is global admin role
+  def admin?
     has_role? :admin
   end
 
   def tutor?
     has_role? :tutor
   end
-  
+
   def teacher?
     #teacher has access to homeworks engine
     tutor? && has_role?(:teacher)
-  end  
-  
+  end
+
   def pupil?
     has_role? :pupil
   end
-  
+
   def school_pupil?
-    pupil? && company.present? && company.school? 
+    pupil? && company.present? && company.school?
   end
-  
+
   def school_tutor?
-    tutor? && company.present? && company.school?  
+    tutor? && company.present? && company.school?
   end
-  
+
   def school_admin?
     has_role?(:company_admin) && company.present? && company.school?
   end
-  
+
   def school_member?
     company&.school?
-  end  
-  
+  end
+
   def default_company_admin?
     has_role?(:company_admin) && company.present? && company.default?
   end
-  
+
   def company_admin?
     has_role?(:company_admin) && company.present?
   end
-  
+
   def curated_company_employees
     return User.none unless company.present?
-    company.users.ordered 
-  end  
-  
+    company.users.ordered
+  end
+
   def name
     self.first_name
   end
@@ -361,7 +361,7 @@ class User < ApplicationRecord
     return fname unless I18n.locale == :en
     I18n.transliterate(fname)
   end
-      
+
   def authored_bbb_recordings
     return [] unless tutor?
     rec_list = get_recordings(meetings)
@@ -472,11 +472,11 @@ class User < ApplicationRecord
     return false unless user.present?
     pupil_subscriptions.find_by_user_id(user.id).present?
   end
-  
+
   def has_subscription_for?(user:)
     pupil_subscriptions.exists?(user_id: user.id) ||
     tutor_subscriptions.exists?(tutor_id: user.id)
-  end    
+  end
 
   def chat
     @chat ||= Chat::Base.new(user: self)
@@ -503,52 +503,52 @@ class User < ApplicationRecord
     personal_page = build_page(subdomain: subdomain)
     personal_page.save
   end
-  
+
   def assign_tutor_role
     create_personal_page
     create_tutor_profile
     remove_role(:pupil)
     add_role(:tutor)
-  end  
+  end
 
   def create_tutor_profile
     return true if profile.present?
     create_profile
   end
-  
+
   def update_language(language)
     update(language: language) if I18n.available_locales.map(&:to_s).include?(language)
   end
-  
+
   def document_file_size_limit
     tutor? ? profile.document_size_limit : 0.1 # 100 MB for pupils
   end
-  
+
   def set_online
     update(online: true)
   end
-  
+
   def set_offline
     update(online: false)
   end
-  
+
   def file_storage_limit_in_bytes
     file_storage_limit * 1024 * 1024 * 1024
-  end  
-  
+  end
+
   def used_storage_space
-    #we consider only not sent by pupils files 
+    #we consider only not sent by pupils files
     files_to_consider = files.left_joins(:homework_submission_attachments)
                          .includes(:content)
                          .where(homework_submission_attachments: {attachable_id: nil})
-    
+
     used_space = files_to_consider.map { |f| f.content&.file_size }.compact.sum
-    #used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size) 
-    
+    #used_space = videos.kept.sum(:file_size) + documents.kept.sum(:file_size)
+
     return file_storage_limit_in_bytes if used_space > file_storage_limit_in_bytes
-    used_space    
+    used_space
   end
-  
+
   def skip_phone_verification?
     return true if self.simple_user?
     return true unless self.phone_e164.present?
@@ -556,20 +556,20 @@ class User < ApplicationRecord
     return true if ["BY", "KZ"].include?(country)
     false
   end
-  
+
   def avatar_full_url
     [app_config.base_url, avatar.url(:thumb)].join
   end
-   
+
   private
-  
+
     def not_simple_user
       !self.simple_user
     end
-    
+
     def set_uid
       self.uid = random_user_uid if self.uid.blank?
-    end  
+    end
 
     def sanitize_phone
       return unless phone
@@ -578,10 +578,10 @@ class User < ApplicationRecord
 
     def set_phone_e164
       cphone = Phonelib.parse(self.phone)
-      update_attributes(phone_e164: cphone.e164, 
+      update_attributes(phone_e164: cphone.e164,
                         phone_verified: skip_phone_verification?)
-                        
-      SmsService.new({ user: self, 
+
+      SmsService.new({ user: self,
                        action_type: "activate_account" })
                 .perform unless skip_phone_verification?
     end
@@ -592,12 +592,12 @@ class User < ApplicationRecord
       save
       token
     end
-    
+
     def generate_token(column)
-	    begin 
+	    begin
 		    self[column] = SecureRandom.urlsafe_base64
 	    end while User.exists?(column => self[column])
-    end  
+    end
 
     def phone_uniqueness
       cphone = Phonelib.parse(self.phone)
@@ -627,13 +627,13 @@ class User < ApplicationRecord
       end
 
       last_pag_meeting = meeting_list[pag_num * (pag_loops + 1), meeting_list.length % pag_num]
-      
+
       unless last_pag_meeting.blank?
         full_res = bbb.get_recordings(meetingID: last_pag_meeting.pluck(:bbb_id))
         res[:recordings].push(*full_res[:recordings])
-      end  
+      end
 
       return format_recordings(res, meetings).select { |r| r[:metadata][:"gl-listed"] == "true" } if only_public
-      format_recordings(res, meetings)  
-    end  
+      format_recordings(res, meetings)
+    end
 end
