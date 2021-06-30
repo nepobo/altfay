@@ -58,7 +58,7 @@ const CourseCreatorHeader = (props) => {
         </div>
         <div className="d-flex mg-t-10 mg-md-t-0">
           { course.show_preview_btn && !pathname.includes('/users') && course.lections.length > 0 && !course.package &&
-            <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.tutor_course_lection_path(locale, course.slug, course.lections[0].id) } >
+            <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.preview_tutor_course_path(locale, course.slug) } >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               &#160;{ window.t('course.preview') }
             </a>

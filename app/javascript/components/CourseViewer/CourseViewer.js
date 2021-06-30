@@ -212,7 +212,10 @@ class CourseViewer extends React.Component {
                   className='course-progress'
                 />
               </span>
-              <CourseTopMenuPopover course={course} locale={locale} preview={this.props.preview} />
+              <CourseTopMenuPopover
+                preview={this.props.preview}
+                returnUrl={this.props.returnUrl}
+              />
             </div>
           </div>
           <div className="course-content-body">
@@ -239,7 +242,6 @@ class CourseViewer extends React.Component {
               </div>
             </div>
           </div>
-          {/*
           <div className="course-content-footer">
             <div className="row">
               <div className="col-12 course-tabs px-20">
@@ -259,7 +261,6 @@ class CourseViewer extends React.Component {
               </div>
             </div>
           </div>
-          */ }
         </div>
       </div>
     )

@@ -1,5 +1,6 @@
-<div 
-  id="courseViewer" 
+<div
+  id="courseViewer"
   data-course="<%= ApplicationController.render(partial: 'api/v1/courses/course', locals: {course: @course}) %>"
   data-trackers="<%= ApplicationController.render(partial: 'api/v1/courses/lection_trackers/list', locals: {trackers: @trackers}) %>"
+  data-return-url="<%= @return_url %>"
 ></div>

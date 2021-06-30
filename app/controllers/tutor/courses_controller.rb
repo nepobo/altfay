@@ -54,9 +54,14 @@ class Tutor::CoursesController < ApplicationController
   end
 
   def preview
-    course = @courses.find_by_slug params[:id]
-    lection = course.lections.ordered.first
-    redirect_to tutor_course_lection_path(course, lection)
+    @course = @courses.find_by_slug params[:id]
+    lection = @course.lections.ordered.first
+    if lection
+      redirect_to tutor_course_lection_path(@course,
+                                            lection,
+                                            package_slug: params[:package_slug])
+      return
+    end
   end
 
   def preview_package
@@ -67,6 +72,9 @@ class Tutor::CoursesController < ApplicationController
   def lecture
     @course = @courses.find_by_slug params[:course_slug]
     @lection = @course.lections.find params[:lection_id]
+    @return_url = params[:package_slug].present? ?
+                  preview_package_tutor_course_path(params[:package_slug]) :
+                  tutor_course_path(@course.id)
     @trackers = Course::LectionTracker.none
     render layout: 'course'
   end

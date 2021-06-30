@@ -4,12 +4,13 @@ en:
       index:
         all_courses: All courses
         new_course: New course
+        new_package: New package course
       new:
         new_course: New course
       show:
         courses: Courses
       list:
-        no_courses: You don't have any created courses yet 
+        no_courses: You don't have any created courses yet
         add_first: Create the first one
         no_courses_with_title: Courses with title `%{title}` are not found
         category: Category
@@ -24,9 +25,15 @@ en:
         group: Group
         expire_date: Expire date
         start_date: Start date
-        progress: Progress 
+        progress: Progress
       surveys:
         new:
           new_survey: New survey
         export_answers:
-          name: User name  
+          name: User name
+      preview:
+        course_content_is_empty: Course content is empty    
+      preview_package:
+        courses: Courses
+        preview: Preview
+        no_package_courses: There are no courses added to this package

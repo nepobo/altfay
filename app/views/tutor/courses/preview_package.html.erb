@@ -22,11 +22,11 @@
       <div class="card mb-3 col-md-8 offset-md-2 package-course-item">
         <div class="row no-gutters">
           <div class="col-sm-3">
-            <%= link_to image_tag(course.image_url), preview_tutor_course_path(course) %>
+            <%= link_to image_tag(course.image_url), preview_tutor_course_path(course, package_slug: @package.slug) %>
           </div>
           <div class="col-sm-9">
             <div class="card-body">
-              <h5 class="card-title color-body"><%= link_to course.title, preview_tutor_course_path(course) %></h5>
+              <h5 class="card-title color-body"><%= link_to course.title, preview_tutor_course_path(course, package_slug: @package.slug) %></h5>
               <% if course.sub_title.present? %>
                 <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
               <% end %>
@@ -37,5 +37,5 @@
     <% end %>
   </div>
 <% else %>
-
+  <%= render "shared/components/no_records_message", message: t('.no_package_courses') %>
 <% end %>

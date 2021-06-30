@@ -28,7 +28,7 @@ const SortablePackageItem = SortableElement(({packageItem, checked, onCourseChec
               { packageItem.course.title }
             </h5>
             { packageItem.course.sub_title &&
-              <p className="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;">{ packageItem.course.sub_title }</p>
+              <p className="mg-b-0 tx-12 text-truncate tx-color-03" style={{height: "15px"}}>{ packageItem.course.sub_title }</p>
             }
           </div>
         </div>
@@ -111,12 +111,14 @@ export default function PackageItems({course, history, location, match, onUpdate
               <div className="col-12 offset-md-2 col-md-8">
                 <div className="d-flex justify-content-end">
                   <PackageItemsModal course={course} />
-                  <Button variant="white" className="btn btn-sm btn-white mg-l-5" onClick={handleCoursesDelete}>
-                    <i className="fas fa-remove icon" />
-                    <span className="mg-l-5">
-                      { window.t("delete") }
-                    </span>
-                  </Button>
+                  { packageItems.length > 0 &&
+                    <Button variant="white" className="btn btn-sm btn-white mg-l-5" onClick={handleCoursesDelete}>
+                      <i className="fas fa-remove icon" />
+                      <span className="mg-l-5">
+                        { window.t("delete") }
+                      </span>
+                    </Button>
+                  }
                 </div>
 
                 { loading && <Loader /> }
