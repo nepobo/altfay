@@ -1,6 +1,10 @@
 en:
   mailer:
     user:
+      add_user_to_group_email:
+        title: Added in group
+        welcome: User %{user_name} was added in group
+        message: You added by %{current_user} in group %{group}
       password_reset:
         title: 'Password reset'
         welcome: It seems like you forgot your password for %{altfay}

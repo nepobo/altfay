@@ -34,8 +34,8 @@ class Tutor::Groups::MembersController < ApplicationController
     
   def bulk_create
     @group.add_members(params[:user_ids]) if params[:user_ids]
+    Notification::SendAddUserToGroupJob.perform_async(params[:user_ids], @group, current_user) if params[:user_ids]
     redirect_to tutor_group_members_path(@group)
-    Notification::SendAddUserToGroupJob.perform_async(params[:user_ids], @group) if params[:user_ids]
   end
   
   def bulk_destroy
