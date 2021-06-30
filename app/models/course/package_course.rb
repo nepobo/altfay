@@ -12,9 +12,9 @@ module Course
         next if package_items.exists?(course_id: course_id)
         package_items.create!(course_id: course_id)
       end
-      
+
       if update_licenses
-        CourseJobs::GeneratePackageCourseLicensesJob.perform_async(course_ids, self)
+        CourseJobs::CreatePackageLicensesJob.perform_async(course_ids, self)
       end
 
       true
@@ -26,6 +26,9 @@ module Course
     def delete_courses(course_ids, update_licenses = false)
       items = package_items.where(course_id: course_ids)
       items.destroy_all if items
+      if update_licenses
+        CourseJobs::DestroyPackageLicensesJob.perform_async(course_ids, self)
+      end
     end
 
     def total_video_duration
