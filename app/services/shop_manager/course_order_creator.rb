@@ -1,4 +1,4 @@
-module CourseManager
+module ShopManager
   class CourseOrderCreator
 
     def initialize(user, course)
