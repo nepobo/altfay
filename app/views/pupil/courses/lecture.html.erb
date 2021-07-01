@@ -3,4 +3,5 @@
   data-course="<%= ApplicationController.render(partial: 'api/v1/courses/course', locals: {course: @course}) %>"
   data-trackers="<%= ApplicationController.render(partial: 'api/v1/courses/lection_trackers/list', locals: {trackers: @trackers}) %>"
   data-return-url="<%= pupil_courses_path %>"
+  data-license="<%= ApplicationController.render(partial: 'api/v1/courses/licenses/license', locals: {license: @license})  %>"
 ></div>

@@ -11,6 +11,10 @@ module Course
 
     belongs_to :group, required: false
 
+    has_many :survey_answers, class_name: 'Survey::Answer',
+                              foreign_key: :license_id,
+                              dependent: :destroy
+
     # transformation course
     #has_one :course_transformation_survey, class_name: 'Course::Transformation::Survey',
     #                                       foreign_key: :license_id,
@@ -34,7 +38,7 @@ module Course
               "%#{title.try(:downcase)}%",
               "%#{title.try(:downcase)}%")
     end
-    
+
     def self.ordered
       joins(:course).order('course_entities.title')
     end

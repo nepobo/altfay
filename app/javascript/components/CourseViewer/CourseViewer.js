@@ -151,9 +151,17 @@ class CourseViewer extends React.Component {
     } else if (!lection.content.id) {
       return (<ContentEmpty />)
     } else if (lection.content.is_video) {
-      return (<VideoPlayer lection={lection} markLectionCompleted={this.markLectionCompleted} />)
+      return (<VideoPlayer
+                lection={lection}
+                markLectionCompleted={this.markLectionCompleted}
+              />)
     } else if (lection.content.is_survey) {
-      return (<ContentSurvey lection={lection} markLectionCompleted={this.markLectionCompleted} preview={this.props.preview} />)
+      return (<ContentSurvey
+                lection={lection}
+                markLectionCompleted={this.markLectionCompleted}
+                preview={this.props.preview}
+                license={this.props.license}
+              />)
     } else if (lection.content.is_recording) {
       return (<ContentRecording lection={lection} />)
     } else {
@@ -162,11 +170,24 @@ class CourseViewer extends React.Component {
   }
 
   render() {
-    const { course, currentLection, fullWidth, trackers, progress,
-            prevLection, nextLection, finishCourseMessageIsActive } = this.state,
-          { locale } = this.props.match.params,
-          lectionsSectionClass = fullWidth ? 'd-none lections-section' : 'col-3 d-none d-sm-block lections-section position-fixed',
-          courseContentClass = fullWidth ? 'col-12 course-content' : 'col-12 col-md-9 offset-md-3 course-content'
+    const { course,
+            currentLection,
+            fullWidth,
+            trackers,
+            progress,
+            prevLection,
+            nextLection,
+            finishCourseMessageIsActive } = this.state
+
+    const { locale } = this.props.match.params
+
+    const lectionsSectionClass = fullWidth ?
+                                 'd-none lections-section' :
+                                 'col-3 d-none d-sm-block lections-section position-fixed'
+
+    const courseContentClass = fullWidth ?
+                               'col-12 course-content' :
+                               'col-12 col-md-9 offset-md-3 course-content'
 
     return (
       <div className="row">

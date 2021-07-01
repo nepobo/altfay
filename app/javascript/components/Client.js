@@ -402,8 +402,8 @@ class Client {
       });
   }
 
-  createSurveyAnswers(surveyId, data) {
-    return this.callApi('/api/v1/surveys/' + surveyId + '/answers.json', {}, 'POST', { answers: data })
+  createSurveyAnswers(surveyId, licenseId, data) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/answers.json', {}, 'POST', { answers: data, license_id: licenseId })
       .catch((error) => {
         this.handleApiError(error)
         return {}

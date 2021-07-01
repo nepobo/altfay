@@ -9,9 +9,8 @@ document.addEventListener('turbo:load', () => {
    if (viewerContainer) {
      const course = JSON.parse(viewerContainer.dataset.course),
            trackers = JSON.parse(viewerContainer.dataset.trackers),
-           returnUrl = viewerContainer.dataset.returnUrl
-
-    console.log(returnUrl)
+           returnUrl = viewerContainer.dataset.returnUrl,
+           license = JSON.parse(viewerContainer.dataset.license)
 
      ReactDOM.render(
        <Router>
@@ -22,7 +21,7 @@ document.addEventListener('turbo:load', () => {
             />
             <Route
               path="/:locale/pupil/courses/:courseSlug/lecture/:lectionId"
-              render={(props) => <CourseViewer preview={false} {...props} course={course} trackers={trackers} returnUrl={returnUrl} />}
+              render={(props) => <CourseViewer preview={false} {...props} course={course} trackers={trackers} returnUrl={returnUrl} license={license} />}
             />
          </Switch>
        </Router>,

@@ -5,22 +5,22 @@ import { Formik, Field } from 'formik'
 import * as Yup from 'yup'
 import { toastrNotification } from '../../helpers/Toastr'
 
-export default function ContentSurvey({ lection, markLectionCompleted, preview }) {
+export default function ContentSurvey({ lection, markLectionCompleted, preview, license }) {
   const [completed, setCompleted] = useState(false)
   const [answers, setAnswers] = useState([])
   const [survey, setSurvey] = useState(null)
   const [loading, setLoading] = useState(false)
-  
+
   useEffect(() => {
     setLoading(true)
-    
+
     const getSurvey = client.getSurvey(lection.content.id)
     .then(survey => {
       if (survey.id) {
-        setSurvey(survey)  
+        setSurvey(survey)
       }
-    }) 
-    
+    })
+
     const getAnswers = client.getSurveyUserAnswers(lection.content.id)
     .then(answers => {
       if (answers.length > 0) {
@@ -28,39 +28,39 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
         setAnswers(answers)
       }
     })
-    
+
     Promise.all([getSurvey, getAnswers]).then(() => {
       setLoading(false)
     })
   }, [])
-  
+
   function getInitialValues() {
     let values = {}
     survey.questions.forEach((question, i) => {
       values[`q${question.id}`] = ''
     })
-    return values    
+    return values
   }
-  
+
   function getValidationSchema() {
     let fieldsToValidate = {}
     survey.questions.filter(question => question.required).forEach((question, i) => {
       if (question.qtype === 'options_pick_many') {
         fieldsToValidate[`q${question.id}`] = Yup.array().required(window.t('form.required'))
       } else {
-        fieldsToValidate[`q${question.id}`] = Yup.string().required(window.t('form.required'))  
+        fieldsToValidate[`q${question.id}`] = Yup.string().required(window.t('form.required'))
       }
     })
-    return fieldsToValidate 
+    return fieldsToValidate
   }
-    
+
   return (
     <div className="row">
       <div className="col-12">
         <div className="card">
           <div className="card-body">
             { loading && <Loader /> }
-            
+
             { !loading && !survey && !completed &&
               <div className='row'>
                 <div className='col-12 text-center alert alert-danger'>
@@ -68,8 +68,8 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
                 </div>
               </div>
             }
-            
-            { !loading && completed && survey && 
+
+            { !loading && completed && survey &&
               <div className='row'>
                 <div className='col-12'>
                   <h5 className="card-title">{ survey.name }</h5>
@@ -77,13 +77,13 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
                       <div key={answer.id} className="form-group col-12">
                         <label>{answer.question.name}</label>
                         <p>{ answer.data }</p>
-                      </div>  
-                    ))  
-                  }    
+                      </div>
+                    ))
+                  }
                 </div>
               </div>
             }
-            
+
             { survey && !loading && !completed &&
               <div>
                 <h5 className="card-title">{ survey.name }</h5>
@@ -91,7 +91,7 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
                   initialValues={getInitialValues()}
                   validationSchema={Yup.object().shape(getValidationSchema())}
                   onSubmit={(values, { setSubmitting }) => {
-                    client.createSurveyAnswers(survey.id, values)
+                    client.createSurveyAnswers(survey.id, license.id, values)
                     .then(response => {
                        if (response.success) {
                          markLectionCompleted(lection)
@@ -133,33 +133,33 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
                                   className={"form-control " + (errors[`q${question.id}`] && touched[`q${question.id}`] ? 'is-invalid' : '')}
                                   value={values[`q${question.id}`]}
                                 />
-                                {errors[`q${question.id}`] && touched[`q${question.id}`] && 
+                                {errors[`q${question.id}`] && touched[`q${question.id}`] &&
                                   <div className="invalid-feedback">{errors[`q${question.id}`]}</div>
                                 }
                               </div>
                             }
-                            { question.qtype === 'options_pick_one' &&   
+                            { question.qtype === 'options_pick_one' &&
                               <div>
                                 { question.options.map((option, index) => (
                                   <div key={`question_${question.id}_option_${index}`} className="form-check">
-                                    <Field 
+                                    <Field
                                       className="form-check-input"
-                                      type="radio" 
-                                      value={option} 
-                                      name={`q${question.id}`} 
-                                      id={`q${question.id}_${index}`} 
+                                      type="radio"
+                                      value={option}
+                                      name={`q${question.id}`}
+                                      id={`q${question.id}_${index}`}
                                     />
                                     <label className="form-check-label" htmlFor={`q${question.id}_${index}`}>
                                       { option }
                                     </label>
                                   </div>
                                 ))}
-                                {errors[`q${question.id}`] && touched[`q${question.id}`] && 
+                                {errors[`q${question.id}`] && touched[`q${question.id}`] &&
                                   <div className="invalid-feedback" style={{display: 'block'}}>{errors[`q${question.id}`]}</div>
                                 }
                               </div>
                             }
-                            { question.qtype === 'options_pick_many' &&   
+                            { question.qtype === 'options_pick_many' &&
                               <div>
                                 { question.options.map((option, index) => (
                                   <div key={`question_${question.id}_option_${index}`} className="form-check">
@@ -169,7 +169,7 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
                                     </label>
                                   </div>
                                 ))}
-                                {errors[`q${question.id}`] && touched[`q${question.id}`] && 
+                                {errors[`q${question.id}`] && touched[`q${question.id}`] &&
                                   <div className="invalid-feedback" style={{display: 'block'}}>{errors[`q${question.id}`]}</div>
                                 }
                               </div>
@@ -183,12 +183,12 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview }
                             { window.t('save') }
                           </button>
                         </div>
-                      </div>  
+                      </div>
                     </form>
                   )}
                 </Formik>
               </div>
-            }  
+            }
           </div>
         </div>
       </div>

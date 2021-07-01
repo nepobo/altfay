@@ -13,7 +13,10 @@ class Api::V1::Surveys::AnswersController < DashboardApiController
   end
 
   def create
-    creator = SurveyManager::AnswersCreator.new(current_user, @survey, answers_params)  
+    creator = SurveyManager::AnswersCreator.new(current_user,
+                                                @survey,
+                                                params[:license_id],
+                                                answers_params)
 
     render json: {success: creator.perform}
   end
