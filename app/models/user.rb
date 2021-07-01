@@ -207,7 +207,7 @@ class User < ApplicationRecord
     end
 
     def members_of_groups(group_ids)
-      joins(:tutor_and_company_groups).where('user_groups.id IN (?)', group_ids)
+      joins(:tutor_and_company_groups).where('groups.id IN (?)', group_ids)
     end
   end
 
