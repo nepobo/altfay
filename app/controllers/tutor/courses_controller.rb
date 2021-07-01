@@ -5,8 +5,11 @@ class Tutor::CoursesController < ApplicationController
 
   def index
     @search = params[:search]
-    @courses = @courses.with_title(@search) if @search
-    @courses = @courses.ordered
+    @courses = if @search.present?
+      @courses.with_title(@search).ordered
+    else
+      @courses.ordered.page(params[:page] || 1).per(12)
+    end
   end
 
   def new
@@ -94,12 +97,11 @@ class Tutor::CoursesController < ApplicationController
 
   private
 
-  def course_params
-    params.require(:course_entity).permit(:title, :course_category_id, :type)
-  end
+    def course_params
+      params.require(:course_entity).permit(:title, :course_category_id, :type)
+    end
 
-  def init_courses
-    @courses = current_user.courses.includes(:category)
-  end
-
+    def init_courses
+      @courses = current_user.courses.includes(:category)
+    end
 end
