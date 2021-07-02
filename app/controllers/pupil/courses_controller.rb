@@ -13,9 +13,11 @@ class Pupil::CoursesController < ApplicationController
 
     if @course.package?
       @licenses = @license.package_licenses_for_user(current_user)
-    else  
+    else
       lection = @license.last_visited_lection
-      redirect_to pupil_course_lection_path(@course, lection) if lection
+      redirect_to pupil_course_lection_path(@course,
+                                            lection,
+                                            license_id: @license.id) if lection
     end
   end
 
@@ -42,7 +44,13 @@ class Pupil::CoursesController < ApplicationController
       return
     end
 
-    @license = @course.licenses.where(user_id: current_user.id).first
+    @license = current_user.course_licenses
+                           .find_by_id params[:license_id]
+
+    unless @license
+      redirect_to pupil_courses_path, alert: t('.unable_find_course_license')
+      return
+    end
   end
 
 end

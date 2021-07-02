@@ -29,6 +29,9 @@ module Course
     #                                       dependent: :destroy
     # end transformation course
 
+    validates :course, uniqueness: { scope: :user },
+                       if: -> { self.package_license_id.blank? }
+
     scope :root, -> { where(package_license_id: nil) }
 
     def self.with_title(title)
@@ -42,7 +45,5 @@ module Course
     def self.ordered
       joins(:course).order('course_entities.title')
     end
-
-    validates :course, uniqueness: { scope: :user }
   end
 end

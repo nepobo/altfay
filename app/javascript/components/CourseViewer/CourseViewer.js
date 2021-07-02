@@ -58,7 +58,8 @@ class CourseViewer extends React.Component {
     event.preventDefault()
 
     const { course, trackers } = this.state,
-          locale = this.props.match.params.locale
+          locale = this.props.match.params.locale,
+          license = this.props.license
 
     const url = this.props.preview ?
                 Routes.tutor_course_lection_path(course.slug, lection.id, {locale: locale}) :
@@ -71,8 +72,8 @@ class CourseViewer extends React.Component {
                       nextLection: this.findNextLection() })
 
       if (!this.props.preview) {
-        client.markLectionStarted(course.id, lection.id)
-        .then((tracker) => {
+        client.markLectionStarted(course.id, lection.id, license.id)
+        .then(tracker => {
           if (tracker.id) {
             let newTrackers = []
             if (trackers.findIndex(tr => tr.id === tracker.id) !== -1) {
@@ -98,7 +99,8 @@ class CourseViewer extends React.Component {
   markLectionCompleted = (lection) => {
     if (this.props.preview) { return }
 
-    const trackers = this.state.trackers
+    const trackers = this.state.trackers,
+          license = this.props.license
 
     //return if lection is already completed
     const lectionTracker = trackers.find(tr => tr.lection_id === lection.id)
@@ -106,7 +108,7 @@ class CourseViewer extends React.Component {
       return
     }
 
-    client.markLectionCompleted(this.state.course.id, lection.id)
+    client.markLectionCompleted(this.state.course.id, lection.id, license.id)
     .then((tracker) => {
       if (tracker.id) {
         const newTrackers = this.state.trackers.map((tr) => {

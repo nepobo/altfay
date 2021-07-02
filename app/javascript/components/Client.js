@@ -282,16 +282,16 @@ class Client {
       });
   }
 
-  markLectionStarted(courseId, lectionId) {
-    return this.callApi('/api/v1/courses/' + courseId + '/lection_trackers.json', {}, 'POST', {lection_id: lectionId})
+  markLectionStarted(courseId, lectionId, licenseId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/lection_trackers.json', {}, 'POST', {lection_id: lectionId, license_id: licenseId})
       .catch((error) => {
         this.handleApiError(error)
         return {}
       });
   }
 
-  markLectionCompleted(courseId, lectionId) {
-    return this.callApi('/api/v1/courses/' + courseId + '/lection_trackers/complete_lection.json', {}, 'PUT', {lection_id: lectionId})
+  markLectionCompleted(courseId, lectionId, licenseId) {
+    return this.callApi('/api/v1/courses/' + courseId + '/lection_trackers/complete_lection.json', {}, 'PUT', {lection_id: lectionId, license_id: licenseId})
       .catch((error) => {
         this.handleApiError(error)
         return {}

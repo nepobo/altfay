@@ -34,7 +34,7 @@ class Market::OrdersController < ApplicationController
     redirect_to(courses_path, alert: t('.payment_is_needed')) unless course.free?
 
     if course.generate_license_for(user: current_user)
-      redirect_to pupil_course_path(course)
+      redirect_to pupil_courses_path
     else
       flash[:alert] = t('.unable_to_start_course')
       redirect_back(fallback_location: courses_path)
