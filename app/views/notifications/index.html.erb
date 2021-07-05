@@ -1,0 +1,35 @@
+<% content_for :page_title, t('.notifications') %>
+
+<% if @notifications.any? %>
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="row">
+        <% @notifications.each do |notification| %>
+          <div class="card col-12 mg-b-15 notification <%= notification.is_read? ? '' : 'unread' %>">
+            <div class="card-body pd-10">
+              <div class="media">
+                <div class="avatar avatar-md">
+                  <%= image_tag notification.avatar_url, class: "rounded-circle" %>
+                </div>
+                <div class="media-body mg-l-15">
+                  <div><%= link_to notification.message, notification_path(notification), class: 'text-body', data: {modal: true} %></div>
+                  <div><small><%= notification.created_at_s %></small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 mg-t-30">
+      <div class="d-flex justify-content-center">
+        <%= paginate(@notifications) if @notifications.respond_to?(:total_pages) %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <%= render 'shared/components/no_records_message', message: t('.no_notifications') %>
+<% end %>

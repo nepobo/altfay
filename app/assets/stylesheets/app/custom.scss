@@ -10,7 +10,7 @@ footer {
 
 body.no-right-sidebar {
   .contact-content-header, .contact-content-body {
-    right: 0 !important; 
+    right: 0 !important;
   }
 }
 
@@ -19,7 +19,7 @@ nav.nav.flex-column {
 }
 
 .cursor-pointer {
-  cursor: pointer; 
+  cursor: pointer;
 }
 
 .add-group-content-modal {
@@ -93,7 +93,7 @@ form .iti {
   .fc-list-item {
     border-left-color: #0168fa !important;
     .fc-list-item-time {
-      color: #0168fa !important; 
+      color: #0168fa !important;
       border-color: #0168fa !important;
     }
     .fc-list-item-title {
@@ -109,7 +109,7 @@ form .iti {
        height: auto;
        &:hover {
          text-decoration: none;
-       }   
+       }
      }
   }
 }
@@ -226,14 +226,14 @@ form {
   form {
     display: inline;
     margin-left: 5px;
-  }  
+  }
 }
 
 #timeStamps {
   td form {
     display: inline;
     margin-left: 5px;
-  }  
+  }
 }
 
 .app-settings {
@@ -260,7 +260,7 @@ form {
   .fc-button-group {
     display: flex;
   }
-  
+
   .simple-calendar {
     .prev-month, .next-month {
       background-color: #F1F1F1;
@@ -270,7 +270,7 @@ form {
         height: 110px;
       }
     }
-  }  
+  }
 }
 
 .chat-member-list {
@@ -287,7 +287,7 @@ form {
 
 #conversationContainer {
   .chat-content-body {
-    overflow-y: auto; 
+    overflow-y: auto;
   }
   .video-attachment {
     width: 250px;
@@ -304,7 +304,7 @@ form {
 }
 
 .rs_dialog_holder {
-  z-index: 1060 !important; 
+  z-index: 1060 !important;
 }
 
 .modal-vertical-content {
@@ -315,7 +315,7 @@ form {
 .chat-content-footer {
   min-height: 60px !important;
   height: auto !important;
-  
+
   #conversation-text-editor {
     height: auto;
     max-height: 200px;
@@ -350,6 +350,10 @@ form {
       overflow-y: auto;
     }
   }
+}
+
+.notification.unread {
+  background-color: #f4f5f8;
 }
 
 #modalFoldersList {
@@ -394,7 +398,7 @@ form {
     &:hover {
       color: #1b2e4b;
     }
-  }  
+  }
 }
 
 .chat-content-footer .chat-plus {
@@ -407,7 +411,7 @@ form {
     max-width: 250px;
     overflow-x: hidden;
     text-overflow: ellipsis;
-  }  
+  }
 }
 
 .homeworks-page-header {
@@ -453,4 +457,4 @@ label.required:after{content:"*"}
 
 @media all and (max-width: 575px) {
    .btn-block-xs { width: 100%; display:block; }
-}   
+}
