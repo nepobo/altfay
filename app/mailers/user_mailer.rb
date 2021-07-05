@@ -33,4 +33,11 @@ class UserMailer < ApplicationMailer
     @current_user= current_user
     mail(to: @user.email, subject: t('mailer.user.add_user_to_group_email.title') + " " + @group.name)
   end
+
+  def remove_user_from_group_email(user, group, current_user)
+      @user = user
+      @group = group
+      @current_user= current_user
+      mail(to: @user.email, subject: t('mailer.user.remove_user_from_group_email.title') + " " + @group.name)
+  end
 end

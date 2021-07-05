@@ -4,3 +4,9 @@ ru:
     removed_from_company: Вы были добавлены в компанию %{company_name}
     added_to_tutor_contacts: Вы были добавлены в контакты тренера %{tutor_name}
     removed_from_tutor_contacts: Вы были удалены из списка контактов %{tutor_name}
+    added_to_group:
+      title: Вы были добавлены в группу тренером %{tutor_name}
+      message: Вы добавлены тренером %{tutor_name} в группу %{group_name}
+    removed_from_group:
+      title: Вы были удалены из группы тренером %{tutor_name}
+      message: Вы удалены тренером %{tutor_name} из группы %{group_name}

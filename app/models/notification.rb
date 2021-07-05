@@ -2,7 +2,9 @@ class Notification < ApplicationRecord
   enum topic: [ :added_to_company,
                 :removed_from_company,
                 :added_to_tutor_contacts,
-                :removed_from_tutor_contacts ]
+                :removed_from_tutor_contacts,
+                :added_to_group,
+                :removed_from_group ]
   
   belongs_to :user
   
@@ -54,5 +56,17 @@ class Notification < ApplicationRecord
   def removed_from_tutor_contacts_message
     I18n.t('notifications.removed_from_tutor_contacts', 
             tutor_name: originator&.full_name)
-  end  
+  end
+
+  def added_to_group_message
+      I18n.t('notifications.added_to_group.title',
+            tutor_name: originator&.full_name)
+  end
+
+  def removed_from_group_message
+        I18n.t('notifications.removed_from_group.title',
+              tutor_name: originator&.full_name)
+    end
+
+
 end  

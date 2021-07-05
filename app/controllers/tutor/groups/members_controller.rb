@@ -29,6 +29,7 @@ class Tutor::Groups::MembersController < ApplicationController
   
   def destroy
     @group.delete_members([@member.user.id])
+    Notification::SendRemoveUserFromGroupJob.perform_async([@member.user.id], @group, current_user)
     redirect_to tutor_group_members_path(@group) 
   end  
     

@@ -4,3 +4,9 @@ en:
     removed_from_company: You have been removed from company %{company_name}
     added_to_tutor_contacts: You have been added to %{tutor_name} contacts list
     removed_from_tutor_contacts: You have been deleted from %{tutor_name} contacts list
+    added_to_group:
+      title: You added in group by tutor %{tutor_name}
+      message: You added by %{tutor_name} in group %{group_name}
+    removed_from_group:
+      title: You removed from group by tutor %{tutor_name}
+      message: You removed by %{tutor_name} from group %{group_name}

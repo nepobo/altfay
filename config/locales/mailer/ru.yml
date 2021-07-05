@@ -4,7 +4,11 @@ ru:
       add_user_to_group_email:
         title: Добавление в группу
         welcome: Пользователь %{user_name} был добавлен в группу
-        message: Вы добавлены %{current_user} в группу %{group}
+        message: Вы добавлены %{tutor_name} в группу %{group_name}
+      remove_user_from_group_email:
+        title: Удаление из группы
+        welcome: Пользователь %{user_name} был удален из группы
+        message: Вы удалены тренером %{tutor_name} из группы %{group_name}
       password_reset:
         title: Сброс пароля
         welcome: Кажется Вы забыли пароль для %{altfay}
