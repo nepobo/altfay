@@ -1,4 +1,3 @@
-
 require 'bigbluebutton_api'
 require 'file_type_icon'
 
@@ -6,7 +5,7 @@ class ApplicationController < ActionController::Base
   include SessionsHelper
   include Pundit
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
-  
+
   before_action :check_subdomain
   before_action :ensure_user_logged_in
   before_action :ensure_user_activated?, if: -> { current_user.present? }
@@ -16,17 +15,17 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception, prepend: true
   #protect_from_forgery with: :null_session, prepend: true
   rescue_from ActionController::InvalidAuthenticityToken, with: :warn_session_reset
-  
+
   def respond_modal_with(*args, &blk)
     options = args.extract_options!
     options[:responder] = ModalResponder
     respond_with *args, options, &blk
   end
-  
+
   def admin_access_denied(exception)
     redirect_to root_path, alert: exception.message
   end
-  
+
   # Default, unconfigured meeting options.
   def default_meeting_options
     {
@@ -36,34 +35,34 @@ class ApplicationController < ActionController::Base
       join_via_html5: true
     }
   end
-  
+
   def ensure_user_activated?
     return if current_user.activated?
     redirect_to account_activation_path(current_user)
   end
-  
+
   def ensure_user_logged_in
     return if current_user.present?
     session[:return_to] = request.url if request.get?
-    redirect_to login_path 
+    redirect_to login_path
   end
-  
+
   # Determines if a form field needs the is-invalid class.
   def form_is_invalid?(obj, key)
     'is-invalid' unless obj.errors.messages[key].empty?
   end
   helper_method :form_is_invalid?
-  
+
   protected
-  
+
   # this type of redirect doesn't work with rails turbo
   def check_subdomain
     #unless (current_company&.school? || current_company&.lms?)
     #  return if request.subdomain.blank?
     #  redirect_to(subdomain: nil) unless params[:controller] == 'personal_pages'
-    #end  
+    #end
   end
-  
+
   # Sets the appropriate locale.
   def set_locale
     if current_user && current_user.language != 'default'
@@ -71,75 +70,75 @@ class ApplicationController < ActionController::Base
       ::I18n.locale = extract_locale(parsed_locale) || ::I18n.default_locale
       return
     end
-    find_or_set_locale                             
+    find_or_set_locale
   end
-  
+
   def set_time_zone(&block)
     Time.use_zone((current_user&.time_zone || app_config.time_zone), &block)
   end
-  
+
   def current_user
     return nil if cookies[:remember_token].blank?
     @current_user ||= ::User.find_by_remember_token(cookies[:remember_token])
   end
   helper_method :current_user
-  
+
   def current_company
-    @current_company ||= personal_page&.company 
+    @current_company ||= personal_page&.company
   end
   helper_method :current_company
-      
+
   def personal_page
     @personal_page ||= ::PersonalPage.find_by_subdomain(request.subdomain)
   end
   helper_method :personal_page
-  
+
   def current_user_default_url
     return path unless current_user
-    user = current_user 
+    user = current_user
     if user.school_member?
       meetings_path
     elsif user.pupil?
       pupil_courses_path
     else
-      tutor_courses_path  
-    end   
+      tutor_courses_path
+    end
   end
   helper_method :current_user_default_url
-  
+
   def redirect_back_url(fallback_url:)
     referer = request.headers["Referer"]
     redirect_to_referer = referer && URI(referer.to_s).host == request.host
     redirect_to_referer ? referer : fallback_url
   end
   helper_method :redirect_back_url
-  
-  private 
-  
-  def user_not_authorized(exception)
-    policy_name = exception.policy.class.to_s.underscore
 
-    flash[:alert] = I18n.t("not_authorized")
-    redirect_to(request.referrer || root_path)
-  end
-    
-  def default_url_options
-    { locale: ::I18n.locale }
-  end
-    
-  def extract_locale(parsed_locale)
-    ::I18n.available_locales.map(&:to_s).include?(parsed_locale) ? parsed_locale : nil
-  end
-  
-  def warn_session_reset
-    Rollbar.error("InvalidAuthenticityToken")
-    if request.format == "application/json"
-      render json: {session_expired: true}
-    elsif request.format == "text/javascript"
-      redirect_to reload_location_path
-    else
-      flash[:alert] = ::I18n.t("warn_session_reset")
-      redirect_to root_path
-    end  
-  end
+  private
+
+    def user_not_authorized(exception)
+      policy_name = exception.policy.class.to_s.underscore
+
+      flash[:alert] = I18n.t("not_authorized")
+      redirect_to(request.referrer || root_path)
+    end
+
+    def default_url_options
+      { locale: ::I18n.locale }
+    end
+
+    def extract_locale(parsed_locale)
+      ::I18n.available_locales.map(&:to_s).include?(parsed_locale) ? parsed_locale : nil
+    end
+
+    def warn_session_reset
+      Rollbar.error("InvalidAuthenticityToken")
+      if request.format == "application/json"
+        render json: {session_expired: true}
+      elsif request.format == "text/javascript"
+        redirect_to reload_location_path
+      else
+        flash[:alert] = ::I18n.t("warn_session_reset")
+        redirect_to root_path
+      end
+    end
 end

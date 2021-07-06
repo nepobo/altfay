@@ -7,17 +7,17 @@ class Group::Content < ApplicationRecord
 
   private
 
-  def generate_course_licenses
-    return unless self.contentable_type == 'Course::Entity'
-    group.users.each do |user|
-      CourseManager::UserLicenseCreator.new(contentable, group, user).perform
+    def generate_course_licenses
+      return unless self.contentable_type == 'Course::Entity'
+      CourseJobs::CreateGroupUsersLicensesJob.perform_async(group.users,
+                                                            [contentable],
+                                                            group)
     end
-  end
 
-  def delete_course_licenses
-    return unless self.contentable_type == 'Course::Entity'
-    group.users.each do |user|
-      CourseManager::UserLicenseCreator.new(contentable, group, user).perform
+    def delete_course_licenses
+      return unless self.contentable_type == 'Course::Entity'
+      CourseJobs::DestroyGroupUsersLicensesJob.perform_async(group.users,
+                                                             [contentable],
+                                                             group)
     end
-  end
 end

@@ -41,15 +41,15 @@ class Group::Member < ApplicationRecord
 
   private
 
-  def generate_course_licenses
-    group.courses.each do |course|
-      CourseManager::UserLicenseCreator.new(course, group, user).perform
+    def generate_course_licenses
+      CourseJobs::CreateGroupUsersLicensesJob.perform_async([user],
+                                                            group.courses,
+                                                            group)
     end
-  end
 
-  def delete_course_licenses
-    group.courses.each do |course|
-      CourseManager::UserLicenseCreator.new(course, group, user).perform
+    def delete_course_licenses
+      CourseJobs::DestroyGroupUsersLicensesJob.perform_async([user],
+                                                             group.courses,
+                                                             group)
     end
-  end
 end
