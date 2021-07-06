@@ -1,0 +1,6 @@
+en:
+  notifications:
+    index:
+      notifications: Notifications
+      mark_all_read: Mark all read
+      no_notifications: There no any notifications for you

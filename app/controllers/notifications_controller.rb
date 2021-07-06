@@ -17,6 +17,13 @@ class NotificationsController < ApplicationController
     respond_modal_with @notification
   end
 
+  def mark_read
+    notifications = current_user.notifications
+                                .unread
+    notifications.update_all(is_read: true)
+    redirect_back(fallback_location: notifications_path)                            
+  end
+
   private
 
   def find_notification

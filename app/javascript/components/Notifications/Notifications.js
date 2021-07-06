@@ -110,7 +110,7 @@ class Notifications extends Component {
             }
           </a>
           <div className="dropdown-menu dropdown-menu-right">
-            <div className="dropdown-header">
+            <div className="dropdown-header" style={{fontSize: '10px'}}>
               { window.t("message.messages") }
             </div>
             { unreadMessages.length === 0 &&
@@ -160,8 +160,13 @@ class Notifications extends Component {
             }
           </a>
           <div className="dropdown-menu dropdown-menu-right">
-            <div className="dropdown-header">
-              { window.t("notification.notifications") }
+            <div className="dropdown-header" style={{fontSize: '10px'}}>
+              <div className="d-flex justify-content-between">
+                <span>{ window.t("notification.notifications") }</span>
+                { notifications.length > 0  &&
+                  <a href={Routes.mark_read_notifications_path()} data-method="post">{ window.t("notification.mark_all_read") }</a>
+                }  
+              </div>
             </div>
             { notifications.length === 0 &&
               <p className="dropdown-item" >{ window.t("notification.no_notification") }</p>

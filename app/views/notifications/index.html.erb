@@ -1,5 +1,13 @@
 <% content_for :page_title, t('.notifications') %>
 
+<% content_for :page_actions do %>
+  <div class="d-flex flex-column align-items-sm-baseline flex-sm-row mg-t-10 mg-md-t-0">
+    <%= button_to mark_read_notifications_path, class: "btn btn-sm btn-white mg-t-5 mg-sm-t-0 btn-block-xs" do %>
+      <i data-feather="check-square"></i> <%= t('.mark_all_read') %>
+    <% end %>
+  </div>
+<% end %>
+
 <% if @notifications.any? %>
   <div class="row">
     <div class="col-md-8 offset-md-2">

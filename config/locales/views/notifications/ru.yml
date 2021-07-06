@@ -1,0 +1,6 @@
+ru:
+  notifications:
+    index:
+      notifications: Уведомления
+      mark_all_read: Отметить все прочитанными
+      no_notifications: Уведомления не найдены

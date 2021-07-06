@@ -295,7 +295,9 @@ Rails.application.routes.draw do
                                             as: :set_user_lesson_duration
     end
 
-    resources :notifications, only: [:index, :show]  
+    resources :notifications, only: [:index, :show] do
+      post :mark_read, on: :collection
+    end
 
     resources :conversations do
       collection do
