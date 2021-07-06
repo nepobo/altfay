@@ -163,9 +163,9 @@ class Notifications extends Component {
             <div className="dropdown-header" style={{fontSize: '10px'}}>
               <div className="d-flex justify-content-between">
                 <span>{ window.t("notification.notifications") }</span>
-                { notifications.length > 0  &&
+                { notifications.filter(notif => !notif.is_read).length > 0 &&
                   <a href={Routes.mark_read_notifications_path()} data-method="post">{ window.t("notification.mark_all_read") }</a>
-                }  
+                }
               </div>
             </div>
             { notifications.length === 0 &&

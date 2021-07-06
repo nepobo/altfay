@@ -3,12 +3,12 @@ ru:
     user:
       add_user_to_group_email:
         title: Добавление в группу
-        welcome: Пользователь %{user_name} был добавлен в группу
-        message: Вы добавлены %{tutor_name} в группу %{group_name}
+        welcome: Вы были добавлены в группу %{group_name}
+        message: Здравствуйте, %{user_name}. %{tutor_name} добавил вас в группу %{group_name}
       remove_user_from_group_email:
         title: Удаление из группы
-        welcome: Пользователь %{user_name} был удален из группы
-        message: Вы удалены тренером %{tutor_name} из группы %{group_name}
+        welcome: Вы были исключены из группы %{group_name}
+        message: Здравствуйте, %{user_name}. %{tutor_name} исключил вас из группы %{group_name}
       password_reset:
         title: Сброс пароля
         welcome: Кажется Вы забыли пароль для %{altfay}
@@ -28,8 +28,8 @@ ru:
         text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.
       unread_chat_messages:
         title: Непрочитанные сообщения на altfay.com
-        text: Здравствуйте, %{name}. У вас есть %{count} непрочитанных сообщений на %{altfay}.  
-        link_text: Прочитать сообщения     
+        text: Здравствуйте, %{name}. У вас есть %{count} непрочитанных сообщений на %{altfay}.
+        link_text: Прочитать сообщения
     company:
       new_subsciprion_email:
         subject: Новая подписка на %{company_name}
@@ -44,10 +44,10 @@ ru:
         subject: Тренер из Вашей подписки запланировал новую конференцию
         tutor_subject: Администратор запланировал для Вас новую конференцию
       meeting_updated_email:
-        subject: Время конференции `%{name}` было изменено 
+        subject: Время конференции `%{name}` было изменено
       meeting_canceled_email:
         subject:  Конференция `%{name}` была отменена
-      meeting_restricted_email: 
+      meeting_restricted_email:
         subject: Доступ к конференции `%{name}` был ограничен
         title: Тренер ограничил доступ к конференции `%{name}` для Вашего аккаунта
         sub_title: Если вы считаете что это сделано ошибочно, свяжитесь с организатором конференции
@@ -57,6 +57,6 @@ ru:
         text_html: Тренер %{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение
       new_company_invitation:
         subject: Новое приглашение altfay.com
-        text_html: Тренер %{tutor_name} пригласил(а) вас присоединиться к компании %{company_name} на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение  
+        text_html: Тренер %{tutor_name} пригласил(а) вас присоединиться к компании %{company_name} на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение
     footer:
       title_html: Это письмо сформировано автоматически службой поддержки online площадки %{url}, отвечать на него не нужно.

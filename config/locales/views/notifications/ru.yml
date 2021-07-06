@@ -4,3 +4,5 @@ ru:
       notifications: Уведомления
       mark_all_read: Отметить все прочитанными
       no_notifications: Уведомления не найдены
+    show:
+      notification: Уведомление  

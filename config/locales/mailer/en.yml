@@ -2,13 +2,13 @@ en:
   mailer:
     user:
       add_user_to_group_email:
-        title: Added in group
-        welcome: User %{user_name} was added in group
-        message: You added by %{tutor_name} in group %{group_name}
+        title: Added in the group
+        welcome: You have been added in the group %{group_name}
+        message: Hi %{user_name}, %{tutor_name} added you in the group %{group_name}
       delete_user_from_group_email:
-        title: Deleted from group
-        welcome: User %{user_name} was deleted from group
-        message: You deleted by %{tutor_name} from group %{group_name}
+        title: Deleted from the group
+        welcome: You have been deleted from the group %{group_name}
+        message: Hi %{user_name}, %{tutor_name} deleted you from the group %{group_name}
       password_reset:
         title: 'Password reset'
         welcome: It seems like you forgot your password for %{altfay}
@@ -25,11 +25,11 @@ en:
         thanks: Thanks for joining and have a great day!
       welcome_tutor:
         title: Your tutor role application is accepted
-        text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.  
+        text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.
       unread_chat_messages:
         title: Unread messages on altfay.com
         text: Hello, %{name}. You have %{count} unread messages on %{altfay}.
-        link_text: Read messages  
+        link_text: Read messages
     company:
       new_subsciprion_email:
         subject: New subscription for %{company_name}
@@ -44,10 +44,10 @@ en:
         subject: New meeting has been scheduled
         tutor_subject: Company admin has scheduled a new meeting
       meeting_updated_email:
-        subject: Meeting `%{name}` time has been changed 
+        subject: Meeting `%{name}` time has been changed
       meeting_canceled_email:
         subject:  Meeting `%{name}` has been canceled
-      meeting_restricted_email: 
+      meeting_restricted_email:
         subject: Access to meeting `%{name}` has been restricted
         title: Trainer has restricted your access to meeting `%{name}`
         sub_title: If you think it has been done by mistake please contact with the meeting admin
@@ -57,6 +57,6 @@ en:
         text_html: Trainer %{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation
       new_company_invitation:
         subject: New invitation from altfay.com
-        text_html: Trainer %{tutor_name} invited you to join %{company_name} on altfay.com. Follow the %{url} link to accept the invitation  
+        text_html: Trainer %{tutor_name} invited you to join %{company_name} on altfay.com. Follow the %{url} link to accept the invitation
     footer:
       title_html: This email was generated automatically by %{url} support system, please don't reply on it.

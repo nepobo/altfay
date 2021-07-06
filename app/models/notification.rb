@@ -33,7 +33,7 @@ class Notification < ApplicationRecord
   end
 
   def read
-    update_attributes(is_read: true)
+    update(is_read: true)
   end
 
   def created_at_s
@@ -41,36 +41,40 @@ class Notification < ApplicationRecord
   end
 
   private
+  
+    def originator_name
+      originator&.full_name || 'Deleted'
+    end
 
-  def added_to_company_message
-    I18n.t('notifications.added_to_company',
-           company_name: source.company&.name)
-  end
+    def added_to_company_message
+      I18n.t('notifications.added_to_company',
+             company_name: source.company&.name)
+    end
 
-  def removed_from_company_message
-    I18n.t('notifications.removed_from_company',
-            company_name: source.company&.name)
-  end
+    def removed_from_company_message
+      I18n.t('notifications.removed_from_company',
+              company_name: source.company&.name)
+    end
 
-  def added_to_tutor_contacts_message
-    I18n.t('notifications.added_to_tutor_contacts',
-           tutor_name: originator&.full_name)
-  end
+    def added_to_tutor_contacts_message
+      I18n.t('notifications.added_to_tutor_contacts',
+             tutor_name: originator&.full_name)
+    end
 
-  def removed_from_tutor_contacts_message
-    I18n.t('notifications.removed_from_tutor_contacts',
-            tutor_name: originator&.full_name)
-  end
+    def removed_from_tutor_contacts_message
+      I18n.t('notifications.removed_from_tutor_contacts',
+              tutor_name: originator&.full_name)
+    end
 
-  def added_to_group_message
-    I18n.t('notifications.added_to_group.title',
-            tutor_name: originator&.full_name)
-  end
+    def added_to_group_message
+      I18n.t('notifications.added_to_group.message',
+              tutor_name: originator_name,
+              group_name: source&.name || 'Deleted')
+    end
 
-  def removed_from_group_message
-    I18n.t('notifications.removed_from_group.title',
-            tutor_name: originator&.full_name)
-  end
-
-
+    def removed_from_group_message
+      I18n.t('notifications.removed_from_group.message',
+              tutor_name: originator_name,
+              group_name: source&.name || 'Deleted')
+    end
 end
