@@ -11,7 +11,7 @@
             <% if course.sub_title.present? %>
               <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
               <p class="mg-b-0 tx-12 tx-color-03 text-truncate"><%= t('.category') %>: <%= course.category.name %></p>
-              <%= course_badge(course) %> 
+              <%= course_badge(course) %>
             <% else %>
               <p class="mg-b-0 tx-12 tx-color-03 text-truncate"><%= t('.category') %>: <%= course.category.name %></p>
               <%= course_badge(course) %>
@@ -25,6 +25,14 @@
         </div>
       </div>
     <% end %>
+  </div>
+
+  <div class="row">
+    <div class="col-12 mg-t-30">
+      <div class="d-flex justify-content-center">
+        <%= paginate(courses) if courses.respond_to?(:total_pages) %>
+      </div>
+    </div>
   </div>
 <% else %>
   <div class="row">

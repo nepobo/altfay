@@ -12,27 +12,29 @@ ru:
   tutor:
     courses:
       create:
-        success: Курс успешно создан 
+        success: Курс успешно создан
         error: Произошли ошибки при создании курса
       surveys:
         create:
-          success: Опрос выл успешно создан 
+          success: Опрос выл успешно создан
           error: Произошли ошибки при создании опроса
     invitations:
       create:
         created: Приглашение было успешно создано
       update:
-        updated: Приглашение было успешно изменено         
+        updated: Приглашение было успешно изменено
   pupil:
     courses:
       show:
         unable_find_course: Курс не найден
+        unable_find_course_license: Похоже у вас нет доступа к данному курсу
       lecture:
-        unable_find_course: Курс не найден 
+        unable_find_course: Курс не найден
+        unable_find_course_license: Похоже у вас нет доступа к данному курсу
     transformation_courses:
       submit_survey:
         success: Благодарим вас за ответы!
-        error: Произошли ошибка при сохранении анкеты.     
+        error: Произошли ошибка при сохранении анкеты.
   recordings:
     update:
       updated: Запись успешно изменена
@@ -52,7 +54,7 @@ ru:
         login_or_register: Пожалуйста, войдите или зарегистрируйтесь, чтобы записаться на прием
         unable_to_make_an_appointment: Невозможно записаться попробуйте позже
         you_successfully_made_an_appointment: Вы успешно записались на прием
-        administrator_will_call_you_soon: Администратор свяжется с вами в ближайшее время.   
+        administrator_will_call_you_soon: Администратор свяжется с вами в ближайшее время.
   conversations:
     create_direct_conversation:
       need_to_login: Пожалуйста войдите или зарегистрируйтесь, чтобы написать сообщение
@@ -62,4 +64,4 @@ ru:
       prove_you_are_human: Пожалуйста подтвердите, что вы не робот
   meetings:
     show:
-      invalid_link: Неправильная ссылка на конференцию            
+      invalid_link: Неправильная ссылка на конференцию

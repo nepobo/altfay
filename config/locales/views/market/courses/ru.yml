@@ -14,37 +14,44 @@ ru:
         content: Материалы курса
         buy: Купить
         it_includes: Этот курс включает
+        package_includes: Этот пакет включает
         video: видео
+        resources: ресурсов для скачивания
+        lifetime_access: Пожизненный доступ к курсу
+        time_access: доступ к курсу
+        mobile_device_access: Доступ на мобильных устройствах
+        months:
+          zero: 0 месяцев
+          one: "%{count} месяц"
+          few: "%{count} месяца"
+          many: "%{count} месяцев"
+          other: "%{count} месяцев"
+      categories_list:
+        categories: Категории
+        all_categories: Все категории
+      list:
+        author: Автор
+        add_to_cart: Добавить в корзину
+        buy: Купить
+        start: Начать
+        no_courses_title: К сожалению, курсы не найдены
+      common:
         lections:
           zero: 0 лекций
           one: "%{count} лекция"
           few: "%{count} лекции"
           many: "%{count} лекций"
           other: "%{count} лекций"
-        resources: ресурсов для скачивания
-        lifetime_access: Пожизненный доступ к курсу
-        time_access: доступ к курсу
-        mobile_device_access: Доступ на мобильных устройствах
-        sections: 
+        sections:
           zero: 0 разделов
           one: "%{count} раздел"
           few: "%{count} раздела"
           many: "%{count} разделов"
           other: "%{count} разделов"
-        months:
-          zero: 0 месяцев
-          one: "%{count} месяц"
-          few: "%{count} месяца"
-          many: "%{count} месяцев"
-          other: "%{count} месяцев"  
-      categories_list:
-        categories: Категории
-        all_categories: Все категории
-      list:
-        author: Автор 
-        add_to_cart: Добавить в корзину
-        buy: Купить
-        start: Начать
-        no_courses_title: К сожалению, курсы не найдены
-        
-  
+        courses:
+          zero: 0 курсов
+          one: "%{count} курс"
+          few: "%{count} курса"
+          many: "%{count} курсов"
+          other: "%{count} курсов"
+

@@ -37,10 +37,10 @@ const showDeleteCourseConfirmation = (event, course, locale) => {
     }
   })
 }
-  
+
 const CourseCreatorHeader = (props) => {
   const { course, locale, pathname } = props
-      
+
   return (
     <div>
       <div className="d-md-flex d-block align-items-center justify-content-between mg-b-10">
@@ -57,8 +57,14 @@ const CourseCreatorHeader = (props) => {
           </div>
         </div>
         <div className="d-flex mg-t-10 mg-md-t-0">
-          { course.show_preview_btn && !pathname.includes('/users') && course.lections.length > 0 &&
-            <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.tutor_course_lection_path(locale, course.slug, course.lections[0].id) } >
+          { course.show_preview_btn && !pathname.includes('/users') && course.lections.length > 0 && !course.package &&
+            <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.preview_tutor_course_path(locale, course.slug) } >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              &#160;{ window.t('course.preview') }
+            </a>
+          }
+          { course.show_preview_btn && !pathname.includes('/users') && course.package &&
+            <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.preview_package_tutor_course_path(locale, course.slug) } >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               &#160;{ window.t('course.preview') }
             </a>
@@ -69,12 +75,12 @@ const CourseCreatorHeader = (props) => {
               &#160;{ window.t('course.delete') }
             </a>
           }
-          { pathname.includes('/users') && 
+          { pathname.includes('/users') &&
             <a className="btn btn-sm btn-white d-flex align-items-center" href={ Routes.export_users_tutor_course_path(locale, course.id, {format: 'xlsx'}) } >
               <i className="fas fa-download mg-r-5"></i>  { window.t('survey.export_to_excel') }
             </a>
           }
-        </div>      
+        </div>
       </div>
       <div className="row">
         <div className="col-md-12 mg-b-40">
@@ -87,7 +93,7 @@ const CourseCreatorHeader = (props) => {
             <li className="nav-item">
               <Link className={ pathname.includes('/users') ? 'nav-link active' : 'nav-link' } aria-current="page" to={ Routes.tutor_course_users_path(course.id, {locale: locale}) } >
                 { window.t('course.users') }
-              </Link>       
+              </Link>
             </li>
           </ul>
         </div>

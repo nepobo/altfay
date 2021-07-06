@@ -4,6 +4,7 @@ ru:
       index:
         all_courses: Мои курсы
         new_course: Новый курс
+        new_package: Новый пакетный курс
       new:
         new_course: Новый курс
       show:
@@ -29,4 +30,10 @@ ru:
         new:
           new_survey: Новый опрос
         export_answers:
-          name: Имя    
+          name: Имя
+      preview:
+        course_content_is_empty: Данный курс не содержит материалов    
+      preview_package:
+        courses: Курсы
+        preview: Предпросмотр
+        no_package_courses: Данный пакет еще не содержит ни одного курса.

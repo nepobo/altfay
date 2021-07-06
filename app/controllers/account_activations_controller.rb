@@ -3,14 +3,14 @@ class AccountActivationsController < ApplicationController
 
   before_action :ensure_unauthenticated
   skip_before_action :ensure_user_activated?
-  
+
   def new
     unless current_user.allowed_to_send_new_pin_for_action?('activate_account')
       redirect_to account_activation_verify_code_path
       return
-    end  
+    end
   end
-  
+
   def request_code
     sms = SmsService.new({ user: current_user,
                            action_type: 'activate_account' })
@@ -22,13 +22,13 @@ class AccountActivationsController < ApplicationController
       redirect_to account_activation_path(current_user)
     end
   end
-  
+
   def submit_code
-    unless request.post? 
+    unless request.post?
       redirect_to account_activation_verify_code_path
       return
     end
-    
+
     v = PinValidator.new(params[:code], current_user)
 
     if v.perform
@@ -41,25 +41,25 @@ class AccountActivationsController < ApplicationController
       flash[:alert] = v.error_message
       redirect_to account_activation_verify_code_path
     end
-  end  
+  end
 
   private
-  
+
   def ensure_unauthenticated
-    redirect_to(tutor_contacts_path) && return if current_user && 
+    redirect_to(tutor_contacts_path) && return if current_user &&
                                                   current_user.activated?
   end
-  
+
   def approve_invitation
     invitation = Invitation.find_by_key session[:invitation_key]
     return unless invitation
-    Invitation::Approval.new(current_user, invitation).perform
+    InvitationManager::Approval.new(current_user, invitation).perform
   rescue => e
     logger.error "Error in approving invitation: #{e}"
-  ensure 
+  ensure
     session.delete :invitation_key
   end
-  
+
   def register_on_meeting
     meeting = Meeting.find_by_id session[:registration_on_meeting_id]
     return unless meeting
@@ -76,9 +76,9 @@ class AccountActivationsController < ApplicationController
   ensure
     session.delete :registration_on_meeting_id
   end
-  
+
   #def calculate_time_left_to_new_pin
   #  last_pin = @user.pins.last
   #  (last_pin.created_at + 2.minutes - Time.now).round
-  #end  
+  #end
 end

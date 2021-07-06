@@ -88,6 +88,8 @@
                     <div class="form-group mb-0">
                       <%= ff.cktext_area :description, class: "form-control ckeditor #{form_is_invalid?(@page, :description)}", placeholder: t("personal_page.attributes.description"), ckeditor: { language: I18n.locale} %>
                     </div>
+                    <%#= ff.hidden_field :description, id: "page_#{locale}_description" %>
+                    <!-- <trix-editor input="page_<%#= locale %>_description"></trix-editor> -->
                   </div>
                 </div> 
               <% end %>  

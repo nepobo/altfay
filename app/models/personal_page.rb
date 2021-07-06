@@ -1,5 +1,4 @@
 class PersonalPage < ApplicationRecord
-  
   RESERVED_DOMAINS = %w(www app help admin video storage turn conference meeting)
   
   translates :description, :short_description

@@ -1,0 +1,41 @@
+<%= content_for :page_title, @package.title %>
+
+<% content_for :breadcrumbs do %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-style1 pt-0 mg-b-10">
+      <li class="breadcrumb-item"><%= link_to t('.courses'), tutor_courses_path %></li>
+      <li class="breadcrumb-item"><%= link_to @package.title, tutor_course_path(@package.id) %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t '.preview' %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<%= content_for :page_actions do %>
+  <%= link_to tutor_course_path(@package.id), class: "d-none d-md-flex btn btn-sm btn-white align-items-center mg-r-5" do %>
+    <i data-feather="corner-down-left"></i> <%= t('back') %>
+  <% end %>
+<% end %>
+
+<% if @package_courses.any? %>
+  <div class="row no-gutters">
+    <% @package_courses.each do |course| %>
+      <div class="card mb-3 col-md-8 offset-md-2 package-course-item">
+        <div class="row no-gutters">
+          <div class="col-sm-3">
+            <%= link_to image_tag(course.image_url), preview_tutor_course_path(course, package_slug: @package.slug) %>
+          </div>
+          <div class="col-sm-9">
+            <div class="card-body">
+              <h5 class="card-title color-body"><%= link_to course.title, preview_tutor_course_path(course, package_slug: @package.slug) %></h5>
+              <% if course.sub_title.present? %>
+                <p class="mg-b-0 tx-12 text-truncate tx-color-03" style="height: 15px;"><%= course.sub_title %></p>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <%= render "shared/components/no_records_message", message: t('.no_package_courses') %>
+<% end %>

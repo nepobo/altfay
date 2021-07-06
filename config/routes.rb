@@ -256,6 +256,7 @@ Rails.application.routes.draw do
 
       resources :courses do
         get :preview, on: :member
+        get :preview_package, on: :member
         get :export_users, on: :member
         scope module: 'courses' do
           resources :surveys do
@@ -276,6 +277,9 @@ Rails.application.routes.draw do
       get '/courses/:id/users',
           to: 'courses#show',
           as: :course_users
+      get '/courses/:id/package_items',
+          to: 'courses#show',
+          as: :course_package_items
       get 'courses/:course_slug/lecture/:lection_id',
           to: 'courses#lecture',
           as: :course_lection
@@ -479,6 +483,10 @@ Rails.application.routes.draw do
              put :complete_lection, on: :collection
            end
            resources :licenses, only: :index
+           resources :package_items, only: [:index, :create] do
+             post :delete_items, on: :collection
+             put :sort, on: :collection
+           end
          end
        end
 

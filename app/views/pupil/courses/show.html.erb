@@ -9,4 +9,15 @@
   </nav>
 <% end %>
 
-<%= render 'shared/components/no_records_message', message: t('.empty_course') %>
+<%= content_for :page_actions do %>
+  <%= link_to pupil_courses_path, class: "d-none d-md-flex btn btn-sm btn-white align-items-center mg-r-5" do %>
+    <i data-feather="corner-down-left"></i> <%= t('back') %>
+  <% end %>
+<% end %>
+
+
+<%= render 'shared/components/no_records_message', message: t('.empty_course') if !@course.package? && @course.lections.blank? %>
+
+<% if @course.package? %>
+  <%= render "package_courses", licenses: @licenses %>
+<% end %>

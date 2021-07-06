@@ -1,5 +1,3 @@
-
-
 class Users::PersonalPagesController < ApplicationController
 
   def edit 

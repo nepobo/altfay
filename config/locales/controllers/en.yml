@@ -22,17 +22,19 @@ en:
       create:
         created: Invitation was successfully created
       update:
-        updated: Invitation was successfully updated         
+        updated: Invitation was successfully updated
   pupil:
     courses:
       show:
         unable_find_course: Unable find the course
+        unable_find_course_license: Unable to find course license
       lecture:
         unable_find_course: Unable find the course
+        unable_find_course_license: Unable to find course license
     transformation_courses:
       submit_survey:
         success: Thank you! Your answers have been successfully saved.
-        error: Unable to save answers.          
+        error: Unable to save answers.
   recordings:
     update:
       updated: Recording is successfully updated
@@ -52,15 +54,14 @@ en:
         login_or_register: Please login or register to make an appointment
         unable_to_make_an_appointment: Unable to make an appointment
         you_successfully_made_an_appointment: You successfully made an appointment
-        administrator_will_call_you_soon: We will call you soon     
+        administrator_will_call_you_soon: We will call you soon
   conversations:
     create_direct_conversation:
-      need_to_login: Please login in or register to write a message 
+      need_to_login: Please login in or register to write a message
   inquiries:
     create:
       successfully_sent: The message was successfully sent
       prove_you_are_human: Please prove you are human
   meetings:
     show:
-      invalid_link: Invalid meeting link                                
-  
+      invalid_link: Invalid meeting link

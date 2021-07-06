@@ -1,4 +1,4 @@
-#courseSections, .course-section {
+#courseSections, .course-section, #packageCourses {
   button.btn {
     span.chevron-up {
       display: block;
@@ -22,7 +22,7 @@
     .media-body {
       padding: 8px 0;
       background-color: #f8f9fc;
-    }  
+    }
   }
   .media-body a.lection-link i {
     font-size: 18px;
@@ -38,7 +38,7 @@
     width: 100%;
     overflow-x: hidden;
   }
-  
+
   .lections-section {
     padding-right: 0px;
     .lections-section-header {
@@ -98,7 +98,7 @@
       }
     }
   }
-  
+
   .course-content {
     background-color: #273444;
     .course-content-header {
@@ -158,7 +158,7 @@
   .rdt_TableHeader {
     min-height: 0px;
   }
-  i.fas.fa-grip-vertical:hover {
+  i.fas.fa-arrows-alt-v:hover {
     cursor: move;
   }
 }
@@ -167,7 +167,7 @@
   .promo-video-wrap {
     position: relative;
     width: 100%;
-    
+
     .play-btn {
       position: absolute;
       width: 70px;
@@ -175,16 +175,49 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      
+
       svg {
         transition: all .2s ease;
         fill: #fff;
       }
-      
+
       &:hover svg, &:focus svg {
         cursor: pointer;
         fill: #0168fa;
       }
+    }
+  }
+}
+
+.package-course-item {
+  img {
+    height: 100px;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%;
+    @media (max-width: 575px) {
+      height: 150px;
+    }
+  }
+  h5 a, h5 {
+    font-size: 15px;
+    color: #1b2e4b;
+  }
+  &.checked {
+    border: 2px solid #0168fa;
+  }
+  @media (max-width: 575px) {
+    .package-item-grag-handle {
+      position: absolute;
+      right: 10px;
+      bottom: 2px;
+    }
+  }
+  @media (min-width: 576px) {
+    .package-item-grag-handle {
+      position: absolute;
+      right: 10px;
+      top: 2px;
     }
   }
 }

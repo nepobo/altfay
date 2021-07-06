@@ -10,11 +10,11 @@ export default function RecordingSelector({ lection, courseId, sectionId, onReco
   const [recordings, setRecordings] = useState([])
   const [submitting, setSubmitting] = useState(false)
   const [selectedRecording, setSelectedRecording] = useState(null)
-  
+
   const handleClose = () => {
     setOpen(false)
   }
-  
+
   const handleOpen = () => {
     setOpen(true)
     setLoading(true)
@@ -24,19 +24,19 @@ export default function RecordingSelector({ lection, courseId, sectionId, onReco
       setLoading(false)
     })
   }
-  
+
   const handleRecordingSelect = (ev) => {
     setSelectedRecording(ev.target.value)
   }
-  
-  const submit = () => {    
+
+  const submit = () => {
     if (!selectedRecording) {
       toastrNotification({ type: 'warning', title: 'Select a recording please'})
       return
     }
-    
+
     setSubmitting(true)
-    
+
     client.addCourseLectionContent(courseId, sectionId, lection.id, selectedRecording, 'recording')
     .then(lection => {
       setSubmitting(false)
@@ -49,26 +49,26 @@ export default function RecordingSelector({ lection, courseId, sectionId, onReco
       }
     })
   }
-   
+
   return (
-      <> 
+      <>
         <Dropdown.Item as="button" onClick={handleOpen}>{ window.t('course.recording') }</Dropdown.Item>
         <Modal show={open} onHide={handleClose}>
           <Modal.Header closeButton>
             <Modal.Title>{ window.t('course.select_recording') }</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            { loading && 
+            { loading &&
               <Loader />
             }
             { !loading && recordings.length > 0 &&
               <div>
                 { recordings.map(recording => (
                   <div key={recording.id} className="custom-control custom-radio mg-b-5">
-                    <input 
-                      type="radio" 
-                      id={'recording' + recording.id} 
-                      name="recording" 
+                    <input
+                      type="radio"
+                      id={'recording' + recording.id}
+                      name="recording"
                       className="custom-control-input"
                       value={recording.id}
                       onChange={handleRecordingSelect}
@@ -78,7 +78,7 @@ export default function RecordingSelector({ lection, courseId, sectionId, onReco
                 ))}
               </div>
             }
-            { !loading && recordings.length === 0 && 
+            { !loading && recordings.length === 0 &&
               <div className="row">
                 <div className="col-12 text-center">
                   { window.t('course.no_recordings') }
@@ -97,5 +97,5 @@ export default function RecordingSelector({ lection, courseId, sectionId, onReco
           </Modal.Footer>
         </Modal>
       </>
-    )  
+    )
 }
