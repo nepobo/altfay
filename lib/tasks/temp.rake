@@ -1,11 +1,13 @@
 namespace :temp do
-  task bind_survey_answers_with_license: :environment do
+  task :run_package_course_updates :environment do
+    Course::License.update_all(type: 'Course::GeneralCourseLicense')
+
     Survey::Entity.all.each do |survey|
       course = survey.course
       survey.answers.each do |answer|
         license = course.licenses.where(user_id: answer.user_id).first
         next if license.blank?
-        answer.update(license_id: license.id)
+        answer.update(license_id: license.id) if answer.license.blank?
       end
     end
   end
