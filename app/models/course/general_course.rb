@@ -2,8 +2,9 @@ module Course
   class GeneralCourse < Course::Entity
     def generate_license_for(user:, order_id: nil, group_id: nil)
       return false unless user
-      return true if user.course_licenses.exists?(course_id: self.id,
-                                                  package_license_id: nil)
+      return true if user.course_licenses
+                         .kept
+                         .exists?(course_id: self.id, package_license_id: nil)
 
       license = user.course_licenses.new(course_id: self.id,
                                          type: 'Course::GeneralCourseLicense',

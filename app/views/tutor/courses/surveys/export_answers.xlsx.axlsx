@@ -5,16 +5,16 @@ wb.styles do |style|
     header_row = [t('.name')]
     @questions.each { |q| header_row << q.name }
     sheet.add_row header_row
-    
-    @user_answers.each do |user, answers|
-      row = [user.full_name]
-      
+
+    @user_answers.each do |license, answers|
+      row = [license.user.full_name]
+
       @questions.each do |question|
         answer = answers.find { |a| a.question_id == question.id }
         answer_data = answer.present? ? answer.data : ''
         row << answer_data
-      end 
-    
+      end
+
       sheet.add_row row
     end
   end

@@ -6,12 +6,9 @@ module CourseManager
     end
 
     def perform
-      @package.users.each do |user|
-        package_license = user.course_licenses.find_by_course_id @package.id
-        next unless package_license
-
+      @package.licenses.kept.each do |package_license|
         licenses = package_license.children.where(course_id: @course_ids)
-        licenses.destroy_all
+        licenses.discard_all
       end
     end
   end

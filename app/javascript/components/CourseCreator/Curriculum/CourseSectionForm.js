@@ -1,32 +1,32 @@
 import React from 'react'
 import { client } from '../../Client'
-import { Modal, ModalBody, ModalFooter, 
+import { Modal, ModalBody, ModalFooter,
          ModalHeader, ModalTitle, Button } from 'react-bootstrap'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
 
 class CourseSectionForm extends React.Component {
-  
+
   constructor(props) {
     super(props)
-    
+
     this.state = {
       open: false
-    }  
+    }
   }
-  
+
   handleOpen = () => {
-    this.setState({ open: true }) 
+    this.setState({ open: true })
   }
 
   handleClose = () => {
-    this.setState({ open: false }) 
+    this.setState({ open: false })
   }
-  
+
   render() {
-    
+
     const { mode, section, courseId } = this.props
-    
+
     const validationSchema = Yup.object().shape({
       title: Yup.string()
       .max(60, window.t('form.too_long'))
@@ -34,7 +34,7 @@ class CourseSectionForm extends React.Component {
       description: Yup.string()
       .max(200, window.t('form.too_long'))
     })
-    
+
     return (
         <>
           { mode == "new"
@@ -47,14 +47,14 @@ class CourseSectionForm extends React.Component {
             <button className="btn btn-xs mg-l-5 mg-r-5 btn-white" onClick={() => this.handleOpen()} style={{padding: '3px 7px'}}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-edit"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon></svg>
             </button>
-          }   
+          }
           <Modal show={this.state.open} onHide={this.handleClose}>
             <Modal.Header closeButton>
               <Modal.Title>{ mode == 'new' ? window.t('course.new_section') : section.title }</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                <Formik
-                 initialValues={{ title: section ? section.title : '', 
+                 initialValues={{ title: section ? section.title : '',
                                   description: section ? section.description : ''
                                }}
                  validationSchema={validationSchema}
@@ -109,7 +109,7 @@ class CourseSectionForm extends React.Component {
                           <div className="input-group-append">
                             <span className="input-group-text" id="title-addon">{ values.title.length > 60 ? 0 : (60 - values.title.length) }</span>
                           </div>
-                          {errors.title && touched.title && 
+                          {errors.title && touched.title &&
                             <div className="invalid-feedback">{errors.title}</div>
                           }
                        </div>
@@ -125,14 +125,14 @@ class CourseSectionForm extends React.Component {
                          value={values.description}
                          placeholder={ window.t('course.section_description_placeholder') }
                        />
-                       {errors.description && touched.description && 
+                       {errors.description && touched.description &&
                          <div className="invalid-feedback">{errors.description}</div>
                        }
                      </div>
                      <div className="row">
                        <div className="col-12 mg-t-25">
                           <div className="d-flex">
-                            <a href="#" className="btn btn-link" onClick={() => this.handleClose()}>{ window.t('cancel') }</a>
+                            <Button variant="link" onClick={() => this.handleClose()}>{ window.t('cancel') }</Button>
                             <Button type="submit" className="btn btn-primary ml-auto" disabled={isSubmitting || !isValid} >
                               { isSubmitting &&
                                 <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
@@ -141,15 +141,15 @@ class CourseSectionForm extends React.Component {
                             </Button>
                           </div>
                        </div>
-                     </div>  
+                     </div>
                    </form>
                  )}
                </Formik>
             </Modal.Body>
           </Modal>
         </>
-      )  
+      )
   }
 }
- 
+
 export default CourseSectionForm

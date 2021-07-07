@@ -32,6 +32,7 @@ class Pupil::CoursesController < ApplicationController
   def init_licenses
     @licenses = current_user.course_licenses
                             .includes(course: [{category: :translations}, :user])
+                            .kept
                             .root
   end
 
@@ -45,6 +46,7 @@ class Pupil::CoursesController < ApplicationController
     end
 
     @license = current_user.course_licenses
+                           .kept
                            .find_by_id params[:license_id]
 
     unless @license

@@ -21,7 +21,7 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview, 
       }
     })
 
-    const getAnswers = client.getSurveyUserAnswers(lection.content.id)
+    const getAnswers = client.getSurveyUserAnswers(lection.content.id, license.id)
     .then(answers => {
       if (answers.length > 0) {
         setCompleted(true)
@@ -95,7 +95,7 @@ export default function ContentSurvey({ lection, markLectionCompleted, preview, 
                     .then(response => {
                        if (response.success) {
                          markLectionCompleted(lection)
-                         client.getSurveyUserAnswers(lection.content.id)
+                         client.getSurveyUserAnswers(lection.content.id, license.id)
                          .then(answers => {
                            if (answers.length > 0) {
                              setCompleted(true)

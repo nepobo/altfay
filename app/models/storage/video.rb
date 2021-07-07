@@ -1,8 +1,6 @@
 class Storage::Video < ApplicationRecord
   include Discard::Model
 
-  #default_scope -> { kept }
-
   attr_accessor :file
 
   enum status: [ :uploaded, :transcoding, :ready, :failed ]

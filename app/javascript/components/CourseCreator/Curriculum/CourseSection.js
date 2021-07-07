@@ -9,7 +9,7 @@ import { sortableHandle, SortableContainer, SortableElement } from 'react-sortab
 
 const DragHandle = sortableHandle(() => (
   <span className="mg-r-10">
-    <i class="fas fa-arrows-alt-v"></i>
+    <i className="fas fa-arrows-alt-v"></i>
   </span>
 ))
 

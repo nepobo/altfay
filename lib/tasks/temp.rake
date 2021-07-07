@@ -1,4 +1,15 @@
 namespace :temp do
+  task bind_survey_answers_with_license: :environment do
+    Survey::Entity.all.each do |survey|
+      course = survey.course
+      survey.answers.each do |answer|
+        license = course.licenses.where(user_id: answer.user_id).first
+        next if license.blank?
+        answer.update(license_id: license.id)
+      end
+    end
+  end
+
   task update_content_types: :environment do
     #chat message attachments
     video_attachments = Chat::MessageAttachment.where(attachment_type: 'User::Video')

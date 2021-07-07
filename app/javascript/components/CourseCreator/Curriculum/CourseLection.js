@@ -11,7 +11,7 @@ import { sortableHandle } from 'react-sortable-hoc'
 
 const DragHandle = sortableHandle(() => (
   <span className="mg-r-10">
-    <i class="fas fa-arrows-alt-v"></i>
+    <i className="fas fa-arrows-alt-v"></i>
   </span>
 ))
 

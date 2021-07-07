@@ -394,8 +394,8 @@ class Client {
       });
   }
 
-  getSurveyUserAnswers(surveyId) {
-    return this.callApi('/api/v1/surveys/' + surveyId + '/answers/user_answers.json')
+  getSurveyUserAnswers(surveyId, licenseId) {
+    return this.callApi('/api/v1/surveys/' + surveyId + '/answers/user_answers.json?license_id=' + licenseId)
       .catch((error) => {
         this.handleApiError(error)
         return {}

@@ -1,5 +1,7 @@
 module Course
   class License < ApplicationRecord
+    include Discard::Model
+
     belongs_to :user
 
     belongs_to :course, class_name: 'Course::Entity',
@@ -29,8 +31,7 @@ module Course
     #                                       dependent: :destroy
     # end transformation course
 
-    validates :course, uniqueness: { scope: :user },
-                       if: -> { self.package_license_id.blank? }
+    validate :license_uniqueness, on: :create
 
     scope :root, -> { where(package_license_id: nil) }
 
@@ -45,5 +46,31 @@ module Course
     def self.ordered
       joins(:course).order('course_entities.title')
     end
+
+    def start_date
+      self.started_at
+    end
+
+    def started?
+      self.started_at.present?
+    end
+
+    def start
+      return if started?
+      update(started_at: Time.zone.now)
+    end
+
+    private
+
+      def license_uniqueness
+        #dont validate for package items
+        return if self.package_license_id.present?
+
+        if Course::License.kept.exists?(user_id: self.user_id,
+                                        course_id: self.course_id,
+                                        package_license_id: nil)
+           errors.add(:base, 'Dublicate license')
+        end
+      end
   end
 end

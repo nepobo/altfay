@@ -10,10 +10,6 @@ module Course
 
     after_create :set_expiration_date
 
-    def start_date
-      self.started_at
-    end
-
     def last_visited_lection
       return course.lections.ordered.first if lection_trackers.visited
                                                               .blank?
@@ -27,15 +23,6 @@ module Course
                                            .to_f
       total_lections = course.lections.size.to_f
       (completed_lections / total_lections * 100).round(0)
-    end
-
-    def started?
-      self.started_at.present?
-    end
-
-    def start
-      return if started?
-      update(started_at: Time.zone.now)
     end
 
     private

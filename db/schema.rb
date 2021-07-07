@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_01_075402) do
+ActiveRecord::Schema.define(version: 2021_07_07_053457) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -283,7 +283,9 @@ ActiveRecord::Schema.define(version: 2021_07_01_075402) do
     t.datetime "started_at"
     t.string "type"
     t.integer "package_license_id"
+    t.datetime "discarded_at"
     t.index ["course_id"], name: "index_course_licenses_on_course_id"
+    t.index ["discarded_at"], name: "index_course_licenses_on_discarded_at"
     t.index ["user_id"], name: "index_course_licenses_on_user_id"
   end
 

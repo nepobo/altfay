@@ -9,29 +9,25 @@ module Course
 
     after_create :set_expiration_date
 
+    after_discard do
+      children.discard_all
+    end
+
+    after_undiscard do
+      children.undiscard_all
+    end
+
     def package_licenses_for_user(user)
       children.joins(course: :package_items)
               .where('course_licenses.user_id = ?', user.id)
-              .order('course_package_items.position ASC')  
-    end
-
-    def start_date
-      self.started_at
+              .kept
+              .order('course_package_items.position ASC')
     end
 
     def progress
       return 0 if children.blank?
       total_progress = children.includes(:course).map(&:progress).sum
       (total_progress / children.size).round(0)
-    end
-
-    def started?
-      self.started_at.present?
-    end
-
-    def start
-      return if started?
-      update(started_at: Time.zone.now)
     end
 
     private

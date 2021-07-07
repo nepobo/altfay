@@ -6,16 +6,13 @@ module CourseManager
     end
 
     def perform
-      @package.users.each do |user|
-        package_license = user.course_licenses.find_by_course_id @package.id
-        next unless package_license
-
+      @package.licenses.kept.each do |package_license|
         @course_ids.each do |course_id|
-          user.course_licenses
-              .create(course_id: course_id,
-                      type: 'Course::GeneralCourseLicense',
-                      order_id: package_license.order_id,
-                      package_license_id: package_license.id)
+            Course::GeneralCourseLicense
+             .create(user_id: package_license.user_id,
+                     course_id: course_id,
+                     order_id: package_license.order_id,
+                     package_license_id: package_license.id)
         end
       end
     end

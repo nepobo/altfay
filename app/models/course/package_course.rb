@@ -5,7 +5,7 @@ module Course
                              dependent: :destroy
 
     has_many :courses, -> { order('course_package_items.position ASC') },
-                       through: :package_items
+                           through: :package_items
 
     def add_courses(course_ids, update_licenses = false)
       course_ids.each do |course_id|
@@ -45,7 +45,9 @@ module Course
 
     def generate_license_for(user:, order_id: nil, group_id: nil)
       return false unless user
-      return true if user.licensed_courses.include?(self)
+      return true if user.course_licenses
+                         .kept
+                         .exists?(course_id: self.id)
 
       license = user.course_licenses.new(course_id: self.id,
                                          type: 'Course::PackageCourseLicense',

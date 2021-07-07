@@ -4,12 +4,17 @@ class Api::V1::Surveys::AnswersController < DashboardApiController
   before_action :find_survey
 
   def index
-    @answers = @survey.answers.group_by(&:user)
+    @answers = @survey.answers.kept.group_by(&:license)
     @questions = @survey.questions.ordered
   end
 
   def user_answers
-    @answers = @survey.answers.by_user(current_user)
+    license = current_user.course_licenses
+                          .kept
+                          .find params[:license_id]
+    @answers = license.present? ?
+               @survey.answers.for_license(license) :
+               Survey::Answer.none
   end
 
   def create
