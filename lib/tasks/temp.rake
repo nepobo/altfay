@@ -1,5 +1,5 @@
 namespace :temp do
-  task :run_package_course_updates :environment do
+  task run_package_course_updates: :environment do
     Course::License.update_all(type: 'Course::GeneralCourseLicense')
 
     Survey::Entity.all.each do |survey|
