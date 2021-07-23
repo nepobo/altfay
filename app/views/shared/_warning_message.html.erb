@@ -1,8 +1,10 @@
 <% user = User.find_by_email("maximpolovinko@mail.ru") %>
-<% if current_user.tutors.include?user %>
-  <div class="alert alert-success content-fixed" role="alert">
-    Для просмотра курсов Максима Половинко перейдите на studytool.ru, используйте тот же логин и пароль для входа
-  </div>
+<% if current_user != nil %>
+  <% if current_user.tutors.include?user %>
+    <div class="alert alert-success content-fixed" role="alert">
+      Для просмотра курсов Максима Половинко перейдите на studytool.ru, используйте тот же логин и пароль для входа
+    </div>
+  <% end %>
 <% end %>
 
 
