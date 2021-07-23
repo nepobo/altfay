@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "course_package"
+set :branch, "altfay_without_course"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}
