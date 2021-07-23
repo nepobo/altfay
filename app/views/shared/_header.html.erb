@@ -3,14 +3,14 @@
     <a href="" id="mainMenuOpen" class="burger-menu">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
     </a>
-  <% end %>  
+  <% end %>
   <% if layout == "chat" %>
     <a href="" id="chatContentClose" class="burger-menu d-none"><i data-feather="arrow-left"></i></a>
   <% end %>
   <div class="navbar-brand">
     <%= render 'shared/logo' %>
   </div>
-  
+
   <div id="navbarMenu" class="navbar-menu-wrapper">
     <div class="navbar-menu-header">
       <%= render 'shared/logo' %>
@@ -18,7 +18,7 @@
     </div>
     <%= render 'shared/menu/main_nav' %>
   </div>
-  
+
   <div class="navbar-right">
     <% if current_user %>
       <div id="notificationsCenter"></div>
@@ -35,13 +35,13 @@
           <%= link_to edit_user_path(current_user, setting: "account", sidebar: true), class: "dropdown-item" do %>
             <i data-feather="settings"></i> <%= t("nav.settings") %>
           <% end %>
-          
+
           <% if current_user.show_become_tutor_link? %>
             <%= link_to "#", class: "dropdown-item", data: {toggle: "modal", target: "#becomeTutorModal"} do %>
               <i data-feather="edit-3"></i> <%= t('nav.become_tutor') %>
             <% end %>
           <% end %>
-          
+
           <% if current_user.admin? || current_user.school_member? %>
             <%= link_to instructions_path, class: "dropdown-item" do %>
               <i data-feather="help-circle"></i> <%= t("nav.support") %>
@@ -57,7 +57,7 @@
               <i data-feather="user"></i> <%= t("nav.admin_dashboard") %>
             <% end %>
           <% end %>
-          
+
           <div class="dropdown-divider"></div>
           <%= link_to logout_path, class: "dropdown-item" do %>
             <i data-feather="log-out"></i> <%= t("nav.signout") %>
