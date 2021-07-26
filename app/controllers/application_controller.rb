@@ -99,9 +99,9 @@ class ApplicationController < ActionController::Base
     if user.school_member?
       meetings_path
     elsif user.pupil?
-      pupil_courses_path
+      meetings_path
     else
-      tutor_courses_path
+      meetings_path
     end
   end
   helper_method :current_user_default_url

@@ -3,21 +3,9 @@
             current_company&.school? || 
             current_company&.lms?
   %>
-    <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
-      <%= active_link_to tutors_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
-        <i data-feather="shopping-bag"></i> <%= t('nav.marketplace') %>
+      <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_market_module? do %>
+        <i data-feather="users"></i> <%= t('nav.trainers') %>
       <% end %>
-      <div class="navbar-menu-sub">
-        <div class="d-lg-flex">
-          <ul>
-
-            <%= active_link_to tutors_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
-              <i data-feather="users"></i> <%= t('nav.trainers') %>
-            <% end %>
-          </ul>
-        </div>
-      </div>
-    </li>
   <% end %>
   
   <% if current_user %>
@@ -38,7 +26,7 @@
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
               <% if policy(Homework).show_menu_link_for_tutor? %>
-                <%= active_link_to tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= active_link_to tutor_homework_groups_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
               <% end %>
@@ -81,7 +69,7 @@
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
               <% if policy(Homework).show_menu_link_for_tutor? %>
-                <%= active_link_to tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= active_link_to tutor_homework_groups_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item'  do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
               <% end %>
@@ -120,14 +108,14 @@
     
     <% unless current_user.school_tutor?  %>
       <li class="nav-item with-sub <%= inside_pupil_module? ? 'active' : '' %>">
-        <%= active_link_to pupil_homeworks_path, class: 'nav-link', wrap_class: 'nav-item' do %>
+        <%= active_link_to pupil_homeworks_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item'  do %>
           <i data-feather="bookmark"></i> <%= t('nav.pupil.homeworks') %>
         <% end %>
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
               <% if policy(Homework).show_menu_link_for_pupil? %>
-                <%= active_link_to pupil_homeworks_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= active_link_to pupil_homeworks_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item'  do %>
                   <i data-feather="book-open"></i> <%= t('nav.pupil.homeworks') %>
                 <% end %>
               <% end %>  

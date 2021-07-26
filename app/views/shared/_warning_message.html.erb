@@ -1,10 +1,11 @@
-<% user = User.find_by_email("maximpolovinko@mail.ru") %>
-<% if current_user != nil %>
-  <% if current_user.tutors.include?user %>
-    <div class="alert alert-success content-fixed" role="alert">
-      Для просмотра курсов Максима Половинко перейдите на studytool.ru, используйте тот же логин и пароль для входа
+<% if current_user %>
+  <% if current_user.tutors.count >0 %>
+    <div class="alert alert-danger content-fixed" role="alert">
+      Ваши курсы были перемещены на площадку
+      <a href="https://studytool.ru/"> studytool.ru </a>
+        Пожалуйста, перейдите туда! Для доступа к вашим курсам
+        используйте тот же логин и пароль.
     </div>
   <% end %>
 <% end %>
-
 

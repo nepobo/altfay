@@ -16,12 +16,11 @@ class HomeworkPolicy < ApplicationPolicy
   end
 
   def show_menu_link_for_tutor?
-    user.tutor? && (user.teacher? || user.school_member?)
+    user.tutor?
   end  
 
   def show_menu_link_for_pupil?
-    user.tutors.with_role(:teacher).any? || 
-    user.school_pupil?
+    true
   end      
 
   class Scope < Scope
