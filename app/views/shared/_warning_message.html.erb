@@ -1,0 +1,12 @@
+<% if current_user %>
+  <% licenses = Course::License.find_by_user_id(current_user.id) %>
+  <%  if licenses %>
+    <div class="alert alert-danger content-fixed" role="alert">
+      Ваши курсы были перемещены на площадку
+      <a href="https://studytool.ru/"> studytool.ru </a>
+        Пожалуйста, перейдите туда! Для доступа к вашим курсам
+        используйте тот же логин и пароль.
+    </div>
+  <% end %>
+<% end %>
+

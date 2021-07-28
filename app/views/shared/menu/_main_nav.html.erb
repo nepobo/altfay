@@ -3,23 +3,9 @@
             current_company&.school? || 
             current_company&.lms?
   %>
-    <li class="nav-item with-sub <%= inside_market_module? ? 'active' : '' %>">
-      <%= active_link_to courses_path, class: 'nav-link', wrap_class: 'nav-item', active: inside_market_module? do %>
-        <i data-feather="shopping-bag"></i> <%= t('nav.marketplace') %>
+      <%= active_link_to tutors_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item', active: inside_market_module? do %>
+        <i data-feather="users"></i> <%= t('nav.trainers') %>
       <% end %>
-      <div class="navbar-menu-sub">
-        <div class="d-lg-flex">
-          <ul>
-            <%= active_link_to courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
-              <i data-feather="package"></i> <%= t('nav.courses') %>
-            <% end %>
-            <%= active_link_to tutors_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item', active:[['market/tutors', 'personal_pages', 'market/occupations'], []] do %>
-              <i data-feather="users"></i> <%= t('nav.trainers') %>
-            <% end %>
-          </ul>
-        </div>
-      </div>
-    </li>
   <% end %>
   
   <% if current_user %>
@@ -29,21 +15,18 @@
     <% end %>
     
     <% if current_user.school_tutor? %>
-      <li class="nav-item with-sub <%= ['tutor/courses', 'tutor/files', 'tutor/folders', 'tutor/recordings', 'tutor/homework_groups', 'tutor/homeworks', 'tutor/homeworks/submissions'].include?(params[:controller]) ? 'active' : '' %>">
-        <%= active_link_to tutor_courses_path, class: 'nav-link' do %>
+      <li class="nav-item with-sub <%= ['tutor/files', 'tutor/folders', 'tutor/recordings', 'tutor/homework_groups', 'tutor/homeworks', 'tutor/homeworks/submissions'].include?(params[:controller]) ? 'active' : '' %>">
+        <%= active_link_to tutor_files_path, class: 'nav-link' do %>
           <i data-feather="package"></i> <%= t('nav.content') %>
         <% end %>
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
-              <%= active_link_to tutor_courses_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
-                <i data-feather="package"></i> <%= t('nav.tutor.courses') %>
-              <% end %>
               <%= active_link_to tutor_files_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
               <% if policy(Homework).show_menu_link_for_tutor? %>
-                <%= active_link_to tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= active_link_to tutor_homework_groups_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
               <% end %>
@@ -74,22 +57,19 @@
     <% end %>
     
     <% if current_user.tutor? && !current_user.school_member? %>
-      <li class="nav-item with-sub <%= ['tutor/courses', 'tutor/files', 'tutor/folders', 'tutor/recordings', 'tutor/homework_groups', 'tutor/homeworks', 'tutor/homeworks/submissions', 'tutor/contacts', 'tutor/groups', 'tutor/groups/members', 'tutor/groups/courses'].include?(params[:controller]) ? 'active' : '' %>">
-        <%= active_link_to tutor_courses_path, class: 'nav-link' do %>
+      <li class="nav-item with-sub <%= ['tutor/files', 'tutor/folders', 'tutor/recordings', 'tutor/homework_groups', 'tutor/homeworks', 'tutor/homeworks/submissions', 'tutor/contacts', 'tutor/groups', 'tutor/groups/members'].include?(params[:controller]) ? 'active' : '' %>">
+        <%= active_link_to tutor_files_path, class: 'nav-link' do %>
           <i data-feather="package"></i> <%= t('nav.im_tutor') %>
         <% end %>
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
               <li class="nav-label"><%= t('nav.content') %></li>
-              <%= active_link_to tutor_courses_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
-                <i data-feather="package"></i> <%= t('nav.tutor.courses') %>
-              <% end %>
               <%= active_link_to tutor_files_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
               <% if policy(Homework).show_menu_link_for_tutor? %>
-                <%= active_link_to tutor_homework_groups_path, class: "nav-sub-link", wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= active_link_to tutor_homework_groups_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item'  do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
               <% end %>
@@ -128,17 +108,14 @@
     
     <% unless current_user.school_tutor?  %>
       <li class="nav-item with-sub <%= inside_pupil_module? ? 'active' : '' %>">
-        <%= active_link_to pupil_courses_path, class: 'nav-link', wrap_class: 'nav-item' do %>
-          <i data-feather="bookmark"></i> <%= t('nav.my_learning') %>
+        <%= active_link_to pupil_homeworks_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item'  do %>
+          <i data-feather="bookmark"></i> <%= t('nav.pupil.homeworks') %>
         <% end %>
         <div class="navbar-menu-sub">
           <div class="d-lg-flex">
             <ul>
-              <%= active_link_to pupil_courses_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
-                <i data-feather="package"></i> <%= t('nav.pupil.courses') %>
-              <% end %>
               <% if policy(Homework).show_menu_link_for_pupil? %>
-                <%= active_link_to pupil_homeworks_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
+                <%= active_link_to pupil_homeworks_path, class: 'nav-link', wrap_tag: :li, wrap_class: 'nav-item'  do %>
                   <i data-feather="book-open"></i> <%= t('nav.pupil.homeworks') %>
                 <% end %>
               <% end %>  
