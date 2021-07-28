@@ -1,6 +1,6 @@
-<% if current_user %>
+<% if current_user && current_user.pupil? %>
   <% licenses = Course::License.find_by_user_id(current_user.id) %>
-  <%  if licenses %>
+  <% if licenses %>
     <div class="alert alert-danger content-fixed" role="alert">
       Ваши курсы были перемещены на площадку
       <a href="https://studytool.ru/"> studytool.ru </a>
