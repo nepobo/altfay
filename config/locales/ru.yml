@@ -434,7 +434,7 @@ ru:
     shared: Вы успешно поделились папкой
     not_shared: Произошла проблема при раздаче папки
     chat_files: Файлы чата
-    homework_files: Домашние задания
+    homework_files: Задания
   homework:
     zero: заданий
     one: "%{count} задание"
