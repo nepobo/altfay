@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "altfay_without_course"
+set :branch, "add_rake_tasks_for_class"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}
