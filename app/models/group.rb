@@ -71,7 +71,7 @@ class Group < ApplicationRecord
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |u_id|
       next if u_id == self.user_id
-      role =Group::Member.roles[:teacher] if User.find(u_id).has_role? :school_tutor
+      role = User.find(u_id).school_tutor? ? Group::Member.roles[:teacher] : Group::Member.roles[:pupil]
       members.create!(user_id: u_id,
                       role: role) unless existing_user_ids.include?(u_id)
       # add to conversation

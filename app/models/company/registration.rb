@@ -81,7 +81,6 @@ class Company::Registration
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     hash[:simple_user] = phone.blank? && email.blank?
-    #hash[:name] = name
     hash[:time_zone] = time_zone || 'UTC'
 		@user ||= User.new(hash)
 		@user.save!
