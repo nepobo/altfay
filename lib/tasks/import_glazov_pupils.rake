@@ -12,14 +12,13 @@ namespace :pupils do
     sheet.each do |hash|
       group_name = hash[0].include?('10') ? hash[0].strip : hash[0].gsub(' ','').downcase.strip 
       group = company.groups.where(name: group_name).first
-      not_found_groups << name unless group.present?
+      not_found_groups << group_name unless group.present?
       next unless group
       last_name = hash[1]
       first_name = hash[2]
       charset = ("a".."z").to_a - %w(b i l o s) + ("2".."9").to_a - %w(5 8)
       password = (0...6).map { charset.to_a[rand(charset.size)] }.join
       puts "#{group.name} #{first_name} #{last_name} #{password}"
-      next
       registration = Company::Registration.new({
           first_name: first_name,
           last_name: last_name,
@@ -28,15 +27,16 @@ namespace :pupils do
           company_id: company.id,
           accepted_terms: true,
           company_role: "pupil",
-          company_group_id: group.id,
+          group_ids: group.id,
           password: password,
           password_confirmation: password
         })
       if registration.register
         i += 1
         puts "user added :"
-        puts "#{group.name} - #{registration.first_name} #{registration.last_name}" 
-        logger.info "#{group.name} #{registration.first_name} #{registration.last_name} #{password}"
+        registration.user.username
+        puts "#{group.name} - #{registration.first_name} #{registration.last_name}"
+        logger.info "#{group.name} #{registration.first_name} #{registration.last_name} #{registration.user.username} #{password}"
       else 
         users_not_added << "#{group.name} - #{registration.first_name} #{registration.last_name}" 
         puts "user is not added:"
