@@ -71,15 +71,16 @@ class Group < ApplicationRecord
     existing_user_ids = members.pluck(:user_id)
     user_ids.each do |u_id|
       next if u_id == self.user_id
-      members.create!(user_id: u_id, 
+      role = User.find(u_id).school_tutor? ? Group::Member.roles[:teacher] : Group::Member.roles[:pupil]
+      members.create!(user_id: u_id,
                       role: role) unless existing_user_ids.include?(u_id)
       # add to conversation
       conversations.each do |conversation|
         user = User.find(u_id)
         next if conversation.participants.include?(user)
         conversation.participants << user
-      end  
-    end  
+      end
+    end
   end
   
   def delete_members(user_ids)

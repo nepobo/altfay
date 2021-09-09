@@ -81,7 +81,6 @@ class Company::Registration
     hash[:password] = password
     hash[:password_confirmation] = password_confirmation
     hash[:simple_user] = phone.blank? && email.blank?
-    hash[:name] = name
     hash[:time_zone] = time_zone || 'UTC'
 		@user ||= User.new(hash)
 		@user.save!
@@ -114,7 +113,7 @@ class Company::Registration
     groups = @company.groups.where(id: self.group_ids)
     return if groups.blank?
     groups.each do |group|
-      role = @user.tutor? ? 
+      role = @user.tutor? ?
              Group::Member.roles[:teacher] : 
              Group::Member.roles[:pupil]
       group.add_members([@user.id], role)
