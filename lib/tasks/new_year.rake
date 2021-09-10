@@ -4,7 +4,7 @@ namespace :new_year do
   task :show_groups, [:company_name] => [:environment] do |task, args|
     company = Company.find_by(name: args[:company_name])
     if company
-      company_groups = Company::CompanyGroup.where(company_id: company.id)
+      company_groups = Group.where(company_id: company.id)
       puts "List groups of  #{args[:company_name]}:"
 
       company_groups.each do |c|
@@ -20,6 +20,7 @@ namespace :new_year do
   task :groups_plus, [:company_name] => [:environment] do |task, args|
     company = Company.find_by(name: args[:company_name])
     if company
+=begin
       company_groups = Company::CompanyGroup.where(company_id: company.id)
       puts "List groups of #{args[:company_name]}:"
 
@@ -33,6 +34,7 @@ namespace :new_year do
         c.name = num_p.to_s+sym_p
         c.save
       end
+=end
 
       group = Group.where(company_id: company.id)
 
@@ -57,7 +59,7 @@ namespace :new_year do
   task :remove_group, [:company_name, :class_name] => [:environment] do |task, args|
     company = Company.find_by(name: args[:company_name])
     if company
-      company_groups = Company::CompanyGroup.where(company_id: company.id)
+      company_groups = Group.where(company_id: company.id)
       puts "List groups of  #{args[:company_name]}:"
 
       company_groups.each do |c|
@@ -92,7 +94,7 @@ namespace :new_year do
         company_members.destroy_all
         delete_company_group.destroy
       else
-        puts "Scholl group is not in table Company"
+        puts "Scholl group is not in table Company::Group"
       end
 
     else
