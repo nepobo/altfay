@@ -11,8 +11,9 @@ wb.styles do |style|
                    @company.school? ? t('.teacher') : t('.employee'),
                    @company.school? ? t('.lesson') : t('.meeting'),
                    t('.participants')], style: heading
-    @meetings.each do |meeting|
-      lesson_date = meeting.first_session_time_s
+    @sessions.each do |session|
+      lesson_date = l(session.created_at, format: :long)
+      meeting = session.meeting
       participants = if meeting.access_for_groups?
         meeting.groups.map(&:name).join(', ')
       else

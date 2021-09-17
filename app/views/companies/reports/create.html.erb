@@ -19,7 +19,7 @@
   <% end %>
 <% end %>
 
-<% if @meetings.any? %>
+<% if @sessions.any? %>
   <div class="row">
     <div class="col-md-12">
       <div class="table-responsive">
@@ -33,9 +33,10 @@
             </tr>
           </thead>
           <tbody>
-            <% @meetings.each do |meeting| %>
+            <% @sessions.each do |session| %>
               <tr>
-                <th scope="row"><%= meeting.first_session_time_s %></th>
+                <% meeting = session.meeting %> 
+                <th scope="row"><%= l(session.created_at, format: :long) %></th>
                 <th><%= meeting.owner&.full_name %></th>
                 <td><%= meeting.name %></td>
                 <td>

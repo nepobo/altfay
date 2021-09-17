@@ -14,7 +14,7 @@ class Companies::ReportsController < ApplicationController
                          params["date_to"]["(2i)"].to_i,
                          params["date_to"]["(3i)"].to_i)
 
-    @meetings = find_meetings(@date_from, @date_to)
+    @sessions = find_sessions(@date_from, @date_to)
   end
 
   def export
@@ -23,7 +23,7 @@ class Companies::ReportsController < ApplicationController
 
     @report_name = @tutor.present? ? @tutor.last_name : @company.name
 
-    @meetings = find_meetings(@date_from, @date_to)
+    @sessions = find_sessions(@date_from, @date_to)
 
     respond_to do |format|
       format.xlsx {
@@ -37,15 +37,13 @@ class Companies::ReportsController < ApplicationController
 
   private
 
-    def find_meetings(date_from, date_to)
-      Meeting.owned_by(tutor_ids)
-                   .joins(:sessions)
-                   .includes(:sessions)
-                   .where("meeting_sessions.created_at >= ? AND
-                           meeting_sessions.created_at <= ?",
-                          date_from, date_to)
-                   .order("meeting_sessions.created_at")
-                   .uniq
+    def find_sessions(date_from, date_to)
+      Meeting::Session
+        .owned_by(tutor_ids)
+        .includes(meeting: [:groups, :participants])
+        .where('meeting_sessions.created_at >= ? AND
+                meeting_sessions.created_at <= ?', date_from, date_to)
+        .ordered
     end
 
     def tutor_ids
