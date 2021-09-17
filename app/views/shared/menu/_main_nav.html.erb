@@ -26,7 +26,7 @@
                 <i data-feather="file"></i> <%= t('nav.tutor.files') %>
               <% end %>
               <% if policy(Homework).show_menu_link_for_tutor? %>
-                <%= active_link_to tutor_homework_groups_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-item' do %>
+                <%= active_link_to tutor_homework_groups_path, class: 'nav-sub-link', wrap_tag: :li, wrap_class: 'nav-sub-item' do %>
                   <i data-feather="book-open"></i> <%= t('nav.tutor.homeworks') %>
                 <% end %>
               <% end %>
