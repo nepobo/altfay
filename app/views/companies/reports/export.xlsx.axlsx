@@ -10,16 +10,18 @@ wb.styles do |style|
     sheet.add_row [t('.lesson_date'),
                    @company.school? ? t('.teacher') : t('.employee'),
                    @company.school? ? t('.lesson') : t('.meeting'),
+                   t('.sessions'),
+                   t('.last_session'),
                    t('.participants')], style: heading
-    @sessions.each do |session|
-      lesson_date = l(session.created_at, format: :long)
-      meeting = session.meeting
+    @meetings.each do |meeting|
+      lesson_date = meeting.start_time ? l(meeting.start_time, format: :long) : '-'
       participants = if meeting.access_for_groups?
         meeting.groups.map(&:name).join(', ')
       else
         meeting.participants.map(&:full_name).join(', ')
       end
-      sheet.add_row [lesson_date, meeting.owner&.full_name, meeting.name, participants]
+      last_session_time = meeting.last_session.present? ? l(meeting.last_session.created_at, format: :long) : '-'
+      sheet.add_row [lesson_date, meeting.owner&.full_name, meeting.name, meeting.sessions.size, last_session_time, participants]
     end
   end
 end

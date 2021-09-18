@@ -13,10 +13,23 @@ ru:
         lesson: Урок
         meeting: Конференция
         participants: Участники
+        sessions: Cессии
+        last_session: Последняя сессия
+        recordings: Записи
+        no_sessions: Сессии не найдены
+        attendees: Присутствовали
+        participant:
+          zero: 0
+          one: "%{count} человек"
+          few: "%{count} человека"
+          many: "%{count} человек"
+          other: "%{count} человек"
       export:
         teacher: Учитель
         employee: Сотрудник
         lesson_date: Дата
         lesson: Урок
         meeting: Конференция
-        participants: Участники  
+        participants: Участники
+        sessions: Cессии
+        last_session: Последняя сессия

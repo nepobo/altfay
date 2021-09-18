@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_07_053457) do
+ActiveRecord::Schema.define(version: 2021_09_18_075857) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -604,7 +604,6 @@ ActiveRecord::Schema.define(version: 2021_07_07_053457) do
     t.boolean "public"
     t.string "bbb_id"
     t.integer "sessions", default: 0
-    t.datetime "last_session"
     t.string "settings", default: "{ }"
     t.string "moderator_pw"
     t.string "attendee_pw"

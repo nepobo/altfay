@@ -1,6 +1,6 @@
 # Locale.
 
-ru:           
+ru:
   views:
     pagination:
       first: "&laquo; First"
@@ -34,7 +34,7 @@ ru:
     validation:
       incorrect_phone_format: Неверный формат телефона, вы можете использовать 0-9,+,-,() символы, без пробелов
     messages:
-      extension_whitelist_error: Неразрешённый формат файла  
+      extension_whitelist_error: Неразрешённый формат файла
   expired_reset_token: Ссылка для сброса пароля истекла!
   footer:
     powered_by: "Работает на %{href}."
@@ -51,7 +51,7 @@ ru:
       employees:
         index:
           title: Сотрудники
-        list:  
+        list:
           no_employees: Cотрудники не найдены
           no_employees_found: Сотрудники по имени `%{search}` не найдены
   go_back: Вернуться
@@ -72,7 +72,7 @@ ru:
       rooms: Комнаты
       meetings: Конференции
       pages: Страницы
-      personal_page: 
+      personal_page:
         title: Персональная страница
         subdomain: Основные настройки
         short_description: Краткое описание
@@ -82,7 +82,7 @@ ru:
       categories: Категории
       document_categories: Категории документов
       subscription_documents: Документы по подпискам
-      videos: 
+      videos:
         videos: Видео
         subscription_videos: Видео по подпискам
         files: Файлы
@@ -110,8 +110,8 @@ ru:
       status: Статус задания
       score: Оценка
       date: Дата
-  school_registration:  
-    select_a_school_role: Зарегистрироваться как 
+  school_registration:
+    select_a_school_role: Зарегистрироваться как
     select_class: Выберите группу
     select_subjects: Выберите предметы
   school:
@@ -132,7 +132,7 @@ ru:
     add_tutor: Добавить учителя
     add_pupil: Добавить ученика
     new_lesson: Новый урок
-    lesson_recordings: Записи уроков 
+    lesson_recordings: Записи уроков
   max_concurrent: Достигнуто максимально возможное количество одновременный сессий!
   modal:
     create_room:
@@ -160,14 +160,14 @@ ru:
       remember_me: Запомнить меня
       school_login: Страница входа для школы
     update_time_zone:
-      title: Укажите ваш часовой пояс 
+      title: Укажите ваш часовой пояс
     become_tutor:
       title: Отправить заявку на роль тренера
-      description_text_html: Как тренер вы получите набор функций для работы с вашей аудиторией, 
-                             вы сможете приглашать людей, объединять их в группы, 
+      description_text_html: Как тренер вы получите набор функций для работы с вашей аудиторией,
+                             вы сможете приглашать людей, объединять их в группы,
                              проводить конференции, загружать видео и документы.</br>
                              Расскажите нам вкратце чем вы занимаетесь и мы свяжемся с вами в ближайшее время
-      placeholder: Напишите чем вы занимаетесь                                              
+      placeholder: Напишите чем вы занимаетесь
     rename_recording:
     room_settings:
       title: Настройки комнаты
@@ -200,25 +200,6 @@ ru:
     password: Новый пароль
     confirm: Подтверждение пароля
     update: Обновить пароль
-  room:
-    create_room_error: При создании комнаты произошла ошибка
-    create_room_success: Комната успешно создана
-    invited: Вы приглашены на встречу
-    invite_participants: Пригласить участников
-    join: Присоединиться
-    last_session: "Последняя сессия была %{session}"
-    owner: Владелец
-    no_sessions: В этой комнате пока нет сессий!
-    recordings: Записи конференций
-    sessions: Сессии
-    settings: Настройки комнаты
-    start: Начать
-    unavailable: Эта комната в настоящее время недоступна т.к. электронная почта владельца не подтверждена.
-    update_settings_error: При обновлении настроек комнаты произошла ошибка
-    update_settings_success: Настройки комнаты успешно обновлены
-    wait:
-      message: Ой! Встреча еще не началась.
-      auto: "Когда встреча начнется, Вы присоединитесь автоматически."
   subject:
     subjects: Предметы
     subject: Предмет
@@ -234,7 +215,7 @@ ru:
     destroy_subject_error: При удалении предмета произошла ошибка
     destroy_confirm_text: Вы действительно хотите удалить предмет?
     search_subjects: Поиск
-    name: Название    
+    name: Название
   settings:
     account:
       fullname: Полное имя
@@ -246,7 +227,7 @@ ru:
       image_url: Ссылка на аватар
       subtitle: Обновить информацию профиля
       title: Информация профиля
-      schedule: Настройки расписания 
+      schedule: Настройки расписания
       username: Логин
     delete:
       button: "Да, я хочу удалить свой профиль."
@@ -265,7 +246,7 @@ ru:
       title: Пароль
     schedule:
       lesson_duration: Длительность занятия
-      subtitle: Изменить настройки расписания 
+      subtitle: Изменить настройки расписания
       minutes: минут
     title: Настройки
     notifications:
@@ -286,8 +267,8 @@ ru:
   terms:
     accept: Я ознакомился с %{href} на обработку персональных данных и принимаю его условия.
     accept_existing: Я принимаю соглашение на обработку персональных данных.
-    title: соглашением  
-    main_title: Соглашение на обработку персональных данных 
+    title: соглашением
+    main_title: Соглашение на обработку персональных данных
   test_install: >
     Эта сборка использует предварительно настроенный тестовый сервер, Вы должны заменить его на свой собственный. Подробности смотрите здесь %{href}.
   verify:
@@ -307,14 +288,14 @@ ru:
     sms_time_delivery_error: Пожалуйста, подождите %{delay_time} минуты перед тем, как запрашивать новое смс
     incorrect_phone_number: Неверный номер телефона
     request_new_code: Запросить новый код
-    request_new_code_title: Вы можете запросить новый код по истечении 
+    request_new_code_title: Вы можете запросить новый код по истечении
     seconds: секунд
     code_has_been_sent:  Код был успешно отправлен
     password_reset:
       title: Подтвердите смену пароля
   simple_calendar:
     previous: << Пред.
-    next: След.>> 
+    next: След.>>
   personal_page:
     attributes:
       subdomain: Субдомен
@@ -330,13 +311,13 @@ ru:
     subdomain:
       title: Основные настройки
       subtitle: Обновить основные настройки
-    short_description: 
+    short_description:
       title: Краткое описание
       subtitle: Изменить краткое описание
     description:
       title: Описание
       subtitle: Изменить описание
-    preview: Посмотреть страницу  
+    preview: Посмотреть страницу
     error_messages:
       subdomain_exclusion: не доступен, пожалуйста, укажите другой
     successfully_updated: Настройки страницы успешно изменены
@@ -345,7 +326,7 @@ ru:
       tabs:
         description: Обо мне
         files: Файлы
-        schedule: Расписание  
+        schedule: Расписание
   user:
     create_success: Пользователь был успешно создан
     create_error: Произошли проблемы при создании пользователя
@@ -372,7 +353,7 @@ ru:
       update_error: При изменении метки проиошла ошибка
       destroy_success: Метка успешно удалена
       destroy_error: При удалении метки произошла ошибка
-      destroy_confirm_text: Вы действительно хотите удалить метку?    
+      destroy_confirm_text: Вы действительно хотите удалить метку?
   file:
     zero: нет файлов
     one: "%{count} файл"
@@ -444,7 +425,7 @@ ru:
     homework: Задание
     homeworks: Задания
     select_subject: Выберите предмет
-    no_matched_homeworks: Задания не найдены 
+    no_matched_homeworks: Задания не найдены
     there_are_no_homeworks: Задания не найдены
     no_active: Нет заданий на выполнение
     no_processing: Задания на проверке не найдены
@@ -507,7 +488,7 @@ ru:
     other: "%{count} решений"
     submissions: Решения
     submission: Решение
-    total_count: Всего решений 
+    total_count: Всего решений
     no_matched_submissions: Решения не найдены
     there_are_no_submissions: Решения не найдены
     there_are_no_pupil_submissions: Вы еще не добавляли решения для этого задания
@@ -553,7 +534,7 @@ ru:
     no_upcoming_meetings: У вас нет предстоящих конференций
     link: Ссылка
     meetings: Конференции
-    meetings_brief: Конф. 
+    meetings_brief: Конф.
     upcoming: Предстоящие конференции
     previous: Прошедшие конференции
     name: Название
@@ -589,7 +570,7 @@ ru:
     time_zone_warning_text_html: Ваш часовой пояс %{zone} (%{link}).
     groups: Группы
     please_write_your_name: Укажите ваше имя пожалуйста
-    company_meetings_time_zone: Время мероприятий указано для часового пояса %{zone} 
+    company_meetings_time_zone: Время мероприятий указано для часового пояса %{zone}
     export_to_excel: Выгрузить участников в Excel
     attendees: Участники мероприятия
     add_meeting: Добавить конференцию
@@ -611,7 +592,7 @@ ru:
       start_time_message: Время начала %{start_date}, %{start_time}
       auto: "Когда конференция начнется, Вы присоединитесь автоматически."
       message_lesson: Урок еще не начался.
-      auto_lesson: Пожалуйста подождите пока учитель начнет его. 
+      auto_lesson: Пожалуйста подождите пока учитель начнет его.
     finished:
       message: Конференция завершена
   group:
@@ -621,7 +602,7 @@ ru:
     many: "%{count} групп"
     other: "%{count} групп"
     groups: Группы
-    no_matched_groups: Группы не найдены 
+    no_matched_groups: Группы не найдены
     no_user_groups: Группы не найдены
     no_user_groups_found: Группы по запросу `%{search}` не найдены
     there_are_no_groups: У вас ещё нет групп
@@ -671,10 +652,10 @@ ru:
         delete: Я уверен, удалить
         keep: Не удалять
         direct_conversation:
-          warning: Беседа будет удалена только для вас. Если вы получите новое сообщение, она снова появится у вас в списке.  
+          warning: Беседа будет удалена только для вас. Если вы получите новое сообщение, она снова появится у вас в списке.
         group_conversation:
           warning_author: Беседа будет удалена для вас и всех участников. Вы не сможете восстановить ее.
-          warning: Беседа будет удалена только для вас. Вы сможете вернуться в нее только если администратор добавит вас снова. 
+          warning: Беседа будет удалена только для вас. Вы сможете вернуться в нее только если администратор добавит вас снова.
   notification:
     notifications: Уведомления
     view_all_notifications: Смотреть все уведомления
@@ -737,7 +718,7 @@ ru:
   role:
     all_roles: Все роли
     school_pupil: Ученик
-    school_tutor: Учитель   
+    school_tutor: Учитель
   tutor:
     tutor: Тренер
     tutors: Тренеры
@@ -751,7 +732,7 @@ ru:
     there_are_no_trainers: К сожалению доступные тренера не найдены
     search_by_name_or_occupation: Поиск по имени или виду деятельности
     no_tutors:
-      title: К сожалению, тренеры не найдены 
+      title: К сожалению, тренеры не найдены
       subtitle: ""
     no_tutors_for_occupation: К сожалению, доступные тренеры в этой категории не найдены
   contact:
@@ -817,7 +798,7 @@ ru:
     create_invitation_success: Приглашение успешно отправлено
     create_invitation_error: Произошла ошибка при отправке приглашения
     sms_text: "%{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение"
-    was_successfully_approved: Приглашение от %{tutor_name} успешно принято 
+    was_successfully_approved: Приглашение от %{tutor_name} успешно принято
     unable_to_find_invitation: Приглашение не найдено или оно не активно
     refuse_confirm_text: Вы уверены что хотите отклонить приглашение?
     approve_success: Приглашение принято
@@ -835,7 +816,7 @@ ru:
       title: Вы получили приглашение от %{tutor_name}
       approve_title_html: Чтобы принять приглашение %{login_url} или %{registration_url}
       login: войдите
-      signup: пройдите регистрацию 
+      signup: пройдите регистрацию
   active_admin:
     header:
       back_to_site: Вернуться на сайт
@@ -849,9 +830,9 @@ ru:
         views: ''
   schedule:
     schedule: Расписание
-    tip: Для добавления расписания нажмите на ячейку с соответствующим временем начала занятия.  
+    tip: Для добавления расписания нажмите на ячейку с соответствующим временем начала занятия.
     create:
-      error_message: Невозможно добавить занятие. Попробуйте выбрать другое время, чтобы избежать наложения занятий. 
+      error_message: Невозможно добавить занятие. Попробуйте выбрать другое время, чтобы избежать наложения занятий.
       error: Ошибка
     destroy:
       error_message: Невозможно удалить зянятие

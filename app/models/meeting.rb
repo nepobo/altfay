@@ -81,6 +81,10 @@ class Meeting < ApplicationRecord
           Time.current - 1.month, Time.current + 1.week)
   end
 
+  def self.for_period(start_date, end_date)
+    where('start_time >= ? AND start_time <= ?', start_date, end_date)
+  end
+
   def to_param
     uid
   end
@@ -266,9 +270,8 @@ class Meeting < ApplicationRecord
     participant.save
   end
 
-  def first_session_time_s
-    session = sessions.ordered.first
-    session.present? ? I18n.l(session.created_at, format: :long) : '-'
+  def last_session
+    sessions.ordered.last
   end
 
   private

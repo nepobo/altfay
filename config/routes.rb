@@ -346,7 +346,7 @@ Rails.application.routes.draw do
         resources :subjects
         resources :meetings
         resources :reports, only: [:index, :create] do
-          post :export, on: :collection
+          get :export, on: :collection
         end
         resources :users do
           get :tutors, on: :collection

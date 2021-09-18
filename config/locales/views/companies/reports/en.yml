@@ -13,10 +13,24 @@ en:
         lesson: Lesson
         meeting: Meeting
         participants: Participants
+        sessions: Sessions
+        last_session: Last session
+        participants_count: "%{count} participants"
+        recordings: Recordings
+        no_sessions: There are no sessions
+        attendees: Attendees
+        participant:
+          zero: 0
+          one: "%{count} person"
+          few: "%{count} persons"
+          many: "%{count} persons"
+          other: "%{count} persons"
       export:
         teacher: Teacher
         employee: Employee
         lesson_date: Date
         lesson: Lesson
         meeting: Meeting
-        participants: Participants  
+        participants: Participants
+        sessions: Sessions
+        last_session: Last session

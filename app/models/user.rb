@@ -410,13 +410,6 @@ class User < ApplicationRecord
     reset_sent_at < 2.hours.ago
   end
 
-  def secondary_meetings
-    secondary = (meetings - [default_meeting])
-    no_session, session = secondary.partition { |r| r.last_session.nil? }
-    sorted = session.sort_by(&:last_session)
-    sorted + no_session
-  end
-
   def name_chunk
     charset = ("a".."z").to_a - %w(b i l o s) + ("2".."9").to_a - %w(5 8)
     chunk = name.parameterize[0...3]

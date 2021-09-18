@@ -33,7 +33,7 @@ en:
       message: Oops! Request is unprocessable.
       help: Unfortunately this isn't a valid request.
     validation:
-      incorrect_phone_format: Phone format is incorrect, you can use 0-9,+,-,() symbols only without spaces  
+      incorrect_phone_format: Phone format is incorrect, you can use 0-9,+,-,() symbols only without spaces
   expired_reset_token: Password reset link has expired!
   footer:
     powered_by: Powered by %{href}.
@@ -50,9 +50,9 @@ en:
       employees:
         index:
           title: Employees
-        list:  
+        list:
           no_employees: Employees aren't found
-          no_employees_found: Employees with name `%{search}` aren't found  
+          no_employees_found: Employees with name `%{search}` aren't found
   go_back: Go back
   back: Back
   greenlight: Greenlight
@@ -71,7 +71,7 @@ en:
       rooms: Rooms
       meetings: Meetings
       pages: Pages
-      personal_page: 
+      personal_page:
         title: Personal page
         subdomain: Settings
         short_description: Short description
@@ -81,7 +81,7 @@ en:
       categories: Categories
       document_categories: Document categories
       subscription_documents: Subscription documents
-      videos: 
+      videos:
         videos: Video
         subscription_videos: Subscription videos
         files: Files
@@ -109,7 +109,7 @@ en:
       score: Score
       date: Date
   school_registration:
-    select_a_school_role: Select your school role 
+    select_a_school_role: Select your school role
     select_class: Select a class
     select_subjects: Select subjects you are responsible for
   school:
@@ -131,7 +131,7 @@ en:
     add_tutor: Add tutor
     add_pupil: Add pupil
     new_lesson: New lesson
-    lesson_recordings: Lesson recordings     
+    lesson_recordings: Lesson recordings
   max_concurrent: The maximum number of concurrent sessions allowed has been reached!
   modal:
     create_room:
@@ -159,11 +159,11 @@ en:
       remember_me: Remember me
       school_login: Login page for school users
     update_time_zone:
-      title: Set your time zone 
+      title: Set your time zone
     become_tutor:
       title: Send application for trainer role
       description_text_html: As a trainer you recieve set of features for collaboration with your auditory,
-                             you will be able to invite people, gather then into groups, 
+                             you will be able to invite people, gather then into groups,
                              organize meetings, upload documents and videos.</br>
                              Please let us know you occupation and we will respond to you shortly.
       placeholder: ""
@@ -188,7 +188,7 @@ en:
   password_reset_success: Password has been reset.
   password_different_notice: Password Confirmation does not match.
   unable_to_change_password: Unable to change password
-  password_short_notice: Password is too short, minimum 6 symblos required 
+  password_short_notice: Password is too short, minimum 6 symblos required
   provider:
     google: Google
     microsoft_office365: Office 365
@@ -199,25 +199,6 @@ en:
     password: New Password
     confirm: New Password Confirmation
     update: Update Password
-  room:
-    create_room_error: There was an error creating the room
-    create_room_success: Room created successfully
-    invited: You have been invited to join
-    invite_participants: Invite Participants
-    join: Join
-    last_session: Last session on %{session}
-    owner: Owner
-    no_sessions: This room has no sessions, yet!
-    recordings: Recordings
-    sessions: Sessions
-    settings: Room Settings
-    start: Start
-    unavailable: This room is currently unavailable due to the owner's email not being verified.
-    update_settings_error: There was an error updating the room settings
-    update_settings_success: Room settings successfully updated
-    wait:
-      message: Oops! The meeting hasn't started yet.
-      auto: You will automatically join when the meeting starts. 
   subject:
     subjects: Subjects
     subject: Subject
@@ -232,7 +213,7 @@ en:
     destroy_subject_success: Group has been successfully deleted
     destroy_subject_error: Unable to delete a subject
     destroy_confirm_text: Are you sure you want to delete the subject?
-    name: Title   
+    name: Title
   settings:
     account:
       fullname: Fullname
@@ -324,11 +305,11 @@ en:
       show_ru_version: Russian site version
     title: Personal page settings
     show_page_for: Show page for
-    translation_warning: Fill page description for every language you publish the page for. 
+    translation_warning: Fill page description for every language you publish the page for.
     subdomain:
       title: Main settings
       subtitle: Change main settings
-    short_description: 
+    short_description:
       title: Short description
       subtitle: Change short description
     description:
@@ -370,7 +351,7 @@ en:
       update_error: Unable to update time stamp
       destroy_success: Time stamp has been successfully deleted
       destroy_error: Unable to delete time stamp
-      destroy_confirm_text: Are you sure?    
+      destroy_confirm_text: Are you sure?
   file:
     zero: no files
     one: "%{count} files"
@@ -440,7 +421,7 @@ en:
     other: "%{count} homeworks"
     homeworks: Homeworks
     homework: Homework
-    select_subject: Select subject   
+    select_subject: Select subject
     no_matched_homeworks: No matched homeworks
     there_are_no_homeworks: There are no homeworks
     no_active: There are no active homeworks
@@ -504,7 +485,7 @@ en:
     other: "%{count} homeworks"
     total_count: Total
     submissions: Submissions
-    submission: Submission  
+    submission: Submission
     no_matched_submissions: No matched submissions
     there_are_no_submissions: There are no submissions
     there_are_no_pupil_submissions: You haven't added any submissions yet
@@ -581,35 +562,35 @@ en:
     public_title: Accessible to all subscribers by default
     all_pupils: Accessible to all participants
     tutor: Trainer
-    started_message: Meeting is started 
+    started_message: Meeting is started
     recurring: Schedule
     one_time_meeting: Not recurring
     time_zone_warning_text_html: Your time zone is %{zone} (%{link}).
     groups: Group
     please_write_your_name: Write your name please
-    company_meetings_time_zone: Meetings time is set for time zone %{zone} 
+    company_meetings_time_zone: Meetings time is set for time zone %{zone}
     export_to_excel: Export to Excel
     attendees: Attendees
     add_meeting: Add meeting
     repeat_every_week: Repeat every week
     registration:
       register: Register on meeting
-      login_required_notification: To register on the meeting you need to login in or create an account 
+      login_required_notification: To register on the meeting you need to login in or create an account
       success: You has successfully registered on the meeting
       error: Unable to register on the meeting
     access_mode:
       title: Access level
       public: Accessible to all participants
       by_password: Accessible by link
-      for_pupils: For selected participants 
+      for_pupils: For selected participants
       for_groups: For selected groups
       registration: With registration form
     wait:
       start_time_message: Starts at %{start_date}, %{start_time}
       message: Oops! The meeting hasn't started yet.
       message_lesson: The lesson hasn't started yet.
-      auto: You will automatically join when the meeting starts. 
-      auto_lesson: Please wait until the teacher starts it 
+      auto: You will automatically join when the meeting starts.
+      auto_lesson: Please wait until the teacher starts it
     finished:
       message: Meeting is finished
   group:
@@ -619,7 +600,7 @@ en:
     many: "%{count} groups"
     other: "%{count} groups"
     groups: Groups
-    no_matched_groups: Groups aren't found 
+    no_matched_groups: Groups aren't found
     no_user_groups: Groups arent't found
     no_user_groups_found: Groups matching `%{search}` aren't found
     there_are_no_groups: There are no groups
@@ -650,7 +631,7 @@ en:
       create_conversation: Create conversation
       create_conversation_success: Conversation was successfully created
       create_conversation_error: Unable to create a conversation
-      update_conversation_success: Conversation was successfully updated 
+      update_conversation_success: Conversation was successfully updated
       update_conversation_error: Unable to update conversation
       not_found: You don't have any conversations yet
       participants_list: Participants list
@@ -661,7 +642,7 @@ en:
       write_message: Write message
       select_contact: Select contact
       unable_to_create_message: Unable to create message
-      default_support_convo_message: Hello! How we can help you? Describe your problem in details please 
+      default_support_convo_message: Hello! How we can help you? Describe your problem in details please
       add_to_favorites: Add to favorites
       remove_from_favorites: Remove from favorites
       delete_modal:
@@ -669,14 +650,14 @@ en:
         delete: I'm sure, delete it.
         keep: Actually, I'll keep it.
         direct_conversation:
-          warning: The conversation will be deleted only for you. it will appear in your list again if you receive  new message.  
+          warning: The conversation will be deleted only for you. it will appear in your list again if you receive  new message.
         group_conversation:
           warning_author: The conversation will be deleted for all participants. You will not be able to restore it.
-          warning: The conversation will be deleted only for you.     
+          warning: The conversation will be deleted only for you.
   notification:
     notifications: Notifications
     view_all_notifications: View all notifications
-    no_notification: There are no notifications    
+    no_notification: There are no notifications
   group_member:
     zero: no members
     one: 1 member
@@ -687,7 +668,7 @@ en:
     name: Name
     create_success: Members have been successfully added
     destroy_success: Member was successfully deleted
-    destroy_error: Unable to delete 
+    destroy_error: Unable to delete
     add_members: Add members
     delete_members: Delete members
     find_member_by_phone_or_name: Search by name or phone number
@@ -740,7 +721,7 @@ en:
   role:
     all_roles: All roles
     school_pupil: Pupil
-    school_tutor: Teacher  
+    school_tutor: Teacher
   tutor:
     tutor: Trainer
     tutors: Trainers
@@ -754,17 +735,17 @@ en:
     there_are_no_trainers: There are no available trainers
     search_by_name_or_occupation: Search by name or occupation
     no_tutors:
-      title: Oops..There are no available trainers for now. 
+      title: Oops..There are no available trainers for now.
       subtitle: Please, come back soon.
     no_tutors_for_occupation: Oops..There are no available trainers in this occupation
   contact:
     contacts: Contacts
     firstname: Firstname
     middlename: Middlename
-    lastname: Lastname 
+    lastname: Lastname
     mobile_phone: Mobile phone
     email: Email
-    contact_information: Contact Information 
+    contact_information: Contact Information
     search_contacts: Search contacts
     destroy_confirm_text: Are you sure you want to delete %{name}?
     delete_contact_modal:
@@ -794,7 +775,7 @@ en:
     unsubscribe_success: You have successfully unsubscribed
     unsubscribe_error: Unable to unsubscribe
     unsubscribe_confirm_text: Are you sure you want to unsubscribe?
-    select_group: Select the group 
+    select_group: Select the group
   potential_tutor:
     become_tutor: Become a trainer
     create_success_message: You application has been successfully sent, we'll respond shortly
@@ -849,7 +830,7 @@ en:
       language:
         ru: Russian
         en: English
-        views: ''      
+        views: ''
   schedule:
     schedule: Schedule
     tip: Specify hours accessible for records
@@ -859,4 +840,4 @@ en:
     destroy:
       error_message: Unable to remove the lesson
     update_lesson_duration:
-      error_message: Unable to update lesson duration     
+      error_message: Unable to update lesson duration
