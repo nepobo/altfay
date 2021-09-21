@@ -23,7 +23,7 @@ namespace :perm do
   desc "Import school pupils from file with user id"
   task import_from_file: :environment do
     file_name = "#{Rails.root.to_s}/lib/tasks/perm_user_ids.txt"
-    company = 6
+    company = 2
     group_name = '11а'
     group = Group.find_by(company_id: company , name: group_name)
     if group
