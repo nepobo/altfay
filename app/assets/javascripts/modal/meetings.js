@@ -39,3 +39,8 @@ copy.on('click', function(){
     }, 2000)
   }
 });
+
+$("#meeting_recurring").on('input change focus', function () {
+  if ($("#meeting_recurring").val() != "null") $('#end_date_block').attr('style', "display: inline")
+  else  $('#end_date_block').attr('style', "display: none");
+});

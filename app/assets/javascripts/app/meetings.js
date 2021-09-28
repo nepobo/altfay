@@ -14,13 +14,4 @@ $(document).on('turbo:load', function() {
     };
   };
 
-
 });
-
-function showEndTime() {
-
-  b = $("#meeting_recurring").val();
-  alert(b)
-  if (b != "null") $('#end_date_block').attr('style', "display: inline")
-  else  $('#end_date_block').attr('style', "display: none");
-}
