@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_18_075857) do
+ActiveRecord::Schema.define(version: 2021_09_22_103103) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -616,6 +616,7 @@ ActiveRecord::Schema.define(version: 2021_09_18_075857) do
     t.integer "chat_conversation_id"
     t.integer "company_id"
     t.integer "company_group_id"
+    t.datetime "end_date"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"

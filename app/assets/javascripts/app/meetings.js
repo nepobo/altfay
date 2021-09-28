@@ -12,5 +12,15 @@ $(document).on('turbo:load', function() {
     if ($('#createHomeworkModal').length > 0) {
       $('#createHomeworkModal').modal();
     };
-  };    
+  };
+
+
 });
+
+function showEndTime() {
+
+  b = $("#meeting_recurring").val();
+  alert(b)
+  if (b != "null") $('#end_date_block').attr('style', "display: inline")
+  else  $('#end_date_block').attr('style', "display: none");
+}
