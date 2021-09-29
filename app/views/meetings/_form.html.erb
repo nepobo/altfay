@@ -80,11 +80,7 @@
           <%= f.label :recurring, class: "form-label" %>
           <%= f.select_recurring :recurring, nil, { allow_blank: true }, {  class: "form-control #{form_is_invalid?(@meeting, :recurring)}" } %>
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:recurring).first %></div>
-          <% k="none" %>
-          <% if @meeting.recurring != {} %>
-            <% k="inline" %>
-          <% end %>
-          <div id="end_date_block" style="display: <%= k %>" >
+          <div id="end_date_block" style="display: <%= @meeting.recurring != {} ? 'inline' : 'none' %>" >
             <%= f.label :end_date, class: "form-label d-block" %>
             <%= f.date_select :end_date, { default: Date.current + 1.day }, { class: "form-control date-time-input"} %>
             <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:end_date).first %></div>
