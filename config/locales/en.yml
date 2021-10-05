@@ -573,6 +573,7 @@ en:
     attendees: Attendees
     add_meeting: Add meeting
     repeat_every_week: Repeat every week
+    invalid_date: Cant be greater then start_date
     registration:
       register: Register on meeting
       login_required_notification: To register on the meeting you need to login in or create an account

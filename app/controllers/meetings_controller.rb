@@ -1,5 +1,3 @@
-
-
 class MeetingsController < ApplicationController
   include RecordingsHelper
   include ApplicationHelper

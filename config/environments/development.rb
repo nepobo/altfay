@@ -1,5 +1,8 @@
 Rails.application.configure do
-  # Settings specified here will take precedence over those in config/application.rb.
+   logger = ActiveSupport::Logger.new(STDOUT)
+   logger.formatter = config.log_formatter
+   config.logger = ActiveSupport::TaggedLogging.new(logger)
+# Settings specified here will take precedence over those in config/application.rb.
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

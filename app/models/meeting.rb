@@ -59,6 +59,7 @@ class Meeting < ApplicationRecord
   validates :bbb_id, uniqueness: true
   validates :participant_ids, presence: true, if: :need_participants_validation
   validates :group_ids, presence: true, if: :need_groups_validation
+  validate :end_date_greater_then_start_date
 
   scope :upcoming, -> { where('start_time >= ? OR recurring IS NOT NULL',
                                Date.current.beginning_of_month) }
@@ -117,8 +118,8 @@ class Meeting < ApplicationRecord
 
   def calendar_events(start_date_param, end_date_param)
     return [self] if recurring.empty?
-    end_date_param = self.end_date + 1.day if self.end_date < end_date_param
-    start_date_param = self.start_time - 1.day  if self.start_time > start_date_param
+      end_date_param = self.end_date if self.end_date < end_date_param
+      start_date_param = self.start_time - 1.day  if self.start_time > start_date_param
     schedule(start_date_param).occurrences(end_date_param).map do |date|
       hour = start_time.hour
       minutes = start_time.min
@@ -290,6 +291,12 @@ class Meeting < ApplicationRecord
     def need_groups_validation
       return true if access_for_groups?
       false
+    end
+
+    def end_date_greater_then_start_date
+      if start_time > end_date && !recurring.empty?
+        errors.add(:end_date, I18n.t('meeting.invalid_date'))
+      end
     end
 
     def dont_send_notifications
