@@ -63,7 +63,7 @@ class Tutor::GroupsController < ApplicationController
   
   def destroy
     authorize @group
-    if @group.destroy
+    if @group.discard
       flash[:success] = I18n.t("group.destroy_group_success")
     else
       flash[:success] = I18n.t("document.destroy_group_error")

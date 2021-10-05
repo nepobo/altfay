@@ -47,7 +47,7 @@ class Companies::GroupsController < ApplicationController
   end  
   
   def destroy
-    if @group.destroy
+    if @group.discard
       flash[:success] = I18n.t("group.destroy_group_success")
     else
       flash[:success] = I18n.t("document.destroy_group_error")
@@ -60,7 +60,7 @@ class Companies::GroupsController < ApplicationController
   def find_groups
     @company = Company.find_by_id params[:company_id]
     authorize @company, :manage? 
-    @groups = @company.groups.ordered 
+    @groups = @company.groups.ordered
   end  
   
   def find_group

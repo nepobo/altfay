@@ -23,7 +23,7 @@
       </div>
     </div>
   </div>
-  
-<% else %>  
+
+<% else %>
   <%= render 'shared/components/no_records_message', message: t('.no_groups_with_name', name: search) if search.present? %>
 <% end %>
