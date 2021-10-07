@@ -82,7 +82,7 @@
           <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:recurring).first %></div>
           <div id="end_date_block" style="display: <%= @meeting.recurring != {} ? 'inline' : 'none' %>" >
             <%= f.label :end_date, class: "form-label d-block" %>
-            <%= f.date_select :end_date, { default: Date.current + 1.day }, { class: "form-control date-time-input"} %>
+            <%= f.datetime_select :end_date, { default: Time.current + 1.day }, { class: "form-control date-time-input"} %>
             <div class="invalid-feedback d-block"><%= @meeting.errors.full_messages_for(:end_date).first %></div>
           </div>
         </div>

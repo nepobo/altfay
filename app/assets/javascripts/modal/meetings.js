@@ -45,11 +45,3 @@ $("#meeting_recurring").on('input change focus', function () {
   else  $('#end_date_block').hide();
 });
 
-$("#new_meeting").on('submit', function () {
-  // start_time = new Date($('#meeting_start_time_1i').val(),$('#meeting_start_time_2i').val()-1, $('#meeting_start_time_3i').val());
-  // end_time = new Date($('#meeting_end_date_1i').val(),$('#meeting_end_date_2i').val()-1,$('#meeting_end_date_3i').val());
-  // if ( $('#end_date_block').is(':visible') && (start_time > end_time)) {
-  //   alert("Дата начала не может быть позже даты окончания");}
-  /*if ($("#meeting_recurring").val() != "null") $('#end_date_block').show()
-  else  $('#end_date_block').hide();*/
-});
