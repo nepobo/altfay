@@ -21,10 +21,11 @@ namespace :meetings do
   task add_end_date: :environment do
     meetings = Meeting.where.not(recurring: {})
     meetings.each do |meeting|
-      puts "#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
       if not meeting.end_date?
+        puts "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
         meeting.end_date = meeting.start_time + 6.month
-        meeting.save
+        meeting.save!
+        puts "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
       end
     end
 

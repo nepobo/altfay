@@ -117,7 +117,7 @@ class Meeting < ApplicationRecord
   end
 
   def calendar_events(start_date_param, end_date_param)
-    return [self] if recurring.empty?
+    return [self] if recurring.empty? || self.end_date == nil
     end_date_param = self.end_date if end_date_param > self.end_date
     start_date_param = self.start_time if start_date_param < self.start_time
     schedule(start_date_param).occurrences(end_date_param).map do |date|
