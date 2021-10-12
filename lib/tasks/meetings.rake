@@ -16,4 +16,17 @@ namespace :meetings do
       end       
     end
   end
+
+  desc 'add end_date value for recurring meetings '
+  task add_end_date: :environment do
+    meetings = Meeting.where.not(recurring: {})
+    meetings.each do |meeting|
+      puts "#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+      if not meeting.end_date?
+        meeting.end_date = meeting.start_time + 6.month
+        meeting.save
+      end
+    end
+
+  end
 end    
