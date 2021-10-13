@@ -60,11 +60,11 @@ class Companies::GroupsController < ApplicationController
   def find_groups
     @company = Company.find_by_id params[:company_id]
     authorize @company, :manage? 
-    @groups = @company.groups.ordered
+    @groups = @company.groups.kept.ordered
   end  
   
   def find_group
-    @group = @company.groups.find params[:id]
+    @group = @company.groups.kept.find params[:id]
   end
 
   def group_params

@@ -19,13 +19,17 @@ namespace :meetings do
 
   desc 'add end_date value for recurring meetings '
   task add_end_date: :environment do
+    logger = Logger.new("log/add_end_date.log")
     meetings = Meeting.where.not(recurring: {})
     meetings.each do |meeting|
       if not meeting.end_date?
-        puts "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+        logger.info "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
         meeting.end_date = meeting.start_time + 6.month
-        meeting.save!
-        puts "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+        if meeting.save!
+          logger.info "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+        else
+          logger.info  "Record with Id:#{meeting.id} not changed."
+        end
       end
     end
 

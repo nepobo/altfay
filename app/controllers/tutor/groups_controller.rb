@@ -11,13 +11,13 @@ class Tutor::GroupsController < ApplicationController
   end
   
   def my_groups
-    @groups = @current_user.groups
+    @groups = @current_user.groups.kept
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end
   
   def company_groups
-    @groups = @current_user.assigned_groups
+    @groups = @current_user.assigned_groups.kept
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end    
@@ -74,19 +74,19 @@ class Tutor::GroupsController < ApplicationController
   private
     
   def find_groups
-    @all_groups = current_user.all_groups.ordered
+    @all_groups = current_user.all_groups.kept.ordered
     @search = params[:search]
   end  
   
   def find_group
-    @group = current_user.all_groups.find params[:id]
+    @group = current_user.all_groups.kept.find params[:id]
   end
   
   def paginate_groups(groups)
     if @search.present?
-      groups.with_name(@search).ordered
+      groups.kept.with_name(@search).ordered
     else
-      groups.ordered.page(params[:page] || 1).per(24)
+      groups.kept.ordered.page(params[:page] || 1).per(24)
     end
   end    
 
