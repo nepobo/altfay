@@ -546,7 +546,7 @@ ru:
     notify_users: Отправить уведомления участникам
     no_meetings_found: Конференции не найдены
     new_meeting_title:  Новая конференция
-    destroy_confirm_text: Вы действитльно хотите удалить конференцию?
+    destroy_confirm_text: Вы действительно хотите удалить конференцию?
     create_meeting_success: Конференция успешно создана
     create_meeting_error: Проблемы при создании конференции
     update_meeting_success: Конференция успешно изменена

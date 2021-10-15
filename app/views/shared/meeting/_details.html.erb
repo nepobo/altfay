@@ -40,7 +40,7 @@
       <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= meeting.access_for_groups? ? t("meeting.groups") : t("meeting.participants") %></label>
       <p class="event-desc tx-gray-900 mg-b-20">
         <% if meeting.access_for_groups? %>
-          <%= meeting.groups.map(&:name).join(', ') %>
+          <%= meeting.groups.kept.map(&:name).join(', ') %>
         <% else %>
           <%= meeting.participants.map { |p| p.full_name }.join(', ') %>
         <% end %> 
