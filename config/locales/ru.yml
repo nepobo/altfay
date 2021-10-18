@@ -539,6 +539,7 @@ ru:
     previous: Прошедшие конференции
     name: Название
     start_time: Время начала
+    end_date: Дата окончания
     description: Описание
     wellcome_text: Добро пожаловать на конференцию %{meeting_name}
     send_email: Отправлять уведомления о любых изменениях участникам

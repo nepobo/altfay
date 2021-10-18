@@ -108,7 +108,6 @@ class MeetingsController < ApplicationController
     else
       @meeting.start_time.to_date
     end
-    
     @recordings = @meeting.recordings.available_for(current_user)
     respond_modal_with @meeting
   end  
