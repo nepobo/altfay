@@ -263,8 +263,17 @@ class MeetingsController < ApplicationController
       return unless current_user
       meetings = current_user.accessible_meetings
       start = params.fetch(:start_date, Time.zone.now).to_date
-      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month - 6, start.end_of_month+6) }
-    end  
+      @events = []
+      meetings.each do |meeting|
+        meeting_groups = MeetingGroup.where(meeting_id: meeting.id)
+        k = 0
+        meeting_groups.each do |meeting_group|
+          k+=1 if Group.find_by(id: meeting_group.user_group_id).undiscarded?
+        end
+        @events += meeting.calendar_events(start.beginning_of_month - 6, start.end_of_month+6) if k != 0
+      end
+      # @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month - 6, start.end_of_month+6) }
+    end
 
     def find_meeting
       @meeting = Meeting.find_by_uid params[:meeting_uid]

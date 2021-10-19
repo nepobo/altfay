@@ -13,37 +13,35 @@
       </p>
     </div>
     <div class="col-sm-6">
-      <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.end_date") %></label>
-      <p>
-        <% if meeting.end_date.present? %>
-          <%= l(meeting.end_date, format: "%-d %B %Y") %>
-        <% end %>
-      </p>
-    </div>
-
-  </div>
-
-  <div class="row row-sm">
-    <div class="col-sm-12">
       <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= current_user&.school_member? ? t('school.teacher') : t('meeting.tutor') %></label>
       <p>
         <%= meeting.owner.full_name %>
       </p>
     </div>
+
   </div>
+
 
   <% if current_user && meeting.can_managed_by?(current_user) %>
     <div class="row row-sm">
-      <div class="col-sm-6">
+      <div class="col-sm-5">
         <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.access_mode.title") %></label>
         <p>
           <%= t("meeting.access_mode.#{meeting.access_mode}") %>
         </p>
       </div>
-      <div class="col-sm-6">
+      <div class="col-sm-3">
         <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.recurring") %></label>
         <p>
           <%= meeting.schedule_rule_title %>
+        </p>
+      </div>
+      <div class="col-sm-4">
+        <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.end_date") %></label>
+        <p>
+          <% if meeting.end_date.present? %>
+            <%= l(meeting.end_date, format: "%-d %B %Y") %>
+          <% end %>
         </p>
       </div>
     </div>
