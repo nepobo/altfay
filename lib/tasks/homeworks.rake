@@ -10,8 +10,8 @@ namespace :homeworks do
       puts group.name
       group.homeworks.each do |homework|
         if homework.updated_at < Old.to_date
-          puts " ->#{homework.title} wad delete from HomeworkGroup table" if HomeworkGroup.where(homework_id: homework.id).delete_all
-          puts " ->#{homework.title} wad delete from Homework table" if homework.delete
+          puts " ->#{homework.title} was delete from HomeworkGroup table" if HomeworkGroup.where(homework_id: homework.id).delete_all
+          puts " ->#{homework.title} was delete from Homework table" if homework.delete
         end
       end
     end
