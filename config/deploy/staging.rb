@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "restore_perm_class"
+set :branch, "rake_for_homeworks"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}

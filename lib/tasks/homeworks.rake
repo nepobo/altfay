@@ -1,7 +1,7 @@
 namespace :homeworks do
 
-  School = 6
-  Old = "31/07/2022"
+  School = 2
+  Old = "31/07/2021"
 
   desc 'deleete all old homeworks for schoole'
   task delete: :environment do
@@ -24,7 +24,7 @@ namespace :homeworks do
     groups.each do |group|
       puts group.name
       group.homeworks.each do |homework|
-        puts " ->#{homework.title}" if homework.updated_at < Old.to_date
+        puts " ->#{homework.updated_at.strftime("%d-%m-%Y:")} #{homework.title}" if homework.updated_at < Old.to_date
       end
     end
   end
