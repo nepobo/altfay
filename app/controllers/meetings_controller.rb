@@ -265,9 +265,8 @@ class MeetingsController < ApplicationController
       start = params.fetch(:start_date, Time.zone.now).to_date
       @events = []
       meetings.each do |meeting|
-        meeting_groups = MeetingGroup.where(meeting_id: meeting.id)
         k = 0
-        meeting_groups.each do |meeting_group|
+        meeting.meeting_groups.each do |meeting_group|
           k+=1 if Group.find_by(id: meeting_group.user_group_id).undiscarded?
         end
         @events += meeting.calendar_events(start.beginning_of_month - 6, start.end_of_month+6) if k != 0
