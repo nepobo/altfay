@@ -20,18 +20,31 @@ namespace :meetings do
   desc 'add end_date value for recurring meetings '
   task add_end_date: :environment do
     logger = Logger.new("log/add_end_date.log")
-    meetings = Meeting.where.not(recurring: {})
+    error_logger = Logger.new("log/add_end_date_err.log")
+    meetings = Meeting.where.not(recurring: nil).where(end_date: nil)
+    logger.info "Was found #{meetings.count} record without end_date"
+    c = 0
     meetings.each do |meeting|
-      if not meeting.end_date?
-        logger.info "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
-        meeting.end_date = meeting.start_time + 6.month
-        if meeting.save!
-          logger.info "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
-        else
-          logger.info  "Record with Id:#{meeting.id} not changed."
-        end
+      logger.info "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+      meeting.end_date = meeting.start_time + 6.month
+      begin
+        meeting.save!
+        logger.info "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+      rescue ActiveRecord::RecordInvalid => error
+        error_logger.info  "Record with Id:#{meeting.id} not changed. #{error}"
+        c += 1
       end
     end
-
+    logger.info "Was changed #{meetings.count - c} record without end_date"
   end
-end    
+
+  desc 'show without end_date value for recurring meetings '
+  task show_without_end_date: :environment do
+    logger = Logger.new("log/add_end_date.log")
+    meetings = Meeting.where.not(recurring: nil).where(end_date: nil)
+    logger.info "Was found #{meetings.count} record without end_date"
+    meetings.each do |meeting|
+      logger.info "Record without end_date:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+    end
+  end
+end

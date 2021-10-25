@@ -617,7 +617,7 @@ ru:
     update_group_error: При изменении группы произошла ошибка
     destroy_group_success: Группа успешно удалена
     destroy_group_error: При удалении группы произошла ошибка
-    destroy_confirm_text: Вы действительно хотите удалить группу?
+    destroy_confirm_text: Вы действительно хотите удалить группу? Это приведет к удалению всех уроков связанных с ней.
     search_groups: Поиск
     details: Детали
     name: Название

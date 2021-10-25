@@ -614,7 +614,7 @@ en:
     update_group_error: Unable to update a group
     destroy_group_success: Group has been successfully deleted
     destroy_group_error: Unable to delete a group
-    destroy_confirm_text: Are you sure you want to delete this group?
+    destroy_confirm_text: Are you sure you want to delete this group? After that all lessons for this group was deleted!
     search_groups: Search groups
     details: Details
     name: Name
