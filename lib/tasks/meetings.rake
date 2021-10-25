@@ -28,14 +28,14 @@ namespace :meetings do
       logger.info "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
       meeting.end_date = meeting.start_time + 6.month
       begin
-        meeting.save!
+        meeting.save
         logger.info "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
       rescue ActiveRecord::RecordInvalid => error
         error_logger.info  "Record with Id:#{meeting.id} not changed. #{error}"
         c += 1
       end
     end
-    logger.info "Was changed #{meetings.count - c} record without end_date"
+    logger.info "Was changed #{meetings.count -c} record without end_date"
   end
 
   desc 'show without end_date value for recurring meetings '
