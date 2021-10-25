@@ -23,19 +23,19 @@ namespace :meetings do
     error_logger = Logger.new("log/add_end_date_err.log")
     meetings = Meeting.where.not(recurring: nil).where(end_date: nil)
     logger.info "Was found #{meetings.count} record without end_date"
-    c = 0
+    count = 0
     meetings.each do |meeting|
       logger.info "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
       meeting.end_date = meeting.start_time + 6.month
       begin
-        meeting.save
+        meeting.save!
         logger.info "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+        count += 1
       rescue ActiveRecord::RecordInvalid => error
         error_logger.info  "Record with Id:#{meeting.id} not changed. #{error}"
-        c += 1
       end
     end
-    logger.info "Was changed #{meetings.count -c} record without end_date"
+    logger.info "Was changed #{count} record without end_date"
   end
 
   desc 'show without end_date value for recurring meetings '
