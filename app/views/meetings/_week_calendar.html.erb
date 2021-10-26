@@ -2,11 +2,13 @@
   <div><%= l(day, format: :short) %></div>
   <% events = events.sort_by{ |e| e.start_time } %>
   <% events.each do |event| %>
-    <%= link_to main_app.details_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable #{ event.user_id == current_user&.id ? 'green' : ''}" do %>
-      <div class="fc-content">
-        <span class="fc-time"><%= event_time(event) %></span>
-        <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
-      </div>
+    <%if (event.owner.company_id == current_user.company.id && current_user.school_pupil?) || (current_user.school_tutor?) %>
+      <%= link_to main_app.details_meeting_path(event, date: event.start_time.to_date), data: {modal: true}, class: "fc-day-grid-event fc-h-event fc-event fc-start fc-end fc-draggable #{ event.user_id == current_user&.id ? 'green' : ''}" do %>
+        <div class="fc-content">
+          <span class="fc-time"><%= event_time(event) %></span>
+          <span class="fc-title"><%= truncate(event.name, length: 100) %></span>
+        </div>
+      <% end %>
     <% end %>
   <% end %>
 <% end %>
