@@ -39,13 +39,17 @@
       <div class="col-sm-4">
         <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.end_date") %></label>
         <p>
-          <% if meeting.end_date.present? %>
-            <%= l(meeting.end_date, format: "%-d %B %Y") %>
+          <% if meeting.end_date.present?  %>
+            <% if meeting.recurring == {} %>
+              <%= l(meeting.start_time, format: "%-d %B %Y") %>
+            <% else %>
+              <%= l(meeting.end_date, format: "%-d %B %Y") %>
+            <% end %>
           <% end %>
         </p>
       </div>
     </div>
-    
+
     <% unless meeting.access_public? %>
       <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= meeting.access_for_groups? ? t("meeting.groups") : t("meeting.participants") %></label>
       <p class="event-desc tx-gray-900 mg-b-20">
@@ -53,10 +57,10 @@
           <%= meeting.groups.kept.map(&:name).join(', ') %>
         <% else %>
           <%= meeting.participants.map { |p| p.full_name }.join(', ') %>
-        <% end %> 
+        <% end %>
       </p>
     <% end %>
-  <% end %>  
+  <% end %>
 
   <% unless meeting.description.blank? %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.description") %></label>
@@ -64,13 +68,13 @@
       <%= truncate(strip_tags(meeting.description), length: 200) %>
     </p>
   <% end %>
-  
+
   <% if current_user&.school_pupil? %>
-    <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03 mg-b-20"><%= t("school.attended_lesson") %></label>: 
+    <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03 mg-b-20"><%= t("school.attended_lesson") %></label>:
     <%= meeting.has_attendee?(current_user) ? t('_yes') : t('_no') %>
-    <br/> 
+    <br/>
   <% end %>
-  
+
   <% if current_user && recordings.any? %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.records") %></label>
     <p class="event-desc tx-gray-900 mg-b-20">
@@ -79,9 +83,9 @@
           <i class="far fa-file-video"></i> <%= recording.name %>
         <% end %>
       <% end %>
-    </p>  
+    </p>
   <% end %>
-    
+
   <% if current_user && meeting.can_managed_by?(current_user) %>
     <label class="tx-uppercase tx-sans tx-11 tx-medium tx-spacing-1 tx-color-03"><%= t("meeting.link") %></label>
     <form class="form-inline invite-form row">
@@ -103,6 +107,6 @@
       </div>
     </form>
   <% end %>
-        
-  <%= render "shared/meeting/actions", meeting: meeting, date: date, company: company %>  
+
+  <%= render "shared/meeting/actions", meeting: meeting, date: date, company: company %>
 </div>
