@@ -1,0 +1,119 @@
+[33mbbf02598[m[33m ([m[1;36mHEAD -> [m[1;32madd_finish_data_for_meeting[m[33m, [m[1;31morigin/integration_test[m[33m, [m[1;31morigin/add_finish_data_for_meeting[m[33m, [m[1;32mintegration_test[m[33m)[m HEAD@{0}: merge integration_test: Fast-forward
+[33m7b9ce064[m HEAD@{1}: checkout: moving from integration_test to add_finish_data_for_meeting
+[33mbbf02598[m[33m ([m[1;36mHEAD -> [m[1;32madd_finish_data_for_meeting[m[33m, [m[1;31morigin/integration_test[m[33m, [m[1;31morigin/add_finish_data_for_meeting[m[33m, [m[1;32mintegration_test[m[33m)[m HEAD@{2}: checkout: moving from add_finish_data_for_meeting to integration_test
+[33m7b9ce064[m HEAD@{3}: checkout: moving from integration_test to add_finish_data_for_meeting
+[33mbbf02598[m[33m ([m[1;36mHEAD -> [m[1;32madd_finish_data_for_meeting[m[33m, [m[1;31morigin/integration_test[m[33m, [m[1;31morigin/add_finish_data_for_meeting[m[33m, [m[1;32mintegration_test[m[33m)[m HEAD@{4}: commit: modificated system test for Altfay
+[33me45eda4e[m HEAD@{5}: commit: added system test for Alftay Glazov8
+[33m7b9ce064[m HEAD@{6}: checkout: moving from add_finish_data_for_meeting to integration_test
+[33m7b9ce064[m HEAD@{7}: commit: deleted *.orig files
+[33m0a73da7d[m HEAD@{8}: commit (merge): Merge branch 'master' of bitbucket.org:macrocoders/altfay into add_finish_data_for_meeting
+[33mab3c8cac[m HEAD@{9}: commit: resolved conflict for merge
+[33m0f4188b3[m HEAD@{10}: reset: moving to HEAD
+[33m0f4188b3[m HEAD@{11}: commit: corrected syntax
+[33m595df90e[m HEAD@{12}: commit: corrected syntax
+[33m9010f5b6[m HEAD@{13}: commit: added rake for control meeting table
+[33mcf99114a[m HEAD@{14}: checkout: moving from rake_for_homeworks to add_finish_data_for_meeting
+[33mb962dfa3[m[33m ([m[1;31morigin/rake_for_homeworks[m[33m, [m[1;32mrake_for_homeworks[m[33m)[m HEAD@{15}: reset: moving to HEAD
+[33mb962dfa3[m[33m ([m[1;31morigin/rake_for_homeworks[m[33m, [m[1;32mrake_for_homeworks[m[33m)[m HEAD@{16}: checkout: moving from add_finish_data_for_meeting to rake_for_homeworks
+[33mcf99114a[m HEAD@{17}: reset: moving to HEAD
+[33mcf99114a[m HEAD@{18}: checkout: moving from rake_for_homeworks to add_finish_data_for_meeting
+[33mb962dfa3[m[33m ([m[1;31morigin/rake_for_homeworks[m[33m, [m[1;32mrake_for_homeworks[m[33m)[m HEAD@{19}: commit: corrected condition for filter for pupil's meeting
+[33mf3cd679a[m HEAD@{20}: commit: added check for meeting where owner not include to the current company
+[33m4e191028[m HEAD@{21}: commit: corrected constant's name and checkin date of create homework
+[33m26885588[m HEAD@{22}: checkout: moving from add_finish_data_for_meeting to rake_for_homeworks
+[33mcf99114a[m HEAD@{23}: commit: optimised searching discarded groups
+[33m96126def[m HEAD@{24}: checkout: moving from rake_for_homeworks to add_finish_data_for_meeting
+[33m26885588[m HEAD@{25}: commit: corrected syntaxis errors
+[33m71d3f740[m HEAD@{26}: commit: added date of update for show homeworks
+[33m4f951ee6[m HEAD@{27}: commit: added rake for delete old homeworks
+[33m98faff1b[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{28}: checkout: moving from master to rake_for_homeworks
+[33m98faff1b[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{29}: checkout: moving from add_finish_data_for_meeting to master
+[33m96126def[m HEAD@{30}: commit: added checking show meeting with discarded group:
+[33mc8baeed6[m HEAD@{31}: commit: corrected end_date option and tasks for pupil when group was delete
+[33mf660a741[m HEAD@{32}: commit: corrected view for show meeting details
+[33m64bb576b[m HEAD@{33}: commit: final changed feature to hide mark for delete groups
+[33m953863d2[m HEAD@{34}: reset: moving to HEAD
+[33m953863d2[m HEAD@{35}: commit: deleted default scope for groups model
+[33mfd03499f[m HEAD@{36}: commit: corrected rake task for set end_date of meeting
+[33m0c5f561d[m HEAD@{37}: commit: added rake for recurring meeting without end_date
+[33m485e22b7[m HEAD@{38}: commit: corrected default value date of end meeting
+[33mfd1cebd9[m HEAD@{39}: commit: corrected problem with date end and start meeting
+[33mffa76f49[m HEAD@{40}: commit: corrected translate of end_date
+[33m09bdf5db[m HEAD@{41}: commit: merged with branch add_discard_to_group_model
+[33mafa07551[m HEAD@{42}: checkout: moving from add_discard_to_group_model to add_finish_data_for_meeting
+[33m2a69af27[m[33m ([m[1;31morigin/add_discard_to_group_model[m[33m, [m[1;32madd_discard_to_group_model[m[33m)[m HEAD@{43}: checkout: moving from add_finish_data_for_meeting to add_discard_to_group_model
+[33mafa07551[m HEAD@{44}: commit: corrected option end_date for meeting
+[33m606a08a0[m HEAD@{45}: commit: corrected js code for meeting modal form
+[33m5447546e[m HEAD@{46}: checkout: moving from add_discard_to_group_model to add_finish_data_for_meeting
+[33m2a69af27[m[33m ([m[1;31morigin/add_discard_to_group_model[m[33m, [m[1;32madd_discard_to_group_model[m[33m)[m HEAD@{47}: commit: returned to default scope
+[33mf10aa824[m HEAD@{48}: checkout: moving from add_finish_data_for_meeting to add_discard_to_group_model
+[33m5447546e[m HEAD@{49}: commit: modified js for modal form for meetings
+[33meac8c52c[m HEAD@{50}: checkout: moving from add_discard_to_group_model to add_finish_data_for_meeting
+[33mf10aa824[m HEAD@{51}: commit: corrected scope for discarded records
+[33me1baca86[m HEAD@{52}: commit: added discard option for tutor's group
+[33m7205c597[m HEAD@{53}: commit: added discard option for group's model
+[33m98faff1b[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{54}: checkout: moving from master to add_discard_to_group_model
+[33m98faff1b[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{55}: checkout: moving from add_discard_to_group_model to master
+[33meac8c52c[m HEAD@{56}: checkout: moving from add_finish_data_for_meeting to add_discard_to_group_model
+[33meac8c52c[m HEAD@{57}: commit: corrected event handler for new meeting form
+[33mf1cd0452[m HEAD@{58}: commit: added control for reccuring meetings with end_date:
+[33m98faff1b[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{59}: checkout: moving from master to add_finish_data_for_meeting
+[33m98faff1b[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{60}: pull: Fast-forward
+[33m7db4b64b[m HEAD@{61}: checkout: moving from restore_perm_class to master
+[33m2a36c200[m[33m ([m[1;32mrestore_perm_class[m[33m)[m HEAD@{62}: commit: correction rake
+[33m7fbd9f25[m HEAD@{63}: commit: added rake for restore class from file with user_ids
+[33m7db4b64b[m HEAD@{64}: checkout: moving from master to restore_perm_class
+[33m7db4b64b[m HEAD@{65}: pull: Fast-forward
+[33m77cac73d[m HEAD@{66}: checkout: moving from add_new_pupils_task to master
+[33m5ad2b9bf[m[33m ([m[1;31morigin/add_new_pupils_task[m[33m, [m[1;32madd_new_pupils_task[m[33m)[m HEAD@{67}: commit: small error corrected
+[33mb6fbe544[m HEAD@{68}: commit: corrected rake for remove/add pupils
+[33m3cfdbc73[m HEAD@{69}: commit: corrected rakes for added users in groups
+[33mf47fa4c0[m HEAD@{70}: commit: Added or correction rake-task for adding/deleting new groups and users for schools
+[33m7f5dab6c[m HEAD@{71}: commit: correction rake new_year
+[33m1067b055[m HEAD@{72}: commit: correction rake task
+[33mbf6cfea4[m HEAD@{73}: commit: correctinon import pupils task
+[33m77cac73d[m HEAD@{74}: checkout: moving from master to add_new_pupils_task
+[33m77cac73d[m HEAD@{75}: checkout: moving from add_rake_tasks_for_class to master
+[33m33b482f1[m[33m ([m[1;31morigin/add_rake_tasks_for_class[m[33m, [m[1;32madd_rake_tasks_for_class[m[33m)[m HEAD@{76}: checkout: moving from master to add_rake_tasks_for_class
+[33m77cac73d[m HEAD@{77}: pull: Fast-forward
+[33m508d1654[m HEAD@{78}: checkout: moving from add_rake_tasks_for_class to master
+[33m33b482f1[m[33m ([m[1;31morigin/add_rake_tasks_for_class[m[33m, [m[1;32madd_rake_tasks_for_class[m[33m)[m HEAD@{79}: commit: correction syntax
+[33m508d1654[m HEAD@{80}: checkout: moving from master to add_rake_tasks_for_class
+[33m508d1654[m HEAD@{81}: commit: added new rake tasks for increment name of scholl class and delete unusable school class
+[33me0d451f1[m HEAD@{82}: pull: Fast-forward
+[33m81c093ad[m HEAD@{83}: checkout: moving from altfay_without_course to master
+[33mb7a906df[m[33m ([m[1;31morigin/altfay_without_course[m[33m, [m[1;32maltfay_without_course[m[33m)[m HEAD@{84}: commit: removed link to courses
+[33md639f343[m HEAD@{85}: commit: modified warning message for user with courses
+[33m63373e54[m HEAD@{86}: commit: added modification in main menu for different types of users
+[33md254970d[m HEAD@{87}: commit: modify error in warning_message
+[33m60f3fead[m HEAD@{88}: commit: modifyed deploy config
+[33ma6b50cd6[m HEAD@{89}: commit: added worning message for Maxim Deevyanko students
+[33m81c093ad[m HEAD@{90}: checkout: moving from master to altfay_without_course
+[33m81c093ad[m HEAD@{91}: checkout: moving from notifications_module to master
+[33m4f4e62e9[m[33m ([m[1;31morigin/notifications_module[m[33m, [m[1;32mnotifications_module[m[33m)[m HEAD@{92}: commit: small correction
+[33m019146fe[m HEAD@{93}: commit: :adding some files
+[33m39c64fd0[m HEAD@{94}: commit: added sending notification to tutor for purchase new course
+[33m77a03fa4[m HEAD@{95}: commit: Added sending notification about changed of package course
+[33m429864be[m HEAD@{96}: commit: added call job in videos_controller
+[33m8d6707fd[m HEAD@{97}: commit: Added job for sending notification about error video transcoding
+[33m81c093ad[m HEAD@{98}: checkout: moving from master to notifications_module
+[33m81c093ad[m HEAD@{99}: checkout: moving from notifications_module to master
+[33m81c093ad[m HEAD@{100}: merge master: Fast-forward
+[33mdf9dabe4[m HEAD@{101}: checkout: moving from master to notifications_module
+[33m81c093ad[m HEAD@{102}: pull: Fast-forward
+[33m77871de6[m HEAD@{103}: reset: moving to HEAD
+[33m77871de6[m HEAD@{104}: pull: Merge made by the 'recursive' strategy.
+[33md18d1b19[m HEAD@{105}: commit: added sending notification for bulk_destroy
+[33m345f4a26[m HEAD@{106}: checkout: moving from notifications_module to master
+[33mdf9dabe4[m HEAD@{107}: checkout: moving from master to notifications_module
+[33m345f4a26[m HEAD@{108}: commit: Added new job for sending notification for removed users
+[33me05fd7a7[m HEAD@{109}: merge notifications_module: Merge made by the 'recursive' strategy.
+[33m7b12a169[m HEAD@{110}: pull: Fast-forward
+[33m1275fdd4[m HEAD@{111}: checkout: moving from notifications_module to master
+[33mdf9dabe4[m HEAD@{112}: commit: modification sending notification-email
+[33mf9386ad5[m HEAD@{113}: commit: added some new files
+[33m98c51853[m HEAD@{114}: commit: added email-notification for new users in group
+[33m1275fdd4[m HEAD@{115}: checkout: moving from master to notifications_module
+[33m1275fdd4[m HEAD@{116}: pull: Fast-forward
+[33me9c2ce65[m HEAD@{117}: pull origin master: Fast-forward
+[33m11f26fb0[m HEAD@{118}: clone: from git@bitbucket.org:macrocoders/altfay.git
