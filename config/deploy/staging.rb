@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "rake_for_homeworks"
+set :branch, "add_finish_data_for_meeting"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}

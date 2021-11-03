@@ -27,12 +27,12 @@
   <div class="modal calendar-modal-event fade effect-scale" id="modalCalendarEvent" role="dialog" aria-hidden="true"></div>
   <div class="modal fade effect-scale" id="modalMeetingForm" role="dialog" aria-hidden="true"></div>
   <% if params[:hw_meeting_id].present? && current_user.school_tutor? && (meeting = current_user.meetings.find(params[:hw_meeting_id])) %>
-    <%= render 'shared/modals/create_homework_modal', meeting: meeting %>    
-  <% end %>  
-<% end %> 
+    <%= render 'shared/modals/create_homework_modal', meeting: meeting %>
+  <% end %>
+<% end %>
 
 <div data-content="searchable">
-  <%= render 'list', events: @events, search: @search %> 
+  <%= render 'list', events: @events, search: @search %>
 </div>
 
       
