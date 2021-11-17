@@ -86,7 +86,7 @@ class Companies::MeetingsController < ApplicationController
   
   def init_possible_participants
     @possible_participants = @company.contacts.ordered
-    @groups = @company.groups.ordered
+    @groups = @company.groups.kept.ordered
     @employees = @company.tutors.ordered
   end  
     
