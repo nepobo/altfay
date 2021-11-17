@@ -16,4 +16,35 @@ namespace :meetings do
       end       
     end
   end
-end    
+
+  desc 'add end_date value for recurring meetings '
+  task add_end_date: :environment do
+    logger = Logger.new("log/add_end_date.log")
+    error_logger = Logger.new("log/add_end_date_err.log")
+    meetings = Meeting.where.not(recurring: nil).where(end_date: nil)
+    logger.info "Was found #{meetings.count} record without end_date"
+    count = 0
+    meetings.each do |meeting|
+      logger.info "Before: #{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+      meeting.end_date = meeting.start_time + 6.month
+      begin
+        meeting.save!
+        logger.info "After:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+        count += 1
+      rescue ActiveRecord::RecordInvalid => error
+        error_logger.info  "Record with Id:#{meeting.id} not changed. #{error}"
+      end
+    end
+    logger.info "Was changed #{count} record without end_date"
+  end
+
+  desc 'show without end_date value for recurring meetings '
+  task show_without_end_date: :environment do
+    logger = Logger.new("log/add_end_date.log")
+    meetings = Meeting.where.not(recurring: nil).where(end_date: nil)
+    logger.info "Was found #{meetings.count} record without end_date"
+    meetings.each do |meeting|
+      logger.info "Record without end_date:#{meeting.id}: #{meeting.start_time}-#{meeting.end_date}"
+    end
+  end
+end

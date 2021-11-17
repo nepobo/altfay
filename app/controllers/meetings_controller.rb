@@ -1,5 +1,3 @@
-
-
 class MeetingsController < ApplicationController
   include RecordingsHelper
   include ApplicationHelper
@@ -87,7 +85,7 @@ class MeetingsController < ApplicationController
       return
     end  
     
-    render :join  
+    render :join
   end
   
   def update
@@ -110,7 +108,6 @@ class MeetingsController < ApplicationController
     else
       @meeting.start_time.to_date
     end
-    
     @recordings = @meeting.recordings.available_for(current_user)
     respond_modal_with @meeting
   end  
@@ -239,7 +236,7 @@ class MeetingsController < ApplicationController
   private
     
     def meeting_params
-      params.require(:meeting).permit(:name, :description, :start_time, 
+      params.require(:meeting).permit(:name, :description, :start_time, :end_date,
                                       :time_zone, :public, :recurring, :access_mode,
                                       :user_id, :creator_id, :send_email,
                                       participant_ids: [], group_ids: [])
@@ -266,8 +263,8 @@ class MeetingsController < ApplicationController
       return unless current_user
       meetings = current_user.accessible_meetings
       start = params.fetch(:start_date, Time.zone.now).to_date
-      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month, start.end_of_month) }              
-    end  
+      @events = meetings.flat_map{ |e| e.calendar_events(start.beginning_of_month - 6, start.end_of_month+6) }
+    end
 
     def find_meeting
       @meeting = Meeting.find_by_uid params[:meeting_uid]

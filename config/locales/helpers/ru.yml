@@ -68,6 +68,7 @@ ru:
         name: Название
         description: Описание
         start_time: Время начала
+        end_date: Дата окончания
         recurring: Расписание
         user_id: Тренер
         send_email: Отправлять уведомления о любых изменениях участникам 
@@ -141,6 +142,7 @@ ru:
         recurring: Расписание
         participant_ids: Участники
         group_ids: Группы
+        end_date: Дата окончания
       group: 
         name: Название
         description: Описание
