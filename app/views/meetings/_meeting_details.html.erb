@@ -21,9 +21,9 @@
       <% else %>
         <div class="col-12 text-center">
           <div><%= t("meeting.finished.message") %></div>
-        </div>  
-      <% end %>    
-    </div>  
+        </div>
+      <% end %>
+    </div>
   <% end %>
   <div style="display: <%= meeting_running ? 'block' : 'none' %>" id="started-conf-message">
     <div class="text-center mg-b-20"><%= t("meeting.started_message") %></div>
@@ -35,12 +35,12 @@
             class: "form-control join-form",
             placeholder: t("enter_your_name"),
             value: current_user&.full_name,
-            readonly: !current_user.nil?, 
+            readonly: !current_user.nil?,
             autofocus: true
           %>
         <% end %>
-        <%= f.submit t("room.join"), class: "btn btn-primary btn-sm btn-block join-form mt-3" %>
+        <%= f.submit t("join"), class: "btn btn-primary btn-sm btn-block join-form mt-3" %>
       </div>
     <% end %>
-  </div>  
+  </div>
 <% end %>
