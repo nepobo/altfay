@@ -573,7 +573,6 @@ en:
     attendees: Attendees
     add_meeting: Add meeting
     repeat_every_week: Repeat every week
-    invalid_date: Cant be greater then start_date
     registration:
       register: Register on meeting
       login_required_notification: To register on the meeting you need to login in or create an account
@@ -614,7 +613,7 @@ en:
     update_group_error: Unable to update a group
     destroy_group_success: Group has been successfully deleted
     destroy_group_error: Unable to delete a group
-    destroy_confirm_text: Are you sure you want to delete this group? After that all lessons for this group was deleted!
+    destroy_confirm_text: Are you sure you want to delete this group?
     search_groups: Search groups
     details: Details
     name: Name

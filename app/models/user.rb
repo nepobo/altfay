@@ -213,21 +213,21 @@ class User < ApplicationRecord
 
   def all_groups
     g_ids = group_ids + assigned_groups.pluck(:id)
-    Group.kept.where(id: g_ids).ordered
+    Group.where(id: g_ids).ordered
   end
 
   def tutor_groups
-    tutor_and_company_groups.kept.where(company_id: nil)
+    tutor_and_company_groups.where(company_id: nil)
   end
 
   def company_groups
-    tutor_and_company_groups.kept.where.not(company_id: nil)
+    tutor_and_company_groups.where.not(company_id: nil)
   end
 
   def assigned_groups
     roles = [Group::Member.roles[:teacher],
              Group::Member.roles[:admin]]
-    Group.kept.where(id: group_memberships.where(role: roles).pluck(:group_id))
+    Group.where(id: group_memberships.where(role: roles).pluck(:group_id))
   end
 
   def to_param

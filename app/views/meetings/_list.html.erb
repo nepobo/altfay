@@ -21,7 +21,7 @@
         <% end %>
       <% else %>
          <%= render 'shared/components/no_records_message', message: current_user.school_member? ? t('.no_lessons', title: search) : t('.no_meetings', title: search) %>
-      <% end %>
+      <% end %>  
     </div>
   </div>
 <% else %>

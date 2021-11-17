@@ -6,13 +6,13 @@
           <li class="nav-item">
             <%= active_link_to tutor_groups_path, class: "nav-link", active: :exact do %>
               <%= t(".all_groups") %>
-              <span class="badge badge-light"><%= groups.kept.size %></span>
+              <span class="badge badge-light"><%= groups.size %></span>
             <% end %>
           </li>
           <li class="nav-item">
             <%= active_link_to my_groups_tutor_groups_path, class: "nav-link" do %>
               <%= t(".my_groups") %>
-              <span class="badge badge-light"><%= current_user.groups.kept.size %></span>
+              <span class="badge badge-light"><%= current_user.groups.size %></span>
             <% end %>
           </li>
           <li class="nav-item">

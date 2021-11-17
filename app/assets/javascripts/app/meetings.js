@@ -12,6 +12,5 @@ $(document).on('turbo:load', function() {
     if ($('#createHomeworkModal').length > 0) {
       $('#createHomeworkModal').modal();
     };
-  };
-
+  };    
 });

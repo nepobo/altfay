@@ -1,10 +1,5 @@
 Rails.application.configure do
-   logger = ActiveSupport::Logger.new(STDOUT)
-   logger.formatter = config.log_formatter
-   config.logger = ActiveSupport::TaggedLogging.new(logger)
-   config.i18n.fallbacks = true
-   config.i18n.default_locale = :ru
-# Settings specified here will take precedence over those in config/application.rb.
+  # Settings specified here will take precedence over those in config/application.rb.
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

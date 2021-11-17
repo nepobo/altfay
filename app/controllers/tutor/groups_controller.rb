@@ -11,13 +11,13 @@ class Tutor::GroupsController < ApplicationController
   end
   
   def my_groups
-    @groups = @current_user.groups.kept
+    @groups = @current_user.groups
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end
   
   def company_groups
-    @groups = @current_user.assigned_groups.kept
+    @groups = @current_user.assigned_groups
     @total_groups = @groups.size
     @groups = paginate_groups(@groups)
   end    
@@ -63,7 +63,7 @@ class Tutor::GroupsController < ApplicationController
   
   def destroy
     authorize @group
-    if @group.discard
+    if @group.destroy
       flash[:success] = I18n.t("group.destroy_group_success")
     else
       flash[:success] = I18n.t("document.destroy_group_error")
@@ -74,19 +74,19 @@ class Tutor::GroupsController < ApplicationController
   private
     
   def find_groups
-    @all_groups = current_user.all_groups.kept.ordered
+    @all_groups = current_user.all_groups.ordered
     @search = params[:search]
   end  
   
   def find_group
-    @group = current_user.all_groups.kept.find params[:id]
+    @group = current_user.all_groups.find params[:id]
   end
   
   def paginate_groups(groups)
     if @search.present?
-      groups.kept.with_name(@search).ordered
+      groups.with_name(@search).ordered
     else
-      groups.kept.ordered.page(params[:page] || 1).per(24)
+      groups.ordered.page(params[:page] || 1).per(24)
     end
   end    
 

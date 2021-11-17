@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_29_100634) do
+ActiveRecord::Schema.define(version: 2021_09_18_075857) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -424,9 +424,7 @@ ActiveRecord::Schema.define(version: 2021_09_29_100634) do
     t.integer "company_group_id"
     t.bigint "company_assignment_id"
     t.integer "company_id"
-    t.datetime "discarded_at"
     t.index ["company_id"], name: "index_groups_on_company_id"
-    t.index ["discarded_at"], name: "index_groups_on_discarded_at"
     t.index ["user_id"], name: "index_groups_on_user_id"
   end
 
@@ -618,7 +616,6 @@ ActiveRecord::Schema.define(version: 2021_09_29_100634) do
     t.integer "chat_conversation_id"
     t.integer "company_id"
     t.integer "company_group_id"
-    t.datetime "end_date"
     t.index ["access_mode"], name: "index_meetings_on_access_mode"
     t.index ["bbb_id"], name: "index_meetings_on_bbb_id"
     t.index ["name"], name: "index_meetings_on_name"
