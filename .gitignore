@@ -31,7 +31,6 @@ vendor/bundle
 
 # Ignore environment configuration.
 .env
-.env_test
 env
 
 # IDEs
