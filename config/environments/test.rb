@@ -32,7 +32,7 @@ Rails.application.configure do
   if config.respond_to?(:action_mailer)
     config.action_mailer.perform_caching = false
   end
-  
+
   # Store uploaded files on the local file system in a temporary directory.
   config.active_storage.service = :test
   config.action_mailer.perform_caching = false
@@ -44,8 +44,8 @@ Rails.application.configure do
 
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
-  
-  Rails.application.routes.default_url_options[:host] = 'altfay.local'
+
+  Rails.application.routes.default_url_options[:host] = 'tutorstudio.local'
 
   # Raises error for missing translations
   # config.action_view.raise_on_missing_translations = true
