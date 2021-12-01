@@ -7,18 +7,18 @@ development:
   adapter: postgresql
   encoding: utf8
   username: postgres
-  password: 
+  password:
   host:
-  database: fay_development
+  database: tutor_development
 
 test:
   <<: *default
   adapter: postgresql
   encoding: utf8
   username: postgres
-  password: 
+  password:
   host:
-  database: fay_test
+  database: tutor_test
 
 production:
   <<: *default

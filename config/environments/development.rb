@@ -68,7 +68,7 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
-  config.action_mailer.asset_host = 'http://altfay.local:3000'
+  config.action_mailer.asset_host = 'http://tutorstudio.local:3000'
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
@@ -94,13 +94,13 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
-  config.hosts << 'altfay.local'
-  config.hosts << /[a-z0-9]+\.altfay\.local/
+  config.hosts << 'tutorstudio.local'
+  config.hosts << /[a-z0-9]+\.tutorstudio\.local/
 
-  Rails.application.routes.default_url_options[:host] = 'altfay.local'
+  Rails.application.routes.default_url_options[:host] = 'tutorstudio.local'
 
-  config.host = "altfay.local"
-  config.base_url = "http://altfay.local:3000"
+  config.host = "tutorstudio.local"
+  config.base_url = "http://tutorstudio.local:3000"
   config.media_server_url = "http://localhost:4000/"
   config.video_stream_url = "http://localhost:4000/"
   config.media_server_upload_endpoint = "http://localhost:4000/files/"

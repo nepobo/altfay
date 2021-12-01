@@ -1,5 +1,5 @@
 set :application, 'fay'
-set :repo_url, "git@bitbucket.org:macrocoders/altfay.git"
+set :repo_url, "git@bitbucket.org:nepobo/tutorstudio.git"
 
 #ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }
 #set :scm, :git
@@ -18,10 +18,10 @@ set :deploy_via, :remote_cache
 set :keep_releases, 5
 
 set :linked_files, %w(.env config/database.yml)
-set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle 
+set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle
                      public/uploads public/system node_modules)
-                     
-#node_modules client/node_modules                     
+
+#node_modules client/node_modules
 
 # ----- RBENV ----------
 set :rbenv_type, :user

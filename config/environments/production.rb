@@ -13,12 +13,12 @@ Rails.application.configure do
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
-  
+
   # Attempt to read encrypted secrets from `config/secrets.yml.enc`.
   # Requires an encryption key in `ENV["RAILS_MASTER_KEY"]` or
   # `config/secrets.yml.key`.
   config.read_encrypted_secrets = false
-  
+
   # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
   # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
   # config.require_master_key = true
@@ -43,17 +43,17 @@ Rails.application.configure do
   # Specifies the header that your server uses for sending files.
   # config.action_dispatch.x_sendfile_header = 'X-Sendfile' # for Apache
   # config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect' # for NGINX
-  
-  # TODO this quick fix to solve problem with invalid auth token on mobile devices  
+
+  # TODO this quick fix to solve problem with invalid auth token on mobile devices
   #config.action_dispatch.default_headers.merge!('Cache-Control' => 'no-store, no-cache')
 
   # Mount Action Cable outside main process or domain
   # config.action_cable.mount_path = nil
   # config.action_cable.url = 'wss://example.com/cable'
   # config.action_cable.allowed_request_origins = [ 'http://example.com', /http:\/\/example.*/ ]
-  #config.action_cable.allowed_request_origins = ['http://www.altfay.com', 'https://www.altfay.com', 'file://']
-  #config.action_cable.url = "ws://altfay.com/cable"
-  
+  #config.action_cable.allowed_request_origins = ['http://www.tutorstudio.ru', 'https://www.tutorstudio.ru', 'file://']
+  #config.action_cable.url = "ws://tutorstudio.ru/cable"
+
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
@@ -89,7 +89,7 @@ Rails.application.configure do
         enable_starttls_auto: ENV['SMTP_STARTTLS_AUTO'],
       }
   end
-  
+
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = true
 
@@ -101,9 +101,9 @@ Rails.application.configure do
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
-  
-  config.action_mailer.asset_host = 'https://altfay.com'
-  
+
+  config.action_mailer.asset_host = 'https://tutorstudio.ru'
+
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
   config.i18n.fallbacks = true
@@ -126,7 +126,7 @@ Rails.application.configure do
     require 'remote_syslog_logger'
     logger_program = ENV["RAILS_LOG_REMOTE_TAG"] || "greenlight-#{ENV['RAILS_ENV']}"
     config.logger = RemoteSyslogLogger.new(ENV["RAILS_LOG_REMOTE_NAME"], ENV["RAILS_LOG_REMOTE_PORT"], program: logger_program)
-  end    
+  end
 
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
@@ -135,7 +135,7 @@ Rails.application.configure do
   #if ENV['RELATIVE_URL_ROOT'] != "/"
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
-  
+
   # replica.
   #
   # By default Rails will store a last write timestamp in the session. The
@@ -146,16 +146,16 @@ Rails.application.configure do
   # config.active_record.database_resolver = ActiveRecord::Middleware::DatabaseSelector::Resolver
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
 
-  config.hosts << 'altfay.com'
-  config.hosts << /[a-z0-9]+\.altfay\.com/
-  
-  Rails.application.routes.default_url_options[:host] = 'altfay.com'
-  
-  config.host = 'altfay.com'
-  config.base_url = 'https://altfay.com'
-  config.media_server_url = 'https://storage.altfay.com/'
-  config.video_stream_url = 'https://video.altfay.com/'
-  config.media_server_upload_endpoint = 'https://storage.altfay.com/files/'
+  config.hosts << 'tutorstudio.ru'
+  config.hosts << /[a-z0-9]+\.tutorstudio\.ru/
+
+  Rails.application.routes.default_url_options[:host] = 'tutorstudio.ru'
+
+  config.host = 'tutorstudio.ru'
+  config.base_url = 'https://tutorstudio.ru'
+  config.media_server_url = 'https://storage.tutorstudio.ru/'
+  config.video_stream_url = 'https://video.tutorstudio.ru/'
+  config.media_server_upload_endpoint = 'https://storage.tutorstudio.ru/files/'
   config.payment_url = 'https://mpi.mkb.ru/MPI_payment/'
   config.payment_signature_password = 'b0C2xgqm'
 end

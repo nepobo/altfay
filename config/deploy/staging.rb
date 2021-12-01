@@ -1,17 +1,17 @@
 set :stage, :staging
-set :branch, "add_finish_data_for_meeting"
+set :branch, "newwave"
 set :rails_env, "staging"
 
-role :app, %w{185.26.30.99}
-role :web, %w{185.26.30.99}
-role :db,  %w{185.26.30.99}
+role :app, %w{185.26.30.105}
+role :web, %w{185.26.30.105}
+role :db,  %w{185.26.30.105}
 
-set :deploy_to, "/opt/rails/fay-beta"
-set :puma_bind, "unix://#{shared_path}/tmp/sockets/fay-beta-puma.sock"
+set :deploy_to, "/opt/rails/tutor-beta"
+set :puma_bind, "unix://#{shared_path}/tmp/sockets/tutor-beta-puma.sock"
 set :puma_state, "#{shared_path}/tmp/pids/puma-beta.state"
 set :puma_pid, "#{shared_path}/tmp/pids/puma-beta.pid"
 
-server '185.26.30.99', user: 'ivan', roles: %w{web app db}
+server '185.26.30.105', user: 'godfather', roles: %w{web app db}
 
 Rake::Task["whenever:update_crontab"].clear_actions
 Rake::Task["rpush:restart"].clear_actions
