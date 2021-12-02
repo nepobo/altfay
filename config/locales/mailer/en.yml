@@ -27,7 +27,7 @@ en:
         title: Your tutor role application is accepted
         text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.
       unread_chat_messages:
-        title: Unread messages on altfay.com
+        title: Unread messages on tutorstudio.ru
         text: Hello, %{name}. You have %{count} unread messages on %{altfay}.
         link_text: Read messages
     company:
@@ -53,10 +53,10 @@ en:
         sub_title: If you think it has been done by mistake please contact with the meeting admin
     invitation:
       new_tutor_invitation:
-        subject: New invitation from altfay.com
-        text_html: Trainer %{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation
+        subject: New invitation from tutorstudio.ru
+        text_html: Trainer %{tutor_name} invited you to join him on tutorstudio.ru. Follow the %{url} link to accept the invitation
       new_company_invitation:
-        subject: New invitation from altfay.com
-        text_html: Trainer %{tutor_name} invited you to join %{company_name} on altfay.com. Follow the %{url} link to accept the invitation
+        subject: New invitation from tutorstudio.ru
+        text_html: Trainer %{tutor_name} invited you to join %{company_name} on tutorstudio.ru. Follow the %{url} link to accept the invitation
     footer:
       title_html: This email was generated automatically by %{url} support system, please don't reply on it.

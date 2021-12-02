@@ -1,5 +1,5 @@
 ru:
-  altfay: Altfay
+  altfay: Tutorstudio
   download: Скачать
   created: Дата создания
   added: Дата добавления
@@ -28,7 +28,7 @@ ru:
   export_to_excel: Выгрузить в Excel
   wait: Подождите...
   sms:
-    wellcome_text: "%{name} добро пожаловать на Altfay.com, Ваш пароль %{password}"
+    wellcome_text: "%{name} добро пожаловать на tutorstudio.ru, Ваш пароль %{password}"
   cookies:
     cookie_info: "Cookie помогают нам предоставлять наши сервисы. Используя наши сервисы, Вы разрешаете нам использовать файлы cookie."
     cookie_button: Я согласен
@@ -99,7 +99,7 @@ ru:
     one: Бабушку
     few: Бабушки
     many: Бабушек
-    other: Бабушек   
+    other: Бабушек
   great_grandfather:
     zero: Прадедушка
     one: Прадедушку
@@ -111,5 +111,5 @@ ru:
     one: Прабабушку
     few: Прабабушки
     many: Прабабушек
-    other: Прабабушек  
-  
+    other: Прабабушек
+

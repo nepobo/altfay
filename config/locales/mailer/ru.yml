@@ -22,12 +22,12 @@ ru:
         verify: Чтобы подтвердить вашу учётную запись, нажмите на ссылку ниже.
         verify_text: 'Чтобы подтвердить вашу учётную запись, перейдите по ссылке: %{url}'
         verify_link: Подтвердить учётную запись
-        thanks: Благодарим за регистрацию на altfay.com!
+        thanks: Благодарим за регистрацию на tutorstudio.ru!
       welcome_tutor:
         title: Заявка на роль тренера одобрена
         text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.
       unread_chat_messages:
-        title: Непрочитанные сообщения на altfay.com
+        title: Непрочитанные сообщения на tutorstudio.ru
         text: Здравствуйте, %{name}. У вас есть %{count} непрочитанных сообщений на %{altfay}.
         link_text: Прочитать сообщения
     company:
@@ -53,10 +53,10 @@ ru:
         sub_title: Если вы считаете что это сделано ошибочно, свяжитесь с организатором конференции
     invitation:
       new_tutor_invitation:
-        subject: Новое приглашение altfay.com
-        text_html: Тренер %{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение
+        subject: Новое приглашение tutorstudio.ru
+        text_html: Тренер %{tutor_name} пригласил(а) вас на tutorstudio.ru. Перейдите по ссылке %{url}, чтобы принять приглашение
       new_company_invitation:
-        subject: Новое приглашение altfay.com
-        text_html: Тренер %{tutor_name} пригласил(а) вас присоединиться к компании %{company_name} на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение
+        subject: Новое приглашение tutorstudio.ru
+        text_html: Тренер %{tutor_name} пригласил(а) вас присоединиться к компании %{company_name} на tutorstudio.ru. Перейдите по ссылке %{url}, чтобы принять приглашение
     footer:
       title_html: Это письмо сформировано автоматически службой поддержки online площадки %{url}, отвечать на него не нужно.
