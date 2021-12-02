@@ -94,7 +94,7 @@ Rails.application.configure do
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
 
-  config.action_mailer.asset_host = 'https://tutorstudio.online'
+  config.action_mailer.asset_host = 'https://online.tutorstudio.ru'
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
@@ -128,13 +128,13 @@ Rails.application.configure do
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
 
-  config.hosts << 'tutorstudio.online'
-  config.hosts << /[a-z0-9]+\.tutorstudio\.online/
+  config.hosts << 'online.tutorstudio.ru'
+  config.hosts << /[a-z0-9]+\.online\.tutorstudio.ru/
 
-  Rails.application.routes.default_url_options[:host] = 'tutorstudio.online'
+  Rails.application.routes.default_url_options[:host] = 'online.tutorstudio.ru'
 
-  config.host = "tutorstudio.online"
-  config.base_url = "https://tutorstudio.online"
+  config.host = "online.tutorstudio.ru"
+  config.base_url = "https://online.tutorstudio.ru"
   config.media_server_url = "https://storagebeta.tutorstudio.ru/"
   config.media_server_upload_endpoint = "https://storagebeta.tutorstudio.ru/files/"
   config.video_stream_url = "https://video.tutorstudio.ru/"
