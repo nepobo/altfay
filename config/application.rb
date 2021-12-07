@@ -23,13 +23,13 @@ module Fay
     config.i18n.available_locales.each do |locale|
       config.i18n.fallbacks[locale] = [locale, :ru]
     end
-
+        
     config.to_prepare do
       ActionView::Base.field_error_proc = proc do |html_tag|
         html_tag.html_safe
       end
     end
-
+    
     config.active_job.queue_adapter = :sucker_punch
 
     # Use standalone BigBlueButton server.
@@ -37,16 +37,16 @@ module Fay
     config.bigbluebutton_secret = ENV["BIGBLUEBUTTON_SECRET"]
 
     # Fix endpoint format if required.
-    config.bigbluebutton_endpoint +=
+    config.bigbluebutton_endpoint += 
       "/" unless config.bigbluebutton_endpoint.ends_with?('/')
-    config.bigbluebutton_endpoint +=
+    config.bigbluebutton_endpoint += 
       "api/" if config.bigbluebutton_endpoint.ends_with?('bigbluebutton/')
     config.bigbluebutton_endpoint +=
       "bigbluebutton/api/" unless config.bigbluebutton_endpoint
                                         .ends_with?('bigbluebutton/api/')
-
+    
     # Specify the email address that all mail is sent from
-    config.smtp_sender = ENV['SMTP_SENDER'] || "noreply@tutorstudio.ru"
+    config.smtp_sender = ENV['SMTP_SENDER'] || "noreply@altfay.com"
 
     # Determine if app should enable email verification
     config.enable_email_verification = (ENV['ALLOW_MAIL_NOTIFICATIONS'] == "true")
@@ -54,8 +54,8 @@ module Fay
     config.enable_sms_verification = (ENV['ALLOW_SMS_NOTIFICATIONS'] == "true")
 
     # The maximum number of rooms included in one bbbapi call
-    config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ?
-                               25 :
+    config.pagination_number = ENV['PAGINATION_NUMBER'].to_i == 0 ? 
+                               25 : 
                                ENV['PAGINATION_NUMBER'].to_i
 
     config.assets.paths << Rails.root.join("app", "assets", "fonts")
@@ -71,12 +71,12 @@ module Fay
 
       g.fixture_replacement :factory_bot, dir: 'spec/factories/'
     end
-
+    
     #prevent turbo being precompiled by sprockets because webpack is doing that
     config.after_initialize do
       config.assets.precompile.delete('turbo')
     end
-
+    
     config.bank_aid = '443222'
   end
 end

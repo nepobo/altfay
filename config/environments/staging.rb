@@ -13,7 +13,7 @@ Rails.application.configure do
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
-
+  
   # Attempt to read encrypted secrets from `config/secrets.yml.enc`.
   # Requires an encryption key in `ENV["RAILS_MASTER_KEY"]` or
   # `config/secrets.yml.key`.
@@ -43,8 +43,8 @@ Rails.application.configure do
   # config.action_cable.mount_path = nil
   # config.action_cable.url = 'wss://example.com/cable'
   # config.action_cable.allowed_request_origins = [ 'http://example.com', /http:\/\/example.*/ ]
-  #config.action_cable.allowed_request_origins = ['http://www.tutorstudio.ru', 'https://www.tutorstudio.ru', 'file://']
-  #config.action_cable.url = "ws://tutorstudio.ru/cable"
+  #config.action_cable.allowed_request_origins = ['http://www.altfay.com', 'https://www.altfay.com', 'file://']
+  #config.action_cable.url = "ws://altfay.com/cable"
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = (ENV["ENABLE_SSL"] == "true")
@@ -67,7 +67,7 @@ Rails.application.configure do
   # Tell Action Mailer to use smtp server, if configured
   if config.respond_to?(:action_mailer)
       config.action_mailer.delivery_method = ENV['SMTP_SERVER'].present? ? :smtp : :sendmail
-
+  
       ActionMailer::Base.smtp_settings = {
         address: ENV['SMTP_SERVER'],
         port: ENV["SMTP_PORT"],
@@ -78,10 +78,10 @@ Rails.application.configure do
         enable_starttls_auto: ENV['SMTP_STARTTLS_AUTO'],
       }
   end
-
+  
   #config.action_mailer.delivery_method = :letter_opener
   #config.action_mailer.perform_deliveries = true
-
+  
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = true
 
@@ -93,9 +93,9 @@ Rails.application.configure do
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
-
-  config.action_mailer.asset_host = 'https://tutorstudio.online'
-
+  
+  config.action_mailer.asset_host = 'https://altfay.online'
+  
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
   config.i18n.fallbacks = true
@@ -118,7 +118,7 @@ Rails.application.configure do
     require 'remote_syslog_logger'
     logger_program = ENV["RAILS_LOG_REMOTE_TAG"] || "greenlight-#{ENV['RAILS_ENV']}"
     config.logger = RemoteSyslogLogger.new(ENV["RAILS_LOG_REMOTE_NAME"], ENV["RAILS_LOG_REMOTE_PORT"], program: logger_program)
-  end
+  end    
 
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
@@ -127,17 +127,17 @@ Rails.application.configure do
   #if ENV['RELATIVE_URL_ROOT'] != "/"
   #  config.relative_url_root = ENV['RELATIVE_URL_ROOT'] || "/b"
   #end
-
-  config.hosts << 'tutorstudio.online'
-  config.hosts << /[a-z0-9]+\.tutorstudio\.online/
-
-  Rails.application.routes.default_url_options[:host] = 'tutorstudio.online'
-
-  config.host = "tutorstudio.online"
-  config.base_url = "https://tutorstudio.online"
-  config.media_server_url = "https://storagebeta.tutorstudio.ru/"
-  config.media_server_upload_endpoint = "https://storagebeta.tutorstudio.ru/files/"
-  config.video_stream_url = "https://video.tutorstudio.ru/"
+  
+  config.hosts << 'altfay.online'
+  config.hosts << /[a-z0-9]+\.altfay\.online/
+  
+  Rails.application.routes.default_url_options[:host] = 'altfay.online'
+  
+  config.host = "altfay.online"
+  config.base_url = "https://altfay.online"
+  config.media_server_url = "https://storagebeta.altfay.com/"
+  config.media_server_upload_endpoint = "https://storagebeta.altfay.com/files/"
+  config.video_stream_url = "https://video.altfay.com/"
   config.payment_url = "https://mpi.mkb.ru:9443/MPI_payment/"
   config.payment_signature_password = '1LsLNYeg'
 end
