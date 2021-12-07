@@ -9,7 +9,7 @@ en:
       payment_link:
         proceed_to_payment: Proceed to payment
       payment_failed:
-        unable_to_pay: Unable to perform the payment. Please try again or contact Tutorstudio support to get help.
+        unable_to_pay: Unable to perform the payment. Please try again or contact Altfay support to get help.    
       payment_ok:
         successfully_paid: Payment was successfully processed. Thank you for buying this course!
-        go_to_course: View course
+        go_to_course: View course   

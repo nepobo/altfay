@@ -96,8 +96,8 @@ en:
   invite_message: "To invite someone to the meeting, send them this link:"
   landing:
     about: "%{href} is a simple front-end for your BigBlueButton open-source web conferencing server. You can create your own rooms to host sessions, or join others using a short and convenient link."
-    welcome: Welcome to Tutorstudio.
-    welcome_school: Welcome to Tutorstudio.
+    welcome: Welcome to Altfay.
+    welcome_school: Welcome to Altfay school.
   language_name: English
   language_default: Default (browser language)
   ldap_error: Unable to connect to the LDAP server. Please check your LDAP configuration in the env file and ensure your server is running.
@@ -801,7 +801,7 @@ en:
     invite_help_text: Write a phone number
     create_invitation_success: Invitation has been successfully sent
     create_invitation_error: Unable to send an invitation
-    sms_text: "%{tutor_name} invited you to join him on tutorstudio.ru. Follow the %{url} link to accept the invitation"
+    sms_text: "%{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation"
     was_successfully_approved: You have successfully accepted the invitation from %{tutor_name}
     unable_to_find_invitation: Unable to find an invitation
     refuse_confirm_text: Are you sure you want to decline the invitation?
