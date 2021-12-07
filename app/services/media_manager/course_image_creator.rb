@@ -8,7 +8,7 @@ module MediaManager
 
     def perform
       server_url = Rails.env.staging? ?
-                 'https://storagebeta.tutorstudio.ru/' :
+                  'https://storagebeta.altfay.com/' :
                   app_config.media_server_url
       url = "#{server_url}/api/v1/course_images.json"
       data = {user_id: @course.user_id,
