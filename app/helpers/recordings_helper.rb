@@ -25,9 +25,9 @@ module RecordingsHelper
   def recording_bbb_url(url)
     url.strip!
     if url.include?('online.tutorstudio.ru')
-      url.gsub('online.tutorstudio.ru', 'meeting.tutorstudio.ru')
+      url.gsub('online.tutorstudio.ru', 'meeting.altfay.com')
     elsif url.include?('conference.tutorstudio.ru')
-      url.gsub('conference.tutorstudio.ru', 'meeting.tutorstudio.ru')
+      url.gsub('conference.tutorstudio.ru', 'meeting.altfay.com')
     else
       url
     end
