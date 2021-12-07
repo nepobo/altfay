@@ -34,7 +34,7 @@ module Course
                         foreign_key: :course_id,
                         dependent: :destroy
 
-    has_many :users, through: :licenses                    
+    has_many :users, through: :licenses
 
     has_many :group_contents, as: :contentable,
                               class_name: 'Group::Content',
@@ -123,7 +123,7 @@ module Course
     end
 
     def staging_image_url
-      ['https://storagebeta.altfay.com/',
+      ['https://storagebeta.tutorstudio.ru/',
        'course_images/',
        "#{self.user_id}/",
        self.id,

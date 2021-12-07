@@ -11,14 +11,14 @@ en:
         message: Hi %{user_name}, %{tutor_name} deleted you from the group %{group_name}
       password_reset:
         title: 'Password reset'
-        welcome: It seems like you forgot your password for %{altfay}
+        welcome: It seems like you forgot your password for %{sitename}
         message: 'If this is true, please click the link below to reset your password:'
         reset_link: Reset Password
         expire: This link will expire in two hours.
         ignore: You can safely ignore this email if you did not request a password reset.
       verify_email:
-        welcome: Welcome to %{altfay}, %{name}!
-        success: You have successfully registered your %{altfay} account. Your username is %{phone}.
+        welcome: Welcome to %{sitename}, %{name}!
+        success: You have successfully registered your %{sitename} account. Your username is %{phone}.
         verify: To verify your account, just click the button below.
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
@@ -28,7 +28,7 @@ en:
         text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.
       unread_chat_messages:
         title: Unread messages on tutorstudio.ru
-        text: Hello, %{name}. You have %{count} unread messages on %{altfay}.
+        text: Hello, %{name}. You have %{count} unread messages on %{sitename}.
         link_text: Read messages
     company:
       new_subsciprion_email:
