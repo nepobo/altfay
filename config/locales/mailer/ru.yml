@@ -11,24 +11,24 @@ ru:
         message: Здравствуйте, %{user_name}. %{tutor_name} исключил вас из группы %{group_name}
       password_reset:
         title: Сброс пароля
-        welcome: Кажется Вы забыли пароль для %{altfay}
+        welcome: Кажется Вы забыли пароль для %{sitename}
         message: Если это действительно так, перейдите по ссылке ниже чтобы сбросить пароль.
         reset_link: Сбросить пароль
         expire: Ссылка действительна в течение 2х часов.
         ignore: Вы можете проигнорировать данное сообщение, если не запрашивали смену пароля.
       verify_email:
-        welcome: Добро пожаловать в %{altfay}, %{name}!
-        success: Вы успешно зарегистрировали вашу учётную запись на %{altfay}. Ваш логин для входа в систему - %{phone}.
+        welcome: Добро пожаловать в %{sitename}, %{name}!
+        success: Вы успешно зарегистрировали вашу учётную запись на %{sitename}. Ваш логин для входа в систему - %{phone}.
         verify: Чтобы подтвердить вашу учётную запись, нажмите на ссылку ниже.
         verify_text: 'Чтобы подтвердить вашу учётную запись, перейдите по ссылке: %{url}'
         verify_link: Подтвердить учётную запись
-        thanks: Благодарим за регистрацию на altfay.com!
+        thanks: Благодарим за регистрацию на tutorstudio.ru!
       welcome_tutor:
         title: Заявка на роль тренера одобрена
         text: Здравствуйте, %{name}. Ваша заявка на роль тренера одобрена.
       unread_chat_messages:
-        title: Непрочитанные сообщения на altfay.com
-        text: Здравствуйте, %{name}. У вас есть %{count} непрочитанных сообщений на %{altfay}.
+        title: Непрочитанные сообщения на tutorstudio.ru
+        text: Здравствуйте, %{name}. У вас есть %{count} непрочитанных сообщений на %{sitename}.
         link_text: Прочитать сообщения
     company:
       new_subsciprion_email:
@@ -53,10 +53,10 @@ ru:
         sub_title: Если вы считаете что это сделано ошибочно, свяжитесь с организатором конференции
     invitation:
       new_tutor_invitation:
-        subject: Новое приглашение altfay.com
-        text_html: Тренер %{tutor_name} пригласил(а) вас на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение
+        subject: Новое приглашение tutorstudio.ru
+        text_html: Тренер %{tutor_name} пригласил(а) вас на tutorstudio.ru. Перейдите по ссылке %{url}, чтобы принять приглашение
       new_company_invitation:
-        subject: Новое приглашение altfay.com
-        text_html: Тренер %{tutor_name} пригласил(а) вас присоединиться к компании %{company_name} на altfay.com. Перейдите по ссылке %{url}, чтобы принять приглашение
+        subject: Новое приглашение tutorstudio.ru
+        text_html: Тренер %{tutor_name} пригласил(а) вас присоединиться к компании %{company_name} на tutorstudio.ru. Перейдите по ссылке %{url}, чтобы принять приглашение
     footer:
       title_html: Это письмо сформировано автоматически службой поддержки online площадки %{url}, отвечать на него не нужно.

@@ -1,4 +1,4 @@
-<title><%= t("altfay") %></title>
+<title><%= t("sitename") %></title>
 
 <%= csrf_meta_tags %>
 <%= action_cable_meta_tag %>
@@ -47,7 +47,7 @@
 
 <%= javascript_tag do %>
   window.locale = "<%= I18n.locale %>"
-  window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>" 
+  window.upload_endpoint = "<%= app_config.media_server_upload_endpoint %>"
   window.base_url = "<%= app_config.base_url %>"
 <% end %>
 

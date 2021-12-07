@@ -8,10 +8,6 @@
             </li>
             <li class="list-inline-item">⋅</li>
             <li class="list-inline-item">
-              <%= link_to 'Школы', schools_url(subdomain: nil) %>
-            </li>
-            <li class="list-inline-item">⋅</li>
-            <li class="list-inline-item">
               <%= link_to 'Сведения о юридическом лице', contacts_url(subdomain: nil) %>
             </li>
             <li class="list-inline-item">⋅</li>
@@ -23,11 +19,11 @@
               <% if I18n.locale == :ru %>
                 <%= link_to update_user_language_path(locale: :en), method: :patch do %>EN<% end %>
               <% else %>
-                <%= link_to update_user_language_path(locale: :ru), method: :patch do %>RU<% end %>  
+                <%= link_to update_user_language_path(locale: :ru), method: :patch do %>RU<% end %>
               <% end %>
             </li>
           </ul>
-          <p class="text-muted small mb-4 mb-lg-0">Copyright &copy; <%= Date.current.year %> Altfay.com. Все права защищены.</p>
+          <p class="text-muted small mb-4 mb-lg-0">Copyright &copy; <%= Date.current.year %> Tutorstudio.ru. Все права защищены.</p>
         </div>
         <div class="col-lg-1 h-100 text-center text-lg-right my-auto">
           <ul class="list-inline mb-0">

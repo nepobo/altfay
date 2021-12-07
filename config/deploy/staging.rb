@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "newwave"
+set :branch, "changeviews"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.105}

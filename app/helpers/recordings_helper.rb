@@ -21,15 +21,15 @@ module RecordingsHelper
   def meeting_uid_from_bbb(bbb_id)
     Meeting.find_by(bbb_id: bbb_id)&.uid#[:uid]
   end
-  
-  def recording_bbb_url(url)
+
+    def recording_bbb_url(url)
     url.strip!
     if url.include?('online.altfay.com')
       url.gsub('online.altfay.com', 'meeting.altfay.com')
     elsif url.include?('conference.altfay.com')
       url.gsub('conference.altfay.com', 'meeting.altfay.com')
     else
-      url    
+      url
     end
-  end  
+  end
 end

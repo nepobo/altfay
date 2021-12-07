@@ -1,7 +1,7 @@
 <% root_link = current_company.present? && current_company.school? ? root_url(subdomain: current_company.subdomain) : root_path %>
 
 <%= link_to root_link, class: "df-logo" do %>
-  <% if current_company.present? && 
+  <% if current_company.present? &&
         (current_company.school? || current_company.lms?)
   %>
     <% if current_company.subdomain == 'nf' %>
@@ -10,8 +10,8 @@
       <%= image_tag 'schools/noosferazdrava.jpeg', class: 'rounded-circle', width: '45px', height: 'auto' %>
     <% else %>
       <span><%= current_company.name %></span>
-    <% end %>  
+    <% end %>
   <% else %>
-    Alt<span>fay</span>
-  <% end %>  
+    Tutor<span>studio</span>
+  <% end %>
 <% end %>

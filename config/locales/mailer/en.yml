@@ -11,14 +11,14 @@ en:
         message: Hi %{user_name}, %{tutor_name} deleted you from the group %{group_name}
       password_reset:
         title: 'Password reset'
-        welcome: It seems like you forgot your password for %{altfay}
+        welcome: It seems like you forgot your password for %{sitename}
         message: 'If this is true, please click the link below to reset your password:'
         reset_link: Reset Password
         expire: This link will expire in two hours.
         ignore: You can safely ignore this email if you did not request a password reset.
       verify_email:
-        welcome: Welcome to %{altfay}, %{name}!
-        success: You have successfully registered your %{altfay} account. Your username is %{phone}.
+        welcome: Welcome to %{sitename}, %{name}!
+        success: You have successfully registered your %{sitename} account. Your username is %{phone}.
         verify: To verify your account, just click the button below.
         verify_text: 'To verify your account, just follow this link: %{url}'
         verify_link: Verify Account
@@ -27,8 +27,8 @@ en:
         title: Your tutor role application is accepted
         text: Hello %{name}, your tutor role application is accepted. You have all set of features now to collaborate with your audience.
       unread_chat_messages:
-        title: Unread messages on altfay.com
-        text: Hello, %{name}. You have %{count} unread messages on %{altfay}.
+        title: Unread messages on tutorstudio.ru
+        text: Hello, %{name}. You have %{count} unread messages on %{sitename}.
         link_text: Read messages
     company:
       new_subsciprion_email:
@@ -53,10 +53,10 @@ en:
         sub_title: If you think it has been done by mistake please contact with the meeting admin
     invitation:
       new_tutor_invitation:
-        subject: New invitation from altfay.com
-        text_html: Trainer %{tutor_name} invited you to join him on altfay.com. Follow the %{url} link to accept the invitation
+        subject: New invitation from tutorstudio.ru
+        text_html: Trainer %{tutor_name} invited you to join him on tutorstudio.ru. Follow the %{url} link to accept the invitation
       new_company_invitation:
-        subject: New invitation from altfay.com
-        text_html: Trainer %{tutor_name} invited you to join %{company_name} on altfay.com. Follow the %{url} link to accept the invitation
+        subject: New invitation from tutorstudio.ru
+        text_html: Trainer %{tutor_name} invited you to join %{company_name} on tutorstudio.ru. Follow the %{url} link to accept the invitation
     footer:
       title_html: This email was generated automatically by %{url} support system, please don't reply on it.
