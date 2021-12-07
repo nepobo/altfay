@@ -1,8 +1,8 @@
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins /^(.*\.|)tutorstudio\.local:3000$/,
-            /^(.*\.|)tutorstudio\.online$/,
-            /^(.*\.|)tutorstudio\.com$/
+    origins /^(.*\.|)altfay\.local:3000$/,
+            /^(.*\.|)altfay\.online$/,
+            /^(.*\.|)altfay\.com$/
     resource '*', headers: :any, methods: [:get, :post, :patch, :put]
   end
 end
