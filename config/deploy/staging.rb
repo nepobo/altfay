@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "add_finish_data_for_meeting"
+set :branch, "store_clean_rake"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}

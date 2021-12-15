@@ -7,16 +7,19 @@ namespace :storage_clean do
     logger = Logger.new("log/storage_clean.log")
     error_logger = Logger.new("log/storage_clean_err.log")
     discarded_files = Storage::Document.where("discarded_at <= ?", outdate)
+    count = discarded_files.count
     logger.info "Start new delete session"
     error_logger.info "Start new delete session"
+    count_delete = 0
     discarded_files.each do |discarded_file|
       if discarded_file.destroy
         logger.info "#{discarded_file.id}: #{discarded_file.title}  #{discarded_file.file_size/1024}kb #{discarded_file.discarded_at.strftime("%d-%m-%Y:")} was deleted"
+        count_delete += 1
       else
         error_loger.info "#{discarded_file.id}: #{discarded_file.title}  #{discarded_file.file_size/1024}kb #{discarded_file.discarded_at.strftime("%d-%m-%Y:")} was not deleted"
       end
     end
-
+    logger.info "Delete session finished: #{count_delete} files was delete from #{count}"
   end
 
   desc 'show all discarded files from storage'
