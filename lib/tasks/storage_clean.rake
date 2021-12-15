@@ -6,7 +6,7 @@ namespace :storage_clean do
   task delete: :environment do
     logger = Logger.new("log/storage_clean.log")
     error_logger = Logger.new("log/storage_clean_err.log")
-    discarded_files = Storage::Document.where("discarded_at <= ?", outdate).where(user_id: 1)
+    discarded_files = Storage::Document.where("discarded_at <= ?", outdate)#.where(user_id: 1)
     count = discarded_files.count
     logger.info "Start new delete session"
     error_logger.info "Start new delete session"
