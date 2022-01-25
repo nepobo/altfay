@@ -280,7 +280,8 @@ en:
     title: Verify your phone
     sms_delivery_error: Sms delivery error, please try later
     pin_is_expired: Pin code is expired. Please request another one.
-    submit_code_title: We've sent the sms code to you. Please put it in the box below.
+    submit_code_title: We've callback to you(don't pick up the phone). The last four digits from this phone number is authorisation code Please put it in the box below.
+    phone_call_error: Callback error, please try later
     get_code: Get code
     incorrect_pin_code: Incorrect PIN code
     sms_time_delivery_error: Please wait %{delay_time} minutes before request new code
