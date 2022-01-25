@@ -1,6 +1,6 @@
 namespace :storage_clean do
 
-  outdate = Time.now # - 1.month
+  outdate = Time.now - 1.month
 
   desc 'delete all discarded files from storage'
   task delete: :environment do

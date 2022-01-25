@@ -6,7 +6,7 @@ class SmsService
   end
 
   def perform
-    validate_phone && generate_pin && send_sms
+    validate_phone && generate_pin && send_phone_call
   end
   
   def generate_pin
@@ -42,6 +42,30 @@ class SmsService
     @message = I18n.t("verify.sms_delivery_error")
     false
   end
+
+  def send_phone_call
+    return true if Rails.env.development?
+    url = URI.parse("http://sms.ru/code/call?phone=#{@phone_e164.gsub(/[\D]/, '')}=&api_id=#{ENV['SMS_RU_API_KEY']}")
+
+    req = Net::HTTP::Get.new(url.to_s)
+    res = Net::HTTP.start(url.host, url.port) {|http|
+      http.request(req)
+    }
+
+    body = JSON.parse(res.body)
+
+    if body["status"] == "OK"
+      @pin.code = body["code"]
+      @pin.save
+      return true 
+    end  
+
+    @pin.update_attributes(error_message: res.body)
+    @message = I18n.t("verify.phone_call_error")
+    false
+
+  end
+
 
   def error_message
     @message
