@@ -546,7 +546,7 @@ class User < ApplicationRecord
     return true if self.simple_user?
     return true unless self.phone_e164.present?
     country = Phonelib.parse(self.phone_e164).country
-    return true if ["BY", "KZ"].include?(country)
+    #return true if ["BY", "KZ"].include?(country)  #used for limite sms to Belaruss and Kazahstan
     false
   end
 

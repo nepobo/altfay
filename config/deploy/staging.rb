@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "store_clean_rake"
+set :branch, "phone_confirm_registration"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}
