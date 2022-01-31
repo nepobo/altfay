@@ -123,10 +123,10 @@ class Company::Registration
   def generate_username
     @company = Company.find_by_id self.company_id
     if self.company_role == 'tutor'
-      total_teachers = @company.tutors.size
+      total_teachers = @company.tutors.last.id
       ['teacher', @company.id, (total_teachers +1)].join
     else
-      total_pupils = @company.pupils.size
+      total_pupils = @company.pupils.last.id
       ['pupil', @company.id, (total_pupils +1)].join
     end    
   end
