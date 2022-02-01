@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "phone_confirm_registration"
+set :branch, "correcting_user_option_for_school"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}
@@ -14,4 +14,4 @@ set :puma_pid, "#{shared_path}/tmp/pids/puma-beta.pid"
 server '185.26.30.99', user: 'ivan', roles: %w{web app db}
 
 Rake::Task["whenever:update_crontab"].clear_actions
-Rake::Task["rpush:restart"].clear_actions
+Rake::Task["rpush:restart"].clear

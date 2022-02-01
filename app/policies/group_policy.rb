@@ -2,27 +2,27 @@ class GroupPolicy < ApplicationPolicy
   def index?
     user.tutor?
   end
-  
+
   def create?
     user.tutor?
   end
-  
+
   def add_members?
     record.can_be_managed_by?(user)
-  end  
-  
+  end
+
   def update?
     record.can_be_managed_by?(user)
   end
-  
+
   def destroy?
-    user.tutor?
+    user.school_admin? || record.user_id == user.id
   end
-  
+
   def invite?
     record.can_be_managed_by?(user)
-  end      
-  
+  end
+
   class Scope < Scope
     def resolve
       scope.all
