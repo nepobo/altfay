@@ -16,7 +16,8 @@ class GroupPolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.school_admin? || record.user_id == user.id
+    #user.school_admin? || record.user_id == user.id
+    user.school_admin? && user.company_id == record.company_id || record.user_id == user.id
   end
 
   def invite?
