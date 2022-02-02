@@ -1,4 +1,5 @@
 class GroupPolicy < ApplicationPolicy
+ 
   def index?
     user.tutor?
   end
