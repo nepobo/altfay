@@ -10,7 +10,7 @@
   <% end %>
 <% end %>
 
-<% if current_user && current_user.tutor? && !current_user.school_tutor? %>
+<% if current_user && current_user.tutor? && current_user.company_id == nil %>
     <div class="alert alert-danger content-fixed" role="alert">
       <div>
         С 01.04.2022 работа на altfay.com будет доступна только для юридических лиц и муниципальных учебных учреждений,

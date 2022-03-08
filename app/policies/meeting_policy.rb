@@ -1,6 +1,6 @@
 class MeetingPolicy < ApplicationPolicy
   def create?
-    user.school_tutor?
+    user.tutor? && user.company_id != nil
   end
 
   class Scope < Scope
