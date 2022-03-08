@@ -1,8 +1,8 @@
 class MeetingPolicy < ApplicationPolicy
   def create?
-    user.tutor?
+    user.school_tutor?
   end
-    
+
   class Scope < Scope
     def resolve
       scope.all
