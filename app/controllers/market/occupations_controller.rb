@@ -6,7 +6,7 @@ class Market::OccupationsController < ApplicationController
     @occupation = Occupation.friendly.find params[:id]
     redirect_to(tutors_path) && return unless @occupation
     @occupations = Occupation.includes(children: :users).ordered.root
-    @tutors = User.with_occupation(@occupation)
+    @tutors = User.with_role(:tutor).with_occupation(@occupation)
   end
         
 end 
