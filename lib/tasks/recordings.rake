@@ -104,7 +104,7 @@ namespace :recordings do
   task sync: :environment do
     Meeting::Session
     .where('created_at >= ? AND created_at <= ?', 
-          Time.current - 2.hours, Time.current)
+          Time.current - 1.day, Time.current)
     .each do |session|
       next if session.recordings.any?
       
