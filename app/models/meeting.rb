@@ -55,7 +55,7 @@ class Meeting < ApplicationRecord
   before_create :setup
   after_save :check_subscriptions
 
-  validates :name, presence: true
+  validates :name, length: { minimum: 3 }, presence: true
   validates :bbb_id, uniqueness: true
   validates :participant_ids, presence: true, if: :need_participants_validation
   validates :group_ids, presence: true, if: :need_groups_validation
