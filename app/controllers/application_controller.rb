@@ -38,7 +38,7 @@ class ApplicationController < ActionController::Base
 
   def ensure_user_activated?
     return if current_user.activated?
-    # redirect_to account_activation_path(current_user)
+    redirect_to account_activation_path(current_user)
   end
 
   def ensure_user_logged_in
