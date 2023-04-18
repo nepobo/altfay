@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "correcting_user_option_for_school"
+set :branch, "correct_search_tutor_on_market"
 set :rails_env, "staging"
 
 role :app, %w{185.26.30.99}

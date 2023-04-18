@@ -386,11 +386,21 @@ class User < ApplicationRecord
     UserMailer.verify_email(self, url).deliver
   end
 
+  def self.hash_token(token)
+    Digest::SHA2.hexdigest(token)
+  end
+
   # Sets the password reset attributes.
   def create_reset_digest
     self.reset_token = User.new_token
     update_attribute(:reset_digest,  User.digest(reset_token))
     update_attribute(:reset_sent_at, Time.zone.now)
+  end
+
+  def create_activation_token
+    new_token = SecureRandom.urlsafe_base64
+    update(activation_digest: User.hash_token(new_token))
+    new_token
   end
 
   # Sends password reset email.

@@ -38,7 +38,7 @@ class UsersController < ApplicationController
         render :edit, params: { setting: params[:setting] }, status: 422
       end
     else 
-      if @user.update_attributes(user_params)
+      if @user.update(user_params)
         flash[:success] = I18n.t("info_update_success")
         redirect_to edit_user_path(@user, setting: params[:setting])
       else 
@@ -48,7 +48,7 @@ class UsersController < ApplicationController
   end
   
   def update_time_zone
-    if @user.update_attributes(time_zone: user_params[:time_zone])
+    if @user.update(time_zone: user_params[:time_zone])
       flash[:success] = I18n.t("info_update_success")
     else
       flash[:alert] = I18n.t("info_update_error")
@@ -68,7 +68,7 @@ class UsersController < ApplicationController
     redirect_to '/404' unless Rails.configuration.terms
 
     if params[:accept] == "true"
-      current_user.update_attributes(accepted_terms: true)
+      current_user.update(accepted_terms: true)
       login(current_user)
     end
   end
