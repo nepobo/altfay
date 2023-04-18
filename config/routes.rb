@@ -47,11 +47,18 @@ Rails.application.routes.draw do
                               as: :school_login
 
     # Password reset resources.
-    resources :password_resets, only: [:index, :new, :create, :edit, :update] do
-      get :verify_code, on: :collection
-      post :verify, as: :verify, on: :member
-    end
+    # resources :password_resets, only: [:index, :new, :create, :edit, :update] do
+    #   get :verify_code, on: :collection
+    #   post :verify, as: :verify, on: :member
+    # end
 
+    resources :password_resets, only: [:new, :create, :edit, :update]
+
+    scope '/account_activations' do
+      # get '/', to: 'account_activations#show', as: :account_activation
+      get '/edit', to: 'account_activations#edit', as: :edit_account_activation
+      # post '/resend', to: 'account_activations#resend', as: :resend_email
+    end
     # User resources.
     scope '/u' do
       post '/login', to: 'sessions#create', as: :create_session

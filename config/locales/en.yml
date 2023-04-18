@@ -39,7 +39,7 @@ en:
     powered_by: Powered by %{href}.
   forgot_password:
     title: Forgot Password
-    subtitle: Enter your phone number to reset password.
+    subtitle: Enter your email specified at registration
     email: Email
     submit: Submit
   dashboard:

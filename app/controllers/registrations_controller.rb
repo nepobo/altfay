@@ -1,4 +1,6 @@
 class RegistrationsController < ApplicationController
+  include Emailer
+  
   before_action :ensure_unauthenticated, only: [:new, :create]
   skip_before_action :ensure_user_logged_in
   
@@ -9,6 +11,7 @@ class RegistrationsController < ApplicationController
   def create
     @registration = Registration.new(registration_params)
 	  if @registration.register
+      send_activation_email(@registration.user, @registration.user.create_activation_token)
       login(@registration.user)
     else
       render :new, status: 422

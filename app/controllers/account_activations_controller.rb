@@ -11,6 +11,20 @@ class AccountActivationsController < ApplicationController
     end
   end
 
+  # GET /account_activations/edit
+  def edit
+    if @user && !@user.email_verified?
+      @user.activate
+
+      flash[:success] = I18n.t('verify.activated')
+    else
+      flash[:alert] = I18n.t("verify.invalid")
+    end
+
+    redirect_to root_path
+  end
+
+
   def request_code
     sms = SmsService.new({ user: current_user,
                            action_type: 'activate_account' })

@@ -94,15 +94,8 @@ class ApplicationController < ActionController::Base
   helper_method :personal_page
 
   def current_user_default_url
-    return path unless current_user
-    user = current_user
-    if user.school_member?
-      meetings_path
-    elsif user.pupil?
-      meetings_path
-    else
-      meetings_path
-    end
+    return root_path unless current_user
+    meetings_path
   end
   helper_method :current_user_default_url
 

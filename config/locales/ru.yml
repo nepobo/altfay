@@ -40,7 +40,7 @@ ru:
     powered_by: "Работает на %{href}."
   forgot_password:
     title: Забыли пароль
-    subtitle: Введите ваш номер телефона
+    subtitle: Введите ваш Email, указанный при регистрации
     email: Email
     submit: Отправить
   dashboard:

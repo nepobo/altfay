@@ -386,11 +386,24 @@ class User < ApplicationRecord
     UserMailer.verify_email(self, url).deliver
   end
 
+  def self.hash_token(token)
+    Digest::SHA2.hexdigest(token)
+  end
+
   # Sets the password reset attributes.
   def create_reset_digest
-    self.reset_token = User.new_token
-    update_attribute(:reset_digest,  User.digest(reset_token))
-    update_attribute(:reset_sent_at, Time.zone.now)
+    # self.reset_token = User.new_token
+    # update_attribute(:reset_digest,  User.digest(reset_token))
+    # update_attribute(:reset_sent_at, Time.zone.now)
+    new_token = SecureRandom.urlsafe_base64
+    update(reset_digest: User.hash_token(new_token), reset_sent_at: Time.zone.now)
+    new_token
+  end
+
+  def create_activation_token
+    new_token = SecureRandom.urlsafe_base64
+    update(activation_digest: User.hash_token(new_token))
+    new_token
   end
 
   # Sends password reset email.
@@ -571,12 +584,7 @@ class User < ApplicationRecord
 
     def set_phone_e164
       cphone = Phonelib.parse(self.phone)
-      update_attributes(phone_e164: cphone.e164,
-                        phone_verified: skip_phone_verification?)
-
-      SmsService.new({ user: self,
-                       action_type: "activate_account" })
-                .perform unless skip_phone_verification?
+      update(phone_e164: cphone.e164)
     end
 
     def create_reset_activation_digest(token)
