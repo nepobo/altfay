@@ -1,32 +1,35 @@
 <% content_for :content_body_class, 'content-fixed content-auth' %>
 
 <div class="row align-items-center justify-content-center no-gutters">
+  <div class="col-12 col-md-5 col-lg-4 py-8 py-md-11">
+    <h5 class="fw-light mb-4"><%= t("reset_password.subtitle") %></h5>
 
-    <div class="col-12 col-md-5 col-lg-4 py-8 py-md-11">
+    <%= form_for(@user, url: password_reset_path(params[:id]), method: :put, html: {class: "mb-6", 'data-turbo'=>'false'}) do |f| %>
 
-        <div class="card">
-          <div class="card-body">
-            <h1 class="font-bold text-center tx-24 mg-b-20"><%= t("reset_password.subtitle") %></h1>
-            
-            <%= form_for(@user, url: password_reset_path(@user), method: :put, html: {class: "mb-6"}) do |f| %>
-              
-              <%= render 'shared/alert', message: @error if @error %>
-            
-              <div class="form-group">
-                <%= f.label :password, class: "sr-only" %>
-                <%= f.password_field :password, class: 'form-control form-control-lg', placeholder: true %>
-              </div>
-            
-              <div class="form-group">
-                <%= f.label :password_confirmation, class: "sr-only" %>
-                <%= f.password_field :password_confirmation, class: 'form-control form-control-lg', placeholder: true %>
-              </div>  
+      <%= render 'shared/alert', message: @error if @error %>
 
-              <%= f.submit t('reset_password.update'), class: "btn btn-lg btn-block btn-primary" %>
-              <%= link_to t("cancel"), root_path, class: "btn btn-lg btn-block btn-light" %>
-            <% end %>
-          </div>
+      <div class="mb-4">
+        <%= f.label :password, class: "form-label" %>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i class="fas fa-lock"></i></span>
+          <%= f.password_field :password, class: "form-control border-0 bg-light rounded-end ps-1", placeholder: true, required: true %>
         </div>
+      </div>
 
-    </div>
+      <div class="mb-4">
+        <%= f.label :password_confirmation, class: "form-label" %>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i class="fas fa-lock"></i></span>
+          <%= f.password_field :password_confirmation, class: "form-control border-0 bg-light rounded-end ps-1", placeholder: true, required: true %>
+        </div>
+      </div>
+
+      <div class="align-items-center">
+        <div class="d-grid">
+          <%= f.submit t('reset_password.update'), class: "btn btn-primary mt-3" %>
+          <%= link_to t("cancel"), root_path, class: "btn btn-link mt-2" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 </div>

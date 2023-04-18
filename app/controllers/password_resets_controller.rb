@@ -1,28 +1,31 @@
 class PasswordResetsController < ApplicationController
+  include Emailer
+
   skip_before_action :ensure_user_logged_in
   before_action :find_user,  only: [:edit, :update]
-  before_action :authenticated?, only: [:edit, :update]
+  before_action :check_expiration, only: [:edit, :update]
   
   def index
     redirect_to new_password_reset_path
   end
 
   def create
-    @user = User.find_by_phone_number(params[:password_reset][:phone])
+    @user = User.find_by_email(params[:email])
     if @user
       session[:pr_user_id] = @user.id
-      
-      sms = SmsService.new({ user: @user,
-                             action_type: 'reset_password' })
+      send_password_reset_email(@user, @user.create_reset_digest)
+      redirect_to root_path
+      # sms = SmsService.new({ user: @user,
+      #                        action_type: 'reset_password' })
 
-      if sms.perform
-        redirect_to verify_code_password_resets_path
-      else
-        @error = sms.error_message
-        render :new, status: 422
-      end
+      # if sms.perform
+      #   redirect_to verify_code_password_resets_path
+      # else
+      #   @error = sms.error_message
+      #   render :new, status: 422
+      # end
     else
-      flash[:alert] = t('no_user_phone_exists')
+      flash[:alert] = t('no_user_email_exists')
       redirect_to new_password_reset_path
     end
   end
@@ -72,14 +75,20 @@ class PasswordResetsController < ApplicationController
   private
 
   def find_user
-    @user = User.find_by_uid params[:id] 
+    # @user = User.find_by_uid params[:id] 
+    @user = User.find_by(reset_digest: User.hash_token(params[:id]))
+    unless @user
+      flash[:alert] = I18n.t("reset_password.invalid_token")
+      return redirect_to new_password_reset_url
+    end
   end
 
   def user_params
     params.require(:user).permit(:password, :password_confirmation)
   end
   
-  def authenticated?
-    redirect_to not_found_page_path unless session[:authenticated]
-  end  
+  def check_expiration
+    redirect_to new_password_reset_url,
+                alert: I18n.t("expired_reset_token") if @user.password_reset_expired?
+  end
 end
