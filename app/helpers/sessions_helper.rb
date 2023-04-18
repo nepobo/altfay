@@ -10,7 +10,7 @@ module SessionsHelper
                                    domain: ".#{app_config.host}"
                                  }
 		end
-
+    
     if Rails.configuration.enable_sms_verification
       check_phone_verified(user)
     else 

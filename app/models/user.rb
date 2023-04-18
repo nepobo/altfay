@@ -581,12 +581,7 @@ class User < ApplicationRecord
 
     def set_phone_e164
       cphone = Phonelib.parse(self.phone)
-      update_attributes(phone_e164: cphone.e164,
-                        phone_verified: skip_phone_verification?)
-
-      SmsService.new({ user: self,
-                       action_type: "activate_account" })
-                .perform unless skip_phone_verification?
+      update(phone_e164: cphone.e164)
     end
 
     def create_reset_activation_digest(token)
