@@ -2,7 +2,9 @@ class AccountActivationsController < ApplicationController
   include Verifier
 
   before_action :ensure_unauthenticated
+  before_action :find_user_by_token, only: :edit
   skip_before_action :ensure_user_activated?
+  skip_before_action :ensure_user_logged_in
 
   def new
     unless current_user.allowed_to_send_new_pin_for_action?('activate_account')
@@ -15,12 +17,10 @@ class AccountActivationsController < ApplicationController
   def edit
     if @user && !@user.email_verified?
       @user.activate
-
       flash[:success] = I18n.t('verify.activated')
     else
       flash[:alert] = I18n.t("verify.invalid")
     end
-
     redirect_to root_path
   end
 
@@ -59,9 +59,20 @@ class AccountActivationsController < ApplicationController
 
   private
 
+  def find_user_by_token
+    unless params[:token].present?
+      flash[:alert] = I18n.t("verify.invalid")
+      redirect_to(root_path) and return
+    end
+    @user = User.find_by!(activation_digest: User.hash_token(params[:token]))
+  end
+
+  def find_user_by_digest
+    @user = User.find_by!(activation_digest: params[:digest])
+  end
+
   def ensure_unauthenticated
-    redirect_to(tutor_contacts_path) && return if current_user &&
-                                                  current_user.activated?
+    redirect_to(root_path) && return if current_user&.email_verified?
   end
 
   def approve_invitation
