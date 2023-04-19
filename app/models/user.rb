@@ -371,15 +371,12 @@ class User < ApplicationRecord
 
   # Activates an account and initialize a users main room
   def activate
-    update_attribute(:phone_verified, true)
-    update_attribute(:activated_at, Time.zone.now)
-    save
+    update(email_verified: true, activated_at: Time.zone.now, activation_digest: nil)
   end
 
   def activated?
-    return true unless Rails.configuration.enable_sms_verification
     return true if self.simple_user?
-    phone_verified
+    phone_verified || email_verified
   end
 
   def send_activation_email(url)

@@ -6,7 +6,7 @@ module Emailer
   # Sends account activation email.
   def send_activation_email(user, token)
     begin
-      UserMailer.verify_email(user, user_verification_link(token)).deliver
+      SendActivationEmailJob.perform_async(user, user_verification_link(token))
     rescue => e
       Rollbar.error(e)
       logger.error "Support: Error in email delivery: #{e}"
@@ -19,7 +19,7 @@ module Emailer
   # Sends password reset email.
   def send_password_reset_email(user, token)
     begin
-      UserMailer.password_reset(user, reset_link(token)).deliver_now
+      SendResetPasswordEmailJob.perform_async(user, reset_link(token))
     rescue => e
       Rollbar.error(e)
       logger.error "Support: Error in email delivery: #{e}"
