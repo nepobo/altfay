@@ -23,6 +23,6 @@ class PersonalPagesController < ApplicationController
   def check_page_published
     #allow to page owner view page even it is not published 
     return if current_user == personal_page.owner
-    redirect_to root_url(subdomain: false) unless personal_page.published?
+    redirect_to root_url(subdomain: false) unless @personal_page.company || personal_page.published?
   end
 end
