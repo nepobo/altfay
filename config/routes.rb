@@ -103,19 +103,19 @@ Rails.application.routes.draw do
 
       resources :occupations, only: :show
 
-      resources :courses, only: :index
-      get 'courses/:category_id',
-          to: 'courses#category',
-          as: :courses_category
-      get 'courses/:category_id/:id',
-          to: 'courses#show',
-          as: :course
+      # resources :courses, only: :index
+      # get 'courses/:category_id',
+      #     to: 'courses#category',
+      #     as: :courses_category
+      # get 'courses/:category_id/:id',
+      #     to: 'courses#show',
+      #     as: :course
 
-      resources :orders, only: [:show, :create] do
-        post :process_payment, on: :member
-        get :complete, on: :member
-        post :create_free, on: :collection
-      end
+      # resources :orders, only: [:show, :create] do
+      #   post :process_payment, on: :member
+      #   get :complete, on: :member
+      #   post :create_free, on: :collection
+      # end
 
       resources :search, only: :index, as: :market_search
     end
@@ -144,10 +144,10 @@ Rails.application.routes.draw do
 
       resources :videos, only: :show
 
-      resources :courses, only: [:index, :show]
-      get 'courses/:id/lecture/:lection_id',
-          to: 'courses#lecture',
-          as: :course_lection
+      # resources :courses, only: [:index, :show]
+      # get 'courses/:id/lecture/:lection_id',
+      #     to: 'courses#lecture',
+      #     as: :course_lection
 
       resources :transformation_courses, only: :show do
         get :intro, on: :member
@@ -261,35 +261,35 @@ Rails.application.routes.draw do
 
       resources :events, only: :index
 
-      resources :courses do
-        get :preview, on: :member
-        get :preview_package, on: :member
-        get :export_users, on: :member
-        scope module: 'courses' do
-          resources :surveys do
-            get :report, on: :member
-            get :export_answers, on: :member
-          end
-        end
-      end
-      get '/courses/:id/curriculum',
-          to: 'courses#show',
-          as: :course_curriculum
-      get '/courses/:id/price',
-          to: 'courses#show',
-          as: :course_price
-      get '/courses/:id/publication',
-          to: 'courses#show',
-          as: :course_publication
-      get '/courses/:id/users',
-          to: 'courses#show',
-          as: :course_users
-      get '/courses/:id/package_items',
-          to: 'courses#show',
-          as: :course_package_items
-      get 'courses/:course_slug/lecture/:lection_id',
-          to: 'courses#lecture',
-          as: :course_lection
+      # resources :courses do
+      #   get :preview, on: :member
+      #   get :preview_package, on: :member
+      #   get :export_users, on: :member
+      #   scope module: 'courses' do
+      #     resources :surveys do
+      #       get :report, on: :member
+      #       get :export_answers, on: :member
+      #     end
+      #   end
+      # end
+      # get '/courses/:id/curriculum',
+      #     to: 'courses#show',
+      #     as: :course_curriculum
+      # get '/courses/:id/price',
+      #     to: 'courses#show',
+      #     as: :course_price
+      # get '/courses/:id/publication',
+      #     to: 'courses#show',
+      #     as: :course_publication
+      # get '/courses/:id/users',
+      #     to: 'courses#show',
+      #     as: :course_users
+      # get '/courses/:id/package_items',
+      #     to: 'courses#show',
+      #     as: :course_package_items
+      # get 'courses/:course_slug/lecture/:lection_id',
+      #     to: 'courses#lecture',
+      #     as: :course_lection
 
     end
 
@@ -471,31 +471,31 @@ Rails.application.routes.draw do
 
        resources :invitations, only: :create
 
-       resources :courses do
-         scope module: 'courses' do
-           resources :sections do
-             put :sort, on: :collection
-             resources :lections do
-               member do
-                 put :add_content
-                 put :add_resources
-                 put :add_link
-                 delete :remove_resource
-                 delete :remove_link
-               end
-               put :sort, on: :collection
-             end
-           end
-           resources :lection_trackers, only: [:index, :create] do
-             put :complete_lection, on: :collection
-           end
-           resources :licenses, only: :index
-           resources :package_items, only: [:index, :create] do
-             post :delete_items, on: :collection
-             put :sort, on: :collection
-           end
-         end
-       end
+      #  resources :courses do
+      #    scope module: 'courses' do
+      #      resources :sections do
+      #        put :sort, on: :collection
+      #        resources :lections do
+      #          member do
+      #            put :add_content
+      #            put :add_resources
+      #            put :add_link
+      #            delete :remove_resource
+      #            delete :remove_link
+      #          end
+      #          put :sort, on: :collection
+      #        end
+      #      end
+      #      resources :lection_trackers, only: [:index, :create] do
+      #        put :complete_lection, on: :collection
+      #      end
+      #      resources :licenses, only: :index
+      #      resources :package_items, only: [:index, :create] do
+      #        post :delete_items, on: :collection
+      #        put :sort, on: :collection
+      #      end
+      #    end
+      #  end
 
        resources :surveys, only: [:index, :show, :update, :destroy] do
          scope module: 'surveys' do
