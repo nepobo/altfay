@@ -4,7 +4,7 @@ class PersonalPagesController < ApplicationController
   skip_before_action :ensure_user_logged_in
   
   before_action :check_page_present
-  #before_action :check_page_published
+  before_action :check_page_published
   
   def index
     if @personal_page.company &&
