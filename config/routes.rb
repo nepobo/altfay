@@ -386,7 +386,7 @@ Rails.application.routes.draw do
 
     resources :potential_tutors, only: :create
 
-    resources :inquiries, only: :create
+    # resources :inquiries, only: :create
 
     resources :meetings, param: :meeting_uid do
       member do
