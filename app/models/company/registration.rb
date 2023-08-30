@@ -124,9 +124,11 @@ class Company::Registration
     @company = Company.find_by_id self.company_id
     if self.company_role == 'tutor'
       total_teachers = @company.tutors.last.id
+      total_teachers = User.last.id if User.last.id > total_teachers
       ['teacher', @company.id, (total_teachers +1)].join
     else
       total_pupils = @company.pupils.last.id
+      total_pupils = User.last.id if User.last.id > total_pupils
       ['pupil', @company.id, (total_pupils +1)].join
     end    
   end
