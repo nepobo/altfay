@@ -1,6 +1,6 @@
 <% url = meeting.new_record? ? company_meetings_path(@company) : company_meeting_path(@company, meeting) %>
 
-<%= form_for meeting, as: :meeting, url: url, remote: false, method: meeting.new_record? ? :post : :put, html: {class: "card", data: { modal: true }} do |f|  %>
+<%= form_for meeting, as: :meeting, url: url, local: true, method: meeting.new_record? ? :post : :put, html: {class: "card", data: { modal: true }} do |f|  %>
   <div class="card-body">
     <div class="form-group">
       <%= f.hidden_field :creator_id, value: current_user.id %>
