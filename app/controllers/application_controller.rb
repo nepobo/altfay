@@ -83,6 +83,10 @@ class ApplicationController < ActionController::Base
   end
   helper_method :current_user
 
+  def browser_prefer_locale
+    extract_locale_from_accept_language_header
+  end
+
   def current_company
     @current_company ||= personal_page&.company
   end
@@ -107,6 +111,10 @@ class ApplicationController < ActionController::Base
   helper_method :redirect_back_url
 
   private
+
+    def extract_locale_from_accept_language_header
+      request.env['HTTP_ACCEPT_LANGUAGE'].scan(/^[a-z]{2}/).first
+    end
 
     def user_not_authorized(exception)
       policy_name = exception.policy.class.to_s.underscore
