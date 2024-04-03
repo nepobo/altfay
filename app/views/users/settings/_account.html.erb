@@ -2,7 +2,6 @@
   <h4><%= t("settings.account.subtitle") %></h4>
 </div>
 <hr>
-
 <%= form_for @user, url: update_user_path, method: :patch do |f|  %>
   <%= hidden_field_tag :setting, "account" %>
   <div class="form-group">
@@ -44,7 +43,7 @@
           <%= phone_field_tag :short_phone, @user.phone_e164, class: "form-control phone-input #{form_is_invalid?(@user, :phone)}", placeholder: t("phone"), data: {country: get_country_by_phone(@user.phone_e164), input: "user[phone]", script: asset_url('libphonenumber/utils.js'), "phone-input-target" => "input"} %>
         </div>
         <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:phone).first %></div>
-      </div> 
+      </div>
     </div>
     <br>
     <div class="row">
@@ -54,7 +53,7 @@
           <%= f.text_field :email, class: "form-control #{form_is_invalid?(@user, :email)}", placeholder: t("email") %>
         </div>
         <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:email).first %></div>
-      </div> 
+      </div>
     </div>
     <br>
     <% unless current_user.school_pupil? %>
@@ -65,13 +64,12 @@
             <%= f.time_zone_select :time_zone, nil, {}, class: "form-control #{form_is_invalid?(@user, :time_zone)}" %>
           </div>
           <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:time_zone).first %></div>
-        </div> 
-      </div>    
+        </div>
+      </div>
       <br>
     <% end %>
     <%= f.label t("settings.account.language"), class: "form-label" %>
-    <%= f.select :language, language_options, {}, { class: "form-control custom-select" } %> 
-
+    <%= f.select :language, language_options, {}, { class: "form-control custom-select" } %>
     <%= f.label t("settings.account.image"), class: "form-label mt-5" %>
     <div class="row">
       <div class="col-sm-2 col-12">
@@ -79,9 +77,15 @@
           <%= user_avatar(user: current_user, size: 'xl', show_online_status: false) %>
         </span>
       </div>
-      <div class="col-sm-10 col-12 mt-5">
-        <%= f.file_field :avatar %>
+      <div class="col-sm-10 col-12 mt-2 file-upload" id="file-upload">
+        <%= f.file_field :avatar, class: "restrict-upload", id: 'upload-confirm' %>
         <%= f.hidden_field :avatar_cache %>
+        <div class="confirm-upload mt-3">
+          <label for="confirm_upload">
+            <input id="confirm_upload" type="checkbox" onclick="$('#upload-confirm').toggleClass('restrict-upload');$('#file-upload').toggleClass('file-upload');" >
+            &nbsp;<%= t 'terms.avatar_upload'  %>
+          </label>
+        </div>
       </div>
     </div>
   </div>
