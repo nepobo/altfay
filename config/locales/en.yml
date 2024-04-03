@@ -266,6 +266,7 @@ en:
     accept: I have read and accept the %{href}
     accept_existing: I accept the Privacy Policy
     title: Privacy Policy
+    avatar_upload: Allow Altfay to store downloaded data for display within the site to other users?
   test_install: >
     This deployment is using a pre-configured testing server, you should replace this with your own.
     For details, see the %{href}.
