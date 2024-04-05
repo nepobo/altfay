@@ -1,0 +1,30 @@
+<div class="masthead text-white text-center schools-page">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-9 mx-auto mt-5">
+        <h1 class="mb-5">Удаление аккаунта</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="mg-t-20 mg-b-30">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <p>Для удаления аккаунта в нашем приложении, пожалуйста, прочитайте и согласитесь с следующими условиями:</p>
+        <ul>
+          <li>Вся ваша личная информация, включая данные о профиле, сообщения и файлы, будут удалены без возможности восстановления.</li>
+          <li>В случае удаления аккаунта, все платные подписки и покупки будут аннулированы, и возврат средств не будет осуществлен.</li>
+          <li>После удаления аккаунта вы больше не сможете получать доступ к функциям и сервисам нашего приложения.</li>
+          <li>Для удаления аккаунта необходимо подтвердить ваше действие дважды, чтобы исключить случайное удаление.</li>
+          <li>Процесс удаления аккаунта происходит сразу после Вашего подтверждения.</li>
+        </ul>
+        <p>Если вы согласны с этими условиями и хотите удалить свой аккаунт, пожалуйста, следуйте инструкциям в настройках приложения.</p>
+        <% if current_user && !current_user.school_member? %>
+          <%= active_link_to t("settings.delete.link"), edit_user_path(current_user, setting: "delete"), class: "nav-link text-danger", active: { setting: "delete" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

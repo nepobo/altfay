@@ -1,0 +1,30 @@
+<div class="masthead text-white text-center schools-page">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-9 mx-auto mt-5">
+        <h1 class="mb-5">Delete account</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="mg-t-20 mg-b-30">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <p>To delete an account in our application, please read and agree to the following terms:</p>
+        <ul>
+          <li>All of your personal information, including profile data, messages and files, will be permanently deleted.</li>
+          <li>If your account is deleted, all paid subscriptions and purchases will be canceled and no refunds will be issued.</li>
+          <li>After deleting your account, you will no longer be able to access the features and services of our application.</li>
+          <li>To delete your account, you must confirm your action twice to prevent accidental deletion.</li>
+          <li>The account deletion process occurs immediately after your confirmation.</li>
+        </ul>
+        <p>If you agree to these terms and want to delete your account, please follow the instructions in the application settings.</p>
+        <% if current_user && !current_user.school_member? %>
+          <%= active_link_to t("settings.delete.link"), edit_user_path(current_user, setting: "delete"), class: "nav-link text-danger", active: { setting: "delete" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>
