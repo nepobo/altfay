@@ -410,6 +410,7 @@ Rails.application.routes.draw do
 
     post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
 
+    get :delete_account_agreement, to: 'static#delete_account_agreement'
     get :agreement, to: 'static#agreement'
     get 'android-app', to: 'static#android_app'
     match '/terms', to: 'users#terms', via: [:get, :post]
