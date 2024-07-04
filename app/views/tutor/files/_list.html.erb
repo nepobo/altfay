@@ -18,11 +18,11 @@
         <%= render "tutor/files/folder", folder: folder %>
       <% end %>
     </div>
-  <% end %> 
+  <% end %>
   <% if files.any? %>
     <hr class="mg-y-40 bd-0">
     <label class="d-block tx-medium tx-10 tx-uppercase tx-sans tx-spacing-1 tx-color-03 mg-b-15"><%= t("file.files") %></label>
-    <div class="row sortable" data-url="<%= sort_tutor_files_path %>">
+    <div class="row sortable" data-url="<%= sort_tutor_files_path %>" data-controller="download">
       <br/>
       <% files.each do |file| %>
         <% if file.video? %>
@@ -64,6 +64,9 @@
             <%= link_to edit_tutor_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
+            <%= link_to document.url, class: "dropdown-item rename", 'data-action' => 'download#starthelp', 'data-name' => file.name, 'data-url' => document.url do %>
+              <i data-feather="download"></i> <%= t("download") %>
+            <% end %>
             <!--
             <%#= link_to show_share_dialog_tutor_file_path(file), class: "dropdown-item copy", data: { modal: true } do %>
               <i data-feather="share"></i> <%#= t("share") %>
@@ -80,7 +83,7 @@
             <% end %>
           <% end %>
         <% end %>
-      <% end %>  
+      <% end %>
     </div>
-  <% end %>   
+  <% end %>
 <% end %>
