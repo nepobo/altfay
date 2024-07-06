@@ -48,6 +48,10 @@
             <%= link_to show_move_dialog_tutor_file_path(file, source_folder_id: source_folder&.id), class: "dropdown-item move", data: { modal: true } do %>
               <i data-feather="folder"></i> <%= t("move") %>
             <% end %>
+            <%= link_to '', class: "dropdown-item rename", 'data-controller' => "download",'data-action' => 'download#starthelp', 
+                                   'data-name' => file.name, 'data-url' => file.url do %>
+              <i data-feather="download"></i> <%= t("download") %>
+            <% end %>
             <%= link_to tutor_file_path(file), method: :delete, remote: true, class: "dropdown-item delete", data: { confirm: t("file.destroy_confirm") } do %>
               <i data-feather="trash"></i> <%= t("destroy") %>
             <% end %>
@@ -64,7 +68,8 @@
             <%= link_to edit_tutor_file_path(file), class: "dropdown-item rename", data: { modal: true } do %>
               <i data-feather="edit"></i> <%= t("edit") %>
             <% end %>
-            <%= link_to document.url, class: "dropdown-item rename", 'data-controller' => "download",'data-action' => 'download#starthelp', 'data-name' => file.name, 'data-url' => document.url do %>
+            <%= link_to '', class: "dropdown-item rename", 'data-controller' => "download",'data-action' => 'download#starthelp', 
+                                                           'data-name' => file.name, 'data-url' => document.url do %>
               <i data-feather="download"></i> <%= t("download") %>
             <% end %>
             <!--
