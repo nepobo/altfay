@@ -2,9 +2,9 @@ Rails.application.configure do
   #  logger = ActiveSupport::Logger.new(STDOUT)
   #  logger.formatter = config.log_formatter
   #  config.logger = ActiveSupport::TaggedLogging.new(logger)
-   config.i18n.fallbacks = true
-   config.i18n.default_locale = :ru
-# Settings specified here will take precedence over those in config/application.rb.
+  config.i18n.fallbacks = true
+  config.i18n.default_locale = :ru
+  # Settings specified here will take precedence over those in config/application.rb.
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development
@@ -18,12 +18,12 @@ Rails.application.configure do
   config.consider_all_requests_local = true
 
   # Enable/disable caching. By default caching is disabled.
-  if Rails.root.join('tmp', 'caching-dev.txt').exist?
+  if Rails.root.join("tmp", "caching-dev.txt").exist?
     config.action_controller.perform_caching = true
 
     config.cache_store = :memory_store
     config.public_file_server.headers = {
-      'Cache-Control' => "public, max-age=#{2.days.to_i}"
+      "Cache-Control" => "public, max-age=#{2.days.to_i}",
     }
   else
     config.action_controller.perform_caching = false
@@ -68,7 +68,7 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
-  config.action_mailer.asset_host = 'http://altfay.local:3000'
+  config.action_mailer.asset_host = "http://altfay.local:3000"
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
@@ -94,10 +94,10 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
-  config.hosts << 'altfay.local'
+  config.hosts << "altfay.local"
   config.hosts << /[a-z0-9]+\.altfay\.local/
 
-  Rails.application.routes.default_url_options[:host] = 'altfay.local'
+  Rails.application.routes.default_url_options[:host] = "altfay.local"
 
   config.host = "altfay.local"
   config.base_url = "http://altfay.local:3000"
@@ -105,5 +105,5 @@ Rails.application.configure do
   config.video_stream_url = "http://localhost:4000/"
   config.media_server_upload_endpoint = "http://localhost:4000/files/"
   config.payment_url = "https://mpi.mkb.ru:9443/MPI_payment/"
-  config.payment_signature_password = '1LsLNYeg'
+  config.payment_signature_password = "1LsLNYeg"
 end
