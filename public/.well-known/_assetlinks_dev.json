@@ -1,5 +1,0 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target" : { "namespace": "android_app", "package_name": "com.altfay",
-               "sha256_cert_fingerprints": ["61:E8:E8:F5:6A:32:0B:4B:13:CD:D3:B2:C3:95:E8:D3:3E:2D:08:E4:E0:94:9E:20:DF:C6:C0:6C:7E:94:E1:F4"] }
-}]
