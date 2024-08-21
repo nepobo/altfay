@@ -125,3 +125,5 @@ vendor/extensions/**/spec/dummy
 /yarn-error.log
 yarn-debug.log*
 .yarn-integrity
+
+/config/credentials/production.key
