@@ -1,6 +1,5 @@
-set :application, 'fay'
+set :application, "fay"
 set :repo_url, "ssh://git@git.altfay.com:16385/altfay.com/altfay.git"
-
 
 #ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }
 #set :scm, :git
@@ -10,7 +9,7 @@ set :ssh_options, forward_agent: true
 set :puma_threads, [4, 16]
 set :puma_workers, 2
 set :puma_access_log, "#{release_path}/log/puma.error.log"
-set :puma_error_log,  "#{release_path}/log/puma.access.log"
+set :puma_error_log, "#{release_path}/log/puma.access.log"
 set :puma_preload_app, true
 set :puma_worker_timeout, nil
 set :puma_init_active_record, true
@@ -18,7 +17,7 @@ set :puma_init_active_record, true
 set :deploy_via, :remote_cache
 set :keep_releases, 5
 
-set :linked_files, %w(.env config/database.yml)
+set :linked_files, %w(.env config/database.yml config/credentials/production.key)
 set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle
                      public/uploads public/system node_modules)
 
@@ -26,43 +25,43 @@ set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle
 
 # ----- RBENV ----------
 set :rbenv_type, :user
-set :rbenv_ruby, '2.6.0'
+set :rbenv_ruby, "2.6.0"
 set :rbenv_prefix, "RBENV_ROOT=#{fetch(:rbenv_path)} RBENV_VERSION=#{fetch(:rbenv_ruby)} #{fetch(:rbenv_path)}/bin/rbenv exec"
 set :rbenv_roles, :all
 
 set :nvm_type, :user # or :system, depends on your nvm setup
-set :nvm_node, 'v12.14.1'
+set :nvm_node, "v12.14.1"
 set :nvm_map_bins, %w{node npm yarn}
 
 set :yarn_target_path, -> { release_path } #
-set :yarn_flags, '--silent --no-progress'    # default
+set :yarn_flags, "--silent --no-progress"    # default
 set :yarn_roles, :all                        # default
 set :yarn_env_variables, {}
 
 set :default_env, {
-   PATH: '$HOME/.nvm/versions/node/v12.14.1/bin/:$PATH',
-   NODE_ENVIRONMENT: 'production'
+  PATH: "$HOME/.nvm/versions/node/v12.14.1/bin/:$PATH",
+  NODE_ENVIRONMENT: "production",
 }
 
 namespace :deploy do
-  desc 'Initial Deploy'
+  desc "Initial Deploy"
   task :initial do
     on roles(:app) do
-      before 'deploy:restart', 'puma:start'
-      invoke 'deploy'
+      before "deploy:restart", "puma:start"
+      invoke "deploy"
     end
   end
 
-  desc 'Restart application'
+  desc "Restart application"
   task :restart do
     on roles(:app), in: :sequence, wait: 5 do
-      invoke 'puma:restart'
+      invoke "puma:restart"
     end
   end
 
   #after  :finishing,    :compile_assets
-  after  :finishing,    :cleanup
-  after  :finishing,    :restart
+  after :finishing, :cleanup
+  after :finishing, :restart
 end
 
 # ps aux | grep puma    # Get puma pid

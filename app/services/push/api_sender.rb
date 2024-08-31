@@ -5,15 +5,15 @@ class Push::ApiSender
     @title = title
     @link = link
     @tag = tag
-    @app_name = "altfay_app"
+    @app_name = "altfay"
   end
 
   def perform
-    rpush_proxy_post
+    fcn_push_proxy_post
   end
 
-  def rpush_proxy_post
-    url = URI.parse(ENV["RPUSH_API_SERVER"])
+  def fcn_push_proxy_post
+    url = URI.parse(Rails.application.credentials.rpush[:api_gate])
     http = Net::HTTP.new(url.host, url.port)
     http.use_ssl = true if url.scheme == "https"
     request = Net::HTTP::Post.new(url.path)
