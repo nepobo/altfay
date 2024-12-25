@@ -1,46 +1,46 @@
 <footer class="footer bg-light">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-11 h-100 text-center text-lg-left my-auto">
-          <ul class="list-inline mb-2">
-            <li class="list-inline-item">
-              <%= link_to 'Организации', organizations_url(subdomain: nil) %>
-            </li>
-            <li class="list-inline-item">⋅</li>
-            <li class="list-inline-item">
-              <%= link_to 'Школы', schools_url(subdomain: nil) %>
-            </li>
-            <li class="list-inline-item">⋅</li>
-            <li class="list-inline-item">
-              <%= link_to 'Сведения о юридическом лице', contacts_url(subdomain: nil) %>
-            </li>
-            <li class="list-inline-item">⋅</li>
-            <li class="list-inline-item">
-              <a href='privacy_policy.html' target='_blank'>Политика конфиденциальности</a>
-            </li>
-            <li class="list-inline-item">
-              <a href=<%= agreement_path %> target='_blank'>Пользовательское соглашение</a>
-            </li>
-            <li class="list-inline-item">⋅</li>
-            <li class="list-inline-item">
-              <% if I18n.locale == :ru %>
-                <%= link_to update_user_language_path(locale: :en), method: :patch do %>EN<% end %>
-              <% else %>
-                <%= link_to update_user_language_path(locale: :ru), method: :patch do %>RU<% end %>  
-              <% end %>
-            </li>
-          </ul>
-          <p class="text-muted small mb-4 mb-lg-0">Copyright &copy; <%= Date.current.year %> Altfay.com. Все права защищены.</p>
-        </div>
-        <div class="col-lg-1 h-100 text-center text-lg-right my-auto">
-          <ul class="list-inline mb-0">
-            <li class="list-inline-item mr-3">
-              <a href="https://www.youtube.com/channel/UCbH3X940s0xhdwsSd5GlWaw/videos?view=0&sort=p" target="_blank">
-                <i class="fab fa-youtube fa-2x fa-fw"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-11 h-100 text-center text-lg-left my-auto">
+        <ul class="list-inline mb-2">
+          <li class="list-inline-item">
+            <%= link_to 'Организации', organizations_url(subdomain: nil) %>
+          </li>
+          <li class="list-inline-item">⋅</li>
+          <li class="list-inline-item">
+            <%= link_to 'Школы', schools_url(subdomain: nil) %>
+          </li>
+          <li class="list-inline-item">⋅</li>
+          <li class="list-inline-item">
+            <%= link_to 'Сведения о юридическом лице', contacts_url(subdomain: nil) %>
+          </li>
+          <li class="list-inline-item">⋅</li>
+          <li class="list-inline-item">
+            <a href='privacy_policy.html' target='_blank'>Политика конфиденциальности</a>
+          </li>
+          <li class="list-inline-item">
+            <a href=<%= agreement_path %> target='_blank'><%= t('user_agreement') %></a>
+          </li>
+          <li class="list-inline-item">⋅</li>
+          <li class="list-inline-item">
+            <% if I18n.locale == :ru %>
+              <%= link_to update_user_language_path(locale: :en), method: :patch do %>EN<% end %>
+            <% else %>
+              <%= link_to update_user_language_path(locale: :ru), method: :patch do %>RU<% end %>
+            <% end %>
+          </li>
+        </ul>
+        <p class="text-muted small mb-4 mb-lg-0">Copyright &copy; <%= Date.current.year %> Altfay.com. Все права защищены.</p>
+      </div>
+      <div class="col-lg-1 h-100 text-center text-lg-right my-auto">
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item mr-3">
+            <a href="https://www.youtube.com/channel/UCbH3X940s0xhdwsSd5GlWaw/videos?view=0&sort=p" target="_blank">
+              <i class="fab fa-youtube fa-2x fa-fw"></i>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
-  </footer>
+  </div>
+</footer>
