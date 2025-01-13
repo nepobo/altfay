@@ -1,6 +1,7 @@
 # Locale.
 
 ru:
+  user_agreement: Договор оферты
   views:
     pagination:
       first: "&laquo; First"
