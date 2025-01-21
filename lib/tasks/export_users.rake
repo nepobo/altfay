@@ -20,7 +20,7 @@ namespace :users do
       page_id = User.find(user_id).page&.id
       if page_id
         source_dir_page = "./public/uploads/personal_page/user_avatar/#{page_id}"
-        target_dir_page = "#{export_dir}/personal_page/user_avatar/#{page_id}"
+        target_dir_page = "#{export_dir}/personal_page/user_avatar/#{user_id}"
         FileUtils.mkdir_p(target_dir_page)
         Dir.glob("#{source_dir_page}/*").reject { |file| File.basename(file).start_with?("thumb_") }.each do |file|
           FileUtils.cp(file, target_dir_page)
