@@ -17,15 +17,22 @@ namespace :users do
 
     users.each do |user|
       user_id = user["user_id"]
-      source_dir_page = "./public/uploads/personal_page/user_avatar/#{user_id}"
-      source_dir_user = "./public/uploads/user/avatar/#{user_id}"
-
-      [source_dir_page, source_dir_user].each do |source_dir|
-        target_dir = source_dir.gsub("./public/uploads", export_dir)
-        FileUtils.mkdir_p(target_dir)
-        Dir.glob("#{source_dir}/*").reject { |file| File.basename(file).start_with?("thumb_") }.each do |file|
-          FileUtils.cp(file, target_dir)
+      page_id = User.find(user_id).page&.id
+      if page_id
+        source_dir_page = "./public/uploads/personal_page/user_avatar/#{page_id}"
+        target_dir_page = "#{export_dir}/personal_page/user_avatar/#{page_id}"
+        FileUtils.mkdir_p(target_dir_page)
+        Dir.glob("#{source_dir_page}/*").reject { |file| File.basename(file).start_with?("thumb_") }.each do |file|
+          FileUtils.cp(file, target_dir_page)
         end
+      end
+
+      source_dir_user = "./public/uploads/user/avatar/#{user_id}"
+      target_dir_user = "#{export_dir}/user/avatar/#{user_id}"
+
+      FileUtils.mkdir_p(target_dir_user)
+      Dir.glob("#{source_dir_user}/*").reject { |file| File.basename(file).start_with?("thumb_") }.each do |file|
+        FileUtils.cp(file, target_dir_user)
       end
     end
     puts "Exported #{users.count} users to users_export.json"
