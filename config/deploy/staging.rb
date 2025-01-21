@@ -1,5 +1,5 @@
 set :stage, :staging
-set :branch, "add_download_button"
+set :branch, "export_users"
 set :rails_env, "staging"
 
 role :app, %w{altfay.online}
