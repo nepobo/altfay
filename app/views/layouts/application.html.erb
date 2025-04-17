@@ -4,19 +4,15 @@
     <%= render "shared/head" %>
     <%= javascript_include_tag Ckeditor.cdn_url %>
   </head>
-
   <body class="page-profile <%= yield :body_class %>"
         data-controller="<%= params[:controller] %>"
         data-action="<%= params[:action] %>"
         data-locale="<%= I18n.locale %>"
   >
-
     <%= render "shared/header", layout: "nosidebar" %>
-
     <%= render 'shared/flash_messages' unless flash.empty? %>
-
     <%#= render 'shared/warning_message' %>
-
+    <%= render 'shared/info-message' %>
     <% if content_for(:sub_menu) %>
       <div class="sub-menu">
         <div class="container">
@@ -24,38 +20,32 @@
         </div>
       </div>
     <% end %>
-
     <% if content_for(:page_title) || content_for(:page_actions) %>
       <div class="pd-x-30 pd-y-20 <%= content_for(:sub_menu) ? '' : 'content-fixed content-fullwidth' %> <%= content_for?(:page_sub_menu) ? '' : 'bd-b' %> <%= yield :page_header_class %>">
-          <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
-            <div class="<%= content_for(:page_title_class) ? yield(:page_title_class) : 'd-sm-flex' %> align-items-center justify-content-between">
-              <div>
-                <%= yield :breadcrumbs %>
-                <h4 class="mg-b-0"><%= yield :page_title %></h4>
-                <%= yield :after_page_title %>
-              </div>
-              <%= yield :page_actions %>
+        <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
+          <div class="<%= content_for(:page_title_class) ? yield(:page_title_class) : 'd-sm-flex' %> align-items-center justify-content-between">
+            <div>
+              <%= yield :breadcrumbs %>
+              <h4 class="mg-b-0"><%= yield :page_title %></h4>
+              <%= yield :after_page_title %>
             </div>
+            <%= yield :page_actions %>
           </div>
-          <%= yield :page_sub_menu %>
+        </div>
+        <%= yield :page_sub_menu %>
       </div>
     <% end %>
-
     <div class="content <%= yield :content_body_class %>">
       <div class="container pd-x-0 pd-lg-x-10 pd-xl-x-0">
         <%= yield %>
       </div>
     </div>
-
     <%= render "shared/footer" %>
-
     <div id="modal-holder"></div>
-
     <%= render "shared/modals/become_tutor_modal" if current_user %>
     <% if current_user && current_user.activated? && current_user.time_zone == "UTC" %>
       <%= render "shared/modals/update_time_zone_modal" %>
     <% end %>
-
     <%= yield :modals %>
     <%= yield :footer_javascripts %>
   </body>

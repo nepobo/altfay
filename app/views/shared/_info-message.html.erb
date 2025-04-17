@@ -1,0 +1,30 @@
+<%# filepath: /home/nepobo/Myprojects/altfay/app/views/shared/_info-message.html.erb %>
+<% if current_user && current_user.company_id == 1 %>
+  <div id="floating-info-message" class="position-fixed w-100" style="top: 20px; z-index: 1050;">
+    <div class="container">
+      <div class="alert alert-info alert-dismissible fade show shadow" role="alert">
+        <div class="d-flex align-items-center">
+          <div class="flex-grow-1 mx-5">
+            <p>Дорогие пользователи!</p>
+            Сообщаем, что с сегодняшнего дня Ваш профиль и весь функционал платформы <b>altfay.com</b>
+            переносится на новый сайт — <a href="https://studytool.ru" class="alert-link">studytool.ru</a>.
+            <p>Все ваши данные сохранены.</p>
+            <p>Для входа на новую платформу используйте вашу электронную почту:&nbsp;<%= current_user.email %> <br>
+              и индивидуальный пароль:&nbsp; <%= "#{current_user.email}-2025!" %>&nbsp;&nbsp;, который следует сменить после первого входа.</p>
+            <p>Если возникнут вопросы — наша команда на связи и готова помочь!</p>
+          </div>
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    $(document).ready(function() {
+      // Show the message with animation
+      $("#floating-info-message").hide().fadeIn(600);
+
+    });
+  </script>
+<% end %>
