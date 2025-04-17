@@ -1,5 +1,5 @@
 <%# filepath: /home/nepobo/Myprojects/altfay/app/views/shared/_info-message.html.erb %>
-<% if current_user && current_user.company_id == 1 %>
+<% if current_user && (current_user.company_id == 1 || Company.find_by_id(1)&.has_subscriber?(current_user))%>
   <div id="floating-info-message" class="position-fixed w-100" style="top: 20px; z-index: 1050;">
     <div class="container">
       <div class="alert alert-info alert-dismissible fade show shadow" role="alert">
