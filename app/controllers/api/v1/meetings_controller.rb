@@ -16,7 +16,7 @@ class Api::V1::MeetingsController < DashboardApiController
           next if meeting.recordings.empty?
           meeting_json = meeting.as_json
           meeting_json[:recordings] = meeting.recordings.available_for(user).as_json
-          meeting_json[:tutor_name] = user.full_name
+          meeting_json[:tutor_email] = user.email
           meeting_json
         end.compact
 
