@@ -1,18 +1,17 @@
-require 'subdomain_route'
+require "subdomain_route"
 
 Rails.application.routes.draw do
-
-  mount Ckeditor::Engine => '/ckeditor'
+  mount Ckeditor::Engine => "/ckeditor"
 
   # Redirect www to root
-  constraints subdomain: 'www' do
-    get ':any', to: redirect(subdomain: nil, path: '/%{any}'), any: /.*/
+  constraints subdomain: "www" do
+    get ":any", to: redirect(subdomain: nil, path: "/%{any}"), any: /.*/
   end
 
   constraints(SubdomainRoute) do
     scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
       #get "/ru", to: 'personal_pages#index'
-      root to: 'personal_pages#index', as: :personal_page_root
+      root to: "personal_pages#index", as: :personal_page_root
     end
   end
 
@@ -34,17 +33,17 @@ Rails.application.routes.draw do
     #get 'health_check', to: 'health_check/health_check#index'
 
     # Error routes.
-    match '/404', to: 'errors#not_found', via: :all, as: :not_found_page
-    match '/422', to: 'errors#unprocessable', via: :all
-    match '/500', to: 'errors#internal_error', via: :all
+    match "/404", to: "errors#not_found", via: :all, as: :not_found_page
+    match "/422", to: "errors#unprocessable", via: :all
+    match "/500", to: "errors#internal_error", via: :all
 
     # Signup routes.
-    get '/signup', to: 'registrations#new', as: :signup
-    post '/signup', to: 'registrations#create', as: :create_user
-    get '/login', to: 'sessions#new', as: :login
-    get '/dashboard/login', to: 'sessions#new'
-    get '/schools/login', to: 'school_sessions#new',
-                              as: :school_login
+    get "/signup", to: "registrations#new", as: :signup
+    post "/signup", to: "registrations#create", as: :create_user
+    get "/login", to: "sessions#new", as: :login
+    get "/dashboard/login", to: "sessions#new"
+    get "/schools/login", to: "school_sessions#new",
+                          as: :school_login
 
     # Password reset resources.
     # resources :password_resets, only: [:index, :new, :create, :edit, :update] do
@@ -54,49 +53,49 @@ Rails.application.routes.draw do
 
     resources :password_resets, only: [:new, :create, :edit, :update]
 
-    scope '/account_activations' do
+    scope "/account_activations" do
       # get '/', to: 'account_activations#show', as: :account_activation
-      get '/edit', to: 'account_activations#edit', as: :edit_account_activation
+      get "/edit", to: "account_activations#edit", as: :edit_account_activation
       # post '/resend', to: 'account_activations#resend', as: :resend_email
     end
     # User resources.
-    scope '/u' do
-      post '/login', to: 'sessions#create', as: :create_session
-      post '/schools/login', to: 'school_sessions#create',
-                                  as: :create_school_user_session
+    scope "/u" do
+      post "/login", to: "sessions#create", as: :create_session
+      post "/schools/login", to: "school_sessions#create",
+                             as: :create_school_user_session
 
       # Log the user out of the session.
-      get '/logout', to: 'sessions#destroy'
-      get '/logout_all', to: 'sessions#destroy_all', as: :logout_all
+      get "/logout", to: "sessions#destroy"
+      get "/logout_all", to: "sessions#destroy_all", as: :logout_all
 
       # Account management.
-      get '/:user_uid/edit', to: 'users#edit', as: :edit_user
-      patch '/:user_uid/edit', to: 'users#update', as: :update_user
-      delete '/:user_uid', to: 'users#destroy', as: :delete_user
-      patch '/:user_uid/update_time_zone', to: 'users#update_time_zone',
+      get "/:user_uid/edit", to: "users#edit", as: :edit_user
+      patch "/:user_uid/edit", to: "users#update", as: :update_user
+      delete "/:user_uid", to: "users#destroy", as: :delete_user
+      patch "/:user_uid/update_time_zone", to: "users#update_time_zone",
                                            as: :update_user_time_zone
-      patch '/update_language', to: 'users#update_language',
+      patch "/update_language", to: "users#update_language",
                                 as: :update_user_language
 
-      get '/:user_uid/account_activations',
-      to: 'account_activations#new',
-      as: :account_activation
+      get "/:user_uid/account_activations",
+          to: "account_activations#new",
+          as: :account_activation
 
-      get '/:user_uid/account_activations/verify_code',
-      to: 'account_activations#verify_code',
-      as: :account_activation_verify_code
+      get "/:user_uid/account_activations/verify_code",
+          to: "account_activations#verify_code",
+          as: :account_activation_verify_code
 
-      post '/:user_uid/account_activations',
-      to: 'account_activations#request_code',
-      as: :account_activation_request_code
+      post "/:user_uid/account_activations",
+           to: "account_activations#request_code",
+           as: :account_activation_request_code
 
-      match '/:user_uid/account_activations/submit_code',
-      to: 'account_activations#submit_code',
-      via: [:get, :post],
-      as: :account_activation_submit_code
+      match "/:user_uid/account_activations/submit_code",
+            to: "account_activations#submit_code",
+            via: [:get, :post],
+            as: :account_activation_submit_code
     end
 
-    scope module: 'market' do
+    scope module: "market" do
       resources :tutors, only: [:index, :show] do
         post :subscribe, on: :member
       end
@@ -138,8 +137,8 @@ Rails.application.routes.draw do
           end
         end
       end
-      get 'homeworks/subject/:subject_id',
-          to: 'homeworks#subject',
+      get "homeworks/subject/:subject_id",
+          to: "homeworks#subject",
           as: :homeworks_subject
 
       resources :videos, only: :show
@@ -177,7 +176,7 @@ Rails.application.routes.draw do
       resources :groups do
         get :my_groups, on: :collection
         get :company_groups, on: :collection
-        scope module: 'groups' do
+        scope module: "groups" do
           resources :members, only: [:index, :show, :destroy] do
             collection do
               post :bulk_create
@@ -293,16 +292,16 @@ Rails.application.routes.draw do
 
     end
 
-    scope module: 'users' do
-      get '/personal_page', to: 'personal_pages#edit',
+    scope module: "users" do
+      get "/personal_page", to: "personal_pages#edit",
                             as: :edit_personal_page
-      put '/personal_page', to: 'personal_pages#update',
+      put "/personal_page", to: "personal_pages#update",
                             as: :update_personal_page
 
-      get '/schedule', to: 'schedule_items#index', as: :user_schedule
-      post '/schedule', to: 'schedule_items#create'
-      delete '/schedule', to: 'schedule_items#destroy'
-      post '/schedule/set_lesson_duration', to: 'schedule_items#set_lesson_duration',
+      get "/schedule", to: "schedule_items#index", as: :user_schedule
+      post "/schedule", to: "schedule_items#create"
+      delete "/schedule", to: "schedule_items#destroy"
+      post "/schedule/set_lesson_duration", to: "schedule_items#set_lesson_duration",
                                             as: :set_user_lesson_duration
     end
 
@@ -319,16 +318,16 @@ Rails.application.routes.draw do
       end
       put :toggle_favorite, on: :member
       get :open_delete_modal, on: :member
-      scope module: 'conversations' do
+      scope module: "conversations" do
         resources :participants, only: :destroy do
           collection do
-            get  :candidates
+            get :candidates
             post :bulk_create
           end
         end
         resources :groups, only: :destroy do
           collection do
-            get  :candidates
+            get :candidates
             post :bulk_create
           end
         end
@@ -347,7 +346,7 @@ Rails.application.routes.draw do
     end
 
     resources :companies do
-      scope module: 'companies' do
+      scope module: "companies" do
         resources :clients, only: [:index, :destroy, :create, :show]
         resources :employees, only: [:index, :show]
         resources :subjects
@@ -360,18 +359,18 @@ Rails.application.routes.draw do
           get :pupils, on: :collection
         end
         resources :tutors do
-          scope module: 'tutors' do
+          scope module: "tutors" do
             resources :subjects
           end
         end
         resources :pupils
         resources :groups do
-          scope module: 'groups' do
+          scope module: "groups" do
             resources :members, only: [:index, :destroy] do
               collection do
                 post :bulk_create
                 post :bulk_destroy
-                get  :get_applicants
+                get :get_applicants
               end
             end
             resources :meetings
@@ -390,13 +389,13 @@ Rails.application.routes.draw do
 
     resources :meetings, param: :meeting_uid do
       member do
-        post '/', to: 'meetings#join', as: :join
-        patch '/', to: 'meetings#rename_recording', as: :rename_recording
-        post 'start'
-        get 'logout'
-        post 'notify', as: :notify
-        get 'export_attendees', as: :export_attendees
-        get 'details', as: :details
+        post "/", to: "meetings#join", as: :join
+        patch "/", to: "meetings#rename_recording", as: :rename_recording
+        post "start"
+        get "logout"
+        post "notify", as: :notify
+        get "export_attendees", as: :export_attendees
+        get "details", as: :details
         post :register
         get :delete_modal
       end
@@ -404,73 +403,74 @@ Rails.application.routes.draw do
     end
 
     #redirect for old meetings path
-    get 'dashboard/meetings/:meeting_uid', to: 'meetings#show'
+    get "dashboard/meetings/:meeting_uid", to: "meetings#show"
 
     resources :recordings
 
-    post '/sms_confirmations/resend_code', to: "sms_confirmations#resend_code", as: :resend_code
+    post "/sms_confirmations/resend_code", to: "sms_confirmations#resend_code", as: :resend_code
 
-    get :delete_account_agreement, to: 'static#delete_account_agreement'
-    get :agreement, to: 'static#agreement'
-    get 'android-app', to: 'static#android_app'
-    match '/terms', to: 'users#terms', via: [:get, :post]
-    get 'data-policy', to: 'static#data_policy'
-    get :reload_location, to: 'static#reload_location'
-    get :schools, to: 'static#schools'
-    get :contacts, to: 'inquiries#new'
+    get :delete_account_agreement, to: "static#delete_account_agreement"
+    get :agreement, to: "static#agreement"
+    get "android-app", to: "static#android_app"
+    match "/terms", to: "users#terms", via: [:get, :post]
+    get "data-policy", to: "static#data_policy"
+    get :reload_location, to: "static#reload_location"
+    get :schools, to: "static#schools"
+    get :contacts, to: "inquiries#new"
 
-    root to: 'static#index', as: :root
+    root to: "static#index", as: :root
   end
 
-  namespace :api, defaults: {format: :json} do
-     namespace :v1 do
-       resources :videos do
-         member do
-           post :update_transcoding_status
-           post :update_duration
-         end
-       end
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+      get :meetings, to: "meetings#index"
+      resources :videos do
+        member do
+          post :update_transcoding_status
+          post :update_duration
+        end
+      end
 
-       resources :documents do
-         member do
-           post :update_status
-         end
-       end
+      resources :documents do
+        member do
+          post :update_status
+        end
+      end
 
-       resources :transformation_course_books, only: [] do
-         member do
-           post :update_status
-           get :get_status
-         end
-       end
+      resources :transformation_course_books, only: [] do
+        member do
+          post :update_status
+          get :get_status
+        end
+      end
 
-       resources :notifications
+      resources :notifications
 
-       resources :files, only: [:index, :create, :show] do
-         post :destroy_file, on: :collection
-         post :create_conversation_file, on: :collection
-         get :get_file_structure, on: :collection
-       end
+      resources :files, only: [:index, :create, :show] do
+        post :destroy_file, on: :collection
+        post :create_conversation_file, on: :collection
+        get :get_file_structure, on: :collection
+      end
 
-       resources :group_files, only: [:index, :create]
+      resources :group_files, only: [:index, :create]
 
-       resources :homework_files, only: [:index, :create]
+      resources :homework_files, only: [:index, :create]
 
-       resources :homework_submissions, only: [:create, :destroy] do
-         post :add_attachment, on: :member
-       end
+      resources :homework_submissions, only: [:create, :destroy] do
+        post :add_attachment, on: :member
+      end
 
-       resources :conversation_messages, only: :index do
-         collection do
-           get :get_unread_messages
-         end
-       end
+      resources :conversation_messages, only: :index do
+        collection do
+          get :get_unread_messages
+        end
+      end
 
-       resources :settings, only: :index do
-         get :get_storage_limit, on: :collection
-       end
+      resources :settings, only: :index do
+        get :get_storage_limit, on: :collection
+      end
 
-       resources :invitations, only: :create
+      resources :invitations, only: :create
 
       #  resources :courses do
       #    scope module: 'courses' do
@@ -498,21 +498,21 @@ Rails.application.routes.draw do
       #    end
       #  end
 
-       resources :surveys, only: [:index, :show, :update, :destroy] do
-         scope module: 'surveys' do
-           resources :questions do
-             put :sort, on: :collection
-           end
-           resources :answers, only: [:index, :create] do
-             get :user_answers, on: :collection
-           end
-         end
-       end
+      resources :surveys, only: [:index, :show, :update, :destroy] do
+        scope module: "surveys" do
+          resources :questions do
+            put :sort, on: :collection
+          end
+          resources :answers, only: [:index, :create] do
+            get :user_answers, on: :collection
+          end
+        end
+      end
 
-       resources :recordings, only: :index
+      resources :recordings, only: :index
 
-       resources :firebase_registrations, only: :create
-     end
+      resources :firebase_registrations, only: :create
+    end
   end
 
   #constraints(SubdomainRoute) do
