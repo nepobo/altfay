@@ -9,7 +9,7 @@ class Api::V1::MeetingsController < DashboardApiController
       meetings = user.meetings
 
       meetings_with_recordings = meetings.map do |meeting|
-        return if meeting.recordings.empty?
+        next if meeting.recordings.empty?
         meeting_json = meeting.as_json
         meeting_json[:recordings] = meeting.recordings.available_for(user).as_json
         meeting_json
